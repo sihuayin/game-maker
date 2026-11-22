@@ -1,0 +1,118 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-supply",
+  "version": 1,
+  "createdAt": "2026-11-22T10:05:31.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "frames": 1,
+      "assets": [
+        "stellar-supply"
+      ],
+      "checksum": "sha256:c2360963026244b912828716704429bcfe14e887118ee55c76225e388e6d9dca"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-supply",
+      "kind": "sprite",
+      "role": "星际补给箱设施",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-supply"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-supply.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-supply.png",
+      "bytes": 1504816,
+      "checksum": "sha256:5e1f02a67daad010787c684ef1af39d8761954ce927c2a49d43c8a5f6e3b7263"
+    },
+    {
+      "path": "authoring/generated/stellar-supply.prompt.txt",
+      "bytes": 1900,
+      "checksum": "sha256:3d2206f5597a70eea4edada46e4244fe8542e51011e581b01eec7346ea37f614"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 106,
+      "checksum": "sha256:ebc8048031e94c84e121e8da85ea3fa115fb60e8f824e43b261c8c701ebaf3ec"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 613,
+      "checksum": "sha256:06b269ddd20dcefc4818e840bf6d3a7c2ee928b188c0a01788737f217ff95650"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 3223,
+      "checksum": "sha256:c2360963026244b912828716704429bcfe14e887118ee55c76225e388e6d9dca"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 607,
+      "checksum": "sha256:56cd628f05948dc84b19c3c4daf0791134035c42840399b714b578192b5915e2"
+    }
+  ]
+}

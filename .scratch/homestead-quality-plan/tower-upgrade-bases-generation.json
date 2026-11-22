@@ -1,0 +1,16 @@
+{
+  "prompt": "Create one original game sprite sheet of THREE SEPARATE upgraded level-2 tower BASES for a cute bright cartoon tower defense game, consistent with the reference. Left: advanced leafy green wooden stump pedestal with a clearly visible golden reinforcing ring and extra foliage. Middle: advanced wooden stump pedestal with large purple berries and a golden reinforcing ring. Right: advanced icy blue crystal flower pedestal with a golden reinforcing ring and extra blue crystal leaves. Each remains low and squat, upright, same scale, with a clear flat top for a separate rotatable cannon barrel. Strictly no cannon barrel or weapon, no characters. Keep all three objects fully separated with generous space, each entirely within its own vertical third of the image. Pure flat magenta #ff00ff background; strong outlines, soft shading; no ground shadows, no text, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 43370,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2618,
+      "outputTokens": 1584,
+      "totalTokens": 4202
+    }
+  }
+}

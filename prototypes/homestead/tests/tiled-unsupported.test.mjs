@@ -1,0 +1,38 @@
+import { strict as assert } from 'node:assert';
+import { readFileSync, mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const ctx=vm.createContext({URL,makeLevel:(name,route,builds,obstacles,waves,width,height,tile)=>({name,route,builds,obstacles,waves,width,height,tile})});
+vm.runInContext(readFileSync(join(root,'tiled-slice.js'),'utf8'),ctx);
+const original=JSON.parse(readFileSync(join(root,'maps/forest.json'),'utf8'));
+const validate=(change,expected)=>{const map=structuredClone(original);change(map);assert.throws(()=>ctx.importSliceMap(map,'forest.json'),expected)};
+validate(m=>m.layers.find(l=>l.name==='ground').offsetx=12,/图层 ground.*图层偏移/);
+validate(m=>m.layers.find(l=>l.name==='objects').offsety=1,/图层 objects.*图层偏移/);
+validate(m=>m.layers.find(l=>l.name==='road').opacity=0.5,/图层 road.*透明度/);
+validate(m=>m.tilesets[0].tiles=[{id:4,animation:[{tileid:4,duration:100}]}],/瓦片 4.*瓦片动画/);
+validate(m=>m.tilesets[0].tiles=[{id:5,image:'../assets/rabbit.png'}],/瓦片 5.*图片集合/);
+validate(m=>m.tilesets[0].tileoffset={x:1,y:0},/瓦片偏移/);
+validate(m=>m.tilesets[0].transparentcolor='#ff00ff',/透明色键/);
+validate(m=>m.layers.find(l=>l.name==='path').objects[0].rotation=90,/旋转路径/);
+validate(m=>m.layers.find(l=>l.name==='collision').objects[0].rotation=90,/未旋转的矩形/);
+validate(m=>m.layers.find(l=>l.name==='collision').objects[0].ellipse=true,/未旋转的矩形/);
+const tmp=mkdtempSync(join(tmpdir(),'homestead-tsj-check-'));
+try {
+  const dest=join(tmp,'demo');
+  const generated=spawnSync('python3',[join(root,'tools/create-config-demo.py'),dest],{encoding:'utf8'});
+  assert.equal(generated.status,0,generated.stderr);
+  mkdirSync(join(dest,'tilesets'));
+  const map=JSON.parse(readFileSync(join(dest,'maps/forest-wide-90.json'),'utf8'));
+  const tileset={name:'snow-detail',type:'tileset',tilewidth:60,tileheight:60,tilecount:176,columns:16,image:'../assets/snow-playable-tileset.png',tiles:[{id:0,animation:[{tileid:0,duration:100}]}]};
+  writeFileSync(join(dest,'tilesets/snow.tsj'),JSON.stringify(tileset));
+  map.tilesets.push({firstgid:177,source:'../tilesets/snow.tsj'});
+  writeFileSync(join(dest,'maps/forest-wide-90.json'),JSON.stringify(map));
+  const checked=spawnSync('node',[join(root,'tools/check-config.mjs'),'--root',dest],{encoding:'utf8'});
+  assert.notEqual(checked.status,0);
+  assert.match(checked.stderr,/snow-detail.*瓦片 0.*瓦片动画/);
+} finally {rmSync(tmp,{recursive:true,force:true});}
+console.log('内嵌与外部 JSON 的动画、偏移、图层和碰撞形状错误可定位');

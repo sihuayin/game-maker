@@ -1,0 +1,16 @@
+{
+  "prompt": "A sprite sheet for a 2D tower defense game. Four sequential WALK animation poses of a round orange fox with white muzzle and chest, pointed ears and a fluffy tail, matching the reference fox character exactly, moving toward the right in three-quarter view. Arrange the same character evenly in four equal columns on one horizontal row. Each complete animal must remain fully inside its own column, same size and aligned feet, clearly different leg positions with identical face, markings, silhouette, outlines and proportions. Bright charming cartoon style matching the reference image, no camera movement, no overlapping, no extra characters. Solid flat pure magenta #ff00ff background, no shadows on background, no text, no grid, no watermark.",
+  "reference": "prototypes/homestead/assets/fox.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 41855,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 416,
+      "outputTokens": 1584,
+      "totalTokens": 2000
+    }
+  }
+}

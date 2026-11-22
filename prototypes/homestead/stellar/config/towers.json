@@ -1,0 +1,104 @@
+{
+  "pulse": {
+    "name": "脉冲炮",
+    "cost": 45,
+    "icon": "assets/stellar-pulse-base-v1.png",
+    "levels": [
+      {
+        "range": 135,
+        "damage": 15,
+        "interval": 0.65,
+        "color": "#55e7f0",
+        "base": "stellar-pulse-base-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "single",
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      },
+      {
+        "upgradeCost": 50,
+        "range": 135,
+        "damage": 24,
+        "interval": 0.65,
+        "color": "#55e7f0",
+        "base": "stellar-pulse-base-level2-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "single",
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      }
+    ]
+  },
+  "nova": {
+    "name": "爆裂炮",
+    "cost": 80,
+    "icon": "assets/stellar-nova-base-v1.png",
+    "levels": [
+      {
+        "range": 180,
+        "damage": 28,
+        "interval": 1,
+        "color": "#f3a94a",
+        "base": "stellar-nova-base-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "splash",
+        "splashRadius": 58,
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      },
+      {
+        "upgradeCost": 50,
+        "range": 180,
+        "damage": 44.8,
+        "interval": 1,
+        "color": "#f3a94a",
+        "base": "stellar-nova-base-level2-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "splash",
+        "splashRadius": 75,
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      }
+    ]
+  },
+  "cryo": {
+    "name": "冷却炮",
+    "cost": 70,
+    "icon": "assets/stellar-cryo-base-v1.png",
+    "levels": [
+      {
+        "range": 125,
+        "damage": 9,
+        "interval": 0.8,
+        "color": "#a5f6fa",
+        "base": "stellar-cryo-base-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": false,
+        "attack": "slow",
+        "slowDuration": 1.5,
+        "slowFactor": 0.5,
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      },
+      {
+        "upgradeCost": 50,
+        "range": 125,
+        "damage": 14.4,
+        "interval": 0.8,
+        "color": "#a5f6fa",
+        "base": "stellar-cryo-base-level2-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": false,
+        "attack": "slow",
+        "slowDuration": 2.2,
+        "slowFactor": 0.5,
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      }
+    ]
+  }
+}

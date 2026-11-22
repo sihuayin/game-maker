@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "towers": "towers.json",
+  "enemies": "enemies.json",
+  "levels": "levels.json",
+  "themes": "themes.json"
+}

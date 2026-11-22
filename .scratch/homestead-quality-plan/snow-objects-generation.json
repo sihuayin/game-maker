@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a game asset sprite sheet for a cute polished cartoon snowy tower-defense game matching the reference. Four separate isolated objects centered in four horizontal columns: a snow-covered fir tree, a shorter snow-covered fir tree, a blue-grey ice boulder, a small cluster of snowy rocks. Each complete object has a clear silhouette, consistent top-down camera, generous spacing, no cutoffs. Absolutely flat pure magenta #ff00ff background everywhere outside objects, no ground, no shadows, no text or labels, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 45942,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2554,
+      "outputTokens": 1584,
+      "totalTokens": 4138
+    }
+  }
+}

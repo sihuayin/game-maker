@@ -1,0 +1,140 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-siege-animation",
+  "version": 1,
+  "createdAt": "2026-11-22T10:18:21.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "stellar-siege-walk"
+      ],
+      "checksum": "sha256:ad255e7ccd3988d5cac58336d53548f8b092c870f990cc52ce688865533dcc2c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-siege-walk",
+      "kind": "animation",
+      "role": "机械敌人的步行动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "stellar-siege-walk.walk1"
+        },
+        {
+          "name": "stellar-siege-walk.walk2"
+        },
+        {
+          "name": "stellar-siege-walk.walk3"
+        },
+        {
+          "name": "stellar-siege-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "stellar-siege-walk.walk1",
+            "stellar-siege-walk.walk2",
+            "stellar-siege-walk.walk3",
+            "stellar-siege-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-siege-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-siege-walk.walk.png",
+      "bytes": 1563966,
+      "checksum": "sha256:478aa3108e2a5ee7923b51a14fa6733116644bac10c294f8d0ee191206c41a9e"
+    },
+    {
+      "path": "authoring/generated/stellar-siege-walk.walk.prompt.txt",
+      "bytes": 3028,
+      "checksum": "sha256:401c660614fe61682166efb04008207e4deae85ebe3f96198b5e9a6319133bb9"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 115,
+      "checksum": "sha256:a57fd699c0c41a1564fe618b3132448ca15235eeb37f008d01ed1f1914cfb0ba"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1871,
+      "checksum": "sha256:f26bf0657d41ec33b696db99d560707c57136ebe6bfe14d94db3c1c7da0a966d"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 13631,
+      "checksum": "sha256:ad255e7ccd3988d5cac58336d53548f8b092c870f990cc52ce688865533dcc2c"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 636,
+      "checksum": "sha256:a9604cf99a867975ad3f91b9e8c74fe804d9da196114720102d68866b1b66f93"
+    }
+  ]
+}

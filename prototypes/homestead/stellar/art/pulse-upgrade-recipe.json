@@ -1,0 +1,32 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "stellar-pulse-upgrade",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "stellar-pulse-base-level2",
+        "role": "二级防御塔底座",
+        "description": "An upgraded level two version of the exact futuristic turret base in the reference, same camera and recognizable silhouette, slightly reinforced armor and additional cyan illuminated ring details, low squat pedestal, no barrel or weapon, isolated complete object, no letters or watermark",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "reference": "references-v1/pulse-base.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

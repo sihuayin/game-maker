@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a production game asset sheet for a top-down cute cartoon tower defense forest, matching the reference style. A precise 4 by 2 grid of eight square tiles, every cell fully filled edge to edge. Top row: seamless plain green grass texture, horizontal pale sandy path through grass centered with path touching left and right edges, vertical path touching top and bottom edges, path corner connecting right and bottom edges. Bottom row: path corner connecting left and bottom edges, path corner connecting right and top edges, path corner connecting left and top edges, seamless grass variant. All path entrances same width and identical placement at tile edges; no borders or gaps. Rich but understated details, consistent lighting, no trees, no objects, no text, no labels, no grid lines, no watermarks.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 56660,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2608,
+      "outputTokens": 1584,
+      "totalTokens": 4192
+    }
+  }
+}

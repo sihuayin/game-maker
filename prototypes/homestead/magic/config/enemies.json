@@ -1,0 +1,29 @@
+{
+  "golem": {
+    "name": "石像魔物",
+    "sprite": "stellar-siege-v1",
+    "hp": 150,
+    "speed": 32,
+    "reward": 28,
+    "homeDamage": 1,
+    "damageReduction": 0.15,
+    "slowResistance": 0.35
+  },
+  "shade": {
+    "name": "遗迹幽影",
+    "sprite": "stellar-raider-v1",
+    "hp": 72,
+    "speed": 58,
+    "reward": 20,
+    "homeDamage": 1,
+    "slowResistance": 0.15
+  },
+  "sentinel": {
+    "name": "守门石灵",
+    "sprite": "stellar-scout-v1",
+    "hp": 48,
+    "speed": 46,
+    "reward": 14,
+    "homeDamage": 1
+  }
+}

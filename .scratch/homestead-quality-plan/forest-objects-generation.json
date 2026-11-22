@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a game asset sprite sheet for a cute polished top-down cartoon forest tower-defense game matching the reference style. Four separate isolated objects centered in four equal-width columns: a full leafy tree, a shorter rounded tree, a large grey rock, and a small cluster of rocks. Each object is complete with clear silhouette, leaves and trunk, no cutoffs, consistent camera and scale, generous spacing between objects. Absolutely flat solid pure magenta #ff00ff background everywhere outside objects, no ground, no shadow, no border, no lettering, no labels, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 43616,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2564,
+      "outputTokens": 1584,
+      "totalTokens": 4148
+    }
+  }
+}

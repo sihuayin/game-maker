@@ -1,0 +1,55 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "stellar-terrain",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "stellar-ground",
+        "role": "外星基地金属地面瓦片",
+        "description": "A single square dark navy sci-fi metal floor panel as an opaque square tile, entirely filling its square shape with complete flat edges, subtle seams and small bolts, no objects, no perspective, readable repeating tile for a top-down cartoon tower defense game, no text or watermark",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "stellar-road",
+        "role": "机械敌人通行道路瓦片",
+        "description": "A single square illuminated blue steel roadway panel as an opaque square tile, entirely filling its square shape with complete flat edges, muted blue with thin cyan accent lines, clearly lighter than dark navy floor, no symbols, no arrows, no objects, top-down cartoon tower defense, no text or watermark",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "stellar-cartoon",
+  "identity": [
+    "原创科幻塔防",
+    "圆润卡通",
+    "深色金属",
+    "霓虹能量"
+  ],
+  "camera": {
+    "mode": "二维正交",
+    "angle": "俯视三分之四视角"
+  },
+  "composition": {
+    "layout": "居中独立物体",
+    "density": "清晰留白"
+  },
+  "palette": [
+    "#14253a",
+    "#31546b",
+    "#55e7f0",
+    "#a5f6fa",
+    "#e5faff",
+    "#b950d7",
+    "#f3a94a",
+    "#0c1524"
+  ],
+  "lighting": {
+    "direction": "左上方",
+    "contrast": "明暗分明",
+    "ambience": "温暖科幻冒险"
+  },
+  "shapeLanguage": [
+    "圆润机械",
+    "紧凑轮廓",
+    "清晰边缘"
+  ],
+  "material": [
+    "深色金属",
+    "发光玻璃",
+    "少量漆面磨损"
+  ],
+  "environment": [
+    "外星矿区",
+    "模块化金属"
+  ],
+  "characterStyle": [
+    "简洁机械造型"
+  ],
+  "constraints": [
+    "游戏缩小显示清晰",
+    "无文字标识",
+    "原创设计"
+  ],
+  "confidence": 0.9
+}

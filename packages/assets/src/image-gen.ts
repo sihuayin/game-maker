@@ -546,7 +546,13 @@ function imageFromOpenAI(res: unknown): RasterImage {
   // 那是另一种形态（要另一次下载、要处理临时链接），静默当成失败比猜错好。
   if (typeof first?.b64_json !== "string" || !first.b64_json)
     throw new Error(`回应里没有 b64_json：${JSON.stringify(d).slice(0, 250)}`);
-  return decodePNG(Buffer.from(first.b64_json, "base64"));
+  const bytes = Buffer.from(first.b64_json, "base64");
+  if (!bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
+    // 只报告已知图片签名，不输出上游正文或原始字节；OpenAI 路径仍只接受 PNG。
+    const format = isJPEG(bytes) ? "JPEG" : bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP" ? "WebP" : "未知格式";
+    throw new Error(`不是 PNG（签名不匹配；检测到 ${format}）`);
+  }
+  return decodePNG(bytes);
 }
 
 /**

@@ -1,0 +1,45 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-terrain",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T09:23:58.000Z",
+  "run": {
+    "wallClockMs": 144587,
+    "byStep": {
+      "image": {
+        "calls": 2,
+        "attempts": 2
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-ground",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 98554,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 694,
+        "outputTokens": 1650,
+        "totalTokens": 2344
+      }
+    },
+    {
+      "step": "image",
+      "target": "stellar-road",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 143222,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 697,
+        "outputTokens": 1650,
+        "totalTokens": 2347
+      }
+    }
+  ]
+}

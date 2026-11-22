@@ -1,0 +1,23 @@
+import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import vm from 'node:vm';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const ctx = vm.createContext({ makeLevel: (name,route,builds,obstacles,waves,width,height,tile) => ({name,route,builds,obstacles,waves,width,height,tile}) });
+vm.runInContext(readFileSync(join(root,'tiled-slice.js'),'utf8'),ctx);
+const map=JSON.parse(readFileSync(join(root,'maps/forest.json')));
+const themes=JSON.parse(readFileSync(join(root,'config/themes.json')));
+const objects=map.layers.find(l=>l.name==='objects').objects;
+const level=ctx.importSliceMap(map,'forest.json');
+const unconfigured=ctx.bindObstacleSprites(level,themes.forest,'forest.json');
+for (const obstacle of unconfigured) assert.equal(obstacle.sprite,themes.forest.objects[obstacle.kind][(obstacle.y*3+obstacle.x)%themes.forest.objects[obstacle.kind].length]);
+const first=objects[0]; first.properties.push({name:'variant',type:'int',value:1});
+const pinned=ctx.importSliceMap(map,'forest.json');
+assert.equal(ctx.bindObstacleSprites(pinned,themes.forest,'forest.json')[0].sprite,themes.forest.objects.tree[1]);
+assert.equal(ctx.bindObstacleSprites(pinned,themes.snow,'forest.json')[0].sprite,themes.snow.objects.tree[1]);
+first.properties.at(-1).value=2;
+const invalid=ctx.importSliceMap(map,'forest.json');
+assert.throws(()=>ctx.bindObstacleSprites(invalid,themes.forest,'forest.json'),/objects 100.*variant 2.*0–1/);
+for (const value of [-1,1.5,'1']) { first.properties.at(-1).value=value; assert.throws(()=>ctx.importSliceMap(map,'forest.json'),/variant 必须是非负整数/); }
+console.log('障碍素材变体、主题映射、旧地图兼容及非法索引检查通过');

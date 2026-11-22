@@ -1,0 +1,120 @@
+{
+  "rune": {
+    "name": "符文炮",
+    "cost": 45,
+    "icon": "assets/stellar-pulse-base-v1.png",
+    "levels": [
+      {
+        "id": "rune-1",
+        "range": 135,
+        "damage": 15,
+        "interval": 0.65,
+        "color": "#b78cff",
+        "base": "stellar-pulse-base-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "single",
+        "targetMode": "first",
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      },
+      {
+        "id": "rune-2",
+        "upgradeCost": 50,
+        "range": 145,
+        "damage": 24,
+        "interval": 0.65,
+        "color": "#caa8ff",
+        "base": "stellar-pulse-base-level2-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "single",
+        "targetMode": "strongest",
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      }
+    ]
+  },
+  "flame": {
+    "name": "火焰塔",
+    "cost": 80,
+    "icon": "assets/stellar-nova-base-v1.png",
+    "levels": [
+      {
+        "id": "flame-1",
+        "range": 180,
+        "damage": 28,
+        "interval": 1,
+        "color": "#ff8b4a",
+        "base": "stellar-nova-base-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "splash",
+        "splashRadius": 58,
+        "slowEffect": {
+          "duration": 1,
+          "factor": 0.75
+        },
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      },
+      {
+        "id": "flame-2",
+        "upgradeCost": 50,
+        "range": 190,
+        "damage": 45,
+        "interval": 1,
+        "color": "#ffb05d",
+        "base": "stellar-nova-base-level2-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": true,
+        "attack": "splash",
+        "splashRadius": 75,
+        "slowEffect": {
+          "duration": 1.5,
+          "factor": 0.7
+        },
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      }
+    ]
+  },
+  "frost": {
+    "name": "冰晶塔",
+    "cost": 70,
+    "icon": "assets/stellar-cryo-base-v1.png",
+    "levels": [
+      {
+        "id": "frost-1",
+        "range": 125,
+        "damage": 9,
+        "interval": 0.8,
+        "color": "#91eaff",
+        "base": "stellar-cryo-base-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": false,
+        "attack": "slow",
+        "slowDuration": 1.5,
+        "slowFactor": 0.5,
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      },
+      {
+        "id": "frost-2",
+        "upgradeCost": 50,
+        "range": 135,
+        "damage": 14,
+        "interval": 0.8,
+        "color": "#c1f5ff",
+        "base": "stellar-cryo-base-level2-v1",
+        "barrel": "stellar-barrel-v1",
+        "canAttackObstacles": false,
+        "attack": "slow",
+        "slowDuration": 2.2,
+        "slowFactor": 0.45,
+        "projectileSpeed": 320,
+        "projectileLifetime": 3
+      }
+    ]
+  }
+}

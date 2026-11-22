@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a single original cute ice flower defensive tower sprite for a polished cartoon tower-defense game, consistent with the reference. A compact upright blue and white frost flower with icy petals, a small visible nozzle pointing right, leafy base and distinct silhouette from green seed tower. Entire object centered, top-down three-quarter game view, solid pure magenta #ff00ff background outside, generous margins, no other objects, no text, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 40813,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2537,
+      "outputTokens": 1584,
+      "totalTokens": 4121
+    }
+  }
+}

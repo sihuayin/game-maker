@@ -1,0 +1,198 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-enemies",
+  "version": 1,
+  "createdAt": "2026-11-22T09:19:39.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 3,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 384
+      },
+      "frames": 3,
+      "assets": [
+        "stellar-raider",
+        "stellar-scout",
+        "stellar-siege"
+      ],
+      "checksum": "sha256:46ce9ab1b031186ed223f5893aed3d290d159aed20b98728bff5c08447c84f2b"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-scout",
+      "kind": "sprite",
+      "role": "小型机械敌人；后续需一致的行走帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-scout"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-scout.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "stellar-raider",
+      "kind": "sprite",
+      "role": "中型机械敌人；后续需一致的行走帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-raider"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-raider.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "stellar-siege",
+      "kind": "sprite",
+      "role": "重装机械敌人；后续需一致的行走帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-siege"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-siege.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-raider.png",
+      "bytes": 1701870,
+      "checksum": "sha256:879a5bcba1a5246f8a4575254964e98cd2c25d1c87258ee3cef21c0ab9617054"
+    },
+    {
+      "path": "authoring/generated/stellar-raider.prompt.txt",
+      "bytes": 2205,
+      "checksum": "sha256:9c0978c12af375795871b5ff4c613748f60fce749283b6ea6d8bdd768e68417e"
+    },
+    {
+      "path": "authoring/generated/stellar-scout.png",
+      "bytes": 1613641,
+      "checksum": "sha256:abde1a4c607d6c10d3b220412c03dc007b3ad14ae0f118f42ac6147a4e77bf1a"
+    },
+    {
+      "path": "authoring/generated/stellar-scout.prompt.txt",
+      "bytes": 2210,
+      "checksum": "sha256:5e5ae6b0ce60d41d12cc1853abb69f835f629646a67aefd2832325ff6a2601d7"
+    },
+    {
+      "path": "authoring/generated/stellar-siege.png",
+      "bytes": 1817103,
+      "checksum": "sha256:1468a3966aa49a768518ff21dfe83bf49a140eea105276503f0114bb2df80ea2"
+    },
+    {
+      "path": "authoring/generated/stellar-siege.prompt.txt",
+      "bytes": 2208,
+      "checksum": "sha256:19f758d59fe16c041a62d9af588d0d2fef4e6f8058ec96a361669b455f2fb60e"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 107,
+      "checksum": "sha256:5269ec0e4d7f7caad460e1dbd3430e1a907669259b6e4ea30423272dda64cbe7"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1421,
+      "checksum": "sha256:b90484215bd0cc4c67ee4e18a21f6cadb20c84c2edaed5189f33d87966640c40"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 13468,
+      "checksum": "sha256:46ce9ab1b031186ed223f5893aed3d290d159aed20b98728bff5c08447c84f2b"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1260,
+      "checksum": "sha256:82cb602eec89a79d5adedc630cd46d69355dda23815b59d2b53fb68bffcaa665"
+    }
+  ]
+}

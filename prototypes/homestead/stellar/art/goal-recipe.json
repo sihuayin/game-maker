@@ -1,0 +1,31 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "stellar-goal",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "stellar-energy-core",
+        "role": "塔防路径终点的能源核心守护目标",
+        "description": "A compact upright futuristic cyan glowing energy core, a luminous crystal within a small dark metallic frame, rounded friendly science-fiction tower-defense sprite, top-down three-quarter view, centered, fully visible and readable at small size, no text or watermark.",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

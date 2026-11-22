@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-goal",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T09:09:56.000Z",
+  "run": {
+    "wallClockMs": 121665,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-energy-core",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 119801,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 690,
+        "outputTokens": 1650,
+        "totalTokens": 2340
+      }
+    }
+  ]
+}

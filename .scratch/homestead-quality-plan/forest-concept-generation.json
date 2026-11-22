@@ -1,0 +1,16 @@
+{
+  "prompt": "Create an original top-down cartoon tower-defense forest tile map style study, based only on the visual mood of the reference images. Show a regular square grid with a coherent seamless emerald grass ground, a continuous pale sandy road with straight and ninety-degree turns, separate rounded trees and rocks aligned to grid, a small cozy house and two distinct defensive towers. Clearly visible individual grid placement; warm, playful polished game art, soft dimensional edges, consistent overhead camera, readable silhouettes. No text, letters, logos, watermarks, copied characters or copied layout. This is one visual concept, not a production tileset.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 50418,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2571,
+      "outputTokens": 1584,
+      "totalTokens": 4155
+    }
+  }
+}

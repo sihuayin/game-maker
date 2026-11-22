@@ -1,0 +1,13 @@
+import { strict as assert } from 'node:assert';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+const root = new URL('../', import.meta.url);
+const ctx = vm.createContext({});
+vm.runInContext(await readFile(new URL('tower-info.js', root), 'utf8'), ctx);
+const towers = JSON.parse(await readFile(new URL('config/towers.json', root), 'utf8'));
+assert.match(ctx.towerMenuSummary(towers, 150), /冰霜花：减速·不清障/);
+assert.doesNotMatch(ctx.towerMenuSummary(towers, 60), /冰霜花|浆果炮/);
+assert.match(ctx.towerUpgradeSummary(towers.ice, 0, 50), /减速 1\.5→2\.2秒/);
+assert.match(ctx.towerUpgradeSummary(towers.berry, 0, 49), /范围 58→75.*不足/);
+assert.match(ctx.towerUpgradeSummary(towers.seed, 1, 0), /已满级/);
+console.log('塔的清障能力、特殊效果、价格与升级提示检查通过');

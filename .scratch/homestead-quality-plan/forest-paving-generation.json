@@ -1,0 +1,16 @@
+{
+  "prompt": "Create one original game asset: a single large square tan sandstone paving slab viewed from directly overhead for a cute polished tower defense tile map. The slab must be nearly square with softly rounded corners, thick dark ochre outline and lower-edge shadow, raised beveled edges, subtle tiny chips and sandy texture on its surface. Center the complete square tile with generous empty margin; flat solid pure magenta #ff00ff background outside its silhouette. No perspective distortion, no neighboring tiles, no grass, no text, no watermark. Match the colorful cartoon game reference style.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 44090,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2562,
+      "outputTokens": 1609,
+      "totalTokens": 4171
+    }
+  }
+}

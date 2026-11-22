@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a single isolated detached cannon barrel sprite for a cute colorful cartoon tower defense game. Side view, horizontal barrel pointing right, short rounded wooden golden tube with a dark round muzzle, strong outline and soft highlights, no base, no characters, no objects. Flat pure magenta #ff00ff background, entire barrel centered with generous margin, no text, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 39790,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2524,
+      "outputTokens": 1584,
+      "totalTokens": 4108
+    }
+  }
+}

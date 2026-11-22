@@ -1,0 +1,158 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-terrain",
+  "version": 1,
+  "createdAt": "2026-11-22T09:23:58.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 2,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 256
+      },
+      "frames": 2,
+      "assets": [
+        "stellar-ground",
+        "stellar-road"
+      ],
+      "checksum": "sha256:ca4a0014dcadfc802179a48de5f10663b36a9c756b7b8125662f4581d8a59b8f"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-ground",
+      "kind": "sprite",
+      "role": "外星基地金属地面瓦片",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-ground"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-ground.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "stellar-road",
+      "kind": "sprite",
+      "role": "机械敌人通行道路瓦片",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-road"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-road.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-ground.png",
+      "bytes": 1561028,
+      "checksum": "sha256:b87175a03c557217233160196299be023f9a27fd642bae9912522bbc936921f8"
+    },
+    {
+      "path": "authoring/generated/stellar-ground.prompt.txt",
+      "bytes": 1971,
+      "checksum": "sha256:33f7d63b082e40547e0b44b014ffbeabf94f0c5ea490a99e215cbe946e6a1936"
+    },
+    {
+      "path": "authoring/generated/stellar-road.png",
+      "bytes": 1245647,
+      "checksum": "sha256:956967b64bd75a25554a4365e92179e6d58f83072420c339946ef35fb9940a73"
+    },
+    {
+      "path": "authoring/generated/stellar-road.prompt.txt",
+      "bytes": 1993,
+      "checksum": "sha256:31b1b06ae991c4497287041916d30c00c2af61a8d72515852c660f9fd51b6b64"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 107,
+      "checksum": "sha256:95b6665ca952e761227afadf147ec4e413e05e518e035f21e1a9f049ce808ae0"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1016,
+      "checksum": "sha256:28cbfb49123048c8dd2c63dba522c6e4cfb5fec6d0b00abce1dd1c12ad8cbdec"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 10976,
+      "checksum": "sha256:ca4a0014dcadfc802179a48de5f10663b36a9c756b7b8125662f4581d8a59b8f"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 932,
+      "checksum": "sha256:d3234b42107ea1fcfd5e66be429277d0d1dd3b357e7d16a9d7c700c09d4a48eb"
+    }
+  ]
+}

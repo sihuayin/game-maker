@@ -1,0 +1,16 @@
+{
+  "prompt": "Create one original game asset sprite sheet with three separate upright decorative tower bases for a cute cartoon tower defense game, consistent with the reference. Three evenly spaced individual objects left to right: green leafy wooden stump pedestal, purple berry leafy wooden stump pedestal, icy blue crystal flower leafy pedestal. Each is short and squat with a clean flat top mounting surface, no head, no barrel, no nozzle, no weapons, no characters. Same camera and lighting. Flat solid pure magenta #ff00ff background, wide spacing, no text, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 43394,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2559,
+      "outputTokens": 1584,
+      "totalTokens": 4143
+    }
+  }
+}

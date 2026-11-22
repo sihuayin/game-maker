@@ -1,0 +1,16 @@
+{
+  "prompt": "Create one original game asset: a single square pale ice-blue paving slab viewed from directly overhead for a polished cute cartoon tower defense game. Rounded square corners, crisp teal-blue outline, raised beveled edges, subtle icy highlights, tiny cracks and speckles, a soft lower edge for thickness. Center the complete slab with ample margin on a flat solid pure magenta #ff00ff background outside its silhouette. No perspective distortion, no adjacent slabs, no text, no watermark.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 39320,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2545,
+      "outputTokens": 1584,
+      "totalTokens": 4129
+    }
+  }
+}

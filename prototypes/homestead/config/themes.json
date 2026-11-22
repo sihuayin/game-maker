@@ -1,0 +1,36 @@
+{
+  "forest": {
+    "ground": "forest-ground-fine",
+    "paving": "forest-paving",
+    "decorations": { "flower": "forest-flower", "pebble": "forest-rock-b" },
+    "objects": {
+      "tree": [
+        "forest-tree-a",
+        "forest-tree-b"
+      ],
+      "rock": [
+        "forest-rock-a",
+        "forest-rock-b"
+      ]
+    },
+    "tileAtlas": "forest-connected-tileset",
+    "legacyTileAtlas": "forest-tiled"
+  },
+  "snow": {
+    "ground": "snow-ground-v2",
+    "paving": "snow-paving",
+    "decorations": { "snowstone": "snow-rock-b", "snowpine": "snow-tree-b" },
+    "objects": {
+      "tree": [
+        "snow-tree-a",
+        "snow-tree-b"
+      ],
+      "rock": [
+        "snow-rock-a",
+        "snow-rock-b"
+      ]
+    },
+    "tileAtlas": "snow-playable-tileset",
+    "legacyTileAtlas": "snow-tiled"
+  }
+}

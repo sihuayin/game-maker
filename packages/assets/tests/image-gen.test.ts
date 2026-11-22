@@ -488,6 +488,18 @@ describe("OpenAI 形态客户端", () => {
     }
   });
 
+  it("非 PNG 回应只报告图片类型，不接入素材或泄露回应内容", async () => {
+    const webp = Buffer.concat([Buffer.from('RIFF0000WEBP', 'ascii'), Buffer.from('private-data')]);
+    for (const [bytes, label] of [[JPEG, 'JPEG'], [webp, 'WebP'], [Buffer.from('private-data'), '未知格式']] as const) {
+      const up = fakeOpenAI(() => new Response(JSON.stringify({ data: [{ b64_json: bytes.toString('base64') }] }), { status: 200 }));
+      const e = await g(up.impl)({ prompt: 'x', size: { w: 16, h: 16 } }).catch((x: Error) => x);
+      expect(e).toBeInstanceOf(ImageGenerationError);
+      expect((e as Error).message).toContain(`检测到 ${label}`);
+      expect((e as Error).message).not.toContain('private-data');
+      expect(up.seen).toHaveLength(1);
+    }
+  });
+
   it("网络抖动重试、5xx 重试，4xx 不重试", async () => {
     let n = 0;
     const flaky = (async () => { if (++n === 1) throw new Error("fetch failed"); return ok(); }) as unknown as typeof fetch;

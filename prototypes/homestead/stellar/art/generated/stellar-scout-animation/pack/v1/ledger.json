@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-scout-animation",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T10:18:01.000Z",
+  "run": {
+    "wallClockMs": 114681,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-scout-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 112313,
+      "requestedSize": "1536x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1042,
+        "outputTokens": 1584,
+        "totalTokens": 2626
+      }
+    }
+  ]
+}

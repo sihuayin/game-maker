@@ -1,0 +1,63 @@
+{
+  "status": "partial",
+  "description": "星际基地素材生图需求；地形、能源核心、机械敌人、塔部件及场景设施已接入。",
+  "style": "Original polished cartoon tower-defense game, top-down three-quarter view, readable silhouettes, dark navy metal and cyan-magenta neon highlights, consistent lighting and proportions; no text, logos, watermark or copied characters.",
+  "assets": [
+    {
+      "id": "stellar-energy-core",
+      "role": "守护目标，占一格，可受伤红闪",
+      "prompt": "An original compact futuristic energy core for a cartoon tower defense game, upright, central glowing cyan crystal enclosed by a small dark metallic protective frame, clear silhouette, centered, top-down three-quarter view, fully visible, transparent background, no text or watermark.",
+      "integration": "当前使用 assets/stellar-energy-core-v1.png；资源包、提示词和调用记录位于 generated/stellar-goal/pack/v1。",
+      "status": "generated-and-integrated"
+    },
+    {
+      "id": "stellar-scout",
+      "role": "小型机械敌人；四帧步行动画",
+      "prompt": "A small original robotic scout enemy for a cartoon tower defense game, compact dark-metal body, cyan sensor and articulated legs, facing right, recognizable at small size, centered, top-down three-quarter view, fully visible, transparent background, no text or watermark.",
+      "integration": "四帧已接入 enemies.json；参考原角色生成并经图集校验，资源包见 generated/stellar-scout-animation/pack/v1。",
+      "status": "generated-animated-integrated"
+    },
+    {
+      "id": "stellar-raider",
+      "role": "中型机械敌人；四帧步行动画",
+      "prompt": "An original agile robotic raider enemy for a cartoon tower defense game, dark steel armor, bright purple sensor, distinct silhouette from a small scout, facing right, centered, top-down three-quarter view, fully visible, transparent background, no text or watermark.",
+      "integration": "四帧已接入 enemies.json；参考原角色生成并经图集校验，资源包见 generated/stellar-raider-animation/pack/v1。",
+      "status": "generated-animated-integrated"
+    },
+    {
+      "id": "stellar-siege",
+      "role": "重装机械敌人；四帧步行动画",
+      "prompt": "An original heavy siege robot enemy for a cartoon tower defense game, broad armored dark-metal body, warm orange sensor, low stable stance and chunky legs, facing right, centered, top-down three-quarter view, fully visible, transparent background, no text or watermark.",
+      "integration": "四帧已接入 enemies.json；参考原角色生成并经图集校验，资源包见 generated/stellar-siege-animation/pack/v1。",
+      "status": "generated-animated-integrated"
+    },
+    {
+      "id": "stellar-map-materials",
+      "role": "地图瓦片源素材：金属地面及道路",
+      "prompt": "Original top-down cartoon sci-fi tower defense map material study: seamless dark navy metal floor and a clearly contrasting illuminated metal roadway, clean orthogonal square-tile alignment, consistent lighting, no objects, no text, no logos, no watermark.",
+      "integration": "使用 generated/stellar-terrain/pack/v1 原始生图裁去外圈背景并缩放为 60 像素瓦片，生成 stellar-playable-tileset-v1 图集；资源包自动抠图误删深色地面，因此未使用其图集。独立地图装饰仍待制作。",
+      "status": "generated-and-integrated"
+    },
+    {
+      "id": "stellar-tower-parts",
+      "role": "三种塔、独立底座及可旋转炮口，各等级需区分",
+      "prompt": "Original compact sci-fi cartoon tower defense parts: three distinct upright metallic tower bases and matching separate right-facing cannon barrels for single-target, splash and slowing towers; distinct cyan, orange and pale-blue accents, same top-down three-quarter view, each element fully separated on a transparent background, no labels or watermark.",
+      "integration": "三种底座、炮口及三种二级底座已接入；二级底座从模型原图去背景生成，资源包和账本位于 generated/stellar-*-upgrade/pack/v1，构建脚本为 tools/build-stellar-upgrade-v1.py。",
+      "status": "generated-and-integrated"
+    },
+    {
+      "id": "stellar-beacon",
+      "role": "基地信标，可用于装饰和固定障碍",
+      "prompt": "A compact upright sci-fi beacon or antenna station with a dark metallic base, short mast and cyan glowing lamp, broad stable base, isolated complete object, recognizable small silhouette, top-down three-quarter view, no letters or watermark",
+      "integration": "从未完成资源包中保留已返回的原图及实际提示词，手工去洋红背景并缩放；应用于原树障碍和部分装饰。补给箱请求未完成，资源包没有完整账本。",
+      "status": "partial-run-integrated"
+    },
+    {
+      "id": "stellar-supply",
+      "role": "基地补给箱，用于固定障碍和装饰",
+      "prompt": "A compact closed futuristic supply crate with dark blue armored panels and orange luminous latch, low wide silhouette distinct from a beacon, isolated complete object, top-down three-quarter view, no letters or watermark",
+      "integration": "使用 generated/stellar-supply/pack/v1 交付图集，资源包和账本经校验；原石块障碍和装饰仅替换视觉，玩法未改变。",
+      "status": "generated-and-integrated"
+    }
+  ]
+}
