@@ -520,6 +520,7 @@
   "fordTrial": {
     "mapId": "double-fords",
     "name": "双渡口试守",
+    "sideRaidVariantRoute": "north",
     "initialCoins": 190,
     "hpMultiplier": 1,
     "enemyModifiers": {

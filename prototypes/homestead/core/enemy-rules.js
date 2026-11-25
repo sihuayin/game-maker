@@ -83,7 +83,10 @@ function advanceDefenseEnemies(state, dt, tileSize) {
     if (!enemy.blockedBy && travelled.some(segment => segmentHitsHome(segment.from, segment.to, goalCenter, goal ? 0 : tileSize, goalRadius))) {
       const contact = resolveGoalContact(state, enemy);
       if (contact) {
-        contacts.push(enemy.route === undefined ? contact : { ...contact, route: enemy.route });
+        contacts.push(enemy.route === undefined ? contact : {
+          ...contact, route: enemy.route,
+          ...(state.routeGate && !enemy.gateControlled ? { fixedRaid: true } : {})
+        });
         if (contact.kind === 'defeat') break;
       }
     }

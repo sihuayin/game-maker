@@ -75,9 +75,11 @@ for(let i=0;i<50&&!texts.includes('喷火＋兵营');i++){
 assert.ok(texts.includes('喷火＋兵营')&&texts.includes('弩炮＋兵营'),'微信触摸可直接打开两座桥的开局选择');
 assert.ok(imagePaths.some(path=>path.endsWith('/ford-signal.png')),'试玩加载独立闸门动画');
 assert.equal(JSON.parse(storage.get('kingdom-defense-progress-v1')).level,4,'试玩入口不覆盖战役进度');
+assert.ok(texts.includes('末波侧袭南桥')&&texts.includes('末波侧袭北桥'),'同一微信包展示两种敌情');
+tapLabel('侧袭换桥');frames.shift()(876);
 texts.length=0;
 tapLabel('喷火＋兵营');frames.shift()(884);
-assert.ok(texts.includes('南桥已布防 · 开波后操作闸门')&&texts.includes('20'),'微信选择南桥会完成起始建造并花费 170 金币');
+assert.ok(texts.includes('南桥已布防 · 开波后操作闸门')&&texts.includes('20')&&texts.includes('双渡口 · 侧袭换桥'),'微信按所选敌情和开局进入战场');
 tapLabel('开始第1波');frames.shift()(900);
 tapLabel('分流闸门');frames.shift()(908);
 assert.ok(texts.includes('8 敌'),'微信画布确认区显示实时改道人数');

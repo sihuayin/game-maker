@@ -515,6 +515,9 @@ for(const bridge of ['south','north']){
  button('start');
  assert.equal(vm.runInContext('game.routeGate.route',world),other,'第一波主力初始走未布防的桥');
  assert.equal(vm.runInContext('kingdomGateView().guided',world),true);
+ drawn.length=0;vm.runInContext('draw()',world);
+ const [currentBridge,targetBridge]=bridge==='north'?['南桥','北桥']:['北桥','南桥'];
+ assert.ok(drawn.includes(`${currentBridge} · 原路`)&&drawn.includes(`${targetBridge} · 引导`),'首波标明主力现在走的桥和引导目标');
  runTrialSteps(32);
  confirmTrialGate();
  assert.equal(vm.runInContext('game.routeGate.route',world),bridge,'首战亲手把主力引到布防桥');
@@ -525,8 +528,11 @@ for(const bridge of ['south','north']){
  button('start');
  assert.equal(vm.runInContext('game.routeGate.route',world),'north','第二波无论哪种开局都先走北桥');
  const waiting=drawTrialGateFeedback();
- assert.ok(waiting.labels.has('等前队过岔口'),'重甲仍在岔口前时提示等待');
- assert.deepEqual(waiting.signals,[],'等待阶段不提示立即拨闸');
+ assert.ok(waiting.labels.has('先预览，再等过线'),'重甲仍在岔口前时提示提前慢速预览');
+ assert.deepEqual(waiting.signals,[],'等待阶段不高亮确认时机');
+ button('gate');
+ assert.ok(drawTrialGateFeedback().labels.has('等两名重甲过线'),'打开预览后提示要等哪一队');
+ button('gate');
  waitForTrialGateWindow();
  const ready=drawTrialGateFeedback();
  assert.deepEqual(ready.signals,['gate'],'完整分流窗口高亮预览入口');
@@ -576,7 +582,7 @@ for(const bridge of ['south','north']){
  const expectedRedirected=bridge==='north'?19:36;
  assert.equal(vm.runInContext('overlay.report.redirected',world),expectedRedirected,'只统计成功改道的可移动主力');
  drawn.length=0;vm.runInContext('draw()',world);
- assert.ok(drawn.includes(`引走 ${expectedRedirected} 敌 · 北桥零漏 · 南桥零漏`),'通关时显示整局改道人数和两桥结果');
+ assert.ok(['第 2 波 · 2 名重甲留北桥','11 名轻兵改派南桥','北桥零漏','南桥零漏'].every(text=>drawn.includes(text)),'通关时突出第二波实战分流和两桥漏怪');
  assert.ok(!drawn.some(label=>label.startsWith('漏怪最多')),'两桥零漏时省去漏怪重点');
  tutorialButton('ford-swap');
  assert.equal(vm.runInContext('game.wave',world),0,'换桥从第 1 波开始');
@@ -585,6 +591,42 @@ for(const bridge of ['south','north']){
  assert.equal(vm.runInContext('game.trialReport.peakLeak',world),null,'换桥清空漏怪最多的波次');
 }
 assert.equal(saved.get('kingdom-defense-progress-v1'),beforeTrial,'通关与换桥均不影响战役进度');
+
+world.rollKingdomLoot=rollLoot;
+for(const [bridge,turn,pads] of [
+ ['north',true,[[2,'mage'],[6,'cannon']]],
+ ['north',false,[[2,'cannon'],[6,'mage']]],
+ ['south',true,[[2,'cannon']]]
+]){
+ vm.runInContext("reset('ford-trial');Math.random=()=>.72",world);
+ tutorialButton('ford-flank');tutorialButton(`ford-${bridge}`);
+ button('start');vm.runInContext('game.loot.killsUntilDrop=0',world);
+ confirmTrialGate();finishCurrentWave();
+ buildTrialBridge(bridge==='north'?'south':'north');
+ button('start');vm.runInContext('game.loot.killsUntilDrop=0',world);
+ waitForTrialGateWindow();confirmTrialGate();finishCurrentWave();
+ assert.equal(vm.runInContext('game.coins',world),200,'换桥版本用常规收益进入末波');
+ for(const [slot,type] of pads)buildTrial(slot,type);
+ if(bridge==='south'){
+  mapTap(...trial.slots[4]);button('upgrade');
+  const close=vm.runInContext('layout().closeSelection',world);
+  tap(close.x+close.w/2,close.y+close.h/2);
+ }
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('北桥 · 主力×17')&&drawn.includes('侧袭×4 · 固定'),'变体开波前区分同桥主力和固定侧袭');
+ button('start');runTrialSteps(42);
+ if(turn)confirmTrialGate();
+ assert.equal(vm.runInContext('game.routeGate.route',world),turn?'south':'north');
+ assert.ok(vm.runInContext("game.enemies.some(enemy=>!enemy.gateControlled&&enemy.route==='north')&&game.queue.some(spawn=>spawn.route==='north')",world),'已入场和待入场的固定侧袭始终走北桥');
+ finishCurrentWave();
+ assert.equal(vm.runInContext('game.lives',world),10,'常规资源下变体的不同打法均可零漏');
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('战令 · 本局未使用'),'结算显示此前获得且保留的道具');
+ tutorialButton(turn?'retry':'ford-swap');
+ assert.ok(vm.runInContext("game.trialVersion==='flank'&&!game.loot.held&&game.wave===0&&!game.trialReport.turns.length",world),'重试和换桥均保留敌情版本，清空道具和拨闸记录');
+}
+vm.runInContext("reset('ford-trial');Math.random=()=>.5",world);
+world.rollKingdomLoot=()=>{};
 
 for(const timing of ['early','late','none']){
  vm.runInContext("reset('ford-trial','south')",world);
@@ -647,7 +689,7 @@ const finalReport=vm.runInContext('overlay.report',world);
 assert.ok(finalReport.leaks.north>firstLeaks.north,'失败结算合计本局多波漏怪');
 assert.equal(finalReport.leaks.south,firstLeaks.south,'下一波仍保留前一波南桥漏怪');
 drawn.length=0;vm.runInContext('draw()',world);
-assert.ok(drawn.includes(`引走 ${finalReport.redirected} 敌 · 北桥漏 ${finalReport.leaks.north} · 南桥漏 ${finalReport.leaks.south}`),'失败结算也会显示完整战报');
+assert.ok(drawn.includes(`北桥漏 ${finalReport.leaks.north}`)&&drawn.includes(`南桥漏 ${finalReport.leaks.south}`),'失败结算也会显示两桥漏怪');
 const lastNorth=finalReport.leaks.north-firstLeaks.north;
 const peakCount=Math.max(firstLeaks.north,firstLeaks.south,lastNorth);
 assert.equal(finalReport.peakLeak.count,peakCount,'比较首波和失守波次中的实际漏怪');
@@ -795,4 +837,30 @@ run("reset(0);game.coins=600;for(let slot=0;slot<game.l.slots.length;slot++)buil
 startLootWave(0,.98,0);
 defeatEnemies(6);
 assert.ok(run("!game.loot.held&&lootAnimations.some(animation=>animation.label==='+8 金币袋')"),'无空地时援军掉落换成金币袋');
+
+run('reset(0);game.wave=game.l.waves-1');
+startLootWave(0,.7);
+run('game.queue=[]');
+defeatEnemies(6);
+run(combatStep);
+drawn.length=0;run('draw()');
+assert.ok(drawn.includes('战令 · 本局未使用'),'末次击杀掉落主动道具后立即显示结算落点');
+assert.ok(run("overlay.type==='win'&&overlay.nextIn===4&&layout().resultLoot.type==='order'"),'结算飞行有真实目标，切关倒计时仍为 4 秒');
+tutorialButton('next');
+assert.ok(run('!game.loot.held&&!layout().resultLoot&&!lootAnimations.length'),'进入下一关清除本关掉落和结算反馈');
+
+run("reset('ford-trial','north','flank');game.wave=2;game.lives=2;game.towers=[];game.barracks=[]");
+button('start');
+run(`game.queue=[];for(const route of [undefined,'north']){
+ const enemy=spawnDefenseEnemy(game,content.enemies.raider,route);
+ const path=game.l.paths.north;
+ enemy.d=path.slice(1,-1).reduce((total,[x,y],i)=>total+Math.hypot(x-path[i][0],y-path[i][1]),0)+game.levelConfig.goalContact.x-path.at(-2)[0]-game.levelConfig.goalContact.radius-1;
+}`);
+run(combatStep);
+drawn.length=0;run('draw()');
+assert.ok(drawn.includes('城堡失守')&&drawn.includes('漏怪最多 · 第 3 波北桥漏 2')&&drawn.includes('其中固定侧袭 1 名'),'失守按实际接敌区分同桥主力与固定侧袭，包含最后一次接敌');
+tutorialButton('ford-versions');
+assert.ok(run("overlay.type==='ford-opening'&&overlay.version==='flank'"),'结算可单独回到敌情选择');
+tutorialButton('ford-base');tutorialButton('ford-south');
+assert.ok(run("game.levelConfig.waves[2].spawns.filter(spawn=>spawn.route==='south').length===4"),'从结算切回基础试守可恢复南桥侧袭');
 console.log('击杀掉落通过随机触发、自动到账、攻速、临时援军、满槽替换和触控回归');

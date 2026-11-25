@@ -73,10 +73,12 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
  assert.ok(modal.overlayButtons.every(button=>button.x>=left&&button.x+button.w<=width-right&&button.y>=0&&button.y+button.h<=height-bottom),'五关选关卡片位于设备安全区');
  assert.ok(modal.overlayButtons.every((button,index)=>!overlaps(button,capsuleBox)&&modal.overlayButtons.slice(index+1).every(other=>!overlaps(button,other))),'选关、返回、微信胶囊互不遮挡');
  const report={redirected:28,leaks:{north:0,south:2},peakLeak:{wave:3,route:'south',count:2}};
- for(const overlay of [nextLevel,{type:'ford-opening'},{type:'win',trial:true,otherBridge:'north',report},{type:'lose',otherBridge:'south',report}]){
-  const {overlayButtons}=world.kingdomHudLayout(width,height,{...view,overlay});
-  assert.equal(overlayButtons.length,3,'试守开局、试守结算与转场各有三项操作');
+ const unusedLoot={type:'order',label:'战令',glyph:'rally',color:'#c8ecb6'};
+ for(const overlay of [{...nextLevel,unusedLoot},{type:'ford-opening'},{type:'win',trial:true,otherBridge:'north',report,unusedLoot},{type:'lose',otherBridge:'south',report}]){
+  const {overlayButtons,resultLoot}=world.kingdomHudLayout(width,height,{...view,overlay});
+  assert.equal(overlayButtons.length,overlay.type==='ford-opening'?5:overlay.report?4:3,'开局提供版本选择，试守结算可切换敌情');
   assert.ok(overlayButtons.every((button,index)=>button.w>=44&&button.h>=44&&button.x>=left&&button.x+button.w<=width-right&&button.y>=top&&button.y+button.h<=height-bottom&&!overlaps(button,capsuleBox)&&overlayButtons.slice(index+1).every(other=>!overlaps(button,other))),'试玩与转场按钮适配横屏安全区');
+  if(overlay.unusedLoot)assert.ok(resultLoot&&overlayButtons.every(button=>!overlaps(button,resultLoot)),'结算道具落点避开结算按钮');
  }
  const rally=world.kingdomHudLayout(width,height,{...view,settingRally:true,items:[]});
  const cancel=rally.buttons.find(button=>button.id==='rally');
@@ -152,6 +154,34 @@ for(const [type,label,glyph] of [['gold','+12 金币袋','coin'],['order','战�
 }
 world.drawKingdomLootPose=renderPose;
 world.drawKingdomLootArrival=renderArrival;
+
+const order={type:'order',label:'战令',glyph:'rally',color:'#c8ecb6',ready:true};
+const resultReport={redirected:0,leaks:{north:0,south:0},turns:[]};
+const result={type:'win',trial:true,otherBridge:'north',report:resultReport,unusedLoot:order};
+const resultState={...state,done:true,phase:'done',wave:3};
+world.drawKingdomHud(ctx,667,375,{state:resultState,overlay:result},images);
+assert.ok(labels.includes('本局主力沿原路线'),'整局未拨闸的守住战报显示原路');
+resultReport.turns.push({wave:3,from:'north',to:'south',count:17,retained:{},redirected:{goblin:12,raider:4,brute:1}});
+const resultLayout=world.drawKingdomHud(ctx,667,375,{state:resultState,overlay:result},images);
+assert.ok(labels.includes('第 3 波 · 17 名主力改派南桥'),'整队改道按实际波次和人数回顾');
+let receiptTarget;
+world.drawKingdomLootArrival=(_ctx,_effect,target)=>{receiptTarget=target;};
+world.drawKingdomLootMotion(ctx,667,375,resultLayout,[{...order,x:300,y:330,elapsed:1.13}],{x:0,y:0},.7);
+assert.ok(receiptTarget&&receiptTarget.x>=resultLayout.resultLoot.x&&receiptTarget.x+receiptTarget.w<=resultLayout.resultLoot.x+resultLayout.resultLoot.w,'末杀奖励飞入结算的道具图标');
+world.drawKingdomLootArrival=renderArrival;
+
+const stacked=world.kingdomHudLayout(480,270,{
+ state,loot:order,insets:{left:44,right:44,bottom:18},gate:{preview:true,available:true,anchor:{x:200,y:133}}
+});
+assert.ok(stacked.loot.y<stacked.buttons.find(button=>button.id==='gate-confirm').y,'超短屏覆盖堆叠道具布局');
+let regions=[];
+const masks=[];
+const lootContext=new Proxy({beginPath(){regions=[];},rect(...rect){regions.push(rect);},clip(){masks.push(regions);}},
+ {get:(target,key)=>target[key]??(()=>{}),set:(target,key,value)=>(target[key]=value,true)});
+world.drawKingdomLootMotion(lootContext,480,270,stacked,[{...order,x:300,y:330,elapsed:1.45}],{x:0,y:0},.7);
+for(const control of [stacked.gateMarker,...stacked.buttons.filter(button=>['gate','gate-confirm'].includes(button.id))]){
+ assert.ok(control&&masks.some(mask=>mask.every(([x,y,w,h])=>!overlaps(control,{x,y,w,h}))), '动效裁剪保护战场闸门、取消和确认触摸区');
+}
 world.drawKingdomHud(ctx,390,844,{state,levelIndex:0,levelCount:5,hint:'选择防御建筑',items:[{id:'build:archer',label:'箭塔',price:60}],anchor:{x:195,y:400},overlay:nextLevel},images);
 for(const id of Object.keys(images))assert.ok(calls.some(([asset,args])=>asset===id&&args.length===8),`${id} 通过九宫格绘制`);
 for(const label of ['绿谷边境','选择防御建筑','箭塔','守卫成功','立即进入','4 秒后进入 · 暮影山道'])assert.ok(labels.includes(label),`${label} 在画布内绘制`);

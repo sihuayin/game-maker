@@ -1,6 +1,8 @@
 // All controls are drawn and hit-tested in the battlefield canvas.
 const KINGDOM_ROUTES={main:{label:'主路',color:'#f5d493'},north:{label:'北路',color:'#a7def0'},south:{label:'南路',color:'#ffc282'}};
 const FORD_BRIDGES={north:'北桥',south:'南桥'};
+const FORD_OPENING_TIPS={north:'弩炮守直道，先看重甲',south:'喷火接密集敌群，先看来路'};
+const FORD_REPORT_ENEMIES={brute:'重甲',goblin:'轻兵',raider:'袭兵'};
 
 function kingdomLandscape(width,height){return width>=440&&width>=height;}
 
@@ -132,7 +134,7 @@ function kingdomHudLayout(width,height,view){
    items.forEach((item,i)=>options.push({...item,x:cx+slots[i][0]-size/2,y:cy+slots[i][1]-size/2,w:size,h:size}));
   }
  }
- let overlayButtons=[],scoutPanel=null,levelPanel=null,dialog=null;
+ let overlayButtons=[],scoutPanel=null,levelPanel=null,dialog=null,resultLoot=null;
  if(view.overlay?.type==='levels'){
   const columns=landscape||width>=560?2:1,rows=Math.ceil((view.overlay.levels.length+(view.trial?1:0))/columns);
   const short=landscape&&bottom-top<292;
@@ -156,26 +158,30 @@ function kingdomHudLayout(width,height,view){
   overlayButtons=view.overlay.routes.map((route,i)=>({id:`scout-route:${route.id}`,x:x+24+i%columns*(cardWidth+10),y:y+57+summaryHeight+Math.floor(i/columns)*87,w:cardWidth,h:80}));
   overlayButtons.push({id:'scout-back',x:centerX-72,y:y+h-63,w:144,h:44});
  }else if(view.overlay?.type==='ford-opening'){
-  const w=Math.min(414,span),h=222,x=centerX-w/2,y=centerY-h/2;
+  const w=Math.min(414,span),h=238,x=centerX-w/2,y=centerY-h/2;
   dialog={x,y,w,h};
   const cardW=(w-57)/2;
   overlayButtons=[
-   {id:'ford-north',x:x+24,y:y+93,w:cardW,h:64,bridge:'north'},
-   {id:'ford-south',x:x+33+cardW,y:y+93,w:cardW,h:64,bridge:'south'},
-   {id:'levels',x:centerX-56,y:y+161,w:112,h:44}
+   {id:'ford-base',x:x+24,y:y+62,w:cardW,h:44,version:'base'},
+   {id:'ford-flank',x:x+33+cardW,y:y+62,w:cardW,h:44,version:'flank'},
+   {id:'ford-north',x:x+24,y:y+116,w:cardW,h:60,bridge:'north'},
+   {id:'ford-south',x:x+33+cardW,y:y+116,w:cardW,h:60,bridge:'south'},
+   {id:'levels',x:centerX-56,y:y+182,w:112,h:44}
   ];
  }else if(view.overlay && view.overlay.type!=='loading'){
   const report=view.overlay.report;
-  const w=Math.min(landscape?414:350,span),h=report?.peakLeak?236:report||view.overlay.nextName?218:194,x=centerX-w/2,y=centerY-h/2;
+  const unused=view.overlay.unusedLoot;
+  const w=Math.min(landscape?414:350,span),h=report||unused?242:view.overlay.nextName?218:194,x=centerX-w/2,y=centerY-h/2;
   dialog={x,y,w,h};
+  if(unused)resultLoot={x:centerX-75,y:y+(report?143:138),w:150,h:23,type:unused.type};
   const type=view.overlay.type;
   const ids=type==='error'?(view.state?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip',...(view.trial&&view.overlay.step===0?['tutorial-trial']:[]),'tutorial-next']
-   :view.overlay.otherBridge?['levels','retry','ford-swap']
+   :view.overlay.otherBridge?['levels','retry','ford-versions','ford-swap']
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels']):type==='pause'?['wave-mode','resume']:['retry'];
   const buttonWidth=ids.length===1?172:(w-54-(ids.length-1)*10)/ids.length;
   const start=centerX-(buttonWidth*ids.length+(ids.length-1)*10)/2;
-  overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+10),y:y+h-73,w:buttonWidth,h:48,primary:index===ids.length-1}));
+  overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+10),y:y+h-(report||unused?60:73),w:buttonWidth,h:report||unused?44:48,primary:index===ids.length-1}));
  }
  const status={x:left,y:top+3,w:statusWidth,h:36};
  const hintLeft=hintX+(rallyCancel?rallyCancel.w+8:0),hintY=bottom-41;
@@ -191,7 +197,25 @@ function kingdomHudLayout(width,height,view){
   const marker={id:'gate',x:x-tap/2,y:y-tap/2,w:tap,h:tap};
   if(marker.x>=left&&marker.x+tap<=right&&marker.y>=top&&marker.y+tap<=bottom&&!chrome.some(rect=>kingdomRectOverlap(rect,marker)>0))gateMarker=marker;
  }
- return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,gateMarker,loot};
+ return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,gateMarker,loot,resultLoot};
+}
+
+function fordReportHighlight(report,won){
+ const {turns=[],peakLeak}=report;
+ if(!won&&peakLeak){
+  const {wave,route,count,raids}=peakLeak;
+  return [`漏怪最多 · 第 ${wave} 波${FORD_BRIDGES[route]}漏 ${count}`,raids?`其中固定侧袭 ${raids} 名`:null];
+ }
+ const divided=turn=>Object.keys(turn.retained).length>0;
+ const turn=turns.find(turn=>turn.wave===2&&divided(turn))??turns.filter(divided).at(-1)??turns.at(-1);
+ if(!turn)return ['本局主力沿原路线'];
+ const units=(group,total)=>{
+  const types=Object.keys(group);
+  return types.length===1?`${group[types[0]]} 名${FORD_REPORT_ENEMIES[types[0]]??'主力'}`:`${total} 名主力`;
+ };
+ const move=`${units(turn.redirected,turn.count)}改派${FORD_BRIDGES[turn.to]}`;
+ const kept=Object.values(turn.retained).reduce((sum,count)=>sum+count,0);
+ return kept?[`第 ${turn.wave} 波 · ${units(turn.retained,kept)}留${FORD_BRIDGES[turn.from]}`,move]:[`第 ${turn.wave} 波 · ${move}`];
 }
 
 function kingdomStatusCell(status,index){
@@ -329,7 +353,7 @@ function drawKingdomHud(ctx,width,height,view,images){
   }
   const gate=b.id==='gate'||b.id==='gate-confirm'?view.gate:null;
   const disabled=!state||(b.id==='start'&&(state.phase!=='build'||state.done||state.paused))||(b.id==='pause'&&state.done)||(gate&&!gate.available&&!gate.preparing);
-  const signal=!disabled&&gate?.timing==='ready'&&(b.id==='gate-confirm'||!gate.preview);
+  const signal=!disabled&&(gate?.timing==='ready'&&(b.id==='gate-confirm'||!gate.preview)||gate?.guided&&(gate.preview?b.id==='gate-confirm':b.id==='gate'));
   chrome(b.id==='start'||b.id==='scout'||b.route?'plaque':'button',b,disabled,(!disabled&&(b.id==='start'||b.id==='gate-confirm'||gate?.available&&!gate.preview))||!!b.route?.active,signal);
   const color=disabled?KINGDOM_UI.muted:KINGDOM_UI.cream,cx=b.x+b.w/2,cy=b.y+b.h/2;
   if(b.id==='pause'||b.id==='sound')drawKingdomGlyph(ctx,b.id==='pause'?(state?.paused?'play':'pause'):(view.muted?'mute':'sound'),cx,cy,20,color);
@@ -346,14 +370,14 @@ function drawKingdomHud(ctx,width,height,view,images){
    text(ctx,`已改走${FORD_BRIDGES[gate.result.route]}`,cx+7,cy-10,15,KINGDOM_UI.cream,'center',b.w-28);
    text(ctx,`${gate.result.count} 敌改道`,cx,cy+11,17,KINGDOM_UI.signal,'center',b.w-12);
   }
-  else if(signal&&gate){
+  else if(signal&&gate?.timing==='ready'){
    text(ctx,'后队可改',cx,cy-9,17,KINGDOM_UI.signal);
    text(ctx,'点按预览',cx,cy+12,12,KINGDOM_UI.cream);
   }
   else if(gate){
    const destination=FORD_BRIDGES[gate.next],current=FORD_BRIDGES[gate.route];
    const label=gate.preview?(gate.preparing?`预览${destination}`:'取消预览'):'分流闸门';
-   const timing={wait:'等前队过岔口',ready:'后队可改',late:'后队已有敌过线'}[gate.timing];
+   const timing={wait:gate.preview?'等两名重甲过线':'先预览，再等过线',ready:'后队可改',late:'后队已有敌过线'}[gate.timing];
    const status=timing??(gate.preview?(gate.preparing?'开波后可确认':'慢速预览 · 0.5×')
     :gate.trialStage===1?`开波后引向${destination}`
     :gate.trialStage===2?'重甲先 · 轻兵后'
@@ -466,7 +490,7 @@ function drawKingdomHud(ctx,width,height,view,images){
   }else if(view.overlay.type==='levels'){
    drawKingdomLevels(ctx,images,layout,view.levelIndex,view.pressed);
   }else if(view.overlay.type==='ford-opening'){
-   drawKingdomFordOpening(ctx,images,layout,view.pressed);
+   drawKingdomFordOpening(ctx,images,layout,view.pressed,view.overlay);
   }else{
    drawKingdomDialog(ctx,images,layout.dialog);
    const {x,y,w}=layout.dialog,detail=view.overlay;
@@ -493,30 +517,38 @@ function drawKingdomHud(ctx,width,height,view,images){
      break;
     default: title='城堡失守';message=detail.report?`守到第 ${state.wave} 波`:detail.message?`本波 · ${detail.message}`:'调整防线，再试一次';
    }
-   drawKingdomHeading(ctx,title,x+w/2,y+44,w-48);
-   text(ctx,message,x+w/2,y+81,14,KINGDOM_UI.ink,'center',w-52);
-   if(progress)text(ctx,progress,x+w/2,y+103,11,KINGDOM_UI.ink);
+   const report=detail.report;
+   drawKingdomHeading(ctx,title,x+w/2,y+(report?34:44),w-48);
+   text(ctx,message,x+w/2,y+(report?60:81),14,KINGDOM_UI.ink,'center',w-52);
+   if(progress)text(ctx,progress,x+w/2,y+(report?78:103),11,KINGDOM_UI.ink);
    if(detail.nextName){
     const next=Number.isFinite(detail.nextIn)?`${Math.ceil(detail.nextIn)} 秒后进入`:'下一关';
     text(ctx,`${next} · ${detail.nextName}`,x+w/2,y+125,14,KINGDOM_UI.ink,'center',w-48);
    }
-   if(detail.report){
-    const {redirected,leaks,peakLeak}=detail.report;
+   if(report){
+    const {leaks}=report;
     const bridgeResult=id=>`${FORD_BRIDGES[id]}${leaks[id]?`漏 ${leaks[id]}`:'零漏'}`;
-    if(peakLeak){
-     const {wave,route,count}=peakLeak;
-     const lineY=y+(progress?123:113),lineWidth=Math.min(w-52,230);
-     ctx.fillStyle='#a0633824';ctx.beginPath();
-     ctx.roundRect(x+(w-lineWidth)/2,lineY-10,lineWidth,20,5);ctx.fill();
-     text(ctx,`漏怪最多 · 第 ${wave} 波${FORD_BRIDGES[route]}漏 ${count}`,x+w/2,lineY,14,KINGDOM_UI.ink,'center',lineWidth-12);
+    const [lead,follow]=fordReportHighlight(report,detail.type==='win');
+    text(ctx,lead,x+w/2,y+94,14,KINGDOM_UI.ink,'center',w-48);
+    if(follow)text(ctx,follow,x+w/2,y+109,13,KINGDOM_UI.ink,'center',w-48);
+    for(const [i,route] of ['north','south'].entries()){
+     const dx=x+w/2+(i?56:-56),cy=y+(follow?131:126);
+     drawKingdomBattlePanel(ctx,dx-52,cy-11,104,22);
+     text(ctx,bridgeResult(route),dx,cy,13,KINGDOM_ROUTES[route].color,'center',96);
     }
-    text(ctx,`引走 ${redirected} 敌 · ${bridgeResult('north')} · ${bridgeResult('south')}`,x+w/2,y+(peakLeak?143:123),13,KINGDOM_UI.ink,'center',w-48);
+    text(ctx,FORD_OPENING_TIPS[detail.otherBridge]??'',x+w/2,y+(layout.resultLoot?174:160),12,KINGDOM_UI.ink,'center',w-44);
+   }
+   if(layout.resultLoot){
+    const {x,y,w,h}=layout.resultLoot,{label,glyph,color}=detail.unusedLoot;
+    drawKingdomBattlePanel(ctx,x,y,w,h);
+    drawKingdomGlyph(ctx,glyph,x+15,y+h/2,15,color);
+    text(ctx,`${label} · 本局未使用`,x+w/2+8,y+h/2,12,KINGDOM_UI.cream,'center',w-32);
    }
    const actions={'confirm-cancel':'取消','confirm-accept':detail.action?.type==='remove'?'确认拆除':'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-trial':'试守双渡口','tutorial-next':detail.step>=3?'开始守卫':'下一步',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
     'load-cancel':'返回当前关','load-retry':'重新加载',next:'立即进入',levels:'返回选关',
-    retry:detail.otherBridge?'同桥重试':'重新挑战','ford-swap':detail.otherBridge?`改守${FORD_BRIDGES[detail.otherBridge]}`:'',
+    retry:detail.otherBridge?'同桥重试':'重新挑战','ford-swap':detail.otherBridge?`改守${FORD_BRIDGES[detail.otherBridge]}`:'','ford-versions':'试守选择',
     resume:'继续战斗'};
    for(const b of layout.overlayButtons){
     drawKingdomBattlePanel(ctx,b.x,b.y,b.w,b.h,false,b.primary,view.pressed===b.id,b.id==='confirm-accept'&&detail.action?.type==='remove');
@@ -527,14 +559,19 @@ function drawKingdomHud(ctx,width,height,view,images){
  ctx.restore();return layout;
 }
 
-function drawKingdomFordOpening(ctx,images,{dialog,overlayButtons},pressed){
+function drawKingdomFordOpening(ctx,images,{dialog,overlayButtons},pressed,{version,raidRoutes}){
  const {x,y,w}=dialog,cx=x+w/2;
  drawKingdomDialog(ctx,images,dialog);
- drawKingdomHeading(ctx,'双渡口试守',cx,y+45,w-48);
- drawKingdomText(ctx,'选一座桥布防，开战后引敌入阵',cx,y+72,14,KINGDOM_UI.ink,'center',w-48);
+ drawKingdomHeading(ctx,'双渡口试守',cx,y+36,w-48);
  for(const button of overlayButtons){
-  const {id,bridge,x,y,w,h}=button;
-  drawKingdomBattlePanel(ctx,x,y,w,h,false,false,pressed===id);
+  const {id,bridge,version:option,x,y,w,h}=button;
+  drawKingdomBattlePanel(ctx,x,y,w,h,false,!!option&&option===(version??'base'),pressed===id);
+  if(option){
+   drawKingdomText(ctx,option==='base'?'基础试守':'侧袭换桥',x+w/2,y+14,14);
+   const raidBridge=FORD_BRIDGES[raidRoutes?.[option]];
+   if(raidBridge)drawKingdomText(ctx,`末波侧袭${raidBridge}`,x+w/2,y+31,11,KINGDOM_UI.cream,'center',w-12);
+   continue;
+  }
   if(!bridge){drawKingdomText(ctx,'返回选关',x+w/2,y+h/2,13);continue;}
   const north=bridge==='north',color=KINGDOM_ROUTES[bridge].color;
   const image=images[north?'ballista-tower':'flame-tower'];

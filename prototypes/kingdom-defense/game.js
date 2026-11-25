@@ -5,6 +5,7 @@ let hint='点击空地建塔 · 拖动战场',overlay={type:'loading',message:'�
 let waveLeaks={};
 let campaignProgress;
 let gatePreview=false,gateAnimation=0,gatePulse=0,gateResult=null,repairSlots=[];
+let fordCrossings;
 let lastWaveReward=null,autoStartWaves;
 let lootAnimations=[];
 const groundPatterns=new WeakMap();
@@ -104,6 +105,10 @@ function reportEvent(event){
   for(const barracks of game.barracks)for(const soldier of barracks.soldiers){soldier.attackTime=Math.max(0,(soldier.attackTime||0)-event.dt);soldier.hurtTime=Math.max(0,(soldier.hurtTime||0)-event.dt);}
   return;
  }
+ if(event.kind==='step-end'&&fordCrossings){
+  for(const enemy of game.enemies)recordFordCrossing(enemy);
+  return;
+ }
  if(event.kind==='fired'){
   const {tower,shot}=event;
   tower.attackTime=shot.attack==='cone'?.4:.3;
@@ -138,7 +143,10 @@ function reportEvent(event){
   if(game.trialReport&&route in game.trialReport.leaks){
    const report=game.trialReport,count=waveLeaks[route];
    report.leaks[route]++;
-   if(count>(report.peakLeak?.count??0))report.peakLeak={wave:game.wave,route,count};
+   if(event.contact.fixedRaid)report.waveRaidLeaks[route]++;
+   if(count>(report.peakLeak?.count??0)){
+    report.peakLeak={wave:game.wave,route,count,raids:report.waveRaidLeaks[route]};
+   }
   }
   game.homeHurt=.36;
   const goal=game.levelConfig.goalContact??{x:930,y:game.l.path.at(-1)[1]};
@@ -148,6 +156,11 @@ function reportEvent(event){
  else if(event.kind==='wave-started'){
   game.loot.killsUntilDrop=6+Math.floor(Math.random()*4);
   scoutedRoute=null;waveLeaks={};gateAnimation=0;gatePulse=0;gateResult=null;repairSlots=[];lastWaveReward=null;
+  if(game.trialReport)game.trialReport.waveRaidLeaks={north:0,south:0};
+  const wave=game.levelConfig.waves[game.wave-1];
+  fordCrossings=game.trialBridge&&wave.timing
+   ?{seen:new WeakSet(),counts:{},frontCount:game.queue.filter(spawn=>spawn.route===undefined&&spawn.id===wave.timing.front).length}
+   :null;
   hint=game.trialBridge?fordTrialBattleHint():game.routeGate?'敌人过岔口前，可以改道一次':'点击防御塔升级';
   sound('wave');
  }
@@ -171,12 +184,13 @@ function reportEvent(event){
   }else if(game.trialBridge){
    overlay={type:'lose',otherBridge:oppositeFordBridge(game.trialBridge),report:game.trialReport};
   }else overlay={type:'lose',message:kingdomWaveLeaks()};
+  if(game.loot.held)overlay.unusedLoot={type:game.loot.held,...KINGDOM_LOOT[game.loot.held]};
   selected=null;settingRally=false;
  }
 }
 function fordTrialBattleHint(){
  if(game.wave===1)return `点闸门 · 把主力引向${FORD_BRIDGES[game.trialBridge]}`;
- return game.wave===2?'重甲走北桥 · 轻兵引向南桥':'红旗为固定侧袭 · 主力可改道';
+ return game.wave===2?'先预览，再等过线':'红旗为固定侧袭 · 主力可改道';
 }
 function kingdomWaveLeaks(){
  return Object.keys(KINGDOM_ROUTES).filter(route=>waveLeaks[route]).map(route=>`${KINGDOM_ROUTES[route].label}漏${waveLeaks[route]}`).join(' · ');
@@ -254,6 +268,7 @@ function deployKingdomReinforcement(slot){
 }
 
 function rememberEnemyDeath(enemy,reward){
+ recordFordCrossing(enemy);
  const path=enemy.route===undefined?game.l.path:game.l.paths[enemy.route],point=positionAlongPath(path,enemy.d);
  if(!point)return;
  const {x,y}=point;
@@ -464,14 +479,19 @@ function loadImage(name){
  return imageLoads.get(name);
 }
 
-function kingdomLevelConfig(index,trialBridge='south'){
+function kingdomLevelConfig(index,trialBridge='south',trialVersion='base'){
  if(index!==FORD_TRIAL)return content.levels[index];
  const trial=content.fordTrial;
- const [firstWave,...laterWaves]=trial.waves;
- const waves=trialBridge==='north'
-  ?[{...firstWave,gateRoute:oppositeFordBridge(firstWave.gateRoute)},...laterWaves]
-  :trial.waves;
- return {...content.levels.find(level=>level.id===trial.mapId),...trial,waves};
+ const sideRaidVariantRoute=trial.sideRaidVariantRoute??'north';
+ const waves=trial.waves.map((wave,index)=>{
+  if(index===0&&trialBridge==='north')return {...wave,gateRoute:oppositeFordBridge(wave.gateRoute)};
+  if(index===trial.waves.length-1&&trialVersion==='flank'){
+   return {...wave,spawns:wave.spawns.map(spawn=>spawn.route?{...spawn,route:sideRaidVariantRoute}:spawn)};
+  }
+  return wave;
+ });
+ const name=trialVersion==='flank'?'双渡口 · 侧袭换桥':trial.name;
+ return {...content.levels.find(level=>level.id===trial.mapId),...trial,waves,name,sideRaidVariantRoute};
 }
 
 function openKingdomLevel(index,{tutorial=false,shared=[],back=null}={}){
@@ -503,8 +523,8 @@ async function startKingdomGame(){
   overlay={type:'error',message:'无法读取游戏配置',retry:startKingdomGame};
  }
 }
-function reset(index,trialBridge){
- const level=kingdomLevelConfig(index,trialBridge);
+function reset(index,trialBridge,trialVersion='base'){
+ const level=kingdomLevelConfig(index,trialBridge,trialVersion);
  const config={...level,countdown:{...level.countdown,enabled:kingdomAutoStart()&&level.countdown?.enabled}};
  const map={path:config.path,paths:config.paths,slots:config.slots,cells:[],obstacles:[],waves:config.waves.length};
  game=createDefenseState(index,map,config);
@@ -516,6 +536,7 @@ function reset(index,trialBridge){
  camera.bottom=Math.max(goalY+28,...rows)+12;
  effects=[];lootAnimations=[];selected=null;settingRally=false;scoutedRoute=null;buildPreview=null;waveLeaks={};lastWaveReward=null;
  gatePreview=false;gateAnimation=0;gatePulse=0;gateResult=null;repairSlots=[];overlay=null;
+ fordCrossings=null;
  clearKingdomPointer();
  if(config.routeGate)camera.fit=true;
  hint=index===2?'弩炮塔已解锁 · 用直道贯穿重甲':index===3?'喷火塔已解锁 · 闸门每波可改道一次'
@@ -524,9 +545,14 @@ function reset(index,trialBridge){
  const [x,y]=config.cameraStart??[500,275];
  centerKingdomCamera(x,y);
  if(index===FORD_TRIAL){
-  if(!trialBridge){overlay={type:'ford-opening'};return;}
+  game.trialVersion=trialVersion;
+  if(!trialBridge){
+   const baseRaid=content.fordTrial.waves.at(-1).spawns.find(spawn=>spawn.route)?.route;
+   overlay={type:'ford-opening',version:trialVersion,raidRoutes:{base:baseRaid,flank:config.sideRaidVariantRoute}};
+   return;
+  }
   game.trialBridge=trialBridge;
-  game.trialReport={redirected:0,leaks:{north:0,south:0},peakLeak:null};
+  game.trialReport={redirected:0,leaks:{north:0,south:0},peakLeak:null,turns:[],waveRaidLeaks:{north:0,south:0}};
   for(const {slot,type} of config.openings[trialBridge]){
    if(type==='barracks')buildBarracks(game,slot,content.barracks);
    else buildTower(game,slot,type,content.towers);
@@ -768,13 +794,29 @@ function drawKingdomRouteFlags(paths,focus){
  }
 }
 
+function recordFordCrossing(enemy){
+ if(!fordCrossings||!enemy.gateControlled||enemy.d<game.routeGate.forkDistance||fordCrossings.seen.has(enemy))return;
+ fordCrossings.seen.add(enemy);
+ const type=enemy.a.sprite;
+ fordCrossings.counts[type]=(fordCrossings.counts[type]??0)+1;
+}
+
 function fordTimingStatus(wave,available){
- if(!wave.timing||!available)return null;
+ if(!wave.timing||!available||!fordCrossings)return null;
  const {front,rear}=wave.timing;
- if(game.queue.some(unit=>unit.id===front)||
-    game.enemies.some(unit=>unit.a.sprite===front&&enemyBeforeDefenseFork(unit,game.routeGate)))return 'wait';
- if(game.enemies.some(unit=>unit.gateControlled&&!unit.remove&&unit.a.sprite===rear&&!enemyBeforeDefenseFork(unit,game.routeGate)))return 'late';
- return 'ready';
+ if(fordCrossings.counts[rear])return 'late';
+ return fordCrossings.counts[front]===fordCrossings.frontCount?'ready':'wait';
+}
+
+function fordTurnSnapshot(view){
+ const retained={},redirected={};
+ const count=(group,type)=>{group[type]=(group[type]??0)+1;};
+ for(const spawn of game.queue)if(spawn.route===undefined)count(redirected,content.enemies[spawn.id].sprite);
+ for(const enemy of game.enemies){
+  if(!enemy.gateControlled||enemy.remove)continue;
+  count(enemyBeforeDefenseFork(enemy,game.routeGate)?redirected:retained,enemy.a.sprite);
+ }
+ return {wave:game.wave,from:view.route,to:view.next,retained,redirected,count:view.movable};
 }
 
 function kingdomGateView(){
@@ -821,14 +863,15 @@ function drawKingdomFordRoutes(view){
  const paths=game.l.paths;
  for(const [x,y] of Object.values(bridges))sprite('ford-bridge',x,y+43,136,82);
  if(!view)return;
- const routeId=view.preview?view.next:scoutedRoute??view.route;
- const highlight=view.preview||view.preparing||gatePulse>0;
+ const guidance=view.guided&&!view.preview;
+ const routeId=view.preview||guidance?view.next:scoutedRoute??view.route;
+ const highlight=view.preview||view.preparing||guidance||gatePulse>0;
  ctx.save();
  for(const [id,path] of Object.entries(paths)){
   const raid=view.fixed[id],active=id===routeId,locked=view.preview&&view.locked[id];
   if(!raid&&!active&&!locked)continue;
   const color=active?KINGDOM_ROUTES[id].color:locked?FORD_LOCK_COLOR:FORD_RAID_COLOR;
-  if(view.preview||view.preparing){
+  if(view.preview||view.preparing||guidance){
    traceKingdomRoad(ctx,path.slice(forkIndex,mergeIndex+1));
    ctx.setLineDash(active&&view.preview?[]:[9,11]);
    ctx.strokeStyle='#473a27';ctx.lineWidth=active&&view.preview?9:6;ctx.stroke();
@@ -878,17 +921,19 @@ function drawFordForkLine(focus){
 
 function drawKingdomFordSigns(view,focus){
  if(!view)return;
- const routeId=view.preview?view.next:scoutedRoute??view.route;
+ const guidance=view.guided&&!view.preview;
+ const routeId=view.preview||guidance?view.next:scoutedRoute??view.route;
  const {bridges}=game.levelConfig.routeGate;
  for(const id of game.routeGate.routes){
   const [x,y]=bridges[id];
   const bridge=FORD_BRIDGES[id],raid=view.fixed[id];
-  if(!view.preparing&&!view.preview&&id!==view.route&&!raid)continue;
+  if(!view.preparing&&!view.preview&&!guidance&&view.trialStage!==3&&id!==view.route&&!raid)continue;
   const active=id===routeId,livePreview=view.preview&&!view.preparing;
   const sharedBridge=active&&raid&&(view.preview||id===view.route);
   const label=livePreview?(active?`${bridge} · 改道 ${view.movable}`:`${bridge} · 锁定 ${view.locked[id]}`)
    :active&&view.preview?`${bridge} · 主力×${view.movable}`
    :id===view.route&&view.preparing?`${bridge} · 主力×${view.movable}`
+   :guidance?`${bridge} · ${active?'引导':'原路'}`
    :sharedBridge?`${bridge} · 主力`:raid?`${bridge} · 侧袭×${raid}`:bridge;
   const icon=livePreview?(active?'turn':'lock'):null,extraRaid=raid&&(sharedBridge||livePreview);
   const size=Math.min(33,Math.max(18,13/camera.scale)),w=label.length*size*.82+24+(icon?size:0),h=size+9;
@@ -1042,7 +1087,7 @@ function drawBattlefield(bounds,elapsed,hud,gate){
   sprite(item.asset,item.x,bottom,w,h);
  }
  if(game.routeGate){
-  if(gate?.preview&&!gate.preparing)drawFordForkLine(focus);
+  if(gate&&!gate.preparing&&(gate.preview||(game.trialBridge&&gate.available&&gate.timing)))drawFordForkLine(focus);
   drawKingdomFordSigns(gate,focus);drawKingdomFordSignal(gate);
  }
  else drawKingdomRouteFlags(level.paths,focus);
@@ -1364,11 +1409,15 @@ function performHud(id){
   return;
  }
  if(!game)return;
- if(overlay?.type==='ford-opening'&&(id==='ford-north'||id==='ford-south')){
-  reset(FORD_TRIAL,id.slice(5));return;
+ if(overlay?.type==='ford-opening'){
+  if(id==='ford-base'||id==='ford-flank'){overlay.version=id.slice(5);return;}
+  if(id==='ford-north'||id==='ford-south'){reset(FORD_TRIAL,id.slice(5),overlay.version);return;}
  }
  if(id==='ford-swap'&&overlay?.otherBridge){
-  reset(FORD_TRIAL,overlay.otherBridge);return;
+  reset(FORD_TRIAL,overlay.otherBridge,game.trialVersion);return;
+ }
+ if(id==='ford-versions'&&overlay?.otherBridge){
+  reset(FORD_TRIAL,undefined,game.trialVersion);return;
  }
  if(id==='levels'){
   const {unlocked,cleared,bestLives}=kingdomProgress();
@@ -1431,10 +1480,12 @@ function performHud(id){
  if(id==='loot'){useKingdomLoot();return;}
  if(id==='gate-confirm'){
   const view=kingdomGateView();
-  if(!view?.available||!view.preview||!switchDefenseRouteGate(game))return;
+  if(!view?.available||!view.preview)return;
+  const turn=game.trialReport?fordTurnSnapshot(view):null;
+  if(!switchDefenseRouteGate(game))return;
   gateAnimation=.42;gatePulse=FORD_PULSE_DURATION;gatePreview=false;scoutedRoute=null;
   gateResult={route:view.next,count:view.movable};
-  if(game.trialReport)game.trialReport.redirected+=view.movable;
+  if(turn){game.trialReport.redirected+=turn.count;game.trialReport.turns.push(turn);}
   hint='';sound('build');
   return;
  }
@@ -1448,7 +1499,7 @@ function performHud(id){
    :game.trialBridge&&!view.preparing?fordTrialBattleHint():'';
   return;
  }
- if(id==='retry'){reset(game.i,game.trialBridge);return;}
+ if(id==='retry'){reset(game.i,game.trialBridge,game.trialVersion);return;}
  if(id==='next'){
   if(overlay?.nextName)openKingdomLevel(game.i+1,{back:{...overlay,nextIn:null}});
   return;

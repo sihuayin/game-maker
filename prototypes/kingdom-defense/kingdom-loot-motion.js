@@ -51,7 +51,7 @@ function drawKingdomLootPose(ctx,type,x,y,size,color,pose){
 }
 
 function kingdomLootOrigin(width,height,layout,x,y){
- const obstacles=layout.dialog?[...layout.chrome,layout.dialog]:layout.chrome;
+ const obstacles=[...layout.chrome,...[layout.dialog,layout.gateMarker].filter(Boolean)];
  let best,leastOverlap=Infinity;
  for(const [dx,dy] of [[0,-36],[0,40],[-58,-36],[58,-36],[0,-90],[0,86]]){
   const cx=Math.max(62,Math.min(width-62,x+dx)),cy=Math.max(32,Math.min(height-55,y+dy));
@@ -133,9 +133,29 @@ function drawKingdomLootArrival(ctx,effect,target){
 }
 
 function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale){
+ const gateConfirm=layout.buttons.find(button=>button.id==='gate-confirm');
+ const gate=layout.buttons.find(button=>button.id==='gate');
+ const controls=layout.dialog?layout.overlayButtons:[layout.gateMarker,gate,gateConfirm].filter(Boolean);
+ // Protect control pixels even when the reveal or arrival burst extends past its anchor.
+ ctx.save();
+ for(const {x,y,w,h} of controls){
+  ctx.beginPath();
+  ctx.rect(0,0,width,y);
+  ctx.rect(0,y,x,h);
+  ctx.rect(x+w,y,width-x-w,h);
+  ctx.rect(0,y+h,width,height-y-h);
+  ctx.clip();
+ }
  for(const effect of effects){
-  const target=effect.type==='gold'?kingdomStatusCell(layout.status,1):layout.loot;
-  const origin=kingdomLootOrigin(width,height,layout,offset.x+effect.x*scale,offset.y+effect.y*scale);
+  const receipt=layout.resultLoot;
+  const target=effect.type==='gold'?kingdomStatusCell(layout.status,1)
+   :receipt?.type===effect.type?{x:receipt.x+5,y:receipt.y+2,w:20,h:receipt.h-4}:layout.loot;
+  // Keep the launch and the arc above the active buttons. In a trial, route
+  // rewards to the left of the gate controls when both are in the bottom row.
+  const flightWidth=gateConfirm&&gate&&target&&target.x+target.w<gate.x?gate.x:width;
+  const flightHeight=layout.dialog&&layout.overlayButtons.length
+   ?Math.min(height,layout.overlayButtons[0].y):gateConfirm&&flightWidth===width?gateConfirm.y:height;
+  const origin=kingdomLootOrigin(flightWidth,flightHeight,layout,offset.x+effect.x*scale,offset.y+effect.y*scale);
   if(!target||effect.elapsed<KINGDOM_LOOT_REVEAL){
    ctx.save();
    if(!target)ctx.globalAlpha=Math.min(1,(1-effect.elapsed/KINGDOM_LOOT_DURATION)*2.4);
@@ -144,4 +164,5 @@ function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale){
   }else if(effect.elapsed<KINGDOM_LOOT_REVEAL+KINGDOM_LOOT_FLIGHT)drawKingdomLootFlight(ctx,effect,origin,target);
   else drawKingdomLootArrival(ctx,effect,target);
  }
+ ctx.restore();
 }
