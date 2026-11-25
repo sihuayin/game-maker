@@ -1,0 +1,139 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-castle-damage-v1",
+  "version": 1,
+  "createdAt": "2026-11-23T08:32:38.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 192,
+        "h": 768
+      },
+      "frames": 4,
+      "assets": [
+        "castle-damage"
+      ],
+      "checksum": "sha256:502b464e9ad1f897bb49a781f9c7e9e5b62137b2b8412eb334a6f0e8a4a322ca"
+    }
+  ],
+  "assets": [
+    {
+      "id": "castle-damage",
+      "kind": "animation",
+      "role": "城堡生命值损坏状态",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "castle-damage.damage1"
+        },
+        {
+          "name": "castle-damage.damage2"
+        },
+        {
+          "name": "castle-damage.damage3"
+        },
+        {
+          "name": "castle-damage.damage4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "damage",
+          "frames": [
+            "castle-damage.damage1",
+            "castle-damage.damage2",
+            "castle-damage.damage3",
+            "castle-damage.damage4"
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/castle-damage.damage.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/castle-damage.damage.png",
+      "bytes": 2825467,
+      "checksum": "sha256:209c789818f72606411be3f22c55943e1c2199eb6ca2cdea6c21fadd76ef421f"
+    },
+    {
+      "path": "authoring/generated/castle-damage.damage.prompt.txt",
+      "bytes": 3584,
+      "checksum": "sha256:183d159e7fd4570ef7171b88127cca70c3f55a0bac45b0d54f82203595d1cc88"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 116,
+      "checksum": "sha256:a2e17b5e002bdd125de2776da14f9d074ea7149d255489f7c581c838e40a30a0"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1859,
+      "checksum": "sha256:795c57e0637c523826701f98c1441bdb0d7c4a28980ee256f11bfe3df6b7af0d"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 36449,
+      "checksum": "sha256:502b464e9ad1f897bb49a781f9c7e9e5b62137b2b8412eb334a6f0e8a4a322ca"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 632,
+      "checksum": "sha256:c2d4e90bde32cb4a5aed86948ea9589e20c70762f869bec52c9c526e65c771b1"
+    }
+  ]
+}

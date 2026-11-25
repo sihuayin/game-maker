@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const context=vm.createContext({});
+vm.runInContext(`function distanceToPath(x,y,path){let best=Infinity;for(let i=1;i<path.length;i++){const [ax,ay]=path[i-1],[bx,by]=path[i],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));best=Math.min(best,Math.hypot(x-ax-t*dx,y-ay-t*dy));}return best;}`,context);
+vm.runInContext(await readFile(new URL('../scene-details.js',import.meta.url),'utf8'),context);
+const config=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+for(const level of config.levels){
+ const details=context.kingdomSceneDetails(level),paths=Object.values(level.paths??{main:level.path});
+ assert.ok(details.clutter.length>=25,`${level.name} 有足够装饰`);
+ assert.ok(details.clutter.some(item=>item.asset==='cottage'),`${level.name} 有村庄建筑`);
+ for(const item of details.clutter){
+  assert.ok(paths.every(path=>context.distanceToPath(item.x,item.y,path)>=47),`${item.asset} 不覆盖道路`);
+  assert.ok(level.slots.every(([x,y])=>Math.hypot(item.x-x,item.y-y)>=48),`${item.asset} 不覆盖建造位`);
+  const height=item.size*(item.asset==='tree'?1.18:1),bounds={left:item.x-item.size/2,right:item.x+item.size/2,top:item.y+item.size*.3-height,bottom:item.y+item.size*.3};
+  for(const [x,y] of level.slots){
+   const overlaps=bounds.left<x+44&&bounds.right>x-44&&bounds.top<y+13&&bounds.bottom>y-83;
+   assert.ok(!overlaps,`${item.asset} 不遮挡建造位上的建筑`);
+  }
+  for(const prop of level.scenery??[]){
+   const overlaps=bounds.left<prop.x+prop.width/2&&bounds.right>prop.x-prop.width/2&&bounds.top<prop.y+prop.height/2&&bounds.bottom>prop.y-prop.height/2;
+   assert.ok(!overlaps,`${item.asset} 不遮挡 ${prop.asset}`);
+  }
+ }
+ assert.equal(JSON.stringify(context.kingdomSceneDetails(level)),JSON.stringify(details),'布局固定，不随帧变化');
+ for(const item of level.scenery??[]){
+  await readFile(new URL(`../assets/${item.asset}.png`,import.meta.url));
+  assert.ok(paths.some(path=>context.distanceToPath(item.x,item.y,path)<1),`${item.asset} 与道路对齐`);
+ }
+ console.log(`${level.name}: ${details.clutter.length} 件场景装饰`);
+}
+const scenery=[];
+context.drawKingdomForestBorder({drawImage:(...args)=>scenery.push(args)},{tree:{id:'tree'},'bush-cluster':{id:'bush'}},{left:-200,top:-800,right:1200,bottom:1350});
+assert.ok(scenery.length>10,'全图边缘延续森林');
+for(const [,x,y,w,h] of scenery){const centerX=x+w/2,bottomY=y+h;assert.ok(centerX<=-60||centerX>=1060||bottomY<=-60||bottomY>=610,'边缘装饰不进入可玩战场');}
+const narrowView={left:210,top:-650,right:760,bottom:1200};
+const visibleScenery=[];
+context.drawKingdomForestBorder({drawImage:(...args)=>visibleScenery.push(args)},{tree:{id:'tree'},'bush-cluster':{id:'bush'}},narrowView);
+assert.ok(visibleScenery.length>0&&visibleScenery.length<scenery.length,'窄视野保留可见边缘森林');
+for(const [,x,y,w,h] of visibleScenery)assert.ok(x+w>=narrowView.left&&x<=narrowView.right&&y+h>=narrowView.top&&y<=narrowView.bottom,'只提交与视野相交的边缘精灵');

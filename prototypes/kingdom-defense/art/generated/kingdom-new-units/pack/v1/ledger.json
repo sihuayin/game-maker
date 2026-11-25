@@ -1,0 +1,45 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-new-units",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T06:48:09.000Z",
+  "run": {
+    "wallClockMs": 203436,
+    "byStep": {
+      "image": {
+        "calls": 2,
+        "attempts": 2
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "barracks",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 102592,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1183,
+        "outputTokens": 1650,
+        "totalTokens": 2833
+      }
+    },
+    {
+      "step": "image",
+      "target": "soldier",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 99259,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1190,
+        "outputTokens": 1650,
+        "totalTokens": 2840
+      }
+    }
+  ]
+}

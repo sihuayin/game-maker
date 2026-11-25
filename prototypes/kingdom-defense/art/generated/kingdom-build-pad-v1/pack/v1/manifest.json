@@ -1,0 +1,117 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-build-pad-v1",
+  "version": 1,
+  "createdAt": "2026-11-23T10:23:49.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "frames": 1,
+      "assets": [
+        "build-pad"
+      ],
+      "checksum": "sha256:093b0bbc77f5c5d70b8ad83d5d4c3e59d1b9ae8ce7c5be6d3c176c82498e67b4"
+    }
+  ],
+  "assets": [
+    {
+      "id": "build-pad",
+      "kind": "sprite",
+      "role": "防御塔建造地基",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "build-pad"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/build-pad.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/build-pad.png",
+      "bytes": 1838866,
+      "checksum": "sha256:d175e8cb0a26db583ddbaf81623d1ea48757cd10295176a17d8dbbe419caabc3"
+    },
+    {
+      "path": "authoring/generated/build-pad.prompt.txt",
+      "bytes": 2165,
+      "checksum": "sha256:de80a65f4785c5e2842ec499a0fa5d0ecc65c7494694b71857739060b1f0cd58"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 112,
+      "checksum": "sha256:1cd1dc68584da052e2e8c6fe5ec6d611d426866b5a3e1b93dedab04329f10c7e"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 608,
+      "checksum": "sha256:f91dd254baa59d8fefa16c6cc7a4c45e0ffe51e7712bdd8c15e68547e1edeb12"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 6775,
+      "checksum": "sha256:093b0bbc77f5c5d70b8ad83d5d4c3e59d1b9ae8ce7c5be6d3c176c82498e67b4"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 624,
+      "checksum": "sha256:4431e9de9861e2c9ee483464f5b55e61211d4fade0c1808da5547d1f29d2278c"
+    }
+  ]
+}

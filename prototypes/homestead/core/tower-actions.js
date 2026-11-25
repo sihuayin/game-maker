@@ -4,7 +4,7 @@ function buildTower(state, slot, towerId, towerTypes) {
   if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return { ok: false, reason: 'invalid-slot' };
   const spec = towerTypes[towerId];
   if (!spec) return { ok: false, reason: 'unknown-tower' };
-  if (state.towers.some(t => t.slot === slot)) return { ok: false, reason: 'occupied' };
+  if (state.towers.some(t => t.slot === slot) || state.barracks?.some(b => b.slot === slot)) return { ok: false, reason: 'occupied' };
   if (state.coins < spec.cost) return { ok: false, reason: 'insufficient-coins', cost: spec.cost };
   const tower = { slot, type: towerId, cool: 0, level: 0, angle: 0, facing: 1 };
   state.coins -= spec.cost;

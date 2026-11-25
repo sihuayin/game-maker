@@ -1,0 +1,119 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-tower-directions",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "archer-tower-aim",
+        "role": "archer-tower 四向攻击动画",
+        "description": "A strict 4 by 4 sprite sheet of the same exact original tower from the reference. Four separate horizontal rows are attack directions: top row aiming right (east), second row aiming left (west), third row aiming down (south), bottom row aiming up (north). In each row four columns show ready, charging, firing, recovery. The weapon or magic firing direction must match the row direction. Complete building in each cell, fixed foundations and same scale, no overlap between cells, distinct poses, no text. Hand-painted medieval fantasy tower defense art, three-quarter overhead view.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 16,
+            "sheet": {
+              "columns": 4,
+              "rows": 4
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/archer-tower.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "cannon-tower-aim",
+        "role": "cannon-tower 四向攻击动画",
+        "description": "A strict 4 by 4 sprite sheet of the same exact original tower from the reference. Four separate horizontal rows are attack directions: top row aiming right (east), second row aiming left (west), third row aiming down (south), bottom row aiming up (north). In each row four columns show ready, charging, firing, recovery. The weapon or magic firing direction must match the row direction. Complete building in each cell, fixed foundations and same scale, no overlap between cells, distinct poses, no text. Hand-painted medieval fantasy tower defense art, three-quarter overhead view.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 16,
+            "sheet": {
+              "columns": 4,
+              "rows": 4
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/cannon-tower.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "mage-tower-aim",
+        "role": "mage-tower 四向攻击动画",
+        "description": "A strict 4 by 4 sprite sheet of the same exact original tower from the reference. Four separate horizontal rows are attack directions: top row aiming right (east), second row aiming left (west), third row aiming down (south), bottom row aiming up (north). In each row four columns show ready, charging, firing, recovery. The weapon or magic firing direction must match the row direction. Complete building in each cell, fixed foundations and same scale, no overlap between cells, distinct poses, no text. Hand-painted medieval fantasy tower defense art, three-quarter overhead view.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 16,
+            "sheet": {
+              "columns": 4,
+              "rows": 4
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/mage-tower.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

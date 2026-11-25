@@ -19,6 +19,8 @@ const quicker = { d: 20, hp: 20, a: { speed: 60 }, eligible: true };
 assert.equal(selectCombatTarget(null, [tougher, quicker], eligible, 'strongest'), tougher);
 assert.equal(selectCombatTarget(null, [tougher, quicker], eligible, 'fastest'), quicker);
 assert.equal(selectCombatTarget(tougher, [tougher, quicker], eligible, 'fastest'), tougher, '玩家指定目标优先');
+const woundedArmor = { hp: 5, a: { damageReductionByAttribute: { piercing: 0.3 } }, eligible: true };
+assert.equal(selectCombatTarget(null, [tougher, woundedArmor], eligible, 'armored', undefined, 'piercing'), woundedArmor, '穿甲塔优先瞄准对应抗性的敌人');
 const enemy = { hp: 20, slow: 0.8, slowFactor: 0.7 };
 assert.equal(applyCombatDamage(enemy, { damage: 9, attack: 'slow', slowDuration: 1.5, slowFactor: 0.5 }, true), false);
 assert.deepEqual(enemy, { hp: 11, slow: 1.5, slowFactor: 0.5 });

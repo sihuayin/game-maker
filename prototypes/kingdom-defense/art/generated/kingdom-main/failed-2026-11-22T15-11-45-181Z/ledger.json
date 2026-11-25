@@ -1,0 +1,129 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-main",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T15:11:45.000Z",
+  "run": {
+    "wallClockMs": 378489,
+    "byStep": {
+      "image": {
+        "calls": 8,
+        "attempts": 8
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "castle",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 124167,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1183,
+        "outputTokens": 1650,
+        "totalTokens": 2833
+      }
+    },
+    {
+      "step": "image",
+      "target": "cannon-tower",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 109646,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1181,
+        "outputTokens": 1650,
+        "totalTokens": 2831
+      }
+    },
+    {
+      "step": "image",
+      "target": "mage-tower",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 107886,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 1650,
+        "totalTokens": 2830
+      }
+    },
+    {
+      "step": "image",
+      "target": "goblin",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 118036,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1178,
+        "outputTokens": 1650,
+        "totalTokens": 2828
+      }
+    },
+    {
+      "step": "image",
+      "target": "raider",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 105718,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1180,
+        "outputTokens": 1650,
+        "totalTokens": 2830
+      }
+    },
+    {
+      "step": "image",
+      "target": "brute",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 104180,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1181,
+        "outputTokens": 1650,
+        "totalTokens": 2831
+      }
+    },
+    {
+      "step": "image",
+      "target": "ground-valley",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 136513,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1200,
+        "outputTokens": 1650,
+        "totalTokens": 2850
+      }
+    },
+    {
+      "step": "image",
+      "target": "ground-highlands",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 152154,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1204,
+        "outputTokens": 1650,
+        "totalTokens": 2854
+      }
+    }
+  ]
+}

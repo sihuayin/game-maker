@@ -1,0 +1,128 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-scene-details-v2",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "cottage",
+        "role": "村庄民居",
+        "description": "A single small original medieval village cottage with golden thatched roof, warm timber framing, stone foundation and open dark doorway, cozy hand-painted fantasy tower-defense asset, three-quarter overhead view. Full building isolated, centered. No people. Strong dark outlines, warm vibrant greens and golds, hand-painted game art inspired by reference composition, no text, no watermark, no labels.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "bush-cluster",
+        "role": "草丛灌木",
+        "description": "A single dense cluster of lively green bushes, rounded leafy crowns, tiny yellow flowers and dark outlines, full cluster isolated, top-down three-quarter game sprite. Strong dark outlines, warm vibrant greens and golds, hand-painted game art inspired by reference composition, no text, no watermark, no labels.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "rock-cluster",
+        "role": "石头",
+        "description": "A single natural group of small gray stones, patches of moss and a few grass tufts, irregular compact silhouette, isolated top-down three-quarter game sprite. Strong dark outlines, warm vibrant greens and golds, hand-painted game art inspired by reference composition, no text, no watermark, no labels.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "water-pond",
+        "role": "水域",
+        "description": "A single compact irregular pool of clear turquoise water bordered by grassy banks and stones, viewed from above, isolated top-down three-quarter game sprite; no road, bridge or text. Strong dark outlines, warm vibrant greens and golds, hand-painted game art inspired by reference composition, no text, no watermark, no labels.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "haystacks",
+        "role": "村庄草垛",
+        "description": "A single pair of golden haystacks with wooden crate and small grass tufts, original cozy medieval village asset, three-quarter overhead view, complete compact silhouette, isolated. Strong dark outlines, warm vibrant greens and golds, hand-painted game art inspired by reference composition, no text, no watermark, no labels.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

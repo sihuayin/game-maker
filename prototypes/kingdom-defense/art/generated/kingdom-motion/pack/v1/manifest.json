@@ -1,0 +1,449 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-motion",
+  "version": 1,
+  "createdAt": "2026-11-22T15:38:46.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 6,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 3072
+      },
+      "frames": 24,
+      "assets": [
+        "archer-tower-attack",
+        "brute-walk",
+        "cannon-tower-attack",
+        "goblin-walk",
+        "mage-tower-attack",
+        "raider-walk"
+      ],
+      "checksum": "sha256:7be5942dd4e44d4be5b91529db422b5101cdb8803f20b73d0f84fbf1a08498ff"
+    }
+  ],
+  "assets": [
+    {
+      "id": "goblin-walk",
+      "kind": "animation",
+      "role": "goblin walk 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "goblin-walk.walk1"
+        },
+        {
+          "name": "goblin-walk.walk2"
+        },
+        {
+          "name": "goblin-walk.walk3"
+        },
+        {
+          "name": "goblin-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "goblin-walk.walk1",
+            "goblin-walk.walk2",
+            "goblin-walk.walk3",
+            "goblin-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/goblin-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "raider-walk",
+      "kind": "animation",
+      "role": "raider walk 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "raider-walk.walk1"
+        },
+        {
+          "name": "raider-walk.walk2"
+        },
+        {
+          "name": "raider-walk.walk3"
+        },
+        {
+          "name": "raider-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "raider-walk.walk1",
+            "raider-walk.walk2",
+            "raider-walk.walk3",
+            "raider-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/raider-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "brute-walk",
+      "kind": "animation",
+      "role": "brute walk 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "brute-walk.walk1"
+        },
+        {
+          "name": "brute-walk.walk2"
+        },
+        {
+          "name": "brute-walk.walk3"
+        },
+        {
+          "name": "brute-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "brute-walk.walk1",
+            "brute-walk.walk2",
+            "brute-walk.walk3",
+            "brute-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/brute-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "archer-tower-attack",
+      "kind": "animation",
+      "role": "archer-tower attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "archer-tower-attack.attack1"
+        },
+        {
+          "name": "archer-tower-attack.attack2"
+        },
+        {
+          "name": "archer-tower-attack.attack3"
+        },
+        {
+          "name": "archer-tower-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "archer-tower-attack.attack1",
+            "archer-tower-attack.attack2",
+            "archer-tower-attack.attack3",
+            "archer-tower-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/archer-tower-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "cannon-tower-attack",
+      "kind": "animation",
+      "role": "cannon-tower attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "cannon-tower-attack.attack1"
+        },
+        {
+          "name": "cannon-tower-attack.attack2"
+        },
+        {
+          "name": "cannon-tower-attack.attack3"
+        },
+        {
+          "name": "cannon-tower-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "cannon-tower-attack.attack1",
+            "cannon-tower-attack.attack2",
+            "cannon-tower-attack.attack3",
+            "cannon-tower-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/cannon-tower-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "mage-tower-attack",
+      "kind": "animation",
+      "role": "mage-tower attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "mage-tower-attack.attack1"
+        },
+        {
+          "name": "mage-tower-attack.attack2"
+        },
+        {
+          "name": "mage-tower-attack.attack3"
+        },
+        {
+          "name": "mage-tower-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "mage-tower-attack.attack1",
+            "mage-tower-attack.attack2",
+            "mage-tower-attack.attack3",
+            "mage-tower-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/mage-tower-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/archer-tower-attack.attack.png",
+      "bytes": 2338699,
+      "checksum": "sha256:7b99ea4aa3ff4af97d28609ae558fc5515b32ad4156f9affbe56c08da3d4c711"
+    },
+    {
+      "path": "authoring/generated/archer-tower-attack.attack.prompt.txt",
+      "bytes": 3251,
+      "checksum": "sha256:69b5db4240679db10e456b542b47ca5ca5a6d3315e795155064c5c6120545f6c"
+    },
+    {
+      "path": "authoring/generated/brute-walk.walk.png",
+      "bytes": 2364436,
+      "checksum": "sha256:a4d4a17bc5fc29686381cb39027383de3a826d752b81d7155f9a0a350d92635d"
+    },
+    {
+      "path": "authoring/generated/brute-walk.walk.prompt.txt",
+      "bytes": 3242,
+      "checksum": "sha256:d67c9107e9579473530797fc1563992c59e4f659a19d1afbcb215604efdd526f"
+    },
+    {
+      "path": "authoring/generated/cannon-tower-attack.attack.png",
+      "bytes": 2357499,
+      "checksum": "sha256:3bafb1b6c4192c982fd39426fae43df8e8bc1b108a9e240f37eb1243c1e9cc41"
+    },
+    {
+      "path": "authoring/generated/cannon-tower-attack.attack.prompt.txt",
+      "bytes": 3251,
+      "checksum": "sha256:c8434a22c8dfa34006b1a82f538f75ce4738763b14f14bbc6ed08fe2d73817d9"
+    },
+    {
+      "path": "authoring/generated/goblin-walk.walk.png",
+      "bytes": 2207707,
+      "checksum": "sha256:a29d47fa1bbd03e72d42b315477ac756dffff7f938da6d5239cb12f2d91c1eab"
+    },
+    {
+      "path": "authoring/generated/goblin-walk.walk.prompt.txt",
+      "bytes": 3243,
+      "checksum": "sha256:4035b8c4b1c49c3faffa71329acf127a6839518c5369d5d6d7c1340b6014f054"
+    },
+    {
+      "path": "authoring/generated/mage-tower-attack.attack.png",
+      "bytes": 2505447,
+      "checksum": "sha256:a2d2b3d5f87f21ee2593dc21c409095be2f0c0bc34f9edad191d32179e1cd38f"
+    },
+    {
+      "path": "authoring/generated/mage-tower-attack.attack.prompt.txt",
+      "bytes": 3249,
+      "checksum": "sha256:1452ce2b989c05689b3298123d7780d3bc3c17e319e50a32ca1e263e2e4fbc18"
+    },
+    {
+      "path": "authoring/generated/raider-walk.walk.png",
+      "bytes": 2148278,
+      "checksum": "sha256:175d338c87bb51a19c33a166bf925d9ee4dfcb91feea936501bc3de92f869947"
+    },
+    {
+      "path": "authoring/generated/raider-walk.walk.prompt.txt",
+      "bytes": 3243,
+      "checksum": "sha256:cf6b01ff105f59a8ce84a0d1b248d631e808d1064854368b94acc4345aa473e4"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 106,
+      "checksum": "sha256:1531c0de269e08936d4bef21a90b5f78e6de6f9ffc35d7183328c921181dc249"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 10128,
+      "checksum": "sha256:23329f44ee49b9cd5d90a480b27b0d5144f473b2ab54005255fca60a57d38271"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 95969,
+      "checksum": "sha256:7be5942dd4e44d4be5b91529db422b5101cdb8803f20b73d0f84fbf1a08498ff"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 2341,
+      "checksum": "sha256:5e35be3940f68f27f802cb952dad0b0c04d1d6672cef54e040516d75cc0c9f20"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-road",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T15:07:32.000Z",
+  "run": {
+    "wallClockMs": 109188,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "road-texture",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 108772,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1194,
+        "outputTokens": 1650,
+        "totalTokens": 2844
+      }
+    }
+  ]
+}

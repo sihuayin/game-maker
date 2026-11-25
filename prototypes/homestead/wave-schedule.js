@@ -3,10 +3,17 @@ function createWaveSchedule(wave, level) {
   if (Array.isArray(wave)) {
     return { reward: level.waveReward, queue: wave.map(id => ({ id, delay: level.spawnInterval })) };
   }
+  if (wave.spawns) {
+    const spawns=wave.spawns.map((entry,index)=>({...entry,index})).sort((a,b)=>a.at-b.at || a.index-b.index);
+    return {reward:wave.reward,initialDelay:spawns[0]?.at??0,queue:spawns.map((entry,index)=>({
+      id:entry.enemy,...(entry.route===undefined?{}:{route:entry.route}),delay:index+1<spawns.length?spawns[index+1].at-entry.at:0
+    }))};
+  }
   return {
     reward: wave.reward,
     queue: wave.groups.flatMap((group, index) => Array.from({ length: group.count }, (_, i) => ({
       id: group.enemy,
+      ...(group.route === undefined ? {} : { route: group.route }),
       delay: i === group.count - 1 && index < wave.groups.length - 1 ? group.after : group.interval
     })))
   };
@@ -16,7 +23,7 @@ function advanceWaveSchedule(state, dt, spawn) {
   state.clock -= dt;
   while (state.queue.length && state.clock <= 0) {
     const entry = state.queue.shift();
-    spawn(entry.id);
+    spawn(entry.id, entry.route);
     state.clock += entry.delay;
   }
 }

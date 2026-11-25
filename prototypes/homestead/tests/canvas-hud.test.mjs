@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+const ctx = vm.createContext({});
+vm.runInContext(await readFile(new URL('../canvas-hud.js', import.meta.url), 'utf8'), ctx);
+const { canvasHudLayout, canvasHudHit } = ctx;
+const layout = canvasHudLayout(960, 600, { x: 10, y: 30, items: [{ id:'a' }, { id:'b' }] });
+assert.equal(layout.bottom, 666);
+assert.equal(layout.buttons.find(item => item.id === 'start').y, 674);
+assert.ok(layout.options[0].x >= 0 && layout.options[0].y >= 66);
+assert.equal(canvasHudHit(layout.options, layout.options[1].x + 20, layout.options[1].y + 20).id, 'b');
+assert.equal(canvasHudHit(layout.options, 500, 500), undefined);
+const edge = canvasHudLayout(960, 600, { x: 950, y: 595, items: [{ id:'upgrade' }, { id:'remove' }] });
+assert.ok(edge.options.at(-1).x + edge.options.at(-1).w <= 960);
+assert.ok(edge.options.at(-1).y + edge.options.at(-1).h <= edge.bottom);
+console.log('画布工具栏及边缘弹出层位置和点击检查通过');

@@ -1,0 +1,32 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-bridge-v2",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "bridge-crossing",
+        "role": "木桥与溪流",
+        "description": "An original compact top-down three-quarter game map decoration: a bright turquoise stream flowing left to right with irregular grassy banks, crossed by a short wooden plank bridge running vertically from bottom to top. Show the entire bridge and water patch as one isolated tile. The bridge ends must align on a single vertical path, no characters, no buildings, no writing. Vivid hand-painted fantasy tower-defense art with dark outlines matching the reference.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

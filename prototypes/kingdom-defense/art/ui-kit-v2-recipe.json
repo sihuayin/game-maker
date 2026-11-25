@@ -1,0 +1,80 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-ui-kit-v2",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "ui-frame",
+        "role": "游戏方形按钮底板",
+        "description": "A single square medieval fantasy game UI button frame made of dark carved wood, thick bronze rim and small rivets, with a flat dark green center left blank for a separately drawn icon; front facing, straight-on, complete isolated square, no symbols or text. Original polished hand-painted colorful tower defense game art, high contrast, bold outlines, matches the supplied reference, no letters, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "ui-plaque",
+        "role": "游戏提示木牌",
+        "description": "A single long horizontal medieval fantasy game UI plaque, warm dark wooden signboard with bronze corner trim and subtle grain, flat empty dark interior for legible text overlay, straight-on view, fully visible isolated board, no symbols or text. Original polished hand-painted colorful tower defense game art, high contrast, bold outlines, matches the supplied reference, no letters, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "ui-parchment",
+        "role": "战斗结算面板",
+        "description": "A single wide medieval fantasy game result panel: aged parchment center surrounded by an ornate dark wood and bronze frame, subtle corner rivets, flat empty center for separately overlaid text and buttons, straight-on, fully visible isolated panel, no text or symbols. Original polished hand-painted colorful tower defense game art, high contrast, bold outlines, matches the supplied reference, no letters, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

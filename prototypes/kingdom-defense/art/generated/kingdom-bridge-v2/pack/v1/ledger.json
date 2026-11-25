@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-bridge-v2",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T08:08:32.000Z",
+  "run": {
+    "wallClockMs": 90656,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "bridge-crossing",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 89449,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3156,
+        "outputTokens": 1650,
+        "totalTokens": 4806
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-impact-v1",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T10:15:38.000Z",
+  "run": {
+    "wallClockMs": 108857,
+    "byStep": {
+      "image": {
+        "calls": 3,
+        "attempts": 3
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "arrow-impact",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 96978,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3540,
+        "outputTokens": 1650,
+        "totalTokens": 5190
+      }
+    },
+    {
+      "step": "image",
+      "target": "cannon-impact",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 106936,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3540,
+        "outputTokens": 1650,
+        "totalTokens": 5190
+      }
+    },
+    {
+      "step": "image",
+      "target": "magic-impact",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 82356,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3533,
+        "outputTokens": 1650,
+        "totalTokens": 5183
+      }
+    }
+  ]
+}

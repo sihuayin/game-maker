@@ -1,0 +1,56 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-new-units",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "barracks",
+        "role": "兵营",
+        "description": "A small complete medieval stone-and-timber barracks with blue pennant, tiled roof, sword and shield sign, entrance and readable silhouette. Detailed original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, strong silhouette, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "soldier",
+        "role": "王国士兵",
+        "description": "One original friendly kingdom foot soldier, blue tunic, silver helmet, small round shield and sword, facing right, full body including separate legs, neutral ready pose. Detailed original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, strong silhouette, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-castle-damage-v2",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "castle-damage",
+        "role": "城堡生命值损坏状态",
+        "description": "Four progressively damaged states of the same round stone castle from the supplied reference, arranged in a strict 2 by 2 sprite sheet. Keep camera, original central gate and ground alignment fixed. Each stage must be dramatically different and unmistakable at tiny game scale: TOP LEFT pristine castle with unbroken round battlements and bright blue banners; TOP RIGHT clearly damaged, large jagged stone cracks on the front, a visible missing chunk of battlements on the upper left, torn blue banners and small pile of rubble; BOTTOM LEFT badly damaged, half the upper wall collapsed, large black cracks through the front, broken gate, abundant rubble and dark scorch marks; BOTTOM RIGHT ruined, most of the walls and roof collapsed into a low jagged silhouette, half-broken gate and large piles of stone rubble, small torn remnant of the flag. Damage must increase greatly in every step, strong readable silhouettes, at-a-glance differences, same place and proportions, each cell isolated and fully visible, no text, no smoke obscuring building. Original hand-painted medieval fantasy tower defense art.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "damage",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 1,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/castle.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-combat-motion-remaining",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "raider-attack",
+        "role": "raider attack 动画",
+        "description": "The same exact character as the provided character reference, four distinct successive melee attack poses: wind-up, raising weapon, striking, recovery; clearly moving arm and weapon. Four separate equal-size frames in a strict 2 by 2 sprite sheet; complete body in every frame, consistent costume, face and equipment, aligned ground position. Original hand-painted fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/raider.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "raider-death",
+        "role": "raider death 动画",
+        "description": "The same exact character as the provided character reference, four successive defeat poses: recoiling, losing balance, falling, lying down; clearly different full-body poses. Four separate equal-size frames in a strict 2 by 2 sprite sheet; complete body in every frame, consistent costume, face and equipment, aligned ground position. Original hand-painted fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "death",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/raider.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "brute-attack",
+        "role": "brute attack 动画",
+        "description": "The same exact character as the provided character reference, four distinct successive melee attack poses: wind-up, raising weapon, striking, recovery; clearly moving arm and weapon. Four separate equal-size frames in a strict 2 by 2 sprite sheet; complete body in every frame, consistent costume, face and equipment, aligned ground position. Original hand-painted fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/brute.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "brute-hit",
+        "role": "brute hit 动画",
+        "description": "The same exact character as the provided character reference, four distinct successive impact and recoil poses with visibly changing upper body, arms and legs; then recovering. Four separate equal-size frames in a strict 2 by 2 sprite sheet; complete body in every frame, consistent costume, face and equipment, aligned ground position. Original hand-painted fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "hit",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/brute.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "brute-death",
+        "role": "brute death 动画",
+        "description": "The same exact character as the provided character reference, four successive defeat poses: recoiling, losing balance, falling, lying down; clearly different full-body poses. Four separate equal-size frames in a strict 2 by 2 sprite sheet; complete body in every frame, consistent costume, face and equipment, aligned ground position. Original hand-painted fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "death",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/brute.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

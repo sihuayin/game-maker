@@ -1,0 +1,197 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-ui-kit-v2",
+  "version": 1,
+  "createdAt": "2026-11-23T08:14:13.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 3,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 576
+      },
+      "frames": 3,
+      "assets": [
+        "ui-frame",
+        "ui-parchment",
+        "ui-plaque"
+      ],
+      "checksum": "sha256:d823dfdbf23eea332d1dbf9dea2e0f57aa50a0fbce1f30d7d0fbb86e53b3accb"
+    }
+  ],
+  "assets": [
+    {
+      "id": "ui-frame",
+      "kind": "sprite",
+      "role": "游戏方形按钮底板",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "ui-frame"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/ui-frame.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "ui-plaque",
+      "kind": "sprite",
+      "role": "游戏提示木牌",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "ui-plaque"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/ui-plaque.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "ui-parchment",
+      "kind": "sprite",
+      "role": "战斗结算面板",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "ui-parchment"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/ui-parchment.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/ui-frame.png",
+      "bytes": 1668735,
+      "checksum": "sha256:b0cb4096baa27782d3435da7db5489e794ecd5153c543d96076ef42362ef6f4e"
+    },
+    {
+      "path": "authoring/generated/ui-frame.prompt.txt",
+      "bytes": 2094,
+      "checksum": "sha256:ad6eaaa23886eb3d39e2818c578d6b6b62df3482bcf4f8e53b5b5e3b0478cf96"
+    },
+    {
+      "path": "authoring/generated/ui-parchment.png",
+      "bytes": 1782258,
+      "checksum": "sha256:3b19203f45baefe476e15f155b42569b924e93d5ba4387ce5db2831bb86d0f2a"
+    },
+    {
+      "path": "authoring/generated/ui-parchment.prompt.txt",
+      "bytes": 2099,
+      "checksum": "sha256:4d898b0b3ba07ee9548cec5d24c89da7b38f5abf3934e0e5319e77c39e16d750"
+    },
+    {
+      "path": "authoring/generated/ui-plaque.png",
+      "bytes": 1306082,
+      "checksum": "sha256:05b7c8b9d7d59ca4007129d18af7a32d4b38a03aa74767795144942cc0c76a1c"
+    },
+    {
+      "path": "authoring/generated/ui-plaque.prompt.txt",
+      "bytes": 2076,
+      "checksum": "sha256:d5765e1637312ebc4d25dac8d70774f08242d123eb5352d9d09de1d1bac7e4c3"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 109,
+      "checksum": "sha256:66de1636d46d84666557f30f6112f37773638867b95f2a2211dedb32a144ca4a"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1410,
+      "checksum": "sha256:5f3d7bf70552655b2b85703ee8d20bc6f066454ba995a97d1bc469878c6e3526"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 13248,
+      "checksum": "sha256:d823dfdbf23eea332d1dbf9dea2e0f57aa50a0fbce1f30d7d0fbb86e53b3accb"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1298,
+      "checksum": "sha256:a679a80079de8dbf33729e2fc36affb4ebdaeea89a1241dd6b143a4e4944dd23"
+    }
+  ]
+}

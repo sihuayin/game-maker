@@ -1,0 +1,157 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-new-units",
+  "version": 1,
+  "createdAt": "2026-11-23T06:48:09.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 2,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 384
+      },
+      "frames": 2,
+      "assets": [
+        "barracks",
+        "soldier"
+      ],
+      "checksum": "sha256:1f0d6cc810fef134b5b6660f65c0eb724ded01057843ba4034f3c181258e9eb0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "barracks",
+      "kind": "sprite",
+      "role": "兵营",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "barracks"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/barracks.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "soldier",
+      "kind": "sprite",
+      "role": "王国士兵",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "soldier"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/soldier.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/barracks.png",
+      "bytes": 2601732,
+      "checksum": "sha256:e498d52cde667b63d1230b891584fa4dd3249614324eaddff6e7fcfd5e6758c7"
+    },
+    {
+      "path": "authoring/generated/barracks.prompt.txt",
+      "bytes": 1940,
+      "checksum": "sha256:cdab38c53dfb9a087400f97d1c8969c3209b2939e29f17f79d5a14215c5d39b9"
+    },
+    {
+      "path": "authoring/generated/soldier.png",
+      "bytes": 1916755,
+      "checksum": "sha256:bc3974b365839979325a8603bcfc0d3f07816fab6a6227d57296741c6f5e3539"
+    },
+    {
+      "path": "authoring/generated/soldier.prompt.txt",
+      "bytes": 1976,
+      "checksum": "sha256:a1783f2fe9812e60f400b5950ff1b3160460a971d8315c7fc306fd3f75c4b093"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 109,
+      "checksum": "sha256:b251704e323578467d7aa044538006b69cc51c7b260aa6d97e886690666da4bf"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1005,
+      "checksum": "sha256:c59effaa54e584c365785529f83ed0d17dd9b36cec977373ea2bc3f1c07fb959"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 15353,
+      "checksum": "sha256:1f0d6cc810fef134b5b6660f65c0eb724ded01057843ba4034f3c181258e9eb0"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 955,
+      "checksum": "sha256:9537e1cb6718c7400397aa3a217aa49981d78068854c418fc6bbc7e6c118c613"
+    }
+  ]
+}

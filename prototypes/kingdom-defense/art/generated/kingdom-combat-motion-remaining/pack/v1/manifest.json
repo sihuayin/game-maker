@@ -1,0 +1,387 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-combat-motion-remaining",
+  "version": 1,
+  "createdAt": "2026-11-23T07:01:25.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 5,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 2560
+      },
+      "frames": 20,
+      "assets": [
+        "brute-attack",
+        "brute-death",
+        "brute-hit",
+        "raider-attack",
+        "raider-death"
+      ],
+      "checksum": "sha256:5c2548e9d322e303ff5c55b7ddc3f92744580797d44c64f1972d6562ff09e502"
+    }
+  ],
+  "assets": [
+    {
+      "id": "raider-attack",
+      "kind": "animation",
+      "role": "raider attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "raider-attack.attack1"
+        },
+        {
+          "name": "raider-attack.attack2"
+        },
+        {
+          "name": "raider-attack.attack3"
+        },
+        {
+          "name": "raider-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "raider-attack.attack1",
+            "raider-attack.attack2",
+            "raider-attack.attack3",
+            "raider-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/raider-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "raider-death",
+      "kind": "animation",
+      "role": "raider death 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "raider-death.death1"
+        },
+        {
+          "name": "raider-death.death2"
+        },
+        {
+          "name": "raider-death.death3"
+        },
+        {
+          "name": "raider-death.death4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "death",
+          "frames": [
+            "raider-death.death1",
+            "raider-death.death2",
+            "raider-death.death3",
+            "raider-death.death4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/raider-death.death.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "brute-attack",
+      "kind": "animation",
+      "role": "brute attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "brute-attack.attack1"
+        },
+        {
+          "name": "brute-attack.attack2"
+        },
+        {
+          "name": "brute-attack.attack3"
+        },
+        {
+          "name": "brute-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "brute-attack.attack1",
+            "brute-attack.attack2",
+            "brute-attack.attack3",
+            "brute-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/brute-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "brute-hit",
+      "kind": "animation",
+      "role": "brute hit 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "brute-hit.hit1"
+        },
+        {
+          "name": "brute-hit.hit2"
+        },
+        {
+          "name": "brute-hit.hit3"
+        },
+        {
+          "name": "brute-hit.hit4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "hit",
+          "frames": [
+            "brute-hit.hit1",
+            "brute-hit.hit2",
+            "brute-hit.hit3",
+            "brute-hit.hit4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/brute-hit.hit.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "brute-death",
+      "kind": "animation",
+      "role": "brute death 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "brute-death.death1"
+        },
+        {
+          "name": "brute-death.death2"
+        },
+        {
+          "name": "brute-death.death3"
+        },
+        {
+          "name": "brute-death.death4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "death",
+          "frames": [
+            "brute-death.death1",
+            "brute-death.death2",
+            "brute-death.death3",
+            "brute-death.death4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/brute-death.death.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/brute-attack.attack.png",
+      "bytes": 2449653,
+      "checksum": "sha256:ba4817e2bc65f8e3f77e4d288e51b09499e8c6bd1fb69f4820ee0604adff4e7e"
+    },
+    {
+      "path": "authoring/generated/brute-attack.attack.prompt.txt",
+      "bytes": 3332,
+      "checksum": "sha256:f5d45ded1a7280c55a8fec72ecc227989011e714ef264edaf8256aa36914f825"
+    },
+    {
+      "path": "authoring/generated/brute-death.death.png",
+      "bytes": 2348840,
+      "checksum": "sha256:bdb61786c6c2ef34daf47c2e3173bf7f9144ab21e04c417cd80a0a81e8f50b61"
+    },
+    {
+      "path": "authoring/generated/brute-death.death.prompt.txt",
+      "bytes": 3321,
+      "checksum": "sha256:d1e4253f16011c6b0f318a8ba97fb40a41f9456402fce938bb1952577387303c"
+    },
+    {
+      "path": "authoring/generated/brute-hit.hit.png",
+      "bytes": 2503510,
+      "checksum": "sha256:32988500b4664ffd52079b6eb27ecd4c097f02d325dc536f39ab8a67b9d42a9d"
+    },
+    {
+      "path": "authoring/generated/brute-hit.hit.prompt.txt",
+      "bytes": 3317,
+      "checksum": "sha256:841bbbea8652cb0cfe20b298a1725b2261df53126c0bf011ee68d37b77ddf297"
+    },
+    {
+      "path": "authoring/generated/raider-attack.attack.png",
+      "bytes": 2140712,
+      "checksum": "sha256:f834e02c4d3ff591fbd1e7a729b308b8e3ce9e344f58118bf89b1385860741d6"
+    },
+    {
+      "path": "authoring/generated/raider-attack.attack.prompt.txt",
+      "bytes": 3333,
+      "checksum": "sha256:31c99ba83b0e5398030a7d7b25aa27687271fb0294dfaa44f0081b951ced926d"
+    },
+    {
+      "path": "authoring/generated/raider-death.death.png",
+      "bytes": 2117437,
+      "checksum": "sha256:a3e91f181c072e9e5ede96eb4d456ed355f15e2bcbcadb2a213394b84257c8f1"
+    },
+    {
+      "path": "authoring/generated/raider-death.death.prompt.txt",
+      "bytes": 3322,
+      "checksum": "sha256:550ef7037be4c1d172133536a7f4be19f337057f4dfcfbe258a25436ed3da473"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 123,
+      "checksum": "sha256:4dd247f61e3d822bd9ef325a2b4470c5ed624a673ec85a8bac83fa4860602c5a"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 8412,
+      "checksum": "sha256:c092f4582a4040fff3aff4b255d17e8904e753694a5617135190f64e0e92e990"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 75041,
+      "checksum": "sha256:5c2548e9d322e303ff5c55b7ddc3f92744580797d44c64f1972d6562ff09e502"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1999,
+      "checksum": "sha256:f73f93fe16764efabf2b277d0e34bd1227cc51e19b96fb9ccecfb53e68f84d89"
+    }
+  ]
+}

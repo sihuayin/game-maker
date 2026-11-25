@@ -1,22 +1,61 @@
 // Shared combat rules. The caller supplies targeting eligibility and keeps presentation separate.
-function selectCombatTarget(focus, enemies, canAttack, mode = 'first') {
+function selectCombatTarget(focus, enemies, canAttack, mode = 'first', firstScore = enemy => enemy.d, attribute) {
   if (canAttack(focus)) return focus;
-  const score = mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : enemy => enemy.d;
-  return enemies.filter(canAttack).sort((a, b) => score(b) - score(a))[0];
+  const eligible = enemies.filter(canAttack);
+  if (mode === 'armored') {
+    const armor = enemy => enemy.a?.damageReductionByAttribute?.[attribute] ?? enemy.a?.damageReduction ?? 0;
+    return eligible.sort((a, b) => armor(b) - armor(a) || b.hp - a.hp)[0];
+  }
+  const score = mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : firstScore;
+  return eligible.sort((a, b) => score(b) - score(a))[0];
 }
 
 // A valid hit applies damage before slow; the caller handles deaths, rewards and presentation.
 function applyCombatDamage(target, shot, isEnemy) {
-  const reduction = isEnemy ? (target.a?.damageReduction ?? 0) : 0;
+  const resistance = isEnemy ? (target.a?.damageReductionByTower?.[shot.type] ?? target.a?.damageReductionByAttribute?.[shot.attribute] ?? target.a?.damageReduction ?? 0) : 0;
+  const reduction = resistance * (1 - (shot.armorPierce ?? 0));
   target.hp -= shot.damage * (1 - reduction);
   const slow = shot.attack === 'slow' ? { duration: shot.slowDuration, factor: shot.slowFactor } : shot.slowEffect;
-  const resistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
-  if (isEnemy && slow && resistance < 1) {
-    const factor = 1 - (1 - slow.factor) * (1 - resistance);
+  const slowResistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
+  if (isEnemy && slow && slowResistance < 1) {
+    const factor = 1 - (1 - slow.factor) * (1 - slowResistance);
     target.slow = Math.max(target.slow, slow.duration);
     target.slowFactor = Math.min(target.slowFactor ?? 1, factor);
   }
   return target.hp <= 0;
+}
+
+// Use the same ground angle and range for the combat shape and its preview.
+function selectDirectTowerTargets(shot, enemies, positionOf, isValid) {
+  const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
+  const cone = shot.attack === 'cone';
+  const edge = cone ? Math.cos(shot.coneDegrees * Math.PI / 360) : 0;
+  const targets = [];
+  for (const enemy of enemies) {
+    if (!isValid(enemy)) continue;
+    const p = positionOf(enemy), dx = p.x - shot.x, dy = p.y - shot.y;
+    const distance = Math.hypot(dx, dy), forward = dx * ux + dy * uy;
+    if (distance > shot.range || forward < 0) continue;
+    if (cone ? forward >= distance * edge : Math.abs(dx * uy - dy * ux) <= shot.pierce.halfWidth) {
+      targets.push({ enemy, forward });
+    }
+  }
+  if (cone) return targets.map(({ enemy }) => enemy);
+  return targets.sort((a, b) => a.forward - b.forward).slice(0, shot.pierce.targets).map(({ enemy }) => enemy);
+}
+
+function spreadCombatSlow(primary, enemies, impact, effect, positionOf, isValid) {
+  const nearby = [];
+  for (const enemy of enemies) {
+    if (enemy === primary || !isValid(enemy) || (enemy.a.slowResistance ?? 0) >= 1) continue;
+    const p = positionOf(enemy), distance = Math.hypot(p.x - impact.x, p.y - impact.y);
+    if (distance <= effect.radius) nearby.push({ enemy, distance });
+  }
+  nearby.sort((a, b) => a.distance - b.distance);
+  for (const { enemy } of nearby.slice(0, effect.targets)) {
+    enemy.nearbySlow = effect.duration;
+    enemy.nearbySlowFactor = 1 - (1 - effect.factor) * (1 - (enemy.a.slowResistance ?? 0));
+  }
 }
 
 // Resolves one valid projectile hit; returned events let the presentation show feedback.

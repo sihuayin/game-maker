@@ -1,0 +1,56 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-style-test",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "archer-tower",
+        "role": "箭塔",
+        "description": "An original medieval archer watchtower: chunky grey stone base, wooden upper structure and warm red-brown shingled roof, tiny blue banner; complete building, crisp hand painted outlines, three-quarter overhead game view. Original design. No text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "tree",
+        "role": "森林树",
+        "description": "A single broad leafy forest tree with irregular clustered green canopy and dark brown trunk, detailed hand painted foliage, three-quarter overhead game view, isolated entire tree. Original design. No text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

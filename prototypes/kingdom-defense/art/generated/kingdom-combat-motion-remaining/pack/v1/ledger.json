@@ -1,0 +1,87 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-combat-motion-remaining",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T07:01:25.000Z",
+  "run": {
+    "wallClockMs": 325638,
+    "byStep": {
+      "image": {
+        "calls": 5,
+        "attempts": 5
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "raider-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 100605,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1812,
+        "outputTokens": 1650,
+        "totalTokens": 3462
+      }
+    },
+    {
+      "step": "image",
+      "target": "raider-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 105805,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1811,
+        "outputTokens": 1650,
+        "totalTokens": 3461
+      }
+    },
+    {
+      "step": "image",
+      "target": "brute-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 110729,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1793,
+        "outputTokens": 1650,
+        "totalTokens": 3443
+      }
+    },
+    {
+      "step": "image",
+      "target": "brute-hit",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 110085,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1790,
+        "outputTokens": 1650,
+        "totalTokens": 3440
+      }
+    },
+    {
+      "step": "image",
+      "target": "brute-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 113058,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1792,
+        "outputTokens": 1650,
+        "totalTokens": 3442
+      }
+    }
+  ]
+}

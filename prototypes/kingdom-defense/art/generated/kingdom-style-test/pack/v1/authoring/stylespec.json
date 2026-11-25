@@ -1,0 +1,55 @@
+{
+  "id": "kingdom-handpainted",
+  "identity": [
+    "原创中世纪奇幻塔防",
+    "细致手绘游戏插画",
+    "温暖森林王国"
+  ],
+  "camera": {
+    "mode": "二维正交",
+    "angle": "俯视三分之四视角"
+  },
+  "composition": {
+    "layout": "居中完整独立物体",
+    "density": "有层次的细节，清晰轮廓"
+  },
+  "palette": [
+    "#526f27",
+    "#7e9f2f",
+    "#dfc269",
+    "#8f7650",
+    "#7e7e70",
+    "#47a5ad",
+    "#362a24"
+  ],
+  "lighting": {
+    "direction": "左上方",
+    "contrast": "明暗柔和",
+    "ambience": "明朗的奇幻冒险"
+  },
+  "shapeLanguage": [
+    "粗细不一的深色描边",
+    "紧凑建筑",
+    "有层次的自然形状"
+  ],
+  "material": [
+    "斑驳石砖",
+    "木材",
+    "绿叶",
+    "布幔"
+  ],
+  "environment": [
+    "森林边境",
+    "乡村道路"
+  ],
+  "characterStyle": [
+    "小比例奇幻士兵",
+    "丰富但可辨识"
+  ],
+  "constraints": [
+    "原创建筑和人物",
+    "无文字与水印",
+    "游戏尺度辨识清晰"
+  ],
+  "confidence": 0.9
+}

@@ -41,4 +41,8 @@ assert.equal(combined.target, first, '塔按配置选择生命值最高的目标
 assert.equal(combined.slowEffect.duration, 2, '附加减速随弹体发射');
 types.seed.levels[0].slowEffect.duration = 3;
 assert.equal(combined.slowEffect.duration, 2, '已发射弹体保留发射时配置');
+state.towerAttackRate = 1.35;
+assert.equal(advanceTowerFire(state, 0.75, types, canAttack, position).length, 1, '攻速加成使塔提前完成冷却');
+delete state.towerAttackRate;
+assert.equal(advanceTowerFire(state, 0.75, types, canAttack, position).length, 0, '移除加成后恢复正常冷却');
 console.log('塔目标选择、瞄准、冷却和发射检查通过');

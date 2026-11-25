@@ -1,0 +1,116 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-impact-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "arrow-impact",
+        "role": "arrow-impact 战斗命中帧",
+        "description": "Four frame 2x2 game effect sprite sheet, small white-gold sharp spark where arrow hits, four clearly distinct sequential frames: tiny contact, bright multi-point star, fading short shards, dissipating specks. Each frame isolated and centered, transparent-style cutout, no character, no text, vivid hand-painted medieval fantasy tower defense game art with strong dark outline, distinct poses; effects must stay inside each cell.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "impact",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 10,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "cannon-impact",
+        "role": "cannon-impact 战斗命中帧",
+        "description": "Four frame 2x2 game effect sprite sheet, warm orange and dark brown cannon blast, four distinct frames: impact flash, expanding jagged explosion, fiery smoke and flying stone chips, fading brown dust cloud. Each frame isolated and centered, transparent-style cutout, no character, no text, vivid hand-painted medieval fantasy tower defense game art with strong dark outline, distinct poses; effects must stay inside each cell.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "impact",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 10,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "magic-impact",
+        "role": "magic-impact 战斗命中帧",
+        "description": "Four frame 2x2 game effect sprite sheet, bright cyan arcane impact, four distinct frames: pinpoint flash, growing four-point crystal flare, curling blue sparks, fading shards. Each frame isolated and centered, transparent-style cutout, no character, no text, vivid hand-painted medieval fantasy tower defense game art with strong dark outline, distinct poses; effects must stay inside each cell.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "impact",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 10,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

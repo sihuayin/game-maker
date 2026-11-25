@@ -1,0 +1,157 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-style-test",
+  "version": 1,
+  "createdAt": "2026-11-22T15:05:04.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 2,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 384
+      },
+      "frames": 2,
+      "assets": [
+        "archer-tower",
+        "tree"
+      ],
+      "checksum": "sha256:c16a25fb621ff3da592e298fc89ddcb51a4609ab1d4a74b3c7bb94afe3ca4cc2"
+    }
+  ],
+  "assets": [
+    {
+      "id": "archer-tower",
+      "kind": "sprite",
+      "role": "箭塔",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "archer-tower"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/archer-tower.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "kind": "sprite",
+      "role": "森林树",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "tree"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/tree.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/archer-tower.png",
+      "bytes": 2139243,
+      "checksum": "sha256:e07340f04b21cb78cc6dd823a4dadb6be3764c1111a089e9f42ea70aed55198b"
+    },
+    {
+      "path": "authoring/generated/archer-tower.prompt.txt",
+      "bytes": 1918,
+      "checksum": "sha256:8d1f6e1e9b6c2264385b986857d0e529618a74c97dba44ebd65927c180aaf012"
+    },
+    {
+      "path": "authoring/generated/tree.png",
+      "bytes": 2367846,
+      "checksum": "sha256:cc8544708c85935e8c9c999596f3b80c9d3e8a41c051024bcb3dea0862957753"
+    },
+    {
+      "path": "authoring/generated/tree.prompt.txt",
+      "bytes": 1880,
+      "checksum": "sha256:68e5ead60e17cba0b3a54b7a19d5b0df086bc88498b253320b935e8bd1809809"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 110,
+      "checksum": "sha256:7201585af01533fd2e577978756b1f817e33a22d4aeb877b45f8e67b2b5a541a"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1006,
+      "checksum": "sha256:56dd659a644482aae8aa029547f14bf37555e095a9e5322cd0753acad545fdb0"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 15071,
+      "checksum": "sha256:c16a25fb621ff3da592e298fc89ddcb51a4609ab1d4a74b3c7bb94afe3ca4cc2"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 958,
+      "checksum": "sha256:4d87b293c5e705533bccecb8f849d108658a1cd07c2268eac5c5da14495278e6"
+    }
+  ]
+}
