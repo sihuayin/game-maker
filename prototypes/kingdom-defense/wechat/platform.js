@@ -30,7 +30,7 @@ function createKingdomWeChatPlatform(wx, config) {
   const surface=wx.createCanvas();
   return surface===nativeCanvas?null:surface;
  },kingdomTrial(){return wx.getLaunchOptionsSync?.()?.query?.trial==='fords';},
- kingdomFeedbackOff(){return wx.getLaunchOptionsSync?.()?.query?.feedback==='off';},
+ kingdomFeedbackMode(){return wx.getLaunchOptionsSync?.()?.query?.feedback;},
  kingdomInsets(){
   const {windowWidth:width,windowHeight:height,safeArea}=info();
   let capsule;

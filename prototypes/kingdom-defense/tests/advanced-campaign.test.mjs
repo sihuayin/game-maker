@@ -97,32 +97,115 @@ test('正式战斗按实际攻击分别报告多杀和弩炮重甲命中', () =>
   assert.equal(game.coins, 277, '战斗反馈不改变常规收益');
 });
 
-test('双渡口在固定补给下可通过漏怪后补合流火炮，也可留支出到第五波', () => {
+test('双桥夹击能凭两套常规收入打法通关，也能在第四波漏怪后补救', () => {
+  const waves = levels[3].waves.slice(3);
+  assert.deepEqual(waves.map(wave => [wave.gateRoute, wave.reward, wave.spawns.length]), [['south', 63, 15], ['north', 69, 19]]);
+  assert.deepEqual(waves[0].spawns.filter(spawn => spawn.route).map(spawn => [spawn.enemy, spawn.route, spawn.at]), [
+    ['raider', 'north', 2.6], ['raider', 'north', 3.45],
+  ]);
+  assert.deepEqual(waves[1].spawns.filter(spawn => !spawn.route && spawn.enemy === 'goblin').map(spawn => spawn.at),
+    [7.85, 8.02, 8.19, 8.36, 8.53, 9.48, 9.65, 9.82, 9.99]);
+  assert.equal(levels[3].killRewardMultiplier, .68);
+
+  const dt = 1 / 60;
+  const play = (game, turnAt = Infinity, speed = 1) => {
+    const leaks = [0, 0], kills = [], attacks = [];
+    const crossed = new Map();
+    const wave = game.levelConfig.waves[game.wave];
+    const front = wave.spawns.filter(spawn => !spawn.route && spawn.enemy === 'brute').length;
+    let fullWindowStart, fullWindowEnd, lastAvailable;
+    let moved = 0;
+    while (game.countdown > dt + 1e-7) engine.advanceDefenseGame(game, dt, rules);
+    assert.ok(engine.beginDefenseWave(game));
+    let tick = 0;
+    for (; game.phase === 'wave' && tick < 6000; tick++) {
+      const available = engine.defenseGateAvailable(game);
+      if (available) {
+        lastAvailable = tick;
+        const locked = [...crossed.values()];
+        if (locked.filter(kind => kind === 'brute').length === front && !locked.includes('goblin')) {
+          fullWindowStart ??= tick;
+          fullWindowEnd = tick;
+        }
+      }
+      if (tick === Math.round(turnAt / dt)) {
+        moved = game.queue.filter(spawn => spawn.route === undefined).length +
+          game.enemies.filter(enemy => engine.enemyBeforeDefenseFork(enemy, game.routeGate)).length;
+        const fixed = game.enemies.filter(enemy => !enemy.gateControlled).map(enemy => [enemy, enemy.route]);
+        assert.ok(engine.switchDefenseRouteGate(game));
+        assert.ok(fixed.every(([enemy, route])=>enemy.route === route));
+        assert.ok(!engine.switchDefenseRouteGate(game));
+      }
+      engine.advanceDefenseGame(game, dt / speed, { ...rules, speed }, event => {
+        if (event.kind === 'goal-contact') leaks[event.contact.route === 'north' ? 0 : 1]++;
+        if (game.wave >= 4 && event.kind === 'step-end') for (const enemy of game.enemies) {
+          if (enemy.gateControlled && enemy.d >= game.routeGate.forkDistance) crossed.set(enemy, enemy.a.sprite);
+        }
+        if (['hit', 'soldier-hit'].includes(event.kind) && event.hit?.kind === 'enemy-defeated') kills.push(tick);
+        if (event.kind === 'multi-kill') attacks.push([event.towerType, event.sourceSlot, event.count]);
+      });
+    }
+    assert.notEqual(game.phase, 'wave');
+    return { leaks, moved, tick, attacks, window:[fullWindowStart,fullWindowEnd,lastAvailable],
+      peak: Math.max(0, ...kills.map(a => kills.filter(b => b >= a && b - a <= 48).length)) };
+  };
   const game = openLevel(3);
-  buy(game, [3, 'barracks'], [4, 'flame']); fight(game, 20);
-  buy(game, [0, 'barracks'], [1, 'ballista']); fight(game);
+  buy(game, [3, 'barracks'], [4, 'flame']); play(game, 1);
+  buy(game, [0, 'barracks'], [1, 'ballista']); play(game);
   assert.equal(game.coins, 164);
-
-  const repair = structuredClone(game);
-  buy(repair, [1, 'up']);
-  assert.deepEqual(fight(repair, 235).leaks, [0, 3]);
-  assert.equal(repair.coins, 249);
-  buy(repair, [2, 'cannon']);
-  assert.deepEqual(fight(repair).leaks, [0, 0]);
-  assert.deepEqual(fight(repair).leaks, [0, 0]);
-  assert.equal(repair.lives, 6);
-
   buy(game, [2, 'archer']);
-  assert.deepEqual(fight(game, 235).leaks, [0, 0]);
+  assert.deepEqual(play(game, 11.75).leaks, [0, 0]);
   assert.equal(game.coins, 307);
-  assert.deepEqual(fight(game).leaks, [0, 0]);
-  const unreinforced = structuredClone(game);
-  assert.deepEqual(fight(unreinforced).leaks, [2, 0]);
-  for (const order of [[2, 'up'], [6, 'archer'], [1, 'up']]) {
-    const reinforced = structuredClone(game);
-    buy(reinforced, order);
-    assert.deepEqual(fight(reinforced).leaks, [0, 0]);
+
+  for (const plan of [
+    { fourth: [1, 'up'], fourthTurn: 10.8, fifth: [6, 'ballista'] },
+    { fourth: [4, 'up'], fourthTurn: Infinity, fifth: [5, 'cannon'] },
+  ]) {
+    const defended = structuredClone(game);
+    buy(defended, plan.fourth);
+    if (plan.fourthTurn === 10.8) {
+      const keep = play(structuredClone(defended));
+      const early = play(structuredClone(defended), 1);
+      assert.deepEqual(keep.leaks, [0, 1]);
+      assert.deepEqual(early.leaks, [0, 0]);
+      assert.equal(early.moved, 13);
+      assert.deepEqual(keep.window, [648, 771, 973]);
+      for(const speed of [2, .5]){
+        const timed = play(structuredClone(defended), Infinity, speed);
+        assert.deepEqual(timed.window,keep.window);
+      }
+    }
+    assert.deepEqual(play(defended, plan.fourthTurn).leaks, [0, 0]);
+    buy(defended, plan.fifth);
+    const lateStart = structuredClone(defended);
+    const original = play(structuredClone(defended));
+    const split = play(defended, 11.35);
+    assert.deepEqual(split.leaks, [0, 0]);
+    assert.equal(defended.lives, 9);
+    assert.equal(split.moved, 9);
+    assert.deepEqual(split.attacks.find(([, , count]) => count === 3), ['flame', 4, 3]);
+    if (plan.fourthTurn === 10.8) {
+      const early = play(structuredClone(lateStart),1);
+      assert.deepEqual(early.leaks,[0,0]);
+      assert.equal(early.moved,15);
+      assert.ok(early.tick>original.tick);
+      assert.deepEqual(original.window,[681,897,1025]);
+      for(const speed of [2,.5]){
+        const timed = play(structuredClone(lateStart),Infinity,speed);
+        assert.deepEqual(timed.window,original.window);
+      }
+      assert.equal(split.peak, 5);
+      assert.equal(split.tick, 1630);
+      assert.ok(original.tick - split.tick >= 2 * 60);
+    }
   }
+  const repair = structuredClone(game);
+  assert.deepEqual(play(repair).leaks, [0, 1]);
+  assert.equal(repair.coins, 511, '漏怪后照常发放 63 金固定补给');
+  assert.deepEqual(play(structuredClone(repair)).leaks, [3, 0]);
+  buy(repair, [6, 'archer']);
+  assert.deepEqual(play(repair).leaks, [0, 0]);
+  assert.equal(repair.lives, 8);
 });
 
 test('王城正式末三波有多套满命投资，北路漏怪后还能补救', () => {

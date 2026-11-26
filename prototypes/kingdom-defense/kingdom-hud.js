@@ -69,7 +69,7 @@ function kingdomHudLayout(width,height,view){
   {id:'pause',x:topRight-tap,y:controlsY,w:tap,h:tap},
   {id:'speed',x:topRight-tap*2-4,y:controlsY,w:tap,h:tap},
   {id:'sound',x:topRight-tap*3-8,y:controlsY,w:tap,h:tap},
-  {id:'levels',x:levelX,y:landscape?top:top+48,w:levelWidth,h:tap},
+  {id:view.canContinueCampaign?'continue-campaign':'levels',x:levelX,y:landscape?top:top+48,w:levelWidth,h:tap},
   {id:'zoom',x:dockZoom?left:landscape?topRight-toolsWidth:right-48,y:dockZoom?bottom-tap:landscape?controlsY:top+48,w:tap+4,h:tap},
   {id:view.gate?.preview&&view.gate.available?'gate-confirm':'start',x:right-(landscape?116:108),y:bottom-actionTap,w:landscape?116:108,h:actionTap}
  ];
@@ -201,25 +201,33 @@ function kingdomHudLayout(width,height,view){
   overlayButtons=[
    {id:'ford-north',x:x+24,y:y+80,w:cardW,h:62,bridge:'north'},
    {id:'ford-south',x:x+33+cardW,y:y+80,w:cardW,h:62,bridge:'south'},
-   {id:'levels',x:centerX-56,y:y+149,w:112,h:44}
+   {id:view.canContinueCampaign?'continue-campaign':'levels',x:centerX-56,y:y+149,w:112,h:44}
   ];
  }else if(view.overlay && view.overlay.type!=='loading'){
   const report=view.overlay.report;
   const unused=view.overlay.unusedLoot;
-  const w=Math.min(landscape?414:350,span),h=report?234:unused?242:view.overlay.nextName?218:194,x=centerX-w/2,y=centerY-h/2;
+  const invite=view.overlay.trialInvite;
+  const w=Math.min(landscape?414:350,span);
+  const h=invite?Math.min(246,bottom-top):report?234:unused?242:view.overlay.nextName?218:194;
+  const x=centerX-w/2,y=invite?Math.max(top,centerY-h/2):centerY-h/2;
   dialog={x,y,w,h};
   if(unused)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:138),w:150,h:report?.finalWave?20:23,type:unused.type};
   const type=view.overlay.type;
   const ids=type==='error'?(view.state?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip',...(view.trial&&view.overlay.step===0?['tutorial-trial']:[]),'tutorial-next']
-   :view.overlay.otherBridge?['levels','retry','ford-swap','ford-variant']
+   :view.overlay.otherBridge?[view.canContinueCampaign?'continue-campaign':'levels','retry','ford-swap','ford-variant']
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels']):type==='pause'?['wave-mode','power-mode','resume']:['retry'];
   const buttonWidth=ids.length===1?172:(w-54-(ids.length-1)*10)/ids.length;
   const start=centerX-(buttonWidth*ids.length+(ids.length-1)*10)/2;
   let primary=ids.at(-1);
   if(report&&type==='lose')primary='retry';
   if(report&&type==='win'&&view.overlay.nextTrialVersion==='base')primary='ford-swap';
-  overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+10),y:y+h-(report?52:unused?60:73),w:buttonWidth,h:report||unused?44:48,primary:id===primary}));
+  overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+10),y:y+h-(invite||report?52:unused?60:73),w:buttonWidth,h:invite||report||unused?44:48,primary:id===primary}));
+  if(invite){
+   const inviteWidth=unused?(w-54-8)/2:Math.min(210,w-54);
+   overlayButtons.push({id:'trial-invite',x:unused?x+27:centerX-inviteWidth/2,y:y+h-102,w:inviteWidth,h:44});
+   if(resultLoot)Object.assign(resultLoot,{x:x+w-27-inviteWidth,y:y+h-92,w:inviteWidth});
+  }
  }
  const hintLeft=hintX+(rallyCancel?rallyCancel.w+8:0),hintY=bottom-41;
  const hintRight=Math.min(right,...buttons.filter(button=>button.x>=hintLeft&&button.y+button.h>hintY).map(button=>button.x-8));
@@ -457,8 +465,8 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
   }
   else {
-   const label=b.id==='speed'?`${state?.speed||1}×`:b.id==='levels'?(view.trial?.active?'选关':`选关 ${view.levelIndex+1}/${view.levelCount}`):state?.done?'已结束':state?.phase==='wave'?'战斗中':state?.paused?'已暂停':'开始波次';
-   text(ctx,label,cx,cy,b.id==='start'||b.id==='levels'?12:16,color,'center',b.w-14);
+   const label=b.id==='speed'?`${state?.speed||1}×`:b.id==='continue-campaign'?'继续战役':b.id==='levels'?(view.trial?.active?'选关':`选关 ${view.levelIndex+1}/${view.levelCount}`):state?.done?'已结束':state?.phase==='wave'?'战斗中':state?.paused?'已暂停':'开始波次';
+   text(ctx,label,cx,cy,b.id==='speed'?16:12,color,'center',b.w-14);
   }
  }
  if(layout.hint){
@@ -561,12 +569,13 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    const report=detail.report;
    const finalWave=report?.finalWave;
-   drawKingdomHeading(ctx,title,x+w/2,y+(finalWave?28:report?34:44),w-48);
-   text(ctx,message,x+w/2,y+(finalWave?51:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
-   if(progress)text(ctx,progress,x+w/2,y+(finalWave?66:report?78:103),11,KINGDOM_UI.ink);
+   const inviteTop=layout.dialog.h-108;
+   drawKingdomHeading(ctx,title,x+w/2,y+(detail.trialInvite?inviteTop*.23:finalWave?28:report?34:44),w-48);
+   text(ctx,message,x+w/2,y+(detail.trialInvite?inviteTop*.52:finalWave?51:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
+   if(progress)text(ctx,progress,x+w/2,y+(detail.trialInvite?inviteTop*.71:finalWave?66:report?78:103),11,KINGDOM_UI.ink);
    if(detail.nextName){
     const next=Number.isFinite(detail.nextIn)?`${Math.ceil(detail.nextIn)} 秒后进入`:'下一关';
-    text(ctx,`${next} · ${detail.nextName}`,x+w/2,y+125,14,KINGDOM_UI.ink,'center',w-48);
+    text(ctx,`${next} · ${detail.nextName}`,x+w/2,y+(detail.trialInvite?inviteTop*.90:125),14,KINGDOM_UI.ink,'center',w-48);
    }
    if(report){
     const bridgeResult=(id,leaks)=>`${FORD_BRIDGES[id]}${leaks[id]?`漏 ${leaks[id]}`:'零漏'}`;
@@ -597,17 +606,20 @@ function drawKingdomHud(ctx,width,height,view,images){
     drawKingdomGlyph(ctx,glyph,x+15,y+h/2,15,color);
     text(ctx,`${label} · 本局未使用`,x+w/2+8,y+h/2,12,KINGDOM_UI.cream,'center',w-32);
    }
-   const actions={'confirm-cancel':'取消','confirm-accept':detail.action?.type==='remove'?'确认拆除':'切换关卡',
+   const actions={'confirm-cancel':'取消','confirm-accept':detail.action?.type==='remove'?'确认拆除':detail.action?.type==='campaign-return'?'继续战役':'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-trial':'试守双渡口','tutorial-next':detail.step>=3?'开始守卫':'下一步',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
     'power-mode':view.powerSaving?'关闭省电':'开启省电',
-    'load-cancel':'返回当前关','load-retry':'重新加载',next:'立即进入',levels:'返回选关',
+    'load-cancel':'返回当前关','load-retry':'重新加载',next:'立即进入',levels:'返回选关','continue-campaign':'继续战役',
     retry:detail.otherBridge?'同桥重试':'重新挑战','ford-swap':detail.otherBridge?`改守${FORD_BRIDGES[detail.otherBridge]}`:'',
     'ford-variant':detail.nextTrialVersion==='flank'?'侧袭换桥':'基础试守',
     resume:'继续战斗'};
    for(const b of layout.overlayButtons){
     drawKingdomBattlePanel(ctx,b.x,b.y,b.w,b.h,false,b.primary,view.pressed===b.id,b.id==='confirm-accept'&&detail.action?.type==='remove');
-    text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,15,KINGDOM_UI.cream,'center',b.w-16);
+    if(b.id==='trial-invite'){
+     text(ctx,'试守双渡口',b.x+b.w/2,b.y+14,14,KINGDOM_UI.gold,'center',b.w-10);
+     text(ctx,'练习把前后队分到两桥',b.x+b.w/2,b.y+31,11,KINGDOM_UI.cream,'center',b.w-10);
+    }else text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,15,KINGDOM_UI.cream,'center',b.w-16);
    }
   }
  }
@@ -623,7 +635,7 @@ function drawKingdomFordOpening(ctx,images,{dialog,overlayButtons},pressed,{vers
  for(const button of overlayButtons){
   const {id,bridge,x,y,w,h}=button;
   drawKingdomBattlePanel(ctx,x,y,w,h,false,false,pressed===id);
-  if(!bridge){drawKingdomText(ctx,'返回选关',x+w/2,y+h/2,13);continue;}
+  if(!bridge){drawKingdomText(ctx,id==='continue-campaign'?'继续战役':'返回选关',x+w/2,y+h/2,13);continue;}
   const north=bridge==='north',color=KINGDOM_ROUTES[bridge].color;
   const image=images[north?'ballista-tower':'flame-tower'];
   const iconSize=Math.min(39,w*.3),start=x+(image?.width?iconSize+12:10);

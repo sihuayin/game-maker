@@ -100,6 +100,15 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
  const report={redirected:28,leaks:{north:0,south:2},peakLeak:{wave:3,route:'south',count:2}};
  const finalWave={wave:3,route:'north',raidRoute:'south',leaks:{north:0,south:1}};
  const unusedLoot={type:'order',label:'战令',glyph:'rally',color:'#c8ecb6'};
+ for(const unused of [undefined,unusedLoot]){
+  const invite=world.kingdomHudLayout(width,height,{...view,overlay:{...nextLevel,trialInvite:true,unusedLoot:unused}});
+  assert.ok(invite.overlayButtons.some(button=>button.id==='trial-invite'&&button.h>=44));
+  for(const [index,button] of invite.overlayButtons.entries()){
+   assert.ok(button.x>=left&&button.x+button.w<=width-right&&button.y>=top&&button.y+button.h<=height-bottom);
+   assert.ok([capsuleBox,invite.resultLoot,...invite.overlayButtons.slice(index+1)].filter(Boolean)
+    .every(other=>!overlaps(button,other)),`${width} 首胜邀约、下一关和未使用战利品保持独立`);
+  }
+ }
  for(const overlay of [{...nextLevel,unusedLoot},{type:'ford-opening'},{type:'win',trial:true,otherBridge:'north',nextTrialVersion:'flank',report:{...report,finalWave},unusedLoot},{type:'lose',otherBridge:'south',nextTrialVersion:'base',report}]){
   const {overlayButtons,resultLoot}=world.kingdomHudLayout(width,height,{...view,overlay});
   assert.equal(overlayButtons.length,overlay.report?4:3,'开局只提供两座桥和返回，结算可切换敌情');

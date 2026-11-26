@@ -4,9 +4,10 @@ import vm from 'node:vm';
 const events={},documentEvents={},frameQueue=new Map();
 let nextFrameId=0;
 const drawn=[];
-let textStyles;
+let textStyles,flameFlashes=0;
 const context=new Proxy({
  fillText:value=>{drawn.push(value);textStyles?.set(value,{font:context.font,color:context.fillStyle});},createPattern:()=>({}),
+ fill:()=>{if(context.fillStyle==='#ffbd77')flameFlashes++;},
  ellipse:(...args)=>assert.ok(args.length>=7,'画布椭圆包含旋转角、起始角和结束角')
 },{get:(target,key)=>key in target?target[key]:()=>{},set:(target,key,value)=>{target[key]=value;return true;}});
 const viewport={left:0,top:0,width:390,height:844};
@@ -330,6 +331,9 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
  const hasNext=levelIndex+1<world.fixture.levels.length;
  assert.ok(drawn.includes(hasNext?'守卫成功':'恭喜通关！'),'中间关结算与终章恭喜均在画布内显示');
  assert.ok(vm.runInContext('kingdomProgress().cleared.includes(game.i)',world),'保存本关通关记录');
+ if(levelIndex===2){
+  assert.ok(drawn.includes('试守双渡口')&&drawn.includes('练习把前后队分到两桥'),'首次通关石门隘口在结算画布上发出试守邀约');
+ }
  console.log(`${level.name}横屏触控回归通关：剩余 ${vm.runInContext('game.lives',world)} 点生命`);
  if(hasNext){
   assert.equal(vm.runInContext('loadLevel()',world),levelIndex+1,'胜利后保存下一关进度');
@@ -898,9 +902,11 @@ drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes('主力已过岔口'),'正式第三波错过窗口有画布提示');
 
 world.originalLoot=rollLoot;
+const beforeFlameFlashes=flameFlashes;
 const feedbackReplay=vm.runInContext(`(()=>{
- const replay=enabled=>{
+ const replay=(enabled,classic=false)=>{
   battleFeedback=enabled;
+  classicAttackFeedback=classic;
   reset(3);game.wave=2;
   const towers=[[1,'ballista'],[4,'flame'],[2,'cannon']];
   game.coins=towers.reduce((coins,[,type])=>coins+content.towers[type].cost,2*content.barracks.cost);
@@ -910,7 +916,7 @@ const feedbackReplay=vm.runInContext(`(()=>{
   setBarracksRally(game,north,{x:520,y:150},north.spec);
   const marks=new Set(),hits=[],routes={};
   performHud('start');
-  let spark=false;
+  let spark=false,flameContacts=false,actualPierceEnd=false;
   for(let tick=0;tick<2000&&game.phase==='wave';tick++){
    if(tick===235){performHud('gate');performHud('gate-confirm');}
    advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},event=>{
@@ -920,14 +926,17 @@ const feedbackReplay=vm.runInContext(`(()=>{
    });
    for(const effect of effects)if(effect.kind==='battle-mark')marks.add(effect.text);
    if(effects.some(effect=>effect.kind==='armor-spark'))spark=true;
+   if(!flameContacts&&effects.some(effect=>effect.kind==='flame-contact')){draw();flameContacts=true;}
+   if(effects.some(effect=>effect.kind==='pierce'&&effect.contact&&
+    Math.hypot(effect.contact.x-effect.x,effect.contact.y-effect.y)<effect.range-1))actualPierceEnd=true;
   }
   const loot=lootAnimations.map(({type,amount})=>({type,amount}));
-  return {marks:[...marks],spark,gameplay:{hits,routes,loot,coins:game.coins,lives:game.lives,reward:lastWaveReward,gateResult}};
+  return {marks:[...marks],spark,flameContacts,actualPierceEnd,gameplay:{hits,routes,loot,coins:game.coins,lives:game.lives,reward:lastWaveReward,gateResult}};
  };
  const noLoot=rollKingdomLoot;
  rollKingdomLoot=originalLoot;
- try{return {on:replay(true),off:replay(false)};}
- finally{battleFeedback=true;rollKingdomLoot=noLoot;}
+ try{return {on:replay(true),classic:replay(true,true),off:replay(false)};}
+ finally{battleFeedback=true;classicAttackFeedback=false;rollKingdomLoot=noLoot;}
 })()`,world);
 assert.deepEqual(feedbackReplay.on.gameplay,feedbackReplay.off.gameplay,'同场开关战场标记保留命中、路线、收入和余命');
 assert.ok(feedbackReplay.on.marks.includes('火炮塔 · 一炮 2 杀'));
@@ -935,6 +944,10 @@ assert.ok(feedbackReplay.on.marks.includes('弩炮塔 · 贯穿 2 杀'));
 assert.equal(feedbackReplay.on.gameplay.loot[0]?.type,'gold','回放对照触发真实的金币袋收取动画');
 assert.deepEqual([...new Set(feedbackReplay.on.gameplay.hits.map(([,tower])=>tower))].sort(),['ballista','cannon','flame']);
 assert.ok(feedbackReplay.on.spark&&!feedbackReplay.off.spark&&feedbackReplay.off.marks.length===0);
+assert.ok(feedbackReplay.on.flameContacts&&feedbackReplay.on.actualPierceEnd,'喷火火点和弩炮轨迹来自实际命中');
+assert.ok(flameFlashes>beforeFlameFlashes,'无遮挡的火点在画布绘制');
+assert.deepEqual(feedbackReplay.on.gameplay,feedbackReplay.classic.gameplay,'现版反馈与弹道增强在相同条件下战果一致');
+assert.ok(!feedbackReplay.classic.flameContacts&&!feedbackReplay.classic.actualPierceEnd&&feedbackReplay.classic.spark,'对照保留原有火花和标记');
 delete world.originalLoot;
 
 vm.runInContext(`reset(0);camera.fit=true;configureCamera();
@@ -1072,3 +1085,39 @@ assert.ok(run("overlay.type==='ford-opening'&&overlay.version==='base'"),'侧袭
 tutorialButton('ford-south');
 assert.ok(run("game.levelConfig.waves[2].spawns.filter(spawn=>spawn.route==='south').length===4"),'从结算切回基础试守可恢复南桥侧袭');
 console.log('击杀掉落通过随机触发、自动到账、攻速、临时援军、满槽替换和触控回归');
+
+function finishStonePass(){
+ run("finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()");
+}
+// Start each invitation from a first win, leaving the existing version-2 save format intact.
+function firstStonePassWin(){
+ saved.set('kingdom-defense-progress-v1',JSON.stringify({version:2,level:2,unlocked:2,cleared:[0,1],bestLives:{0:10,1:8}}));
+ run('campaignProgress=undefined;reset(2)');
+ finishStonePass();
+}
+function assertFordsOpening(){
+ assert.deepEqual([run('game.i'),run('game.wave'),run('game.coins'),run('game.countdown')],[3,0,210,8]);
+}
+firstStonePassWin();
+tutorialButton('trial-invite');await settleAssets();
+assert.equal(run('game.i'),'ford-trial');
+const invitedProgress=saved.get('kingdom-defense-progress-v1');
+tutorialButton('ford-south');button('start');
+button('continue-campaign');tutorialButton('confirm-cancel');
+assert.ok(run("game.i==='ford-trial'&&game.wave===1&&overlay===null"),'取消继续战役后接着试守');
+assert.equal(saved.get('kingdom-defense-progress-v1'),invitedProgress,'试守不保存新的战役进度');
+button('continue-campaign');tutorialButton('confirm-accept');await settleAssets();
+assertFordsOpening();
+run('reset(2)');finishStonePass();
+assert.ok(!run("layout().overlayButtons.some(button=>button.id==='trial-invite')"),'已有通关记录不会重复邀约');
+tutorialButton('next');await settleAssets();assertFordsOpening();
+
+firstStonePassWin();
+tutorialButton('trial-invite');await settleAssets();
+tutorialButton('continue-campaign');await settleAssets();assertFordsOpening();
+
+firstStonePassWin();
+tutorialButton('trial-invite');await settleAssets();
+tutorialButton('ford-north');
+run("finishDefenseGame(game,true);reportEvent({kind:'finished',win:true})");
+tutorialButton('continue-campaign');await settleAssets();assertFordsOpening();

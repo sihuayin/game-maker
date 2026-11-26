@@ -10,6 +10,6 @@
 
 `node prototypes/kingdom-defense/tests/wechat-platform.test.mjs` 检查触摸、视口、音效接口、前后台切换和本地存储的适配。打包后运行 `node prototypes/kingdom-defense/tests/wechat-bundle.test.mjs`，使用模拟微信 API 检查分包失败重试、触摸建塔和切换到第五关。
 
-高级关体验包沿用正式战役入口。对照同一场战斗时，微信可用启动参数 `feedback=off` 关掉新增的战场标记与重甲火花，网页可在地址后加 `?feedback=off`。省略该参数即可使用完整反馈。
+高级关体验包沿用正式战役入口。对照同一场战斗时，微信启动参数或网页查询参数 `feedback=classic` 使用强化前的攻击表现，保留战场标记与穿甲火花。`feedback=off` 同时关闭战场标记和穿甲火花。默认使用「弹道与命中」。
 
 本机保存关卡解锁及通关记录，重新进入时从该关第一波开始。高级关版本的安卓和 iOS 微信真机检查及八人试玩仍待进行。
