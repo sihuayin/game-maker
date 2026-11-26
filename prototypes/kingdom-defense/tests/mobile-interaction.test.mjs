@@ -25,7 +25,8 @@ vm.runInContext('draw()',world);
 assert.ok(drawn.includes('绿谷边境'),'关卡文字在画布内绘制');
 assert.match(vm.runInContext('hint',world),/点击空地建塔/,'新玩家看到建造提示');
 function tap(x,y,duration=0){events.pointerdown({pointerId:1,isPrimary:true,clientX:x,clientY:y,timeStamp:100});events.pointerup({pointerId:1,clientX:x,clientY:y,timeStamp:100+duration});}
-function button(id,duration){const rect=vm.runInContext(`layout().buttons.concat(layout().options).find(item=>item.id===${JSON.stringify(id)})`,world);assert.ok(rect,`${id} 按钮存在`);tap(rect.x+rect.w/2,rect.y+rect.h/2,duration);}
+function control(id){return vm.runInContext(`layout().buttons.concat(layout().options).find(item=>item.id===${JSON.stringify(id)})`,world);}
+function button(id,duration){const rect=control(id);assert.ok(rect,`${id} 按钮存在`);tap(rect.x+rect.w/2,rect.y+rect.h/2,duration);}
 function mapTap(x,y){const pos=vm.runInContext(`(()=>{const offset=cameraOffset();return {x:offset.x+${x}*camera.scale,y:offset.y+${y}*camera.scale}})()`,world);tap(pos.x,pos.y);}
 // New-player guide is in the canvas and can be skipped.
 assert.equal(vm.runInContext('game.countdown',world),8,'首关默认 8 秒后自动开波');
@@ -167,9 +168,11 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
  const level=world.fixture.levels[levelIndex];
  assert.equal(vm.runInContext('game.i',world),levelIndex);
  const finale=levelIndex===world.fixture.levels.length-1;
+ const fords=levelIndex===3;
  const finalOrder=[5,6,4,0,9,2,8,7,3,1];
+ const fordsOrders=[[[3,'barracks'],[4,'flame']],[[0,'barracks'],[1,'ballista']],[[2,'cannon']]];
  let buildIndex=0;
- if(!finale){const [bx,by]=level.slots[2];mapTap(bx,by);button('build:barracks');}
+ if(!finale&&!fords){const [bx,by]=level.slots[2];mapTap(bx,by);button('build:barracks');}
  for(let wave=0;wave<level.waves.length;wave++){
   if(levelIndex===1&&wave===1){
    drawn.length=0;vm.runInContext('draw()',world);
@@ -180,7 +183,11 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
    assert.equal(vm.runInContext("overlay.routes.find(route=>route.id==='south').units.some(unit=>unit.sprite==='brute')",world),false,'南路没有显示未排入该路线的敌人');
    tutorialButton('scout-back');
   }
-  while(vm.runInContext('game.coins',world)>=world.fixture.towers.archer.cost){
+  if(fords)for(const [slot,type] of fordsOrders[wave]??[]){
+   mapTap(...level.slots[slot]);button(`build:${type}`);
+   assert.ok(vm.runInContext(`game.${type==='barracks'?'barracks':'towers'}.some(building=>building.slot===${slot})`,world));
+  }
+  while(!fords&&vm.runInContext('game.coins',world)>=world.fixture.towers.archer.cost){
    const slot=finale?finalOrder[buildIndex]:vm.runInContext('game.l.slots.findIndex((_,i)=>!game.towers.some(t=>t.slot===i)&&!game.barracks.some(b=>b.slot===i))',world);
    if(slot===undefined||slot<0)break;
    const type=finale?['barracks','cannon'][buildIndex%2]:'archer';
@@ -192,6 +199,23 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
   if(level.routeGate&&wave===2){
    drawn.length=0;vm.runInContext('draw()',world);
    assert.ok(drawn.includes('北桥 · 主力×11')&&drawn.includes('南桥 · 侧袭×2'),'战役预告主攻和固定侧袭');
+   mapTap(...level.slots[1]);drawn.length=0;vm.runInContext('draw()',world);
+   assert.ok(drawn.some(label=>label.startsWith('贯穿'))&&!drawn.some(label=>label.includes('次首目标命中')),'未决定改道的单桥地基显示贯穿专精');
+   const close=vm.runInContext('layout().closeSelection',world);
+   tap(close.x+close.w/2,close.y+close.h/2);
+   mapTap(...level.slots[2]);drawn.length=0;vm.runInContext('draw()',world);
+   assert.ok(drawn.includes('轻兵 2→1 炮'),'双渡口合流火炮显示正式下一波的击杀门槛');
+   const balance=vm.runInContext('game.coins',world);
+   vm.runInContext('game.coins=12',world);
+   assert.equal(control('upgrade').disabled,true,'补火炮后余额小于升级价格');
+   button('tower-details');drawn.length=0;vm.runInContext('draw()',world);
+   assert.ok(drawn.includes('按满血敌人、单塔连续命中计算')&&drawn.includes('爆破 24→38 · 射程 130→145'));
+   assert.equal(vm.runInContext('game.coins',world),12,'免费详情无需升级费用');
+   vm.runInContext(`game.coins=${balance}`,world);
+   button('tower-details');drawn.length=0;vm.runInContext('draw()',world);
+   assert.ok(!drawn.includes('按满血敌人、单塔连续命中计算'));
+   const cannonClose=vm.runInContext('layout().closeSelection',world);
+   tap(cannonClose.x+cannonClose.w/2,cannonClose.y+cannonClose.h/2);
   }
   if(levelIndex===4&&wave===0){
    button('scout');vm.runInContext('draw()',world);
@@ -208,9 +232,31 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
   vm.runInContext(`game.speed=1;frame(${100+seconds*1000})`,world);
   assert.equal(vm.runInContext('game.wave',world),wave+1,'无需点按，倒计时结束自动开始下一波');
   assert.ok(drawn.some(label=>label.startsWith('待入场 ')),'战斗中显示尚未入场的怪物数');
-  if(level.routeGate&&wave===1){
+  if(fords&&wave===0){
    button('gate');button('gate-confirm');
-   assert.equal(vm.runInContext('game.routeGate.route',world),'north','战役第四关可以通过画布改道');
+   assert.equal(vm.runInContext('game.routeGate.route',world),'south','战役第四关可以通过画布改道');
+  }
+  if(fords&&wave===2){
+   const advance="advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)";
+   for(let i=0;i<235;i++)vm.runInContext(advance,world);
+   assert.equal(vm.runInContext('kingdomGateView().timing',world),'ready');
+   button('speed');
+   assert.equal(vm.runInContext('game.speed',world),2);
+   button('gate');
+   const beforePreviewFrame=vm.runInContext('game.clock',world);
+   vm.runInContext('last=100;frame(150)',world);
+   assert.ok(Math.abs(beforePreviewFrame-vm.runInContext('game.clock',world)-.025)<1e-6,'2× 下打开预览以 0.5× 推进');
+   button('gate');
+   assert.ok(!vm.runInContext('gatePreview||game.routeGate.used',world),'取消并未消耗改道');
+   button('gate');
+   drawn.length=0;vm.runInContext('draw()',world);
+   assert.ok(drawn.includes('北桥 · 锁定 2')&&drawn.includes('南桥 · 改道 9'));
+   assert.ok(drawn.includes('侧袭×2 · 固定'));
+   button('gate-confirm');
+   assert.equal(vm.runInContext('gateResult.count',world),9,'正式第三波在画布确认后改道九名主力');
+   drawn.length=0;vm.runInContext('draw()',world);
+   assert.ok(drawn.includes('南桥改道 9 · 北桥留 2'),'战场根据确认瞬间绘制去向与分队人数');
+   button('speed');
   }
   for(let i=0;i<20000&&vm.runInContext("game.phase==='wave'",world);i++)vm.runInContext('advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)',world);
   assert.ok(vm.runInContext('game.lives>0',world),`${level.name} 正常金币下守住城堡`);
@@ -740,6 +786,74 @@ for(const plan of specialistPlans){
  assert.equal(vm.runInContext(`game.towers.find(tower=>tower.slot===${plan.focusSlot}).level`,world),2,'使用正式金币升至三级');
  console.log(`${level.name} / ${plan.name}触控通关：剩余 ${vm.runInContext('game.lives',world)} 点生命`);
 }
+
+const fordSlots=world.fixture.levels[3].slots;
+vm.runInContext("reset(3);game.wave=2",world);
+mapTap(...fordSlots[2]);button('build:ballista');
+mapTap(...fordSlots[2]);drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('重甲 7→5 次首目标命中'),'两路覆盖均支持时，弩炮门槛按首目标的实际破甲伤害计算');
+button('tower-details');drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.some(label=>label.includes('后续 45%')&&label.includes('破甲 65%')));
+const royalSlots=world.fixture.levels[4].slots;
+vm.runInContext('reset(4);camera.fit=true;configureCamera();game.wave=5',world);
+mapTap(...royalSlots[3]);button('build:cannon');
+mapTap(...royalSlots[3]);drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('爆炸半径 45→55'),'王城火炮一级升二级仍需两次命中');
+button('upgrade');drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('轻兵 2→1 炮'),'王城火炮二级升三级可一炮清满血轻兵');
+
+vm.runInContext('reset(3);game.wave=2',world);
+button('start');button('gate');
+const lastConfirm=control('gate-confirm');
+const heldConfirm={pointerId:1,isPrimary:true,clientX:lastConfirm.x+lastConfirm.w/2,clientY:lastConfirm.y+lastConfirm.h/2};
+events.pointerdown(heldConfirm);
+vm.runInContext(`for(let i=0;i<400&&defenseGateAvailable(game);i++)
+ advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,world);
+vm.runInContext('last=100;frame(150)',world);
+events.pointerup(heldConfirm);
+assert.ok(vm.runInContext("!gatePreview&&!game.routeGate.used&&game.routeGate.route==='north'",world),'正式第三波错过窗口后，松开原确认位置也不会改道');
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('主力已过岔口'),'正式第三波错过窗口有画布提示');
+
+world.originalLoot=rollLoot;
+const feedbackReplay=vm.runInContext(`(()=>{
+ const replay=enabled=>{
+  battleFeedback=enabled;
+  reset(3);game.wave=2;
+  const towers=[[1,'ballista'],[4,'flame'],[2,'cannon']];
+  game.coins=towers.reduce((coins,[,type])=>coins+content.towers[type].cost,2*content.barracks.cost);
+  for(const slot of [0,3])buildBarracks(game,slot,content.barracks);
+  for(const [slot,type] of towers)buildTower(game,slot,type,content.towers);
+  const north=game.barracks[0];
+  setBarracksRally(game,north,{x:520,y:150},north.spec);
+  const marks=new Set(),hits=[],routes={};
+  performHud('start');
+  let spark=false;
+  for(let tick=0;tick<2000&&game.phase==='wave';tick++){
+   if(tick===235){performHud('gate');performHud('gate-confirm');}
+   advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},event=>{
+    if(event.kind==='hit'&&event.hit&&event.target.a)hits.push([tick,event.towerType,event.target.a.sprite]);
+    if(event.kind==='goal-contact')routes[event.contact.route]=(routes[event.contact.route]??0)+1;
+    reportEvent(event);
+   });
+   for(const effect of effects)if(effect.kind==='battle-mark')marks.add(effect.text);
+   if(effects.some(effect=>effect.kind==='armor-spark'))spark=true;
+  }
+  const loot=lootAnimations.map(({type,amount})=>({type,amount}));
+  return {marks:[...marks],spark,gameplay:{hits,routes,loot,coins:game.coins,lives:game.lives,reward:lastWaveReward,gateResult}};
+ };
+ const noLoot=rollKingdomLoot;
+ rollKingdomLoot=originalLoot;
+ try{return {on:replay(true),off:replay(false)};}
+ finally{battleFeedback=true;rollKingdomLoot=noLoot;}
+})()`,world);
+assert.deepEqual(feedbackReplay.on.gameplay,feedbackReplay.off.gameplay,'同场开关战场标记保留命中、路线、收入和余命');
+assert.ok(feedbackReplay.on.marks.includes('火炮塔 · 一炮 2 杀'));
+assert.ok(feedbackReplay.on.marks.includes('弩炮塔 · 贯穿 2 杀'));
+assert.equal(feedbackReplay.on.gameplay.loot[0]?.type,'gold','回放对照触发真实的金币袋收取动画');
+assert.deepEqual([...new Set(feedbackReplay.on.gameplay.hits.map(([,tower])=>tower))].sort(),['ballista','cannon','flame']);
+assert.ok(feedbackReplay.on.spark&&!feedbackReplay.off.spark&&feedbackReplay.off.marks.length===0);
+delete world.originalLoot;
 
 world.rollKingdomLoot=rollLoot;
 const run=source=>vm.runInContext(source,world);

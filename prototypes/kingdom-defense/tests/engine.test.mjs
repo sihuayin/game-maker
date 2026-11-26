@@ -8,16 +8,22 @@ const content = JSON.parse(await readFile(new URL('../config/game.json', import.
 assert.deepEqual(content.levels.map(level=>level.waves.length),[4,4,5,5,6],'五关战役共有 24 波');
 const waveSizes=content.levels.flatMap(level=>level.waves.map(wave=>(wave.spawns??wave).length));
 assert.ok(waveSizes.every(size=>size>=9),'增兵后战役每波至少 9 敌');
-assert.equal(waveSizes.reduce((total,size)=>total+size,0),353,'战役 24 波的出怪总数');
-assert.equal(waveSizes.at(-1),26,'王城最后一波为 26 敌');
+assert.equal(waveSizes.reduce((total,size)=>total+size,0),375,'战役 24 波的出怪总数');
+assert.equal(waveSizes.at(-1),36,'王城最后一波为 36 敌');
 for (const level of content.levels) {
   const finale=level===content.levels.at(-1);
+  const fordOrder=[1,0,2,6,4,3,5,7];
   const base = {path:level.path,paths:level.paths,slots:level.slots,cells:[],obstacles:[],waves:level.waves.length};
   const game = engine.createDefenseState(0,base,level);
   const rules = {tileSize:60,towers:content.towers,enemies:content.enemies};
   for (let wave=0;wave<level.waves.length&&!game.done;wave++) {
-    while(game.coins>=content.towers.archer.cost){const slot=game.l.slots.findIndex((_,i)=>!game.towers.some(t=>t.slot===i));if(slot<0)break;assert.equal(engine.buildTower(game,slot,'archer',rules.towers).ok,true);}
+    while(game.coins>=content.towers.archer.cost){
+      const slot=level.routeGate?fordOrder[game.towers.length]:game.l.slots.findIndex((_,i)=>!game.towers.some(t=>t.slot===i));
+      if(slot===undefined||slot<0)break;
+      assert.equal(engine.buildTower(game,slot,'archer',rules.towers).ok,true);
+    }
     assert.equal(engine.beginDefenseWave(game),true);
+    if(level.routeGate&&game.routeGate.route!==(wave===2?'south':'north'))assert.ok(engine.switchDefenseRouteGate(game));
     for(let tick=0;tick<20000&&game.phase==='wave';tick++)engine.advanceDefenseGame(game,.05,rules);
     if(!finale)assert.notEqual(game.lives,0, `${level.name} 第 ${wave+1} 波失败`);
     assert.notEqual(game.phase,'wave', `${level.name} 波次未结束`);

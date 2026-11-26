@@ -5,6 +5,8 @@ let hint='点击空地建塔 · 拖动战场',overlay={type:'loading',message:'�
 let waveLeaks={};
 let campaignProgress;
 let gatePreview=false,gateAnimation=0,gatePulse=0,gateResult=null,repairSlots=[];
+let detailedBuilding=null;
+let battleFeedback=true;
 let fordCrossings;
 let lastWaveReward=null,autoStartWaves;
 let lootAnimations=[];
@@ -12,6 +14,7 @@ const groundPatterns=new WeakMap();
 const imageLoads=new Map();
 const healthBarPositions=new WeakMap(),crowdedEnemies=new WeakSet();
 const waveIntelligence=new WeakMap();
+const waveHitThresholds=new WeakMap();
 const towerPreviewAngles=new WeakMap();
 const screen={width:0,height:0,dpr:1,rotated:false,insets:{}},camera={x:0,y:0,scale:1,fit:false,top:10,bottom:520},pointer={id:null,startX:0,startY:0,lastX:0,lastY:0,dragged:false,control:null,buildPress:null};
 const portraitViewport=window.matchMedia?.('(orientation: portrait)');
@@ -126,7 +129,14 @@ function reportEvent(event){
   sound(`shoot-${event.tower.type}`);
  }
  else if(event.kind==='direct-hit'&&event.shot.attack==='pierce'){
-  effects.push({kind:'single',x:event.impact.x,y:event.impact.y,life:.19,max:.19});
+  const armor=battleFeedback&&event.hit&&event.shot.type==='ballista'&&event.target.a?.sprite==='brute'&&
+   combatResistance(event.target.a,event.shot)>0;
+  effects.push({kind:armor?'armor-spark':'single',x:event.impact.x,y:event.impact.y,life:.19,max:.19});
+ }
+ else if(event.kind==='multi-kill'&&battleFeedback){
+  const name=content.towers[event.towerType].name;
+  const action={cannon:'一炮',ballista:'贯穿',flame:'扇面'}[event.towerType];
+  addKingdomBattleMark(event.impact,`${name} · ${action} ${event.count} 杀`,KINGDOM_UI.gold,1.15);
  }
  else if(event.kind==='impact'){
   const kind=event.shot.attack,duration=kind==='splash'?.40:kind==='slow'?.32:.18;
@@ -158,7 +168,7 @@ function reportEvent(event){
   scoutedRoute=null;waveLeaks={};gateAnimation=0;gatePulse=0;gateResult=null;repairSlots=[];lastWaveReward=null;
   if(game.trialReport)game.trialReport.waveRaidLeaks={north:0,south:0};
   const wave=game.levelConfig.waves[game.wave-1];
-  fordCrossings=game.trialBridge&&wave.timing
+  fordCrossings=wave.timing
    ?{seen:new WeakSet(),counts:{},frontCount:game.queue.filter(spawn=>spawn.route===undefined&&spawn.id===wave.timing.front).length}
    :null;
   hint=game.trialBridge?fordTrialBattleHint():game.routeGate?'敌人过岔口前，可以改道一次':'点击防御塔升级';
@@ -279,6 +289,36 @@ function rememberEnemyDeath(enemy,reward){
  if(nearby)nearby.reward+=reward;
  else effects.push({kind:'reward',x,y,life:.8,max:.8,reward});
 }
+function addKingdomBattleMark({x,y},text,color,life){
+ const marks=effects.filter(effect=>effect.kind==='battle-mark');
+ if(marks.length>=3)effects.splice(effects.indexOf(marks[0]),1);
+ const width=Array.from(text).reduce((size,glyph)=>size+(glyph.charCodeAt(0)>255?12:7),14);
+ effects.push({kind:'battle-mark',x,y,text,color,life,width});
+}
+
+const KINGDOM_BATTLE_MARK_OFFSETS=[[0,-47],[0,24],[-46,-31],[46,-31],[-45,37],[45,37],[0,-68],[0,57]];
+function drawKingdomBattleMarks(focus,healthBars,rewardLabels,marks){
+ const pixel=1/camera.scale,gap=3*pixel;
+ const zones=focus.zones;
+ for(const bar of healthBars)zones.push({x:bar.x-bar.width/2-gap,y:bar.y-gap,w:bar.width+2*gap,h:8*pixel});
+ for(const label of rewardLabels)zones.push({x:label.x-label.halfWidth-gap,y:label.y-label.halfHeight-gap,w:2*(label.halfWidth+gap),h:2*(label.halfHeight+gap)});
+ ctx.save();
+ const badge={};
+ for(const {x,y,text,color,life,width} of marks){
+  const size=12*pixel,h=20*pixel,w=width*pixel;
+  Object.assign(badge,{w,h});
+  const fits=KINGDOM_BATTLE_MARK_OFFSETS.some(([dx,dy])=>{
+   badge.x=x+dx*pixel-w/2;badge.y=y+dy*pixel-h/2;
+   return kingdomBattleCover(badge,focus)<1e-6;
+  });
+  if(!fits)continue;
+  zones.push({...badge});
+  ctx.globalAlpha=Math.min(1,life/.27);
+  drawKingdomBattlePanel(ctx,badge.x,badge.y,w,h);
+  drawKingdomText(ctx,text,badge.x+w/2,badge.y+h/2,size,color,'center',w-8*pixel);
+ }
+ ctx.restore();
+}
 function actionFrame(name,action,elapsed,loop=false){const animation=content.actions?.[name]?.[action];if(!animation)return `animation/${name}-idle`;const index=Math.floor(Math.max(0,elapsed)*animation.fps);return animation.frames[loop?index%animation.frames.length:Math.min(index,animation.frames.length-1)];}
 function kingdomPoseDuration(name,action){
  const animation=content.actions?.[name]?.[action];
@@ -330,7 +370,7 @@ function drawKingdomShot(shot){
 }
 
 function drawKingdomCombatEffect(effect,healthBars,rewardLabels,focus){
- if(effect.kind==='cone'||effect.kind==='pierce')return;
+ if(effect.kind==='cone'||effect.kind==='pierce'||effect.kind==='battle-mark')return;
  const art=game?.levelConfig.battleArt;
  if(art&&images[art.impacts]&&(effect.kind==='splash'||effect.kind==='slow'))return;
  const progress=1-effect.life/effect.max;
@@ -368,19 +408,21 @@ function drawKingdomCombatEffect(effect,healthBars,rewardLabels,focus){
  }else if(effect.kind==='breach'){
   drawKingdomText(ctx,'城堡受击',effect.x,effect.y-40-progress*20,15,'#ffb18a');
  }else{
-  const splash=effect.kind==='splash',frost=effect.kind==='slow';
-  ctx.strokeStyle=splash?'#f5c07d':frost?'#91e7f4':'#ffddb0';
-  ctx.lineWidth=splash?3:2;
-  const spokes=splash?8:frost?5:3;
+  const splash=effect.kind==='splash',frost=effect.kind==='slow',armor=effect.kind==='armor-spark';
+  ctx.strokeStyle=splash?'#f5c07d':frost?'#91e7f4':armor?'#fff4bd':'#ffddb0';
+  ctx.lineWidth=splash?3:armor?2.1/camera.scale:2;
+  const spokes=splash?8:frost?5:armor?6:3;
   ctx.lineCap='round';
+  const lift=armor?kingdomEnemySize('brute',kingdomSoldierSize())*.43:15;
   ctx.beginPath();
   for(let i=0;i<spokes;i++){
    const angle=i*2.39996+.4;
    const distance=(splash?34:frost?23:17)*progress+4;
-   const x=effect.x+Math.cos(angle)*distance,y=effect.y-15+Math.sin(angle)*distance*.7;
+   const x=effect.x+Math.cos(angle)*distance,y=effect.y-lift+Math.sin(angle)*distance*.7;
    ctx.moveTo(x,y);
    ctx.lineTo(x+Math.cos(angle)*6,y+Math.sin(angle)*6);
   }
+  if(armor){ctx.save();ctx.lineWidth+=2/camera.scale;ctx.strokeStyle='#754924';ctx.stroke();ctx.restore();}
   ctx.stroke();
  }
  ctx.restore();
@@ -517,6 +559,7 @@ async function startKingdomGame(){
   if(!response.ok)throw Error('无法加载游戏配置');
   content=await response.json();
   const trial=content.fordTrial&&(window.kingdomTrial?.()||/(?:^|[?&])trial=fords(?:&|$)/.test(window.location?.search??''));
+  battleFeedback=!(window.kingdomFeedbackOff?.()||/(?:^|[?&])feedback=off(?:&|$)/.test(window.location?.search??''));
   await openKingdomLevel(trial?FORD_TRIAL:loadLevel(),{tutorial:!trial,shared:kingdomSharedAssetNames(content)});
  }catch(error){
   console.error(error);
@@ -534,7 +577,7 @@ function reset(index,trialBridge,trialVersion='base'){
  const goalY=config.goalContact?.y??config.path.at(-1)[1];
  camera.top=Math.min(goalY-62,...rows)-12;
  camera.bottom=Math.max(goalY+28,...rows)+12;
- effects=[];lootAnimations=[];selected=null;settingRally=false;scoutedRoute=null;buildPreview=null;waveLeaks={};lastWaveReward=null;
+ effects=[];lootAnimations=[];selected=null;detailedBuilding=null;settingRally=false;scoutedRoute=null;buildPreview=null;waveLeaks={};lastWaveReward=null;
  gatePreview=false;gateAnimation=0;gatePulse=0;gateResult=null;repairSlots=[];overlay=null;
  fordCrossings=null;
  clearKingdomPointer();
@@ -683,7 +726,7 @@ function drawKingdomCombatHealth(actors,elapsed,focus){
  ctx.restore();
  return visible;
 }
-function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate){
+function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,markZones){
  const actors=[];
  for(const barracks of game.barracks){
   drawKingdomGlyph(ctx,'rally',barracks.rally.x,barracks.rally.y-11,20,'#bfe5e9');
@@ -701,6 +744,7 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate){
   actors.push({x:point.x,y:point.y,frame,size:kingdomEnemySize(name,soldierSize),unit:enemy,friendly:false,hit});
  }
  const enemies=actors.filter(actor=>!actor.friendly);
+ if(markZones)for(const {x,y,size} of actors)markZones.push({x:x-size*.42,y:y-size*.93,w:size*.84,h:size+12/camera.scale});
  const crowdWidth=Math.min(42,16/camera.scale),crowdHeight=Math.min(24,12/camera.scale);
  for(const actor of enemies){
   const padding=crowdedEnemies.has(actor.unit)?3/camera.scale:0;
@@ -770,7 +814,7 @@ function drawFordPreviewMarkers(enemies,bars,focus,destination){
 }
 function kingdomRouteEntry(path){return positionAlongPath(path,game.routeGate?game.routeGate.forkDistance+150:76);}
 
-function drawKingdomRouteFlags(paths,focus){
+function drawKingdomRouteFlags(paths,focus,markZones){
  if(!paths&&!scoutedRoute)return;
  const entrances=scoutedRoute==='main'?{...paths,main:game.l.path}:paths;
  const intel=game.phase==='build'&&paths?kingdomWaveIntel(game.levelConfig,game.wave):null;
@@ -789,6 +833,7 @@ function drawKingdomRouteFlags(paths,focus){
   const size=Math.max(17,12/camera.scale),width=label.length*size*.81;
   const above={x:x-30,y:y-55,w:width+38,h:28};
   const labelY=kingdomBattleCover(above,focus)>kingdomBattleCover({...above,y:y+21},focus)?y+35:y-42;
+  markZones?.push({...above,y:labelY-14});
   drawKingdomGlyph(ctx,'rally',x-15,labelY+1,31,info.color);
   drawKingdomText(ctx,label,x+4,labelY,size,info.color,'left',width);
  }
@@ -843,7 +888,7 @@ function kingdomGateView(){
  const main=preparing?wave.spawns.filter(spawn=>!spawn.route):[];
  return {
   route,next,available,preparing,fixed,locked,movable,result:gateResult,used:gate.used&&!preparing,
-  timing:fordTimingStatus(wave,available),
+  timing:fordTimingStatus(wave,available),training:!!game.trialBridge,
   guided:!!game.trialBridge&&game.wave===1&&available,
   trialStage:game.trialBridge&&preparing?game.wave+1:null,
   preview:gatePreview&&(preparing||available),
@@ -900,7 +945,7 @@ function drawKingdomFordRoutes(view){
  ctx.restore();
 }
 
-function drawFordForkLine(focus){
+function drawFordForkLine(focus,markZones){
  const {forkIndex}=game.levelConfig.routeGate;
  const path=game.l.paths[game.routeGate.route];
  const [x,y]=path[forkIndex],[ax,ay]=path[forkIndex-1];
@@ -915,11 +960,12 @@ function drawFordForkLine(focus){
  const labels=[{x:x-w/2,y:y+edge+7/scale,w,h},{x:x-w/2,y:y-edge-h-8/scale,w,h}];
  const badge=labels.find(rect=>kingdomBattleCover(rect,focus)<1e-6);
  if(!badge)return;
+ markZones?.push(badge);
  drawKingdomBattlePanel(ctx,badge.x,badge.y,w,h);
  drawKingdomText(ctx,'过线锁定',badge.x+w/2,badge.y+h/2,12/scale,FORD_LOCK_COLOR,'center',w-6/scale);
 }
 
-function drawKingdomFordSigns(view,focus){
+function drawKingdomFordSigns(view,focus,markZones){
  if(!view)return;
  const guidance=view.guided&&!view.preview;
  const routeId=view.preview||guidance?view.next:scoutedRoute??view.route;
@@ -943,6 +989,7 @@ function drawKingdomFordSigns(view,focus){
   const preferred={x:left,y:y+(id==='north'?46:-46-blockHeight),w,h:blockHeight};
   const other={...preferred,y:y+(id==='north'?-46-blockHeight:46)};
   const badge=kingdomBattleCover(preferred,focus)<=kingdomBattleCover(other,focus)?preferred:other;
+  markZones?.push(badge);
   ctx.save();
   drawKingdomBattlePanel(ctx,badge.x,badge.y,badge.w,h,false,active);
   const color=livePreview&&!active?FORD_LOCK_COLOR:active||!raid?KINGDOM_ROUTES[id].color:FORD_RAID_COLOR;
@@ -1037,7 +1084,13 @@ function drawKingdomBuildingRange(slot,current,next,previewRoad=false){
  }
  if(current.pierce||current.coneDegrees){
   const tower=game.towers.find(item=>item.slot===slot);
-  const angle=tower?.cool>0?tower.angle:kingdomPreviewAim(slot,current);
+  const compare=tower===detailedBuilding&&next;
+  const angle=!compare&&tower?.cool>0?tower.angle:kingdomPreviewAim(slot,current);
+  if(compare){
+   ctx.save();ctx.globalAlpha=.55;
+   drawKingdomTowerPattern(x,y,angle,next,true);
+   ctx.restore();
+  }
   drawKingdomTowerPattern(x,y,angle,current,true);
  }
  ctx.restore();
@@ -1077,6 +1130,14 @@ function drawBattlefield(bounds,elapsed,hud,gate){
  const landscape=kingdomLandscape(screen.width,screen.height);
  const soldierSize=kingdomSoldierSize();
  const focus=landscape&&hud&&bounds?kingdomBattleFocus(hud,bounds):undefined;
+ const marks=effects.some(effect=>effect.kind==='battle-mark')?effects.filter(effect=>effect.kind==='battle-mark'):null;
+ const markBase=marks&&hud&&bounds?(focus??kingdomBattleFocus(hud,bounds)):null;
+ const markFocus=markBase?{...markBase,zones:[...markBase.zones]}:null;
+ const markZones=markFocus?.zones;
+ if(markZones&&hud.gateMarker){
+  const {x,y,w,h}=hud.gateMarker,offset=cameraOffset(),scale=camera.scale;
+  markZones.push({x:(x-offset.x)/scale,y:(y-offset.y)/scale,w:w/scale,h:h/scale});
+ }
  const towerScale=kingdomTowerScale();
  if(game.routeGate)drawKingdomFordRoutes(gate);
  for(const prop of level.scenery??[])sprite(prop.asset,prop.x,prop.y+prop.height/2,prop.width,prop.height);
@@ -1087,10 +1148,10 @@ function drawBattlefield(bounds,elapsed,hud,gate){
   sprite(item.asset,item.x,bottom,w,h);
  }
  if(game.routeGate){
-  if(gate&&!gate.preparing&&(gate.preview||(game.trialBridge&&gate.available&&gate.timing)))drawFordForkLine(focus);
-  drawKingdomFordSigns(gate,focus);drawKingdomFordSignal(gate);
+  if(gate&&!gate.preparing&&(gate.preview||(gate.available&&gate.timing)))drawFordForkLine(focus,markZones);
+  drawKingdomFordSigns(gate,focus,markZones);drawKingdomFordSignal(gate);
  }
- else drawKingdomRouteFlags(level.paths,focus);
+ else drawKingdomRouteFlags(level.paths,focus,markZones);
  for(const effect of effects)drawKingdomGroundImpact(effect);
  const building=selectedKingdomBuilding(),preview=activeKingdomBuildPreview();
  if(building)drawKingdomBuildingRange(selected,building.current,building.next);
@@ -1132,7 +1193,7 @@ function drawBattlefield(bounds,elapsed,hud,gate){
   const size=death.kind==='soldier'?soldierSize:kingdomEnemySize(death.kind,soldierSize);
   drawKingdomUnit(actionFrame(death.kind,'death',death.time),death.x,death.y,death.facing,size);
  }
- const healthBars=drawKingdomCombatants(soldierSize,elapsed,focus,gate);
+ const healthBars=drawKingdomCombatants(soldierSize,elapsed,focus,gate,markZones);
  const goal=level.goalContact??{x:930,y:level.path.at(-1)[1]},stage=castleDamageStage(game.lives,level.initialLives);
  sprite(`castle-damage-${stage}`,goal.x,goal.y+28,88,98);
  if(game.homeHurt>0){
@@ -1142,6 +1203,7 @@ function drawBattlefield(bounds,elapsed,hud,gate){
  for(const shot of game.shots)drawKingdomShot(shot);
  const rewardLabels=[];
  for(const effect of effects)drawKingdomCombatEffect(effect,healthBars,rewardLabels,focus);
+ if(markFocus)drawKingdomBattleMarks(markFocus,healthBars,rewardLabels,marks);
 }
 const KINGDOM_ATTACK_ICONS={single:'single',splash:'blast',slow:'frost',pierce:'pierce',cone:'fire'};
 const KINGDOM_ATTACK_ICONS_COLOR={single:'#ffd789',blast:'#ffc179',frost:'#a6e4ec',pierce:'#f6dfa9',fire:'#ffae77',rally:'#b5d3de'};
@@ -1155,6 +1217,7 @@ function hudItems(building){
   return [
    ...(type==='barracks'?[{id:'rally',glyph:'rally',disabled:game.paused}]:[]),
    ...(next?[{id:'upgrade',glyph:'upgrade',price:next.upgradeCost,disabled:game.paused||game.coins<next.upgradeCost}]:[]),
+   ...(game.levelConfig.tacticalUpgrades&&next?[{id:'tower-details',glyph:'tower-details',active:detailedBuilding===building.unit}]:[]),
    {id:'remove',glyph:'remove',disabled:game.paused}
   ];
  }
@@ -1169,6 +1232,7 @@ function kingdomBuildingInfo({unit,name,type,current,next}){
   :`${KINGDOM_ATTACK_ATTRIBUTES[current.attribute]} ${current.damage} · ${current.interval}秒/${current.coneDegrees?'跳':'击'} · 射程 ${current.range}`;
  if(unit.reinforcementTime>0)return {title,stats:`剩余 ${Math.ceil(unit.reinforcementTime)} 战斗秒`,details};
  if(!next)return {title,stats:'已达最高等级',details};
+ if(game.levelConfig.tacticalUpgrades)return kingdomAdvancedBuildingInfo(title,{unit,type,current,next});
  const damage=`伤害 ${current.damage}→${next.damage}`;
  if(type==='barracks'&&next.respawnTime)return {title,details,stats:`补员 ${current.respawnTime}→${next.respawnTime}秒 · 生命 ${current.hp}→${next.hp}`};
  if(type==='barracks')return {title,details,stats:`兵员生命 ${current.hp}→${next.hp} · 伤害 +${next.damage-current.damage}`};
@@ -1180,6 +1244,67 @@ function kingdomBuildingInfo({unit,name,type,current,next}){
  if(next.coneDegrees)gain=`扇面 ${current.coneDegrees}°→${next.coneDegrees}°`;
  if(type==='archer'&&unit.level===1)gain=`间隔 ${current.interval}→${next.interval} 秒`;
  return {title,details,stats:`${damage} · ${gain}`,rangeLabel:next.range>current.range?'蓝圈为升级射程':null};
+}
+function kingdomHitThreshold({unit,type,current,next}){
+ const target=type==='cannon'?'goblin':type==='ballista'?'brute':null;
+ const wave=game.levelConfig.waves[game.wave];
+ if(!target||!wave)return null;
+ let saved=waveHitThresholds.get(wave);
+ if(!saved){saved=new Map();waveHitThresholds.set(wave,saved);}
+ const key=`${unit.slot}:${type}:${unit.level}`;
+ if(!saved.has(key))saved.set(key,kingdomCoveredHitThreshold(unit.slot,type,target,current,next));
+ return saved.get(key);
+}
+function kingdomCoveredHitThreshold(slot,type,target,current,next){
+ const [x,y]=game.l.slots[slot],range=Math.max(current.range,next.range);
+ const paths=game.l.paths;
+ const goal=game.levelConfig.goalContact;
+ const covers=path=>{
+  if(!path)return false;
+  // The castle ends the targetable route at its western contact edge.
+  const edge=goal?goal.x-(goal.radius??12):null;
+  const end=edge===null?-1:path.findIndex(([px])=>px>=edge);
+  if(end>0){
+   const [ax,ay]=path[end-1],[bx,by]=path[end];
+   path=[...path.slice(0,end),[edge,ay+(by-ay)*(edge-ax)/(bx-ax)]];
+  }
+  return distanceToPath(x,y,path)<=range;
+ };
+ const counts=kingdomWaveIntel(game.levelConfig,game.wave);
+ const eligible=[...counts].some(([route,units])=>units.has(target)&&(route!=='main'?covers(paths?.[route]):
+  game.routeGate?game.routeGate.routes.every(routeId=>covers(paths[routeId])):covers(game.l.path)));
+ if(!eligible)return null;
+ const spec=content.enemies[target];
+ const enemy={...spec,...game.levelConfig.enemyModifiers?.[spec.sprite]};
+ const hp=enemy.hp*game.levelConfig.hpMultiplier;
+ const hits=stats=>Math.ceil(hp/combatDamageAmount(enemy,{...stats,type}));
+ const before=hits(current),after=hits(next);
+ if(!Number.isFinite(before)||!Number.isFinite(after)||after>=before)return null;
+ return type==='cannon'?`轻兵 ${before}→${after} 炮`:`重甲 ${before}→${after} 次首目标命中`;
+}
+function kingdomAdvancedBuildingInfo(title,building){
+ const {unit,type,current,next}=building;
+ const threshold=kingdomHitThreshold(building);
+ let gain,lines;
+ if(type==='barracks'){
+  const life=`士兵最大生命 ${current.hp}→${next.hp}`;
+  const respawn=`补员 ${current.respawnTime}→${next.respawnTime??current.respawnTime} 秒`;
+  gain=next.respawnTime?`拦截 · ${respawn}`:`拦截 · ${life}`;
+  lines=[life,`士兵伤害 ${current.damage}→${next.damage}`,respawn];
+ }else{
+  if(type==='archer')gain=`快攻补刀 · ${current.interval}→${next.interval} 秒/击`;
+  if(type==='cannon')gain=`爆炸半径 ${current.splashRadius}→${next.splashRadius}`;
+  if(type==='mage')gain=next.nearbySlow?`最多额外减速 ${next.nearbySlow.targets} 敌`:`减速 ${Math.round((1-current.slowFactor)*100)}%→${Math.round((1-next.slowFactor)*100)}%`;
+  if(type==='ballista')gain=next.pierce.targets>current.pierce.targets?`贯穿 ${current.pierce.targets}→${next.pierce.targets} 敌`:`贯穿宽度 ${2*current.pierce.halfWidth}→${2*next.pierce.halfWidth}`;
+  if(type==='flame')gain=`扇面 ${current.coneDegrees}°→${next.coneDegrees}°`;
+  lines=[`${KINGDOM_ATTACK_ATTRIBUTES[current.attribute]} ${current.damage}→${next.damage} · 射程 ${current.range}→${next.range}`,
+   `间隔 ${current.interval}→${next.interval} 秒/${current.coneDegrees?'跳':'击'}`];
+  if(type==='cannon'||type==='flame')lines.push(gain);
+  if(type==='mage')lines.push(`${gain} · 主目标 ${current.slowDuration}→${next.slowDuration}秒`);
+  if(type==='ballista')lines.push(`贯穿 ${next.pierce.targets} 敌 · 后续 ${Math.round(next.pierce.secondaryDamage*100)}% · 破甲 ${Math.round(next.armorPierce*100)}%`);
+  if(threshold)lines.push('按满血敌人、单塔连续命中计算');
+ }
+ return {title,stats:threshold??gain,detailLines:detailedBuilding===unit?lines:null};
 }
 function activeKingdomBuildPreview(){
  if(!buildPreview||buildPreview.slot!==selected||game.done)return null;
@@ -1485,6 +1610,11 @@ function performHud(id){
   if(!switchDefenseRouteGate(game))return;
   gateAnimation=.42;gatePulse=FORD_PULSE_DURATION;gatePreview=false;scoutedRoute=null;
   gateResult={route:view.next,count:view.movable};
+  if(battleFeedback){
+   const [x,y]=game.levelConfig.routeGate.bridges[view.next];
+   const text=`${FORD_BRIDGES[view.next]}改道 ${view.movable} · ${FORD_BRIDGES[view.route]}留 ${view.locked[view.route]}`;
+   addKingdomBattleMark({x,y},text,KINGDOM_ROUTES[view.next].color,1.8);
+  }
   if(turn){game.trialReport.redirected+=turn.count;game.trialReport.turns.push(turn);}
   hint='';sound('build');
   return;
@@ -1504,10 +1634,11 @@ function performHud(id){
   if(overlay?.nextName)openKingdomLevel(game.i+1,{back:{...overlay,nextIn:null}});
   return;
  }
- if(id==='close-selection'){selected=null;settingRally=false;buildPreview=null;hint='';return;}
+ if(id==='close-selection'){selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;hint='';return;}
  if(selected===null||game.paused||game.done)return;
  const building=selectedKingdomBuilding();
  const barracks=building?.type==='barracks'?building.unit:null,tower=building&&!barracks?building.unit:null;
+ if(id==='tower-details'&&game.levelConfig.tacticalUpgrades&&building?.next){detailedBuilding=detailedBuilding===building.unit?null:building.unit;return;}
  if(id==='rally'&&barracks){settingRally=!settingRally;hint=settingRally?'点击道路设置集结点':'已取消设置集结点';return;}
  if(id==='upgrade'){
   const result=barracks?upgradeBarracks(game,barracks,building.next):tower?upgradeTower(game,tower,content.towers):null;
@@ -1558,6 +1689,7 @@ function handleTap(ui,target,x,y){
  const occupied=[...game.towers,...game.barracks].map(building=>building.slot);
  const slot=nearestBuildSlot(game.l.slots,point,1000*camera.scale,1000,occupied,kingdomTowerScale());
  if(game.loot.placing){deployKingdomReinforcement(slot);return;}
+ detailedBuilding=null;
  selected=slot<0?null:slot;
  buildPreview=null;
  hint=selected===null?'请选择标有＋的空地':selectedKingdomBuilding()?'':'点按建造 · 长按看范围';
@@ -1612,7 +1744,7 @@ canvas.addEventListener('keydown',event=>{
   return;
  }
  if(game?.paused){if(['Escape','Enter',' '].includes(event.key)){event.preventDefault();performHud('resume');}return;}
- if(event.key==='Escape'){settingRally=false;selected=null;buildPreview=null;gatePreview=false;if(game)game.loot.placing=false;hint='点击空地建塔 · 拖动战场';}
+ if(event.key==='Escape'){settingRally=false;selected=null;detailedBuilding=null;buildPreview=null;gatePreview=false;if(game)game.loot.placing=false;hint='点击空地建塔 · 拖动战场';}
  else if(event.key===' '){event.preventDefault();performHud('pause');}
  else if(event.key==='Enter'){event.preventDefault();performHud('start');}
  else if(event.key.toLowerCase()==='f'){event.preventDefault();performHud('zoom');}

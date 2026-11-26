@@ -44,12 +44,18 @@ function stepDefenseGame(state, dt, rules, emit) {
     if (!shot.direct) continue;
     const targets = selectDirectTowerTargets(shot, state.enemies, positionOf, valid);
     const secondary = shot.pierce ? { ...shot, damage: shot.damage * shot.pierce.secondaryDamage } : shot;
+    let defeated = 0, firstDefeat;
     for (const [index, target] of targets.entries()) {
       const impact = positionOf(target), strike = index === 0 ? shot : secondary;
       const hit = resolveCombatHit(state, target, strike, rules.tileSize);
-      emit({ kind: 'direct-hit', shot: strike, impact });
-      emit({ kind: 'hit', target, hit });
+      emit({ kind: 'direct-hit', shot: strike, impact, target, hit });
+      emit({ kind: 'hit', towerType: shot.type, target, hit });
+      if (hit?.kind === 'enemy-defeated') {
+        firstDefeat ??= impact;
+        defeated++;
+      }
     }
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, count: defeated, impact: firstDefeat });
   }
   for (const shot of state.shots) {
     const path = shot.target?.route === undefined ? state.l.path : state.l.paths[shot.target.route];
@@ -59,11 +65,14 @@ function stepDefenseGame(state, dt, rules, emit) {
     const targets = shot.attack === 'splash'
       ? selectSplashTargets(shot.target, state.enemies, result.impact, shot.splashRadius, positionOf, valid)
       : [shot.target];
+    let defeated = 0;
     for (const target of targets) {
       if (!valid(target)) continue;
       const hit = resolveCombatHit(state, target, shot, rules.tileSize);
-      emit({ kind: 'hit', target, hit });
+      emit({ kind: 'hit', towerType: shot.type, target, hit });
+      if (hit?.kind === 'enemy-defeated') defeated++;
     }
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, count: defeated, impact: result.impact });
     if (shot.nearbySlow) spreadCombatSlow(shot.target, state.enemies, result.impact, shot.nearbySlow, positionOf, valid);
   }
   state.shots = state.shots.filter(shot => !shot.done);

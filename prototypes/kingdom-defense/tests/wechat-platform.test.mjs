@@ -13,6 +13,10 @@ for(const name of ['onTouchStart','onTouchMove','onTouchEnd','onTouchCancel','on
 const platform=world.createKingdomWeChatPlatform(wx,{levels:[1,2]});
 assert.equal(platform.document.getElementById('game').getBoundingClientRect().width,844);
 assert.equal(platform.window.devicePixelRatio,2);
+assert.equal(platform.window.kingdomFeedbackOff(),false);
+wx.getLaunchOptionsSync=()=>({query:{trial:'fords',feedback:'off'}});
+assert.equal(platform.window.kingdomFeedbackOff(),true);
+assert.equal(platform.window.kingdomTrial(),true);
 assert.deepEqual({...platform.window.kingdomInsets()},{left:47,right:47,top:0,bottom:21,capsule},'保留横屏安全区与胶囊矩形');
 const readyWindowInfo=wx.getWindowInfo;
 wx.getWindowInfo=()=>({...readyWindowInfo(),safeArea:{left:0,right:390,top:47,bottom:810}});

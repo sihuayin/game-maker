@@ -10,11 +10,17 @@ function selectCombatTarget(focus, enemies, canAttack, mode = 'first', firstScor
   return eligible.sort((a, b) => score(b) - score(a))[0];
 }
 
+function combatResistance(enemy, shot) {
+  return enemy?.damageReductionByTower?.[shot.type] ?? enemy?.damageReductionByAttribute?.[shot.attribute] ?? enemy?.damageReduction ?? 0;
+}
+
+function combatDamageAmount(enemy, shot) {
+  return shot.damage * (1 - combatResistance(enemy, shot) * (1 - (shot.armorPierce ?? 0)));
+}
+
 // A valid hit applies damage before slow; the caller handles deaths, rewards and presentation.
 function applyCombatDamage(target, shot, isEnemy) {
-  const resistance = isEnemy ? (target.a?.damageReductionByTower?.[shot.type] ?? target.a?.damageReductionByAttribute?.[shot.attribute] ?? target.a?.damageReduction ?? 0) : 0;
-  const reduction = resistance * (1 - (shot.armorPierce ?? 0));
-  target.hp -= shot.damage * (1 - reduction);
+  target.hp -= combatDamageAmount(isEnemy ? target.a : null, shot);
   const slow = shot.attack === 'slow' ? { duration: shot.slowDuration, factor: shot.slowFactor } : shot.slowEffect;
   const slowResistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
   if (isEnemy && slow && slowResistance < 1) {

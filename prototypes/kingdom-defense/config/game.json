@@ -1907,6 +1907,7 @@
     },
     {
       "name": "双渡口",
+      "tacticalUpgrades": true,
       "theme": "valley",
       "cameraStart": [
         475,
@@ -2225,34 +2226,18 @@
         {
           "gateRoute": "north",
           "reward": 59,
+          "timing": {
+            "front": "brute",
+            "rear": "goblin"
+          },
           "spawns": [
             {
-              "enemy": "goblin",
+              "enemy": "brute",
               "at": 0
             },
             {
-              "enemy": "goblin",
-              "at": 0.27
-            },
-            {
-              "enemy": "goblin",
-              "at": 0.83
-            },
-            {
-              "enemy": "raider",
-              "at": 1.39
-            },
-            {
               "enemy": "brute",
-              "at": 2.71
-            },
-            {
-              "enemy": "goblin",
-              "at": 3.25
-            },
-            {
-              "enemy": "goblin",
-              "at": 3.71
+              "at": 0.62
             },
             {
               "enemy": "raider",
@@ -2260,25 +2245,45 @@
               "at": 4.03
             },
             {
-              "enemy": "goblin",
-              "at": 4.7
-            },
-            {
               "enemy": "raider",
               "route": "south",
               "at": 5.34
             },
             {
-              "enemy": "raider",
-              "at": 5.73
+              "enemy": "goblin",
+              "at": 5.75
             },
             {
               "enemy": "goblin",
-              "at": 6.48
+              "at": 5.96
             },
             {
-              "enemy": "brute",
-              "at": 7.13
+              "enemy": "goblin",
+              "at": 6.17
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.38
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.59
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.8
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.01
+            },
+            {
+              "enemy": "raider",
+              "at": 8
+            },
+            {
+              "enemy": "raider",
+              "at": 8.73
             }
           ]
         },
@@ -2441,6 +2446,7 @@
     },
     {
       "name": "王城守卫",
+      "tacticalUpgrades": true,
       "theme": "highlands",
       "cameraStart": [
         605,
@@ -2827,99 +2833,119 @@
           "reward": 63,
           "spawns": [
             {
-              "enemy": "raider",
-              "route": "south",
-              "at": 0
-            },
-            {
-              "enemy": "raider",
+              "enemy": "brute",
               "route": "north",
-              "at": 0
+              "at": 0.0
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 0.55
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 1.01
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 1.01
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 2.01
+              "at": 0.0
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 2.01
-            },
-            {
-              "enemy": "goblin",
-              "route": "north",
-              "at": 2.05
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 2.57
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 3.02
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 3.02
-            },
-            {
-              "enemy": "goblin",
-              "route": "north",
-              "at": 3.57
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 4.03
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 4.03
+              "at": 0.22
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 4.58
+              "at": 0.44
             },
             {
-              "enemy": "raider",
-              "route": "north",
-              "at": 5.04
-            },
-            {
-              "enemy": "brute",
+              "enemy": "goblin",
               "route": "south",
-              "at": 5.04
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 5.59
+              "at": 0.66
             },
             {
               "enemy": "brute",
               "route": "north",
-              "at": 6.04
+              "at": 0.7
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.88
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.1
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.32
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.4
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.54
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.6
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.88
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.0
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 2.1
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.16
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.44
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.58
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.72
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3.0
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.16
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3.28
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3.56
             }
           ]
         },
@@ -2928,108 +2954,148 @@
           "spawns": [
             {
               "enemy": "brute",
-              "route": "north",
-              "at": 0
-            },
-            {
-              "enemy": "raider",
               "route": "south",
-              "at": 0
+              "at": 0.0
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 0.45
+              "at": 0.0
             },
             {
               "enemy": "brute",
               "route": "north",
-              "at": 0.96
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 0.96
-            },
-            {
-              "enemy": "goblin",
-              "route": "north",
-              "at": 1.42
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 1.91
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 1.91
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 2.4
-            },
-            {
-              "enemy": "goblin",
-              "route": "north",
-              "at": 2.41
-            },
-            {
-              "enemy": "goblin",
-              "route": "north",
-              "at": 2.86
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 2.86
+              "at": 0.0
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 3.4
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 3.81
+              "at": 0.19
             },
             {
               "enemy": "brute",
               "route": "south",
-              "at": 3.81
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 4.22
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 4.77
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 4.77
+              "at": 0.38
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 5.2
+              "at": 0.38
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.57
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.76
             },
             {
               "enemy": "brute",
+              "route": "north",
+              "at": 0.78
+            },
+            {
+              "enemy": "goblin",
               "route": "south",
-              "at": 5.72
+              "at": 0.95
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.14
             },
             {
               "enemy": "raider",
               "route": "north",
-              "at": 5.72
+              "at": 1.26
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.33
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.35
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.52
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.56
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.71
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.76
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.9
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.09
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.26
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.28
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.47
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.65
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.66
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.76
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.3
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.95
             }
           ]
         },
@@ -3039,132 +3105,182 @@
             {
               "enemy": "brute",
               "route": "north",
-              "at": 0
+              "at": 0.0
             },
             {
               "enemy": "brute",
               "route": "south",
-              "at": 0
-            },
-            {
-              "enemy": "goblin",
-              "route": "south",
-              "at": 0.52
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 0.94
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 0.94
+              "at": 0.0
             },
             {
               "enemy": "goblin",
               "route": "north",
-              "at": 1.47
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 1.88
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 1.88
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 2.41
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 2.82
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 2.82
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 3.15
-            },
-            {
-              "enemy": "goblin",
-              "route": "north",
-              "at": 3.36
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 3.76
-            },
-            {
-              "enemy": "raider",
-              "route": "south",
-              "at": 3.76
+              "at": 0.0
             },
             {
               "enemy": "goblin",
               "route": "south",
-              "at": 4.16
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 4.69
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 4.69
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 5.1
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 5.63
-            },
-            {
-              "enemy": "raider",
-              "route": "north",
-              "at": 5.63
-            },
-            {
-              "enemy": "goblin",
-              "route": "south",
-              "at": 5.71
-            },
-            {
-              "enemy": "brute",
-              "route": "south",
-              "at": 6.57
-            },
-            {
-              "enemy": "brute",
-              "route": "north",
-              "at": 6.57
+              "at": 0.15
             },
             {
               "enemy": "goblin",
               "route": "north",
-              "at": 7.46
+              "at": 0.18
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.32
             },
             {
               "enemy": "brute",
               "route": "south",
-              "at": 7.57
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.33
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.36
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0.45
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.51
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.54
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0.6
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.64
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0.64
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0.67
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.69
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.72
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0.82
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.87
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0.89
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.96
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0.96
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.04
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.11
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.26
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.28
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 1.28
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.33
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.48
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.55
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.6
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 1.6
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.7
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.77
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.99
             }
           ]
         }

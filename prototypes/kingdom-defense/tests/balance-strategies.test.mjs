@@ -11,14 +11,15 @@ const placements=[
  originalPlacements,
  originalPlacements,
  [[0,1,8,5,7,4,9,3,6,2],[3,8,4,5,1,7,9,2,0,6],[9,0,6,3,8,2,4,5,7,1],[0,8,4,7,9,3,5,1,2,6]],
- [[3,4,6,2,1,0,5,7],[3,4,1,6,2,0,5,7],[1,0,2,6,4,3,5,7],[1,2,4,0,6,3,5,7]],
- [[2,3,8,4,7,1,5,6,9,0],[5,6,4,0,9,2,8,7,3,1],null,[5,6,4,0,9,2,8,7,3,1]]
+ [[3,4,6,2,1,0,5,7],[3,4,1,6,2,0,5,7],[1,2,6,7,3,4,5,0],[1,0,2,6,4,3,5,7]],
+ [[2,3,8,4,7,1,5,6,9,0],[5,6,4,0,9,2,8,7,3,1],null,[4,0,7,6,1,5,3,8,2,9]]
 ];
 for(const [index,level] of content.levels.entries())for(const [planIndex,preferred] of placements[index].entries()){
  if(!preferred)continue;
  const [name,types]=index===4&&planIndex===3?['兵营开局再补三类塔',['barracks','cannon','archer','mage']]:plans[planIndex];
  const game=engine.createDefenseState(index,{path:level.path,paths:level.paths,slots:level.slots,cells:[],obstacles:[],waves:level.waves.length},level);
  const rules={tileSize:60,towers:content.towers,enemies:content.enemies};let next=0;
+ const lateLeaks=[];
  for(let wave=0;wave<level.waves.length&&!game.done;wave++){
   for(;;){
    const slot=preferred.find(i=>!game.towers.some(t=>t.slot===i)&&!game.barracks.some(b=>b.slot===i));if(slot===undefined)break;
@@ -26,11 +27,17 @@ for(const [index,level] of content.levels.entries())for(const [planIndex,preferr
    const result=type==='barracks'?engine.buildBarracks(game,slot,spec):engine.buildTower(game,slot,type,content.towers);assert.equal(result.ok,true);next++;
   }
   assert.equal(engine.beginDefenseWave(game),true);
-  if(level.routeGate&&game.routeGate.route!==(planIndex<2?'south':'north'))assert.ok(engine.switchDefenseRouteGate(game));
-  for(let tick=0;tick<20000&&game.phase==='wave';tick++)engine.advanceDefenseGame(game,.05,rules,()=>{});
+  const fordsRoute=planIndex<2?'south':wave===2?'south':wave===3&&planIndex===2?'south':'north';
+  if(level.routeGate&&game.routeGate.route!==fordsRoute)assert.ok(engine.switchDefenseRouteGate(game));
+  const leaks={north:0,south:0};
+  for(let tick=0;tick<20000&&game.phase==='wave';tick++)engine.advanceDefenseGame(game,.05,rules,event=>{
+   if(event.kind==='goal-contact'&&event.contact.route)leaks[event.contact.route]++;
+  });
+  if(wave>=3)lateLeaks.push([leaks.north,leaks.south]);
   assert.notEqual(game.phase,'wave',`${level.name} ${name} 波次结束`);
  }
  assert.ok(game.done&&game.lives>0,`${level.name} ${name} 能以正常资源通关`);
+ if(index===4&&planIndex<2)assert.deepEqual(lateLeaks,[[0,0],[0,0],planIndex===0?[2,3]:[3,0]],`${level.name} 一级 ${name} 的后半段分路结果`);
  console.log(`${level.name} / ${name}: 生命 ${game.lives}`);
 }
 

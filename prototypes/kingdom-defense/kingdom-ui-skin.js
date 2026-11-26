@@ -90,6 +90,10 @@ function drawKingdomGlyph(ctx,id,x,y,size,color=KINGDOM_UI.cream,angle=0){
   path();ctx.moveTo(0,11);ctx.quadraticCurveTo(-13,7,-7,-3);ctx.lineTo(-3,0);ctx.quadraticCurveTo(3,-4,0,-11);ctx.quadraticCurveTo(14,-5,9,6);ctx.quadraticCurveTo(5,11,0,11);ctx.closePath();fill();
  }
  else if(id==='upgrade'){path();ctx.moveTo(0,-10);ctx.lineTo(9,-1);ctx.lineTo(4,-1);ctx.lineTo(4,9);ctx.lineTo(-4,9);ctx.lineTo(-4,-1);ctx.lineTo(-9,-1);ctx.closePath();fill();}
+ else if(id==='tower-details'){
+  path();ctx.roundRect(-8,-10,16,20,3);fill();
+  ctx.strokeStyle=KINGDOM_UI.ink;path();ctx.moveTo(-4,-3);ctx.lineTo(4,-3);ctx.moveTo(-4,2);ctx.lineTo(4,2);ctx.moveTo(-4,6);ctx.lineTo(1,6);ctx.stroke();
+ }
  else if(id==='remove'||id==='close-selection'){
   path();ctx.moveTo(-7,-7);ctx.lineTo(7,7);ctx.moveTo(7,-7);ctx.lineTo(-7,7);
   ctx.lineWidth=6;ctx.stroke();ctx.lineWidth=3.5;ctx.strokeStyle=color;ctx.stroke();

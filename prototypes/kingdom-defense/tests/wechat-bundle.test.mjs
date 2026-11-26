@@ -95,4 +95,12 @@ for(let i=0;i<50&&!texts.includes('喷火＋兵营');i++){
  directFrames.shift()(16+i*8);
 }
 assert.ok(texts.includes('喷火＋兵营')&&!texts.includes('建造防线'),'微信启动参数直接进入试玩开局选择');
+// Inspect the configuration passed to the platform at the actual bundle boundary.
+const packed=vm.createContext({capture:config=>{
+ assert.deepEqual(Array.from(config.levels[3].waves[2].spawns.filter(spawn=>spawn.enemy==='brute'),spawn=>spawn.at),[0,.62]);
+ assert.deepEqual(Array.from(config.levels[4].waves.slice(3),wave=>wave.spawns.length),[23,29,36]);
+}});
+const loadConfig=bundle.match(/const platform=createKingdomWeChatPlatform\(wx,([^\n]*)\);/);
+assert.ok(loadConfig,'体验包把正式出兵表传给微信适配器');
+vm.runInContext(`capture(${loadConfig[1]})`,packed);
 console.log('微信体验工程通过加载重试、首关建塔、第五关、试玩入口和触摸改道');

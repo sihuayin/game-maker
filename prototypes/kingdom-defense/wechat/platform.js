@@ -26,7 +26,9 @@ function createKingdomWeChatPlatform(wx, config) {
   addEventListener(type,fn){on(events,type,fn);},setPointerCapture(){}
  };
  const document={hidden:false,getElementById(id){return id==='game'?canvas:null;},addEventListener(type,fn){on(docEvents,type,fn);}};
- const window={get devicePixelRatio(){return dimensions().dpr;},kingdomTrial(){return wx.getLaunchOptionsSync?.()?.query?.trial==='fords';},kingdomInsets(){
+ const window={get devicePixelRatio(){return dimensions().dpr;},kingdomTrial(){return wx.getLaunchOptionsSync?.()?.query?.trial==='fords';},
+ kingdomFeedbackOff(){return wx.getLaunchOptionsSync?.()?.query?.feedback==='off';},
+ kingdomInsets(){
   const {windowWidth:width,windowHeight:height,safeArea}=info();
   let capsule;
   try{capsule=wx.getMenuButtonBoundingClientRect?.();}catch{}

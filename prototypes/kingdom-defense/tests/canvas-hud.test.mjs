@@ -69,6 +69,16 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
   }
  }
  const campaign={type:'levels',levels:Array.from({length:5},(_,index)=>({name:String(index),locked:index>0}))};
+ const detailLayout=world.kingdomHudLayout(width,height,{...view,anchor:{x:width/2,y:height/2},
+  items:[{id:'upgrade',glyph:'upgrade',disabled:true},{id:'tower-details',glyph:'tower-details'},{id:'remove',glyph:'remove'}],
+  buildingInfo:{detailLines:['伤害','攻击间隔','攻击形状','满血目标']}});
+ assert.ok(detailLayout.tray,'展开详情后仍使用游戏内面板');
+ const detailControls=[...detailLayout.options,detailLayout.closeSelection];
+ for(const [index,button] of detailControls.entries()){
+  assert.ok(button.w>=44&&button.h>=44&&button.x>=left&&button.x+button.w<=width-right&&button.y>=top&&button.y+button.h<=height-bottom-8);
+  assert.ok([...detailControls.slice(index+1),...detailLayout.buttons,...[detailLayout.map].filter(Boolean),capsuleBox]
+   .every(other=>!overlaps(button,other)),`${width} 详情触控区避开其它按钮和胶囊`);
+ }
  const modal=world.kingdomHudLayout(width,height,{...view,overlay:campaign});
  assert.ok(modal.overlayButtons.every(button=>button.x>=left&&button.x+button.w<=width-right&&button.y>=0&&button.y+button.h<=height-bottom),'五关选关卡片位于设备安全区');
  assert.ok(modal.overlayButtons.every((button,index)=>!overlaps(button,capsuleBox)&&modal.overlayButtons.slice(index+1).every(other=>!overlaps(button,other))),'选关、返回、微信胶囊互不遮挡');
