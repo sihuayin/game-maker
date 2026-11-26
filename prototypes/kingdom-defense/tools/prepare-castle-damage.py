@@ -63,11 +63,14 @@ def paint_impact(size, index):
 
 
 size = (384, 356)
+# Paint on the original grid, then keep the runtime files at phone display density.
+runtime_size = (288, 267)
 for stage, frame in enumerate(frames):
     base = frame.crop(common).resize(size, Image.Resampling.LANCZOS)
     if stage == 1:
         base = emphasize_light_damage(base)
-    base.save(root / f'assets/castle-damage-{stage}.png')
+    base.resize(runtime_size, Image.Resampling.LANCZOS).save(root / f'assets/castle-damage-{stage}.png', optimize=True)
 for index in range(1, 4):
-    paint_impact(size, index).save(root / f'assets/animation/castle-impact-{index}.png', optimize=True)
+    impact = paint_impact(size, index).resize(runtime_size, Image.Resampling.LANCZOS)
+    impact.save(root / f'assets/animation/castle-impact-{index}.png', optimize=True)
 print('四个城堡损坏状态及三张共享受击帧')

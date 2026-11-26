@@ -26,7 +26,10 @@ function createKingdomWeChatPlatform(wx, config) {
   addEventListener(type,fn){on(events,type,fn);},setPointerCapture(){}
  };
  const document={hidden:false,getElementById(id){return id==='game'?canvas:null;},addEventListener(type,fn){on(docEvents,type,fn);}};
- const window={get devicePixelRatio(){return dimensions().dpr;},kingdomTrial(){return wx.getLaunchOptionsSync?.()?.query?.trial==='fords';},
+ const window={get devicePixelRatio(){return dimensions().dpr;},kingdomCreateTerrainCanvas(){
+  const surface=wx.createCanvas();
+  return surface===nativeCanvas?null:surface;
+ },kingdomTrial(){return wx.getLaunchOptionsSync?.()?.query?.trial==='fords';},
  kingdomFeedbackOff(){return wx.getLaunchOptionsSync?.()?.query?.feedback==='off';},
  kingdomInsets(){
   const {windowWidth:width,windowHeight:height,safeArea}=info();
@@ -67,6 +70,7 @@ function createKingdomWeChatPlatform(wx, config) {
  wx.onTouchEnd(e=>dispatchTouch('pointerup',e));
  wx.onTouchCancel(e=>{if(e.changedTouches?.length)dispatchTouch('pointercancel',e);else cancelTouch();});
  if(wx.onWindowResize)wx.onWindowResize(()=>{cancelTouch();emit(windowEvents,'resize',{});});
+ wx.onMemoryWarning?.(()=>emit(windowEvents,'memorywarning',{}));
  if(wx.onHide)wx.onHide(()=>{
   cancelTouch();
   document.hidden=true;emit(docEvents,'visibilitychange',{});

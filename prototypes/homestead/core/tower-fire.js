@@ -1,17 +1,16 @@
 // Target eligibility and positions are provided by the map adapter.
 function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
   const fired = [];
+  const firstScore = enemy => {
+    if (!state.l.paths) return enemy.d;
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    return enemy.d - defensePathGeometry(path).total;
+  };
   for (const tower of state.towers) {
     tower.cool -= dt * (state.towerAttackRate ?? 1);
     tower.flash = Math.max(0, (tower.flash || 0) - dt);
     const [x, y] = state.l.slots[tower.slot];
     const spec = towerTypes[tower.type].levels[tower.level];
-    const firstScore = enemy => {
-      if (!state.l.paths) return enemy.d;
-      const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
-      const length = path.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - path[i][0], p[1] - path[i][1]), 0);
-      return enemy.d - length;
-    };
     const target = selectCombatTarget(state.focus, state.enemies, candidate => canAttack(tower, candidate), spec.targetMode, firstScore, spec.attribute);
     if (!target) continue;
     const aim = positionOf(target);
@@ -25,7 +24,7 @@ function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
     const shot = {
       x: direct ? x : x + Math.cos(tower.angle) * 27,
       y: direct ? y : y - 7 + Math.sin(tower.angle) * 27,
-      target, type: tower.type, damage: spec.damage, life: spec.projectileLifetime,
+      target, type: tower.type, sourceSlot: tower.slot, damage: spec.damage, life: spec.projectileLifetime,
       speed: spec.projectileSpeed, color: spec.color, attack: spec.attack,
       splashRadius: spec.splashRadius, slowDuration: spec.slowDuration,
       slowFactor: spec.slowFactor, slowEffect: spec.slowEffect ? { ...spec.slowEffect } : undefined,

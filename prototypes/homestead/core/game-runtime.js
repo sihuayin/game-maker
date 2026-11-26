@@ -27,9 +27,16 @@ function stepDefenseGame(state, dt, rules, emit) {
       }
     }
   }
-  const positionOf = target => target.a
-    ? positionAlongPath(target.route === undefined ? state.l.path : state.l.paths[target.route], target.d)
-    : { x: target.x * rules.tileSize + rules.tileSize / 2, y: target.y * rules.tileSize + rules.tileSize / 2 };
+  const positions = new Map();
+  const positionOf = target => {
+    if (!target.a) return { x: target.x * rules.tileSize + rules.tileSize / 2, y: target.y * rules.tileSize + rules.tileSize / 2 };
+    const path = target.route === undefined ? state.l.path : state.l.paths[target.route];
+    const cached = positions.get(target);
+    if (cached?.path === path && cached.distance === target.d) return cached.point;
+    const point = positionAlongPath(path, target.d);
+    positions.set(target, { path, distance: target.d, point });
+    return point;
+  };
   if (state.barracks.length) advanceBarracks(state, dt, positionOf, emit);
   const valid = target => Boolean(target && !target.remove && !target.removed && (!target.a || positionOf(target)));
   const canAttack = (tower, target) => {
@@ -55,7 +62,7 @@ function stepDefenseGame(state, dt, rules, emit) {
         defeated++;
       }
     }
-    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, count: defeated, impact: firstDefeat });
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, sourceSlot: shot.sourceSlot, count: defeated, impact: firstDefeat });
   }
   for (const shot of state.shots) {
     const path = shot.target?.route === undefined ? state.l.path : state.l.paths[shot.target.route];
@@ -72,7 +79,7 @@ function stepDefenseGame(state, dt, rules, emit) {
       emit({ kind: 'hit', towerType: shot.type, target, hit });
       if (hit?.kind === 'enemy-defeated') defeated++;
     }
-    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, count: defeated, impact: result.impact });
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, sourceSlot: shot.sourceSlot, count: defeated, impact: result.impact });
     if (shot.nearbySlow) spreadCombatSlow(shot.target, state.enemies, result.impact, shot.nearbySlow, positionOf, valid);
   }
   state.shots = state.shots.filter(shot => !shot.done);

@@ -99,14 +99,15 @@ function kingdomLootArc(from,to,t){
  return {x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t-94*t*(1-t)};
 }
 
-function drawKingdomLootFlight(ctx,effect,origin,target){
- const progress=(effect.elapsed-KINGDOM_LOOT_REVEAL)/KINGDOM_LOOT_FLIGHT;
+function kingdomLootTrail(progress,origin,target){
  const travel=progress*progress*(3-2*progress);
  const from={x:origin.x,y:origin.y-2};
  const to={x:target.x+target.w/2,y:target.y+target.h/2};
- const tail=kingdomLootArc(from,to,Math.max(0,travel-.2));
- const bend=kingdomLootArc(from,to,Math.max(0,travel-.1));
- const lead=kingdomLootArc(from,to,travel),color=effect.color;
+ return {travel,tail:kingdomLootArc(from,to,Math.max(0,travel-.2)),bend:kingdomLootArc(from,to,Math.max(0,travel-.1)),lead:kingdomLootArc(from,to,travel)};
+}
+function drawKingdomLootFlight(ctx,effect,origin,target){
+ const progress=(effect.elapsed-KINGDOM_LOOT_REVEAL)/KINGDOM_LOOT_FLIGHT;
+ const {travel,tail,bend,lead}=kingdomLootTrail(progress,origin,target),color=effect.color;
  ctx.save();ctx.beginPath();ctx.moveTo(tail.x,tail.y);ctx.quadraticCurveTo(bend.x,bend.y,lead.x,lead.y);
  ctx.strokeStyle=color;ctx.lineWidth=7;ctx.globalAlpha=.27;ctx.lineCap='round';ctx.stroke();
  ctx.lineWidth=2;ctx.globalAlpha=.85;ctx.stroke();ctx.restore();
@@ -132,7 +133,35 @@ function drawKingdomLootArrival(ctx,effect,target){
  }
 }
 
-function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale){
+function kingdomLootMotionPlacements(width,height,layout,effects,offset,scale){
+ const gateConfirm=layout.buttons.find(button=>button.id==='gate-confirm');
+ const gate=layout.buttons.find(button=>button.id==='gate');
+ return effects.map(effect=>{
+  const receipt=layout.resultLoot;
+  const target=effect.type==='gold'?kingdomStatusCell(layout.status,1)
+   :receipt?.type===effect.type?{x:receipt.x+5,y:receipt.y+2,w:20,h:receipt.h-4}:layout.loot;
+  // Keep the launch and the arc above the active buttons. In a trial, route
+  // rewards to the left of the gate controls when both are in the bottom row.
+  const flightWidth=gateConfirm&&gate&&target&&target.x+target.w<gate.x?gate.x:width;
+  const flightHeight=layout.dialog&&layout.overlayButtons.length
+   ?Math.min(height,layout.overlayButtons[0].y):gateConfirm&&flightWidth===width?gateConfirm.y:height;
+  const origin=kingdomLootOrigin(flightWidth,flightHeight,layout,offset.x+effect.x*scale,offset.y+effect.y*scale);
+  return {effect,origin,target};
+ });
+}
+
+function kingdomLootMotionBounds({effect,origin,target}){
+ if(!target||effect.elapsed<KINGDOM_LOOT_REVEAL)return {x:origin.x-56,y:origin.y-55,w:112,h:105};
+ if(effect.elapsed<KINGDOM_LOOT_REVEAL+KINGDOM_LOOT_FLIGHT){
+  const progress=(effect.elapsed-KINGDOM_LOOT_REVEAL)/KINGDOM_LOOT_FLIGHT;
+  const {tail,bend,lead}=kingdomLootTrail(progress,origin,target);
+  const left=Math.min(tail.x,bend.x,lead.x),top=Math.min(tail.y,bend.y,lead.y);
+  return {x:left-17,y:top-17,w:Math.max(tail.x,bend.x,lead.x)-left+34,h:Math.max(tail.y,bend.y,lead.y)-top+34};
+ }
+ return {x:target.x-20,y:target.y-20,w:target.w+40,h:target.h+58};
+}
+
+function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale,placements=kingdomLootMotionPlacements(width,height,layout,effects,offset,scale)){
  const gateConfirm=layout.buttons.find(button=>button.id==='gate-confirm');
  const gate=layout.buttons.find(button=>button.id==='gate');
  const controls=layout.dialog?layout.overlayButtons:[layout.gateMarker,gate,gateConfirm].filter(Boolean);
@@ -146,16 +175,7 @@ function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale){
   ctx.rect(0,y+h,width,height-y-h);
   ctx.clip();
  }
- for(const effect of effects){
-  const receipt=layout.resultLoot;
-  const target=effect.type==='gold'?kingdomStatusCell(layout.status,1)
-   :receipt?.type===effect.type?{x:receipt.x+5,y:receipt.y+2,w:20,h:receipt.h-4}:layout.loot;
-  // Keep the launch and the arc above the active buttons. In a trial, route
-  // rewards to the left of the gate controls when both are in the bottom row.
-  const flightWidth=gateConfirm&&gate&&target&&target.x+target.w<gate.x?gate.x:width;
-  const flightHeight=layout.dialog&&layout.overlayButtons.length
-   ?Math.min(height,layout.overlayButtons[0].y):gateConfirm&&flightWidth===width?gateConfirm.y:height;
-  const origin=kingdomLootOrigin(flightWidth,flightHeight,layout,offset.x+effect.x*scale,offset.y+effect.y*scale);
+ for(const {effect,origin,target} of placements){
   if(!target||effect.elapsed<KINGDOM_LOOT_REVEAL){
    ctx.save();
    if(!target)ctx.globalAlpha=Math.min(1,(1-effect.elapsed/KINGDOM_LOOT_DURATION)*2.4);

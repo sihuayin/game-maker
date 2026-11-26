@@ -40,3 +40,27 @@ assert.equal(loss.lives, 0);
 assert.equal(events.filter(e => e === 'finished').length, 1);
 assert.ok(events.indexOf('goal-contact') < events.indexOf('finished'));
 console.log('统一运行入口覆盖真实波次、命中、胜利、失败和暂停');
+
+for(const [attack,shape] of [['pierce',{pierce:{targets:2,halfWidth:13,secondaryDamage:.6}}],['cone',{coneDegrees:60}],['splash',{splashRadius:35}]]){
+ const paths={north:[[0,80],[1000,80]],south:[[0,360],[1000,360]]};
+ const battle=createDefenseState(0,{...base,path:paths.north,paths,slots:[[30,80],[30,360]],waves:1},
+  {...level,waves:[{spawns:[{enemy:'bot',at:10}]}]});
+ const stats={...rules.towers.cannon.levels[0],range:145,damage:20,attack,...shape};
+ const combat={...rules,towers:{siege:{cost:20,levels:[stats]}}};
+ for(const slot of [0,1])assert.ok(buildTower(battle,slot,'siege',combat.towers).ok);
+ beginDefenseWave(battle);
+ for(const route of Object.keys(paths))for(const distance of [102,115]){
+  context.spawnDefenseEnemy(battle,combat.enemies.bot,route).d=distance;
+ }
+ const trace=[];
+ advanceDefenseGame(battle,.05,combat,event=>trace.push(event));
+ assert.deepEqual(trace.filter(event=>event.kind==='fired').map(event=>event.shot.sourceSlot),[0,1],`${attack} 两座同类塔能同时开火`);
+ if(attack==='splash'){
+  assert.ok(!trace.some(event=>event.kind==='multi-kill'),'炮弹出膛时还未结算多杀');
+  assert.ok(context.removeTower(battle,battle.towers[1]).ok,'炮弹飞行时可以拆除原出手塔');
+  for(let i=0;i<10;i++)advanceDefenseGame(battle,.05,combat,event=>trace.push(event));
+ }
+ const kills=trace.filter(event=>event.kind==='multi-kill').map(event=>[event.sourceSlot,event.count]);
+ assert.deepEqual(kills,[[0,2],[1,2]],`${attack} 的多杀逐次关联自己的出手地基`);
+ assert.equal(battle.coins,72,'四名敌人的赏金各结算一次');
+}

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-const events={},documentEvents={};
+const events={},documentEvents={},frameQueue=new Map();
+let nextFrameId=0;
 const drawn=[];
 let textStyles;
 const context=new Proxy({
@@ -14,17 +15,27 @@ const document={getElementById:()=>canvas,addEventListener:(name,fn)=>{documentE
 const portraitViewport={matches:false};
 const window={devicePixelRatio:2,matchMedia:()=>portraitViewport,addEventListener:()=>{}};
 const saved=new Map(),localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
-const world=vm.createContext({document,window,localStorage,console,fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>{}});
+class ImageStub{set src(value){this.name=value;queueMicrotask(()=>this.onload());}}
+const settleAssets=()=>new Promise(resolve=>setImmediate(resolve));
+const world=vm.createContext({document,window,localStorage,console,fetch:()=>new Promise(()=>{}),
+ Image:ImageStub,
+ requestAnimationFrame(callback){frameQueue.set(++nextFrameId,callback);return nextFrameId;},
+ cancelAnimationFrame(id){frameQueue.delete(id);}
+});
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
 for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
-vm.runInContext('content=fixture;images=Object.fromEntries(content.levels.flatMap(kingdomSceneAssetNames).map(name=>[name,{name}]));reset(0)',world);
+await vm.runInContext('content=fixture;openKingdomLevel(0)',world);
 assert.ok(vm.runInContext('screen.width/camera.scale',world)>=550&&vm.runInContext('screen.width/camera.scale',world)<=700,'竖屏战术视野可看到大部分路线');
 assert.ok(vm.runInContext('camera.x',world)>0,'初始视野聚焦战场中央');
 vm.runInContext('draw()',world);
 assert.ok(drawn.includes('绿谷边境'),'关卡文字在画布内绘制');
 assert.match(vm.runInContext('hint',world),/点击空地建塔/,'新玩家看到建造提示');
 function tap(x,y,duration=0){events.pointerdown({pointerId:1,isPrimary:true,clientX:x,clientY:y,timeStamp:100});events.pointerup({pointerId:1,clientX:x,clientY:y,timeStamp:100+duration});}
+function paintFrame(time){
+ assert.equal(frameQueue.size,1,'同一时刻最多有一个待处理的画布帧');
+ const [[id,callback]]=frameQueue;frameQueue.delete(id);callback(time);
+}
 function control(id){return vm.runInContext(`layout().buttons.concat(layout().options).find(item=>item.id===${JSON.stringify(id)})`,world);}
 function button(id,duration){const rect=control(id);assert.ok(rect,`${id} 按钮存在`);tap(rect.x+rect.w/2,rect.y+rect.h/2,duration);}
 function mapTap(x,y){const pos=vm.runInContext(`(()=>{const offset=cameraOffset();return {x:offset.x+${x}*camera.scale,y:offset.y+${y}*camera.scale}})()`,world);tap(pos.x,pos.y);}
@@ -33,20 +44,54 @@ assert.equal(vm.runInContext('game.countdown',world),8,'首关默认 8 秒后自
 vm.runInContext("overlay={type:'tutorial',step:0};last=100",world);
 const countdown=vm.runInContext('game.countdown',world);vm.runInContext('frame(1100)',world);
 assert.equal(vm.runInContext('game.countdown',world),countdown,'阅读引导时不自动开波');
+paintFrame(1110);
+assert.equal(frameQueue.size,0,'静止引导停止帧调度');
 function tutorialButton(id){const r=vm.runInContext(`layout().overlayButtons.find(item=>item.id===${JSON.stringify(id)})`,world);tap(r.x+r.w/2,r.y+r.h/2);}
 tutorialButton('tutorial-next');assert.equal(vm.runInContext('overlay.step',world),1);
+drawn.length=0;paintFrame(1120);
+assert.ok(drawn.includes('选择防御塔'),'触摸可以唤醒静止画布');
+assert.equal(frameQueue.size,0,'引导按钮反馈完成后重新休眠');
 tutorialButton('tutorial-next');assert.equal(vm.runInContext('overlay.step',world),2);
 tutorialButton('tutorial-next');assert.equal(vm.runInContext('overlay.step',world),3);
 tutorialButton('tutorial-next');assert.equal(vm.runInContext('overlay',world),null);assert.equal(vm.runInContext('tutorialComplete()',world),true);
 vm.runInContext("overlay={type:'tutorial',step:0}",world);tutorialButton('tutorial-skip');assert.equal(vm.runInContext('overlay',world),null,'引导可跳过');
 document.hidden=true;documentEvents.visibilitychange();assert.equal(vm.runInContext('game.paused',world),true,'切后台时暂停战斗');
-document.hidden=false;documentEvents.visibilitychange();vm.runInContext('draw()',world);assert.ok(drawn.includes('已暂停'),'暂停状态在屏幕中央显示');
+assert.equal(frameQueue.size,0,'切后台取消未执行的绘制');
+drawn.length=0;vm.runInContext('frame(4000)',world);
+assert.deepEqual(drawn,[],'后台收到迟到的回调也不会重绘');
+document.hidden=false;documentEvents.visibilitychange();paintFrame(5000);assert.ok(drawn.includes('已暂停'),'恢复前台时重画暂停画面');
+assert.equal(frameQueue.size,0,'暂停画面绘制一次后休眠');
 tutorialButton('resume');assert.equal(vm.runInContext('game.paused',world),false,'玩家可继续战斗');
 button('pause');tutorialButton('wave-mode');tutorialButton('resume');
 assert.equal(vm.runInContext('game.countdown',world),null,'暂停菜单可切换手动开波');
 assert.equal(saved.get('kingdom-defense-auto-start-v1'),'off');
 button('pause');tutorialButton('wave-mode');tutorialButton('resume');
 assert.equal(vm.runInContext('game.countdown',world),8,'重新开启自动开波后恢复短倒计时');
+button('pause');tutorialButton('power-mode');
+assert.equal(saved.get('kingdom-defense-power-saving-v1'),'on','省电模式可从画布开启并保存在本机');
+vm.runInContext('powerSaving=undefined',world);
+assert.equal(vm.runInContext('kingdomPowerSaving()',world),true,'重新载入设置可恢复省电模式');
+tutorialButton('resume');
+const frameRates=vm.runInContext(`(()=>{
+ const render=draw;
+ const replay=saving=>{
+  powerSaving=saving;reset('ford-trial','north');performHud('start');performHud('gate');
+  let renders=0;draw=()=>{renders++;};
+  last=1000;lastPaint=nextPaint=0;
+  for(let i=1;i<=120;i++)frame(1000+i*1000/60);
+  return {renders,clock:game.clock,preview:kingdomGateView().preview,coins:game.coins,lives:game.lives};
+ };
+ try{return {saving:replay(true),standard:replay(false)};}
+ finally{draw=render;powerSaving=true;camera.fit=false;reset(0);}
+})()`,world);
+assert.equal(frameRates.standard.renders,120);
+assert.equal(frameRates.saving.renders,60,'两秒交战中省电模式把稳定画面更新限制为 60 次');
+assert.equal(frameRates.saving.clock,frameRates.standard.clock,'省电与标准使用相同战斗时间');
+assert.ok(frameRates.saving.preview&&frameRates.standard.preview&&frameRates.saving.clock<1.01,'两种呈现频率均保留闸门的 0.5 倍预览');
+assert.equal(frameRates.saving.coins,frameRates.standard.coins);
+assert.equal(frameRates.saving.lives,frameRates.standard.lives);
+button('pause');tutorialButton('power-mode');tutorialButton('resume');
+assert.equal(saved.get('kingdom-defense-power-saving-v1'),'off','恢复标准呈现');
 const musicNotes=[],param={setValueAtTime(){},exponentialRampToValueAtTime(){}};
 world.audioMock={currentTime:1,destination:{},createOscillator:()=>({frequency:param,connect(){},start(){musicNotes.push('note');},stop(){}}),createGain:()=>({gain:param,connect(){}})};
 vm.runInContext('audioContext=audioMock;lastMusic=0;playKingdomMusic(1000)',world);assert.equal(musicNotes.length,1,'游戏开始后播放背景旋律');
@@ -135,7 +180,8 @@ assert.equal(vm.runInContext('loadLevel()',world),1,'旧存档可继续已到达
 assert.equal(vm.runInContext('kingdomProgress().cleared.length',world),0,'旧存档不会凭空获得通关记录');
 button('levels');tutorialButton('campaign:1');assert.equal(vm.runInContext('overlay.type',world),'confirm','切关前提示重置');
 tutorialButton('confirm-cancel');assert.equal(vm.runInContext('game.i',world),0,'取消切关保留战斗');
-button('levels');tutorialButton('campaign:1');tutorialButton('confirm-accept');assert.equal(vm.runInContext('game.i',world),1,'确认后切换第二关');
+button('levels');tutorialButton('campaign:1');tutorialButton('confirm-accept');await settleAssets();
+assert.equal(vm.runInContext('game.i',world),1,'确认后切换第二关');
 assert.equal(vm.runInContext('loadLevel()',world),1,'退出重进时可恢复当前关卡');
 saved.set('kingdom-defense-progress-v1','invalid');vm.runInContext('campaignProgress=undefined',world);
 assert.equal(vm.runInContext('loadLevel()',world),0,'损坏存档不会阻止游戏启动');
@@ -162,11 +208,21 @@ world.rollKingdomLoot=()=>{};
 saved.delete('kingdom-defense-progress-v1');
 Object.assign(viewport,{width:844,height:390});
 window.kingdomInsets=()=>({left:47,right:47,top:0,bottom:21,capsule:{left:754,right:836,top:8,bottom:40}});
-vm.runInContext('resize();campaignProgress=undefined;reset(0);camera.fit=true;configureCamera()',world);
-vm.runInContext('for(let index=2;index<content.levels.length;index++)for(const name of kingdomSpecialistAssets(content,index))images[name]={name}',world);
+await vm.runInContext('resize();campaignProgress=undefined;openKingdomLevel(0)',world);
+vm.runInContext('camera.fit=true;configureCamera()',world);
 for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
  const level=world.fixture.levels[levelIndex];
  assert.equal(vm.runInContext('game.i',world),levelIndex);
+ if(levelIndex===2){
+  const [x,y]=level.slots[2];
+  drawn.length=0;vm.runInContext('draw()',world);
+  assert.ok(!drawn.includes('长按比较弯道群伤与直道贯穿'),'长按教学等到打开塔卡才出现');
+  mapTap(x,y);drawn.length=0;vm.runInContext('draw()',world);
+  assert.ok(drawn.includes('长按比较弯道群伤与直道贯穿'),'第一次打开塔卡时能看到覆盖教学');
+  button('build:ballista',450);drawn.length=0;vm.runInContext('draw()',world);
+  assert.ok(drawn.some(text=>text.includes('贯穿 2 敌')),'长按已进入弩炮覆盖预览');
+  assert.equal(vm.runInContext('game.coveragePreviewed',world),true);
+ }
  const finale=levelIndex===world.fixture.levels.length-1;
  const fords=levelIndex===3;
  const finalOrder=[5,6,4,0,9,2,8,7,3,1];
@@ -179,6 +235,7 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
    assert.ok(drawn.some(text=>/^北路 \d+ · 重甲1$/.test(text)),'第二关能直接从战场旗标读到下一波重甲路线');
    button('scout');
    assert.equal(vm.runInContext('overlay.wave',world),2,'第一波过后敌情更新为第二波');
+   assert.equal(vm.runInContext('hudView().scoutLesson',world),false,'查看敌情后收起教学提示');
    assert.equal(vm.runInContext("overlay.routes.find(route=>route.id==='north').units.find(unit=>unit.sprite==='brute').count",world),1,'第二波的重甲兽人来自北路');
    assert.equal(vm.runInContext("overlay.routes.find(route=>route.id==='south').units.some(unit=>unit.sprite==='brute')",world),false,'南路没有显示未排入该路线的敌人');
    tutorialButton('scout-back');
@@ -255,7 +312,13 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
    button('gate-confirm');
    assert.equal(vm.runInContext('gateResult.count',world),9,'正式第三波在画布确认后改道九名主力');
    drawn.length=0;vm.runInContext('draw()',world);
-   assert.ok(drawn.includes('南桥改道 9 · 北桥留 2'),'战场根据确认瞬间绘制去向与分队人数');
+   assert.ok(drawn.includes('南桥改道 9')&&drawn.includes('北桥留队 2'),'确认后两桥各自绘制分队人数');
+   const bridgeMarks=vm.runInContext('effects.filter(effect=>effect.bridge)',world);
+   assert.equal(bridgeMarks.length,2);
+   for(const mark of bridgeMarks){
+    assert.deepEqual([mark.x,mark.y],level.routeGate.bridges[mark.bridge]);
+    assert.equal(mark.life,1.8);
+   }
    button('speed');
   }
   for(let i=0;i<20000&&vm.runInContext("game.phase==='wave'",world);i++)vm.runInContext('advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)',world);
@@ -279,6 +342,7 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
    document.hidden=false;documentEvents.visibilitychange();vm.runInContext('frame(7100)',world);
   }
   vm.runInContext('frame(last+1000)',world);
+  await settleAssets();
   assert.equal(vm.runInContext('game.i',world),levelIndex+1,'倒计时到 0 后自动进入下一关');
   assert.equal(vm.runInContext('game.countdown',world),8,'转场耗时不扣下一关的首波时间');
  }else{
@@ -287,6 +351,8 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
  }
  if(levelIndex===0){
   assert.equal(vm.runInContext('layout().map',world),null,'横屏全图已有完整路线，无需重复显示小地图');
+  drawn.length=0;vm.runInContext('draw()',world);
+  assert.ok(drawn.includes('先看两路'),'布防前在敌情按钮提示读取两路');
   button('scout');
   assert.equal(vm.runInContext('overlay.wave',world),1,'敌情展示即将开始的第一波');
   assert.equal(vm.runInContext("overlay.routes.map(route=>route.id).join(',')",world),'north,south','敌情分别列出第二关两个入口');
@@ -327,7 +393,7 @@ assert.equal(vm.runInContext('overlay.levels[0].rating',world),3,'满命三星�
 tutorialButton('campaign:4');
 assert.equal(vm.runInContext('game.wave',world),0,'在选关中点按刚通关的终章可以重玩');
 button('levels');
-tutorialButton('campaign:0');
+tutorialButton('campaign:0');await settleAssets();
 assert.equal(vm.runInContext('game.i',world),0,'通关后可以重玩第一关');
 vm.runInContext('campaignProgress=undefined',world);
 assert.equal(vm.runInContext('kingdomProgress().unlocked',world),4,'重玩前关后重启仍保留解锁进度');
@@ -468,11 +534,13 @@ console.log('单画布触摸建造、集结、缩放、暂停、拖动和关卡�
 
 Object.assign(viewport,{width:812,height:375});
 window.kingdomInsets=()=>({left:44,right:44,bottom:21,capsule:{left:714,right:804,top:8,bottom:40}});
-vm.runInContext("resize(true);reset(0);overlay={type:'tutorial',step:0};for(const name of kingdomSceneAssetNames(kingdomLevelConfig(FORD_TRIAL)))images[name]={name}",world);
+vm.runInContext("resize(true);reset(0);overlay={type:'tutorial',step:0}",world);
 const beforeTrial=saved.get('kingdom-defense-progress-v1');
-tutorialButton('tutorial-trial');
+tutorialButton('tutorial-trial');await settleAssets();
 assert.equal(vm.runInContext('game.i',world),'ford-trial','首次进入战役也有试玩入口');
 assert.equal(vm.runInContext('overlay.type',world),'ford-opening','试玩先选择桥和开局组合');
+assert.equal(vm.runInContext('overlay.version',world),'base','首局默认从基础试守开始');
+assert.equal(vm.runInContext("layout().overlayButtons.map(button=>button.id).join(',')",world),'ford-north,ford-south,levels','首局只有两座桥和返回');
 tutorialButton('ford-south');
 assert.equal(vm.runInContext('game.coins',world),20,'南桥开局使用初始金币支付喷火塔和兵营');
 const trial=vm.runInContext("kingdomLevelConfig(FORD_TRIAL,'south')",world);
@@ -629,7 +697,17 @@ for(const bridge of ['south','north']){
  assert.equal(vm.runInContext('overlay.report.redirected',world),expectedRedirected,'只统计成功改道的可移动主力');
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(['第 2 波 · 2 名重甲留北桥','11 名轻兵改派南桥','北桥零漏','南桥零漏'].every(text=>drawn.includes(text)),'通关时突出第二波实战分流和两桥漏怪');
+ const finalDecision=bridge==='north'?'主力沿原路走北桥':'17 名主力改走南桥';
+ assert.ok(drawn.includes(`末波 · ${finalDecision} · 侧袭走南桥`),'基础试守按实际拨闸记录末波走向');
  assert.ok(!drawn.some(label=>label.startsWith('漏怪最多')),'两桥零漏时省去漏怪重点');
+ if(bridge==='north'){
+  assert.ok(drawn.includes('侧袭换桥'),'基础试守结算推荐侧袭变体');
+  tutorialButton('ford-variant');
+  assert.ok(vm.runInContext("overlay.type==='ford-opening'&&overlay.version==='flank'&&game.wave===0",world),'从结算显式选择侧袭换桥并重新选防守桥');
+  drawn.length=0;vm.runInContext('draw()',world);
+  assert.ok(drawn.includes('末波侧袭改走北桥 · 选一座桥布防'),'再次选桥时可看到新敌情');
+  continue;
+ }
  tutorialButton('ford-swap');
  assert.equal(vm.runInContext('game.wave',world),0,'换桥从第 1 波开始');
  assert.equal(vm.runInContext('game.towers.length+game.barracks.length',world),2,'换桥重新放置两座起始建筑');
@@ -639,13 +717,15 @@ for(const bridge of ['south','north']){
 assert.equal(saved.get('kingdom-defense-progress-v1'),beforeTrial,'通关与换桥均不影响战役进度');
 
 world.rollKingdomLoot=rollLoot;
-for(const [bridge,turn,pads] of [
+const variantStrategies=[
  ['north',true,[[2,'mage'],[6,'cannon']]],
  ['north',false,[[2,'cannon'],[6,'mage']]],
  ['south',true,[[2,'cannon']]]
-]){
- vm.runInContext("reset('ford-trial');Math.random=()=>.72",world);
- tutorialButton('ford-flank');tutorialButton(`ford-${bridge}`);
+];
+for(const [index,[bridge,turn,pads]] of variantStrategies.entries()){
+ if(index>0)vm.runInContext("reset('ford-trial',undefined,'flank')",world);
+ vm.runInContext('Math.random=()=>.72',world);
+ tutorialButton(`ford-${bridge}`);
  button('start');vm.runInContext('game.loot.killsUntilDrop=0',world);
  confirmTrialGate();finishCurrentWave();
  buildTrialBridge(bridge==='north'?'south':'north');
@@ -667,6 +747,8 @@ for(const [bridge,turn,pads] of [
  finishCurrentWave();
  assert.equal(vm.runInContext('game.lives',world),10,'常规资源下变体的不同打法均可零漏');
  drawn.length=0;vm.runInContext('draw()',world);
+ const finalDecision=turn?'17 名主力改走南桥':'主力沿原路走北桥';
+ assert.ok(drawn.includes(`末波 · ${finalDecision} · 侧袭走北桥`),'侧袭换桥战报独立记录主力决策与侧袭路线');
  assert.ok(drawn.includes('战令 · 本局未使用'),'结算显示此前获得且保留的道具');
  tutorialButton(turn?'retry':'ford-swap');
  assert.ok(vm.runInContext("game.trialVersion==='flank'&&!game.loot.held&&game.wave===0&&!game.trialReport.turns.length",world),'重试和换桥均保留敌情版本，清空道具和拨闸记录');
@@ -855,6 +937,17 @@ assert.deepEqual([...new Set(feedbackReplay.on.gameplay.hits.map(([,tower])=>tow
 assert.ok(feedbackReplay.on.spark&&!feedbackReplay.off.spark&&feedbackReplay.off.marks.length===0);
 delete world.originalLoot;
 
+vm.runInContext(`reset(0);camera.fit=true;configureCamera();
+ reportEvent({kind:'multi-kill',towerType:'cannon',sourceSlot:3,count:2,impact:{x:0,y:0}})`,world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(!drawn.includes('火炮塔 · 一炮 2 杀'),'多杀到达延迟前不会绘制');
+const mark=vm.runInContext('effects.find(effect=>effect.kind===\'battle-mark\')',world);
+assert.deepEqual([mark.x,mark.y],world.fixture.levels[0].slots[3],'显示位置取发射塔的地基');
+vm.runInContext("reportEvent({kind:'step-start',dt:.15})",world);
+assert.ok(Math.abs(mark.life-1.3)<1e-9,'多杀在命中后 .15 战斗秒进入 1.3 战斗秒显示期');
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('火炮塔 · 一炮 2 杀'),'延迟后在画布显示多杀');
+
 world.rollKingdomLoot=rollLoot;
 const run=source=>vm.runInContext(source,world);
 function setDropRolls(...values){
@@ -960,7 +1053,7 @@ run(combatStep);
 drawn.length=0;run('draw()');
 assert.ok(drawn.includes('战令 · 本局未使用'),'末次击杀掉落主动道具后立即显示结算落点');
 assert.ok(run("overlay.type==='win'&&overlay.nextIn===4&&layout().resultLoot.type==='order'"),'结算飞行有真实目标，切关倒计时仍为 4 秒');
-tutorialButton('next');
+tutorialButton('next');await settleAssets();
 assert.ok(run('!game.loot.held&&!layout().resultLoot&&!lootAnimations.length'),'进入下一关清除本关掉落和结算反馈');
 
 run("reset('ford-trial','north','flank');game.wave=2;game.lives=2;game.towers=[];game.barracks=[]");
@@ -973,8 +1066,9 @@ run(`game.queue=[];for(const route of [undefined,'north']){
 run(combatStep);
 drawn.length=0;run('draw()');
 assert.ok(drawn.includes('城堡失守')&&drawn.includes('漏怪最多 · 第 3 波北桥漏 2')&&drawn.includes('其中固定侧袭 1 名'),'失守按实际接敌区分同桥主力与固定侧袭，包含最后一次接敌');
-tutorialButton('ford-versions');
-assert.ok(run("overlay.type==='ford-opening'&&overlay.version==='flank'"),'结算可单独回到敌情选择');
-tutorialButton('ford-base');tutorialButton('ford-south');
+assert.ok(drawn.includes('北桥漏 2')&&drawn.includes('南桥零漏'),'末波失守也统计最后一次接敌');
+tutorialButton('ford-variant');
+assert.ok(run("overlay.type==='ford-opening'&&overlay.version==='base'"),'侧袭换桥结算可直接返回基础试守');
+tutorialButton('ford-south');
 assert.ok(run("game.levelConfig.waves[2].spawns.filter(spawn=>spawn.route==='south').length===4"),'从结算切回基础试守可恢复南桥侧袭');
 console.log('击杀掉落通过随机触发、自动到账、攻速、临时援军、满槽替换和触控回归');

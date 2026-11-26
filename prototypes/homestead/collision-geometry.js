@@ -1,12 +1,32 @@
 // Distances are measured along a polyline in the game's logical coordinates.
+const defensePathGeometries = new WeakMap();
+
+// A map owns its route arrays for its lifetime. A different map supplies new arrays.
+function defensePathGeometry(points) {
+  let geometry = defensePathGeometries.get(points);
+  if (!geometry) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      lengths.push(length);
+      total += length;
+    }
+    geometry = { lengths, total };
+    defensePathGeometries.set(points, geometry);
+  }
+  return geometry;
+}
+
 function pathSegmentsFor(points, start, end) {
   const out = [];
-  const total = points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - points[i][0], p[1] - points[i][1]), 0);
+  const { lengths, total } = defensePathGeometry(points);
   start = Math.max(0, Math.min(total, start));
   end = Math.max(start, Math.min(total, end));
   let offset = 0;
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1], b = points[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  for (let i = 1; i < points.length && offset <= end; i++) {
+    const a = points[i - 1], b = points[i], len = lengths[i - 1];
     const lo = Math.max(start, offset), hi = Math.min(end, offset + len);
     if (lo <= hi && hi >= offset && lo <= offset + len) {
       const point = d => ({ x: a[0] + (b[0] - a[0]) * (d - offset) / len, y: a[1] + (b[1] - a[1]) * (d - offset) / len });

@@ -1,8 +1,12 @@
 // Distance and speeds use the current map's logical coordinates and seconds.
 function positionAlongPath(path, distance) {
+  const { lengths } = defensePathGeometry(path);
   for (let i = 1; i < path.length; i++) {
-    const a = path[i - 1], b = path[i], length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (distance <= length) return { x: a[0] + (b[0] - a[0]) * distance / length, y: a[1] + (b[1] - a[1]) * distance / length };
+    const length = lengths[i - 1];
+    if (distance <= length) {
+      const a = path[i - 1], b = path[i];
+      return { x: a[0] + (b[0] - a[0]) * distance / length, y: a[1] + (b[1] - a[1]) * distance / length };
+    }
     distance -= length;
   }
   return null;
@@ -29,10 +33,9 @@ function createDefenseRouteGate(level) {
   const { forkIndex } = level.routeGate;
   const routes = Object.keys(level.paths);
   const approach = level.paths[routes[0]];
+  const { lengths } = defensePathGeometry(approach);
   let forkDistance = 0;
-  for (let i = 1; i <= forkIndex; i++) {
-    forkDistance += Math.hypot(approach[i][0] - approach[i - 1][0], approach[i][1] - approach[i - 1][1]);
-  }
+  for (let i = 0; i < forkIndex; i++) forkDistance += lengths[i];
   return { routes, forkDistance, route: routes[0], used: false };
 }
 

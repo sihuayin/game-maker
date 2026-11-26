@@ -21,6 +21,10 @@ assert.equal(selectCombatTarget(null, [tougher, quicker], eligible, 'fastest'), 
 assert.equal(selectCombatTarget(tougher, [tougher, quicker], eligible, 'fastest'), tougher, '玩家指定目标优先');
 const woundedArmor = { hp: 5, a: { damageReductionByAttribute: { piercing: 0.3 } }, eligible: true };
 assert.equal(selectCombatTarget(null, [tougher, woundedArmor], eligible, 'armored', undefined, 'piercing'), woundedArmor, '穿甲塔优先瞄准对应抗性的敌人');
+let scoreCalls=0;
+const column=Array.from({length:26},(_,i)=>({d:i%7,eligible:true}));
+assert.equal(selectCombatTarget(null,column,eligible,'first',enemy=>{scoreCalls++;return enemy.d;}),column[6]);
+assert.equal(scoreCalls,column.length,'索敌每个候选只计算一次剩余路程');
 const enemy = { hp: 20, slow: 0.8, slowFactor: 0.7 };
 assert.equal(applyCombatDamage(enemy, { damage: 9, attack: 'slow', slowDuration: 1.5, slowFactor: 0.5 }, true), false);
 assert.deepEqual(enemy, { hp: 11, slow: 1.5, slowFactor: 0.5 });

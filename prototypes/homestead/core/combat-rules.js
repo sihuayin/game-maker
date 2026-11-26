@@ -1,13 +1,19 @@
 // Shared combat rules. The caller supplies targeting eligibility and keeps presentation separate.
 function selectCombatTarget(focus, enemies, canAttack, mode = 'first', firstScore = enemy => enemy.d, attribute) {
   if (canAttack(focus)) return focus;
-  const eligible = enemies.filter(canAttack);
-  if (mode === 'armored') {
-    const armor = enemy => enemy.a?.damageReductionByAttribute?.[attribute] ?? enemy.a?.damageReduction ?? 0;
-    return eligible.sort((a, b) => armor(b) - armor(a) || b.hp - a.hp)[0];
+  const armored = mode === 'armored';
+  const armor = enemy => enemy.a?.damageReductionByAttribute?.[attribute] ?? enemy.a?.damageReduction ?? 0;
+  const score = armored ? armor : mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : firstScore;
+  let best, bestScore;
+  for (const enemy of enemies) {
+    if (!canAttack(enemy)) continue;
+    const value = score(enemy);
+    if (!best || value > bestScore || (armored && value === bestScore && enemy.hp > best.hp)) {
+      best = enemy;
+      bestScore = value;
+    }
   }
-  const score = mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : firstScore;
-  return eligible.sort((a, b) => score(b) - score(a))[0];
+  return best;
 }
 
 function combatResistance(enemy, shot) {

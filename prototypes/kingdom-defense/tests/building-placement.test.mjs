@@ -270,6 +270,31 @@ const crowdedNearHud=vm.runInContext(`(()=>{
 assert.equal(crowdedNearHud.count,6,'密集敌人靠近界面时，六条血量都能找到显示位置');
 assert.ok(crowdedNearHud.covered.every(area=>area===0),'血条避开控件和屏幕边缘');
 assert.equal(crowdedNearHud.overlap,false,'移动后的血条不互相遮挡');
+const denseBarChecks=vm.runInContext(`(()=>{
+ camera.scale=.6;
+ const actors=Array.from({length:21},(_,i)=>({x:40+i*2,y:90,size:48,unit:{hp:30,max:60},crowded:true}));
+ const focus={zones:[{x:0,y:0,w:220,h:65},{x:0,y:104,w:180,h:45}],bounds:{left:0,top:0,right:800,bottom:390}};
+ const overlap=kingdomRectOverlap;
+ let checks=0;
+ kingdomRectOverlap=(a,b)=>{checks++;return overlap(a,b);};
+ try{drawKingdomCombatHealth(actors,0,focus);return checks;}
+ finally{kingdomRectOverlap=overlap;}
+})()`,world);
+assert.ok(denseBarChecks<7500,`21 名敌人拥挤时限定血条布局开销，实际 ${denseBarChecks} 次比较`);
+const reusedBars=vm.runInContext(`(()=>{
+ camera.scale=.6;
+ const actors=Array.from({length:8},(_,i)=>({x:200+i*4,y:90,size:48,unit:{hp:30,max:60},crowded:true}));
+ const focus={zones:[],bounds:{left:0,top:0,right:800,bottom:390}};
+ const before=drawKingdomCombatHealth(actors,.016,focus);
+ const layout=healthLayout;
+ for(const actor of actors)actor.x+=3;
+ const next=drawKingdomCombatHealth(actors,.016,focus);
+ const follows=next.every((bar,i)=>bar.x===before[i].x+3&&bar.anchorX===before[i].anchorX+3);
+ const reused=healthLayout===layout;
+ drawKingdomCombatHealth(actors,.016,{...focus,zones:[{x:180,y:40,w:80,h:26}]});
+ return {follows,reused,hudRelayout:healthLayout!==layout};
+})()`,world);
+assert.ok(reusedBars.follows&&reusedBars.reused&&reusedBars.hudRelayout,'血条随整队平移，HUD 变化后重新避让');
 const reservedReward=vm.runInContext(`(()=>{
  camera.scale=.5;
  const labels=[];
