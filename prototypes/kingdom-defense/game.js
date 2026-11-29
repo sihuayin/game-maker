@@ -474,6 +474,11 @@ function reportEvent(event){
   const {base,bonus}=lastWaveReward;
   const summary=kingdomWaveLeaks();
   hint=bonus?`补给+${base} · 零漏+${bonus}`:summary?`${summary} · +${base}金币`:`守城补给 +${base}金币`;
+  const scout=nextKingdomWaveScout();
+  if(scout.bossNotice){
+   if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
+   overlay=scout;last=0;
+  }
  }
  else if(event.kind==='finished'){
   viewDirty=true;
@@ -2219,7 +2224,10 @@ function nextKingdomWaveScout(){
   }))});
  }
  const armored=routes.some(route=>route.units.some(unit=>unit.sprite==='brute'));
- return {type:'scout',wave:game.wave+1,routes,lastWave:kingdomWaveLeaks(),armor:armored?kingdomArcherResistance():0};
+ const boss=[...counts].flatMap(([route,units])=>[...units.keys()].filter(id=>content.enemies[id]?.boss).map(id=>({id,route})))[0];
+ const bossNotice=boss?{title:`${content.enemies[boss.id].name} · ${KINGDOM_ROUTES[boss.route]?.label??boss.route}`,
+  detail:boss.id==='siege_boss'?'督军与工兵将攻击路障':boss.id==='final_boss'?'另一条路也有敌军':''}:null;
+ return {type:'scout',wave:game.wave+1,routes,lastWave:kingdomWaveLeaks(),armor:armored?kingdomArcherResistance():0,bossNotice};
 }
 
 function focusKingdomRoute(id,path,preferredSlot){

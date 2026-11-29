@@ -235,13 +235,14 @@ function kingdomHudLayout(width,height,view){
    if(page+1<pageCount)overlayButtons.push({id:'levels-next',x:centerX+80,y:y+h-(short?52:63),w:48,h:44});
   }
  }else if(view.overlay?.type==='scout'){
-  const summaryHeight=view.overlay.lastWave||view.overlay.armor?19:0;
+  const summaryHeight=(view.overlay.lastWave||view.overlay.armor?19:0)+(view.overlay.bossNotice?38:0);
   const columns=landscape?Math.max(1,view.overlay.routes.length):1;
   const rows=Math.ceil(view.overlay.routes.length/columns);
-  const w=Math.min(columns>1?564:350,span),h=130+87*rows+summaryHeight,x=centerX-w/2,y=centerY-h/2;
+  const cardHeight=view.overlay.bossNotice?112:80,cardGap=cardHeight+7;
+  const w=Math.min(columns>1?564:350,span),h=130+cardGap*rows+summaryHeight,x=centerX-w/2,y=centerY-h/2;
   const cardWidth=(w-48-(columns-1)*10)/columns;
   scoutPanel={x,y,w,h};
-  overlayButtons=view.overlay.routes.map((route,i)=>({id:`scout-route:${route.id}`,x:x+24+i%columns*(cardWidth+10),y:y+57+summaryHeight+Math.floor(i/columns)*87,w:cardWidth,h:80}));
+  overlayButtons=view.overlay.routes.map((route,i)=>({id:`scout-route:${route.id}`,x:x+24+i%columns*(cardWidth+10),y:y+57+summaryHeight+Math.floor(i/columns)*cardGap,w:cardWidth,h:cardHeight}));
   overlayButtons.push({id:'scout-back',x:centerX-72,y:y+h-63,w:144,h:44});
  }else if(view.overlay?.type==='ford-opening'){
   const w=Math.min(414,span),h=202,x=centerX-w/2,y=centerY-h/2;
@@ -525,18 +526,29 @@ function drawKingdomScout(ctx,images,layout,scout,pressed){
  drawKingdomHeading(ctx,`第${scout.wave}波敌情`,x+w/2,y+35,w-48);
  if(scout.lastWave)text(ctx,`上一波 · ${scout.lastWave}`,scout.armor?x+24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.armor?'left':'center',scout.armor?w*.52-24:w-48);
  if(scout.armor)text(ctx,`重甲抗箭 ${scout.armor}%`,scout.lastWave?x+w-24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.lastWave?'right':'center',scout.lastWave?w*.45-24:w-48);
+ if(scout.bossNotice){
+  const top=y+58+(scout.lastWave||scout.armor?19:0);
+  text(ctx,scout.bossNotice.title,x+w/2,top,14,KINGDOM_UI.ink,'center',w-48);
+  if(scout.bossNotice.detail)text(ctx,scout.bossNotice.detail,x+w/2,top+18,13,KINGDOM_UI.ink,'center',w-48);
+ }
  for(const [i,route] of scout.routes.entries()){
   const card=layout.overlayButtons[i],info=KINGDOM_ROUTES[route.id]??KINGDOM_ROUTES.main;
   drawKingdomBattlePanel(ctx,card.x,card.y,card.w,card.h,false,!!route.leaks,pressed===card.id);
   text(ctx,info.label,card.x+12,card.y+15,14,info.color,'left');
   text(ctx,route.leaks?`上波漏${route.leaks} · 去补防 ›`:'查看入口 ›',card.x+card.w-12,card.y+15,12,route.leaks?KINGDOM_UI.gold:KINGDOM_UI.cream,'right');
-  const column=(card.w-20)/route.units.length;
+  const columns=scout.bossNotice?Math.min(2,route.units.length):route.units.length;
+  const column=(card.w-20)/columns;
   for(const [index,unit] of route.units.entries()){
-   const center=card.x+10+(index+.5)*column;
+   const center=card.x+10+(index%columns+.5)*column,row=Math.floor(index/columns);
    const portrait=images[`portrait-${unit.sprite}`];
-   if(portrait)ctx.drawImage(portrait,center-24,card.y+22,36,32);
-   text(ctx,`×${unit.count}`,center+17,card.y+42,14,KINGDOM_UI.gold);
-   text(ctx,unit.name,center,card.y+64,12,KINGDOM_UI.cream,'center',column-6);
+   if(scout.bossNotice){
+    if(portrait)ctx.drawImage(portrait,center-column/2+2,card.y+25+row*38,30,28);
+    text(ctx,`${unit.name} ×${unit.count}`,center+12,card.y+39+row*38,12,KINGDOM_UI.cream,'center',column-36);
+   }else{
+    if(portrait)ctx.drawImage(portrait,center-24,card.y+22,36,32);
+    text(ctx,`×${unit.count}`,center+17,card.y+42,14,KINGDOM_UI.gold);
+    text(ctx,unit.name,center,card.y+64,12,KINGDOM_UI.cream,'center',column-6);
+   }
   }
  }
  const back=layout.overlayButtons.at(-1);

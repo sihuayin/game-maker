@@ -2045,3 +2045,14 @@ for(const [index,title,phrase] of [[5,'旗手初现','保护附近同伴'],[6,'�
 await vm.runInContext('openKingdomLevel(5)',world);vm.runInContext("overlay={type:'welcome',resumeCampaign:true}",world);tutorialButton('welcome-campaign');assert.equal(vm.runInContext('overlay.type',world),'lesson','恢复战役后仍展示新机制');tutorialButton('lesson-close');
 vm.runInContext("campaignProgress.unlocked=14;openKingdomLevel(14)",world);await settleAssets();button('levels');
 assert.ok(vm.runInContext("layout().overlayButtons.some(b=>b.id==='campaign:14'&&!b.locked)",world),'终关出现在第三页');
+// Boss waves announce their actual routes before a player resumes preparation.
+for(const [index,boss,route,warning] of [[9,'攻城督军','主路','督军与工兵将攻击路障'],[14,'王城统帅','北路','另一条路也有敌军']]){
+ await vm.runInContext(`openKingdomLevel(${index})`,world);
+ vm.runInContext("game.wave=game.l.waves-1;game.phase='build';game.countdown=1;reportEvent({kind:'wave-ended',reward:50})",world);
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.equal(vm.runInContext('overlay.type',world),'scout','首领波开始前自动展示敌情');
+ assert.ok(drawn.includes(`${boss} · ${route}`)&&drawn.includes(warning),'预告首领路线与战术威胁');
+ assert.equal(vm.runInContext('kingdomLiveBattle()',world),false,'阅读敌情期间倒计时暂停');
+ assert.ok(vm.runInContext('game.countdown',world)>=8,'关闭后保留调整时间');
+ tutorialButton('scout-back');assert.equal(vm.runInContext('overlay',world),null);
+}
