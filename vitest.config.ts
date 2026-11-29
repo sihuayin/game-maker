@@ -7,9 +7,5 @@ export default defineConfig({
   test: {
     testTimeout: 20000,
     hookTimeout: 20000,
-    // Vitest 3.2.7 在长集成文件上偶发 `[vitest-worker]: Timeout calling onTaskUpdate`
-    // （测试本身全部通过，不是产品错误）。LP-07 收口时应复核是否可移除；在此之前让
-    // `pnpm test` 的退出码忠实反映测试结果，而不是 runner 的 RPC 超时。
-    dangerouslyIgnoreUnhandledErrors: true,
   },
 });
