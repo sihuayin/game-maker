@@ -306,3 +306,27 @@ const reservedReward=vm.runInContext(`(()=>{
 })()`,world);
 assert.ok(reservedReward>100,'上方靠近刘海或控件时，金币提示移到战场可见的一侧');
 console.log(`${config.levels.length} 关的建造位避开道路和桥景，城堡尺寸适中`);
+
+// Flag protection and marking remain independently visible at the same time.
+const stateColors=[];const oldStroke=ctx.stroke;ctx.stroke=()=>stateColors.push(ctx.strokeStyle);
+const combatTexts=[];const oldFillText=ctx.fillText;ctx.fillText=text=>combatTexts.push(text);
+vm.runInContext(`reset(0);game.enemies=[
+ {a:{...content.enemies.raider,bannerProtection:{range:100,reduction:.3}},d:100,hp:95,max:95,slow:0},
+ {a:content.enemies.goblin,d:110,hp:55,max:55,slow:0,markTime:1,markMultiplier:1.3}];drawKingdomCombatants(42);`,world);
+assert.ok(stateColors.includes('#f6ca54'),'受保护敌人有金色提示');
+assert.ok(stateColors.includes('#b36eff'),'标记状态有紫色提示');
+assert.ok(combatTexts.includes('旗')&&combatTexts.includes('标'),'旗手和标记各有文字提示');
+vm.runInContext('game.enemies[0].remove=true;game.enemies[1].markTime=0',world);stateColors.length=0;combatTexts.length=0;vm.runInContext('drawKingdomCombatants(42)',world);
+assert.ok(!stateColors.includes('#f6ca54')&&!stateColors.includes('#b36eff'),'保护和标记解除后提示消失');
+ctx.stroke=oldStroke;ctx.fillText=oldFillText;
+// Mark tower cards describe auxiliary damage rather than nonexistent direct attacks.
+vm.runInContext(`game.levelConfig.tacticalUpgrades=false;markInfo=kingdomBuildingInfo({unit:{level:0},name:'标记塔',type:'mark',current:{attack:'mark',range:150,markDuration:2,markMultiplier:1.3},next:{range:160,markMultiplier:1.4}})`,world);
+assert.match(world.markInfo.details,/标记增伤 30%/);assert.match(world.markInfo.stats,/30%→40%/);assert.doesNotMatch(world.markInfo.details,/undefined/);
+
+vm.runInContext(`markPreview=kingdomBuildPreviewInfo({type:'mark',name:'标记塔',cost:100,current:{attack:'mark',range:150,markDuration:2,markMultiplier:1.3}})`,world);
+assert.match(world.markPreview.stats,/标记增伤 30%/);assert.match(world.markPreview.details,/不直接伤害/);
+
+const flagPositions=[];const flagFill=ctx.fillText;ctx.fillText=(text,x,y)=>{if(text==='旗')flagPositions.push([x,y]);};
+vm.runInContext(`reset(0);game.enemies=[{a:{...content.enemies.raider,bannerProtection:{range:100,reduction:.3}},d:100,hp:30,max:95,slow:0},{a:content.enemies.goblin,d:101,hp:20,max:55,slow:0}];flagBars=drawKingdomCombatants(42)`,world);
+const flag=vm.runInContext('game.enemies[0]',world),flagBar=world.flagBars.find(bar=>bar.unit===flag);
+assert.ok(flagBar&&flagPositions.length&&flagPositions[0][1]<flagBar.y,'受伤旗手标识在血条上方');ctx.fillText=flagFill;

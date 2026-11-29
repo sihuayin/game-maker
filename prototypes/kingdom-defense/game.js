@@ -1352,6 +1352,17 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
   ctx.strokeStyle='#23332b';ctx.lineWidth=4;ctx.stroke();
   ctx.strokeStyle=friendly?'#8bc6b6':'#a4e9f6';ctx.lineWidth=2;ctx.stroke();
  }
+ // Separate symbols show a flag bearer, protection and mark at the same time.
+ const protectedUnits=game.enemies.some(unit=>!unit.remove&&unit.hp>0&&unit.a.bannerProtection)
+  ?defenseProtectionSnapshot(game,enemies.map(actor=>actor.unit),unit=>{
+   const path=unit.route===undefined?game.l.path:game.l.paths[unit.route];
+   return positionAlongPath(path,unit.d);
+  }):null;
+ for(const {x,y,size,unit} of enemies){
+  const scale=camera.scale;
+  if(protectedUnits?.get(unit)>0){ctx.beginPath();ctx.ellipse(x,y+5,size*.47,8/scale,0,0,Math.PI*2);ctx.strokeStyle='#f6ca54';ctx.lineWidth=3/scale;ctx.stroke();}
+  if(unit.markTime>0){ctx.beginPath();ctx.ellipse(x,y+5,size*.57,11/scale,0,0,Math.PI*2);ctx.strokeStyle='#b36eff';ctx.lineWidth=3/scale;ctx.stroke();}
+ }
  for(const {x,y,frame,size,unit} of byDepth)drawKingdomUnit(frame,x,y,unit.facing,size);
  for(const {x,y,unit} of enemies){
   if(!game.routeGate||gate?.preview||gate?.intro)continue;
@@ -1372,6 +1383,13 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
   ctx.strokeStyle='#ffe5a5';ctx.lineWidth=1.2/camera.scale;ctx.stroke();
  }
  const bars=drawKingdomCombatHealth(actors,elapsed,focus);
+ // Place labels above any nearby health bar, so a hurt flag bearer remains identifiable.
+ for(const {x,y,size,unit} of enemies){
+  const nearby=bars.filter(bar=>Math.abs(bar.x-x)<bar.width/2+size*.65&&bar.y<y);
+  const top=Math.min(y-size*.85,...nearby.map(bar=>bar.y-5/camera.scale));
+  if(unit.a.bannerProtection)drawKingdomText(ctx,'旗',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffe08a');
+  if(unit.markTime>0)drawKingdomText(ctx,'标',x+size*.3,top-4/camera.scale,Math.max(12,11/camera.scale),'#e1bdff');
+ }
  if(gate?.preview&&!gate.preparing&&!gate.intro)drawFordPreviewMarkers(enemies,bars,focus,gate.next,markZones);
  return bars;
 }
@@ -1988,19 +2006,19 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
   drawKingdomBattleMarks(markFocus,healthBars,rewardLabels,marks);
  }
 }
-const KINGDOM_ATTACK_ICONS={single:'single',splash:'blast',slow:'frost',pierce:'pierce',cone:'fire'};
-const KINGDOM_ATTACK_ICONS_COLOR={single:'#ffd789',blast:'#ffc179',frost:'#a6e4ec',pierce:'#f6dfa9',fire:'#ffae77',rally:'#b5d3de'};
+const KINGDOM_ATTACK_ICONS={single:'single',splash:'blast',slow:'frost',pierce:'pierce',cone:'fire',mark:'scout'};
+const KINGDOM_ATTACK_ICONS_COLOR={single:'#ffd789',blast:'#ffc179',frost:'#a6e4ec',pierce:'#f6dfa9',fire:'#ffae77',rally:'#b5d3de',mark:'#d8afff'};
 const KINGDOM_ATTACK_ATTRIBUTES={piercing:'穿刺',blast:'爆破',frost:'冰霜',fire:'火焰'};
 
 function hudItems(building,repairRoute){
  if(!game||selected===null)return [];
  if(building){
   if(settingRally)return [{id:'rally',glyph:'close-selection',disabled:game.paused}];
-  const {type,next}=building;
+  const {type,next,current}=building;
   return [
    ...(type==='barracks'?[{id:'rally',glyph:'rally',disabled:game.paused}]:[]),
    ...(next?[{id:'upgrade',glyph:'upgrade',price:next.upgradeCost,disabled:game.paused||game.coins<next.upgradeCost}]:[]),
-   ...(game.levelConfig.tacticalUpgrades&&next?[{id:'tower-details',glyph:'tower-details',active:detailedBuilding===building.unit}]:[]),
+   ...(game.levelConfig.tacticalUpgrades&&next&&current.attack!=='mark'?[{id:'tower-details',glyph:'tower-details',active:detailedBuilding===building.unit}]:[]),
    {id:'remove',glyph:'remove',disabled:game.paused}
   ];
  }
@@ -2014,6 +2032,7 @@ function hudItems(building,repairRoute){
 function kingdomBuildingInfo({unit,name,type,current,next}){
  const title=unit.reinforcementTime>0?name:`${name} · ${unit.level+1}级`;
  const details=type==='barracks'?`兵员生命 ${current.hp} · 伤害 ${current.damage} · 补员 ${current.respawnTime}秒`
+  :current.attack==='mark'?`标记增伤 ${Math.round((current.markMultiplier-1)*100)}% · 持续 ${current.markDuration}秒 · 射程 ${current.range}`
   :`${KINGDOM_ATTACK_ATTRIBUTES[current.attribute]} ${current.damage} · ${current.interval}秒/${current.coneDegrees?'跳':'击'} · 射程 ${current.range}`;
  if(unit.reinforcementTime>0)return {title,stats:`剩余 ${Math.ceil(unit.reinforcementTime)} 战斗秒`,details};
  const route=kingdomRepairUpgradeRoute({unit,type,current,next});
@@ -2025,6 +2044,7 @@ function kingdomBuildingInfo({unit,name,type,current,next}){
   repairLegend={label:`${kingdomRepairRouteName(route)} · ${status}`,color:expands?'#b0e8f1':KINGDOM_UI.gold};
  }
  if(!next)return {title,stats:'已达最高等级',details,repairLegend};
+ if(current.attack==='mark')return {title,details,stats:`标记增伤 ${Math.round((current.markMultiplier-1)*100)}%→${Math.round((next.markMultiplier-1)*100)}% · 射程 ${current.range}→${next.range}`,rangeLabel:next.range>current.range?'蓝圈为升级射程':null};
  if(game.levelConfig.tacticalUpgrades){
   return {...kingdomAdvancedBuildingInfo(title,{unit,type,current,next},route),repairLegend};
  }
@@ -2131,6 +2151,7 @@ function kingdomRepairDistance(slot,route){
 function kingdomBuildPreviewInfo({type,name,cost,current,repairRoute}){
  const title=`${name} · ${cost}金币`;
  if(type==='barracks')return {title,stats:`集结距离 ${current.rallyRange} · 士兵拦截`};
+ if(current.attack==='mark')return {title,stats:`标记增伤 ${Math.round((current.markMultiplier-1)*100)}% · 持续 ${current.markDuration}秒`,details:`辅助塔不直接伤害 · 射程 ${current.range}`};
  if(repairRoute){
   const name=kingdomRepairRouteName(repairRoute);
   const covered=kingdomRepairDistance(selected,repairRoute)<current.range;
