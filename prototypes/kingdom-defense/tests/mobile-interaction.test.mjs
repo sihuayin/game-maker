@@ -2066,3 +2066,16 @@ for(const [index,id,route,label,hintText] of [[9,'siege_boss',null,'攻城督军
  const bossLabel=combatLabels.find(item=>item.value===label),markLabel=combatLabels.find(item=>item.value==='标');
  assert.ok(markLabel&&Math.abs(markLabel.y-bossLabel.y)>=16,'标记与首领状态文字分开显示');combatLabels=undefined;
 }
+// The last campaign victory closes the fifteen-level story and preserves its best score on replay.
+await vm.runInContext('openKingdomLevel(14)',world);
+vm.runInContext('game.wave=game.l.waves;game.lives=8;finishDefenseGame(game,true);reportEvent({kind:"finished",win:true})',world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('王国边境 · 战役完成'),'终关结算明确展示十五关战役完成');
+assert.equal(vm.runInContext('overlay.complete',world),true);assert.equal(vm.runInContext('overlay.nextName',world),undefined);
+let finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));
+assert.ok(finalSave.cleared.includes(14));assert.equal(finalSave.bestLives[14],8);assert.equal(finalSave.level,14);
+tutorialButton('retry');assert.equal(vm.runInContext('game.i',world),14);assert.equal(vm.runInContext('game.wave',world),0);
+vm.runInContext('game.wave=game.l.waves;game.lives=4;finishDefenseGame(game,true);reportEvent({kind:"finished",win:true})',world);
+finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));assert.equal(finalSave.bestLives[14],8,'低分重玩不降低成绩');
+tutorialButton('levels');assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='campaign:14'&&item.cleared)",world),'终关完成可返回选关查看成绩');
+vm.runInContext('campaignProgress=undefined',world);assert.equal(vm.runInContext('kingdomProgress().bestLives[14]',world),8,'冷读取保留终关最佳成绩');

@@ -900,7 +900,7 @@ function drawKingdomHud(ctx,width,height,view,images){
      break;
     }
     case 'win':
-     title=detail.trial&&report?'双渡口战报':detail.trial?'双渡口守住了':detail.complete?'恭喜通关！':'守卫成功';
+     title=detail.trial&&report?'双渡口战报':detail.trial?'双渡口守住了':detail.complete?(view.levelCount>=15?'王国边境 · 战役完成':'恭喜通关！'):'守卫成功';
      message=`${state.levelConfig.name} · 守住 ${state.wave} 波 · 剩余 ${state.lives} 点生命`;
      if(detail.rating)progress=`${'★'.repeat(detail.rating)}${detail.improved?' · 新纪录':''}${detail.rating===3?' · 全程零漏':` · ${Math.ceil(state.levelConfig.initialLives*.6)}命二星 · 满命三星`}`;
      break;
