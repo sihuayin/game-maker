@@ -459,6 +459,87 @@
           ]
         }
       }
+    },
+    "marker": {
+      "name": "标记塔",
+      "cost": 100,
+      "unlockAt": 7,
+      "asset": "mage-tower",
+      "animation": {
+        "frames": [
+          "animation/mage-tower-attack-1",
+          "animation/mage-tower-attack-2",
+          "animation/mage-tower-attack-3",
+          "animation/mage-tower-attack-4"
+        ],
+        "fps": 10
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-east-1",
+            "animation/mage-tower-east-2",
+            "animation/mage-tower-east-3",
+            "animation/mage-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-west-1",
+            "animation/mage-tower-west-2",
+            "animation/mage-tower-west-3",
+            "animation/mage-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-south-1",
+            "animation/mage-tower-south-2",
+            "animation/mage-tower-south-3",
+            "animation/mage-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-north-1",
+            "animation/mage-tower-north-2",
+            "animation/mage-tower-north-3",
+            "animation/mage-tower-north-4"
+          ]
+        }
+      },
+      "levels": [
+        {
+          "attack": "mark",
+          "range": 150,
+          "interval": 1,
+          "markDuration": 2,
+          "markMultiplier": 1.3,
+          "color": "#d8afff"
+        },
+        {
+          "attack": "mark",
+          "range": 160,
+          "interval": 1,
+          "markDuration": 2,
+          "markMultiplier": 1.4,
+          "upgradeCost": 60,
+          "color": "#d8afff"
+        },
+        {
+          "attack": "mark",
+          "range": 170,
+          "interval": 1,
+          "markDuration": 2,
+          "markMultiplier": 1.5,
+          "upgradeCost": 90,
+          "color": "#d8afff"
+        }
+      ]
     }
   },
   "enemies": {
@@ -515,6 +596,90 @@
       },
       "damage": 8,
       "attackInterval": 1
+    },
+    "banner": {
+      "name": "旗手",
+      "sprite": "raider",
+      "hp": 95,
+      "speed": 56,
+      "reward": 17,
+      "walk": {
+        "frames": [
+          "animation/raider-walk-1",
+          "animation/raider-walk-2",
+          "animation/raider-walk-3",
+          "animation/raider-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "bannerProtection": {
+        "range": 100,
+        "reduction": 0.3
+      },
+      "combatId": "banner"
+    },
+    "engineer": {
+      "name": "工兵",
+      "sprite": "raider",
+      "hp": 95,
+      "speed": 56,
+      "reward": 17,
+      "walk": {
+        "frames": [
+          "animation/raider-walk-1",
+          "animation/raider-walk-2",
+          "animation/raider-walk-3",
+          "animation/raider-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "barricadeDamage": 25,
+      "combatId": "engineer"
+    },
+    "siege_boss": {
+      "name": "攻城督军",
+      "sprite": "brute",
+      "hp": 600,
+      "speed": 25,
+      "reward": 60,
+      "walk": {
+        "frames": [
+          "animation/brute-walk-1",
+          "animation/brute-walk-2",
+          "animation/brute-walk-3",
+          "animation/brute-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "boss": true,
+      "combatId": "siege_boss"
+    },
+    "final_boss": {
+      "name": "王城统帅",
+      "sprite": "brute",
+      "hp": 850,
+      "speed": 26,
+      "reward": 80,
+      "walk": {
+        "frames": [
+          "animation/brute-walk-1",
+          "animation/brute-walk-2",
+          "animation/brute-walk-3",
+          "animation/brute-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "boss": true,
+      "bossSpeedMultiplier": 1.2,
+      "combatId": "final_boss"
     }
   },
   "fordTrial": {

@@ -173,7 +173,7 @@ vm.runInContext(`reset(4);images=artImages;
  drawKingdomUnit('animation/raider-walk-1',90,96,-1,42);`,world);
 assert.deepEqual(scales,[[-1,1],[-1,1],[-1,1]],'近景和全图都使用同一角色宽高比');
 assert.deepEqual(calls[0],calls[1],'切换镜头时保留脚底锚点、动画帧和世界尺寸');
-const enemyFrames=Object.fromEntries(Object.keys(config.enemies).flatMap(name=>['walk','death'].map(action=>{
+const enemyFrames=Object.fromEntries(['goblin','raider','brute'].flatMap(name=>['walk','death'].map(action=>{
  const id=`animation/${name}-${action}-1`;
  return [id,{id}];
 })));
@@ -183,10 +183,10 @@ for(const level of [0,2])for(const [width,height,fit,scale] of [[844,390,false,.
  vm.runInContext(`screen.width=390;screen.height=844;reset(${level});
   screen.width=${width};screen.height=${height};camera.fit=${fit};camera.scale=${scale};
   images=${level===0?'enemyFrames':'{...enemyFrames,...artImages}'};
-  game.enemies=Object.values(content.enemies).map((a,i)=>({a,d:100+i*80,hp:a.hp,max:a.hp}));
+  game.enemies=['goblin','raider','brute'].map((id,i)=>({a:content.enemies[id],i})).map(({a,i})=>({a,d:100+i*80,hp:a.hp,max:a.hp}));
   game.deaths=game.enemies.map(({a,d})=>({kind:a.sprite,...positionAlongPath(game.l.path,d+20),time:0}));
   drawBattlefield();`,world);
- for(const [index,name] of Object.keys(config.enemies).entries()){
+ for(const [index,name] of ['goblin','raider','brute'].entries()){
   const draws=level!==0&&name!=='goblin'
    ?calls.filter(([id,sx,sy])=>id===art.units&&(sy/128*8+sx/128===index*17+1||sy/128*8+sx/128===index*17+13))
    :calls.filter(([id])=>id.startsWith(`animation/${name}-`));

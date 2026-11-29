@@ -27,8 +27,8 @@ for(const [name,tower] of Object.entries(config.towers)) for(const direction of 
  }
 }
 for(const [names,prefix,suffix,width,height] of [
- [Object.keys(config.enemies),'portrait-','',72,64],
- [[...Object.keys(config.enemies),'soldier'],'animation/','-idle',192,192]
+ [[...new Set(Object.values(config.enemies).map(enemy=>enemy.sprite))],'portrait-','',72,64],
+ [[...new Set(Object.values(config.enemies).map(enemy=>enemy.sprite)),'soldier'],'animation/','-idle',192,192]
 ])for(const name of names){
  const png=fs.readFileSync(`${root}assets/${prefix}${name}${suffix}.png`);
  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[width,height],`${name} 的占位尺寸与实际 PNG 一致`);

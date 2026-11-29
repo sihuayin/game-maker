@@ -13,9 +13,9 @@ function positionAlongPath(path, distance) {
 }
 
 function spawnDefenseEnemy(state, spec, route) {
-  const modifier = state.levelConfig.enemyModifiers?.[spec.sprite];
+  const modifier = state.levelConfig.enemyModifiers?.[spec.combatId ?? spec.sprite];
   if (modifier) spec = { ...spec, ...modifier };
-  const waveModifier = state.levelConfig.waves?.[state.wave - 1]?.enemyModifiers?.[spec.sprite];
+  const waveModifier = state.levelConfig.waves?.[state.wave - 1]?.enemyModifiers?.[spec.combatId ?? spec.sprite];
   if (waveModifier) spec = { ...spec, ...waveModifier };
   const gateControlled = Boolean(state.routeGate && route === undefined);
   if (gateControlled) route = state.routeGate.route;

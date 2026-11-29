@@ -29,7 +29,7 @@ for(const [type,spec] of Object.entries(config.towers)){
  const built=buildTower(game,0,type,config.towers);
  assert.ok(built.ok);
  assert.equal(spec.levels.length,3);
- assert.ok(spec.levels.every(level=>level.attribute&&level.range>0&&level.damage>0&&level.interval>0));
+ assert.ok(spec.levels.every(level=>level.range>0&&level.interval>0&&(level.attack==='mark'?level.markMultiplier>1:level.attribute&&level.damage>0)));
  for(const level of spec.levels.slice(1)) assert.ok(upgradeTower(game,built.tower,config.towers).ok);
  assert.equal(game.coins,1000-spec.cost-spec.levels[1].upgradeCost-spec.levels[2].upgradeCost);
  assert.equal(upgradeTower(game,built.tower,config.towers).reason,'max-level');

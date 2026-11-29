@@ -410,7 +410,8 @@ function reportEvent(event){
   effects.push({kind,x:event.impact.x,y:event.impact.y,life:duration,max:duration,radius:event.shot.splashRadius??18});
   sound('hit');
  }
- else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){if(game.barricade)game.barricade.hurt=.3;hint=event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';}
+ else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){if(game.barricade)game.barricade.hurt=.3;event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');hint=event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';}
+ else if(event.kind==='boss-phase')hint='首领加速推进';
  else if(event.kind==='hit'&&event.target.a){event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hit'){event.soldier.attackTime=kingdomPoseDuration('soldier','attack');event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hurt'){event.soldier.hurtTime=kingdomPoseDuration('soldier','hit');event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');}
@@ -861,7 +862,7 @@ function distanceToPath(x,y,path){let best=Infinity;for(let i=1;i<path.length;i+
 
 // Ground contact in each 192px directional sheet, measured from the resting frame.
 // Keep it fixed through the attack so muzzle flashes do not move the building.
-const TOWER_GROUND_PIXELS={archer:{east:179,west:179,south:174,north:179},cannon:{east:164,west:164,south:165,north:165},mage:{east:169,west:168,south:153,north:160}};
+const TOWER_GROUND_PIXELS={archer:{east:179,west:179,south:174,north:179},cannon:{east:164,west:164,south:165,north:165},mage:{east:169,west:168,south:153,north:160},marker:{east:169,west:168,south:153,north:160}};
 // Opaque ground contact in each 192px character frame. Keep the hit point and
 // shadow on the route even as the source sheets' transparent borders change.
 const UNIT_GROUND_PIXELS={
@@ -878,7 +879,7 @@ const KINGDOM_ROAD_WIDTH=70;
 // The opaque walk silhouettes occupy about 83%, 83% and 76% of their cells.
 // Draw them at roughly 72%, 76% and 90% of the road width, across both zoom modes.
 const KINGDOM_ENEMY_CELL_SIZE={goblin:60,raider:64,brute:82};
-const HIGHLAND_TOWER_SIZE={archer:[78,88],cannon:[91,82],mage:[80,88],ballista:[88,82],flame:[88,82]};
+const HIGHLAND_TOWER_SIZE={archer:[78,88],cannon:[91,82],mage:[80,88],marker:[80,88],ballista:[88,82],flame:[88,82]};
 const TOWER_MUZZLE_HEIGHT={archer:62,cannon:45,mage:55,ballista:42,flame:42};
 const KINGDOM_BUILDING_TYPES=['archer','cannon','mage','barracks'];
 function kingdomKeepsImage(name){
@@ -1256,7 +1257,7 @@ function drawKingdomCombatHealth(actors,elapsed,focus){
  const bars=[];
  for(const {x,y,size,unit,friendly,hit,crowded} of actors){
   if(focus?.bounds&&(x<focus.bounds.left-size/2||x>focus.bounds.right+size/2||y<focus.bounds.top-8||y>focus.bounds.bottom+size))continue;
-  if(unit.hp>=unit.max&&!crowded){healthBarPositions.delete(unit);continue;}
+  if(unit.hp>=unit.max&&!crowded&&!unit.a?.boss){healthBarPositions.delete(unit);continue;}
   const anchor=y-(friendly?size:size*.9)-1,width=crowded?14/scale:Math.max(24,18/scale);
   const above={x:x-width/2-gap,y:anchor-gap,w:width+2*gap,h:barHeight+2*gap};
   const belowY=y+7/scale;
@@ -1387,6 +1388,8 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
  for(const {x,y,size,unit} of enemies){
   const nearby=bars.filter(bar=>Math.abs(bar.x-x)<bar.width/2+size*.65&&bar.y<y);
   const top=Math.min(y-size*.85,...nearby.map(bar=>bar.y-5/camera.scale));
+  if(unit.a.barricadeDamage)drawKingdomText(ctx,'工',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffbb76');
+  if(unit.a.boss)drawKingdomText(ctx,unit.a.name,x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ff9080');
   if(unit.a.bannerProtection)drawKingdomText(ctx,'旗',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffe08a');
   if(unit.markTime>0)drawKingdomText(ctx,'标',x+size*.3,top-4/camera.scale,Math.max(12,11/camera.scale),'#e1bdff');
  }
@@ -1975,7 +1978,8 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
   const [baseWidth,baseHeight]=level.battleArt?HIGHLAND_TOWER_SIZE[tower.type]:[88,88];
   const w=baseWidth*towerScale,h=baseHeight*towerScale;
   sprite(animation.frames[frame],x,y+5+h*(192-ground)/192,w,h);
-  if(tower.level)drawKingdomUpgrade(tower.type,x,y,tower.level);
+  if(tower.type==='marker')drawKingdomText(ctx,'标',x,y-48*towerScale,18,'#e1bdff');
+  if(tower.level&&tower.type!=='marker')drawKingdomUpgrade(tower.type,x,y,tower.level);
   if(repair&&!game.routeGate){
    const scale=camera.scale,badgeX=x+15/scale,badgeY=y+3/scale;
    ctx.save();ctx.beginPath();ctx.arc(badgeX,badgeY,10/scale,0,2*Math.PI);
