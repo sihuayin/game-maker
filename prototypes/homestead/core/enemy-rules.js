@@ -87,7 +87,8 @@ function advanceDefenseEnemies(state, dt, tileSize, emit = () => {}) {
     const before = enemy.d;
     enemy.previous = positionAlongPath(path, before);
     enemy.previousDistance = before;
-    if (!enemy.bossEnraged && (enemy.a.boss || enemy.a.bossSpeedMultiplier) && enemy.hp > 0 && enemy.hp < enemy.max / 2) {
+    const bossThreshold = enemy.a.bossSpeedMultiplier ? enemy.hp < enemy.max / 2 : enemy.hp <= enemy.max / 2;
+    if (!enemy.bossEnraged && (enemy.a.boss || enemy.a.bossSpeedMultiplier) && enemy.hp > 0 && bossThreshold) {
       enemy.bossEnraged = true;
       emit({ kind: 'boss-phase', enemy });
     }

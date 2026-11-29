@@ -4,9 +4,9 @@ import vm from 'node:vm';
 const events={},documentEvents={},frameQueue=new Map();
 let nextFrameId=0;
 const drawn=[];
-let textStyles,strokes,flameFlashes=0;
+let textStyles,strokes,flameFlashes=0,combatLabels;
 const context=new Proxy({
- fillText:value=>{drawn.push(value);textStyles?.set(value,{font:context.font,color:context.fillStyle});},createPattern:()=>({}),
+ fillText:(value,x,y)=>{drawn.push(value);combatLabels?.push({value,x,y});textStyles?.set(value,{font:context.font,color:context.fillStyle});},createPattern:()=>({}),
  fill:()=>{if(context.fillStyle==='#ffbd77')flameFlashes++;},
  stroke:()=>strokes?.push([context.strokeStyle,context.lineWidth]),
  ellipse:(...args)=>assert.ok(args.length>=7,'画布椭圆包含旋转角、起始角和结束角')
@@ -2059,8 +2059,10 @@ for(const [index,boss,route,warning] of [[9,'攻城督军','主路','督军与�
 for(const [index,id,route,label,hintText] of [[9,'siege_boss',null,'攻城督军 · 重伤','攻城督军已受重伤'],[14,'final_boss','north','王城统帅 · 加速','王城统帅加速推进']]){
  await vm.runInContext(`openKingdomLevel(${index})`,world);
  world.bossFixture={id,route};
- vm.runInContext("(()=>{game.phase='wave';game.enemies=[];const unit=spawnDefenseEnemy(game,content.enemies[bossFixture.id],bossFixture.route??undefined);unit.hp=unit.max*.49;advanceDefenseEnemies(game,.01,60,reportEvent)})()",world);
+ vm.runInContext("(()=>{game.phase='wave';game.enemies=[];const unit=spawnDefenseEnemy(game,content.enemies[bossFixture.id],bossFixture.route??undefined);unit.hp=unit.max*.49;unit.markTime=1;advanceDefenseEnemies(game,.01,60,reportEvent)})()",world);
  assert.equal(vm.runInContext('hint',world),hintText,'半血提示与首领行为一致');
- drawn.length=0;vm.runInContext('drawKingdomCombatants(50)',world);
+ drawn.length=0;combatLabels=[];vm.runInContext('drawKingdomCombatants(50)',world);
  assert.ok(drawn.includes(label),'首领半血状态在单位身边持续可见');
+ const bossLabel=combatLabels.find(item=>item.value===label),markLabel=combatLabels.find(item=>item.value==='标');
+ assert.ok(markLabel&&Math.abs(markLabel.y-bossLabel.y)>=16,'标记与首领状态文字分开显示');combatLabels=undefined;
 }

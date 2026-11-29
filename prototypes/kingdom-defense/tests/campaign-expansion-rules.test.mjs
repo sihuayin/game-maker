@@ -33,7 +33,8 @@ const blocked=create({barricade:{distance:40,maxHp:20,initialHp:20,repairCost:40
 const bossGame=create({});const boss=engine.spawnDefenseEnemy(bossGame,{...soldier,speed:10,bossSpeedMultiplier:1.2});boss.hp=50;boss.slow=2;boss.slowFactor=.5;const phases=[];engine.advanceDefenseEnemies(bossGame,.1,60,e=>phases.push(e.kind));assert.equal(phases.length,0,'exactly half health does not trigger');boss.hp=49;engine.advanceDefenseEnemies(bossGame,.1,60,e=>phases.push(e.kind));assert.ok(Math.abs(boss.d-1.1)<1e-9,'boss speed multiplier combines with slow');engine.advanceDefenseEnemies(bossGame,.1,60,e=>phases.push(e.kind));assert.deepEqual(phases,['boss-phase'],'boss changes phase once');
 console.log('旗手保护、标记、路障和首领阶段规则通过');
 const siegeGame=create({});const siege=engine.spawnDefenseEnemy(siegeGame,{...soldier,boss:true,speed:10,damage:8});
-siege.hp=49;const siegePhases=[];engine.advanceDefenseEnemies(siegeGame,.1,60,event=>siegePhases.push(event.kind));
+siege.hp=51;const siegePhases=[];engine.advanceDefenseEnemies(siegeGame,0,60,event=>siegePhases.push(event.kind));assert.deepEqual(siegePhases,[],'督军高于半血不触发');
+siege.hp=50;engine.advanceDefenseEnemies(siegeGame,.1,60,event=>siegePhases.push(event.kind));
 assert.ok(Number.isFinite(siege.d)&&Math.abs(siege.d-1)<1e-9,'督军半血后仍以原速度前进');
 assert.equal(siege.a.damage,8,'督军半血不增加攻击力');assert.deepEqual(siegePhases,['boss-phase'],'督军半血触发一次状态提示');
 engine.advanceDefenseEnemies(siegeGame,.1,60,event=>siegePhases.push(event.kind));assert.deepEqual(siegePhases,['boss-phase'],'督军半血状态不会重复触发');

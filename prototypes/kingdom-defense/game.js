@@ -1426,7 +1426,7 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
   if(unit.a.barricadeDamage)drawKingdomText(ctx,'工',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffbb76');
   if(unit.a.boss)drawKingdomText(ctx,`${unit.a.name}${unit.bossEnraged?(unit.a.bossSpeedMultiplier?' · 加速':' · 重伤'):''}`,x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ff9080');
   if(unit.a.bannerProtection)drawKingdomText(ctx,'旗',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffe08a');
-  if(unit.markTime>0)drawKingdomText(ctx,'标',x+size*.3,top-4/camera.scale,Math.max(12,11/camera.scale),'#e1bdff');
+  if(unit.markTime>0)drawKingdomText(ctx,'标',x+size*.45,unit.a.boss?y-size*.45:top-4/camera.scale,Math.max(12,11/camera.scale),'#e1bdff');
  }
  if(gate?.preview&&!gate.preparing&&!gate.intro)drawFordPreviewMarkers(enemies,bars,focus,gate.next,markZones);
  return bars;
