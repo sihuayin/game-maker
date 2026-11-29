@@ -23,5 +23,9 @@ try{
  execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
  const rebuilt=JSON.parse(await readFile(path.join(dir,'project.config.json'),'utf8'));
  assert.ok(rebuilt.packOptions.ignore.some(item=>item.value==='resources/assets/private-2.txt'),'后续构建继续遵守原目录排除意图');
+ execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
+ const third=JSON.parse(await readFile(path.join(dir,'project.config.json'),'utf8'));
+ assert.equal(third.packOptions.ignore.filter(item=>item.value==='resources/assets/private.txt').length,1,'重复构建不累积忽略项');
+ assert.equal(third.packOptions.ignore.length,rebuilt.packOptions.ignore.length,'重复构建忽略清单稳定');
  console.log('微信构建保护运行素材并保留无关忽略规则');
 }finally{await rm(dir,{recursive:true,force:true});}

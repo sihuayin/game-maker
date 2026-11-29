@@ -63,12 +63,13 @@ for(const item of priorRules){
   }
  }
 }
-const ignoredFiles=new Set(excluded.filter(item=>item.type==='file').map(item=>item.value));
+const uniqueExcluded=[...new Map(excluded.map(item=>[`${item.type}:${typeof item.value==='string'?item.value.replace(/^\.\//,'').replace(/\/+$/,''):item.value}`,item])).values()];
+const ignoredFiles=new Set(uniqueExcluded.filter(item=>item.type==='file').map(item=>item.value));
 const project={
  description:'王国边境微信小游戏体验工程',appid:'touristappid',projectname:'kingdom-defense',...saved,
  kingdomProtectedIgnoreFolders:[...protectedFolders].sort(),
  compileType:'game',setting:{es6:true,minified:false,...saved.setting},
- packOptions:{...saved.packOptions,ignore:[...excluded,...stale.filter(value=>!ignoredFiles.has(value)).map(value=>({type:'file',value}))]}
+ packOptions:{...saved.packOptions,ignore:[...uniqueExcluded,...stale.filter(value=>!ignoredFiles.has(value)).map(value=>({type:'file',value}))]}
 };
 await writeFile(configPath,JSON.stringify(project,null,2)+'\n');
 console.log(`微信横屏体验工程：${output}，${assets.size} 个运行素材，排除 ${stale.length} 个旧素材`);
