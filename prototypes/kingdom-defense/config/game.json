@@ -4433,7 +4433,7 @@
       ],
       "initialCoins": 260,
       "initialLives": 10,
-      "hpMultiplier": 1,
+      "hpMultiplier": 1.5,
       "spawnInterval": 1,
       "waveReward": 0,
       "waves": [
