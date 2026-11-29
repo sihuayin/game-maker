@@ -23,7 +23,9 @@ const ctx=new Proxy({drawImage:(image,...args)=>calls.push([image.id,...args]),a
  fillText:(...args)=>combatText.push(args)
 },{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
 const canvas={getContext:()=>ctx,addEventListener:()=>{},getBoundingClientRect:()=>({width:390,height:844})};
-const world=vm.createContext({document:{getElementById:()=>canvas,addEventListener:()=>{}},window:{addEventListener:()=>{},devicePixelRatio:1},fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>{},console});
+const saved=new Map();
+const localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
+const world=vm.createContext({localStorage,document:{getElementById:()=>canvas,addEventListener:()=>{}},window:{addEventListener:()=>{},devicePixelRatio:1},fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>{},console});
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
 for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=config;

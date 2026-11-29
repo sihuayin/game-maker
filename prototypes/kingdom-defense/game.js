@@ -60,30 +60,58 @@ const KINGDOM_ORDER_SECONDS=6;
 const KINGDOM_ORDER_BONUS=.35;
 const KINGDOM_REINFORCEMENT_SECONDS=12;
 const oppositeFordBridge=route=>route==='north'?'south':'north';
+let progressWriteError;
+const progressBackupKey=version=>`kingdom-defense-progress-backup-v${version}`;
 function readKingdomProgress(){
- const empty={version:2,level:0,unlocked:0,cleared:[],bestLives:{}};
+ const empty={version:3,level:0,unlocked:0,cleared:[],bestLives:{}};
  const valid=index=>Number.isInteger(index)&&index>=0&&index<content.levels.length;
- try{
-  const saved=JSON.parse(typeof localStorage==='undefined'?'null':localStorage.getItem(PROGRESS_KEY));
-  if(!valid(saved?.level))return empty;
-  // The old save stored the last visited level, without a record of victories.
-  if(saved.version===1&&saved.level<2)return {...empty,level:saved.level,unlocked:saved.level};
-  if(saved.version===2&&valid(saved.unlocked)&&saved.level<=saved.unlocked){
-   const cleared=Array.isArray(saved.cleared)?[...new Set(saved.cleared.filter(index=>valid(index)&&index<=saved.unlocked))]:[];
-   const bestLives=Object.fromEntries(cleared.flatMap(index=>{
-    const score=saved.bestLives?.[index];
-    return Number.isInteger(score)&&score>0&&score<=content.levels[index].initialLives?[[index,score]]:[];
-   }));
-   return {...empty,level:saved.level,unlocked:saved.unlocked,cleared,bestLives};
-  }
- }catch{}
- return empty;
+ let raw;
+ try{raw=typeof localStorage==='undefined'?null:localStorage.getItem(PROGRESS_KEY);}catch{throw new Error('无法读取存档，请重试');}
+ if(raw==null)return empty;
+ let saved;
+ try{saved=JSON.parse(raw);}catch{throw new Error('存档损坏，原始数据已保留');}
+ if(!saved||!valid(saved.level)||![1,2,3].includes(saved.version))throw new Error('存档版本或内容无法读取，原始数据已保留');
+ let progress;
+ if(saved.version===1){
+  if(saved.level>=5)throw new Error('旧存档无法安全迁移，原始数据已保留');
+  progress={...empty,level:saved.level,unlocked:saved.level};
+ }else{
+  if(!valid(saved.unlocked)||saved.level>saved.unlocked||!Array.isArray(saved.cleared)||(saved.bestLives!==undefined&&(!saved.bestLives||typeof saved.bestLives!=='object'||Array.isArray(saved.bestLives))))throw new Error('存档内容不完整，原始数据已保留');
+  const cleared=[...new Set(saved.cleared.filter(index=>valid(index)&&index<=saved.unlocked))];
+  if(cleared.length!==new Set(saved.cleared).size)throw new Error('存档进度异常，原始数据已保留');
+  const bestLives=Object.fromEntries(cleared.flatMap(index=>{
+   const score=saved.bestLives?.[index];
+   return Number.isInteger(score)&&score>0&&score<=content.levels[index].initialLives?[[index,score]]:[];
+  }));
+  if(Object.keys(bestLives).length!==Object.keys(saved.bestLives??{}).length)throw new Error('存档成绩异常，原始数据已保留');
+  const unlocked=cleared.includes(4)&&content.levels.length>5?Math.max(saved.unlocked,5):Math.min(saved.unlocked,4);
+  progress={...empty,level:Math.min(saved.level,unlocked),unlocked,cleared,bestLives};
+ }
+ if(saved.version!==3){
+  try{
+   const backupKey=progressBackupKey(saved.version), backup=localStorage.getItem(backupKey);
+   if(backup!=null&&backup!==raw)throw Error('different backup');
+   if(backup==null){localStorage.setItem(backupKey,raw);if(localStorage.getItem(backupKey)!==raw)throw Error('backup');}
+   const migrated=JSON.stringify(progress);localStorage.setItem(PROGRESS_KEY,migrated);
+   if(localStorage.getItem(PROGRESS_KEY)!==migrated)throw Error('verification');
+  }catch{throw new Error('存档迁移失败，请重试；请保留原始存档及备份');}
+ }
+ return progress;
 }
 function kingdomProgress(){return campaignProgress??=readKingdomProgress();}
 function saveLevel(index){
  const progress=kingdomProgress();
  progress.level=index;
- try{if(typeof localStorage!=='undefined')localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress));}catch{}
+ const write=()=>{
+  try{
+   if(typeof localStorage==='undefined')throw Error('storage unavailable');
+   const value=JSON.stringify(progress);localStorage.setItem(PROGRESS_KEY,value);
+   if(localStorage.getItem(PROGRESS_KEY)!==value)throw Error('verification failed');
+   progressWriteError=null;
+   invalidateKingdomView();
+  }catch{progressWriteError={type:'error',message:'保存进度失败，请重试',retry:write,retryOnly:true};invalidateKingdomView();}
+ };
+ write();
 }
 function loadLevel(){return kingdomProgress().level;}
 function kingdomDefenseRating(lives,max){
@@ -940,7 +968,7 @@ async function startKingdomGame(){
   await openKingdomLevel(trial?FORD_TRIAL:loadLevel(),{tutorial:trial?false:'welcome'});
  }catch(error){
   console.error(error);
-  overlay={type:'error',message:'无法读取游戏配置',retry:startKingdomGame};
+  overlay={type:'error',message:error.message||'无法读取游戏配置',retry:startKingdomGame};
   invalidateKingdomView();
  }
 }
@@ -2245,7 +2273,7 @@ function kingdomAffordableTowerRange(){
  return range;
 }
 
-function kingdomActiveOverlay(){return overlay??(game?.paused&&!game.done?{type:'pause'}:null);}
+function kingdomActiveOverlay(){return progressWriteError??overlay??(game?.paused&&!game.done?{type:'pause'}:null);}
 
 function kingdomLocalDay(){
  const date=new Date();
@@ -2537,6 +2565,7 @@ function resumeKingdomCampaign(){
  openKingdomLevel(game.campaignReturn,{back:overlay,tutorial:game.campaignReturn===0||!!game.trialIntro});
 }
 function performHud(id){
+ if(progressWriteError){if(id==='load-retry')progressWriteError.retry();return;}
  if(overlay?.type==='loading')return;
  invalidateKingdomView();
  if(overlay?.type==='error'){
@@ -2899,6 +2928,7 @@ canvas.addEventListener('pointercancel',event=>{
 });
 canvas.addEventListener('contextmenu',event=>event.preventDefault());
 canvas.addEventListener('keydown',event=>{
+ if(progressWriteError&&event.key==='Enter'){performHud('load-retry');return;}
  if(overlay){
   if(event.key==='Escape'&&overlay.type==='scout')performHud('scout-back');
   if(event.key==='Escape'&&overlay.type==='levels')performHud('levels-back');
@@ -2950,7 +2980,7 @@ document.addEventListener('visibilitychange',()=>{
   audioContext=null;lastSound=0;
  }
 });
-function kingdomLiveBattle(){return game&&!game.done&&!game.paused&&!overlay&&!fordIntroWaiting()&&game.fordTimingLesson!=='choose'&&!kingdomRepairCountdownHeld();}
+function kingdomLiveBattle(){return game&&!game.done&&!game.paused&&!progressWriteError&&!overlay&&!fordIntroWaiting()&&game.fordTimingLesson!=='choose'&&!kingdomRepairCountdownHeld();}
 function kingdomResultAnimating(){
  return game?.done&&(overlay?.type==='win'||overlay?.type==='lose')&&
   (game.deaths.length||effects.length||lootAnimations.length||game.homeHurt>0||overlay.armorCelebration);
@@ -2960,7 +2990,7 @@ function frame(t){
  if(!screen.width||!screen.height)resize();
  const elapsed=last?Math.max(0,(t-last)/1000):0,frameTime=Math.min(elapsed,.05);
  const previousSecond=Math.ceil(overlay?.nextIn??NaN);
- if(Number.isFinite(previousSecond)&&elapsed){
+ if(!progressWriteError&&Number.isFinite(previousSecond)&&elapsed){
   overlay.nextIn=Math.max(0,overlay.nextIn-elapsed);
   if(overlay.nextIn<=1e-6)performHud('next');
   else if(Math.ceil(overlay.nextIn)!==previousSecond)viewDirty=true;

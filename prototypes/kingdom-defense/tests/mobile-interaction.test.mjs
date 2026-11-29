@@ -190,7 +190,8 @@ button('levels');tutorialButton('campaign:1');tutorialButton('confirm-accept');a
 assert.equal(vm.runInContext('game.i',world),1,'确认后切换第二关');
 assert.equal(vm.runInContext('loadLevel()',world),1,'退出重进时可恢复当前关卡');
 saved.set('kingdom-defense-progress-v1','invalid');vm.runInContext('campaignProgress=undefined',world);
-assert.equal(vm.runInContext('loadLevel()',world),0,'损坏存档不会阻止游戏启动');
+assert.throws(()=>vm.runInContext('loadLevel()',world),/存档损坏/,'损坏存档保留原始数据并提示');
+saved.delete('kingdom-defense-progress-v1');vm.runInContext('campaignProgress=undefined',world);
 vm.runInContext('reset(1);camera.fit=true;configureCamera()',world);
 const cannonSlot=world.fixture.levels[1].slots[3];
 mapTap(...cannonSlot);button('build:cannon');mapTap(...cannonSlot);vm.runInContext('draw()',world);
@@ -1996,3 +1997,14 @@ tutorialButton('trial-invite');await settleAssets();
 tutorialButton('ford-north');
 run("finishDefenseGame(game,true);reportEvent({kind:'finished',win:true})");
 tutorialButton('continue-campaign');await settleAssets();assertFordsOpening();
+// A failed progress write must block play, retain the result, and offer a usable retry.
+const originalSave=localStorage.setItem;
+localStorage.setItem=()=>{throw Error('storage full')};
+vm.runInContext("overlay={type:'win',nextName:'下一关',nextIn:4};last=1000;saveLevel(0)",world);
+assert.equal(vm.runInContext('kingdomActiveOverlay().message',world),'保存进度失败，请重试');
+assert.deepEqual(Array.from(vm.runInContext('layout().overlayButtons.map(button=>button.id)',world)),['load-retry']);
+vm.runInContext('frame(2000)',world);
+assert.equal(vm.runInContext('overlay.nextIn',world),4,'failed save freezes next level countdown');
+localStorage.setItem=originalSave;tutorialButton('load-retry');
+assert.equal(vm.runInContext('kingdomActiveOverlay().type',world),'win','successful retry restores result');
+assert.equal(JSON.parse(saved.get('kingdom-defense-progress-v1')).level,0);

@@ -311,7 +311,7 @@ function kingdomHudLayout(width,height,view){
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
   const ids=replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
-   :type==='error'?(view.state?['load-cancel','load-retry']:['load-retry'])
+   :type==='error'?(view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels'])
