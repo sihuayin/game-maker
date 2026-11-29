@@ -46,12 +46,21 @@ const saved=JSON.parse(await readFile(configPath,'utf8').catch(error=>{
  if(error.code!=='ENOENT')throw error;
  return '{}';
 }));
-const packaged=new Set(Object.values(assetPaths).map(asset=>asset.path));
+const packaged=new Set([...Object.values(assetPaths).map(asset=>asset.path),'game.js','game.json',...packages.map(pack=>`${pack.root}game.js`)]);
 const stale=(await Promise.all(packages.map(async pack=>(await readdir(path.join(output,pack.root,'assets'),{recursive:true})).filter(file=>file.endsWith('.png')).map(file=>`${pack.root}assets/${file.split(path.sep).join('/')}`)))).flat().filter(file=>!packaged.has(file)).sort();
-const excluded=(saved.packOptions?.ignore??[]).filter(item=>{
+const excluded=[];
+for(const item of saved.packOptions?.ignore??[]){
  const value=typeof item.value==='string'?item.value.replace(/^\.\//,'').replace(/\/+$/,''):'';
- return ![...packaged].some(file=>item.type==='folder'?file.startsWith(`${value}/`):item.type==='file'&&file===value);
-});
+ const overlaps=[...packaged].some(file=>item.type==='folder'?file.startsWith(`${value}/`):item.type==='file'&&file===value);
+ if(!overlaps){excluded.push(item);continue;}
+ if(item.type==='folder'){
+  const entries=await readdir(path.join(output,value),{recursive:true,withFileTypes:true}).catch(error=>{if(error.code==='ENOENT')return [];throw error;});
+  for(const entry of entries)if(entry.isFile()){
+   const file=path.relative(output,path.join(entry.parentPath,entry.name)).split(path.sep).join('/');
+   if(!packaged.has(file))excluded.push({type:'file',value:file});
+  }
+ }
+}
 const ignoredFiles=new Set(excluded.filter(item=>item.type==='file').map(item=>item.value));
 const project={
  description:'王国边境微信小游戏体验工程',appid:'touristappid',projectname:'kingdom-defense',...saved,
