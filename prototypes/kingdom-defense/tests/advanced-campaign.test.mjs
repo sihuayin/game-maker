@@ -208,7 +208,7 @@ test('双桥夹击能凭两套常规收入打法通关，也能在第四波漏�
   assert.equal(repair.lives, 8);
 });
 
-test('王城正式末三波有多套满命投资，北路漏怪后还能补救', () => {
+test('王城正式末三波对照补塔、升级与留钱，北路漏怪后还能补救', t => {
   const waves = levels[4].waves.slice(3);
   assert.deepEqual(waves.map(wave => wave.spawns.length), [23, 29, 36]);
   assert.deepEqual(waves.map(wave => wave.reward), [63, 65, 74]);
@@ -220,29 +220,32 @@ test('王城正式末三波有多套满命投资，北路漏怪后还能补救',
   buy(game, [0, 'cannon'], [2, 'barracks']); fight(game);
   buy(game, [3, 'cannon'], [8, 'ballista']); fight(game);
   assert.equal(game.coins, 408);
-  const repair = structuredClone(game);
-  buy(repair, [1, 'cannon']);
-  assert.deepEqual(fight(repair).leaks, [2, 0]);
-  assert.equal(repair.coins, 603);
-  buy(repair, [3, 'up']); assert.deepEqual(fight(repair).leaks, [0, 0]);
-  buy(repair, [7, 'archer']); assert.deepEqual(fight(repair).leaks, [0, 0]);
-  assert.equal(repair.lives, 8);
-
-  buy(game, [0, 'up']); assert.deepEqual(fight(game).leaks, [0, 0]);
-  const save = structuredClone(game);
-  assert.deepEqual(fight(save).leaks, [3, 0]);
-  buy(game, [3, 'up']); assert.deepEqual(fight(game).leaks, [0, 0]);
-  assert.equal(game.coins, 956);
-  assert.equal(save.coins - game.coins, 16);
-  const durations = [];
-  for (const [slot, kind, spend] of [[3, 'up', 110], [7, 'archer', 60], [8, 'up', 80]]) {
+  const plans = [
+    { name: '升主力火炮', orders: [[[0, 'up']], [[3, 'up']], [[3, 'up']]], costs: [70, 70, 110], northLeaks: [0, 0, 0], lives: 10 },
+    { name: '末波补城前箭塔', orders: [[[0, 'up']], [[3, 'up']], [[7, 'archer']]], costs: [70, 70, 60], northLeaks: [0, 0, 0], lives: 10 },
+    { name: '升北路弩炮', orders: [[[0, 'up']], [[3, 'up']], [[8, 'up']]], costs: [70, 70, 80], northLeaks: [0, 0, 0], lives: 10 },
+    { name: '先补中段并补救', orders: [[[1, 'cannon']], [[3, 'up']], [[7, 'archer']]], costs: [90, 70, 60], northLeaks: [2, 0, 0], lives: 8 },
+    { name: '留钱至末波', orders: [[[0, 'up']], [], [[3, 'up'], [3, 'up']]], costs: [70, 0, 180], northLeaks: [0, 3, 0], lives: 7 },
+  ];
+  const replays = plans.map(({ name, orders, costs, northLeaks, lives }) => {
     const trial = structuredClone(game);
-    buy(trial, [slot, kind]);
-    assert.equal(game.coins - trial.coins, spend);
-    const result = fight(trial);
-    assert.deepEqual(result.leaks, [0, 0]);
-    assert.equal(trial.lives, 10);
-    durations.push(result.ticks);
-  }
-  assert.ok(durations[1] - durations[0] >= 100, '三级火炮比二级火炮配箭塔早至少 5 战斗秒清场');
+    const results = orders.map((purchase, index) => {
+      const coins = trial.coins;
+      buy(trial, ...purchase);
+      const spent = coins - trial.coins;
+      const { leaks, ticks } = fight(trial);
+      assert.equal(spent, costs[index], `${name} 第 ${index + 4} 波支出`);
+      assert.deepEqual(leaks, [northLeaks[index], 0], `${name} 第 ${index + 4} 波漏怪`);
+      return { coins, spent, leaks, ticks, lives: trial.lives, remaining: trial.coins };
+    });
+    assert.ok(trial.done&&trial.lives===lives, `${name}通关余命`);
+    t.diagnostic(`${name} · ${results.map(({ coins, spent, leaks, ticks, remaining, lives }, index) =>
+      `第 ${index + 4} 波 ${coins} 金，花 ${spent}，结余 ${remaining}，北漏 ${leaks[0]} 南漏 ${leaks[1]}，${(ticks*.05).toFixed(1)} 秒，余 ${lives} 命`).join(' / ')}`);
+    return results;
+  });
+  const [cannon, archer, ballista, , save] = replays.map(results => results.at(-1));
+  assert.deepEqual([cannon.coins, archer.coins, ballista.coins], [956, 956, 956]);
+  assert.equal(replays[3][0].remaining, 603, '漏怪后的实际补防预算');
+  assert.equal(save.coins - cannon.coins, 16, '第五波留钱但漏怪，末波可用金币只多 16');
+  assert.ok(archer.ticks - cannon.ticks >= 100, '三级火炮比二级火炮配箭塔早至少 5 战斗秒清场');
 });

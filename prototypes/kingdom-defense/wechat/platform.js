@@ -80,5 +80,38 @@ function createKingdomWeChatPlatform(wx, config) {
  function AudioContext(){return wx.createWebAudioContext();}
  function fetch(path){return path==='config/game.json'?Promise.resolve({ok:true,json:()=>Promise.resolve(config)}):Promise.reject(new Error('未知资源路径'));}
  const localStorage={getItem(key){return wx.getStorageSync(key)||null;},setItem(key,value){wx.setStorageSync(key,value);}};
+ if(config.wechatRewardedAdUnitId&&typeof wx.createRewardedVideoAd==='function'){
+  window.kingdomWatchRewardedVideo=createKingdomRewardedVideoPlayer(wx,config.wechatRewardedAdUnitId);
+ }
  return {document,window,Image,AudioContext,fetch,localStorage};
+}
+
+function createKingdomRewardedVideoPlayer(wx,adUnitId){
+ let ad,active=false;
+ return function watch(){
+  if(active)return Promise.resolve('unavailable');
+  try{ad??=wx.createRewardedVideoAd({adUnitId});}
+  catch{return Promise.resolve('unavailable');}
+  if(!ad)return Promise.resolve('unavailable');
+  active=true;
+  return new Promise(resolve=>{
+   let settled=false,showing=false;
+   const finish=result=>{
+    if(settled)return;
+    settled=true;active=false;
+    clearTimeout(loadTimeout);
+    ad.offClose(onClose);ad.offError(onError);
+    resolve(result);
+   };
+   const onClose=result=>{if(showing)finish(result?.isEnded===true?'completed':'skipped');};
+   const onError=()=>finish('unavailable');
+   const loadTimeout=setTimeout(onError,8000);
+   ad.onClose(onClose);ad.onError(onError);
+   Promise.resolve().then(()=>{if(!settled)return ad.load();}).then(()=>{
+    if(settled)return;
+    clearTimeout(loadTimeout);showing=true;
+    return ad.show();
+   }).catch(onError);
+  });
+ };
 }

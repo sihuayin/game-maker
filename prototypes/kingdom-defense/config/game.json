@@ -521,12 +521,34 @@
     "mapId": "double-fords",
     "name": "双渡口试守",
     "sideRaidVariantRoute": "north",
+    "sideRaidInitialCoins": 420,
+    "armoredRaid": {
+      "route": "south",
+      "gateRoute": "south",
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.25 } }
+      },
+      "spawns": [
+        { "enemy": "brute", "at": 1.75 },
+        { "enemy": "brute", "at": 2.87 },
+        { "enemy": "raider", "at": 3.99 },
+        { "enemy": "goblin", "at": 5.11 }
+      ]
+    },
     "initialCoins": 190,
     "hpMultiplier": 1,
     "enemyModifiers": {
       "goblin": {
         "hp": 39
       }
+    },
+    "guidedOpening": {
+      "approachGap": 86,
+      "confirmGap": 65,
+      "spacing": 12,
+      "speed": 92,
+      "goblinHp": 24,
+      "barracksSlot": 7
     },
     "countdown": {
       "enabled": true,
@@ -576,6 +598,15 @@
       {
         "gateRoute": "north",
         "reward": 48,
+        "enemyModifiers": {
+          "brute": {
+            "speed": 38
+          },
+          "goblin": {
+            "speed": 68,
+            "hp": 31
+          }
+        },
         "spawns": [
           {
             "enemy": "brute",
@@ -587,47 +618,47 @@
           },
           {
             "enemy": "goblin",
-            "at": 6.5
+            "at": 6.54
           },
           {
             "enemy": "goblin",
-            "at": 6.76
+            "at": 6.72
           },
           {
             "enemy": "goblin",
-            "at": 7.01
+            "at": 6.9
           },
           {
             "enemy": "goblin",
-            "at": 7.27
+            "at": 7.08
           },
           {
             "enemy": "goblin",
-            "at": 7.52
+            "at": 7.26
           },
           {
             "enemy": "goblin",
-            "at": 7.78
+            "at": 7.44
           },
           {
             "enemy": "goblin",
-            "at": 8.04
+            "at": 7.62
           },
           {
             "enemy": "goblin",
-            "at": 8.29
+            "at": 7.8
           },
           {
             "enemy": "goblin",
-            "at": 8.55
+            "at": 7.98
           },
           {
             "enemy": "goblin",
-            "at": 8.8
+            "at": 8.16
           },
           {
             "enemy": "goblin",
-            "at": 9.06
+            "at": 8.34
           }
         ],
         "timing": {
@@ -955,6 +986,7 @@
     },
     {
       "name": "暮影山道",
+      "transitionHint": "两路来敌，守住合流口",
       "theme": "highlands",
       "cameraStart": [
         420,

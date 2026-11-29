@@ -68,6 +68,17 @@ const closedTray=world.kingdomHudLayout(844,390,towerView).tray;
 const expandedTray=world.kingdomHudLayout(844,390,{...towerView,buildingInfo:{detailLines:['伤害','射程']}}).tray;
 assert.ok(closedTray.side&&closedTray.side===expandedTray.side,'留得下详情时保持面板在原侧');
 const deviceSizes=[[480,270,24,0,18],[540,300,24,0,18],[568,320,0,0,0],[667,375,0,0,0],[812,375,44,44,21],[844,390,47,47,21],[740,360,34,0,18],[740,320,42,0,25,22],[923,412,24,0,18],[1133,744,0,0,20],[1194,834,0,0,20],[1440,900,0,0,0]];
+for(const [width,height,left,right,bottom] of [[320,568,0,0,0],...deviceSizes]){
+ const gate={choosing:true,preview:true,available:true};
+ const layout=world.kingdomHudLayout(width,height,{gate,navigation:true,insets:{left,right,bottom},state:{phase:'wave'}});
+ const {routeChoice,buttons,map}=layout;
+ const confirm=buttons.find(button=>button.id==='gate-confirm'),keep=buttons.find(button=>button.id==='gate-keep');
+ assert.ok(routeChoice.x>=left&&routeChoice.x+routeChoice.w<=width-right&&routeChoice.y>=0,'暂停说明位于安全区');
+ assert.ok(confirm.h>=60&&keep.h>=60&&confirm.w>keep.w,'两条路线有足够的文字和触控空间');
+ assert.ok(!overlaps(confirm,keep)&&buttons.every(button=>!overlaps(routeChoice,button)),'暂停说明与两条路线各有独立位置');
+ assert.equal(confirm.y+confirm.h,keep.y+keep.h,'保留和改道并排');
+ if(map)assert.ok(![routeChoice,confirm,keep].some(rect=>overlaps(rect,map)),'选择区避开小地图');
+}
 for(const [width,height,left,right,bottom,top=0] of deviceSizes){
  const capsule={left:width-94,right:width-8,top:top+7,bottom:top+40};
  const insets={left,right,top,bottom,capsule};
@@ -94,6 +105,25 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
   assert.ok([...detailControls.slice(index+1),...detailLayout.buttons,...[detailLayout.map].filter(Boolean),capsuleBox]
    .every(other=>!overlaps(button,other)),`${width} 详情触控区避开其它按钮和胶囊`);
  }
+ for(const anchor of [{x:left+24,y:height*.6},{x:width/2,y:height*.6},{x:width-right-24,y:height*.6}]){
+  const removal=world.kingdomHudLayout(width,height,{...view,anchor,items:towerView.items,
+   overlay:{type:'confirm',action:{type:'remove'}}});
+  const removeCard=removal.options.find(item=>item.id==='remove');
+  const accept=removal.overlayButtons.find(button=>button.id==='confirm-accept');
+  assert.ok(accept.w>=44&&accept.h>=44);
+  assert.ok(!overlaps(removeCard,accept),'确认拆除避开原拆除卡，连点不会直接拆塔');
+ }
+ const prepState={phase:'build',wave:0,trialVersion:'armor',paused:true};
+ const paused=world.kingdomHudLayout(width,height,{...view,state:prepState,overlay:{type:'pause'}});
+ const resetButton=paused.overlayButtons.find(button=>button.id==='ford-reset');
+ const resetConfirmation=world.kingdomHudLayout(width,height,{...view,state:prepState,overlay:{type:'confirm',action:{type:'ford-reset'}}});
+ const acceptReset=resetConfirmation.overlayButtons.find(button=>button.id==='confirm-accept');
+ assert.ok(resetButton&&resetButton.w>=44&&resetButton.h>=44&&!overlaps(resetButton,acceptReset),'重置与确认的触摸区分开');
+ assert.ok([...paused.overlayButtons,...resetConfirmation.overlayButtons].every(button=>
+  button.x>=left&&button.x+button.w<=width-right&&button.y>=top&&button.y+button.h<=height-bottom&&!overlaps(button,capsuleBox)),
+ '暂停和重置确认避开短横屏安全区');
+ const pausedWave=world.kingdomHudLayout(width,height,{...view,state:{...prepState,phase:'wave',wave:1},overlay:{type:'pause'}});
+ assert.ok(!pausedWave.overlayButtons.some(button=>button.id==='ford-reset'),'交战时不展示布防重置');
  const modal=world.kingdomHudLayout(width,height,{...view,overlay:campaign});
  assert.ok(modal.overlayButtons.every(button=>button.x>=left&&button.x+button.w<=width-right&&button.y>=0&&button.y+button.h<=height-bottom),'五关选关卡片位于设备安全区');
  assert.ok(modal.overlayButtons.every((button,index)=>!overlaps(button,capsuleBox)&&modal.overlayButtons.slice(index+1).every(other=>!overlaps(button,other))),'选关、返回、微信胶囊互不遮挡');
@@ -109,13 +139,39 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
     .every(other=>!overlaps(button,other)),`${width} 首胜邀约、下一关和未使用战利品保持独立`);
   }
  }
- for(const overlay of [{...nextLevel,unusedLoot},{type:'ford-opening'},{type:'win',trial:true,otherBridge:'north',nextTrialVersion:'flank',report:{...report,finalWave},unusedLoot},{type:'lose',otherBridge:'south',nextTrialVersion:'base',report}]){
+ const trialResult={trial:true,otherBridge:'north',nextTrialVersion:'flank',nextRaidRoute:'north'};
+ const armorRaid={route:'south',heavy:2,bridge:'north',clears:0};
+ const armorResult={...trialResult,type:'win',trialVersion:'armor',nextTrialVersion:'base',report:{...report,peakLeak:null,finalWave}};
+ for(const overlay of [{...nextLevel,nextHint:'两路来敌，守住合流口',unusedLoot},{type:'welcome'},
+  {type:'welcome',challengeBridge:'south',nextRaidRoute:'north',lastChallengeResult:{north:1,south:0}},{type:'ford-opening'},
+  {type:'welcome',challengeBridge:'south',nextRaidRoute:'north',lastChallengeResult:{north:1,south:0},armorRaid},
+  {...trialResult,type:'win',report:{...report,finalWave},unusedLoot},
+  {...trialResult,type:'lose',report},
+  {...trialResult,type:'win',report:{...report,peakLeak:null},unusedLoot},
+  {...trialResult,type:'win',nextTrialVersion:'base',nextRaidRoute:'south',report:{...report,finalWave},armorRaid},
+  {...trialResult,type:'win',nextTrialVersion:'base',report:{...report,peakLeak:null,finalWave},armorRaid},
+  {...armorResult,armorClears:1},{...armorResult,armorClears:2},
+  {...armorResult,armorClears:2,report:{...report,finalWave}},
+  {...trialResult,type:'win',report:{...report,finalWave},reportOpen:true,unusedLoot}]){
   const {overlayButtons,resultLoot}=world.kingdomHudLayout(width,height,{...view,overlay});
-  assert.equal(overlayButtons.length,overlay.report?4:3,'开局只提供两座桥和返回，结算可切换敌情');
-  if(overlay.report)assert.equal(overlayButtons.find(button=>button.primary)?.id,overlay.type==='win'?'ford-variant':'retry','结算主按钮在通关后推荐新敌情，失守后推荐重试');
+  const extraOffer=overlay.trial&&!overlay.reportOpen&&overlay.nextTrialVersion==='flank'&&overlay.report.peakLeak;
+  const entryCount=overlay.type==='welcome'?(overlay.challengeBridge?4:2):extraOffer?4:3;
+  assert.equal(overlayButtons.length,entryCount+(overlay.armorRaid?1:0),'重甲侧袭保留原有入口及独立触控范围');
+  if(overlay.report&&!overlay.reportOpen){
+   const primary=overlay.type!=='win'?'retry':overlay.nextTrialVersion==='flank'?'ford-variant'
+    :overlay.report.peakLeak?'retry':overlay.armorRaid?'ford-armor':overlay.armorClears===2?'levels':'ford-swap';
+   assert.equal(overlayButtons.find(button=>button.primary)?.id,primary,'主动作跟随战果和敌情');
+   assert.equal(overlayButtons.some(button=>button.id==='ford-variant'),overlay.nextTrialVersion==='flank','基础试守一直可直接选侧袭变体');
+  }
   assert.ok(overlayButtons.every((button,index)=>button.w>=44&&button.h>=44&&button.x>=left&&button.x+button.w<=width-right&&button.y>=top&&button.y+button.h<=height-bottom&&!overlaps(button,capsuleBox)&&overlayButtons.slice(index+1).every(other=>!overlaps(button,other))),'试玩与转场按钮适配横屏安全区');
-  if(overlay.unusedLoot)assert.ok(resultLoot&&overlayButtons.every(button=>!overlaps(button,resultLoot)),'结算道具落点避开结算按钮');
+  if(overlay.unusedLoot){
+   if(overlay.trial&&!overlay.reportOpen)assert.equal(resultLoot,null,'精简结算把未用道具留在详情');
+   else assert.ok(resultLoot&&overlayButtons.every(button=>!overlaps(button,resultLoot)),'结算道具落点避开结算按钮');
+  }
  }
+ const completed=world.kingdomHudLayout(width,height,{...view,overlay:{...armorResult,armorClears:2},canContinueCampaign:true});
+ assert.equal(completed.overlayButtons.find(button=>button.primary)?.id,'continue-campaign','双布防零漏后优先回战役');
+ assert.ok(completed.overlayButtons.some(button=>button.id==='ford-swap'&&!button.primary),'可主动选择换桥复玩');
  const rally=world.kingdomHudLayout(width,height,{...view,settingRally:true,items:[]});
  const cancel=rally.buttons.find(button=>button.id==='rally');
  assert.ok(!rally.tray&&cancel&&rally.buttons.every(button=>button===cancel||!overlaps(button,cancel)),'集结时保持道路可见及独立取消按钮');
@@ -156,6 +212,28 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
 }
 const combatHint=world.kingdomHudLayout(844,390,{state:{phase:'wave'},hint:'点击防御塔升级'});
 assert.ok(combatHint.chrome.includes(combatHint.hint),'怪物血条和战斗文字也避让可见的底部提示');
+for(const [width,height,left,right,bottom,top=0] of deviceSizes){
+ const insets={left,right,bottom,top,capsule:{left:width-96,right:width-8,top:top+8,bottom:top+40}};
+ const laneBreaches=[{route:'north',count:2},{route:'south',count:1}];
+ const state={phase:'wave',levelConfig:{tacticalUpgrades:true}};
+ const battle=world.kingdomHudLayout(width,height,{state,insets,navigation:true,laneBreaches,loot:{ready:true}});
+ const feedback=battle.buttons.filter(button=>button.breach);
+ assert.equal(feedback.length,2);
+ for(const button of feedback){
+  assert.ok(button.w>=44&&button.h>=44&&button.x>=left&&button.x+button.w<=width-right&&button.y+button.h<=height-bottom);
+  assert.ok(battle.chrome.includes(button));
+  assert.ok([...battle.buttons,battle.map].filter(rect=>rect&&rect!==button).every(rect=>!overlaps(rect,button)),`${width} 漏怪定位避开控件`);
+ }
+ const remaining=world.kingdomHudLayout(width,height,{state,insets,navigation:true,laneBreaches:laneBreaches.slice(1),loot:{ready:true}});
+ assert.deepEqual(remaining.buttons.find(button=>button.breach),feedback[1],'一路提示消失时，另一条路的按钮留在原位');
+ assert.deepEqual(battle.loot,world.kingdomHudLayout(width,height,{state,insets,navigation:true,loot:{ready:true}}).loot,'受击提示出现时不移动道具入口');
+ const returning=world.kingdomHudLayout(width,height,{state,insets,navigation:true,laneBreaches,loot:{ready:true},breachReturn:true});
+ const {id,...returnBox}=returning.buttons.find(button=>button.id==='breach-return');
+ const {id:startId,...statusBox}=battle.buttons.find(button=>button.id==='start');
+ assert.deepEqual(returnBox,statusBox,'返回视角复用战斗状态控件的位置和尺寸');
+ assert.deepEqual(returning.buttons.filter(button=>button.breach),feedback,'返回视角出现时不挤占漏怪入口');
+ assert.deepEqual(returning.loot,battle.loot,'返回视角出现时不移动道具入口');
+}
 const baseTray=world.kingdomHudLayout(844,390,{state:{phase:'build'},anchor:{x:422,y:223},items:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}]});
 const roadMarks=Array.from({length:11},(_,i)=>({x:260+i*32,y:baseTray.tray.y+27}));
 const clearTray=world.kingdomHudLayout(844,390,{state:{phase:'build'},anchor:{x:422,y:223},items:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],roadMarks});
@@ -193,17 +271,21 @@ world.drawKingdomLootArrival=renderArrival;
 
 const order={type:'order',label:'战令',glyph:'rally',color:'#c8ecb6',ready:true};
 const resultReport={redirected:0,leaks:{north:4,south:1},turns:[],finalWave:{wave:3,route:'north',raidRoute:'south',leaks:{north:0,south:1}}};
-const result={type:'win',trial:true,otherBridge:'north',nextTrialVersion:'flank',report:resultReport,unusedLoot:order};
+const result={type:'win',trial:true,otherBridge:'north',nextTrialVersion:'flank',reportOpen:true,report:resultReport,unusedLoot:order};
 const resultState={...state,done:true,phase:'done',wave:3};
 labels.length=0;
 world.drawKingdomHud(ctx,667,375,{state:resultState,overlay:result},images);
 assert.ok(labels.includes('末波 · 主力沿原路走北桥 · 侧袭走南桥'),'末波未拨闸时区分主力原路线和固定侧袭');
 assert.ok(['北桥零漏','南桥漏 1','全局 · 北桥漏 4 · 南桥漏 1'].every(label=>labels.includes(label)),'末波的两桥漏怪与整局累计分别显示');
+assert.ok(labels.includes('双渡口战报')&&!labels.some(label=>typeof label==='string'&&label.includes('剩余 10 点生命')),'详情用图标数字代替生命与波次说明');
 resultReport.turns.push({wave:3,from:'north',to:'south',count:17,retained:{},redirected:{goblin:12,raider:4,brute:1}});
 labels.length=0;
 const resultLayout=world.drawKingdomHud(ctx,667,375,{state:resultState,overlay:result},images);
 assert.ok(labels.includes('末波 · 17 名主力改走南桥 · 侧袭走南桥'),'末波按实际人数显示整队改道，也能说明两队同桥');
 assert.ok(!labels.some(label=>label.startsWith('第 3 波')),'末波决定只显示一次');
+labels.length=0;
+world.drawKingdomHud(ctx,667,375,{state:resultState,overlay:{...result,report:{...resultReport,leaks:resultReport.finalWave.leaks}}},images);
+assert.ok(!labels.some(label=>typeof label==='string'&&label.startsWith('全局 ·')),'累计和末波漏怪相同时只显示一次');
 let receiptTarget;
 world.drawKingdomLootArrival=(_ctx,_effect,target)=>{receiptTarget=target;};
 world.drawKingdomLootMotion(ctx,667,375,resultLayout,[{...order,x:300,y:330,elapsed:1.13}],{x:0,y:0},.7);
@@ -230,11 +312,30 @@ const drawGlyph=world.drawKingdomGlyph;
 world.drawKingdomGlyph=(context,id,x,y,size,color)=>{
  glyphs.push({id,x,y,size,color});drawGlyph(context,id,x,y,size,color);
 };
-const actionItems=[{id:'rally',glyph:'rally'},{id:'upgrade',glyph:'upgrade',price:80},{id:'remove',glyph:'remove'}];
+for(const [width,height,insets] of [[320,568,{}],[480,270,{left:24,bottom:18}],[844,390,{left:47,right:47,bottom:21}]]){
+ glyphs.length=0;
+ const layout=world.drawKingdomHud(ctx,width,height,{state,insets,trial:{name:'双渡口试守',waves:3},overlay:{type:'welcome'}},images);
+ const [trial,campaign]=layout.overlayButtons;
+ const icon=glyphs.find(icon=>icon.id==='route-fork');
+ assert.ok(icon&&icon.size>=26,'试守入口在小屏保留清晰的岔路箭头');
+ assert.equal(world.canvasHudHit(layout.overlayButtons,icon.x,icon.y).id,'tutorial-trial','试守图标位于入口的触控区内');
+ assert.ok(icon.x-icon.size/2>=trial.x&&icon.x+icon.size/2<=trial.x+trial.w,'图标完整留在试守卡片内');
+ assert.ok(!overlaps(trial,campaign)&&trial.y>=0&&campaign.y+campaign.h<=height-(insets.bottom??0),'窄屏入口卡各有独立空间');
+ world.drawKingdomHud(ctx,width,height,{state:{...state,phase:'wave'},quietPanels:true,gate:{intro:true,available:true,training:true,guided:true,next:'south',anchor:{x:0,y:0}}},images);
+ assert.equal(glyphs.filter(icon=>icon.id==='route-fork').length,2,'首波高亮闸门复用入口图标');
+ labels.length=0;
+ world.drawKingdomHud(ctx,width,height,{state,insets,trial:{waves:3},overlay:{type:'welcome',challengeBridge:'south',nextRaidRoute:'north',
+  lastChallengeResult:{north:1,south:0}}},images);
+ assert.ok(['上次末波 · 北桥漏 1 · 南桥零漏','兵营在南桥','改守北桥'].every(label=>labels.includes(label)),
+  '回访首页明确上次战果和两种布防');
+}
+const actionItems=[{id:'rally',glyph:'rally'},{id:'upgrade',glyph:'upgrade',price:80},
+ {id:'tower-details',glyph:'tower-details'},{id:'remove',glyph:'remove'}];
 const beforeManagement=labels.length;
 for(const [width,height] of [[390,844],[480,270],[844,390]]){
  glyphs.length=0;
- const layout=world.drawKingdomHud(ctx,width,height,{state,items:actionItems,anchor:{x:width/2,y:height/2},buildingInfo:{title:'兵营 · 1级',stats:'兵员生命 120→160 · 伤害 +5'}},images);
+ const layout=world.drawKingdomHud(ctx,width,height,{state,items:actionItems,anchor:{x:width/2,y:height/2},
+  buildingInfo:{title:'兵营 · 1级',metric:{icon:'heart',value:'120 → 160'}}},images);
  for(const item of layout.options){
   assert.ok(item.w>=44&&item.h>=44,'图标按钮保留足够触控面积');
   const glyph=glyphs.find(icon=>icon.id===item.glyph&&icon.x===item.x+item.w/2);
@@ -243,12 +344,36 @@ for(const [width,height] of [[390,844],[480,270],[844,390]]){
  }
  const remove=glyphs.find(icon=>icon.id==='remove'),close=glyphs.find(icon=>icon.id==='close-selection');
  if(close){
-  assert.notEqual(remove.color,close.color,'拆除和关闭的叉号样式不同');
-  assert.ok(remove.size>close.size);
+  const removeButton=layout.options.find(option=>option.id==='remove');
+  assert.ok(!overlaps(removeButton,layout.closeSelection),'拆除锤与关闭叉拥有独立的触摸区');
+  assert.equal(remove.y,removeButton.y+removeButton.h/2,'拆除锤居中绘制');
+  assert.notEqual(remove.color,close.color,'拆除卡使用警示色');
  }
 }
+assert.ok(!labels.slice(beforeManagement).some(label=>label==='拆除'||label==='详情'),'兵营操作卡用锤子和卷宗表示');
+assert.ok(labels.slice(beforeManagement).includes('120 → 160'),'兵营保留升级前后的生命数值');
 assert.ok(labels.slice(beforeManagement).includes('80'),'升级的金币价格继续显示');
 assert.ok(!labels.slice(beforeManagement).some(label=>/升级兵营|移除兵营|集结位置|选择建筑操作/.test(label)),'图标取代重复的操作文案');
+glyphs.length=0;
+const compactResult=world.drawKingdomHud(ctx,568,320,{state:resultState,overlay:{...result,reportOpen:false},fit:true},images);
+const reportButton=compactResult.overlayButtons.find(button=>button.id==='trial-report-details');
+assert.ok(glyphs.some(icon=>icon.id==='tower-details'&&world.canvasHudHit([reportButton],icon.x,icon.y)===reportButton),'结算卷宗图标可点开详细战报');
+assert.equal(new Set(compactResult.overlayButtons.map(button=>button.y)).size,1,'精简结算的三项操作位于同一行');
+labels.length=0;
+const leakResult=world.drawKingdomHud(ctx,568,320,{state:resultState,canContinueCampaign:true,
+ overlay:{...result,reportOpen:false,nextRaidRoute:'south',
+  report:{...resultReport,peakLeak:{wave:2,route:'north',count:2}}}},images);
+assert.ok(['第 2 波北桥漏 2','同桥再试','挑战末波','只打 1 波 · 侧袭走南桥','继续战役'].every(label=>labels.includes(label)),'同时保留真实漏怪、补救与末波预告');
+assert.equal(leakResult.overlayButtons.find(button=>button.primary)?.id,'ford-variant');
+assert.equal(new Set(leakResult.overlayButtons.map(button=>button.y)).size,2,'漏怪通关时末波挑战独占一行');
+labels.length=0;
+const flankResult=world.drawKingdomHud(ctx,480,270,{state:resultState,insets:{left:24,bottom:18},
+ overlay:{...result,reportOpen:false,nextTrialVersion:'base',repair:{route:'north',totalLeaks:1},
+  report:{...resultReport,finalWave:{...resultReport.finalWave,raidRoute:'north',leaks:{north:1,south:0}},peakLeak:{wave:1,route:'north',count:1}}}},images);
+assert.ok(['北桥漏 1 · 南桥零漏','末波 · 17 名主力改走南桥 · 侧袭走北桥','补防北桥','兵营原位 · 1 波'].every(label=>labels.includes(label)),
+ '末波主层显示两桥结果、实际分流和原布防重试范围');
+assert.ok(flankResult.overlayButtons.every(button=>button.y>flankResult.dialog.y+88&&button.y+button.h<=252),
+ '短横屏的末波结果留出单独一行，并避开底部安全区');
 images['portrait-brute']={id:'portrait-brute',width:72,height:64};
 const scout={type:'scout',wave:2,routes:[{id:'north',units:[{name:'重甲兽人',sprite:'brute',count:2}]},{id:'south',units:[{name:'重甲兽人',sprite:'brute',count:1}]}]};
 for(const [width,height] of [[320,568],[390,844],[844,390]]){
@@ -271,6 +396,75 @@ for(const [width,height] of [[280,540],[320,568],[844,390]]){
 }
 for(const label of ['敌情','第2波敌情','北路','南路','重甲兽人','返回布防'])assert.ok(labels.includes(label),`${label} 在画布内绘制`);
 assert.ok(calls.some(([id])=>id==='portrait-brute'),'敌情面板绘制实际兵种近像');
+for(const [width,height,left,right,bottom] of deviceSizes){
+ const insets={left,right,bottom};
+ const results=[{route:'north',before:3,after:0},{route:'south',before:2,after:1}];
+ const repairRoutes=results.map(comparison=>({id:comparison.route,count:comparison.after,comparison}));
+ const resultView={...resultState,wave:6,l:{waves:6},lives:9,levelConfig:{name:'王城守卫',initialLives:10}};
+ const resultOverlay={type:'win',complete:true,laneRepairResults:results,unusedLoot:{type:'order',label:'战令',glyph:'rally',color:'#c8ecb6'}};
+ const battle=world.kingdomHudLayout(width,height,{state:{...resultView,phase:'build'},navigation:true,insets,repairRoutes,
+  loot:{ready:true}});
+ for(const button of battle.buttons.filter(button=>button.route)){
+  assert.ok(button.w>=76&&button.h>=44&&button.x+button.w<=width-right,'双路对照保持可读宽度');
+  assert.ok([...battle.buttons.filter(item=>item!==button),battle.map].filter(Boolean)
+   .every(other=>!overlaps(button,other)),'战报避开小地图、道具和操作按钮');
+ }
+ labels.length=0;
+ const result=world.drawKingdomHud(ctx,width,height,{state:resultView,insets,overlay:resultOverlay},images);
+ assert.ok(['北路漏 3 → 0','南路漏 2 → 1','战令 · 本局未使用'].every(label=>labels.includes(label)));
+ assert.ok(result.overlayButtons.every(button=>!overlaps(button,result.resultLoot)),'双路结算时道具提示和操作按钮保持独立');
+ labels.length=0;
+ const retry=world.drawKingdomHud(ctx,width,height,{state:{...resultView,wave:0,phase:'build'},insets,
+  navigation:{paths:[],enemies:[],castle:{x:930,y:155},camera:{left:0,top:0,right:600,bottom:550}},
+  repairRoutes:[{id:'north',count:2,retry:true},{id:'south',count:3,retry:true,marked:true,active:true}]},images);
+ const retryCards=retry.buttons.filter(button=>button.route);
+ assert.equal(retryCards.length,2);
+ assert.ok(['上局北路漏2','上局南路漏3','补防 ›','已标记地块'].every(label=>labels.includes(label)));
+ for(const card of retryCards){
+  assert.ok(card.w>=76&&card.h>=44&&card.x>=left&&card.x+card.w<=width-right&&card.y+card.h<=height-bottom);
+  assert.ok([...retry.buttons.filter(button=>button!==card),retry.map].filter(Boolean).every(other=>!overlaps(card,other)),
+   '重试补防卡与开波、敌情及小地图各有独立位置');
+ }
+ const repairChoices=[{slot:8,price:60,active:true},{slot:4,price:50,upgrade:true}];
+ const items=Array.from({length:6},(_,index)=>({id:`build:${index}`,label:'箭塔',price:60}));
+ const capsule={left:width-94,right:width-8,top:8,bottom:42};
+ const comparisonView={state:{...resultView,phase:'build'},insets:{...insets,capsule},navigation:true,
+  anchor:{x:width*.6,y:height*.44},items,repairChoices,loot:{ready:true,label:'战令',detail:'点按使用',glyph:'rally'}};
+ const layout=world.kingdomHudLayout(width,height,comparisonView);
+ const choices=layout.buttons.filter(button=>button.choice);
+ assert.equal(choices.length,2);
+ assert.ok(layout.loot.w>=44&&!overlaps(layout.loot,layout.tray),'补防对照打开时道具入口保持可见');
+ for(const card of choices){
+  assert.ok(card.w>=44&&card.h>=44&&card.x>=left&&card.x+card.w<=width-right&&card.y+card.h<=height-bottom);
+  const rest=[...layout.buttons.filter(button=>button!==card),...layout.options,layout.closeSelection,layout.map].filter(Boolean);
+  assert.ok(rest.every(other=>!overlaps(card,other)),`${width} 补防对照按钮与其他触控区分开`);
+ }
+}
+for(const [width,height,left,right,bottom,top=0] of deviceSizes){
+ const insets={left,right,bottom,top};
+ const state={...resultState,wave:5,l:{waves:6},lives:0,levelConfig:{name:'王城守卫',initialLives:10}};
+ const overlay={type:'lose',failedWaveLeaks:{north:2,south:0}};
+ for(const unusedLoot of [null,{type:'order',label:'战令',glyph:'rally',color:'#c8ecb6'}]){
+  labels.length=0;
+  const panels=[];
+  const panel=world.drawKingdomBattlePanel;
+  world.drawKingdomBattlePanel=(ctx,x,y,w,h,...style)=>{
+   panels.push({x,y,w,h});panel(ctx,x,y,w,h,...style);
+  };
+  const result=world.drawKingdomHud(ctx,width,height,{state,insets,overlay:{...overlay,unusedLoot}},images);
+  world.drawKingdomBattlePanel=panel;
+  const routePanels=panels.filter(rect=>rect.h===26);
+  const [retry]=result.overlayButtons;
+  assert.ok(['第 5 波 · 失守前漏怪','北路漏 2','南路未漏','从第 1 波重来'].every(label=>labels.includes(label)));
+  assert.ok(retry.h>=44&&retry.y>=top&&retry.y+retry.h<=height-bottom);
+  assert.ok(retry.y+retry.h<=result.dialog.y+result.dialog.h-24,'重试按钮与卷轴内框留有间距');
+  if(result.resultLoot)assert.ok(!overlaps(retry,result.resultLoot));
+  assert.equal(routePanels.length,2);
+  assert.ok(routePanels.every(rect=>rect.x>=left&&rect.x+rect.w<=width-right&&!overlaps(rect,retry)&&
+   (!result.resultLoot||!overlaps(rect,result.resultLoot))),'失守战报与重试、未用道具各占一行');
+  assert.ok(!overlaps(...routePanels),'两路战报并排不重叠');
+ }
+}
 const map={x:12,y:704,w:188,h:78};
 const navigation={paths:[],enemies:[],castle:{x:930,y:155},camera:{left:0,top:0,right:600,bottom:550}};
 circles.length=0;
@@ -279,4 +473,17 @@ assert.equal(circles.filter(circle=>circle.r===7).length,0,'城堡平时无受�
 world.drawKingdomTacticalMap(ctx,images,map,{...navigation,castleHit:true});
 const [hit]=circles.filter(circle=>circle.r===7);
 assert.ok(hit&&hit.x>map.x+map.w*.8,'近景看不到城堡时小地图仍能显示门口受击');
+const branchStrokes=[];
+let traced=[];
+const mapCtx={save(){},restore(){},drawImage(){},fillRect(){},strokeRect(){},arc(){},
+ beginPath(){traced=[];},moveTo(x,y){traced.push([x,y]);},lineTo(x,y){traced.push([x,y]);},
+ stroke(){branchStrokes.push({color:this.strokeStyle,points:traced});}};
+const north=[[0,100],[640,257]],south=[[0,400],[640,257]],castle=[930,155];
+world.drawKingdomTacticalMap(mapCtx,images,map,{...navigation,paths:[[...north,castle],[...south,castle]],routeIds:['north','south'],
+ breachedLanes:[{route:'south',path:south}]});
+assert.equal(branchStrokes.some(({color})=>color==='#a7def0'),false,'未漏怪的一路没有额外描边');
+const southHighlight=branchStrokes.find(({color})=>color==='#ffc282');
+assert.equal(southHighlight.points.length,2);
+const plot=world.kingdomMapPlot(map);
+assert.equal(southHighlight.points.at(-1)[0],plot.x+.64*plot.w,'高亮在分路的合流点停止');
 console.log('画布内控制在手机横竖屏可见且可触摸');

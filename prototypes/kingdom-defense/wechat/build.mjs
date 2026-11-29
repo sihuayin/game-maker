@@ -9,6 +9,8 @@ const shared=path.resolve(root,'../homestead');
 const files=['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'].map(file=>path.join(shared,file));
 files.push(...['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','game.js'].map(file=>path.join(root,file)));
 const content=JSON.parse(await readFile(path.join(root,'config/game.json'),'utf8'));
+const adUnitId=process.env.KINGDOM_REWARDED_AD_UNIT_ID?.trim();
+if(adUnitId)content.wechatRewardedAdUnitId=adUnitId;
 const manifest=vm.createContext({});
 vm.runInContext(await readFile(path.join(root,'kingdom-assets.js'),'utf8'),manifest);
 const assets=new Set([

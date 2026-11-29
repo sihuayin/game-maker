@@ -6,6 +6,20 @@ for (const file of ['../collision-geometry.js', '../enemy-animation.js', '../hom
   vm.runInContext(await readFile(new URL(file, import.meta.url), 'utf8'), context);
 }
 const { positionAlongPath, spawnDefenseEnemy, advanceDefenseEnemies } = context;
+const waveState = {
+  l: { path: [[0,0],[120,0]] }, wave: 1, enemies: [],
+  levelConfig: {
+    hpMultiplier: 2, enemyModifiers: { goblin: { hp: 39, reward: 12 } },
+    waves: [{ enemyModifiers: { goblin: { hp: 31, speed: 68 } } }, {}]
+  }
+};
+const goblin = { sprite: 'goblin', hp: 55, speed: 45, reward: 10 };
+const modified = spawnDefenseEnemy(waveState, goblin);
+assert.deepEqual([modified.hp, modified.a.speed, modified.a.reward], [62, 68, 12], '波次覆写继承关卡配置，并在生命倍率之前生效');
+waveState.wave = 2;
+const regular = spawnDefenseEnemy(waveState, goblin);
+assert.deepEqual([regular.hp, regular.a.speed, regular.a.reward], [78, 45, 12], '下一波恢复常规兵种');
+assert.deepEqual([goblin.hp, goblin.speed, goblin.reward], [55, 45, 10], '兵种配置未被修改');
 const state = { l: { path: [[0,0],[120,0],[120,120],[0,120],[0,240]] }, levelConfig: { hpMultiplier: 2 }, enemies: [], lives: 3, done: false, focus: null };
 const spec = { hp: 20, speed: 40, homeDamage: 1 };
 const enemy = spawnDefenseEnemy(state, spec);

@@ -45,7 +45,7 @@ assert.equal(run('overlay.type'),'error','配置加载失败在游戏内提示')
 fetchWorks=true;
 tap('load-retry');await settle();
 assert.equal(run('game.i'),0);
-assert.equal(run('overlay.type'),'tutorial');
+assert.equal(run('overlay.type'),'welcome');
 assert.ok(requests.includes('assets/ground-valley.png')&&requests.includes('assets/bridge-crossing.png'));
 assert.ok(!requests.includes('assets/ground-highlands.png'),'进入首关只请求本关地形');
 assert.ok(!requests.some(name=>name.includes('/highland-')),'首关不加载第二关样板素材');
@@ -55,7 +55,7 @@ const startupCount=requests.length;
 assert.equal(peakInFlight,6,'首关素材请求最多六张同时进行');
 const fullManifest=run('[...new Set([...kingdomSharedAssetNames(content),...content.levels.flatMap(kingdomSceneAssetNames),...kingdomSpecialistAssets(content,4)])]');
 await Promise.all(fullManifest.map(name=>access(new URL(`assets/${name}.png`,root))));
-tap('tutorial-skip');
+tap('welcome-campaign');tap('tutorial-skip');
 
 hold={};
 chooseLevel(1);
@@ -70,7 +70,7 @@ tap('load-cancel');
 assert.equal(run('game.i'),0);
 assert.equal(run('overlay'),null);
 assert.ok(run("images['ground-valley']&&!images['highland-pass']"),'取消下载后清除新关已加载的部分素材');
-assert.equal(run('game.countdown'),8,'切关失败后保留原有开波倒计时');
+assert.ok(run("game.countdown===null&&campaignPreparationStep()==='build'"),'切关失败后继续等待首次建塔');
 assert.equal(JSON.parse(storage.get('kingdom-defense-progress-v1')).level,0,'失败的切关不覆盖存档');
 
 chooseLevel(1);
@@ -101,7 +101,7 @@ for(const [offset,asset] of ['stone-gate','twin-fords','royal-keep'].entries()){
 assert.equal(errors.length,3);
 await run('openKingdomLevel(0)');
 hold={};
-run("game.done=true;game.wave=game.l.waves;reportEvent({kind:'finished',win:true});last=100;frame(4100)");
+run("game.done=true;game.wave=game.l.waves;reportEvent({kind:'finished',win:true});last=100;frame(7100)");
 assert.equal(run('overlay.type'),'loading','过关倒计时结束后按需加载下一关');
 hold.image.onerror();await settle();
 tap('load-cancel');
@@ -112,6 +112,7 @@ tap('next');
 hold.image.onload();hold=null;await settle();
 assert.equal(run('game.i'),1,'结算仍可手动再试一次转场');
 assert.equal(run('game.countdown'),8,'异步加载成功后才开始新关布防倒计时');
+run("saveKingdomTutorialStage('done')");
 await run('openKingdomLevel(0)');
 hold={asset:'assets/ballista-tower.png'};
 run("reset(0);for(const name of kingdomTowerAssetNames(content.towers.ballista))delete images[name];Math.random=()=>.95;performHud('start');game.loot.killsUntilDrop=1;rollKingdomLoot(220,150)");

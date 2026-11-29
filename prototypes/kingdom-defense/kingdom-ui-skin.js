@@ -59,10 +59,36 @@ function drawKingdomGlyph(ctx,id,x,y,size,color=KINGDOM_UI.cream,angle=0){
  if(id==='pause'){path();ctx.roundRect(-7,-9,5,18,1);fill();path();ctx.roundRect(2,-9,5,18,1);fill();}
  else if(id==='play'){path();ctx.moveTo(-6,-9);ctx.lineTo(9,0);ctx.lineTo(-6,9);ctx.closePath();fill();}
  else if(id==='sound'||id==='mute'){path();ctx.moveTo(-9,-4);ctx.lineTo(-5,-4);ctx.lineTo(1,-9);ctx.lineTo(1,9);ctx.lineTo(-5,4);ctx.lineTo(-9,4);ctx.closePath();fill();path();ctx.strokeStyle=color;if(id==='mute'){ctx.moveTo(5,-6);ctx.lineTo(11,6);ctx.moveTo(11,-6);ctx.lineTo(5,6);}else{ctx.arc(2,0,7,-.75,.75);}ctx.stroke();}
- else if(id==='zoom'){path();ctx.arc(-2,-2,7,0,Math.PI*2);ctx.strokeStyle=color;ctx.stroke();path();ctx.moveTo(3,3);ctx.lineTo(9,9);ctx.stroke();}
+ else if(id==='zoom'){
+  ctx.strokeStyle=color;path();ctx.arc(-2,-2,7,0,Math.PI*2);ctx.stroke();
+  path();ctx.moveTo(3,3);ctx.lineTo(9,9);ctx.moveTo(-5,-2);ctx.lineTo(1,-2);ctx.moveTo(-2,-5);ctx.lineTo(-2,1);ctx.stroke();
+ }
+ else if(id==='overview'){
+  ctx.strokeStyle=color;
+  path();
+  for(const x of [-1,1])for(const y of [-1,1]){
+   ctx.moveTo(x*4,y*9);ctx.lineTo(x*9,y*9);ctx.lineTo(x*9,y*4);
+  }
+  ctx.stroke();
+ }
+ else if(id==='timer'){
+  ctx.strokeStyle=color;path();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();
+  path();ctx.moveTo(0,-4);ctx.lineTo(0,0);ctx.lineTo(3,2);ctx.stroke();
+ }
+ else if(id==='fan'){
+  path();ctx.moveTo(-7,9);ctx.lineTo(-2,-9);ctx.quadraticCurveTo(7,-8,10,1);ctx.closePath();fill();
+ }
  else if(id==='heart'){path();ctx.moveTo(0,9);ctx.bezierCurveTo(-18,-1,-9,-13,0,-7);ctx.bezierCurveTo(9,-13,18,-1,0,9);ctx.closePath();fill();}
  else if(id==='coin'){path();ctx.arc(0,0,9,0,Math.PI*2);fill();ctx.strokeStyle='#8f5b20';path();ctx.arc(0,0,5,0,Math.PI*2);ctx.stroke();}
- else if(id==='wave'){path();ctx.moveTo(-8,-8);ctx.lineTo(8,8);ctx.moveTo(8,-8);ctx.lineTo(-8,8);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();}
+ else if(id==='wave'){
+  for(const tilt of [-.66,.66]){
+   ctx.save();ctx.rotate(tilt);
+   path();ctx.moveTo(0,-11);ctx.lineTo(2.5,-7);ctx.lineTo(2.5,3);ctx.lineTo(5,3);ctx.lineTo(5,5);
+   ctx.lineTo(1.5,5);ctx.lineTo(1.5,10);ctx.lineTo(-1.5,10);ctx.lineTo(-1.5,5);ctx.lineTo(-5,5);
+   ctx.lineTo(-5,3);ctx.lineTo(-2.5,3);ctx.lineTo(-2.5,-7);ctx.closePath();fill();
+   ctx.restore();
+  }
+ }
  else if(id==='rally'){path();ctx.moveTo(-6,10);ctx.lineTo(-6,-10);ctx.lineTo(8,-7);ctx.lineTo(3,-1);ctx.lineTo(-6,-2);ctx.closePath();fill();}
  else if(id==='lock'){
   path();ctx.moveTo(-5,-2);ctx.lineTo(-5,-5);ctx.quadraticCurveTo(-5,-10,0,-10);
@@ -73,6 +99,14 @@ function drawKingdomGlyph(ctx,id,x,y,size,color=KINGDOM_UI.cream,angle=0){
  }
  else if(id==='chevron'||id==='turn'){
   path();ctx.moveTo(-7,-6);ctx.lineTo(0,-6);ctx.lineTo(8,0);ctx.lineTo(0,6);ctx.lineTo(-7,6);ctx.lineTo(1,0);ctx.closePath();fill();
+ }
+ else if(id==='route-fork'){
+  path();ctx.moveTo(-5,0);ctx.lineTo(2,-6);ctx.lineTo(10,-6);
+  ctx.moveTo(7,-9);ctx.lineTo(10,-6);ctx.lineTo(7,-3);
+  ctx.strokeStyle=KINGDOM_UI.cream;ctx.lineWidth=2;ctx.stroke();
+  path();ctx.moveTo(-10,0);ctx.lineTo(-5,0);ctx.lineTo(2,6);ctx.lineTo(10,6);
+  ctx.moveTo(6,2);ctx.lineTo(10,6);ctx.lineTo(6,10);
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
  }
  else if(id==='check'){path();ctx.moveTo(-8,0);ctx.lineTo(-2,6);ctx.lineTo(8,-6);ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=3.5;ctx.stroke();}
  else if(id==='rank'){path();ctx.moveTo(0,-10);ctx.lineTo(8,0);ctx.lineTo(0,10);ctx.lineTo(-8,0);ctx.closePath();fill();}
@@ -94,7 +128,12 @@ function drawKingdomGlyph(ctx,id,x,y,size,color=KINGDOM_UI.cream,angle=0){
   path();ctx.roundRect(-8,-10,16,20,3);fill();
   ctx.strokeStyle=KINGDOM_UI.ink;path();ctx.moveTo(-4,-3);ctx.lineTo(4,-3);ctx.moveTo(-4,2);ctx.lineTo(4,2);ctx.moveTo(-4,6);ctx.lineTo(1,6);ctx.stroke();
  }
- else if(id==='remove'||id==='close-selection'){
+ else if(id==='remove'){
+  ctx.rotate(.55);
+  path();ctx.roundRect(-2.5,-3,5,13,1.5);fill();
+  path();ctx.roundRect(-9,-9,18,7,1.5);fill();
+ }
+ else if(id==='close-selection'){
   path();ctx.moveTo(-7,-7);ctx.lineTo(7,7);ctx.moveTo(7,-7);ctx.lineTo(-7,7);
   ctx.lineWidth=6;ctx.stroke();ctx.lineWidth=3.5;ctx.strokeStyle=color;ctx.stroke();
  }

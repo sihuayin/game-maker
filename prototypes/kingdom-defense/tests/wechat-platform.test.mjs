@@ -41,4 +41,22 @@ assert.equal((await (await platform.fetch('config/game.json')).json()).levels.le
 platform.localStorage.setItem('progress','level-2');assert.equal(platform.localStorage.getItem('progress'),'level-2','通过微信本地存储保存进度');
 assert.equal(new platform.AudioContext(),audio,'音效使用微信音频接口');
 await assert.rejects(platform.fetch('unknown'));
+
+let expireLoad,finishLoad,shown=0;
+world.setTimeout=fn=>{expireLoad=fn;return 1;};
+world.clearTimeout=()=>{};
+const timeoutVideo={
+ onClose(){},offClose(){},onError(){},offError(){},
+ load:()=>new Promise(resolve=>{finishLoad=resolve;}),
+ show(){shown++;return Promise.resolve();}
+};
+const watch=world.createKingdomRewardedVideoPlayer({createRewardedVideoAd:()=>timeoutVideo},'timeout-test');
+const waiting=watch();
+await Promise.resolve();
+assert.equal(typeof finishLoad,'function','广告开始异步加载');
+expireLoad();
+assert.equal(await waiting,'unavailable','广告加载超时可回到开战');
+finishLoad();
+await new Promise(resolve=>setImmediate(resolve));
+assert.equal(shown,0,'超时后迟到的资源不会在战斗中打开视频');
 console.log('微信环境适配：画布、触摸、后台切换和配置检查通过（模拟 API）');
