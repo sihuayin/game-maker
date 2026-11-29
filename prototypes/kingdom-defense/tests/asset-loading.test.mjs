@@ -53,7 +53,7 @@ assert.ok(!requests.some(name=>/stone-gate|twin-fords|royal-keep/.test(name)),'�
 assert.ok(!requests.some(name=>/ballista-tower|flame-tower/.test(name)),'首关不读取未解锁塔的素材');
 const startupCount=requests.length;
 assert.equal(peakInFlight,6,'首关素材请求最多六张同时进行');
-const fullManifest=run('[...new Set([...kingdomSharedAssetNames(content),...content.levels.flatMap(kingdomSceneAssetNames),...kingdomSpecialistAssets(content,4)])]');
+const fullManifest=run('[...new Set([...kingdomSharedAssetNames(content),...content.levels.flatMap(kingdomSceneAssetNames),...content.levels.flatMap(level=>kingdomLevelEnemyAssetNames(content,level)),...kingdomSpecialistAssets(content,4)])]');
 await Promise.all(fullManifest.map(name=>access(new URL(`assets/${name}.png`,root))));
 tap('welcome-campaign');tap('tutorial-skip');
 

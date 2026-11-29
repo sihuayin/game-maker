@@ -23,7 +23,7 @@ try{
   }
  }
  for(const name of registry.kingdomSharedAssetNames(config))assert.equal(paths.get(name),'battle-assets',`${name} 是共享资源`);
- for(const [index,level] of config.levels.entries())for(const name of [...registry.kingdomSceneAssetNames(level),...registry.kingdomSpecialistAssets(config,index)]){
+ for(const [index,level] of config.levels.entries())for(const name of [...registry.kingdomSceneAssetNames(level),...registry.kingdomLevelEnemyAssetNames(config,level),...registry.kingdomSpecialistAssets(config,index)]){
   assert.ok(['battle-assets',`chapter-${Math.floor(index/5)+1}`].includes(paths.get(name)),`${name} 必须由共享或对应章节提供`);
  }
  assert.equal(paths.get('royal-keep'),'chapter-1');

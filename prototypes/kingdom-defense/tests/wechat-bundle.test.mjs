@@ -9,7 +9,7 @@ const content=JSON.parse(await readFile(new URL('../config/game.json',import.met
 const assetRegistry=vm.createContext({});
 vm.runInContext(await readFile(new URL('../kingdom-assets.js',import.meta.url),'utf8'),assetRegistry);
 vm.runInContext(await readFile(new URL('../kingdom-hud.js',import.meta.url),'utf8'),assetRegistry);
-const used=new Set([...assetRegistry.kingdomSharedAssetNames(content),...content.levels.flatMap(assetRegistry.kingdomSceneAssetNames),...content.levels.flatMap((level,index)=>assetRegistry.kingdomSpecialistAssets(content,index))].map(name=>`${name}.png`));
+const used=new Set([...assetRegistry.kingdomSharedAssetNames(content),...content.levels.flatMap(assetRegistry.kingdomSceneAssetNames),...content.levels.flatMap(level=>assetRegistry.kingdomLevelEnemyAssetNames(content,level)),...content.levels.flatMap((level,index)=>assetRegistry.kingdomSpecialistAssets(content,index))].map(name=>`${name}.png`));
 const excluded=new Set(project.packOptions.ignore.filter(item=>item.type==='file').map(item=>item.value));
 const seen=new Set();
 for(const pack of manifest.subpackages)for(const file of await readdir(new URL(`${pack.root}assets/`,output),{recursive:true})){

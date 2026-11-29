@@ -17,8 +17,15 @@ vm.runInContext(await readFile(path.join(root,'kingdom-assets.js'),'utf8'),manif
 const sharedAssets=new Set(manifest.kingdomSharedAssetNames(content));
 const chapters=Array.from({length:3},()=>new Set());
 content.levels.forEach((level,index)=>{
- for(const asset of [...manifest.kingdomSceneAssetNames(level),...manifest.kingdomSpecialistAssets(content,index)])chapters[Math.floor(index/5)].add(asset);
+ for(const asset of [...manifest.kingdomSceneAssetNames(level),...manifest.kingdomLevelEnemyAssetNames(content,level),...manifest.kingdomSpecialistAssets(content,index)])chapters[Math.floor(index/5)].add(asset);
 });
+if(content.fordTrial){
+ const index=content.levels.findIndex(level=>level.id===content.fordTrial.mapId);
+ if(index<0)throw new Error('试玩关卡地图不存在');
+ const trial=content.fordTrial;
+ const trialLevels=[trial,{waves:[{spawns:trial.armoredRaid?.spawns??[]}]}];
+ for(const level of trialLevels)for(const asset of manifest.kingdomLevelEnemyAssetNames(content,level))chapters[Math.floor(index/5)].add(asset);
+}
 for(const chapter of chapters)for(const asset of chapter){
  if(chapters.filter(other=>other.has(asset)).length>1)sharedAssets.add(asset);
 }

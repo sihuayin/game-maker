@@ -9,13 +9,21 @@ function kingdomSharedAssetNames(config){
  const scenery=['road-texture','tree','cottage','bush-cluster','rock-cluster','water-pond','haystacks'];
  const buildings=[...Object.values(config.towers).filter(tower=>!tower.unlockAt).flatMap(kingdomTowerAssetNames),'barracks','upgrade-standards'];
  const interfaceArt=['ui-frame','ui-plaque','ui-parchment'];
- const portraits=Object.values(config.enemies).map(enemy=>`portrait-${enemy.sprite}`);
- const idle=['soldier',...Object.values(config.enemies).map(enemy=>enemy.sprite)].map(name=>`animation/${name}-idle`);
  const castle=[0,1,2,3].map(stage=>`castle-damage-${stage}`);
  const impacts=[1,2,3].map(frame=>`animation/castle-impact-${frame}`);
- const enemyWalk=Object.values(config.enemies).flatMap(enemy=>enemy.walk.frames);
- const unitActions=Object.values(config.actions??{}).flatMap(group=>Object.values(group).flatMap(action=>action.frames));
- return [...new Set([...scenery,...buildings,...interfaceArt,...portraits,...idle,...castle,...impacts,...enemyWalk,...unitActions])];
+ const soldierActions=Object.values(config.actions?.soldier??{}).flatMap(action=>action.frames);
+ return [...new Set([...scenery,...buildings,...interfaceArt,'animation/soldier-idle',...castle,...impacts,...soldierActions])];
+}
+
+function kingdomLevelEnemyAssetNames(config,level){
+ const ids=new Set((level.waves??[]).flatMap(wave=>Array.isArray(wave)?wave:(wave.spawns??wave.groups??[]).map(entry=>entry.enemy)));
+ if(level.guidedOpening)ids.add('goblin');
+ return [...new Set([...ids].flatMap(id=>{
+  const enemy=config.enemies[id];
+  if(!enemy)throw new Error(`未知敌人：${id}`);
+  return [`portrait-${enemy.sprite}`,`animation/${enemy.sprite}-idle`,...enemy.walk.frames,
+   ...Object.values(config.actions?.[enemy.sprite]??{}).flatMap(action=>action.frames)];
+ }))];
 }
 
 function kingdomTowerAssetNames(tower){
