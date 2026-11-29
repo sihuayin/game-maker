@@ -19,5 +19,9 @@ try{
  for(const required of ['chapter-2','resources/game.js','game.js','game.json'])assert.ok(!config.packOptions.ignore.some(item=>item.value===required),`${required} 必须保留`);
  assert.ok(config.packOptions.ignore.some(item=>item.value==='resources/assets/private.txt'),'原本忽略目录中的其他文件保持排除');
  assert.ok(config.packOptions.ignore.some(item=>item.value==='private-notes'),'保留无关忽略规则');
+ await writeFile(path.join(dir,'resources/assets/private-2.txt'),'later');
+ execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
+ const rebuilt=JSON.parse(await readFile(path.join(dir,'project.config.json'),'utf8'));
+ assert.ok(rebuilt.packOptions.ignore.some(item=>item.value==='resources/assets/private-2.txt'),'后续构建继续遵守原目录排除意图');
  console.log('微信构建保护运行素材并保留无关忽略规则');
 }finally{await rm(dir,{recursive:true,force:true});}

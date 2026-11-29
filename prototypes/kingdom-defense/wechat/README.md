@@ -8,6 +8,8 @@
 
 构建脚本将公共素材和跨章节复用素材放在 `resources/`，章节独有素材分别放在 `chapter-1/`、`chapter-2/`、`chapter-3/`。启动先加载共享包，图片使用前加载其所属分包；当前候选关卡复用素材较多，后两章暂无独有图片。脚本从包中排除以前构建遗留的未引用 PNG。启动加载失败时可点击画布重试；切关失败时可重试或返回原画面。正式包体积及平台限制以微信开发者工具和当时的平台要求为准。
 
+若旧的目录忽略规则覆盖运行素材或入口，构建会保护必需文件，并在 `project.config.json` 的 `kingdomProtectedIgnoreFolders` 中保存原目录排除意图；该目录下其他文件在之后的构建中仍会排除。如需取消该排除意图，移除该字段中的对应目录及生成的文件忽略项。
+
 `node prototypes/kingdom-defense/tests/wechat-platform.test.mjs` 检查触摸、视口、音效接口、前后台切换和本地存储的适配。打包后运行 `node prototypes/kingdom-defense/tests/wechat-bundle.test.mjs`，使用模拟微信 API 检查分包失败重试、触摸建塔和切换到第五关。
 
 高级关体验包沿用正式战役入口。对照同一场战斗时，微信启动参数或网页查询参数 `feedback=classic` 使用强化前的攻击表现，保留战场标记与穿甲火花。`feedback=off` 同时关闭战场标记和穿甲火花。默认使用「弹道与命中」。
