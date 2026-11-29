@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
 const config=JSON.parse(await readFile(new URL('config/game.json',root),'utf8'));
 const page=await readFile(new URL('index.html',root),'utf8');
-const events={},documentEvents={},requests=[],errors=[];
+const events={},documentEvents={},windowEvents={},requests=[],errors=[];
 const ctx=new Proxy({createPattern:()=>({})},{get:(target,key)=>target[key]??(()=>{})});
 const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:360,height:640}),addEventListener:(name,fn)=>{events[name]=fn;}};
 const storage=new Map();
@@ -23,7 +23,7 @@ class ImageStub {
  }
 }
 const world=vm.createContext({
- document:{getElementById:()=>canvas,addEventListener(name,fn){documentEvents[name]=fn;}},window:{addEventListener(){},devicePixelRatio:1},
+ document:{getElementById:()=>canvas,addEventListener(name,fn){documentEvents[name]=fn;}},window:{addEventListener(name,fn){windowEvents[name]=fn;},devicePixelRatio:1},
  console:{error:error=>errors.push(error.message)},localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
  fetch:async()=>({ok:fetchWorks,json:async()=>config}),Image:ImageStub,requestAnimationFrame(){}
 });
@@ -82,7 +82,7 @@ assert.equal(JSON.parse(storage.get('kingdom-defense-progress-v1')).level,1);
 assert.ok(run("images['highland-pass']&&!images['ground-valley']&&!images['bridge-crossing']"),'切关成功后只保留当前关专属素材');
 const terrain='assets/ground-highlands.png';
 const sceneNames=Array.from(run('kingdomSceneAssetNames(content.levels[1])'),name=>`assets/${name}.png`);
-assert.deepEqual(requests.slice(startupCount),[...sceneNames,...sceneNames,terrain],'取消后重新加载新关，直接重试只请求失败的图片');
+assert.deepEqual(requests.slice(startupCount),[...sceneNames,...sceneNames,...sceneNames],'失败后释放目标关素材，重试重新解码');
 const switchedCount=requests.length;
 chooseLevel(0);await settle();
 assert.ok(run("images['ground-valley']&&!images['highland-pass']"),'返回前一关时重新加载该关并释放离开的背景');
@@ -163,6 +163,10 @@ assert.equal(run('overlay.type'),'error');assert.equal(run('game.i'),4,'章节�
 assert.equal(JSON.parse(storage.get('kingdom-defense-progress-v1')).level,4,'失败不写入目标关');
 tap('load-cancel');assert.equal(run('game.i'),4);
 await run('openKingdomLevel(10)');assert.equal(run('overlay.type'),'error','第三章失败可返回');
+assert.equal(run('incomingLevelAssets'),null,'加载失败后不再保留目标关的图片集合');
+run("images['unused-test-image']={}");windowEvents.memorywarning();
+assert.equal(run("images['unused-test-image']"),undefined,'内存告警释放非当前关图片');
+assert.ok(run("images['royal-keep']"),'内存告警保留当前关素材');
 rejectPackage=false;tap('load-retry');await settle();assert.equal(run('game.i'),10,'重试成功后进入第三章');
 await run('openKingdomLevel(4)');
 world.window.kingdomLoadAssetPackage=name=>name==='ground-valley'?new Promise(resolve=>{resolvePackage=resolve;}):Promise.resolve();

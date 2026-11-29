@@ -1036,6 +1036,8 @@ function openKingdomLevel(index,options={}){
  }).catch(error=>{
   if(generation!==levelLoadGeneration)return;
   console.error(error);
+  incomingLevelAssets=null;
+  releaseKingdomImages();
   overlay={type:'error',message:`${level.name}资源加载失败`,back,retry:()=>openKingdomLevel(index,options)};
   invalidateKingdomView();
  });
@@ -3119,6 +3121,7 @@ function invalidateKingdomView(){viewDirty=true;scheduleKingdomFrame();}
 window.addEventListener('resize',()=>{resize(true);invalidateKingdomView();});
 window.addEventListener('memorywarning',()=>{
  releaseKingdomTerrainBitmap();
+ releaseKingdomImages();
  terrainCacheUnavailable=true;
 });
 document.addEventListener('visibilitychange',()=>{
