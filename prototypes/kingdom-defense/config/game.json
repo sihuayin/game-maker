@@ -4530,7 +4530,7 @@
           "spawns": [
             {
               "enemy": "engineer",
-              "at": 0
+              "at": 6
             },
             {
               "enemy": "goblin",
@@ -4538,7 +4538,7 @@
             },
             {
               "enemy": "siege_boss",
-              "at": 2
+              "at": 0
             },
             {
               "enemy": "raider",

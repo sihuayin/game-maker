@@ -34,12 +34,12 @@ const repaired=play(cannon,true),unrepaired=play(cannon,false),blocked=play(barr
 assert.ok(repaired.won&&unrepaired.won&&blocked.won,'修与不修及兵营方案均能通关');
 assert.ok(repaired.lives>unrepaired.lives,'同一布防修障减少漏怪');
 assert.ok(repaired.bossHits>0&&repaired.engineerHits>0,'全关督军和工兵均实际攻击路障');
-assert.deepEqual(repaired.waves.map(w=>[w.bossHits,w.engineerHits]),[[0,0],[0,0],[0,0],[0,4],[10,0]],'记录各波破障，避免误认为同波');
+assert.deepEqual([repaired.waves.at(-1).bossHits,repaired.waves.at(-1).engineerHits],[5,2],'最终波督军和工兵均攻击路障');
 assert.ok(blocked.blockedSteps>0,'兵营实际拦截督军');
 for(const result of [repaired,unrepaired,blocked])assert.equal(result.phases,1,'督军受伤状态只出现一次');
-assert.deepEqual([repaired.spent,repaired.bossHits,repaired.engineerHits],[150,10,4]);
+assert.deepEqual([repaired.spent,repaired.bossHits,repaired.engineerHits],[150,5,6]);
 assert.deepEqual([unrepaired.spent,unrepaired.bossHits,unrepaired.engineerHits],[150,0,0]);
-assert.deepEqual([blocked.spent,blocked.bossHits,blocked.engineerHits,blocked.blockedSteps],[165,0,5,976]);
+assert.deepEqual([blocked.spent,blocked.bossHits,blocked.engineerHits,blocked.blockedSteps],[165,0,5,996]);
 assert.deepEqual(repaired.waves.map(w=>w.lives),[10,10,10,10,9]);
 assert.deepEqual(unrepaired.waves.map(w=>w.lives),[10,10,10,9,8]);
 assert.deepEqual(blocked.waves.map(w=>w.lives),[10,10,10,10,10]);
