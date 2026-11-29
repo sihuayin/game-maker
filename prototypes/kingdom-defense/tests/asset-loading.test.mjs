@@ -43,7 +43,11 @@ function chooseLevel(index){tap('levels');tap(`campaign:${index}`);}
 await settle();
 assert.equal(run('overlay.type'),'error','配置加载失败在游戏内提示');
 fetchWorks=true;
+hold={asset:'assets/ground-valley.png'};
 tap('load-retry');await settle();
+assert.ok(hold.image,'冷启动图片请求已开始');hold.image.onerror();await settle();
+assert.equal(run('overlay.type'),'error');assert.equal(run('Object.keys(images).length'),0,'冷启动失败释放已完成的图片');
+hold=null;tap('load-retry');await settle();
 assert.equal(run('game.i'),0);
 assert.equal(run('overlay.type'),'welcome');
 assert.ok(requests.includes('assets/ground-valley.png')&&requests.includes('assets/bridge-crossing.png'));
@@ -98,7 +102,7 @@ for(const [offset,asset] of ['stone-gate','twin-fords','royal-keep'].entries()){
  assert.deepEqual(requests.slice(previousCount),added.map(name=>`assets/${name}.png`),'切关只下载该关尚未加载的资源');
  assert.ok(run("['highland-pass','stone-gate','twin-fords','royal-keep'].filter(name=>images[name]).length===1"),'每次切关只持有一张专属大背景');
 }
-assert.equal(errors.length,3);
+assert.equal(errors.length,4);
 await run('openKingdomLevel(0)');
 hold={};
 run("game.done=true;game.wave=game.l.waves;reportEvent({kind:'finished',win:true});last=100;frame(7100)");

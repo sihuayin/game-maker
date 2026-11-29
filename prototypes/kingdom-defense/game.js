@@ -889,7 +889,7 @@ const HIGHLAND_TOWER_SIZE={archer:[78,88],cannon:[91,82],mage:[80,88],marker:[80
 const TOWER_MUZZLE_HEIGHT={archer:62,cannon:45,mage:55,ballista:42,flame:42};
 const KINGDOM_BUILDING_TYPES=['archer','cannon','mage','barracks'];
 function kingdomKeepsImage(name){
- return !levelAssets||levelAssets.has(name)||incomingLevelAssets?.has(name)||game?.loot?.assets?.includes(name);
+ return !!(levelAssets?.has(name)||incomingLevelAssets?.has(name)||game?.loot?.assets?.includes(name));
 }
 function releaseKingdomImages(){
  for(const name of Object.keys(images))if(!kingdomKeepsImage(name))delete images[name];
