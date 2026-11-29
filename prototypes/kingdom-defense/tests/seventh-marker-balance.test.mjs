@@ -6,9 +6,11 @@ for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.j
 const content=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
 const level=content.levels[6];
 assert.equal(content.towers.marker.unlockAt,7,'第七关解锁标记塔');
-function play(plan,markMultiplier=1.3){
+assert.equal(content.towers.marker.levels[0].markMultiplier,1.3,'对照记录对应当前候选倍率');
+function play(plan,markMultiplier){
  const game=engine.createDefenseState(6,{...level,cells:[],obstacles:[],waves:level.waves.length},level);
- const towers=structuredClone(content.towers);towers.marker.levels[0].markMultiplier=markMultiplier;
+ const towers=structuredClone(content.towers);
+ if(markMultiplier!==undefined)towers.marker.levels[0].markMultiplier=markMultiplier;
  const rules={tileSize:60,towers,enemies:content.enemies};
  for(const [slot,type] of plan)assert.ok(engine.buildTower(game,slot,type,towers).ok,'初始金币可负担布防');
  const spent=level.initialCoins-game.coins,waves=[];let marks=0;
@@ -19,17 +21,19 @@ function play(plan,markMultiplier=1.3){
  }
  return {spent,won:game.done&&game.lives>0,lives:game.lives,marks,waves};
 }
-for(const [name,plan] of [['前置双塔',[[0,'archer'],[1,'marker']]],['火炮配合标记',[[3,'cannon'],[4,'marker']]]]){
+for(const [name,plan,activeLives,disabledLives] of [['前置双塔',[[0,'archer'],[1,'marker']],5,1],['火炮配合标记',[[3,'cannon'],[4,'marker']],5,1]]){
  const active=play(plan),disabled=play(plan,1);
  assert.ok(active.won&&disabled.won,`${name} 开启和关闭增伤均可通关`);
  assert.equal(active.spent,disabled.spent,'两组投入相同');assert.ok(active.lives>disabled.lives,`${name} 中标记增伤应减少漏怪`);
  assert.ok(active.marks>0,'标记塔实际施加标记');
+ assert.equal(active.lives,activeLives,'记录中的开启结果');assert.equal(disabled.lives,disabledLives,'记录中的关闭结果');
  console.log(`${name}：开启 ${JSON.stringify(active)}；增伤关闭 ${JSON.stringify(disabled)}`);
 }
-for(const [arrowSlot,supportSlot] of [[3,4],[4,2]]){
+for(const [arrowSlot,supportSlot,markerLives,ballistaLives] of [[3,4,9,10],[4,2,10,10]]){
  const marker=play([[arrowSlot,'archer'],[supportSlot,'marker']]);
  const ballista=play([[arrowSlot,'archer'],[supportSlot,'ballista']]);
  assert.equal(marker.spent,ballista.spent,'标记塔与弩炮同投入');
  assert.ok(marker.won&&ballista.won,'标记与旧塔方案都可通关');
+ assert.equal(marker.lives,markerLives,'记录中的标记方案结果');assert.equal(ballista.lives,ballistaLives,'记录中的弩炮方案结果');
  console.log(`地基 ${arrowSlot}/${supportSlot}：标记 ${JSON.stringify(marker)}；弩炮 ${JSON.stringify(ballista)}`);
 }
