@@ -5387,7 +5387,7 @@
       ],
       "initialCoins": 270,
       "initialLives": 10,
-      "hpMultiplier": 1,
+      "hpMultiplier": 1.5,
       "spawnInterval": 1,
       "waveReward": 0,
       "waves": [
@@ -5416,12 +5416,32 @@
             },
             {
               "enemy": "goblin",
-              "at": 1,
+              "at": 1.0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64,
               "route": "south"
             },
             {
               "enemy": "brute",
-              "at": 2,
+              "at": 2.0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.32,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.64,
               "route": "north"
             }
           ]
@@ -5436,12 +5456,32 @@
             },
             {
               "enemy": "raider",
-              "at": 1,
+              "at": 1.0,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 1.32,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 1.64,
               "route": "north"
             },
             {
               "enemy": "goblin",
-              "at": 2,
+              "at": 2.0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64,
               "route": "south"
             },
             {
@@ -5461,12 +5501,32 @@
             },
             {
               "enemy": "brute",
-              "at": 1,
+              "at": 1.0,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.32,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.64,
               "route": "south"
             },
             {
               "enemy": "goblin",
-              "at": 2,
+              "at": 2.0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64,
               "route": "north"
             },
             {
@@ -5476,7 +5536,17 @@
             },
             {
               "enemy": "raider",
-              "at": 4,
+              "at": 4.0,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64,
               "route": "south"
             }
           ]
