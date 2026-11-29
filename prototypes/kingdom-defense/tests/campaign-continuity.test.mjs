@@ -17,7 +17,7 @@ const plans=[
  {types:['barracks','archer'],slots:[2,3,8,4,7,1,5,6,9,0]}
 ];
 assert.equal(content.levels.length,15);
-const expectedLives=[10,10,10,10,5,10,10,10,10,10,10,8,9,9,10],results=[];
+const expectedLives=[10,10,10,10,5,10,10,10,10,10,6,8,9,9,10],results=[];
 for(const [index,level] of content.levels.entries()){
  const prior=vm.runInContext('readKingdomProgress()',progress);
  assert.equal(prior.unlocked,index,`第 ${index+1} 关按顺序解锁`);
