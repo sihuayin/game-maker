@@ -80,7 +80,7 @@ function createKingdomWeChatPlatform(wx, config) {
  function AudioContext(){return wx.createWebAudioContext();}
  function fetch(path){return path==='config/game.json'?Promise.resolve({ok:true,json:()=>Promise.resolve(config)}):Promise.reject(new Error('未知资源路径'));}
  const localStorage={getItem(key){return wx.getStorageSync(key)||null;},setItem(key,value){wx.setStorageSync(key,value);}};
- if(config.wechatRewardedAdUnitId&&typeof wx.createRewardedVideoAd==='function'){
+ if(config.adsEnabled===true&&config.wechatRewardedAdUnitId&&typeof wx.createRewardedVideoAd==='function'){
   window.kingdomWatchRewardedVideo=createKingdomRewardedVideoPlayer(wx,config.wechatRewardedAdUnitId);
  }
  return {document,window,Image,AudioContext,fetch,localStorage};

@@ -4,13 +4,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const output=path.join(root,'dist-wechat');
+const output=process.env.KINGDOM_WECHAT_OUTPUT?path.resolve(process.env.KINGDOM_WECHAT_OUTPUT):path.join(root,'dist-wechat');
 const shared=path.resolve(root,'../homestead');
 const files=['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'].map(file=>path.join(shared,file));
 files.push(...['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','game.js'].map(file=>path.join(root,file)));
 const content=JSON.parse(await readFile(path.join(root,'config/game.json'),'utf8'));
-const adUnitId=process.env.KINGDOM_REWARDED_AD_UNIT_ID?.trim();
-if(adUnitId)content.wechatRewardedAdUnitId=adUnitId;
+// This campaign release is always ad-free, even if the build host has an ad ID.
+content.adsEnabled=false;
+delete content.wechatRewardedAdUnitId;
 const manifest=vm.createContext({});
 vm.runInContext(await readFile(path.join(root,'kingdom-assets.js'),'utf8'),manifest);
 const assets=new Set([

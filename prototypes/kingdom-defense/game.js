@@ -2380,7 +2380,7 @@ function kingdomLocalDay(){
 }
 
 function canWatchTrialOrderAd(){
- if(!window.kingdomWatchRewardedVideo)return false;
+ if(content.adsEnabled!==true||!window.kingdomWatchRewardedVideo)return false;
  const today=kingdomLocalDay();
  try{return trialOrderAdDay!==today&&localStorage.getItem(TRIAL_ORDER_AD_KEY)!==today;}
  catch{return false;}

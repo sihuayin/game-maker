@@ -257,12 +257,14 @@ const packed=vm.createContext({capture:config=>{
 }});
 const loadConfig=bundle.match(/const platform=createKingdomWeChatPlatform\(wx,([^\n]*)\);/);
 assert.ok(loadConfig,'体验包把正式出兵表传给微信适配器');
+assert.equal(JSON.parse(loadConfig[1]).adsEnabled,false,'首发包始终关闭广告');
+assert.equal(JSON.parse(loadConfig[1]).wechatRewardedAdUnitId,undefined,'首发包不包含广告位');
 vm.runInContext(`capture(${loadConfig[1]})`,packed);
 console.log('微信体验工程通过加载重试、首关建塔、第五关、触摸改道、首胜邀约与返回战役');
 
 const adKey='kingdom-defense-trial-order-ad-day-v1';
 const adUnitId='test-rewarded-video';
-const adConfig={...JSON.parse(loadConfig[1]),wechatRewardedAdUnitId:adUnitId};
+const adConfig={...JSON.parse(loadConfig[1]),adsEnabled:true,wechatRewardedAdUnitId:adUnitId};
 const adBundle=bundle.replace(loadConfig[0],`const platform=createKingdomWeChatPlatform(wx,${JSON.stringify(adConfig)});`);
 let adCreates=0,adLoads=0,adShows=0,loadFails=false;
 const closeListeners=new Set(),errorListeners=new Set();
