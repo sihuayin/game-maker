@@ -311,7 +311,7 @@ function kingdomHudLayout(width,height,view){
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
   const ids=replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
-   :type==='error'?(view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
+   :type==='error'?(view.overlay.recover?['load-recover','load-retry']:view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels'])
@@ -930,7 +930,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     'ford-reset':'重置布防',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
     'power-mode':view.powerSaving?'关闭省电':'开启省电',
-    'load-cancel':'返回当前关','load-retry':'重新加载',next:'立即进入',levels:'返回选关','continue-campaign':'继续战役',
+    'load-cancel':'返回当前关','load-retry':'重新加载','load-recover':'恢复可用进度',next:'立即进入',levels:'返回选关','continue-campaign':'继续战役',
     retry:detail.otherBridge?fordRetryLabel(detail):detail.failedWaveLeaks?'从第 1 波重来':'重新挑战',
     'ford-swap':detail.otherBridge?`改守${FORD_BRIDGES[detail.otherBridge]}`:'',
     'ford-variant':detail.nextTrialVersion==='flank'?'挑战末波':'基础试守',

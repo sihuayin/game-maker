@@ -2008,3 +2008,11 @@ assert.equal(vm.runInContext('overlay.nextIn',world),4,'failed save freezes next
 localStorage.setItem=originalSave;tutorialButton('load-retry');
 assert.equal(vm.runInContext('kingdomActiveOverlay().type',world),'win','successful retry restores result');
 assert.equal(JSON.parse(saved.get('kingdom-defense-progress-v1')).level,0);
+// A recovery action is explicit and keeps the damaged original before writing.
+const damaged=JSON.stringify({version:2,level:4,unlocked:4,cleared:[0,1,99],bestLives:{0:10,1:6}});
+saved.set('kingdom-defense-progress-v1',damaged);
+vm.runInContext("campaignProgress=undefined;const recovery=findKingdomRecovery();overlay={type:'error',message:'可恢复的成绩可能不完整',recover:()=>recoverKingdomProgress(recovery),retry:()=>{}}",world);
+assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='load-recover')",world));
+tutorialButton('load-recover');
+assert.equal(saved.get('kingdom-defense-progress-before-recovery-0'),damaged);
+assert.ok(JSON.parse(saved.get('kingdom-defense-progress-v1')).bestLives[1]>=6,'保留当前可确认成绩及旧备份中更好的成绩');

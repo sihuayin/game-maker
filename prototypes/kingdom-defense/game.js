@@ -61,33 +61,34 @@ const KINGDOM_ORDER_BONUS=.35;
 const KINGDOM_REINFORCEMENT_SECONDS=12;
 const oppositeFordBridge=route=>route==='north'?'south':'north';
 let progressWriteError;
+class KingdomProgressError extends Error {}
 const progressBackupKey=version=>`kingdom-defense-progress-backup-v${version}`;
-function readKingdomProgress(){
+function readKingdomProgress({migrate=true}={}){
  const empty={version:3,level:0,unlocked:0,cleared:[],bestLives:{}};
  const valid=index=>Number.isInteger(index)&&index>=0&&index<content.levels.length;
  let raw;
- try{raw=typeof localStorage==='undefined'?null:localStorage.getItem(PROGRESS_KEY);}catch{throw new Error('无法读取存档，请重试');}
+ try{raw=typeof localStorage==='undefined'?null:localStorage.getItem(PROGRESS_KEY);}catch{throw new KingdomProgressError('无法读取存档，请重试');}
  if(raw==null)return empty;
  let saved;
- try{saved=JSON.parse(raw);}catch{throw new Error('存档损坏，原始数据已保留');}
- if(!saved||!valid(saved.level)||![1,2,3].includes(saved.version))throw new Error('存档版本或内容无法读取，原始数据已保留');
+ try{saved=JSON.parse(raw);}catch{throw new KingdomProgressError('存档损坏，原始数据已保留');}
+ if(!saved||!valid(saved.level)||![1,2,3].includes(saved.version))throw new KingdomProgressError('存档版本或内容无法读取，原始数据已保留');
  let progress;
  if(saved.version===1){
-  if(saved.level>=5)throw new Error('旧存档无法安全迁移，原始数据已保留');
+  if(saved.level>=5)throw new KingdomProgressError('旧存档无法安全迁移，原始数据已保留');
   progress={...empty,level:saved.level,unlocked:saved.level};
  }else{
-  if(!valid(saved.unlocked)||saved.level>saved.unlocked||!Array.isArray(saved.cleared)||(saved.bestLives!==undefined&&(!saved.bestLives||typeof saved.bestLives!=='object'||Array.isArray(saved.bestLives))))throw new Error('存档内容不完整，原始数据已保留');
-  const cleared=[...new Set(saved.cleared.filter(index=>valid(index)&&index<=saved.unlocked))];
-  if(cleared.length!==new Set(saved.cleared).size)throw new Error('存档进度异常，原始数据已保留');
+  if(!valid(saved.unlocked)||saved.level>saved.unlocked||!Array.isArray(saved.cleared)||(saved.bestLives!==undefined&&(!saved.bestLives||typeof saved.bestLives!=='object'||Array.isArray(saved.bestLives))))throw new KingdomProgressError('存档内容不完整，原始数据已保留');
+  const cleared=[...new Set(saved.cleared.filter(valid))];
+  if(cleared.length!==new Set(saved.cleared).size)throw new KingdomProgressError('存档进度异常，原始数据已保留');
   const bestLives=Object.fromEntries(cleared.flatMap(index=>{
    const score=saved.bestLives?.[index];
    return Number.isInteger(score)&&score>0&&score<=content.levels[index].initialLives?[[index,score]]:[];
   }));
-  if(Object.keys(bestLives).length!==Object.keys(saved.bestLives??{}).length)throw new Error('存档成绩异常，原始数据已保留');
+  if(Object.keys(bestLives).length!==Object.keys(saved.bestLives??{}).length)throw new KingdomProgressError('存档成绩异常，原始数据已保留');
   const unlocked=cleared.includes(4)&&content.levels.length>5?Math.max(saved.unlocked,5):Math.min(saved.unlocked,4);
   progress={...empty,level:Math.min(saved.level,unlocked),unlocked,cleared,bestLives};
  }
- if(saved.version!==3){
+ if(saved.version!==3&&migrate){
   try{
    const backupKey=progressBackupKey(saved.version), backup=localStorage.getItem(backupKey);
    if(backup!=null&&backup!==raw)throw Error('different backup');
@@ -97,6 +98,60 @@ function readKingdomProgress(){
   }catch{throw new Error('存档迁移失败，请重试；请保留原始存档及备份');}
  }
  return progress;
+}
+// Build a conservative candidate without claiming unrecorded victories.
+function kingdomRecoveryCandidate(raw) {
+ let saved;try{saved=JSON.parse(raw);}catch{return null;}
+ if(!saved||![1,2,3].includes(saved.version))return null;
+ const valid=index=>Number.isInteger(index)&&index>=0&&index<content.levels.length;
+ if(saved.version===1){
+  if(!valid(saved.level)||saved.level>=5)return null;
+  return {version:3,level:saved.level,unlocked:saved.level,cleared:[],bestLives:{}};
+ }
+ if(!Array.isArray(saved.cleared))return null;
+ const cleared=[...new Set(saved.cleared.filter(valid))];
+ const bestLives=Object.fromEntries(cleared.flatMap(index=>{
+  const score=saved.bestLives?.[index];
+  return Number.isInteger(score)&&score>0&&score<=content.levels[index].initialLives?[[index,score]]:[];
+ }));
+ let unlocked=0;
+ while(unlocked<content.levels.length-1&&cleared.includes(unlocked))unlocked++;
+ if(cleared.includes(4)&&content.levels.length>5)unlocked=Math.max(unlocked,5);
+ const level=valid(saved.level)?Math.min(saved.level,unlocked):unlocked;
+ return {version:3,level,unlocked,cleared,bestLives};
+}
+function findKingdomRecovery(){
+ const raw=localStorage.getItem(PROGRESS_KEY);
+ if(raw==null)return null;
+ try{readKingdomProgress({migrate:false});return null;}catch(error){if(!(error instanceof KingdomProgressError))return null;}
+ try{const current=JSON.parse(raw);if(Number.isInteger(current?.version)&&current.version>3)return null;}catch{}
+ const candidates=[];
+ const partial=kingdomRecoveryCandidate(raw);
+ if(partial)candidates.push(partial);
+ for(const version of [2,1]){
+  const backup=localStorage.getItem(progressBackupKey(version));
+  const progress=backup&&kingdomRecoveryCandidate(backup);
+  if(progress)candidates.push(progress);
+ }
+ if(!candidates.length)return null;
+ const cleared=[...new Set(candidates.flatMap(item=>item.cleared))];
+ const bestLives={};
+ for(const item of candidates)for(const [index,lives] of Object.entries(item.bestLives))bestLives[index]=Math.max(bestLives[index]??0,lives);
+ let unlocked=Math.max(...candidates.map(item=>item.unlocked));
+ const level=partial?Math.min(partial.level,unlocked):Math.min(candidates[0].level,unlocked);
+ return {raw,progress:{version:3,level,unlocked,cleared,bestLives},source:candidates.length>1?'当前存档与旧备份':'可确认记录'};
+ return null;
+}
+function recoverKingdomProgress(candidate){
+ if(localStorage.getItem(PROGRESS_KEY)!==candidate.raw)throw new Error('存档已变化，请重新读取');
+ let serial=0,key;
+ do{key=`kingdom-defense-progress-before-recovery-${serial++}`;}while(localStorage.getItem(key)!=null&&localStorage.getItem(key)!==candidate.raw);
+ if(localStorage.getItem(key)==null)localStorage.setItem(key,candidate.raw);
+ if(localStorage.getItem(key)!==candidate.raw)throw new Error('无法备份原始存档');
+ const value=JSON.stringify(candidate.progress);
+ localStorage.setItem(PROGRESS_KEY,value);
+ if(localStorage.getItem(PROGRESS_KEY)!==value)throw new Error('恢复写入失败，原始存档已备份');
+ campaignProgress=undefined;
 }
 function kingdomProgress(){return campaignProgress??=readKingdomProgress();}
 function saveLevel(index){
@@ -968,7 +1023,13 @@ async function startKingdomGame(){
   await openKingdomLevel(trial?FORD_TRIAL:loadLevel(),{tutorial:trial?false:'welcome'});
  }catch(error){
   console.error(error);
-  overlay={type:'error',message:error.message||'无法读取游戏配置',retry:startKingdomGame};
+  let candidate=null;
+  try{if(error instanceof KingdomProgressError&&content)candidate=findKingdomRecovery();}catch{}
+  overlay={type:'error',message:candidate?`可从${candidate.source}恢复，部分成绩可能缺失`:error.message||'无法读取游戏配置',retry:startKingdomGame,
+   ...(candidate?{recoverLabel:candidate.source,recover:()=>{
+    try{recoverKingdomProgress(candidate);startKingdomGame();}
+    catch(failure){overlay={type:'error',message:failure.message||'恢复失败，原存档已保留',retry:startKingdomGame};invalidateKingdomView();}
+   }}:{})};
   invalidateKingdomView();
  }
 }
@@ -2570,6 +2631,7 @@ function performHud(id){
  invalidateKingdomView();
  if(overlay?.type==='error'){
   if(id==='load-retry')overlay.retry();
+  if(id==='load-recover'&&overlay.recover)overlay.recover();
   if(id==='load-cancel'&&game){
    incomingLevelAssets=null;releaseKingdomImages();
    overlay=overlay.back??null;last=0;
