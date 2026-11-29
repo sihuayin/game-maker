@@ -21,12 +21,13 @@ function play(plan,markMultiplier){
  }
  return {spent,won:game.done&&game.lives>0,lives:game.lives,marks,waves};
 }
-for(const [name,plan,activeLives,disabledLives] of [['前置双塔',[[0,'archer'],[1,'marker']],5,1],['火炮配合标记',[[3,'cannon'],[4,'marker']],5,1]]){
+for(const [name,plan,activeLives,disabledLives] of [['前置双塔',[[0,'archer'],[1,'marker']],[10,10,7,5],[10,9,5,1]],['火炮配合标记',[[3,'cannon'],[4,'marker']],[10,9,7,5],[10,8,5,1]]]){
  const active=play(plan),disabled=play(plan,1);
  assert.ok(active.won&&disabled.won,`${name} 开启和关闭增伤均可通关`);
  assert.equal(active.spent,disabled.spent,'两组投入相同');assert.ok(active.lives>disabled.lives,`${name} 中标记增伤应减少漏怪`);
  assert.ok(active.marks>0,'标记塔实际施加标记');
- assert.equal(active.lives,activeLives,'记录中的开启结果');assert.equal(disabled.lives,disabledLives,'记录中的关闭结果');
+ assert.deepEqual(active.waves.map(wave=>wave.lives),activeLives,'记录中的开启逐波结果');
+ assert.deepEqual(disabled.waves.map(wave=>wave.lives),disabledLives,'记录中的关闭逐波结果');
  console.log(`${name}：开启 ${JSON.stringify(active)}；增伤关闭 ${JSON.stringify(disabled)}`);
 }
 for(const [arrowSlot,supportSlot,markerLives,ballistaLives] of [[3,4,9,10],[4,2,10,10]]){
