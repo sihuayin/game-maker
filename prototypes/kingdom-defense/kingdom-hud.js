@@ -906,6 +906,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     text(ctx,`${state.wave}/${state.l.waves}`,cx+27,metaY,14,KINGDOM_UI.ink,'left');
    }else{
     text(ctx,message,x+w/2,y+(detail.trialInvite?inviteTop*.52:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
+    if(detail.type==='lesson')text(ctx,detail.extra,x+w/2,y+103,14,KINGDOM_UI.ink,'center',w-52);
     if(progress)text(ctx,progress,x+w/2,y+(detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
    if(detail.nextName){

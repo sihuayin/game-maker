@@ -961,13 +961,13 @@ function fordArmorRaidOffer(defaultBridge,lastResult=null){
 
 function kingdomLevelLesson(level,barricade){
  const lessons={
-  'campaign-6':['旗手初现','旗手保护附近同伴 · 集中火力消灭旗手'],
-  'campaign-7':['标记协同','标记塔不直接攻击 · 配合其他塔造成更多伤害'],
-  'campaign-8':['守住路障',`路障阻挡敌人 · 波间可花 ${barricade?.repairCost??40} 金币修复`],
-  'campaign-9':['工兵逼近','工兵破坏路障更快 · 兵营士兵可拦截']
+  'campaign-6':['旗手初现','旗手保护附近同伴','旗手倒下或同伴离开范围后解除'],
+  'campaign-7':['标记协同','标记塔不直接攻击','配合其他塔造成更多伤害'],
+  'campaign-8':['守住路障','路障已损坏，修复后可阻挡敌人',`波间可花 ${barricade?.repairCost??40} 金币修复`],
+  'campaign-9':['工兵逼近','工兵破坏路障更快','兵营士兵可拦截工兵']
  };
  const lesson=lessons[level.id];
- return lesson?{type:'lesson',title:lesson[0],message:lesson[1]}:null;
+ return lesson?{type:'lesson',title:lesson[0],message:lesson[1],extra:lesson[2]}:null;
 }
 
 function openKingdomLevel(index,options={}){
