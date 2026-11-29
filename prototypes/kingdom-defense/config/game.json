@@ -4025,7 +4025,7 @@
       ],
       "initialCoins": 240,
       "initialLives": 10,
-      "hpMultiplier": 1,
+      "hpMultiplier": 1.5,
       "spawnInterval": 1,
       "waveReward": 0,
       "waves": [
@@ -4054,16 +4054,32 @@
               "at": 0
             },
             {
+              "enemy": "goblin",
+              "at": 0.28
+            },
+            {
               "enemy": "raider",
               "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 1.28
             },
             {
               "enemy": "goblin",
               "at": 2
             },
             {
+              "enemy": "goblin",
+              "at": 2.28
+            },
+            {
               "enemy": "raider",
               "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 3.28
             }
           ]
         },
@@ -4075,16 +4091,32 @@
               "at": 0
             },
             {
+              "enemy": "brute",
+              "at": 0.28
+            },
+            {
               "enemy": "goblin",
               "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.28
             },
             {
               "enemy": "raider",
               "at": 2
             },
             {
+              "enemy": "raider",
+              "at": 2.28
+            },
+            {
               "enemy": "goblin",
               "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.28
             }
           ]
         },
@@ -4096,20 +4128,40 @@
               "at": 0
             },
             {
+              "enemy": "goblin",
+              "at": 0.28
+            },
+            {
               "enemy": "brute",
               "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 1.28
             },
             {
               "enemy": "raider",
               "at": 2
             },
             {
+              "enemy": "raider",
+              "at": 2.28
+            },
+            {
               "enemy": "goblin",
               "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.28
             },
             {
               "enemy": "brute",
               "at": 4
+            },
+            {
+              "enemy": "brute",
+              "at": 4.28
             }
           ]
         }
