@@ -2728,11 +2728,15 @@ function performHud(id){
   const {unlocked,cleared,bestLives}=kingdomProgress();
   const levels=content.levels.map((level,index)=>({name:level.name,waves:level.waves.length,locked:index>unlocked,cleared:cleared.includes(index),
    rating:bestLives[index]?kingdomDefenseRating(bestLives[index],level.initialLives):null}));
-  overlay={type:'levels',levels,back:overlay};
+  overlay={type:'levels',levels,page:Math.floor((Number.isInteger(game.i)?game.i:unlocked)/5),back:overlay};
   return;
  }
  if(overlay?.type==='levels'){
   if(id==='levels-back'){overlay=overlay.back;last=0;return;}
+  if(id==='levels-prev'||id==='levels-next'){
+   overlay.page=Math.max(0,Math.min(Math.ceil(overlay.levels.length/5)-1,overlay.page+(id==='levels-next'?1:-1)));
+   return;
+  }
   const index=id==='levels-trial'&&content.fordTrial?FORD_TRIAL:overlay.levels.findIndex((_,index)=>id===`campaign:${index}`);
   if(index!==FORD_TRIAL&&(index<0||overlay.levels[index].locked))return;
   if(index===game.i&&!game.done){overlay=overlay.back;last=0;return;}

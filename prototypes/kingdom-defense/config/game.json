@@ -3611,6 +3611,1912 @@
         "impacts": "highland-hit-poses",
         "upgrades": "highland-upgrade-parts"
       }
+    },
+    {
+      "id": "campaign-6",
+      "name": "旗手初现",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          193.25
+        ],
+        [
+          297,
+          193.25
+        ],
+        [
+          297,
+          348.5
+        ],
+        [
+          634.5,
+          348.5
+        ],
+        [
+          634.5,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "slots": [
+        [
+          190,
+          300
+        ],
+        [
+          360,
+          230
+        ],
+        [
+          460,
+          300
+        ],
+        [
+          540,
+          450
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          780,
+          210
+        ]
+      ],
+      "initialCoins": 220,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            },
+            {
+              "enemy": "brute",
+              "at": 4
+            },
+            {
+              "enemy": "raider",
+              "at": 5
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-7",
+      "name": "标记协同",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          348.5
+        ],
+        [
+          216,
+          348.5
+        ],
+        [
+          216,
+          200
+        ],
+        [
+          526.5,
+          200
+        ],
+        [
+          526.5,
+          348.5
+        ],
+        [
+          715.5,
+          348.5
+        ],
+        [
+          715.5,
+          260.75
+        ],
+        [
+          945,
+          260.75
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          260
+        ],
+        [
+          280,
+          310
+        ],
+        [
+          420,
+          140
+        ],
+        [
+          460,
+          310
+        ],
+        [
+          610,
+          280
+        ],
+        [
+          800,
+          370
+        ]
+      ],
+      "initialCoins": 220,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "banner",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            },
+            {
+              "enemy": "raider",
+              "at": 5
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 260.75,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-8",
+      "name": "守住路障",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          267.5
+        ],
+        [
+          270,
+          267.5
+        ],
+        [
+          270,
+          375.5
+        ],
+        [
+          580.5,
+          375.5
+        ],
+        [
+          580.5,
+          240.5
+        ],
+        [
+          945,
+          240.5
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          190
+        ],
+        [
+          200,
+          370
+        ],
+        [
+          340,
+          310
+        ],
+        [
+          490,
+          310
+        ],
+        [
+          660,
+          350
+        ],
+        [
+          790,
+          180
+        ]
+      ],
+      "initialCoins": 240,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            },
+            {
+              "enemy": "brute",
+              "at": 4
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 240.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 553.5,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-9",
+      "name": "工兵逼近",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          206.75
+        ],
+        [
+          324,
+          206.75
+        ],
+        [
+          324,
+          355.25
+        ],
+        [
+          648,
+          355.25
+        ],
+        [
+          648,
+          260.75
+        ],
+        [
+          945,
+          260.75
+        ]
+      ],
+      "slots": [
+        [
+          160,
+          310
+        ],
+        [
+          270,
+          140
+        ],
+        [
+          390,
+          270
+        ],
+        [
+          500,
+          460
+        ],
+        [
+          710,
+          370
+        ],
+        [
+          800,
+          190
+        ]
+      ],
+      "initialCoins": 240,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "engineer",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "engineer",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            },
+            {
+              "enemy": "engineer",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "banner",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            },
+            {
+              "enemy": "goblin",
+              "at": 5
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 260.75,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 661.5,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-10",
+      "name": "废弃要塞",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          362
+        ],
+        [
+          202.5,
+          362
+        ],
+        [
+          202.5,
+          213.5
+        ],
+        [
+          553.5,
+          213.5
+        ],
+        [
+          553.5,
+          341.75
+        ],
+        [
+          756,
+          341.75
+        ],
+        [
+          756,
+          254
+        ],
+        [
+          945,
+          254
+        ]
+      ],
+      "slots": [
+        [
+          130,
+          270
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          420,
+          140
+        ],
+        [
+          490,
+          320
+        ],
+        [
+          630,
+          270
+        ],
+        [
+          820,
+          360
+        ]
+      ],
+      "initialCoins": 260,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "engineer",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "engineer",
+              "at": 3
+            },
+            {
+              "enemy": "brute",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "siege_boss",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 254,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 594,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-11",
+      "name": "旧路新防",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          173
+        ],
+        [
+          236.25,
+          173
+        ],
+        [
+          236.25,
+          335
+        ],
+        [
+          405,
+          335
+        ],
+        [
+          405,
+          186.5
+        ],
+        [
+          648,
+          186.5
+        ],
+        [
+          648,
+          348.5
+        ],
+        [
+          945,
+          348.5
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          280
+        ],
+        [
+          300,
+          250
+        ],
+        [
+          340,
+          440
+        ],
+        [
+          490,
+          290
+        ],
+        [
+          580,
+          120
+        ],
+        [
+          740,
+          270
+        ]
+      ],
+      "initialCoins": 235,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "brute",
+              "at": 4
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 348.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-12",
+      "name": "荒原峡谷",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          166.25
+        ],
+        [
+          297,
+          166.25
+        ],
+        [
+          486,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            27,
+            166.25
+          ],
+          [
+            297,
+            166.25
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ],
+        "south": [
+          [
+            27,
+            368.75
+          ],
+          [
+            297,
+            368.75
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ]
+      },
+      "slots": [
+        [
+          160,
+          270
+        ],
+        [
+          310,
+          110
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          470,
+          190
+        ],
+        [
+          600,
+          200
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          810,
+          200
+        ]
+      ],
+      "initialCoins": 260,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 2,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "banner",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 3,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 2,
+              "route": "south"
+            },
+            {
+              "enemy": "banner",
+              "at": 3,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 4,
+              "route": "north"
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-13",
+      "name": "双威胁",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          233.75
+        ],
+        [
+          256.5,
+          233.75
+        ],
+        [
+          256.5,
+          368.75
+        ],
+        [
+          567,
+          368.75
+        ],
+        [
+          567,
+          227
+        ],
+        [
+          945,
+          227
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          170
+        ],
+        [
+          190,
+          340
+        ],
+        [
+          320,
+          290
+        ],
+        [
+          450,
+          470
+        ],
+        [
+          650,
+          330
+        ],
+        [
+          780,
+          150
+        ]
+      ],
+      "initialCoins": 250,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            },
+            {
+              "enemy": "engineer",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "engineer",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "banner",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            },
+            {
+              "enemy": "goblin",
+              "at": 5
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 227,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 573.75,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-14",
+      "name": "终战预演",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          173
+        ],
+        [
+          310.5,
+          173
+        ],
+        [
+          499.5,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            27,
+            173
+          ],
+          [
+            310.5,
+            173
+          ],
+          [
+            499.5,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ],
+        "south": [
+          [
+            27,
+            368.75
+          ],
+          [
+            297,
+            368.75
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ]
+      },
+      "slots": [
+        [
+          160,
+          280
+        ],
+        [
+          320,
+          110
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          480,
+          190
+        ],
+        [
+          590,
+          200
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          820,
+          200
+        ]
+      ],
+      "initialCoins": 270,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 1,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 2,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "banner",
+              "at": 0,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 1,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2,
+              "route": "south"
+            },
+            {
+              "enemy": "engineer",
+              "at": 3,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "banner",
+              "at": 3,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4,
+              "route": "south"
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "route": "north",
+        "distance": 351.7224339935186,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-15",
+      "name": "王城外壁",
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          166.25
+        ],
+        [
+          297,
+          166.25
+        ],
+        [
+          486,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            27,
+            166.25
+          ],
+          [
+            297,
+            166.25
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ],
+        "south": [
+          [
+            27,
+            368.75
+          ],
+          [
+            297,
+            368.75
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ]
+      },
+      "slots": [
+        [
+          160,
+          270
+        ],
+        [
+          310,
+          110
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          470,
+          190
+        ],
+        [
+          610,
+          200
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          820,
+          200
+        ]
+      ],
+      "initialCoins": 300,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "banner",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "engineer",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 3,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "banner",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 3,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "final_boss",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "banner",
+              "at": 3,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4,
+              "route": "south"
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "route": "north",
+        "distance": 353.9373560746157,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
     }
   ],
   "barracks": {

@@ -52,6 +52,21 @@ for(const x of [100,422,790]){
  }
 }
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+for(const [width,height] of [[320,568],[480,270],[844,390]]){
+ const levels=Array.from({length:15},(_,index)=>({name:`关卡${index+1}`,locked:index>6}));
+ for(let page=0;page<3;page++){
+  const layout=world.kingdomHudLayout(width,height,{levelIndex:6,trial:{},overlay:{type:'levels',levels,page}});
+  const cards=layout.overlayButtons.filter(button=>button.id.startsWith('campaign:'));
+  assert.deepEqual(cards.map(button=>button.id).join(','),Array.from({length:5},(_,i)=>`campaign:${page*5+i}`).join(','));
+  assert.equal(layout.overlayButtons.some(button=>button.id==='levels-trial'),page===0);
+  assert.equal(layout.overlayButtons.some(button=>button.id==='levels-prev'),page>0);
+  assert.equal(layout.overlayButtons.some(button=>button.id==='levels-next'),page<2);
+  for(const [index,button] of layout.overlayButtons.entries()){
+   assert.ok(button.x>=0&&button.y>=0&&button.x+button.w<=width&&button.y+button.h<=height,`${button.id} 在画面内`);
+   assert.ok(layout.overlayButtons.slice(index+1).every(other=>!overlaps(button,other)),`${button.id} 不遮挡其他按钮`);
+  }
+ }
+}
 const sixCards=Array.from({length:6},(_,index)=>({id:`build:${index}`}));
 for(const [width,height,rows] of [[568,320,2],[844,390,2],[568,235,1]]){
  const view={items:sixCards,anchor:{x:width/2,y:height/2},state:{phase:'wave'},

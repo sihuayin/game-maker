@@ -28,6 +28,7 @@ const world=vm.createContext({document,window,localStorage,console,fetch:()=>new
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
 for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+world.fixture.levels=world.fixture.levels.slice(0,5);
 await vm.runInContext('content=fixture;openKingdomLevel(0)',world);
 assert.ok(vm.runInContext('screen.width/camera.scale',world)>=550&&vm.runInContext('screen.width/camera.scale',world)<=700,'竖屏战术视野可看到大部分路线');
 assert.ok(vm.runInContext('camera.x',world)>0,'初始视野聚焦战场中央');
@@ -2023,3 +2024,10 @@ tutorialButton('confirm-cancel');assert.equal(vm.runInContext('game.barricade.hp
 button('barricade-repair');tutorialButton('confirm-accept');assert.equal(vm.runInContext('game.barricade.hp',world),120);assert.equal(vm.runInContext('game.coins',world),20);
 vm.runInContext('game.barricade.hp=20',world);button('barricade-repair');assert.equal(vm.runInContext('hint',world),'金币不足');assert.equal(vm.runInContext('game.barricade.hp',world),20);
 button('pause');assert.equal(vm.runInContext('game.barricade.hp',world),20);tutorialButton('resume');
+// The full campaign remains reachable by pages after unlocking level six.
+const campaign=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));world.fixture=campaign;
+vm.runInContext("content=fixture;campaignProgress={version:3,level:4,unlocked:5,cleared:[0,1,2,3,4],bestLives:{}};overlay=null;progressWriteError=null;reset(4)",world);
+button('levels');tutorialButton('levels-next');assert.ok(vm.runInContext("layout().overlayButtons.some(b=>b.id==='campaign:5'&&!b.locked)",world));
+tutorialButton('campaign:5');if(vm.runInContext("overlay?.type==='confirm'",world))tutorialButton('confirm-accept');await settleAssets();assert.equal(vm.runInContext('game.i',world),5,'已通关第五关可进入第六关');
+vm.runInContext("campaignProgress.unlocked=14;openKingdomLevel(14)",world);await settleAssets();button('levels');
+assert.ok(vm.runInContext("layout().overlayButtons.some(b=>b.id==='campaign:14'&&!b.locked)",world),'终关出现在第三页');

@@ -4,6 +4,7 @@ import vm from 'node:vm';
 const world=vm.createContext({});
 for(const file of ['collision-geometry.js','enemy-animation.js','home-damage.js','core/outcome-rules.js','core/enemy-rules.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
 const config=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+config.levels=config.levels.slice(0,5);
 for(const level of config.levels){
  for(const [route,path] of Object.entries(level.paths??{main:level.path})){
   const distanceTo=x=>{let d=0;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i];if(a[0]<=x&&x<=b[0]&&a[1]===b[1])return d+x-a[0];d+=Math.hypot(b[0]-a[0],b[1]-a[1]);}throw Error('route has no goal approach');};

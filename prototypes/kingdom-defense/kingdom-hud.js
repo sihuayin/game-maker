@@ -215,18 +215,25 @@ function kingdomHudLayout(width,height,view){
  }
  let overlayButtons=[],scoutPanel=null,levelPanel=null,dialog=null,resultLoot=null;
  if(view.overlay?.type==='levels'){
-  const columns=landscape||width>=560?2:1,rows=Math.ceil((view.overlay.levels.length+(view.trial?1:0))/columns);
+  const columns=landscape||width>=560?2:1;
+  const pageSize=5,pageCount=Math.ceil(view.overlay.levels.length/pageSize),page=Math.max(0,Math.min(view.overlay.page??0,pageCount-1));
+  const first=page*pageSize,visibleLevels=view.overlay.levels.slice(first,first+pageSize),showTrial=!!view.trial&&page===0;
+  const rows=Math.ceil((visibleLevels.length+(showTrial?1:0))/columns);
   const short=landscape&&bottom-top<292;
   const gap=short?46:51,firstRow=short?42:56,footer=short?60:72;
   const w=Math.min(columns===2?560:350,span),h=firstRow+footer+rows*gap,x=centerX-w/2,y=centerY-h/2;
   const cardWidth=(w-48-(columns-1)*8)/columns;
-  levelPanel={x,y,w,h,headingY:firstRow-18};
-  overlayButtons=view.overlay.levels.map((level,index)=>({id:`campaign:${index}`,x:x+24+index%columns*(cardWidth+8),y:y+firstRow+Math.floor(index/columns)*gap,w:cardWidth,h:44,...level}));
-  if(view.trial){
-   const index=view.overlay.levels.length;
+  levelPanel={x,y,w,h,headingY:firstRow-18,page,pageCount};
+  overlayButtons=visibleLevels.map((level,index)=>({id:`campaign:${first+index}`,levelIndex:first+index,x:x+24+index%columns*(cardWidth+8),y:y+firstRow+Math.floor(index/columns)*gap,w:cardWidth,h:44,...level}));
+  if(showTrial){
+   const index=visibleLevels.length;
    overlayButtons.push({id:'levels-trial',x:x+24+index%columns*(cardWidth+8),y:y+firstRow+Math.floor(index/columns)*gap,w:cardWidth,h:44,active:view.trial.active});
   }
   overlayButtons.push({id:'levels-back',x:centerX-72,y:y+h-(short?52:63),w:144,h:44});
+  if(pageCount>1){
+   if(page>0)overlayButtons.push({id:'levels-prev',x:centerX-128,y:y+h-(short?52:63),w:48,h:44});
+   if(page+1<pageCount)overlayButtons.push({id:'levels-next',x:centerX+80,y:y+h-(short?52:63),w:48,h:44});
+  }
  }else if(view.overlay?.type==='scout'){
   const summaryHeight=view.overlay.lastWave||view.overlay.armor?19:0;
   const columns=landscape?Math.max(1,view.overlay.routes.length):1;
@@ -425,13 +432,18 @@ function kingdomStatusCell(status,index){
 }
 
 function drawKingdomLevels(ctx,images,layout,current,pressed){
- const {x,y,w,h,headingY}=layout.levelPanel;
+ const {x,y,w,h,headingY,page,pageCount}=layout.levelPanel;
  drawKingdomDialog(ctx,images,{x,y,w,h});
- drawKingdomHeading(ctx,'边境战役',x+w/2,y+headingY,w-48);
- for(const [index,button] of layout.overlayButtons.entries()){
+ drawKingdomHeading(ctx,pageCount>1?`边境战役 ${page+1}/${pageCount}`:'边境战役',x+w/2,y+headingY,w-48);
+ for(const button of layout.overlayButtons){
+  const index=button.levelIndex;
   drawKingdomBattlePanel(ctx,button.x,button.y,button.w,button.h,button.locked,index===current||button.id==='levels-trial',pressed===button.id);
   if(button.id==='levels-back'){
    drawKingdomText(ctx,'返回战场',button.x+button.w/2,button.y+22,14,KINGDOM_UI.cream);
+   continue;
+  }
+  if(button.id==='levels-prev'||button.id==='levels-next'){
+   drawKingdomText(ctx,button.id==='levels-prev'?'‹':'›',button.x+button.w/2,button.y+22,22,KINGDOM_UI.cream);
    continue;
   }
   if(button.id==='levels-trial'){

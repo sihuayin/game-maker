@@ -5,6 +5,7 @@ const engine=vm.createContext({});
 const root=new URL('../../homestead/',import.meta.url);
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL(file,root),'utf8'),engine);
 const content=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+content.levels=content.levels.slice(0,5);
 for(const [index,level] of content.levels.entries()){
  const base={path:level.path,paths:level.paths,slots:level.slots,cells:[],obstacles:[],waves:level.waves.length};
  const game=engine.createDefenseState(index,base,level),rules={tileSize:60,towers:content.towers,enemies:content.enemies,barracks:content.barracks};

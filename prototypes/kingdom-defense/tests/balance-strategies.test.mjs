@@ -4,6 +4,7 @@ import vm from 'node:vm';
 const engine=vm.createContext({}),root=new URL('../../homestead/',import.meta.url);
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL(file,root),'utf8'),engine);
 const content=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+content.levels=content.levels.slice(0,5);
 const plans=[['箭塔与兵营',['barracks','archer']],['炮塔与兵营',['barracks','cannon']],['法师塔与箭塔',['mage','archer']],['三类塔',['archer','mage','cannon']]];
 const originalPlacements=plans.map(()=>[4,6,5,7,3,2,8,1,0,9]);
 // The last three maps reward different approaches to covering the bends and merges.

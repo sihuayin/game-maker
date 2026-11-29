@@ -48,7 +48,7 @@ await new Promise(resolve=>setTimeout(resolve,500));
 assert.equal(loadCalls,2,'点击后重新加载战场素材分包');
 assert.ok(frames.length,'游戏请求动画帧');frames.shift()(16);
 assert.ok(['重甲留北桥','轻兵引南桥','已有防线 · 3 波','引敌换路线','战役 · 绿谷边境','先学建塔','首关 4 波'].every(label=>texts.includes(label)),'微信首屏直接展示分流玩法并区分短局和战役');
-assert.ok(!['开始第1波','8 秒','选关 1/5'].some(label=>texts.includes(label)),'微信首屏隐藏背景战场控件');
+assert.ok(!['开始第1波','8 秒','选关 1/15'].some(label=>texts.includes(label)),'微信首屏隐藏背景战场控件');
 assert.equal(canvas.width,844);assert.equal(canvas.height,390);
 assert.ok(imagePaths.some(path=>path.endsWith('/ground-valley.png')));
 assert.ok(!imagePaths.some(path=>path.endsWith('/ground-highlands.png')),'首关不解码第二关的地形');
@@ -86,19 +86,19 @@ assert.ok(texts.includes('自动开波 · 省电 30 帧'),'微信可在画布设
 assert.equal(storage.get('kingdom-defense-power-saving-v1'),'on');
 tapLabel('关闭省电');frames.shift()(51);
 tapLabel('继续战斗');frames.shift()(52);
-tapLabel('选关 1/5');frames.shift()(56);
+tapLabel('选关 1/15');frames.shift()(56);
 tapLabel('5  王城守卫');frames.shift()(64);
 tapLabel('切换关卡');
 assert.equal(terrainCanvas.width*terrainCanvas.height,1,'下载下一关素材前释放上一关的离屏位图');
-for(let i=0;i<50&&!texts.includes('选关 5/5');i++){
+for(let i=0;i<50&&!texts.includes('选关 5/15');i++){
  await new Promise(resolve=>setTimeout(resolve,10));
  frames.shift()?.(72+i*8);
 }
-assert.ok(texts.includes('选关 5/5'),'微信触摸可以选取已解锁的第五关');
+assert.ok(texts.includes('选关 5/15'),'微信触摸可以选取已解锁的第五关');
 assert.ok(imagePaths.some(path=>path.endsWith('/royal-keep.png')),'第五关从分包加载专属地图');
 assert.ok(['ballista','flame'].every(type=>imagePaths.some(path=>path.endsWith(`/${type}-tower.png`))),'直接进入第五关会载入两种解锁塔');
 assert.equal(JSON.parse(storage.get(progressKey)).level,4,'第五关就绪后写入微信进度');
-tapLabel('选关 5/5');frames.shift()(480);
+tapLabel('选关 5/15');frames.shift()(480);
 tapLabel('双渡口试守');
 for(let i=0;i<50&&!texts.includes('喷火＋兵营');i++){
  await new Promise(resolve=>setTimeout(resolve,10));
@@ -133,6 +133,7 @@ assert.ok(texts.includes('喷火＋兵营')&&!texts.includes('建造防线')&&!t
 
 // Replay a fresh Stone Pass clear through the packed canvas and WeChat touch APIs.
 storage.set(progressKey,JSON.stringify({version:2,level:2,unlocked:2,cleared:[0,1]}));
+storage.delete('kingdom-defense-progress-backup-v2');
 storage.set(tutorialKey,'done');
 const campaignFrames=[];
 function launchCampaign(script=bundle,device={}){
@@ -191,7 +192,7 @@ function clearStonePass(){
   assert.ok(texts.includes(next),`石门隘口第 ${wave+1} 波结算`);
  }
 }
-await waitForCampaignLabel('选关 3/5');
+await waitForCampaignLabel('选关 3/15');
 clearStonePass();
 assert.ok(texts.includes('试守双渡口'),'石门隘口首胜在体验包内发出邀约');
 campaignTap('试守双渡口');
@@ -200,11 +201,11 @@ campaignTap('喷火＋兵营');campaignTap('开始第1波');
 campaignTap('继续战役');assert.ok(texts.includes('结束试守？'));
 campaignTap('取消');assert.ok(texts.includes('战斗中')&&!texts.includes('结束试守？'),'取消退出后留在试守战斗');
 campaignTap('继续战役');campaignTap('继续战役');
-await waitForCampaignLabel('选关 4/5');
+await waitForCampaignLabel('选关 4/15');
 assert.ok(texts.includes('开始第1波')&&texts.includes('210')&&texts.includes('8 秒'),'确认退出进入正式双渡口首波，获得 210 金币及 8 秒布防');
 assert.equal(JSON.parse(storage.get(progressKey)).level,3,'正式关卡写入微信进度');
-campaignTap('选关 4/5');campaignTap('3  石门隘口');
-await waitForCampaignLabel('选关 3/5');
+campaignTap('选关 4/15');campaignTap('3  石门隘口');
+await waitForCampaignLabel('选关 3/15');
 clearStonePass();
 assert.ok(!texts.includes('试守双渡口'),'石门隘口再次通关不重复邀约');
 
@@ -306,7 +307,7 @@ assert.ok(['0/1','150','预置防线'].every(label=>texts.includes(label)),'一�
 campaignTap('开打末波');
 assert.ok(texts.includes('1/1')&&texts.includes('战斗中'),'回访确实开打唯一一波');
 campaignTap('继续战役');campaignTap('继续战役');
-await waitForCampaignLabel('选关 1/5');
+await waitForCampaignLabel('选关 1/15');
 assert.equal(storage.get(progressKey),campaignSave,'单波回访不覆盖战役进度');
 launchCampaign(bundle,returningDevice);
 await waitForCampaignLabel('改守北桥');
@@ -404,13 +405,13 @@ assert.equal(JSON.parse(storage.get(draftKey)).coins,60,'重置后新布防可�
 campaignTap('开打末波');
 assert.equal(JSON.parse(storage.get(draftKey)),null,'开打后不再恢复上次布防草稿');
 campaignTap('继续战役');campaignTap('继续战役');
-await waitForCampaignLabel('选关 1/5');
+await waitForCampaignLabel('选关 1/15');
 storage.set(armorClearsKey,'["north","south"]');
 storage.set('kingdom-defense-ford-armor-result-v1','{"north":0,"south":0,"bridge":"south"}');
 launchCampaign(bundle,returningDevice);
 await waitForCampaignLabel('两种布防均零漏');
 campaignTap('继续战役');
-assert.ok(texts.includes('选关 1/5')&&!texts.includes('建造防线'),'已有引导记录的玩家继续原战役，不重复弹教程');
+assert.ok(texts.includes('选关 1/15')&&!texts.includes('建造防线'),'已有引导记录的玩家继续原战役，不重复弹教程');
 storage.set(challengeResultKey,'{"north":999,"south":0}');
 launchCampaign(bundle,returningDevice);
 await waitForCampaignLabel('挑战末波');
