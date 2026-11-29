@@ -17,6 +17,8 @@ const ten=registry.kingdomLevelEnemyAssetNames(config,config.levels[9]);
 const one=registry.kingdomLevelEnemyAssetNames(config,config.levels[0]);
 for(const asset of bossAssets){assert.ok(ten.includes(asset),`${asset} 随首领关加载`);assert.ok(!shared.includes(asset),`${asset} 不强制共享`);assert.ok(!one.includes(asset),`${asset} 不属于首关`);}
 assert.ok(one.includes('animation/goblin-walk-1'));
+const variantConfig=structuredClone(config);variantConfig.fordTrial.armoredRaid.spawns=[{enemy:'siege_boss'}];
+for(const asset of bossAssets)assert.ok(registry.kingdomTrialEnemyAssetNames(variantConfig).includes(asset),`${asset} 在试守开局为重甲侧袭预加载`);
 const variants={waves:[['goblin'],{groups:[{enemy:'raider'}]},{spawns:[{enemy:'siege_boss'}]}]};
 const assets=registry.kingdomLevelEnemyAssetNames(config,variants);
 for(const name of ['animation/goblin-walk-1','animation/raider-walk-1',...bossAssets])assert.ok(assets.includes(name),`${name} 覆盖全部波次格式`);

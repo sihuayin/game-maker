@@ -26,6 +26,13 @@ function kingdomLevelEnemyAssetNames(config,level){
  }))];
 }
 
+function kingdomTrialEnemyAssetNames(config){
+ const trial=config.fordTrial;
+ if(!trial)return [];
+ return [...new Set([...kingdomLevelEnemyAssetNames(config,trial),
+  ...kingdomLevelEnemyAssetNames(config,{waves:[{spawns:trial.armoredRaid?.spawns??[]}]})])];
+}
+
 function kingdomTowerAssetNames(tower){
  return [tower.asset,...Object.values(tower.directions).flatMap(direction=>direction.frames)];
 }

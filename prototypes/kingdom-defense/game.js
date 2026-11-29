@@ -965,7 +965,7 @@ function openKingdomLevel(index,options={}){
  const {tutorial=false,back=null,campaignReturn=null,trialIntro=false,
   trialBridge=trialIntro?'south':undefined,trialVersion='base',repair,draft}=options;
  const level=kingdomLevelConfig(index,trialBridge,trialVersion);
- const names=new Set([...kingdomSharedAssetNames(content),...kingdomSceneAssetNames(level),...kingdomLevelEnemyAssetNames(content,level),...kingdomSpecialistAssets(content,index)]);
+ const names=new Set([...kingdomSharedAssetNames(content),...kingdomSceneAssetNames(level),...kingdomLevelEnemyAssetNames(content,level),...kingdomSpecialistAssets(content,index),...(index===FORD_TRIAL?kingdomTrialEnemyAssetNames(content):[])]);
  const enter=()=>{
   if(generation!==levelLoadGeneration)return;
   reset(index,trialBridge,trialVersion,campaignReturn,trialIntro);
