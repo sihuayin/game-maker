@@ -26,5 +26,20 @@ export function placeFoundations(design){
   if(!candidates.length)throw new Error(`第 ${design.level} 关地基 ${index+1} 无法找到合适位置`);
   proposed.push(candidates[0].point);
  }
+ // Improve the south approach after the first bend; preserve six other anchors.
+ if(level.paths?.south?.length>=3&&proposed.length>=3){
+  const south=level.paths.south, a=south[1], b=south[2];
+  const target=[(a[0]+b[0])/2,(a[1]+b[1])/2], slot=2;
+  const alternatives=[];
+  for(let x=40;x<=920;x+=10)for(let y=80;y<=510;y+=10){
+   const p=[x,y],rect={left:x-28,right:x+28,top:y-68,bottom:y+13};
+   if(paths.some(path=>roadClearance(rect,path)<33)||Math.min(...paths.map(path=>closest(p,path)))>145)continue;
+   if(proposed.some((other,i)=>i!==slot&&Math.abs(other[0]-x)<100&&Math.abs(other[1]-y)<100))continue;
+   if(dist(p,[level.goalContact.x,level.goalContact.y])<130)continue;
+   alternatives.push({p,d:dist(p,target)});
+  }
+  alternatives.sort((a,b)=>a.d-b.d||a.p[1]-b.p[1]||a.p[0]-b.p[0]);
+  if(alternatives.length&&alternatives[0].d<dist(proposed[slot],target))proposed[slot]=alternatives[0].p;
+ }
  return proposed;
 }
