@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const root=new URL('../../homestead/',import.meta.url),engine=vm.createContext({});
+for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL(file,root),'utf8'),engine);
+const content=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+const level=content.levels[5];
+assert.ok(level.waves[0].spawns.every(spawn=>spawn.enemy!=='banner'),'先展示普通敌人');
+assert.equal(level.waves[1].spawns.filter(spawn=>spawn.enemy==='banner').length,1,'第二波引入旗手');
+assert.ok(level.waves.every(wave=>wave.spawns.every(spawn=>spawn.enemy!=='engineer')),'工兵不提前出现');
+function play(plan,reduction){
+ const game=engine.createDefenseState(5,{...level,cells:[],obstacles:[],waves:level.waves.length},level);
+ const enemies=structuredClone(content.enemies);enemies.banner.bannerProtection.reduction=reduction;
+ const rules={tileSize:60,towers:content.towers,enemies};
+ for(const [slot,type] of plan)assert.ok(engine.buildTower(game,slot,type,content.towers).ok,'初始金币可负担布防');
+ const waves=[];
+ for(let index=0;index<level.waves.length&&!game.done;index++){
+  assert.ok(engine.beginDefenseWave(game));let overlapSteps=0;
+  for(let tick=0;tick<12000&&game.phase==='wave'&&!game.done;tick++){
+   engine.advanceDefenseGame(game,.05,rules);
+   const snapshot=engine.defenseProtectionSnapshot(game,game.enemies,enemy=>engine.positionAlongPath(game.l.path,enemy.d));
+   if([...snapshot.values()].some(value=>value>0))overlapSteps++;
+  }
+  assert.notEqual(game.phase,'wave','波次应结束');waves.push({lives:game.lives,coins:game.coins,overlapSteps});
+ }
+ return {won:game.done&&game.lives>0,lives:game.lives,waves};
+}
+for(const [name,plan] of [['火炮与箭塔',[[2,'cannon'],[4,'archer']]],['法师塔与火炮',[[1,'mage'],[2,'cannon']]]]){
+ const shield=play(plan,.3),baseline=play(plan,0);
+ assert.ok(shield.won&&baseline.won,`${name} 有无保护均可通关`);
+ assert.ok(shield.lives<baseline.lives,`${name} 中旗手保护应增加漏怪`);
+ assert.ok(shield.waves.some(wave=>wave.overlapSteps>0),'旗手与同伴在保护范围内');
+ console.log(`${name}：旗手保护 ${JSON.stringify(shield.waves)}；保护关闭 ${JSON.stringify(baseline.waves)}`);
+}
