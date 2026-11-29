@@ -959,6 +959,17 @@ function fordArmorRaidOffer(defaultBridge,lastResult=null){
  return {...raid,bridge,clears:clears.length,repair:fordSavedRepair(lastResult,bridge)};
 }
 
+function kingdomLevelLesson(level,barricade){
+ const lessons={
+  'campaign-6':['旗手初现','旗手保护附近同伴 · 集中火力消灭旗手'],
+  'campaign-7':['标记协同','标记塔不直接攻击 · 配合其他塔造成更多伤害'],
+  'campaign-8':['守住路障',`路障阻挡敌人 · 波间可花 ${barricade?.repairCost??40} 金币修复`],
+  'campaign-9':['工兵逼近','工兵破坏路障更快 · 兵营士兵可拦截']
+ };
+ const lesson=lessons[level.id];
+ return lesson?{type:'lesson',title:lesson[0],message:lesson[1]}:null;
+}
+
 function openKingdomLevel(index,options={}){
  const generation=++levelLoadGeneration;
  levelLoadNeedsResume=!!document.hidden;
@@ -1001,6 +1012,7 @@ function openKingdomLevel(index,options={}){
      nextRaidRoute:fordFinalRaidRoute(kingdomLevelConfig(FORD_TRIAL,challengeBridge,'flank'))
     }:{})};
   }else if(tutorial&&!stage)overlay={type:'tutorial',step:0};
+  else if(index!==FORD_TRIAL)overlay=kingdomLevelLesson(level,game.barricade);
  };
  const missing=[...names].filter(name=>!images[name]);
  if(!missing.length){enter();return;}
@@ -2810,7 +2822,7 @@ function performHud(id){
   return;
  }
  if(id==='welcome-campaign'&&overlay?.type==='welcome'){
-  overlay=overlay.resumeCampaign?null:{type:'tutorial',step:0};last=0;return;
+  overlay=overlay.resumeCampaign?kingdomLevelLesson(game.levelConfig,game.barricade):{type:'tutorial',step:0};last=0;return;
  }
  if((id==='welcome-challenge'||id==='welcome-challenge-swap')&&overlay?.type==='welcome'&&overlay.challengeBridge){
   const swapping=id==='welcome-challenge-swap';
@@ -2822,6 +2834,7 @@ function performHud(id){
   openKingdomLevel(FORD_TRIAL,{trialIntro:true,campaignReturn:game.i,back:overlay});return;
  }
  if(id==='tutorial-skip'){finishTutorial();return;}
+ if(id==='lesson-close'&&overlay?.type==='lesson'){overlay=null;last=0;invalidateKingdomView();return;}
  if(id==='tutorial-next'&&overlay?.type==='tutorial'){if(overlay.step<3)overlay.step++;else finishTutorial();return;}
  if(id==='confirm-cancel'&&overlay?.type==='confirm'){overlay=null;last=0;return;}
  if(id==='confirm-accept'&&overlay?.type==='confirm'){

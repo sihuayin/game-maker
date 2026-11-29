@@ -2029,5 +2029,19 @@ const campaign=JSON.parse(await readFile(new URL('../config/game.json',import.me
 vm.runInContext("content=fixture;campaignProgress={version:3,level:4,unlocked:5,cleared:[0,1,2,3,4],bestLives:{}};overlay=null;progressWriteError=null;reset(4)",world);
 button('levels');tutorialButton('levels-next');assert.ok(vm.runInContext("layout().overlayButtons.some(b=>b.id==='campaign:5'&&!b.locked)",world));
 tutorialButton('campaign:5');if(vm.runInContext("overlay?.type==='confirm'",world))tutorialButton('confirm-accept');await settleAssets();assert.equal(vm.runInContext('game.i',world),5,'已通关第五关可进入第六关');
+// Mechanic introductions are visible before play and may be dismissed without spending.
+for(const [index,title,phrase] of [[5,'旗手初现','保护附近同伴'],[6,'标记协同','标记塔不直接攻击'],[7,'守住路障','40 金币修复'],[8,'工兵逼近','工兵破坏路障更快']]){
+ await vm.runInContext(`openKingdomLevel(${index})`,world);drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes(title)&&drawn.some(text=>text.includes(phrase)),`第 ${index+1} 关展示机制说明`);
+ assert.equal(vm.runInContext('kingdomLiveBattle()',world),false,'说明期间战斗暂停');
+ const coins=vm.runInContext('game.coins',world);tutorialButton('lesson-close');
+ assert.equal(vm.runInContext('overlay',world),null);assert.equal(vm.runInContext('game.coins',world),coins,'关闭说明不花费金币');
+ if(index===7){
+  assert.equal(vm.runInContext('game.barricade.hp',world),0,'首次展示损坏路障');
+  button('barricade-repair');drawn.length=0;vm.runInContext('draw()',world);assert.ok(drawn.includes('确认修复'));
+  tutorialButton('confirm-cancel');assert.equal(vm.runInContext('game.coins',world),coins,'取消修复不花费金币');
+ }
+}
+await vm.runInContext('openKingdomLevel(5)',world);vm.runInContext("overlay={type:'welcome',resumeCampaign:true}",world);tutorialButton('welcome-campaign');assert.equal(vm.runInContext('overlay.type',world),'lesson','恢复战役后仍展示新机制');tutorialButton('lesson-close');
 vm.runInContext("campaignProgress.unlocked=14;openKingdomLevel(14)",world);await settleAssets();button('levels');
 assert.ok(vm.runInContext("layout().overlayButtons.some(b=>b.id==='campaign:14'&&!b.locked)",world),'终关出现在第三页');

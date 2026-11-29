@@ -319,7 +319,7 @@ function kingdomHudLayout(width,height,view){
   const replay=type==='ford-replay'?view.overlay.video:null;
   const ids=replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
    :type==='error'?(view.overlay.recover?['load-recover','load-retry']:view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
-   :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']
+   :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']:type==='lesson'?['lesson-close']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels'])
    :type==='pause'?(isFordPreparation(view.state)?['ford-reset','power-mode','resume']
@@ -879,6 +879,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     case 'pause': title='已暂停';message=`${view.autoStart?'自动开波':'手动开波'} · ${view.powerSaving?'省电 30 帧':'标准画面'}`;break;
     case 'error': title='加载失败';message=detail.message;break;
     case 'confirm': title=detail.title;message=detail.message;break;
+    case 'lesson': title=detail.title;message=detail.message;break;
     case 'tutorial': {
      const step=detail.step??0;
      [title,message]=steps[step];progress=`${step+1} / ${steps.length}`;
@@ -950,8 +951,8 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    const confirmation=detail.action?.type;
    const actions={'replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
-    'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置'})[confirmation]??'切换关卡',
-    'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步',
+    'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复'})[confirmation]??'切换关卡',
+    'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':'开始布防',
     'ford-reset':'重置布防',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
     'power-mode':view.powerSaving?'关闭省电':'开启省电',
