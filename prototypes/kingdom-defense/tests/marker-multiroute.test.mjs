@@ -19,3 +19,13 @@ newer.d=120;assert.equal(fire(),older,'完成比例相同选择先生成的敌�
 game.focus=newer;assert.equal(fire(),older,'标记塔忽略手动聚焦');
 older.remove=true;assert.equal(fire(),newer,'已移除敌人不能再被标记');
 console.log('标记塔双路按完成比例选敌，同分先生成且忽略手动聚焦');
+const real=engine.createDefenseState(14,{...level,cells:[],obstacles:[],waves:1},level);
+real.l.slots[0]=[40,0];
+assert.ok(engine.buildTower(real,0,'marker',content.towers).ok);
+const inRange=engine.spawnDefenseEnemy(real,content.enemies.goblin,'north');inRange.d=60;
+const outOfRange=engine.spawnDefenseEnemy(real,content.enemies.raider,'south');outOfRange.d=199;
+const removed=engine.spawnDefenseEnemy(real,content.enemies.brute,'north');removed.d=90;removed.remove=true;
+const events=[];
+engine.advanceDefenseGame(real,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},event=>{if(event.kind==='marked')events.push(event.marked);});
+assert.equal(events.length,1);assert.equal(events[0],inRange,'真实战斗排除已移除和射程外敌人');
+assert.ok(inRange.markTime>0&&!outOfRange.markTime&&!removed.markTime,'只有合格目标被标记');
