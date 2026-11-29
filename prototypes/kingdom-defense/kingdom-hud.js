@@ -235,15 +235,16 @@ function kingdomHudLayout(width,height,view){
    if(page+1<pageCount)overlayButtons.push({id:'levels-next',x:centerX+80,y:y+h-(short?52:63),w:48,h:44});
   }
  }else if(view.overlay?.type==='scout'){
+  const compactBoss=!!view.overlay.bossNotice&&landscape&&bottom-(margin+(safe.top??0))<306;
   const summaryHeight=(view.overlay.lastWave||view.overlay.armor?19:0)+(view.overlay.bossNotice?38:0);
   const columns=landscape?Math.max(1,view.overlay.routes.length):1;
   const rows=Math.ceil(view.overlay.routes.length/columns);
-  const cardHeight=view.overlay.bossNotice?112:80,cardGap=cardHeight+7;
-  const w=Math.min(columns>1?564:350,span),h=130+cardGap*rows+summaryHeight,x=centerX-w/2,y=centerY-h/2;
+  const cardHeight=compactBoss?78:view.overlay.bossNotice?112:80,cardGap=cardHeight+7;
+  const w=Math.min(columns>1?564:350,span),h=compactBoss?220:130+cardGap*rows+summaryHeight,x=centerX-w/2,y=centerY-h/2;
   const cardWidth=(w-48-(columns-1)*10)/columns;
-  scoutPanel={x,y,w,h};
-  overlayButtons=view.overlay.routes.map((route,i)=>({id:`scout-route:${route.id}`,x:x+24+i%columns*(cardWidth+10),y:y+57+summaryHeight+Math.floor(i/columns)*cardGap,w:cardWidth,h:cardHeight}));
-  overlayButtons.push({id:'scout-back',x:centerX-72,y:y+h-63,w:144,h:44});
+  scoutPanel={x,y,w,h,compactBoss};
+  overlayButtons=view.overlay.routes.map((route,i)=>({id:`scout-route:${route.id}`,x:x+24+i%columns*(cardWidth+10),y:y+(compactBoss?77:57+summaryHeight)+Math.floor(i/columns)*cardGap,w:cardWidth,h:cardHeight}));
+  overlayButtons.push({id:'scout-back',x:centerX-72,y:y+h-(compactBoss?50:63),w:144,h:44});
  }else if(view.overlay?.type==='ford-opening'){
   const w=Math.min(414,span),h=202,x=centerX-w/2,y=centerY-h/2;
   dialog={x,y,w,h};
@@ -521,29 +522,30 @@ function drawKingdomTacticalMap(ctx,images,map,navigation,quietPanels=false){
 }
 
 function drawKingdomScout(ctx,images,layout,scout,pressed){
- const {x,y,w,h}=layout.scoutPanel,text=drawKingdomText;
+ const {x,y,w,h,compactBoss}=layout.scoutPanel,text=drawKingdomText;
  drawKingdomDialog(ctx,images,{x,y,w,h});
- drawKingdomHeading(ctx,`第${scout.wave}波敌情`,x+w/2,y+35,w-48);
- if(scout.lastWave)text(ctx,`上一波 · ${scout.lastWave}`,scout.armor?x+24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.armor?'left':'center',scout.armor?w*.52-24:w-48);
- if(scout.armor)text(ctx,`重甲抗箭 ${scout.armor}%`,scout.lastWave?x+w-24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.lastWave?'right':'center',scout.lastWave?w*.45-24:w-48);
+ drawKingdomHeading(ctx,`第${scout.wave}波敌情`,x+w/2,y+(compactBoss?20:35),w-48);
+ if(!compactBoss&&scout.lastWave)text(ctx,`上一波 · ${scout.lastWave}`,scout.armor?x+24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.armor?'left':'center',scout.armor?w*.52-24:w-48);
+ if(!compactBoss&&scout.armor)text(ctx,`重甲抗箭 ${scout.armor}%`,scout.lastWave?x+w-24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.lastWave?'right':'center',scout.lastWave?w*.45-24:w-48);
  if(scout.bossNotice){
-  const top=y+58+(scout.lastWave||scout.armor?19:0);
+  const top=y+(compactBoss?42:58+(scout.lastWave||scout.armor?19:0));
   text(ctx,scout.bossNotice.title,x+w/2,top,14,KINGDOM_UI.ink,'center',w-48);
   if(scout.bossNotice.detail)text(ctx,scout.bossNotice.detail,x+w/2,top+18,13,KINGDOM_UI.ink,'center',w-48);
  }
  for(const [i,route] of scout.routes.entries()){
   const card=layout.overlayButtons[i],info=KINGDOM_ROUTES[route.id]??KINGDOM_ROUTES.main;
   drawKingdomBattlePanel(ctx,card.x,card.y,card.w,card.h,false,!!route.leaks,pressed===card.id);
-  text(ctx,info.label,card.x+12,card.y+15,14,info.color,'left');
-  text(ctx,route.leaks?`上波漏${route.leaks} · 去补防 ›`:'查看入口 ›',card.x+card.w-12,card.y+15,12,route.leaks?KINGDOM_UI.gold:KINGDOM_UI.cream,'right');
+  text(ctx,info.label,card.x+12,card.y+(compactBoss?11:15),14,info.color,'left');
+  text(ctx,route.leaks?`上波漏${route.leaks} · 去补防 ›`:'查看入口 ›',card.x+card.w-12,card.y+(compactBoss?11:15),12,route.leaks?KINGDOM_UI.gold:KINGDOM_UI.cream,'right');
   const columns=scout.bossNotice?Math.min(2,route.units.length):route.units.length;
   const column=(card.w-20)/columns;
   for(const [index,unit] of route.units.entries()){
    const center=card.x+10+(index%columns+.5)*column,row=Math.floor(index/columns);
    const portrait=images[`portrait-${unit.sprite}`];
    if(scout.bossNotice){
-    if(portrait)ctx.drawImage(portrait,center-column/2+2,card.y+25+row*38,30,28);
-    text(ctx,`${unit.name} ×${unit.count}`,center+12,card.y+39+row*38,12,KINGDOM_UI.cream,'center',column-36);
+    const size=compactBoss?22:30,rowHeight=compactBoss?25:38,unitTop=compactBoss?23:25;
+    if(portrait)ctx.drawImage(portrait,center-column/2+2,card.y+unitTop+row*rowHeight,size,size-2);
+    text(ctx,`${unit.name} ×${unit.count}`,center+size/2-3,card.y+unitTop+size/2+row*rowHeight,12,KINGDOM_UI.cream,'center',column-size-6);
    }else{
     if(portrait)ctx.drawImage(portrait,center-24,card.y+22,36,32);
     text(ctx,`×${unit.count}`,center+17,card.y+42,14,KINGDOM_UI.gold);

@@ -514,9 +514,9 @@ for(const [width,height] of [[320,568],[480,270],[568,320],[844,390]])for(const 
 const bossScout={type:'scout',wave:5,bossNotice:{title:'王城统帅 · 北路',detail:'另一条路也有敌军'},armor:25,routes:[
  {id:'north',units:[{name:'工兵',sprite:'raider',count:1},{name:'王城统帅',sprite:'brute',count:1}]},
  {id:'south',units:[{name:'重甲兽人',sprite:'brute',count:1},{name:'旗手',sprite:'raider',count:1},{name:'掠夺者',sprite:'raider',count:1}]}]};
-for(const [width,height] of [[320,568],[390,844],[844,390],[667,320]]){
- const layout=world.drawKingdomHud(ctx,width,height,{state:{wave:4,l:{waves:5},levelConfig:{name:'王城外壁'},phase:'build'},navigation:{paths:[],castle:{x:0,y:0},camera:{left:0,top:0,right:0,bottom:0},enemies:[]},overlay:bossScout},images);
+for(const [width,height,left,right,bottom,top] of [[320,568,0,0,0,0],[390,844,0,0,0,0],[844,390,47,47,21,0],[667,320,0,0,0,0],[480,270,24,0,18,0],[740,320,42,0,25,22]]){
+ const layout=world.drawKingdomHud(ctx,width,height,{state:{wave:4,l:{waves:5},levelConfig:{name:'王城外壁'},phase:'build'},insets:{left,right,bottom,top},navigation:{paths:[],castle:{x:0,y:0},camera:{left:0,top:0,right:0,bottom:0},enemies:[]},overlay:bossScout},images);
  for(const rect of layout.overlayButtons)assert.ok(rect.h>=44&&rect.x>=0&&rect.x+rect.w<=width&&rect.y>=0&&rect.y+rect.h<=height,'首领敌情和返回按钮不超出屏幕');
- assert.ok(layout.scoutPanel.y>=0&&layout.scoutPanel.y+layout.scoutPanel.h<=height,'首领敌情面板完整显示');
+ assert.ok(layout.scoutPanel.y>=top&&layout.scoutPanel.y+layout.scoutPanel.h<=height-bottom,'首领敌情面板完整显示');
 }
 for(const label of ['王城统帅 · 北路','另一条路也有敌军','工兵 ×1','王城统帅 ×1','旗手 ×1'])assert.ok(labels.includes(label),`${label} 在敌情中可见`);
