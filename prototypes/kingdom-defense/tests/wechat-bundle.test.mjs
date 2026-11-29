@@ -9,11 +9,15 @@ const content=JSON.parse(await readFile(new URL('../config/game.json',import.met
 const assetRegistry=vm.createContext({});
 vm.runInContext(await readFile(new URL('../kingdom-assets.js',import.meta.url),'utf8'),assetRegistry);
 vm.runInContext(await readFile(new URL('../kingdom-hud.js',import.meta.url),'utf8'),assetRegistry);
-const used=new Set([...assetRegistry.kingdomSharedAssetNames(content),...content.levels.flatMap(assetRegistry.kingdomSceneAssetNames),...assetRegistry.kingdomSpecialistAssets(content,4)].map(name=>`${name}.png`));
+const used=new Set([...assetRegistry.kingdomSharedAssetNames(content),...content.levels.flatMap(assetRegistry.kingdomSceneAssetNames),...content.levels.flatMap((level,index)=>assetRegistry.kingdomSpecialistAssets(content,index))].map(name=>`${name}.png`));
 const excluded=new Set(project.packOptions.ignore.filter(item=>item.type==='file').map(item=>item.value));
-for(const file of await readdir(new URL('resources/assets/',output),{recursive:true})){
- if(file.endsWith('.png'))assert.equal(excluded.has(`resources/assets/${file}`),!used.has(file),`${file} 的打包状态和资源清单一致`);
+const seen=new Set();
+for(const pack of manifest.subpackages)for(const file of await readdir(new URL(`${pack.root}assets/`,output),{recursive:true})){
+ if(!file.endsWith('.png')||excluded.has(`${pack.root}assets/${file}`))continue;
+ assert.ok(used.has(file),`${file} 是运行素材`);
+ assert.ok(!seen.has(file),`${file} 只打包一次`);seen.add(file);
 }
+assert.equal(seen.size,used.size,'全部运行素材均打包');
 const handlers={},texts=[],labels=[],frames=[],imagePaths=[];
 let terrainCopies=0,terrainBuilds=0,canvasCreations=0;
 const terrainCtx=new Proxy({setTransform:()=>{terrainBuilds++;},createPattern:()=>({})},{get:(target,key)=>target[key]??(()=>{})});
@@ -45,7 +49,7 @@ await new Promise(resolve=>setTimeout(resolve,20));
 assert.ok(texts.includes('资源加载失败，点击屏幕重试'),'分包失败时在游戏内提示重试');
 tap(422,195);
 await new Promise(resolve=>setTimeout(resolve,500));
-assert.equal(loadCalls,2,'点击后重新加载战场素材分包');
+assert.equal(loadCalls,3,'重试共享分包后按需加载第一章');
 assert.ok(frames.length,'游戏请求动画帧');frames.shift()(16);
 assert.ok(['重甲留北桥','轻兵引南桥','已有防线 · 3 波','引敌换路线','战役 · 绿谷边境','先学建塔','首关 4 波'].every(label=>texts.includes(label)),'微信首屏直接展示分流玩法并区分短局和战役');
 assert.ok(!['开始第1波','8 秒','选关 1/15'].some(label=>texts.includes(label)),'微信首屏隐藏背景战场控件');

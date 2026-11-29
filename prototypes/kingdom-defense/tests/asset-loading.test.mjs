@@ -154,6 +154,22 @@ world.fetch=()=>new Promise(resolve=>{if(!completeOld)completeOld=resolve;else c
 const oldStart=run('startKingdomGame()'),newStart=run('startKingdomGame()');
 completeNew({ok:true,json:async()=>config});await newStart;
 completeOld({ok:false});await oldStart;assert.notEqual(run('overlay?.type'),'error','旧配置失败不能覆盖最新启动');world.fetch=priorFetch;
+// Package acquisition failure follows the same retry and return path as a missing image.
+await run('openKingdomLevel(4)');
+let rejectPackage=true,resolvePackage;
+world.window.kingdomLoadAssetPackage=name=>name==='ground-valley'&&rejectPackage?Promise.reject(new Error('章节下载失败')):Promise.resolve();
+await run('openKingdomLevel(5)');
+assert.equal(run('overlay.type'),'error');assert.equal(run('game.i'),4,'章节失败保留原关');
+assert.equal(JSON.parse(storage.get('kingdom-defense-progress-v1')).level,4,'失败不写入目标关');
+tap('load-cancel');assert.equal(run('game.i'),4);
+await run('openKingdomLevel(10)');assert.equal(run('overlay.type'),'error','第三章失败可返回');
+rejectPackage=false;tap('load-retry');await settle();assert.equal(run('game.i'),10,'重试成功后进入第三章');
+await run('openKingdomLevel(4)');
+world.window.kingdomLoadAssetPackage=name=>name==='ground-valley'?new Promise(resolve=>{resolvePackage=resolve;}):Promise.resolve();
+const oldChapter=run('openKingdomLevel(5)');await settle();assert.ok(resolvePackage);
+await run('openKingdomLevel(4)');resolvePackage();await oldChapter;await settle();
+assert.equal(run('game.i'),4,'迟到的章节下载不能覆盖较新的关卡');
+delete world.window.kingdomLoadAssetPackage;
 const beforeTrial=storage.get('kingdom-defense-progress-v1');
 world.window.location={search:'?trial=fords'};
 await run('startKingdomGame()');

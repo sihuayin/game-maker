@@ -898,22 +898,22 @@ function pumpKingdomImageLoads(){
 function loadImage(name){
  if(images[name])return Promise.resolve();
  if(!imageLoads.has(name)){
-  const loading=new Promise((resolve,reject)=>{
+  const queueImage=()=>new Promise((resolve,reject)=>{
    imageLoadQueue.push(()=>{
     if(!kingdomKeepsImage(name)){resolve();return;}
     try{
      const image=new Image();
      image.onload=()=>{if(kingdomKeepsImage(name))images[name]=image;resolve();};
      image.onerror=()=>reject(new Error(`缺少素材：${name}`));
-     const root=typeof __KINGDOM_ASSET_ROOT__==='string'?__KINGDOM_ASSET_ROOT__:'assets/';
-     image.src=`${root}${name}.png`;
+     image.src=window.kingdomAssetPath?.(name)??`assets/${name}.png`;
     }catch(error){reject(error);}
    });
-  }).finally(()=>{
-   imageLoads.delete(name);activeImageLoads--;pumpKingdomImageLoads();
+   pumpKingdomImageLoads();
+  }).finally(()=>{activeImageLoads--;pumpKingdomImageLoads();});
+  const loading=(window.kingdomLoadAssetPackage?Promise.resolve().then(()=>window.kingdomLoadAssetPackage(name)).then(queueImage):queueImage()).finally(()=>{
+   imageLoads.delete(name);
   });
   imageLoads.set(name,loading);
-  pumpKingdomImageLoads();
  }
  return imageLoads.get(name);
 }
