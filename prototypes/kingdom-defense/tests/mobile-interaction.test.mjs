@@ -2056,3 +2056,11 @@ for(const [index,boss,route,warning] of [[9,'攻城督军','主路','督军与�
  assert.ok(vm.runInContext('game.countdown',world)>=8,'关闭后保留调整时间');
  tutorialButton('scout-back');assert.equal(vm.runInContext('overlay',world),null);
 }
+for(const [index,id,route,label,hintText] of [[9,'siege_boss',null,'攻城督军 · 重伤','攻城督军已受重伤'],[14,'final_boss','north','王城统帅 · 加速','王城统帅加速推进']]){
+ await vm.runInContext(`openKingdomLevel(${index})`,world);
+ world.bossFixture={id,route};
+ vm.runInContext("(()=>{game.phase='wave';game.enemies=[];const unit=spawnDefenseEnemy(game,content.enemies[bossFixture.id],bossFixture.route??undefined);unit.hp=unit.max*.49;advanceDefenseEnemies(game,.01,60,reportEvent)})()",world);
+ assert.equal(vm.runInContext('hint',world),hintText,'半血提示与首领行为一致');
+ drawn.length=0;vm.runInContext('drawKingdomCombatants(50)',world);
+ assert.ok(drawn.includes(label),'首领半血状态在单位身边持续可见');
+}

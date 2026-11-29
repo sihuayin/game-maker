@@ -412,7 +412,7 @@ function reportEvent(event){
   sound('hit');
  }
  else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){if(game.barricade)game.barricade.hurt=.3;event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');hint=event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';}
- else if(event.kind==='boss-phase')hint='首领加速推进';
+ else if(event.kind==='boss-phase')hint=event.enemy.a.bossSpeedMultiplier?`${event.enemy.a.name}加速推进`:`${event.enemy.a.name}已受重伤`;
  else if(event.kind==='hit'&&event.target.a){event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hit'){event.soldier.attackTime=kingdomPoseDuration('soldier','attack');event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hurt'){event.soldier.hurtTime=kingdomPoseDuration('soldier','hit');event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');}
@@ -1397,6 +1397,7 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
   const scale=camera.scale;
   if(protectedUnits?.get(unit)>0){ctx.beginPath();ctx.ellipse(x,y+5,size*.47,8/scale,0,0,Math.PI*2);ctx.strokeStyle='#f6ca54';ctx.lineWidth=3/scale;ctx.stroke();}
   if(unit.markTime>0){ctx.beginPath();ctx.ellipse(x,y+5,size*.57,11/scale,0,0,Math.PI*2);ctx.strokeStyle='#b36eff';ctx.lineWidth=3/scale;ctx.stroke();}
+  if(unit.a.boss&&unit.bossEnraged){ctx.beginPath();ctx.ellipse(x,y+5,size*.65,14/scale,0,0,Math.PI*2);ctx.strokeStyle='#ff725c';ctx.lineWidth=3/scale;ctx.stroke();}
  }
  for(const {x,y,frame,size,unit} of byDepth)drawKingdomUnit(frame,x,y,unit.facing,size);
  for(const {x,y,unit} of enemies){
@@ -1423,7 +1424,7 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
   const nearby=bars.filter(bar=>Math.abs(bar.x-x)<bar.width/2+size*.65&&bar.y<y);
   const top=Math.min(y-size*.85,...nearby.map(bar=>bar.y-5/camera.scale));
   if(unit.a.barricadeDamage)drawKingdomText(ctx,'工',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffbb76');
-  if(unit.a.boss)drawKingdomText(ctx,unit.a.name,x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ff9080');
+  if(unit.a.boss)drawKingdomText(ctx,`${unit.a.name}${unit.bossEnraged?(unit.a.bossSpeedMultiplier?' · 加速':' · 重伤'):''}`,x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ff9080');
   if(unit.a.bannerProtection)drawKingdomText(ctx,'旗',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffe08a');
   if(unit.markTime>0)drawKingdomText(ctx,'标',x+size*.3,top-4/camera.scale,Math.max(12,11/camera.scale),'#e1bdff');
  }

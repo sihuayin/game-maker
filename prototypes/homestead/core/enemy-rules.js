@@ -87,12 +87,12 @@ function advanceDefenseEnemies(state, dt, tileSize, emit = () => {}) {
     const before = enemy.d;
     enemy.previous = positionAlongPath(path, before);
     enemy.previousDistance = before;
-    if (!enemy.bossEnraged && enemy.a.bossSpeedMultiplier && enemy.hp > 0 && enemy.hp < enemy.max / 2) {
+    if (!enemy.bossEnraged && (enemy.a.boss || enemy.a.bossSpeedMultiplier) && enemy.hp > 0 && enemy.hp < enemy.max / 2) {
       enemy.bossEnraged = true;
       emit({ kind: 'boss-phase', enemy });
     }
     const factor = Math.min(enemy.slow > 0 ? (enemy.slowFactor ?? 1) : 1, enemy.nearbySlow > 0 ? enemy.nearbySlowFactor : 1) *
-      (enemy.bossEnraged ? enemy.a.bossSpeedMultiplier : 1);
+      (enemy.bossEnraged ? (enemy.a.bossSpeedMultiplier ?? 1) : 1);
     enemy.walkTime = (enemy.walkTime || 0) + dt * factor;
     if (!enemy.blockedBy) {
       const travel = enemy.a.speed * dt * factor, barricade = state.barricade;
