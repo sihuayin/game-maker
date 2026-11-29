@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
 const config=JSON.parse(await readFile(new URL('config/game.json',root),'utf8'));
 const page=await readFile(new URL('index.html',root),'utf8');
-const events={},requests=[],errors=[];
+const events={},documentEvents={},requests=[],errors=[];
 const ctx=new Proxy({createPattern:()=>({})},{get:(target,key)=>target[key]??(()=>{})});
 const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:360,height:640}),addEventListener:(name,fn)=>{events[name]=fn;}};
 const storage=new Map();
@@ -23,7 +23,7 @@ class ImageStub {
  }
 }
 const world=vm.createContext({
- document:{getElementById:()=>canvas,addEventListener(){}},window:{addEventListener(){},devicePixelRatio:1},
+ document:{getElementById:()=>canvas,addEventListener(name,fn){documentEvents[name]=fn;}},window:{addEventListener(){},devicePixelRatio:1},
  console:{error:error=>errors.push(error.message)},localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
  fetch:async()=>({ok:fetchWorks,json:async()=>config}),Image:ImageStub,requestAnimationFrame(){}
 });
@@ -132,6 +132,28 @@ run("performHud('start');game.loot.killsUntilDrop=1;rollKingdomLoot(220,150)");
 await run('openKingdomLevel(1)');
 hold.image.onload();hold=null;await settle();
 assert.ok(run("!images['ballista-tower']&&!game.loot.held"),'已离开的关卡的延迟回调不会重新持有图片');
+// A late level load must never replace a newer transition, even if it succeeds or fails.
+await run('openKingdomLevel(0)');hold={asset:'assets/ground-highlands.png'};
+const staleSuccess=run('openKingdomLevel(1)');await settle();assert.ok(hold.image);
+await run('openKingdomLevel(0)');hold.image.onload();hold=null;await staleSuccess;await settle();
+assert.equal(run('game.i'),0,'旧请求成功不能覆盖较新的关卡');
+assert.equal(JSON.parse(storage.get('kingdom-defense-progress-v1')).level,0,'旧请求不能写入旧关卡进度');
+hold={asset:'assets/ground-highlands.png'};const staleFailure=run('openKingdomLevel(1)');await settle();assert.ok(hold.image);
+await run('openKingdomLevel(0)');hold.image.onerror();hold=null;await staleFailure;await settle();
+assert.equal(run('game.i'),0);assert.notEqual(run('overlay?.type'),'error','旧请求失败不能覆盖当前画面');
+// The newer request can share the same in-flight image and still enter once.
+await run('openKingdomLevel(0)');hold={asset:'assets/ground-highlands.png'};
+const oldShared=run('openKingdomLevel(1)');await settle();const newShared=run('openKingdomLevel(2)');
+hold.image.onload();hold=null;await Promise.all([oldShared,newShared]);await settle();assert.equal(run('game.i'),2,'共享下载的较新请求正常进入');
+await run('openKingdomLevel(0)');hold={asset:'assets/ground-highlands.png'};
+const background=run('openKingdomLevel(1)');await settle();world.document.hidden=true;documentEvents.visibilitychange();world.document.hidden=false;documentEvents.visibilitychange();hold.image.onload();hold=null;await background;await settle();
+assert.equal(run('game.i'),1);assert.equal(run('game.paused'),true,'后台完成加载后保持暂停');world.document.hidden=false;
+// Out-of-order startup config responses must not restore the older request.
+const priorFetch=world.fetch;let completeOld,completeNew;
+world.fetch=()=>new Promise(resolve=>{if(!completeOld)completeOld=resolve;else completeNew=resolve;});
+const oldStart=run('startKingdomGame()'),newStart=run('startKingdomGame()');
+completeNew({ok:true,json:async()=>config});await newStart;
+completeOld({ok:false});await oldStart;assert.notEqual(run('overlay?.type'),'error','旧配置失败不能覆盖最新启动');world.fetch=priorFetch;
 const beforeTrial=storage.get('kingdom-defense-progress-v1');
 world.window.location={search:'?trial=fords'};
 await run('startKingdomGame()');

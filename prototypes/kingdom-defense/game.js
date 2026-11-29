@@ -18,6 +18,7 @@ const imageLoads=new Map();
 const imageLoadQueue=[];
 let activeImageLoads=0;
 let levelAssets,incomingLevelAssets;
+let levelLoadGeneration=0,levelLoadNeedsResume=false;
 const healthBarPositions=new WeakMap(),crowdedEnemies=new WeakSet();
 let healthSearchOffsets;
 let healthLayout;
@@ -959,12 +960,16 @@ function fordArmorRaidOffer(defaultBridge,lastResult=null){
 }
 
 function openKingdomLevel(index,options={}){
+ const generation=++levelLoadGeneration;
+ levelLoadNeedsResume=!!document.hidden;
  const {tutorial=false,back=null,campaignReturn=null,trialIntro=false,
   trialBridge=trialIntro?'south':undefined,trialVersion='base',repair,draft}=options;
  const level=kingdomLevelConfig(index,trialBridge,trialVersion);
  const names=new Set([...kingdomSharedAssetNames(content),...kingdomSceneAssetNames(level),...kingdomSpecialistAssets(content,index)]);
  const enter=()=>{
+  if(generation!==levelLoadGeneration)return;
   reset(index,trialBridge,trialVersion,campaignReturn,trialIntro);
+  if(levelLoadNeedsResume||document.hidden){game.paused=true;hint='已暂停，点击继续';}
   if(draft){
    const {coins,towers,barracks,order}=draft;
    Object.assign(game,{coins,towers,barracks});
@@ -1004,7 +1009,15 @@ function openKingdomLevel(index,options={}){
  releaseKingdomTerrainBitmap();
  last=0;
  invalidateKingdomView();
- return Promise.all(missing.map(loadImage)).then(enter).catch(error=>{
+ return Promise.all(missing.map(loadImage)).then(async()=>{
+  if(generation!==levelLoadGeneration)return;
+  const stillMissing=[...names].filter(name=>!images[name]);
+  if(stillMissing.length)await Promise.all(stillMissing.map(loadImage));
+  if(generation!==levelLoadGeneration)return;
+  if([...names].some(name=>!images[name]))throw new Error('关卡素材未就绪');
+  enter();
+ }).catch(error=>{
+  if(generation!==levelLoadGeneration)return;
   console.error(error);
   overlay={type:'error',message:`${level.name}资源加载失败`,back,retry:()=>openKingdomLevel(index,options)};
   invalidateKingdomView();
@@ -1012,18 +1025,22 @@ function openKingdomLevel(index,options={}){
 }
 
 async function startKingdomGame(){
+ const generation=++levelLoadGeneration;
  overlay={type:'loading',message:'正在加载游戏资源…'};
  invalidateKingdomView();
  try{
   const response=await fetch('config/game.json');
   if(!response.ok)throw Error('无法加载游戏配置');
-  content=await response.json();
+  const loaded=await response.json();
+  if(generation!==levelLoadGeneration)return;
+  content=loaded;
   const trial=content.fordTrial&&(window.kingdomTrial?.()||/(?:^|[?&])trial=fords(?:&|$)/.test(window.location?.search??''));
   const feedback=window.kingdomFeedbackMode?.()??/(?:^|[?&])feedback=(off|classic)(?:&|$)/.exec(window.location?.search??'')?.[1];
   battleFeedback=feedback!=='off';
   classicAttackFeedback=feedback==='classic';
   await openKingdomLevel(trial?FORD_TRIAL:loadLevel(),{tutorial:trial?false:'welcome'});
  }catch(error){
+  if(generation!==levelLoadGeneration)return;
   console.error(error);
   let candidate=null;
   try{if(error instanceof KingdomProgressError&&content)candidate=findKingdomRecovery();}catch{}
@@ -2671,7 +2688,7 @@ function performHud(id){
   if(id==='load-retry')overlay.retry();
   if(id==='load-recover'&&overlay.recover)overlay.recover();
   if(id==='load-cancel'&&game){
-   incomingLevelAssets=null;releaseKingdomImages();
+   levelLoadGeneration++;incomingLevelAssets=null;releaseKingdomImages();
    overlay=overlay.back??null;last=0;
   }
   return;
@@ -3085,6 +3102,7 @@ window.addEventListener('memorywarning',()=>{
 document.addEventListener('visibilitychange',()=>{
  last=0;
  if(!document.hidden){resize(true);invalidateKingdomView();return;}
+ if(overlay?.type==='loading')levelLoadNeedsResume=true;
  if(frameRequested&&typeof cancelAnimationFrame==='function'&&frameRequestId!==undefined){
   cancelAnimationFrame(frameRequestId);
  }
