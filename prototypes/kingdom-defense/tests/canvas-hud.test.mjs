@@ -487,3 +487,12 @@ assert.equal(southHighlight.points.length,2);
 const plot=world.kingdomMapPlot(map);
 assert.equal(southHighlight.points.at(-1)[0],plot.x+.64*plot.w,'高亮在分路的合流点停止');
 console.log('画布内控制在手机横竖屏可见且可触摸');
+for(const [width,height] of [[320,568],[480,270],[568,320],[844,390]])for(const gate of [null,{available:false,choosing:false}])for(const loot of [null,{ready:true}]){
+ const state={phase:'build',done:false,paused:false,barricade:{hp:0,max:120,repairCost:40},levelConfig:{},l:{waves:4},coins:200};
+ const view={state,items:[],navigation:true,gate,loot};const layout=world.kingdomHudLayout(width,height,view);
+ const repair=layout.buttons.find(button=>button.id==='barricade-repair');
+ assert.ok(repair,`${width}×${height} 修障按钮可见`);
+ assert.ok(layout.buttons.some(button=>button.id===(gate?'gate':'scout')),'保留原战术入口');
+ assert.ok(repair.x>=0&&repair.y>=0&&repair.x+repair.w<=width&&repair.y+repair.h<=height);
+ assert.ok([...layout.buttons.filter(button=>button!==repair),layout.map].filter(Boolean).every(other=>!overlaps(repair,other)),'修障触控区不覆盖其他按钮和地图');
+}

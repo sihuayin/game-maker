@@ -343,6 +343,14 @@ function kingdomHudLayout(width,height,view){
  const hint=hintWidth>=66&&!breaches.length&&(showInfo||showHint)?{x:hintLeft,y:hintY+(showInfo?0:6),w:hintWidth,h:showInfo?41:35}:null;
  const chrome=[status,...buttons,...(title.w>=66?[title]:[]),...[map,tray,hint,routeChoice].filter(Boolean)];
  if(gateMarker&&[tray,hint].some(rect=>rect&&kingdomRectOverlap(rect,gateMarker)>0))gateMarker=null;
+ if(view.state?.barricade&&view.state.phase==='build'&&!view.state.done&&!view.overlay){
+  const occupied=[...buttons,...options,map,tray,closeSelection,gateMarker,status,title,capsule].filter(Boolean);
+  const width=108,height=actionTap;
+  const candidates=[];
+  for(let y=bottom-height;y>=top+tap+8;y-=height+6)for(let x=right-width;x>=left;x-=width+6)candidates.push({id:'barricade-repair',x,y,w:width,h:height});
+  const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
+  if(place){buttons.push(place);chrome.push(place);}
+ }
  return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,gateMarker,loot,resultLoot,routeChoice};
 }
 
@@ -662,6 +670,11 @@ function drawKingdomHud(ctx,width,height,view,images){
     :gate.available?`可改道 · ${gate.movable} 敌`:'主力已过岔口');
    text(ctx,label,cx,cy-(status?8:0),15,color);
    if(status)text(ctx,status,cx,cy+11,11,disabled?color:KINGDOM_ROUTES[gate.preview||gate.repairTarget?gate.next:gate.route].color,'center',b.w-10);
+  }
+  else if(b.id==='barricade-repair'){
+   const barricade=state.barricade;
+   text(ctx,'修复路障',cx,cy-9,14,color,'center',b.w-8);
+   text(ctx,`${barricade.hp}/${barricade.max} · ${barricade.repairCost}金`,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
   }
   else if(b.id==='scout'){
    const titleY=cy-(view.scoutLesson?8:0);

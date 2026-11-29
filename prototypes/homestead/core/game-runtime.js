@@ -16,6 +16,7 @@ function createDefenseState(index, base, levelConfig) {
 function stepDefenseGame(state, dt, rules, emit) {
   if (!state || state.done) return;
   emit({ kind: 'step-start', dt });
+  if(state.barricade)state.barricade.hurt=Math.max(0,(state.barricade.hurt??0)-dt);
   if (state.phase === 'wave') {
     advanceWaveSchedule(state, dt, (id, route) => spawnDefenseEnemy(state, rules.enemies[id], route));
     for (const contact of advanceDefenseEnemies(state, dt, rules.tileSize, emit)) {

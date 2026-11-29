@@ -410,6 +410,7 @@ function reportEvent(event){
   effects.push({kind,x:event.impact.x,y:event.impact.y,life:duration,max:duration,radius:event.shot.splashRadius??18});
   sound('hit');
  }
+ else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){if(game.barricade)game.barricade.hurt=.3;hint=event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';}
  else if(event.kind==='hit'&&event.target.a){event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hit'){event.soldier.attackTime=kingdomPoseDuration('soldier','attack');event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hurt'){event.soldier.hurtTime=kingdomPoseDuration('soldier','hit');event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');}
@@ -1911,6 +1912,18 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
   if(fordFocus&&markZones)markZones.push(...routeZones.slice(focus.zones.length));
  }
  else drawKingdomRouteFlags(level.paths,focus,markZones);
+ if(game.barricade){
+  const barrier=game.barricade,path=barrier.route===undefined?game.l.path:game.l.paths?.[barrier.route];
+  const p=path&&positionAlongPath(path,barrier.distance);
+  if(p){
+   const q=positionAlongPath(path,Math.min(defensePathGeometry(path).total,barrier.distance+1))??p;
+   const angle=Math.atan2(q.y-p.y,q.x-p.x)+Math.PI/2;
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(-22,0);ctx.lineTo(22,0);
+   ctx.lineWidth=8;ctx.strokeStyle=barrier.hurt>0?'#fff2aa':barrier.hp?'#7d4327':'#847d73';ctx.stroke();
+   ctx.fillStyle='#372c24';ctx.fillRect(-24,-31,48,6);ctx.fillStyle='#f2c25b';ctx.fillRect(-23,-30,46*barrier.hp/barrier.max,4);ctx.restore();
+   drawKingdomText(ctx,`路障 ${barrier.hp}/${barrier.max}`,p.x,p.y-30,13,barrier.hp?'#f6d17d':'#e1d5c3');
+  }
+ }
  for(const effect of effects)drawKingdomGroundImpact(effect);
  const building=selectedKingdomBuilding(),preview=activeKingdomBuildPreview();
  const upgradeRoute=building&&kingdomRepairUpgradeRoute(building);
@@ -2771,6 +2784,11 @@ function performHud(id){
   if(action.type==='ford-reset'&&isFordPreparation(game)){resetFordPreparation();return;}
   overlay=null;last=0;
   if(action.type==='level'){openKingdomLevel(action.index);return;}
+  if(action.type==='barricade-repair'){
+   const result=repairDefenseBarricade(game);
+   hint=result.ok?'路障已修复':result.reason==='insufficient-coins'?'金币不足':result.reason==='full'?'路障耐久已满':'暂时无法修复';
+   return;
+  }
   if(action.type==='remove'){
    const barracks=game.barracks.find(b=>b.slot===action.slot),tower=game.towers.find(t=>t.slot===action.slot);
    const result=barracks?removeBarracks(game,barracks):removeTower(game,tower);
@@ -2782,6 +2800,14 @@ function performHud(id){
    }
    selected=null;settingRally=false;hint=result.ok?'建筑已移除':'暂时无法拆除';return;
   }
+ }
+ if(id==='barricade-repair'){
+  const barricade=game.barricade;
+  if(!barricade||game.paused||game.done||game.phase!=='build')return;
+  if(barricade.hp>=barricade.max){hint='路障耐久已满';return;}
+  if(game.coins<barricade.repairCost){hint='金币不足';return;}
+  overlay={type:'confirm',title:'修复路障？',message:`花费 ${barricade.repairCost} 金币，恢复至 ${barricade.max} 耐久`,action:{type:'barricade-repair'}};
+  return;
  }
  if(id==='ford-reset'&&game.paused&&!overlay&&isFordPreparation(game)){
   overlay={type:'confirm',title:'重置布防？',message:'恢复预置防线和初始金币',action:{type:'ford-reset'}};

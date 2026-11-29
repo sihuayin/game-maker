@@ -2016,3 +2016,10 @@ assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='loa
 tutorialButton('load-recover');
 assert.equal(saved.get('kingdom-defense-progress-before-recovery-0'),damaged);
 assert.ok(JSON.parse(saved.get('kingdom-defense-progress-v1')).bestLives[1]>=6,'保留当前可确认成绩及旧备份中更好的成绩');
+// The barricade action confirms cost, repairs only between waves, and survives pause.
+vm.runInContext("overlay=null;progressWriteError=null;reset(0);game.barricade=createDefenseBarricade({distance:100,maxHp:120,initialHp:0,repairCost:40,normalDamage:10});game.coins=60",world);
+button('barricade-repair');assert.equal(vm.runInContext('overlay.type',world),'confirm');assert.equal(vm.runInContext('game.coins',world),60);
+tutorialButton('confirm-cancel');assert.equal(vm.runInContext('game.barricade.hp',world),0);
+button('barricade-repair');tutorialButton('confirm-accept');assert.equal(vm.runInContext('game.barricade.hp',world),120);assert.equal(vm.runInContext('game.coins',world),20);
+vm.runInContext('game.barricade.hp=20',world);button('barricade-repair');assert.equal(vm.runInContext('hint',world),'金币不足');assert.equal(vm.runInContext('game.barricade.hp',world),20);
+button('pause');assert.equal(vm.runInContext('game.barricade.hp',world),20);tutorialButton('resume');
