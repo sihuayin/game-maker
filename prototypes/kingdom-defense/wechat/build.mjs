@@ -48,7 +48,10 @@ const saved=JSON.parse(await readFile(configPath,'utf8').catch(error=>{
 }));
 const packaged=new Set(Object.values(assetPaths).map(asset=>asset.path));
 const stale=(await Promise.all(packages.map(async pack=>(await readdir(path.join(output,pack.root,'assets'),{recursive:true})).filter(file=>file.endsWith('.png')).map(file=>`${pack.root}assets/${file.split(path.sep).join('/')}`)))).flat().filter(file=>!packaged.has(file)).sort();
-const excluded=(saved.packOptions?.ignore??[]).filter(item=>!packaged.has(item.value));
+const excluded=(saved.packOptions?.ignore??[]).filter(item=>{
+ const value=typeof item.value==='string'?item.value.replace(/^\.\//,'').replace(/\/+$/,''):'';
+ return ![...packaged].some(file=>item.type==='folder'?file.startsWith(`${value}/`):item.type==='file'&&file===value);
+});
 const ignoredFiles=new Set(excluded.filter(item=>item.type==='file').map(item=>item.value));
 const project={
  description:'王国边境微信小游戏体验工程',appid:'touristappid',projectname:'kingdom-defense',...saved,
