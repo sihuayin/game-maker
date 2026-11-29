@@ -11,7 +11,11 @@ function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
     tower.flash = Math.max(0, (tower.flash || 0) - dt);
     const [x, y] = state.l.slots[tower.slot];
     const spec = towerTypes[tower.type].levels[tower.level];
-    const target = selectCombatTarget(state.focus, state.enemies, candidate => canAttack(tower, candidate), spec.targetMode, firstScore, spec.attribute);
+    const score = spec.attack === 'mark' ? enemy => {
+      const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+      return enemy.d / defensePathGeometry(path).total;
+    } : firstScore;
+    const target = selectCombatTarget(spec.attack === 'mark' ? null : state.focus, state.enemies, candidate => canAttack(tower, candidate), spec.targetMode, score, spec.attribute);
     if (!target) continue;
     const aim = positionOf(target);
     tower.angle = Math.atan2(aim.y - (y - 7), aim.x - x);
@@ -20,6 +24,10 @@ function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
     if (tower.cool > (direct ? 1e-9 : 0)) continue;
     tower.cool = spec.interval;
     tower.flash = 0.12;
+    if (spec.attack === 'mark') {
+      fired.push({ tower, marked: target, markDuration: spec.markDuration, markMultiplier: spec.markMultiplier });
+      continue;
+    }
     if (direct) tower.angle = Math.atan2(aim.y - y, aim.x - x);
     const shot = {
       x: direct ? x : x + Math.cos(tower.angle) * 27,

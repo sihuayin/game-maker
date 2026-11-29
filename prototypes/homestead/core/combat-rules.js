@@ -25,8 +25,8 @@ function combatDamageAmount(enemy, shot) {
 }
 
 // A valid hit applies damage before slow; the caller handles deaths, rewards and presentation.
-function applyCombatDamage(target, shot, isEnemy) {
-  target.hp -= combatDamageAmount(isEnemy ? target.a : null, shot);
+function applyCombatDamage(target, shot, isEnemy, multiplier = 1) {
+  target.hp -= combatDamageAmount(isEnemy ? target.a : null, shot) * multiplier;
   const slow = shot.attack === 'slow' ? { duration: shot.slowDuration, factor: shot.slowFactor } : shot.slowEffect;
   const slowResistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
   if (isEnemy && slow && slowResistance < 1) {
@@ -70,11 +70,29 @@ function spreadCombatSlow(primary, enemies, impact, effect, positionOf, isValid)
   }
 }
 
+function updateDefenseMarks(enemy) {
+  const effects = [...(enemy.markEffects?.values() ?? [])];
+  enemy.markTime = Math.max(0, ...effects.map(effect => effect.remaining));
+  enemy.markMultiplier = Math.max(1, ...effects.map(effect => effect.multiplier));
+}
+
+// Snapshot once per attack so killing a flag bearer cannot change the same attack's other hits.
+function defenseProtectionSnapshot(state, targets, positionOf) {
+  const flags = state.enemies.filter(enemy => !enemy.remove && enemy.hp > 0 && enemy.a.bannerProtection)
+    .map(enemy => ({ enemy, point: positionOf(enemy), ...enemy.a.bannerProtection }));
+  return new Map(targets.map(target => {
+    const point = target.a && !target.a.bannerProtection ? positionOf(target) : null;
+    const reduction = point ? flags.reduce((best, flag) => flag.point && Math.hypot(point.x - flag.point.x, point.y - flag.point.y) <= flag.range ? Math.max(best, flag.reduction) : best, 0) : 0;
+    return [target, reduction];
+  }));
+}
+
 // Resolves one valid projectile hit; returned events let the presentation show feedback.
-function resolveCombatHit(state, target, shot, tileSize) {
+function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
   if (!target || target.remove || target.removed) return null;
   const isEnemy = Boolean(target.a);
-  const killed = applyCombatDamage(target, shot, isEnemy);
+  const multiplier = (1 - reduction) * (isEnemy && shot.sourceSlot !== undefined && target.markTime > 0 ? target.markMultiplier : 1);
+  const killed = applyCombatDamage(target, shot, isEnemy, multiplier);
   if (!killed) return { kind: 'hit' };
   let result;
   if (isEnemy) {

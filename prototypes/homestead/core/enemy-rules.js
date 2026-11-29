@@ -63,17 +63,50 @@ function switchDefenseRouteGate(state) {
   return true;
 }
 
+// A barricade is a per-battle obstacle, not a tower slot or a persistent upgrade.
+function createDefenseBarricade(config) {
+  return { route: config.route, distance: config.distance, max: config.maxHp,
+    hp: config.initialHp ?? 0, repairCost: config.repairCost, normalDamage: config.normalDamage };
+}
+
+function repairDefenseBarricade(state) {
+  const barricade = state?.barricade;
+  if (!barricade || state.done || state.paused || state.phase !== 'build') return { ok: false, reason: 'inactive' };
+  if (barricade.hp >= barricade.max) return { ok: false, reason: 'full' };
+  if (state.coins < barricade.repairCost) return { ok: false, reason: 'insufficient-coins' };
+  state.coins -= barricade.repairCost;
+  barricade.hp = barricade.max;
+  return { ok: true, cost: barricade.repairCost };
+}
+
 // Advances enemies in order; contact causes immediate defeat before later enemies act.
-function advanceDefenseEnemies(state, dt, tileSize) {
+function advanceDefenseEnemies(state, dt, tileSize, emit = () => {}) {
   const contacts = [];
   for (const enemy of state.enemies) {
     const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
     const before = enemy.d;
     enemy.previous = positionAlongPath(path, before);
     enemy.previousDistance = before;
-    const factor = Math.min(enemy.slow > 0 ? (enemy.slowFactor ?? 1) : 1, enemy.nearbySlow > 0 ? enemy.nearbySlowFactor : 1);
+    if (!enemy.bossEnraged && enemy.a.bossSpeedMultiplier && enemy.hp > 0 && enemy.hp < enemy.max / 2) {
+      enemy.bossEnraged = true;
+      emit({ kind: 'boss-phase', enemy });
+    }
+    const factor = Math.min(enemy.slow > 0 ? (enemy.slowFactor ?? 1) : 1, enemy.nearbySlow > 0 ? enemy.nearbySlowFactor : 1) *
+      (enemy.bossEnraged ? enemy.a.bossSpeedMultiplier : 1);
     enemy.walkTime = (enemy.walkTime || 0) + dt * factor;
-    if (!enemy.blockedBy) enemy.d += enemy.a.speed * dt * factor;
+    if (!enemy.blockedBy) {
+      const travel = enemy.a.speed * dt * factor, barricade = state.barricade;
+      if (barricade && barricade.hp > 0 && enemy.route === barricade.route && enemy.d <= barricade.distance && enemy.d + travel >= barricade.distance) {
+        enemy.d = barricade.distance;
+        enemy.barricadeCooldown = (enemy.barricadeCooldown ?? 0) - dt;
+        if (enemy.barricadeCooldown <= 0) {
+          enemy.barricadeCooldown = enemy.a.attackInterval ?? 1;
+          const previous = barricade.hp;
+          barricade.hp = Math.max(0, barricade.hp - (enemy.a.barricadeDamage ?? barricade.normalDamage));
+          emit({ kind: barricade.hp ? 'barricade-hit' : 'barricade-broken', enemy, previous, hp: barricade.hp });
+        }
+      } else enemy.d += travel;
+    }
     enemy.slow -= dt;
     if (enemy.nearbySlow > 0) enemy.nearbySlow -= dt;
     if (enemy.slow <= 0) enemy.slowFactor = 1;

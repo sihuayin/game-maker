@@ -88,7 +88,7 @@ function advanceBarracks(state,dt,positionOf,emit) {
       }
       enemy.meleeCool-=dt;
       const enemyAttacks=enemy.meleeCool<=0;
-      if(soldier.cool<=0){soldier.cool=spec.attackInterval;const hit=resolveCombatHit(state,enemy,{damage:spec.damage,attack:'single'},0);emit({kind:'soldier-hit',soldier,target:enemy,hit});}
+      if(soldier.cool<=0){soldier.cool=spec.attackInterval;const protection=defenseProtectionSnapshot(state,[enemy],positionOf);const hit=resolveCombatHit(state,enemy,{damage:spec.damage,attack:'single'},0,protection.get(enemy));emit({kind:'soldier-hit',soldier,target:enemy,hit});}
       if(enemyAttacks){enemy.meleeCool=enemy.a.attackInterval??1;soldier.hp-=enemy.a.damage??5;emit({kind:'soldier-hurt',soldier,enemy});}
       if(soldier.hp<=0){enemy.blockedBy=null;soldier.target=null;soldier.dead=true;barracks.pending.push({index:soldier.index,remaining:spec.respawnTime});emit({kind:'soldier-defeated',soldier});}
       if(enemy.remove){enemy.blockedBy=null;soldier.target=null;}
