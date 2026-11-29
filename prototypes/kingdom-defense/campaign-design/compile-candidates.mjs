@@ -17,7 +17,7 @@ function projectToPath(point,path){
  return best;
 }
 function pointToRect(x,y,r){return Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));}
-function roadClearance(rect,path){
+export function roadClearance(rect,path){
  let nearest=Infinity;
  for(let i=1;i<path.length;i++){
   const a=path[i-1],b=path[i],steps=Math.ceil(distance(a,b)/2);
@@ -25,7 +25,7 @@ function roadClearance(rect,path){
  }
  return nearest;
 }
-export function compileCandidate(input,{scale=1.35,offset=[0,65],enemies={}}={}){
+export function compileCandidate(input,{scale=1.35,offset=[0,65],enemies={},foundationSlots}={}){
  if(!input||!Array.isArray(input.paths?.N)||!Array.isArray(input.slots)||!input.slots.length||!Array.isArray(input.waves)||!input.waves.length)throw new Error('缺少关卡路线、地基或波次');
  if(!Number.isInteger(input.level)||input.level<1||!Number.isFinite(input.initialCoins)||input.initialCoins<0||!Number.isFinite(input.initialLives)||input.initialLives<=0)throw new Error('无效初始资源');
  if(!Number.isFinite(scale)||scale<=0||!Array.isArray(offset)||offset.length!==2||!offset.every(Number.isFinite))throw new Error('无效坐标转换');
@@ -40,11 +40,17 @@ export function compileCandidate(input,{scale=1.35,offset=[0,65],enemies={}}={})
   return [routeNames[name],points];
  }));
  const dual=Object.keys(routes).length>1,path=routes.north;
- const slots=input.slots.map(point),warnings=[];
+ const slots=foundationSlots??input.slots.map(point),warnings=[];
+ if(!Array.isArray(slots)||slots.length!==input.slots.length||slots.some(slot=>!Array.isArray(slot)||slot.length!==2||!slot.every(Number.isFinite)))throw new Error('无效地基布局');
  for(const [i,[x,y]] of slots.entries()){
   const rect={left:x-28,right:x+28,top:y-68,bottom:y+13};
   const clearance=Math.min(...Object.values(routes).map(route=>roadClearance(rect,route)));
   if(clearance<33)warnings.push({kind:'road-clearance',slot:i,clearance:+clearance.toFixed(2)});
+ }
+ for(const [i,[x,y]] of slots.entries()){
+  if(x<28||x>972||y<68||y>537)warnings.push({kind:'outside-map',slot:i});
+  if(distance([x,y],path.at(-1))<130)warnings.push({kind:'castle-clearance',slot:i});
+  for(let j=0;j<i;j++)if(Math.abs(x-slots[j][0])<56&&Math.abs(y-slots[j][1])<81)warnings.push({kind:'foundation-overlap',slot:i,other:j});
  }
  const waves=input.waves.map(wave=>{
   if(!Number.isFinite(wave.reward)||wave.reward<0||!Array.isArray(wave.spawns)||!wave.spawns.length)throw new Error('无效波次');
