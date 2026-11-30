@@ -136,6 +136,7 @@ for(let i=0;i<50&&!texts.includes('喷火＋兵营');i++){
 assert.ok(texts.includes('喷火＋兵营')&&!texts.includes('建造防线')&&!texts.includes('侧袭换桥'),'微信启动参数直接进入两桥开局选择');
 
 // Replay a fresh Stone Pass clear through the packed canvas and WeChat touch APIs.
+storage.delete('kingdom-defense-support-guide-v1');
 storage.set(progressKey,JSON.stringify({version:2,level:2,unlocked:2,cleared:[0,1]}));
 storage.delete('kingdom-defense-progress-backup-v2');
 storage.set(tutorialKey,'done');
@@ -206,6 +207,7 @@ function clearStonePass(){
 }
 await waitForCampaignLabel('选关 3/15');
 clearStonePass();
+assert.equal(storage.get('kingdom-defense-support-guide-v1'),'done','首次关闭说明后保存已读状态');
 assert.ok(texts.includes('试守双渡口'),'石门隘口首胜在体验包内发出邀约');
 campaignTap('试守双渡口');
 await waitForCampaignLabel('喷火＋兵营');
