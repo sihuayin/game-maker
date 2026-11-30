@@ -2405,9 +2405,18 @@ vm.runInContext("game.wave=3;reportEvent({kind:'multi-kill',count:3,towerType:'c
 tutorialButton('battle-details');drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes(`宝物：${lossOptions.join('、')} · 选金币补给`),'失守后仍可复盘本局宝物');
 assert.ok(drawn.includes('单次多杀 3 人 · 漏怪 0 人'),'失守后仍展示真实多杀');
+vm.runInContext(`(()=>{
+ reset(7);game.markPiercingBonus=.25;game.wave=3;
+ const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.markTime=2;enemy.markMultiplier=1.2;
+ resolveCombatHit(game,enemy,{damage:1,attribute:'piercing',sourceSlot:0},60);
+ finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});
+})()`,world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('旗帜生效 1 次 · 漏怪 0 人'),'失守结算展示真实的穿甲旗帜触发');
 vm.runInContext("reset(7);game.barricade.hp=0;game.wave=4;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.equal(vm.runInContext('game.treasureChoice',world),undefined,'重试不会沿用上局宝物记录');
 assert.equal(vm.runInContext('game.bestMultiKill',world),undefined,'重试不会沿用上局多杀');
+assert.equal(vm.runInContext('game.bannerHits',world),undefined,'重试不会沿用旗帜统计');
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'胜利时路障损坏不完成挑战');
 vm.runInContext("reset(7);game.barricade.hp=120;game.wave=4;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});draw()",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'失败时不完成挑战');

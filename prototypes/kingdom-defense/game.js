@@ -583,6 +583,7 @@ function reportEvent(event){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
+   if(game.bannerHits)facts.push(`旗帜生效 ${game.bannerHits} 次`);
    if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);
    facts.push(`漏怪 ${game.totalLeaks??0} 人`);
    if(game.barricade)facts.push(`路障 ${game.barricade.hp}/${game.barricade.max}`);

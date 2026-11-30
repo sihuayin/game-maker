@@ -27,3 +27,17 @@ assert.equal(barricadeEvents[0].treasureGuardTriggered,true,'只有实际触发�
 foe.barricadeCooldown=0;e.advanceDefenseEnemies(guarded,.05,60);
 assert.equal(guarded.barricade.hp,0,'再次致命攻击可破坏路障');
 console.log('工匠工具箱防破障通过');
+const bannerState=e.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+bannerState.markPiercingBonus=.25;
+const marked=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:1000});marked.hp=1000;marked.markTime=1;marked.markMultiplier=1.2;
+const unmarked=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:1000});
+const piercing={damage:20,attribute:'piercing',sourceSlot:0};
+e.resolveCombatHit(bannerState,marked,piercing,60);
+assert.equal(marked.hp,970,'穿甲旗帜与标记共同增伤');
+assert.equal(bannerState.bannerHits,1,'只记录实际触发旗帜的命中');
+e.resolveCombatHit(bannerState,unmarked,piercing,60);
+e.resolveCombatHit(bannerState,marked,{...piercing,attribute:'blast'},60);
+e.resolveCombatHit(bannerState,marked,{damage:20,attribute:'piercing'},60);
+assert.equal(bannerState.bannerHits,1,'未标记、非穿刺和士兵攻击不计入旗帜命中');
+e.resolveCombatHit(bannerState,marked,{...piercing,damage:0},60);
+assert.equal(bannerState.bannerHits,1,'零伤害不计为有效触发');
