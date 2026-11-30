@@ -2079,6 +2079,25 @@ vm.runInContext('game.wave=game.l.waves;game.lives=4;finishDefenseGame(game,true
 finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));assert.equal(finalSave.bestLives[14],8,'低分重玩不降低成绩');
 tutorialButton('levels');assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='campaign:14'&&item.cleared)",world),'终关完成可返回选关查看成绩');
 vm.runInContext('campaignProgress=undefined',world);assert.equal(vm.runInContext('kingdomProgress().bestLives[14]',world),8,'冷读取保留终关最佳成绩');
+// A returning player sees a dismissible support explanation on first use.
+await vm.runInContext('openKingdomLevel(2)',world);
+vm.runInContext('overlay=null;beginDefenseWave(game);reportEvent({kind:"wave-started"})',world);
+button('support');assert.equal(vm.runInContext('overlay?.type',world),'lesson','首次使用支援先说明操作');
+assert.equal(vm.runInContext('game.supportCharges',world),2,'查看说明不消耗次数');
+tutorialButton('lesson-close');assert.equal(vm.runInContext('overlay',world),null);
+button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'关闭说明后可正常选点');
+button('support');
+for(const [width,height] of [[568,320],[480,270],[390,844]]){
+ for(let index=2;index<15;index++){
+  vm.runInContext(`reset(${index});screen.width=${width};screen.height=${height};beginDefenseWave(game);reportEvent({kind:'wave-started'})`,world);
+  const buttons=vm.runInContext('layout().buttons',world),support=buttons.find(item=>item.id==='support');
+  assert.ok(support,`${index+1} 关 ${width}×${height} 能看到支援按钮`);
+  for(const item of buttons.filter(item=>item!==support))assert.ok(
+   support.x+support.w<=item.x||item.x+item.w<=support.x||support.y+support.h<=item.y||item.y+item.h<=support.y,
+   `${index+1} 关支援按钮不遮挡 ${item.id}`);
+ }
+}
+vm.runInContext('screen.width=390;screen.height=844;resize(true)',world);
 // In battle the barricade control explains why repairs are unavailable.
 await vm.runInContext('openKingdomLevel(7)',world);tutorialButton('lesson-close');
 vm.runInContext('game.coins=100;game.barricade.hp=30;beginDefenseWave(game);reportEvent({kind:"wave-started"})',world);

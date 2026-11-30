@@ -6,6 +6,8 @@ const engine=vm.createContext({});
 const root=new URL('../../homestead/',import.meta.url);
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL(file,root),'utf8'),engine);
 const content=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+assert.deepEqual(content.levels.map(level=>level.support?.charges??0),[0,0,2,2,2,2,2,2,2,2,2,2,2,2,2],'支援从第三关逐步开放至终关');
+assert.equal(content.fordTrial.support,undefined,'独立双渡口试守不改变');
 const level={...content.levels[7],waves:[{reward:0,spawns:[{enemy:'goblin',at:0},{enemy:'goblin',at:30}]}]};
 const game=engine.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
 const rules={tileSize:60,towers:content.towers,enemies:content.enemies};

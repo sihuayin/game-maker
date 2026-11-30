@@ -32,6 +32,7 @@ const portraitViewport=window.matchMedia?.('(orientation: portrait)');
 const BUILD_PREVIEW_HOLD_MS=360;
 const PROGRESS_KEY='kingdom-defense-progress-v1';
 const TUTORIAL_KEY='kingdom-defense-tutorial-v1';
+const SUPPORT_GUIDE_KEY='kingdom-defense-support-guide-v1';
 let tutorialStage;
 const FORD_PREPARATION_KEY='kingdom-defense-ford-preparation-v1';
 let fordPreparationSeen;
@@ -2915,7 +2916,10 @@ function performHud(id){
   openKingdomLevel(FORD_TRIAL,{trialIntro:true,campaignReturn:game.i,back:overlay});return;
  }
  if(id==='tutorial-skip'){finishTutorial();return;}
- if(id==='lesson-close'&&overlay?.type==='lesson'){overlay=null;last=0;invalidateKingdomView();return;}
+ if(id==='lesson-close'&&overlay?.type==='lesson'){
+  if(overlay.supportGuide){game.supportGuideSeen=true;try{localStorage.setItem(SUPPORT_GUIDE_KEY,'done');}catch{}}
+  overlay=null;last=0;invalidateKingdomView();return;
+ }
  if(id==='tutorial-next'&&overlay?.type==='tutorial'){if(overlay.step<3)overlay.step++;else finishTutorial();return;}
  if(id==='confirm-cancel'&&overlay?.type==='confirm'){overlay=null;last=0;return;}
  if(id==='confirm-accept'&&overlay?.type==='confirm'){
@@ -2960,6 +2964,11 @@ function performHud(id){
  if(id==='support'){
   if(game.supportSelecting){game.supportSelecting=false;hint='已取消召唤';return;}
   if(game.done||game.paused||game.phase!=='wave'||!game.supportCharges||game.support){hint='支援需在战斗中使用，且援军不可同时部署';return;}
+  let learned=game.supportGuideSeen;
+  try{learned||=localStorage.getItem(SUPPORT_GUIDE_KEY)==='done';}catch{}
+  if(!learned){
+   overlay={type:'lesson',title:'王国支援',message:'点支援后选择道路，召唤士兵拦截敌人',extra:'再次点支援取消选点 · 只在战斗中使用',supportGuide:true};last=0;return;
+  }
   selected=null;settingRally=false;game.loot.placing=false;game.supportSelecting=true;hint='点击亮起的道路召唤援军';return;
  }
  if(id==='ford-reset'&&game.paused&&!overlay&&isFordPreparation(game)){
