@@ -922,6 +922,8 @@ function drawKingdomHud(ctx,width,height,view,images){
      message=detail.failedWaveLeaks?`第 ${state.wave} 波 · 失守前漏怪`
       :detail.report?`守到第 ${state.wave} 波`:detail.message?`本波 · ${detail.message}`:'调整防线，再试一次';
    }
+   if(!detail.trial&&!detail.battleFacts&&(detail.type==='win'||detail.type==='lose')&&state?.bestMultiKill)
+    message+=` · 单次多杀 ${state.bestMultiKill} 人`;
    const finalWave=report?.finalWave;
    const inviteTop=layout.dialog.h-108;
    drawKingdomHeading(ctx,title,x+w/2,y+(detail.battleDetails?28:detail.trialInvite?inviteTop*.23:finalWave?28:report?34:44),w-48);

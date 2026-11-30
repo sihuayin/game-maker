@@ -2362,3 +2362,23 @@ assert.equal(vm.runInContext('game.bestMultiKill',world),undefined,'重试不会
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'胜利时路障损坏不完成挑战');
 vm.runInContext("reset(7);game.barricade.hp=120;game.wave=4;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});draw()",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'失败时不完成挑战');
+// Early campaign results keep their existing navigation while showing the best multi-kill.
+for(const index of [0,1,2,3])for(const win of [true,false]){
+ vm.runInContext(`(()=>{
+  campaignProgress={version:3,level:${index},unlocked:4,cleared:[],bestLives:{}};
+  reset(${index});game.wave=game.l.waves;
+  reportEvent({kind:'multi-kill',count:3,towerType:'cannon',sourceSlot:0});
+  finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}});
+ })()`,world);
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.some(text=>String(text).includes('单次多杀 3 人')),`${index+1} 关${win?'胜利':'失败'}显示多杀`);
+ assert.equal(vm.runInContext('overlay.battleFacts',world),undefined,'前期沿用现有结算');
+ if(win){
+  assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='next')",world),'仍可进入下一关');
+  assert.ok(vm.runInContext('Number.isFinite(overlay.nextIn)',world),'自动进入下一关的计时保留');
+  if(index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='trial-invite')",world),'首次通关仍可进入双渡口试守');
+ }
+}
+vm.runInContext("reset(0);finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(!drawn.some(text=>String(text).includes('单次多杀')),'没有多杀不虚构战绩');
