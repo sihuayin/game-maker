@@ -511,7 +511,9 @@ function reportEvent(event){
   if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
    game.treasureOffered=true;
    const countdown=game.countdown;game.countdown=null;
-   overlay={type:'treasure',options:kingdomTreasureOptions(game),countdown,scout:scout.bossNotice?scout:null};last=0;
+   const options=kingdomTreasureOptions(game);
+   game.treasureChoice={options:options.map(({id,label})=>({id,label})),selected:null};
+   overlay={type:'treasure',options,countdown,scout:scout.bossNotice?scout:null};last=0;
    return false;
   }else if(scout.bossNotice){
    if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
@@ -2797,6 +2799,7 @@ function performHud(id){
   const index=Number(id.slice('treasure:'.length));
   if(!id.startsWith('treasure:')||!Number.isInteger(index)||!overlay.options[index]||document.hidden)return;
   const item=overlay.options[index],{countdown,scout}=overlay;game.treasure=item.id;
+  if(game.treasureChoice)game.treasureChoice.selected=item.id;
   if(item.id==='coins')game.coins+=40;
   if(item.id==='kit'&&game.barricade){game.barricade.repairCost=Math.max(0,game.barricade.repairCost-10);game.barricade.treasureGuard=true;}
   if(item.id==='banner')game.markPiercingBonus=.25;

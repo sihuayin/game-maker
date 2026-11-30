@@ -940,6 +940,10 @@ function drawKingdomHud(ctx,width,height,view,images){
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+112,12,KINGDOM_UI.ink,'center',w-48);
      text(ctx,detail.battleFacts.slice(2).join(' · '),x+w/2,y+130,12,KINGDOM_UI.ink,'center',w-48);
      if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+148,12,KINGDOM_UI.ink,'center',w-48);
+     if(state.treasureChoice?.selected){
+      const choice=state.treasureChoice,selected=choice.options.find(item=>item.id===choice.selected);
+      if(selected)text(ctx,`宝物：${choice.options.map(item=>item.label).join('、')} · 选${selected.label}`,x+w/2,y+166,11,KINGDOM_UI.ink,'center',w-48);
+     }
     }else{
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+119,13,KINGDOM_UI.ink,'center',w-48);
      if(detail.barricadeChallenge!==undefined)text(ctx,detail.barricadeChallenge?'挑战完成 · 路障仍有耐久':'挑战未完成 · 守住路障',x+w/2,y+141,12,KINGDOM_UI.ink,'center',w-48);
