@@ -367,10 +367,20 @@ function kingdomHudLayout(width,height,view){
   const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
   if(place){buttons.push(place);chrome.push(place);}
  }
+ let supportNotice=null;
+ const supportEnd=view.state?.supportLastEnd;
+ if(!view.overlay&&view.state?.phase==='build'&&!view.state.done&&supportEnd&&supportEnd.wave===view.state.wave&&(repairRoutes.length||view.repairChoices)){
+  const w=Math.min(116,span),h=28,occupied=[...buttons,...options,status,title.w>=66?title:null,map,tray,closeSelection,gateMarker,capsule,routeChoice].filter(Boolean);
+  for(let y=top+tap+6;y+h<=bottom&&!supportNotice;y+=8)for(let x=left;x+w<=right;x+=8){
+   const candidate={x,y,w,h};
+   if(occupied.every(rect=>!kingdomRectOverlap(candidate,rect))){supportNotice=candidate;break;}
+  }
+  if(supportNotice)chrome.push(supportNotice);
+ }
  let spearHint=null;
  if(!view.overlay&&!hint&&view.state?.phase==='build'&&!view.state.done&&view.state.treasure==='spear'&&!view.state.spearTower&&
   ['先建攻击塔，再装备黄金枪','选择攻击塔装备黄金枪','选择新塔装备黄金枪','点穿刺图标装备黄金枪'].includes(view.hint)){
-  const w=Math.min(220,span),h=28,occupied=[...buttons,...options,status,title.w>=66?title:null,map,tray,closeSelection,gateMarker,capsule,routeChoice].filter(Boolean);
+  const w=Math.min(220,span),h=28,occupied=[...buttons,...options,status,title.w>=66?title:null,map,tray,closeSelection,gateMarker,capsule,routeChoice,supportNotice].filter(Boolean);
   for(let y=top+tap+6;y+h<=bottom&&!spearHint;y+=8)for(let x=left;x+w<=right;x+=8){
    const candidate={x,y,w,h};
    if(occupied.every(rect=>!kingdomRectOverlap(candidate,rect))){spearHint=candidate;break;}
@@ -378,7 +388,7 @@ function kingdomHudLayout(width,height,view){
   if(spearHint)chrome.push(spearHint);
  }
  const spearTrayHint=!view.overlay&&!hint&&!spearHint&&!!tray&&view.hint==='点穿刺图标装备黄金枪'&&options.some(item=>item.id==='equip-spear');
- return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice};
+ return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,supportNotice,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice};
 }
 
 function fordOffersFlank({nextTrialVersion,nextRaidRoute}){
@@ -830,6 +840,11 @@ function drawKingdomHud(ctx,width,height,view,images){
   const {x,y,w,h}=layout.spearHint;
   chrome('plaque',layout.spearHint);
   text(ctx,view.hint,x+8,y+h/2,13,KINGDOM_UI.cream,'left',w-16);
+ }
+ if(layout.supportNotice){
+  const {x,y,w,h}=layout.supportNotice;
+  chrome('plaque',layout.supportNotice);
+  text(ctx,state.supportLastEnd.reason==='defeated'?'援军阵亡':'援军撤离',x+w/2,y+h/2,13,KINGDOM_UI.cream,'center',w-12);
  }
  if(layout.map)drawKingdomTacticalMap(ctx,images,layout.map,view.navigation,view.quietPanels);
  if(layout.tray){

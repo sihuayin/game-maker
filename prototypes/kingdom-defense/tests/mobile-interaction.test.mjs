@@ -2233,6 +2233,10 @@ for(const ending of ['time','soldiers']){
 }
 vm.runInContext("reset(7);game.wave=2;game.phase='wave';reportEvent({kind:'support-ended',reason:'defeated'});game.phase='build';reportEvent({kind:'wave-ended',reward:50});draw()",world);
 assert.ok(drawn.includes('援军阵亡 · 宝物仅本关生效'),'宝物弹窗保留同波援军撤离原因');
+vm.runInContext("reset(4);game.wave=1;game.phase='wave';waveLeaks={north:2,south:1};reportEvent({kind:'support-ended',reason:'defeated'});game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(vm.runInContext('layout().supportNotice',world),'双路漏怪战报不隐藏援军撤离');
+assert.ok(drawn.includes('援军阵亡'),'双路漏怪时实际绘制撤离原因');
 vm.runInContext(`(()=>{
  reset(7);beginDefenseWave(game);
  const point=positionAlongPath(game.l.path,300);

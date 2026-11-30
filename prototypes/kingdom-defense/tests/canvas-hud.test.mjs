@@ -430,6 +430,15 @@ for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[3
  assert.ok([...layout.buttons,layout.map,layout.status,layout.title.w>=66?layout.title:null].filter(Boolean).every(rect=>!overlaps(rect,layout.spearHint)),'黄金枪提示避开路线卡和触控区');
  assert.ok(layout.chrome.includes(layout.spearHint),'战斗标记避开黄金枪提示');
 }
+for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[320,568,{}]]){
+ const view={state:{phase:'build',wave:2,supportCharges:1,supportLastEnd:{wave:2,reason:'defeated'}},navigation:true,insets,repairRoutes:[{id:'north',count:2},{id:'south',count:1}]};
+ const layout=world.kingdomHudLayout(width,height,view);
+ assert.ok(layout.supportNotice,'双路漏怪时显示同波援军撤离');
+ assert.ok([...layout.buttons,layout.map,layout.status,layout.title.w>=66?layout.title:null].filter(Boolean).every(rect=>!overlaps(rect,layout.supportNotice)),'援军提示避开路线卡和按钮');
+ assert.ok(layout.chrome.includes(layout.supportNotice),'战斗标记避开援军提示');
+ const next=world.kingdomHudLayout(width,height,{...view,state:{...view.state,wave:3}});
+ assert.equal(next.supportNotice,null,'下一波不会显示旧撤离');
+}
 for(const [width,height,insets,anchor] of [[480,270,{}, {x:120,y:135}],[568,235,{top:12,bottom:24},{x:120,y:115}]]){
  const view={state:{phase:'build',treasure:'spear',supportCharges:1,l:{waves:4},levelConfig:{name:'测试'}},hint:'点穿刺图标装备黄金枪',navigation:true,insets,anchor,repairRoutes:[{id:'north',count:2},{id:'south',count:1}],items:[{id:'equip-spear',glyph:'pierce'},{id:'remove',glyph:'remove'},{id:'upgrade',glyph:'upgrade'}]};
  const layout=world.kingdomHudLayout(width,height,view);
