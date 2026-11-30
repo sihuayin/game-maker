@@ -430,6 +430,14 @@ for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[3
  assert.ok([...layout.buttons,layout.map,layout.status,layout.title.w>=66?layout.title:null].filter(Boolean).every(rect=>!overlaps(rect,layout.spearHint)),'黄金枪提示避开路线卡和触控区');
  assert.ok(layout.chrome.includes(layout.spearHint),'战斗标记避开黄金枪提示');
 }
+for(const [width,height,insets] of [[320,180,{left:24,right:24}],[480,200,{top:12,bottom:18}]]){
+ const view={state:{phase:'build',wave:2,done:false,supportCharges:1,supportLastEnd:{wave:2,reason:'defeated'},l:{waves:4},levelConfig:{name:'测试'}},navigation:true,insets,repairRoutes:[{id:'north',count:2},{id:'south',count:1}],anchor:{x:width/2,y:height/2},items:[{id:'upgrade',glyph:'upgrade'},{id:'remove',glyph:'remove'}]};
+ const layout=world.kingdomHudLayout(width,height,view);
+ assert.ok(layout.supportNotice||layout.supportNoticeFallback,'紧凑屏幕仍显示撤离状态');
+ const before=labels.length;world.drawKingdomHud(ctx,width,height,view,images);
+ assert.ok(labels.slice(before).some(label=>String(label).includes('援军阵亡')),'紧凑屏幕绘制撤离原因');
+ assert.ok(layout.buttons.some(button=>button.id==='start'),'主动开波按钮保留');
+}
 for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[320,568,{}]]){
  const view={state:{phase:'build',wave:2,supportCharges:1,supportLastEnd:{wave:2,reason:'defeated'}},navigation:true,insets,repairRoutes:[{id:'north',count:2},{id:'south',count:1}]};
  const layout=world.kingdomHudLayout(width,height,view);

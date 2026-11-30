@@ -388,7 +388,8 @@ function kingdomHudLayout(width,height,view){
   if(spearHint)chrome.push(spearHint);
  }
  const spearTrayHint=!view.overlay&&!hint&&!spearHint&&!!tray&&view.hint==='点穿刺图标装备黄金枪'&&options.some(item=>item.id==='equip-spear');
- return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,supportNotice,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice};
+ const supportNoticeFallback=!view.overlay&&!supportNotice&&view.state?.phase==='build'&&!view.state.done&&supportEnd&&supportEnd.wave===view.state.wave&&(repairRoutes.length||view.repairChoices);
+ return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,supportNotice,supportNoticeFallback,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice};
 }
 
 function fordOffersFlank({nextTrialVersion,nextRaidRoute}){
@@ -767,7 +768,8 @@ function drawKingdomHud(ctx,width,height,view,images){
    const details=lesson?(view.gate?.preview?'':'可先预览'):held?`暂停 · 余 ${seconds}`:timer?seconds:reward?`补给+${reward.base}${reward.bonus?` · 零漏+${reward.bonus}`:''}`:'';
    const titleY=cy-(details?7:0);
    drawKingdomGlyph(ctx,'play',b.x+15,titleY,15,color);
-   text(ctx,lesson?'开战':`开始第${wave}波`,cx+8,titleY,15,color,'center',b.w-36);
+   const opening=layout.supportNoticeFallback?(state.supportLastEnd.reason==='defeated'?'援军阵亡 · 开波':'援军撤离 · 开波'):lesson?'开战':`开始第${wave}波`;
+   text(ctx,opening,cx+8,titleY,layout.supportNoticeFallback?11:15,color,'center',b.w-36);
    if(timer&&!lesson)drawKingdomGlyph(ctx,held?'pause':'timer',cx-(held?38:18),cy+10,13,KINGDOM_UI.gold);
    if(details)text(ctx,details,cx+(timer&&!lesson?7:0),cy+10,12,KINGDOM_UI.gold,'center',b.w-10);
   }
