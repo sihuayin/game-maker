@@ -2534,9 +2534,16 @@ for(const index of [2,3])for(const win of [true,false]){
   game.wave=2;finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}});
  })()`,world);
  if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'第三关邀约保留');
+ if(win)assert.ok(vm.runInContext('overlay.rating>0',world),'胜利结算包含评级');
+ vm.runInContext("overlay.failedWaveLeaks={north:2,south:0};overlay.unusedLoot={type:'order',label:'战令',glyph:'check',color:'#fff'}",world);
  tutorialButton('early-support-details');drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes('第 1 波 · 援军全部阵亡'),'前期胜败可回看真实撤离');
+ assert.ok(!drawn.some(text=>String(text).includes('★')||String(text).includes('北路漏')||String(text).includes('本局未使用')),'记录页不绘制结算评级、漏怪或战利品');
+ assert.equal(vm.runInContext('layout().resultLoot',world),null,'记录页不占用战利品布局');
  assert.ok(!vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'记录页只显示返回');
  tutorialButton('support-details-back');assert.equal(vm.runInContext('overlay.supportDetails',world),false,'返回原结算');
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.some(text=>String(text).includes('北路漏'))&&drawn.some(text=>String(text).includes('本局未使用')),'返回后恢复结算内容');
+ if(win)assert.ok(drawn.some(text=>String(text).includes('★')),'返回后恢复评级');
  if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'返回后邀约仍可用');
 }

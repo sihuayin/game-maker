@@ -316,7 +316,7 @@ function kingdomHudLayout(width,height,view){
    view.overlay.nextName?218:laneReport?212:194;
   const x=centerX-w/2,y=invite?Math.max(top,centerY-h/2):centerY-h/2;
   dialog={x,y,w,h};
-  if(unused&&!view.overlay.battleFacts)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
+  if(unused&&!view.overlay.battleFacts&&!view.overlay.supportDetails)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
   const ids=view.overlay.supportDetails?['support-details-back']:view.overlay.battleDetails?(view.state?.supportLastEnd?['battle-details-back','support-details']:['battle-details-back']):view.overlay.battleFacts?(type==='win'&&view.overlay.nextName?['battle-details','levels','retry','next']:['battle-details','retry','levels']):type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
@@ -964,10 +964,10 @@ function drawKingdomHud(ctx,width,height,view,images){
     else if(detail.type==='lose')title=`失守 · 多杀 ${state.bestMultiKill} 人`;
    }
    const finalWave=report?.finalWave;
-   const inviteTop=layout.dialog.h-108;
+   const inviteTop=layout.dialog.h-108,invite=detail.trialInvite&&!detail.supportDetails;
    const compactTreasure=detail.type==='treasure'&&layout.dialog.h<170;
    if(compactTreasure)text(ctx,title,x+w/2,y+14,16,KINGDOM_UI.ink,'center',w-32);
-   else drawKingdomHeading(ctx,title,x+w/2,y+(detail.battleDetails?28:detail.trialInvite?inviteTop*.23:finalWave?28:report?34:44),w-48);
+   else drawKingdomHeading(ctx,title,x+w/2,y+(detail.battleDetails?28:invite?inviteTop*.23:finalWave?28:report?34:44),w-48);
    if(report&&detail.trial){
     const metaY=y+(finalWave?55:63),cx=x+w/2;
     drawKingdomGlyph(ctx,'heart',cx-47,metaY,15,KINGDOM_UI.danger);
@@ -975,9 +975,9 @@ function drawKingdomHud(ctx,width,height,view,images){
     drawKingdomGlyph(ctx,'wave',cx+13,metaY,15,KINGDOM_UI.ink);
     text(ctx,`${state.wave}/${state.l.waves}`,cx+27,metaY,14,KINGDOM_UI.ink,'left');
    }else{
-    text(ctx,message,x+w/2,y+(compactTreasure?34:detail.battleDetails?51:detail.trialInvite?inviteTop*.52:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
+    text(ctx,message,x+w/2,y+(compactTreasure?34:detail.battleDetails?51:invite?inviteTop*.52:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
     if(detail.type==='lesson')text(ctx,detail.extra,x+w/2,y+103,14,KINGDOM_UI.ink,'center',w-52);
-    if(progress)text(ctx,progress,x+w/2,y+(detail.battleDetails?69:detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
+    if(progress&&!detail.supportDetails)text(ctx,progress,x+w/2,y+(detail.battleDetails?69:invite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
    if(detail.supportDetails){
      const end=state.supportLastEnd;
@@ -1002,11 +1002,11 @@ function drawKingdomHud(ctx,width,height,view,images){
     text(ctx,`${next} · ${detail.nextName}`,x+w/2,y+(detail.trialInvite?inviteTop*.90:detail.nextHint?119:125),14,KINGDOM_UI.ink,'center',w-48);
     if(detail.nextHint)text(ctx,detail.nextHint,x+w/2,y+137,14,KINGDOM_UI.ink,'center',w-48);
    }
-   const comparisons=detail.laneRepairResults??[];
+   const comparisons=detail.supportDetails?[]:detail.laneRepairResults??[];
    const comparisonWidth=(w-48)/Math.max(1,comparisons.length);
    comparisons.forEach((result,index)=>text(ctx,kingdomLaneLeakComparison(result),
     x+24+(index+.5)*comparisonWidth,y+122,14,KINGDOM_UI.ink,'center',comparisonWidth-8));
-   if(detail.failedWaveLeaks){
+   if(detail.failedWaveLeaks&&!detail.supportDetails){
     const lanes=Object.entries(detail.failedWaveLeaks),gap=8;
     const laneWidth=(w-48-gap*(lanes.length-1))/lanes.length;
     lanes.forEach(([route,count],index)=>{
