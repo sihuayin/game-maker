@@ -40,9 +40,11 @@ try{
  const failed=requests.find(item=>item.name==='chapter-2');assert.ok(failed,'第二章进入时请求专属包');failed.fail(new Error('offline'));await second;await settle();
  assert.equal(world.harness.state().overlay,'error');assert.deepEqual(errors,['offline']);assert.equal(world.harness.state().level,0);assert.equal(storage.get('kingdom-defense-progress-v1'),saved);
  world.harness.action('load-cancel');assert.equal(world.harness.state().level,0);
- const retry=world.harness.open(5);await settle();const attempts=requests.filter(item=>item.name==='chapter-2');assert.equal(attempts.length,2);
- handlers.onHide();handlers.onShow();loaded.add('chapter-2');attempts[1].success();await retry;await settle();
+ const failureAgain=world.harness.open(5);await settle();const attempts=requests.filter(item=>item.name==='chapter-2');assert.equal(attempts.length,2);attempts[1].fail(new Error('offline'));await failureAgain;
+ world.harness.action('load-retry');await settle();const retry=requests.filter(item=>item.name==='chapter-2');assert.equal(retry.length,3,'错误界面重试发起新分包请求');
+ handlers.onHide();handlers.onShow();loaded.add('chapter-2');retry[2].success();for(let i=0;i<100&&world.harness.state().level!==5;i++)await settle();
  assert.equal(world.harness.state().level,5);assert.equal(world.harness.state().paused,true,'后台期间加载后暂停');assert.ok(images.includes('chapter-2/assets/ground-fixture-second.png'));
+ // Stress an older callback after a newer programmatic transition; this is not a user cancellation gesture.
  const third=world.harness.open(10);await settle();const pending=requests.find(item=>item.name==='chapter-3');assert.ok(pending);
  await world.harness.open(5);loaded.add('chapter-3');pending.success();await third;await settle();
  assert.equal(world.harness.state().level,5,'迟到的第三章回调不覆盖新的选择');
