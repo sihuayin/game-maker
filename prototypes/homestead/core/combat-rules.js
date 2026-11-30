@@ -91,8 +91,15 @@ function defenseProtectionSnapshot(state, targets, positionOf) {
 function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
   if (!target || target.remove || target.removed) return null;
   const isEnemy = Boolean(target.a);
-  const multiplier = (1 - reduction) * (isEnemy && shot.sourceSlot !== undefined && target.markTime > 0 ? target.markMultiplier : 1);
+  const marked=isEnemy && shot.sourceSlot !== undefined && target.markTime > 0;
+  const multiplier = (1 - reduction) * (marked ? target.markMultiplier : 1) * (marked&&shot.attribute==='piercing' ? 1+(state.markPiercingBonus??0) : 1);
+  const before=target.hp;
   const killed = applyCombatDamage(target, shot, isEnemy, multiplier);
+  if (shot.spearBonus && isEnemy) {
+    state.spearStats ??= {damage:0,kills:0};
+    state.spearStats.damage += Math.max(0,Math.min(before,before-target.hp));
+    if(killed)state.spearStats.kills++;
+  }
   if (!killed) return { kind: 'hit' };
   let result;
   if (isEnemy) {

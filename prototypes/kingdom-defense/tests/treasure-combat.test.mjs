@@ -14,4 +14,14 @@ assert.ok(shots.filter(event=>event.shot.spearBonus).length>=1,'黄金枪产生�
 const bonus=shots.find(event=>event.shot.spearBonus).shot;
 assert.equal(bonus.damage,c.towers.archer.levels[0].damage*.5,'额外攻击使用候选半伤害');
 assert.ok(events.some(event=>event.kind==='hit'&&event.hit),'伤害由共享战斗规则结算');
+assert.ok(state.spearStats.damage>0,'记录黄金枪实际伤害');
 console.log('黄金枪额外攻击通过');
+const guarded=e.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+guarded.phase='wave';guarded.barricade.hp=5;guarded.barricade.treasureGuard=true;
+const foe=e.spawnDefenseEnemy(guarded,c.enemies.goblin);foe.d=guarded.barricade.distance;
+e.advanceDefenseEnemies(guarded,.05,60);
+assert.equal(guarded.barricade.hp,1,'工匠工具箱首次致命攻击保留一点耐久');
+assert.equal(guarded.barricade.treasureGuard,false,'保护只生效一次');
+foe.barricadeCooldown=0;e.advanceDefenseEnemies(guarded,.05,60);
+assert.equal(guarded.barricade.hp,0,'再次致命攻击可破坏路障');
+console.log('工匠工具箱防破障通过');

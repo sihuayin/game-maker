@@ -2112,9 +2112,10 @@ assert.equal(vm.runInContext('game.coins',world),beforeTreasure+40,'选择金币
 assert.equal(vm.runInContext('game.loot.held',world),'order');
 vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.treasure',world),null,'重试清空宝物');
 vm.runInContext("buildTower(game,0,'archer',content.towers);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);
+vm.runInContext("overlay.options=[...KINGDOM_TREASURES.filter(item=>item.id==='spear'),...overlay.options]",world);
 const spearChoice=vm.runInContext("overlay.options.findIndex(item=>item.id==='spear')",world);
 tutorialButton(`treasure:${spearChoice}`);
-vm.runInContext('selectKingdomSite(0)',world);button('equip-spear');tutorialButton('confirm-accept');
+vm.runInContext('selectKingdomSite(0)',world);assert.match(vm.runInContext('hint',world),/装备黄金枪/);button('equip-spear');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower.slot',world),0,'黄金枪由玩家选塔装备');
 vm.runInContext('game.coins=500',world);button('upgrade');
 assert.equal(vm.runInContext('game.spearTower.level',world),1,'升级保留黄金枪');

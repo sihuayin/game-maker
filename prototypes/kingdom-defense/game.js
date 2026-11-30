@@ -62,11 +62,12 @@ const KINGDOM_ORDER_BONUS=.35;
 const KINGDOM_REINFORCEMENT_SECONDS=12;
 const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备攻击塔 · 额外一击'},
  {id:'kit',label:'工匠工具箱',description:'修障减价 · 首次保住路障'},
+ {id:'banner',label:'穿甲旗帜',description:'标记敌人 · 穿刺伤害提高'},
  {id:'coins',label:'金币补给',description:'立即获得 40 金'}];
-function kingdomTreasureOptions(){
- const options=KINGDOM_TREASURES.slice();
+function kingdomTreasureOptions(state){
+ const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade));
  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
- return options;
+ return [...options.slice(0,2),KINGDOM_TREASURES.find(item=>item.id==='coins')];
 }
 const oppositeFordBridge=route=>route==='north'?'south':'north';
 let progressWriteError;
@@ -488,7 +489,7 @@ function reportEvent(event){
   const scout=nextKingdomWaveScout();
   if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
    game.treasureOffered=true;game.countdown=null;
-   overlay={type:'treasure',options:kingdomTreasureOptions()};last=0;
+   overlay={type:'treasure',options:kingdomTreasureOptions(game)};last=0;
   }else if(scout.bossNotice){
    if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
    overlay=scout;last=0;
@@ -2761,6 +2762,7 @@ function performHud(id){
   const item=overlay.options[index];game.treasure=item.id;
   if(item.id==='coins')game.coins+=40;
   if(item.id==='kit'&&game.barricade){game.barricade.repairCost=Math.max(0,game.barricade.repairCost-10);game.barricade.treasureGuard=true;}
+  if(item.id==='banner')game.markPiercingBonus=.25;
   overlay=null;last=0;hint=item.id==='spear'?'选择攻击塔装备黄金枪':`获得${item.label}`;return;
  }
  if(id==='trial-report-details'||id==='trial-report-back'){
@@ -3034,7 +3036,7 @@ function performHud(id){
   if(result?.ok){recordKingdomLaneRepair(result.tower);refreshKingdomLaneRepair();saveFordDraft();}
   hint=result?.ok?`${building.name}已升到${building.unit.level+1}级`:'金币不足';return;
  }
- if(id==='remove'&&(barracks||tower)){overlay={type:'confirm',title:`拆除${building.name}？`,message:tower===game.spearTower?'黄金枪返回待装备，拆除不返还金币':'拆除后不返还金币',action:{type:'remove',slot:selected}};return;}
+ if(id==='remove'&&(barracks||tower)){overlay={type:'confirm',title:`拆除${building.name}？`,message:tower&&tower===game.spearTower?'黄金枪返回待装备，拆除不返还金币':'拆除后不返还金币',action:{type:'remove',slot:selected}};return;}
  if(id.startsWith('build:')){
   const type=id.slice(6),spec=content.towers[type];
   if(type!=='barracks'&&(!spec||!kingdomTowerAvailable(spec,game.i,content)))return;
@@ -3103,7 +3105,8 @@ function selectKingdomSite(slot){
  detailedBuilding=null;
  selected=slot<0?null:slot;
  buildPreview=null;
- hint=selected===null?'请选择标有＋的空地':selectedKingdomBuilding()?'':'点按建造 · 长按看范围';
+ const building=selectedKingdomBuilding();
+ hint=selected===null?'请选择标有＋的空地':building?(game.treasure==='spear'&&!game.spearTower&&building.type!=='barracks'&&building.current.attack!=='mark'&&!building.unit.reinforcementTime&&game.phase==='build'?'点穿刺图标装备黄金枪':''):'点按建造 · 长按看范围';
 }
 function pointerPoint(event){return mapPointFromClient(event.clientX,event.clientY,canvas.getBoundingClientRect(),screen.width,screen.height,screen.rotated);}
 function kingdomPointerTime(event){return Number.isFinite(event.timeStamp)?event.timeStamp:Date.now();}
