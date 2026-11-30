@@ -66,7 +66,8 @@ const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备攻击
  {id:'banner',label:'穿甲旗帜',description:'标记敌人 · 穿刺伤害提高'},
  {id:'coins',label:'金币补给',description:'立即获得 40 金'}];
 function kingdomTreasureOptions(state){
- const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade));
+ const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade)
+  &&(item.id!=='banner'||(Number.isInteger(state.i)&&content?.towers.marker&&kingdomTowerAvailable(content.towers.marker,state.i,content))));
  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
  const chosen=options.slice(0,2),fallback=KINGDOM_TREASURES.find(item=>item.id==='coins');
  while(chosen.length<3)chosen.push(fallback);
@@ -558,8 +559,9 @@ function reportEvent(event){
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
    facts.push(`漏怪 ${game.totalLeaks??0} 人`);
    if(game.barricade)facts.push(`路障 ${game.barricade.hp}/${game.barricade.max}`);
+   if(facts.length<2)facts.push(`剩余生命 ${game.lives}`);
    overlay.battleFacts=facts;
-   if(game.barricade)overlay.barricadeChallenge=event.win&&game.barricade.hp>0;
+   if(game.levelConfig.barricadeChallenge&&game.barricade)overlay.barricadeChallenge=event.win&&game.barricade.hp>0;
    if(event.win)overlay.nextIn=null;
   }
   if(game.loot.held)overlay.unusedLoot={type:game.loot.held,...KINGDOM_LOOT[game.loot.held]};

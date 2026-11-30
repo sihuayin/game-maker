@@ -2157,6 +2157,13 @@ assert.equal(vm.runInContext('game.spearTower',world),null,'出售后可重新�
 assert.equal(vm.runInContext('game.treasure',world),'spear');
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
 assert.deepEqual(Array.from(vm.runInContext('content.levels.map(level=>level.treasureWave??0)',world)),[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2],'宝物从第五关起逐步开放');
+for(const index of [4,5]){
+ vm.runInContext(`reset(${index});game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50})`,world);
+ assert.equal(vm.runInContext("overlay.options.some(item=>item.id==='banner')",world),false,`${index+1} 关没有无法生效的穿甲旗帜`);
+ assert.equal(vm.runInContext('overlay.options.length',world),3,'候选不足时金币补足三个选项');
+}
+vm.runInContext("reset(6);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);
+assert.ok(vm.runInContext("overlay.options.some(item=>item.id==='banner')",world),'已解锁但尚未建造标记塔时可选择旗帜');
 await vm.runInContext('openKingdomLevel(4)',world);
 vm.runInContext("game.wave=2;game.phase='build';game.countdown=5;reportEvent({kind:'wave-ended',reward:50})",world);
 assert.equal(vm.runInContext('overlay?.type',world),'treasure','第五关奖励按候选波次出现');
@@ -2166,6 +2173,11 @@ tutorialButton(`treasure:${campaignCoins}`);
 assert.equal(vm.runInContext('game.countdown',world),5,'领取后恢复既有倒计时');
 vm.runInContext("game.wave=game.l.waves;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),undefined,'没有路障的关卡不展示路障挑战');
+assert.ok(vm.runInContext('overlay.battleFacts.length>=2',world),'无特殊事件时至少展示两项实际战绩');
+vm.runInContext("reset(4);game.wave=2;game.lives=0;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+assert.ok(vm.runInContext('overlay.battleFacts.length>=2',world),'失败且无特殊事件仍展示两项实际战绩');
+vm.runInContext("reset(8);game.wave=4;game.barricade.hp=120;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true})",world);
+assert.equal(vm.runInContext('overlay.barricadeChallenge',world),undefined,'未配置挑战的路障关卡不出现挑战结果');
 await vm.runInContext('openKingdomLevel(9)',world);
 vm.runInContext("game.levelConfig={...game.levelConfig,treasureWave:4};game.wave=4;game.phase='build';game.countdown=null;reportEvent({kind:'wave-ended',reward:50})",world);
 assert.equal(vm.runInContext('overlay?.type',world),'treasure','宝物与首领预告同波时先选择奖励');

@@ -3974,6 +3974,7 @@
     {
       "id": "campaign-8",
       "name": "守住路障",
+      "barricadeChallenge": true,
       "support": {
         "charges": 2
       },
