@@ -173,6 +173,8 @@ function buildStonePass(slot,label){
  assert.ok(!texts.includes(label),`${label} 建成后收起建造菜单`);
 }
 function clearStonePass(){
+ let supportGuideSeen=false;
+ const expectSupportGuide=storage.get('kingdom-defense-support-guide-v1')!=='done';
  const {windowWidth,windowHeight,safeArea}=wx.getWindowInfo();
  if(1000*mapView.scale>safeArea.right-safeArea.left){
   const {buttons}=assetRegistry.kingdomHudLayout(windowWidth,windowHeight,{
@@ -191,10 +193,16 @@ function clearStonePass(){
   assert.ok(Number.isFinite(coins()),'从画布读取当前金币');
   while(nextSlot<slots.length&&coins()>=content.towers.archer.cost)buildStonePass(slots[nextSlot++],'箭塔');
   campaignTap(`开始第${wave+1}波`);
+  if(texts.includes('点支援后选择道路，召唤士兵拦截敌人')){
+   supportGuideSeen=true;
+   assert.ok(texts.includes('继续战斗'),'首次支援说明可在微信中关闭');
+   campaignTap('继续战斗');
+  }
   const next=wave+1===waves?'守卫成功':`开始第${wave+2}波`;
   for(let frame=0;frame<1000&&!texts.includes(next)&&!texts.includes('城堡失守');frame++)paintCampaignFrame(50);
   assert.ok(texts.includes(next),`石门隘口第 ${wave+1} 波结算`);
  }
+ assert.equal(supportGuideSeen,expectSupportGuide,'微信第三关仅在首次进入战斗时展示支援说明');
 }
 await waitForCampaignLabel('选关 3/15');
 clearStonePass();
