@@ -319,7 +319,7 @@ function kingdomHudLayout(width,height,view){
   if(unused&&!view.overlay.battleFacts)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
-  const ids=view.overlay.battleDetails?['battle-details-back']:view.overlay.battleFacts?(type==='win'&&view.overlay.nextName?['battle-details','levels','retry','next']:['battle-details','retry','levels']):type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
+  const ids=view.overlay.supportDetails?['support-details-back']:view.overlay.battleDetails?(view.state?.supportLastEnd?['battle-details-back','support-details']:['battle-details-back']):view.overlay.battleFacts?(type==='win'&&view.overlay.nextName?['battle-details','levels','retry','next']:['battle-details','retry','levels']):type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
    :type==='error'?(view.overlay.recover?['load-recover','load-retry']:view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']:type==='lesson'?['lesson-close']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
@@ -979,7 +979,10 @@ function drawKingdomHud(ctx,width,height,view,images){
     if(progress)text(ctx,progress,x+w/2,y+(detail.battleDetails?69:detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
    if(detail.battleFacts){
-    if(detail.battleDetails){
+    if(detail.supportDetails){
+     const end=state.supportLastEnd;
+     text(ctx,`第 ${end.wave} 波 · ${end.reason==='defeated'?'援军全部阵亡':'援军时间结束'}`,x+w/2,y+102,13,KINGDOM_UI.ink,'center',w-48);
+    }else if(detail.battleDetails){
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+86,12,KINGDOM_UI.ink,'center',w-48);
      text(ctx,detail.battleFacts.slice(2,4).join(' · '),x+w/2,y+102,12,KINGDOM_UI.ink,'center',w-48);
      const extra=[...detail.battleFacts.slice(4),...(state.spearStats?[`黄金枪击杀 ${state.spearStats.kills} 人`]:[])];
@@ -1035,7 +1038,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     text(ctx,`${label} · 本局未使用`,x+w/2+8,y+h/2,12,KINGDOM_UI.cream,'center',w-32);
    }
    const confirmation=detail.action?.type;
-   const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
+   const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','support-details':'援军记录','support-details-back':'返回战绩','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
     'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复','equip-spear':'确认装备'})[confirmation]??'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':detail.supportGuide?(detail.keepPaused?'关闭说明':'继续战斗'):'开始布防',
     'ford-reset':'重置布防',

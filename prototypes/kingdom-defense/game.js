@@ -2845,6 +2845,8 @@ function performHud(id){
  if(!game)return;
  if(id==='battle-details'&&overlay?.battleFacts){overlay.nextIn=null;overlay.battleDetails=true;return;}
  if(id==='battle-details-back'&&overlay?.battleFacts){overlay.battleDetails=false;return;}
+ if(id==='support-details'&&overlay?.battleDetails&&game.supportLastEnd){overlay.supportDetails=true;return;}
+ if(id==='support-details-back'&&overlay?.supportDetails){overlay.supportDetails=false;return;}
  if(overlay?.type==='treasure'){
   const index=Number(id.slice('treasure:'.length));
   if(!id.startsWith('treasure:')||!Number.isInteger(index)||!overlay.options[index]||document.hidden)return;
