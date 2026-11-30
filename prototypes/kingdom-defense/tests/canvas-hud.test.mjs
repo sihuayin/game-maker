@@ -416,6 +416,15 @@ for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[3
  assert.ok([...layout.buttons,layout.map,layout.status,layout.title.w>=66?layout.title:null].filter(Boolean).every(rect=>!overlaps(rect,layout.spearHint)),'黄金枪提示避开路线卡和触控区');
  assert.ok(layout.chrome.includes(layout.spearHint),'战斗标记避开黄金枪提示');
 }
+for(const [width,height,insets,anchor] of [[480,270,{}, {x:120,y:135}],[568,235,{top:12,bottom:24},{x:120,y:115}]]){
+ const view={state:{phase:'build',treasure:'spear',supportCharges:1,l:{waves:4},levelConfig:{name:'测试'}},hint:'点穿刺图标装备黄金枪',navigation:true,insets,anchor,repairRoutes:[{id:'north',count:2},{id:'south',count:1}],items:[{id:'equip-spear',glyph:'pierce'},{id:'remove',glyph:'remove'},{id:'upgrade',glyph:'upgrade'}]};
+ const layout=world.kingdomHudLayout(width,height,view);
+ assert.ok(layout.hint||layout.spearHint||layout.spearTrayHint,'短横屏打开塔菜单时仍有装备指引');
+ if(layout.spearTrayHint){
+  const before=labels.length;world.drawKingdomHud(ctx,width,height,view,images);
+  assert.ok(labels.slice(before).includes('点枪装备'),'紧凑菜单内绘制装备指引');
+ }
+}
 for(const label of ['敌情','第2波敌情','北路','南路','重甲兽人','返回布防'])assert.ok(labels.includes(label),`${label} 在画布内绘制`);
 assert.ok(calls.some(([id])=>id==='portrait-brute'),'敌情面板绘制实际兵种近像');
 for(const [width,height,left,right,bottom] of deviceSizes){

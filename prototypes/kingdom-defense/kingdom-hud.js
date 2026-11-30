@@ -377,7 +377,8 @@ function kingdomHudLayout(width,height,view){
   }
   if(spearHint)chrome.push(spearHint);
  }
- return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,spearHint,gateMarker,loot,resultLoot,routeChoice};
+ const spearTrayHint=!view.overlay&&!hint&&!spearHint&&!!tray&&view.hint==='点穿刺图标装备黄金枪'&&options.some(item=>item.id==='equip-spear');
+ return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice};
 }
 
 function fordOffersFlank({nextTrialVersion,nextRaidRoute}){
@@ -833,7 +834,7 @@ function drawKingdomHud(ctx,width,height,view,images){
  if(layout.map)drawKingdomTacticalMap(ctx,images,layout.map,view.navigation,view.quietPanels);
  if(layout.tray){
   const tray=layout.tray,close=layout.closeSelection,info=view.buildingInfo;
-  const legend=info?.repairLegend,reserve=view.repairReserve;
+  const legend=layout.spearTrayHint?null:info?.repairLegend,reserve=view.repairReserve;
   const benefitWidth=tray.w-(reserve?138:60);
   const managing=layout.options[0].glyph!==undefined;
   const anchor=view.anchor,linkX=Math.max(tray.x+8,Math.min(tray.x+tray.w-8,anchor.x));
@@ -842,7 +843,7 @@ function drawKingdomHud(ctx,width,height,view,images){
   ctx.strokeStyle='#201c13';ctx.lineWidth=3;ctx.stroke();
   ctx.strokeStyle=KINGDOM_UI.gold;ctx.lineWidth=1;ctx.stroke();
   drawKingdomBattlePanel(ctx,tray.x,tray.y,tray.w,tray.h);
-  text(ctx,info?.title??view.buildTitle??(view.settingRally?'设置集结点':managing?'防御建筑':'建造防线'),tray.x+12,tray.y+14,14,KINGDOM_UI.gold,'left',tray.w-(legend?166:60));
+  text(ctx,layout.spearTrayHint?'点枪装备':info?.title??view.buildTitle??(view.settingRally?'设置集结点':managing?'防御建筑':'建造防线'),tray.x+12,tray.y+14,14,KINGDOM_UI.gold,'left',tray.w-(legend?166:60));
   if(legend)text(ctx,legend.label,tray.x+tray.w-50,tray.y+14,12,legend.color,'right',100);
   if(info)drawKingdomSelectionBenefit(ctx,info,tray.x+12,tray.y+32,benefitWidth);
   else if(!managing){
