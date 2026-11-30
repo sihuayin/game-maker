@@ -73,6 +73,9 @@ function kingdomTreasureOptions(state){
  while(chosen.length<3)chosen.push(fallback);
  return chosen;
 }
+function kingdomSpearTargetAvailable(){
+ return game.towers.some(tower=>!tower.reinforcementTime&&content.towers[tower.type]?.levels[tower.level]?.attack!=='mark');
+}
 const oppositeFordBridge=route=>route==='north'?'south':'north';
 let progressWriteError;
 class KingdomProgressError extends Error {}
@@ -2824,7 +2827,7 @@ function performHud(id){
   if(item.id==='kit'&&game.barricade){game.barricade.repairCost=Math.max(0,game.barricade.repairCost-10);game.barricade.treasureGuard=true;}
   if(item.id==='banner')game.markPiercingBonus=.25;
   game.countdown=scout&&Number.isFinite(countdown)?Math.max(countdown,8):countdown;
-  overlay=scout??null;last=0;hint=item.id==='spear'?'选择攻击塔装备黄金枪':`获得${item.label}`;return;
+  overlay=scout??null;last=0;hint=item.id==='spear'?(kingdomSpearTargetAvailable()?'选择攻击塔装备黄金枪':'先建攻击塔，再装备黄金枪'):`获得${item.label}`;return;
  }
  if(id==='trial-report-details'||id==='trial-report-back'){
   if(game.done&&overlay?.trial&&overlay.report){
@@ -3112,7 +3115,7 @@ function performHud(id){
   if(result.ok){
    const firstRepair=recordKingdomLaneRepair(result.tower);
    refreshKingdomLaneRepair();
-   saveFordDraft();sound('build');hint=campaignPreparationStep()?'':type==='barracks'?'点击兵营设置集结点':game.phase==='build'?'点击右下开始波次':'建造成功';selected=null;buildPreview=null;
+   saveFordDraft();sound('build');hint=campaignPreparationStep()?'':game.phase==='build'&&game.treasure==='spear'&&!game.spearTower&&result.tower&&spec.levels[result.tower.level].attack!=='mark'?'选择新塔装备黄金枪':type==='barracks'?'点击兵营设置集结点':game.phase==='build'?'点击右下开始波次':'建造成功';selected=null;buildPreview=null;
    if(firstRepair&&Number.isFinite(game.countdown)&&game.countdown<LANE_REPAIR_SWITCH_SECONDS){
     const followUp=kingdomLaneFollowUp();
     if(followUp&&followUp.price<=game.coins)giveKingdomRepairSwitchTime();
