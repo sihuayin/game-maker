@@ -32,12 +32,29 @@ bannerState.markPiercingBonus=.25;
 const marked=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:1000});marked.hp=1000;marked.markTime=1;marked.markMultiplier=1.2;
 const unmarked=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:1000});
 const piercing={damage:20,attribute:'piercing',sourceSlot:0};
-e.resolveCombatHit(bannerState,marked,piercing,60);
+const bannerHit=e.resolveCombatHit(bannerState,marked,piercing,60);
+assert.equal(bannerHit.bannerTriggered,true,'有效命中向界面报告旗帜生效');
 assert.equal(marked.hp,970,'穿甲旗帜与标记共同增伤');
 assert.equal(bannerState.bannerHits,1,'只记录实际触发旗帜的命中');
-e.resolveCombatHit(bannerState,unmarked,piercing,60);
+assert.equal(e.resolveCombatHit(bannerState,unmarked,piercing,60).bannerTriggered,undefined,'未标记目标不会报告旗帜生效');
 e.resolveCombatHit(bannerState,marked,{...piercing,attribute:'blast'},60);
 e.resolveCombatHit(bannerState,marked,{damage:20,attribute:'piercing'},60);
 assert.equal(bannerState.bannerHits,1,'未标记、非穿刺和士兵攻击不计入旗帜命中');
 e.resolveCombatHit(bannerState,marked,{...piercing,damage:0},60);
 assert.equal(bannerState.bannerHits,1,'零伤害不计为有效触发');
+marked.hp=1;
+assert.equal(e.resolveCombatHit(bannerState,marked,piercing,60).bannerTriggered,true,'致命命中也报告旗帜生效');
+// A single actual piercing shot can trigger the flag separately on each marked enemy.
+const rayLevel={path:[[0,0],[300,0]],slots:[[0,0]],initialCoins:200,initialLives:10,hpMultiplier:1,waves:[{reward:0,spawns:[]}]};
+const rayState=e.createDefenseState(0,{...rayLevel,cells:[],obstacles:[],waves:1},rayLevel);
+rayState.markPiercingBonus=.25;
+const rayTypes={ray:{cost:0,levels:[{attack:'pierce',attribute:'piercing',damage:20,range:200,interval:1,pierce:{halfWidth:30,targets:2,secondaryDamage:1}}]}};
+assert.ok(e.buildTower(rayState,0,'ray',rayTypes).ok);
+for(const distance of [50,70]){
+ const enemy=e.spawnDefenseEnemy(rayState,{...c.enemies.goblin,hp:1000,speed:0});enemy.d=distance;
+ enemy.markEffects=new Map([[{}, {remaining:2,multiplier:1.2}]]);
+}
+const rayEvents=[];
+e.advanceDefenseGame(rayState,.01,{tileSize:60,towers:rayTypes,enemies:{}},event=>rayEvents.push(event));
+assert.equal(rayState.bannerHits,2,'一次贯穿命中两名标记敌人计两次');
+assert.equal(rayEvents.filter(event=>event.kind==='hit'&&event.hit?.bannerTriggered).length,2,'两个实际命中均携带旗帜触发信息');

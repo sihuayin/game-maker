@@ -450,7 +450,18 @@ function reportEvent(event){
   }
  }
  else if(event.kind==='boss-phase')hint=event.enemy.a.bossSpeedMultiplier?`${event.enemy.a.name}加速推进`:`${event.enemy.a.name}已受重伤`;
- else if(event.kind==='hit'&&event.target.a){event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
+ else if(event.kind==='hit'&&event.target.a){
+  event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');
+  if(event.hit?.bannerTriggered&&!game.bannerFeedbackSeen){
+   game.bannerFeedbackSeen=true;
+   if(battleFeedback){
+    const path=event.target.route===undefined?game.l.path:game.l.paths[event.target.route];
+    const point=positionAlongPath(path,event.target.d);
+    if(point)addKingdomBattleMark(point,'穿甲旗帜 · 生效',KINGDOM_UI.gold,1.4,{compact:'旗帜生效'});
+   }
+  }
+  if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);
+ }
  else if(event.kind==='soldier-hit'){event.soldier.attackTime=kingdomPoseDuration('soldier','attack');event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hurt'){event.soldier.hurtTime=kingdomPoseDuration('soldier','hit');event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');}
  else if(event.kind==='soldier-defeated')game.deaths.push({kind:'soldier',x:event.soldier.x,y:event.soldier.y,facing:event.soldier.facing??1,time:0});

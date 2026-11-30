@@ -2408,7 +2408,10 @@ assert.ok(drawn.includes('单次多杀 3 人 · 漏怪 0 人'),'失守后仍展�
 vm.runInContext(`(()=>{
  reset(7);game.markPiercingBonus=.25;game.wave=3;
  const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.markTime=2;enemy.markMultiplier=1.2;
- resolveCombatHit(game,enemy,{damage:1,attribute:'piercing',sourceSlot:0},60);
+ const hit=resolveCombatHit(game,enemy,{damage:1,attribute:'piercing',sourceSlot:0},60);
+ reportEvent({kind:'hit',target:enemy,hit});
+ reportEvent({kind:'hit',target:enemy,hit});
+ if(effects.filter(effect=>effect.kind==='battle-mark'&&effect.text==='穿甲旗帜 · 生效').length!==1)throw Error('旗帜高光应只出现一次');
  finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});
 })()`,world);
 drawn.length=0;vm.runInContext('draw()',world);
