@@ -575,11 +575,11 @@ function drawKingdomScout(ctx,images,layout,scout,pressed){
    if(scout.bossNotice){
     const size=compactBoss?22:30,rowHeight=compactBoss?25:38,unitTop=compactBoss?23:25;
     if(portrait)ctx.drawImage(portrait,center-column/2+2,card.y+unitTop+row*rowHeight,size,size-2);
-    text(ctx,`${unit.name} ×${unit.count}`,center+size/2-3,card.y+unitTop+size/2+row*rowHeight,12,KINGDOM_UI.cream,'center',column-size-6);
+    text(ctx,`${unit.name}${unit.threat?`·${unit.threat}`:''} ×${unit.count}`,center+size/2-3,card.y+unitTop+size/2+row*rowHeight,12,KINGDOM_UI.cream,'center',column-size-6);
    }else{
     if(portrait)ctx.drawImage(portrait,center-24,card.y+22,36,32);
     text(ctx,`×${unit.count}`,center+17,card.y+42,14,KINGDOM_UI.gold);
-    text(ctx,unit.name,center,card.y+64,12,KINGDOM_UI.cream,'center',column-6);
+    text(ctx,`${unit.name}${unit.threat?`·${unit.threat}`:''}`,center,card.y+64,12,KINGDOM_UI.cream,'center',column-6);
    }
   }
  }

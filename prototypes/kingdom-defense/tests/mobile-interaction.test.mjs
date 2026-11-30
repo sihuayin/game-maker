@@ -2079,6 +2079,12 @@ for(const [index,title,phrase] of [[5,'旗手初现','保护附近同伴'],[6,'�
  }
 }
 await vm.runInContext('openKingdomLevel(5)',world);vm.runInContext("overlay={type:'welcome',resumeCampaign:true}",world);tutorialButton('welcome-campaign');assert.equal(vm.runInContext('overlay.type',world),'lesson','恢复战役后仍展示新机制');tutorialButton('lesson-close');
+for(const [index,wave,label,absent] of [[5,1,'旗手·护同伴','工兵·破障'],[8,0,'工兵·破障','旗手·护同伴']]){
+ vm.runInContext(`reset(${index});game.wave=${wave};game.phase='build'`,world);button('scout');drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes(label)&&!drawn.includes(absent),'敌情仅为本波实际出现的特殊敌人标出作用');
+ const route=vm.runInContext('layout().overlayButtons.find(item=>item.id.startsWith("scout-route:"))',world);
+ tap(route.x+route.w/2,route.y+route.h/2);assert.equal(vm.runInContext('overlay',world),null,'威胁提示不妨碍定位入口');
+}
 vm.runInContext("campaignProgress.unlocked=14;openKingdomLevel(14)",world);await settleAssets();button('levels');
 assert.ok(vm.runInContext("layout().overlayButtons.some(b=>b.id==='campaign:14'&&!b.locked)",world),'终关出现在第三页');
 // Boss waves announce their actual routes before a player resumes preparation.
