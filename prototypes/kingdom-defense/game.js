@@ -445,6 +445,11 @@ function reportEvent(event){
   const engineer=event.enemy.a.combatId==='engineer';
   const damage=event.previous-event.hp;
   hint=event.treasureGuardTriggered?'工具箱保住路障 · 剩余 1 耐久':event.kind==='barricade-broken'?'路障损坏，敌人继续前进':engineer?`工兵破障 · 耐久 −${damage}`:'路障受击';
+  if(engineer&&!event.treasureGuardTriggered&&event.kind==='barricade-hit'&&battleFeedback){
+   const path=event.enemy.route===undefined?game.l.path:game.l.paths[event.enemy.route];
+   const point=positionAlongPath(path,event.enemy.d);
+   if(point)addKingdomBattleMark(point,`工兵破障 · −${damage}`,KINGDOM_UI.gold,1.2,{compact:`工兵 −${damage}`});
+  }
   if(event.treasureGuardTriggered&&battleFeedback){
    const path=event.enemy.route===undefined?game.l.path:game.l.paths[event.enemy.route];
    const point=positionAlongPath(path,event.enemy.d);

@@ -2181,6 +2181,12 @@ vm.runInContext(`(()=>{
 })()`,world);
 assert.equal(vm.runInContext('hint',world),'工兵破障 · 耐久 −25','工兵实际攻击时显示耐久损失');
 assert.equal(vm.runInContext('game.barricade.hp',world),95,'提示与真实耐久一致');
+assert.ok(vm.runInContext("effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='工兵破障 · −25')",world),'工兵破障使用独立战斗高光');
+vm.runInContext(`(()=>{
+ const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=game.barricade.distance;
+ advanceDefenseEnemies(game,.05,60,reportEvent);
+})()`,world);
+assert.ok(vm.runInContext("effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='工兵破障 · −25')",world),'普通敌人后续攻击不会抹去工兵高光');
 vm.runInContext(`(()=>{
  game.enemies=[];game.barricade.hp=5;game.barricade.treasureGuard=true;
  const engineer=spawnDefenseEnemy(game,content.enemies.engineer);engineer.d=game.barricade.distance;
