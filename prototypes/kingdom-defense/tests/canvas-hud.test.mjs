@@ -438,6 +438,13 @@ for(const [width,height,insets] of [[320,180,{left:24,right:24}],[480,200,{top:1
  assert.ok(labels.slice(before).some(label=>String(label).includes('援军阵亡')),'紧凑屏幕绘制撤离原因');
  assert.ok(layout.buttons.some(button=>button.id==='start'),'主动开波按钮保留');
 }
+{
+ const view={state:{phase:'build',wave:2,done:false,supportCharges:1,supportLastEnd:{wave:2,reason:'defeated'},l:{waves:4},levelConfig:{name:'测试'}},navigation:true,insets:{left:24,right:24},repairRoutes:[{id:'north',count:2},{id:'south',count:1}],gate:{preview:true,available:true,preparing:true,route:'north',next:'south',anchor:{x:150,y:90}}};
+ const layout=world.kingdomHudLayout(320,180,view);
+ assert.ok(layout.buttons.some(button=>button.id==='gate-confirm'),'闸门预览保留确认按钮');
+ const before=labels.length;world.drawKingdomHud(ctx,320,180,view,images);
+ assert.ok(labels.slice(before).some(label=>String(label).includes('援军阵亡')),'闸门预览时仍显示撤离原因');
+}
 for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[320,568,{}]]){
  const view={state:{phase:'build',wave:2,supportCharges:1,supportLastEnd:{wave:2,reason:'defeated'}},navigation:true,insets,repairRoutes:[{id:'north',count:2},{id:'south',count:1}]};
  const layout=world.kingdomHudLayout(width,height,view);

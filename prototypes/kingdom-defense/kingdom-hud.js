@@ -768,8 +768,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    const details=lesson?(view.gate?.preview?'':'可先预览'):held?`暂停 · 余 ${seconds}`:timer?seconds:reward?`补给+${reward.base}${reward.bonus?` · 零漏+${reward.bonus}`:''}`:'';
    const titleY=cy-(details?7:0);
    drawKingdomGlyph(ctx,'play',b.x+15,titleY,15,color);
-   const opening=layout.supportNoticeFallback?(state.supportLastEnd.reason==='defeated'?'援军阵亡 · 开波':'援军撤离 · 开波'):lesson?'开战':`开始第${wave}波`;
-   text(ctx,opening,cx+8,titleY,layout.supportNoticeFallback?11:15,color,'center',b.w-36);
+   text(ctx,lesson?'开战':`开始第${wave}波`,cx+8,titleY,15,color,'center',b.w-36);
    if(timer&&!lesson)drawKingdomGlyph(ctx,held?'pause':'timer',cx-(held?38:18),cy+10,13,KINGDOM_UI.gold);
    if(details)text(ctx,details,cx+(timer&&!lesson?7:0),cy+10,12,KINGDOM_UI.gold,'center',b.w-10);
   }
@@ -815,6 +814,10 @@ function drawKingdomHud(ctx,width,height,view,images){
     text(ctx,`${name}漏${b.route.count} ›`,cx,cy-(status?7:0),12,b.route.active?KINGDOM_UI.gold:route.color,'center',b.w-12);
     if(status)text(ctx,status,cx,cy+10,10,KINGDOM_UI.gold,'center',b.w-8);
    }
+  }
+  else if(b.id==='levels'&&layout.supportNoticeFallback){
+   text(ctx,'选关',cx,cy-8,12,color,'center',b.w-8);
+   text(ctx,state.supportLastEnd.reason==='defeated'?'援军阵亡':'援军撤离',cx,cy+10,10,KINGDOM_UI.gold,'center',b.w-6);
   }
   else {
    const label=b.id==='speed'?`${state?.speed||1}×`:b.id==='continue-campaign'?'继续战役':b.id==='levels'?(view.trial?.active?'选关':`选关 ${view.levelIndex+1}/${view.levelCount}`):state?.done?'已结束':state?.phase==='wave'?'战斗中':state?.paused?'已暂停':'开始波次';
