@@ -2614,6 +2614,11 @@ function kingdomRepairCountdownHeld(anchor){
  const building=selectedKingdomBuilding();
  return !!(building&&kingdomRepairUpgradeRoute(building));
 }
+function kingdomSpearCountdownHeld(anchor){
+ if(!Number.isFinite(game?.countdown)||game.phase!=='build'||game.treasure!=='spear'||game.spearTower||settingRally||game.loot.placing||!(anchor??kingdomSelectionAnchor()))return false;
+ const building=selectedKingdomBuilding();
+ return !!(building&&building.type!=='barracks'&&building.current.attack!=='mark'&&!building.unit.reinforcementTime);
+}
 
 function hudView(drawMap=false){
  const offset=cameraOffset(),anchor=kingdomSelectionAnchor(offset),visible=!!anchor;
@@ -2632,7 +2637,7 @@ function hudView(drawMap=false){
   if(game.phase==='wave'&&notices)view.laneBreaches=Object.keys(game.l.paths).filter(route=>notices.has(route))
    .map(route=>({route,count:notices.get(route).count}));
   view.autoStart=!isFordChallenge(game.trialVersion)&&kingdomAutoStart();
-  view.repairCountdownHeld=visible&&kingdomRepairCountdownHeld(anchor);
+  view.repairCountdownHeld=visible&&(kingdomRepairCountdownHeld(anchor)||kingdomSpearCountdownHeld(anchor));
   view.powerSaving=kingdomPowerSaving();
   view.campaignPreparation=campaignPreparationStep();
   view.fordPreparationLesson=fordPreparationLesson();
@@ -3275,7 +3280,7 @@ document.addEventListener('visibilitychange',()=>{
   audioContext=null;lastSound=0;
  }
 });
-function kingdomLiveBattle(){return game&&!game.done&&!game.paused&&!progressWriteError&&!overlay&&!fordIntroWaiting()&&game.fordTimingLesson!=='choose'&&!kingdomRepairCountdownHeld();}
+function kingdomLiveBattle(){return game&&!game.done&&!game.paused&&!progressWriteError&&!overlay&&!fordIntroWaiting()&&game.fordTimingLesson!=='choose'&&!kingdomRepairCountdownHeld()&&!kingdomSpearCountdownHeld();}
 function kingdomResultAnimating(){
  return game?.done&&(overlay?.type==='win'||overlay?.type==='lose')&&
   (game.deaths.length||effects.length||lootAnimations.length||game.homeHurt>0||overlay.armorCelebration);

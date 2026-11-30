@@ -2239,7 +2239,11 @@ vm.runInContext("buildTower(game,0,'archer',content.towers);game.wave=2;game.pha
 vm.runInContext("overlay.options=[...KINGDOM_TREASURES.filter(item=>item.id==='spear'),...overlay.options]",world);
 const spearChoice=vm.runInContext("overlay.options.findIndex(item=>item.id==='spear')",world);
 tutorialButton(`treasure:${spearChoice}`);
-vm.runInContext('selectKingdomSite(0)',world);assert.match(vm.runInContext('hint',world),/装备黄金枪/);button('equip-spear');tutorialButton('confirm-accept');
+vm.runInContext('game.countdown=1;selectKingdomSite(0);last=1000;frame(1500);frame(2000)',world);
+assert.equal(vm.runInContext('game.countdown',world),1,'选中可装备塔时保留自动开波剩余时间');
+assert.equal(vm.runInContext('hudView().repairCountdownHeld',world),true,'开波按钮显示倒计时暂停');
+assert.match(vm.runInContext('hint',world),/装备黄金枪/);button('equip-spear');tutorialButton('confirm-accept');
+assert.equal(vm.runInContext('kingdomSpearCountdownHeld()',world),false,'装备后恢复计时');
 assert.equal(vm.runInContext('game.spearTower.slot',world),0,'黄金枪由玩家选塔装备');
 assert.match(vm.runInContext('kingdomBuildingInfo(selectedKingdomBuilding()).title',world),/黄金枪/,'选中装备塔可查看黄金枪状态');
 const spearMarkers=()=>vm.runInContext(`(()=>{
@@ -2258,6 +2262,9 @@ assert.equal(vm.runInContext('game.spearTower',world),null,'出售后可重新�
 assert.equal(vm.runInContext('game.treasure',world),'spear');
 assert.equal(spearMarkers().length,0,'出售后战场不再显示旧塔标识');
 vm.runInContext("buildTower(game,1,'archer',content.towers);selectKingdomSite(1)",world);
+assert.equal(vm.runInContext('kingdomSpearCountdownHeld()',world),true,'重新指定时同样暂缓计时');
+vm.runInContext("performHud('close-selection')",world);assert.equal(vm.runInContext('kingdomSpearCountdownHeld()',world),false,'关闭菜单恢复计时');
+vm.runInContext('selectKingdomSite(1)',world);
 button('equip-spear');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower.slot',world),1,'出售后可指定另一座塔');
 assert.equal(spearMarkers().length,1,'重新装备后只显示新塔标识');
@@ -2272,6 +2279,13 @@ const markerSpacing=vm.runInContext(`(()=>{
 })()`,world);
 assert.ok(markerSpacing.length>=3&&markerSpacing.every(distance=>distance>15),'黄金枪标识避开三级塔等级点与补防标记');
 vm.runInContext('repairSlots=[]',world);
+vm.runInContext("reset(7);buildTower(game,0,'archer',content.towers);game.treasure='spear';game.countdown=1;selectKingdomSite(0);last=1000;frame(2000);performHud('close-selection');frame(10000)",world);
+assert.equal(vm.runInContext('game.countdown',world),1,'关闭菜单后的首帧不会消耗暂停期间的时间');
+vm.runInContext('frame(10500)',world);
+assert.ok(vm.runInContext('game.countdown<1&&game.phase==="build"',world),'关闭菜单后倒计时继续');
+vm.runInContext("selectKingdomSite(0);performHud('start')",world);
+assert.equal(vm.runInContext('game.phase',world),'wave','暂停倒计时时仍可主动开波');
+vm.runInContext('reset(7)',world);
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
 assert.deepEqual(Array.from(vm.runInContext('content.levels.map(level=>level.treasureWave??0)',world)),[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2],'宝物从第五关起逐步开放');
 for(const index of [4,5]){
