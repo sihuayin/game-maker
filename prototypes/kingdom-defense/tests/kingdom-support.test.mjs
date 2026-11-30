@@ -35,3 +35,14 @@ for(const win of [true,false]){
  assert.equal(battle.support,null,'胜败后移除临时援军');
  assert.equal(enemy.blockedBy,null,'胜败后释放援军拦截的敌人');
 }
+const victory=engine.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+assert.ok(engine.beginDefenseWave(victory));assert.ok(engine.deployDefenseSupport(victory,p,content.barracks).ok);
+victory.queue=[];engine.advanceDefenseGame(victory,.05,rules);
+assert.ok(victory.done&&victory.lives>0,'正常波次结算胜利');assert.equal(victory.support,null);
+const loss=engine.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+assert.ok(engine.beginDefenseWave(loss));assert.ok(engine.deployDefenseSupport(loss,p,content.barracks).ok);
+loss.queue=[];loss.lives=1;
+const escape=engine.spawnDefenseEnemy(loss,content.enemies.goblin);
+escape.d=engine.defensePathGeometry(level.path).total-20;
+for(let i=0;i<100&&!loss.done;i++)engine.advanceDefenseGame(loss,.05,rules);
+assert.ok(loss.done&&loss.lives===0,'敌人抵达城堡触发失败');assert.equal(loss.support,null);
