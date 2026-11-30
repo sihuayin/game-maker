@@ -420,7 +420,9 @@ function reportEvent(event){
    effects.push({kind:'flame-contact',x:impact.x,y:impact.y,life:.15,max:.15});
   }
  }
- else if(event.kind==='multi-kill'&&battleFeedback){
+ else if(event.kind==='multi-kill'){
+  game.bestMultiKill=Math.max(game.bestMultiKill??0,event.count);
+  if(!battleFeedback)return;
   const name=content.towers[event.towerType].name;
   const action={cannon:'一炮',ballista:'贯穿',flame:'扇面'}[event.towerType];
   const [x,y]=game.l.slots[event.sourceSlot];
@@ -578,6 +580,7 @@ function reportEvent(event){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
+   if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);
    facts.push(`漏怪 ${game.totalLeaks??0} 人`);
    if(game.barricade)facts.push(`路障 ${game.barricade.hp}/${game.barricade.max}`);
    if(facts.length<2)facts.push(`剩余生命 ${game.lives}`);

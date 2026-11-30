@@ -939,8 +939,9 @@ function drawKingdomHud(ctx,width,height,view,images){
    if(detail.battleFacts){
     if(detail.battleDetails){
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+86,12,KINGDOM_UI.ink,'center',w-48);
-     text(ctx,detail.battleFacts.slice(2).join(' · '),x+w/2,y+102,12,KINGDOM_UI.ink,'center',w-48);
-     if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+118,12,KINGDOM_UI.ink,'center',w-48);
+     text(ctx,detail.battleFacts.slice(2,4).join(' · '),x+w/2,y+102,12,KINGDOM_UI.ink,'center',w-48);
+     const extra=[...detail.battleFacts.slice(4),...(state.spearStats?[`黄金枪击杀 ${state.spearStats.kills} 人`]:[])];
+     if(extra.length)text(ctx,extra.join(' · '),x+w/2,y+118,12,KINGDOM_UI.ink,'center',w-48);
      if(state.treasureChoice?.selected){
       const choice=state.treasureChoice,selected=choice.options.find(item=>item.id===choice.selected);
       if(selected)text(ctx,`宝物：${choice.options.map(item=>item.label).join('、')} · 选${selected.label}`,x+w/2,y+134,11,KINGDOM_UI.ink,'center',w-48);
