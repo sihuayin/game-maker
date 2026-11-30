@@ -42,6 +42,11 @@ function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
     if (direct) Object.assign(shot, { direct, angle: tower.angle, range: spec.range, pierce: spec.pierce, coneDegrees: spec.coneDegrees });
     else state.shots.push(shot);
     fired.push({ tower, shot });
+    if (state.spearTower===tower && ++tower.spearShots%3===0) {
+      const bonus={...shot,damage:shot.damage*.5,spearBonus:true};
+      if (!direct) state.shots.push(bonus);
+      fired.push({tower,shot:bonus});
+    }
   }
   return fired;
 }

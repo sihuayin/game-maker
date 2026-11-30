@@ -60,6 +60,14 @@ const KINGDOM_LOOT={gold:{label:'金币袋',glyph:'coin',color:'#ffe291'},order:
 const KINGDOM_ORDER_SECONDS=6;
 const KINGDOM_ORDER_BONUS=.35;
 const KINGDOM_REINFORCEMENT_SECONDS=12;
+const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备攻击塔 · 额外一击'},
+ {id:'kit',label:'工匠工具箱',description:'修障减价 · 首次保住路障'},
+ {id:'coins',label:'金币补给',description:'立即获得 40 金'}];
+function kingdomTreasureOptions(){
+ const options=KINGDOM_TREASURES.slice();
+ for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
+ return options;
+}
 const oppositeFordBridge=route=>route==='north'?'south':'north';
 let progressWriteError;
 class KingdomProgressError extends Error {}
@@ -364,6 +372,7 @@ function reportEvent(event){
  }
  if(event.kind==='fired'){
   const {tower,shot}=event;
+  if(shot.spearBonus){const [x,y]=game.l.slots[tower.slot];addKingdomBattleMark({x,y},'黄金枪 · 额外一击',KINGDOM_UI.gold,1.1,{});}
   tower.attackTime=shot.attack==='cone'?.4:.3;
   event.tower.attackAngle=event.tower.angle;
   if(shot.direct){
@@ -477,7 +486,10 @@ function reportEvent(event){
   const summary=kingdomWaveLeaks();
   hint=bonus?`补给+${base} · 零漏+${bonus}`:summary?`${summary} · +${base}金币`:`守城补给 +${base}金币`;
   const scout=nextKingdomWaveScout();
-  if(scout.bossNotice){
+  if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
+   game.treasureOffered=true;game.countdown=null;
+   overlay={type:'treasure',options:kingdomTreasureOptions()};last=0;
+  }else if(scout.bossNotice){
    if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
    overlay=scout;last=0;
   }
@@ -1089,6 +1101,7 @@ function reset(index,trialBridge,trialVersion='base',campaignReturn=null,trialIn
  const preparation=campaignPreparationStep();
  if(preparation)game.countdown=null;
  game.loot={held:null,killsUntilDrop:0,orderTime:0,reinforcement:null,placing:false,loading:false};
+ game.treasure=null;
  sceneDetails=kingdomSceneDetails(config);
  const rows=[...config.slots,...Object.values(config.paths??{main:config.path}).flat()].map(([,y])=>y);
  const goalY=config.goalContact?.y??config.path.at(-1)[1];
@@ -2084,6 +2097,7 @@ function hudItems(building,repairRoute){
    ...(type==='barracks'?[{id:'rally',glyph:'rally',disabled:game.paused}]:[]),
    ...(next?[{id:'upgrade',glyph:'upgrade',price:next.upgradeCost,disabled:game.paused||game.coins<next.upgradeCost}]:[]),
    ...(game.levelConfig.tacticalUpgrades&&next&&current.attack!=='mark'?[{id:'tower-details',glyph:'tower-details',active:detailedBuilding===building.unit}]:[]),
+   ...(game.treasure==='spear'&&!game.spearTower&&type!=='barracks'&&current.attack!=='mark'&&!building.unit.reinforcementTime&&game.phase==='build'?[{id:'equip-spear',glyph:'pierce'}]:[]),
    {id:'remove',glyph:'remove',disabled:game.paused}
   ];
  }
@@ -2741,6 +2755,14 @@ function performHud(id){
   return;
  }
  if(!game)return;
+ if(overlay?.type==='treasure'){
+  const index=Number(id.slice('treasure:'.length));
+  if(!id.startsWith('treasure:')||!Number.isInteger(index)||!overlay.options[index]||document.hidden)return;
+  const item=overlay.options[index];game.treasure=item.id;
+  if(item.id==='coins')game.coins+=40;
+  if(item.id==='kit'&&game.barricade){game.barricade.repairCost=Math.max(0,game.barricade.repairCost-10);game.barricade.treasureGuard=true;}
+  overlay=null;last=0;hint=item.id==='spear'?'选择攻击塔装备黄金枪':`获得${item.label}`;return;
+ }
  if(id==='trial-report-details'||id==='trial-report-back'){
   if(game.done&&overlay?.trial&&overlay.report){
    overlay.reportOpen=id==='trial-report-details';
@@ -2883,16 +2905,22 @@ function performHud(id){
    hint=result.ok?'路障已修复':result.reason==='insufficient-coins'?'金币不足':result.reason==='full'?'路障耐久已满':'暂时无法修复';
    return;
   }
+  if(action.type==='equip-spear'){
+   const tower=game.towers.find(t=>t.slot===action.slot);
+   if(game.phase==='build'&&!game.paused&&game.treasure==='spear'&&!game.spearTower&&tower&&tower.type!=='marker'&&!tower.reinforcementTime){game.spearTower=tower;tower.spearShots=0;hint='黄金枪已装备';}
+   return;
+  }
   if(action.type==='remove'){
    const barracks=game.barracks.find(b=>b.slot===action.slot),tower=game.towers.find(t=>t.slot===action.slot);
    const result=barracks?removeBarracks(game,barracks):removeTower(game,tower);
    if(result.ok){
+    if(tower&&tower===game.spearTower)game.spearTower=null;
     if(tower&&tower===game.loot.reinforcement)game.loot.reinforcement=null;
     if(tower)game.laneRepairs?.delete(tower);
     refreshKingdomLaneRepair();
     saveFordDraft();
    }
-   selected=null;settingRally=false;hint=result.ok?'建筑已移除':'暂时无法拆除';return;
+   selected=null;settingRally=false;hint=result.ok?(tower&&game.treasure==='spear'&&!game.spearTower?'建筑已移除 · 黄金枪可装备':'建筑已移除'):'暂时无法拆除';return;
   }
  }
  if(id==='barricade-repair'){
@@ -2997,13 +3025,16 @@ function performHud(id){
  const building=selectedKingdomBuilding();
  const barracks=building?.type==='barracks'?building.unit:null,tower=building&&!barracks?building.unit:null;
  if(id==='tower-details'&&game.levelConfig.tacticalUpgrades&&building?.next){detailedBuilding=detailedBuilding===building.unit?null:building.unit;return;}
+ if(id==='equip-spear'&&tower&&game.treasure==='spear'&&!game.spearTower&&game.phase==='build'&&!tower.reinforcementTime&&building.current.attack!=='mark'){
+  overlay={type:'confirm',title:'装备黄金枪？',message:'每三次攻击追加一次半伤害攻击',action:{type:'equip-spear',slot:tower.slot}};return;
+ }
  if(id==='rally'&&barracks){settingRally=!settingRally;hint=settingRally?'点击道路设置集结点':'已取消设置集结点';return;}
  if(id==='upgrade'){
   const result=barracks?upgradeBarracks(game,barracks,building.next):tower?upgradeTower(game,tower,content.towers):null;
   if(result?.ok){recordKingdomLaneRepair(result.tower);refreshKingdomLaneRepair();saveFordDraft();}
   hint=result?.ok?`${building.name}已升到${building.unit.level+1}级`:'金币不足';return;
  }
- if(id==='remove'&&(barracks||tower)){overlay={type:'confirm',title:`拆除${building.name}？`,message:'拆除后不返还金币',action:{type:'remove',slot:selected}};return;}
+ if(id==='remove'&&(barracks||tower)){overlay={type:'confirm',title:`拆除${building.name}？`,message:tower===game.spearTower?'黄金枪返回待装备，拆除不返还金币':'拆除后不返还金币',action:{type:'remove',slot:selected}};return;}
  if(id.startsWith('build:')){
   const type=id.slice(6),spec=content.towers[type];
   if(type!=='barracks'&&(!spec||!kingdomTowerAvailable(spec,game.i,content)))return;

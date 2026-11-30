@@ -319,7 +319,7 @@ function kingdomHudLayout(width,height,view){
   if(unused)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
-  const ids=replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
+  const ids=type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
    :type==='error'?(view.overlay.recover?['load-recover','load-retry']:view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']:type==='lesson'?['lesson-close']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
@@ -905,6 +905,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     case 'error': title='加载失败';message=detail.message;break;
     case 'confirm': title=detail.title;message=detail.message;break;
     case 'lesson': title=detail.title;message=detail.message;break;
+    case 'treasure': title='选择本关宝物';message='选择一项 · 只在本关生效';break;
     case 'tutorial': {
      const step=detail.step??0;
      [title,message]=steps[step];progress=`${step+1} / ${steps.length}`;
@@ -977,7 +978,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    const confirmation=detail.action?.type;
    const actions={'replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
-    'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复'})[confirmation]??'切换关卡',
+    'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复','equip-spear':'确认装备'})[confirmation]??'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':'开始布防',
     'ford-reset':'重置布防',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
@@ -993,6 +994,10 @@ function drawKingdomHud(ctx,width,height,view,images){
     if(b.id==='trial-invite'){
      text(ctx,'试守双渡口',b.x+b.w/2,b.y+14,14,KINGDOM_UI.gold,'center',b.w-10);
      text(ctx,'练习把前后队分到两桥',b.x+b.w/2,b.y+31,11,KINGDOM_UI.cream,'center',b.w-10);
+    }else if(b.id.startsWith('treasure:')){
+     const item=detail.options[Number(b.id.slice('treasure:'.length))];
+     text(ctx,item.label,b.x+b.w/2,b.y+14,13,KINGDOM_UI.gold,'center',b.w-8);
+     text(ctx,item.description,b.x+b.w/2,b.y+32,10,KINGDOM_UI.cream,'center',b.w-8);
     }else if(b.id==='ford-variant'&&fordOffersFlank(detail))drawFordChallengeLabel(ctx,b,detail);
     else text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,15,KINGDOM_UI.cream,'center',b.w-16);
    }

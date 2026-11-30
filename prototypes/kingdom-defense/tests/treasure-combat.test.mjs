@@ -1,0 +1,17 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const e=vm.createContext({});
+for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),e);
+const c=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+const level={...c.levels[7],waves:[{reward:0,spawns:[{enemy:'brute',at:0}]}]};
+const state=e.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+const tower=e.buildTower(state,0,'archer',c.towers).tower;tower.spearShots=0;state.spearTower=tower;
+assert.ok(e.beginDefenseWave(state));
+const events=[];for(let i=0;i<140&&!state.done;i++)e.advanceDefenseGame(state,.05,{tileSize:60,towers:c.towers,enemies:c.enemies},event=>events.push(event));
+const shots=events.filter(event=>event.kind==='fired');
+assert.ok(shots.filter(event=>event.shot.spearBonus).length>=1,'黄金枪产生额外攻击');
+const bonus=shots.find(event=>event.shot.spearBonus).shot;
+assert.equal(bonus.damage,c.towers.archer.levels[0].damage*.5,'额外攻击使用候选半伤害');
+assert.ok(events.some(event=>event.kind==='hit'&&event.hit),'伤害由共享战斗规则结算');
+console.log('黄金枪额外攻击通过');
