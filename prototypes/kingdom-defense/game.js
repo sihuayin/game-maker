@@ -452,13 +452,10 @@ function reportEvent(event){
  else if(event.kind==='boss-phase')hint=event.enemy.a.bossSpeedMultiplier?`${event.enemy.a.name}加速推进`:`${event.enemy.a.name}已受重伤`;
  else if(event.kind==='hit'&&event.target.a){
   event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');
-  if(event.hit?.bannerTriggered&&!game.bannerFeedbackSeen){
-   game.bannerFeedbackSeen=true;
-   if(battleFeedback){
+  if(event.hit?.bannerTriggered&&!game.bannerFeedbackSeen&&battleFeedback&&!effects.some(effect=>effect.bannerFeedback)){
     const path=event.target.route===undefined?game.l.path:game.l.paths[event.target.route];
     const point=positionAlongPath(path,event.target.d);
-    if(point)addKingdomBattleMark(point,'穿甲旗帜 · 生效',KINGDOM_UI.gold,1.4,{compact:'旗帜生效'});
-   }
+    if(point){addKingdomBattleMark(point,'穿甲旗帜 · 生效',KINGDOM_UI.gold,1.4,{compact:'旗帜生效'});effects.at(-1).bannerFeedback=true;}
   }
   if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);
  }
@@ -720,7 +717,8 @@ function drawKingdomBattleMarks(focus,healthBars,rewardLabels,marks){
  for(const label of rewardLabels)zones.push({x:label.x-label.halfWidth-gap,y:label.y-label.halfHeight-gap,w:2*(label.halfWidth+gap),h:2*(label.halfHeight+gap)});
  ctx.save();
  const badge={};
- for(const {x,y,text,color,life,width,compact} of marks){
+ for(const mark of marks){
+  const {x,y,text,color,life,width,compact}=mark;
   for(const label of compact?[text,compact]:[text]){
    const abbreviated=label!==text,w=(abbreviated?66:width)*pixel,h=20*pixel;
    Object.assign(badge,{w,h});
@@ -733,6 +731,7 @@ function drawKingdomBattleMarks(focus,healthBars,rewardLabels,marks){
    ctx.globalAlpha=Math.min(1,life/.27);
    drawKingdomBattlePanel(ctx,badge.x,badge.y,w,h);
    drawKingdomText(ctx,label,badge.x+w/2,badge.y+h/2,12*pixel,color,'center',w-8*pixel);
+   if(mark.bannerFeedback)game.bannerFeedbackSeen=true;
    break;
   }
  }

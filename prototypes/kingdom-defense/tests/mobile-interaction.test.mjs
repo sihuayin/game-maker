@@ -2412,6 +2412,11 @@ vm.runInContext(`(()=>{
  reportEvent({kind:'hit',target:enemy,hit});
  reportEvent({kind:'hit',target:enemy,hit});
  if(effects.filter(effect=>effect.kind==='battle-mark'&&effect.text==='穿甲旗帜 · 生效').length!==1)throw Error('旗帜高光应只出现一次');
+ const mark=effects.find(effect=>effect.bannerFeedback);
+ drawKingdomBattleMarks({zones:[],bounds:{left:10000,top:10000,right:10100,bottom:10100}},[],[],[mark]);
+ if(game.bannerFeedbackSeen)throw Error('镜头外未画出的提示不能标记为已显示');
+ drawKingdomBattleMarks({zones:[],bounds:{left:-1000,top:-1000,right:2000,bottom:2000}},[],[],[mark]);
+ if(!game.bannerFeedbackSeen)throw Error('实际绘制后应标记提示已显示');
  finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});
 })()`,world);
 drawn.length=0;vm.runInContext('draw()',world);
