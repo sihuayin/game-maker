@@ -2085,3 +2085,12 @@ vm.runInContext('game.coins=100;game.barricade.hp=30;beginDefenseWave(game);repo
 assert.ok(vm.runInContext("layout().buttons.some(button=>button.id==='barricade-repair')",world),'战斗中仍可查看路障状态');
 button('barricade-repair');assert.equal(vm.runInContext('hint',world),'战斗中无法修复路障');
 assert.equal(vm.runInContext('game.coins',world),100);assert.equal(vm.runInContext('game.barricade.hp',world),30);assert.equal(vm.runInContext('overlay',world),null);
+button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'战斗中可进入援军选点');
+button('support');assert.equal(vm.runInContext('game.supportSelecting',world),false,'取消不消耗次数');
+assert.equal(vm.runInContext('game.supportCharges',world),2);
+button('support');vm.runInContext('camera.fit=true;configureCamera()',world);
+const supportPoint=vm.runInContext('positionAlongPath(game.l.path,300)',world);
+mapTap(supportPoint.x,supportPoint.y);
+assert.equal(vm.runInContext('game.supportCharges',world),1,'点击道路部署援军');
+assert.equal(vm.runInContext('game.support.soldiers.length',world),2);
+vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.supportCharges',world),2,'重试恢复援军次数');

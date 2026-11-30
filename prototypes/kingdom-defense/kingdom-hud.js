@@ -360,6 +360,13 @@ function kingdomHudLayout(width,height,view){
   const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
   if(place){buttons.push(place);chrome.push(place);}
  }
+ if(view.state?.supportCharges!==undefined&&!view.state.done&&!view.overlay){
+  const occupied=[...buttons,...options,map,tray,closeSelection,gateMarker,status,title,capsule,hint].filter(Boolean);
+  const candidates=[];
+  for(let y=bottom-actionTap;y>=top+tap+8;y-=actionTap+6)for(let x=right-108;x>=left;x-=114)candidates.push({id:'support',x,y,w:108,h:actionTap});
+  const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
+  if(place){buttons.push(place);chrome.push(place);}
+ }
  return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,gateMarker,loot,resultLoot,routeChoice};
 }
 
@@ -696,6 +703,10 @@ function drawKingdomHud(ctx,width,height,view,images){
     :gate.available?`可改道 · ${gate.movable} 敌`:'主力已过岔口');
    text(ctx,label,cx,cy-(status?8:0),15,color);
    if(status)text(ctx,status,cx,cy+11,11,disabled?color:KINGDOM_ROUTES[gate.preview||gate.repairTarget?gate.next:gate.route].color,'center',b.w-10);
+  }
+  else if(b.id==='support'){
+   text(ctx,state.supportSelecting?'取消选点':'王国支援',cx,cy-9,14,color,'center',b.w-8);
+   text(ctx,`剩余 ${state.supportCharges} 次`,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
   }
   else if(b.id==='barricade-repair'){
    const barricade=state.barricade;

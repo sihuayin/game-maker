@@ -59,8 +59,8 @@ function upgradeBarracks(state,barracks,next) {
   return {ok:true,barracks};
 }
 
-function advanceBarracks(state,dt,positionOf,emit) {
-  for(const barracks of state.barracks) {
+function advanceBarracks(state,dt,positionOf,emit,groups=state.barracks) {
+  for(const barracks of groups) {
     const spec=barracks.spec;
     for(let i=barracks.pending.length-1;i>=0;i--){
       barracks.pending[i].remaining-=dt;
@@ -90,9 +90,32 @@ function advanceBarracks(state,dt,positionOf,emit) {
       const enemyAttacks=enemy.meleeCool<=0;
       if(soldier.cool<=0){soldier.cool=spec.attackInterval;const protection=defenseProtectionSnapshot(state,[enemy],positionOf);const hit=resolveCombatHit(state,enemy,{damage:spec.damage,attack:'single'},0,protection.get(enemy));emit({kind:'soldier-hit',soldier,target:enemy,hit});}
       if(enemyAttacks){enemy.meleeCool=enemy.a.attackInterval??1;soldier.hp-=enemy.a.damage??5;emit({kind:'soldier-hurt',soldier,enemy});}
-      if(soldier.hp<=0){enemy.blockedBy=null;soldier.target=null;soldier.dead=true;barracks.pending.push({index:soldier.index,remaining:spec.respawnTime});emit({kind:'soldier-defeated',soldier});}
+      if(soldier.hp<=0){enemy.blockedBy=null;soldier.target=null;soldier.dead=true;if(!barracks.temporary)barracks.pending.push({index:soldier.index,remaining:spec.respawnTime});emit({kind:'soldier-defeated',soldier});}
       if(enemy.remove){enemy.blockedBy=null;soldier.target=null;}
     }
     barracks.soldiers=barracks.soldiers.filter(s=>!s.dead);
   }
+}
+
+// The support squad shares soldier combat, but never occupies a foundation or respawns.
+function deployDefenseSupport(state,point,spec) {
+  if (!state || state.done || state.paused || state.phase !== 'wave' || !state.supportCharges || state.support) return {ok:false,reason:'inactive'};
+  if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return {ok:false,reason:'invalid-point'};
+  const road=nearestBarracksRoad(state,point);
+  if (!road || road.distance>20) return {ok:false,reason:'not-on-road'};
+  const contact=state.levelConfig.goalContact, goal=contact?[contact.x,contact.y]:state.l.path.at(-1);
+  if (Math.hypot(road.point.x-goal[0],road.point.y-goal[1])<(state.levelConfig.goalRallyExclusion??0)) return {ok:false,reason:'too-close-to-goal'};
+  const squadSpec={...spec,count:2};
+  state.support={temporary:true,remaining:8,rally:road.point,spec:squadSpec,pending:[],soldiers:Array.from({length:2},(_,index)=>({index,x:road.point.x,y:road.point.y,hp:spec.hp,max:spec.hp,cool:0,target:null}))};
+  state.supportCharges--;
+  return {ok:true,point:road.point};
+}
+
+function advanceDefenseSupport(state,dt,positionOf,emit) {
+  const support=state.support;
+  advanceBarracks(state,dt,positionOf,emit,[support]);
+  support.remaining=Math.max(0,support.remaining-dt);
+  if (support.remaining>0 && support.soldiers.length) return;
+  for(const soldier of support.soldiers) if(soldier.target?.blockedBy===soldier) soldier.target.blockedBy=null;
+  state.support=null;
 }

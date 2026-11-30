@@ -7,6 +7,7 @@ function createDefenseState(index, base, levelConfig) {
     wave: 0, phase: 'build', towers: [], barracks: [], enemies: [], shots: [], deaths: [], queue: [], clock: 0,
     speed: 1, done: false, homeHurt: 0, bursts: [], paused: false,
     countdown: waveCountdown(levelConfig, 0),
+    ...(levelConfig.id === 'campaign-8' ? { supportCharges: 2, support: null } : {}),
     ...(levelConfig.routeGate ? { routeGate: createDefenseRouteGate(levelConfig) } : {}),
     ...(levelConfig.barricade ? { barricade: createDefenseBarricade(levelConfig.barricade) } : {})
   };
@@ -48,6 +49,7 @@ function stepDefenseGame(state, dt, rules, emit) {
     updateDefenseMarks(enemy);
   }
   if (state.barracks.length) advanceBarracks(state, dt, positionOf, emit);
+  if (state.phase === 'wave' && state.support) advanceDefenseSupport(state, dt, positionOf, emit);
   const valid = target => Boolean(target && !target.remove && !target.removed && (!target.a || positionOf(target)));
   const canAttack = (tower, target) => {
     const spec = rules.towers[tower.type].levels[tower.level];

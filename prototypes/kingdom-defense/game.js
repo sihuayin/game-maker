@@ -349,7 +349,7 @@ function reportEvent(event){
   gatePulse=Math.max(0,gatePulse-event.dt);
   for(const tower of game.towers)tower.attackTime=Math.max(0,(tower.attackTime||0)-event.dt);
   for(const enemy of game.enemies)enemy.attackTime=Math.max(0,(enemy.attackTime||0)-event.dt);
-  for(const barracks of game.barracks)for(const soldier of barracks.soldiers){soldier.attackTime=Math.max(0,(soldier.attackTime||0)-event.dt);soldier.hurtTime=Math.max(0,(soldier.hurtTime||0)-event.dt);}
+  for(const barracks of [...game.barracks,...(game.support?[game.support]:[])])for(const soldier of barracks.soldiers){soldier.attackTime=Math.max(0,(soldier.attackTime||0)-event.dt);soldier.hurtTime=Math.max(0,(soldier.hurtTime||0)-event.dt);}
   return;
  }
  if(event.kind==='step-end'&&fordCrossings){
@@ -467,6 +467,7 @@ function reportEvent(event){
  }
  else if(event.kind==='wave-ended'){
   viewDirty=true;
+  game.supportSelecting=false;
   delete game.laneBreachReturnView;
   game.laneRepairResults=kingdomLaneRepairComparisons();
   gatePreview=false;gateAnimation=0;gatePulse=0;
@@ -1347,7 +1348,7 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
  const actors=[];
  // Keep units near the edge for attack-frame overhang, health bars and route markers.
  const visible=(x,y,size)=>!bounds||(x+size>=bounds.left&&x-size<=bounds.right&&y+size>=bounds.top&&y-size*2<=bounds.bottom);
- for(const barracks of game.barracks){
+ for(const barracks of [...game.barracks,...(game.support?[game.support]:[])]){
   drawKingdomGlyph(ctx,'rally',barracks.rally.x,barracks.rally.y-11,20,'#bfe5e9');
   for(const soldier of barracks.soldiers){
    if(!visible(soldier.x,soldier.y,soldierSize))continue;
@@ -2882,12 +2883,17 @@ function performHud(id){
   overlay={type:'confirm',title:'修复路障？',message:`花费 ${barricade.repairCost} 金币，恢复至 ${barricade.max} 耐久`,action:{type:'barricade-repair'}};
   return;
  }
+ if(id==='support'){
+  if(game.supportSelecting){game.supportSelecting=false;hint='已取消召唤';return;}
+  if(game.done||game.paused||game.phase!=='wave'||!game.supportCharges||game.support){hint='支援需在战斗中使用，且援军不可同时部署';return;}
+  selected=null;settingRally=false;game.loot.placing=false;game.supportSelecting=true;hint='点击道路召唤援军';return;
+ }
  if(id==='ford-reset'&&game.paused&&!overlay&&isFordPreparation(game)){
   overlay={type:'confirm',title:'重置布防？',message:'恢复预置防线和初始金币',action:{type:'ford-reset'}};
   return;
  }
  if(id==='resume'||id==='pause'){
-  if(!game.done){game.paused=id==='pause'&&!game.paused;last=0;if(!game.paused&&hint==='已暂停，点击继续')hint='点击空地建塔 · 拖动战场';}
+  if(!game.done){game.paused=id==='pause'&&!game.paused;if(game.paused)game.supportSelecting=false;last=0;if(!game.paused&&hint==='已暂停，点击继续')hint='点击空地建塔 · 拖动战场';}
   return;
  }
  if(id==='wave-mode'&&game.paused&&!overlay){toggleKingdomAutoStart();return;}
@@ -3018,10 +3024,16 @@ function handleTap(ui,target,x,y){
  if(kingdomActiveOverlay()||!game||game.done||game.fordTimingLesson==='choose'||y<ui.top||y>ui.bottom)return;
  const offset=cameraOffset(),point={x:(x-offset.x)/camera.scale,y:(y-offset.y)/camera.scale};
  const occupied=[...game.towers,...game.barracks].map(building=>building.slot);
- const placing=settingRally||game.loot.placing;
+ const placing=settingRally||game.loot.placing||game.supportSelecting;
  const visible=placing?-1:visibleBuildingSlot(game.l.slots,point,occupied,kingdomTowerScale());
  if(visible<0&&(point.x<0||point.x>1000||point.y<0||point.y>550))return;
  gatePreview=false;
+ if(game.supportSelecting){
+  const result=deployDefenseSupport(game,point,content.barracks);
+  if(result.ok){game.supportSelecting=false;hint='援军已部署';sound('build');}
+  else hint=result.reason==='too-close-to-goal'?'离城堡太近':'请选择道路位置';
+  return;
+ }
  if(settingRally){
   const barracks=game.barracks.find(b=>b.slot===selected);
   if(!barracks){settingRally=false;return;}
@@ -3102,7 +3114,7 @@ canvas.addEventListener('keydown',event=>{
  if(game?.paused){if(['Escape','Enter',' '].includes(event.key)){event.preventDefault();performHud('resume');}return;}
  if(event.key==='Escape'){
   settingRally=false;selected=null;detailedBuilding=null;buildPreview=null;gatePreview=false;
-  if(game)game.loot.placing=false;
+  if(game){game.loot.placing=false;game.supportSelecting=false;}
   hint='点击空地建塔 · 拖动战场';invalidateKingdomView();
  }
  else if(event.key===' '){event.preventDefault();performHud('pause');}
@@ -3137,7 +3149,7 @@ document.addEventListener('visibilitychange',()=>{
  frameRequested=false;frameGeneration++;
  releaseKingdomTerrainBitmap();
  clearKingdomPointer();
- if(game&&!game.done&&!['welcome','tutorial','ford-replay'].includes(overlay?.type)){game.paused=true;hint='已暂停，点击继续';}
+ if(game&&!game.done&&!['welcome','tutorial','ford-replay'].includes(overlay?.type)){game.paused=true;game.supportSelecting=false;hint='已暂停，点击继续';}
  if(audioContext){
   try{audioContext.close?.()?.catch?.(()=>{});}catch{}
   audioContext=null;lastSound=0;
