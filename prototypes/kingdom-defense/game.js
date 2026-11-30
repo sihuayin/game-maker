@@ -2991,7 +2991,10 @@ function performHud(id){
  }
  if(id==='support'){
   if(game.supportSelecting){game.supportSelecting=false;hint='已取消召唤';return;}
-  if(game.done||game.paused||game.phase!=='wave'||!game.supportCharges||game.support){hint='支援需在战斗中使用，且援军不可同时部署';return;}
+  if(game.done||game.paused)return;
+  if(game.phase!=='wave'){hint=game.support?'援军波间暂停，开战后继续':'王国支援仅可在战斗中使用';return;}
+  if(game.support){hint=game.supportCharges?'援军仍在场，撤离后可再次召唤':'援军仍在场，本关次数已用完';return;}
+  if(!game.supportCharges){hint='本关支援次数已用完';return;}
   if(showKingdomSupportGuide())return;
   selected=null;settingRally=false;game.loot.placing=false;game.supportSelecting=true;hint='点击亮起的道路召唤援军';return;
  }

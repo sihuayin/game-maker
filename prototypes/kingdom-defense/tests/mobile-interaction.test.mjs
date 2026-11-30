@@ -2187,6 +2187,16 @@ const supportPoint=vm.runInContext('positionAlongPath(game.l.path,300)',world);
 mapTap(supportPoint.x,supportPoint.y);
 assert.equal(vm.runInContext('game.supportCharges',world),1,'点击道路部署援军');
 assert.equal(vm.runInContext('game.support.soldiers.length',world),2);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('在场 8 秒'),'支援按钮显示援军剩余战斗时间');
+button('support');assert.equal(vm.runInContext('hint',world),'援军仍在场，撤离后可再次召唤');
+vm.runInContext("game.phase='build'",world);drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('在场 · 波间暂停'),'波间明确说明援军时间冻结');
+button('support');assert.equal(vm.runInContext('hint',world),'援军波间暂停，开战后继续');
+vm.runInContext("game.phase='wave';game.supportCharges=0",world);button('support');
+assert.equal(vm.runInContext('hint',world),'援军仍在场，本关次数已用完');
+vm.runInContext('game.support=null',world);button('support');
+assert.equal(vm.runInContext('hint',world),'本关支援次数已用完');
 vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.supportCharges',world),2,'重试恢复援军次数');
 // The key-wave reward does not consume or overwrite the existing item slot.
 const rewardSteps=vm.runInContext(`(()=>{

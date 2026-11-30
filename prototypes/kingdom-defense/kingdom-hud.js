@@ -706,7 +706,8 @@ function drawKingdomHud(ctx,width,height,view,images){
   }
   else if(b.id==='support'){
    text(ctx,state.supportSelecting?'取消选点':'王国支援',cx,cy-9,14,color,'center',b.w-8);
-   text(ctx,`剩余 ${state.supportCharges} 次`,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
+   const status=state.support?(state.phase==='wave'?`在场 ${Math.ceil(state.support.remaining)} 秒`:'在场 · 波间暂停'):`剩余 ${state.supportCharges} 次`;
+   text(ctx,status,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
   }
   else if(b.id==='barricade-repair'){
    const barricade=state.barricade;
