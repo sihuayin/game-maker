@@ -31,7 +31,11 @@ async function run(browser, repair) {
   const states = [];
   for (let wave = 1; wave <= 4; wave++) {
     if (repair && await page.evaluate(() => game.barricade.hp < game.barricade.max)) {
+      const before = await page.evaluate(() => ({ coins: game.coins, cost: game.barricade.repairCost }));
       await button('barricade-repair'); await button('confirm-accept', true);
+      const after = await page.evaluate(() => ({ coins: game.coins, hp: game.barricade.hp, max: game.barricade.max }));
+      assert.equal(after.hp, after.max, 'repair restores barricade');
+      assert.equal(after.coins, before.coins - before.cost, 'repair charges displayed cost');
     }
     while (next < plan.length) {
       const [slot, type] = plan[next];
@@ -42,17 +46,26 @@ async function run(browser, repair) {
       next++;
     }
     await button('start');
-    await page.evaluate(() => {
+    const timing = await page.evaluate(() => {
+      const clockAtAcceleration = game.clock;
       let steps = 0;
       while (game.phase === 'wave' && !game.done && steps++ < 20000)
         advanceDefenseGame(game, .05, { tileSize: 60, towers: content.towers, enemies: content.enemies }, reportEvent);
       if (game.phase === 'wave' && !game.done) throw new Error('wave did not finish');
+      return { clockAtAcceleration, steps };
     });
-    if (await page.evaluate(() => overlay?.type === 'treasure')) {
+    if (wave === 2) {
+      assert.equal(await page.evaluate(() => overlay?.type), 'treasure', 'reward opens after second wave');
       const index = await page.evaluate(() => overlay.options.findIndex(option => option.id === 'coins'));
+      assert.ok(index >= 0, 'gold fallback is available');
+      const before = await page.evaluate(() => ({ coins: game.coins, held: game.loot.held }));
       await button('treasure:' + index, true);
+      const after = await page.evaluate(() => ({ coins: game.coins, held: game.loot.held, overlay: overlay?.type }));
+      assert.equal(after.coins, before.coins + 40, 'gold fallback is awarded');
+      assert.equal(after.held, before.held, 'treasure does not replace loot');
+      assert.notEqual(after.overlay, 'treasure', 'reward selection closes');
     }
-    states.push(await page.evaluate(() => ({ wave: game.wave, lives: game.lives, coins: game.coins, barricade: game.barricade.hp, phase: game.phase, done: game.done })));
+    states.push({ ...await page.evaluate(() => ({ wave: game.wave, lives: game.lives, coins: game.coins, barricade: game.barricade.hp, phase: game.phase, done: game.done })), ...timing });
     if (states.at(-1).done) break;
   }
   assert.ok(states.at(-1).done && states.at(-1).lives > 0, 'win');
