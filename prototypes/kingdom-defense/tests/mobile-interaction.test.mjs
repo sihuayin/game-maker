@@ -2256,6 +2256,11 @@ Object.assign(viewport,{width:480,height:270,left:0,top:0});portraitViewport.mat
 vm.runInContext('resize(true)',world);combatLabels=[];vm.runInContext('draw()',world);
 const treasureReport=combatLabels.find(item=>item.value.startsWith('宝物：'));combatLabels=null;
 assert.ok(treasureReport&&treasureReport.y+7<vm.runInContext('layout().overlayButtons[0].y',world),'短横屏宝物记录不遮挡返回按钮');
+window.kingdomInsets=()=>({top:24,bottom:24});vm.runInContext('resize(true)',world);
+combatLabels=[];vm.runInContext('draw()',world);
+const safeTreasureReport=combatLabels.find(item=>item.value.startsWith('宝物：'));combatLabels=null;
+assert.ok(safeTreasureReport&&safeTreasureReport.y+7<vm.runInContext('layout().overlayButtons[0].y',world),'安全区缩小战报时宝物记录不遮挡返回按钮');
+delete window.kingdomInsets;
 Object.assign(viewport,previousViewport);portraitViewport.matches=previousOrientation;vm.runInContext('resize(true)',world);
 tutorialButton('battle-details-back');
 vm.runInContext("reset(7);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);

@@ -923,7 +923,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    const finalWave=report?.finalWave;
    const inviteTop=layout.dialog.h-108;
-   drawKingdomHeading(ctx,title,x+w/2,y+(detail.trialInvite?inviteTop*.23:finalWave?28:report?34:44),w-48);
+   drawKingdomHeading(ctx,title,x+w/2,y+(detail.battleDetails?28:detail.trialInvite?inviteTop*.23:finalWave?28:report?34:44),w-48);
    if(report&&detail.trial){
     const metaY=y+(finalWave?55:63),cx=x+w/2;
     drawKingdomGlyph(ctx,'heart',cx-47,metaY,15,KINGDOM_UI.danger);
@@ -931,18 +931,18 @@ function drawKingdomHud(ctx,width,height,view,images){
     drawKingdomGlyph(ctx,'wave',cx+13,metaY,15,KINGDOM_UI.ink);
     text(ctx,`${state.wave}/${state.l.waves}`,cx+27,metaY,14,KINGDOM_UI.ink,'left');
    }else{
-    text(ctx,message,x+w/2,y+(detail.trialInvite?inviteTop*.52:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
+    text(ctx,message,x+w/2,y+(detail.battleDetails?51:detail.trialInvite?inviteTop*.52:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
     if(detail.type==='lesson')text(ctx,detail.extra,x+w/2,y+103,14,KINGDOM_UI.ink,'center',w-52);
-    if(progress)text(ctx,progress,x+w/2,y+(detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
+    if(progress)text(ctx,progress,x+w/2,y+(detail.battleDetails?69:detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
    if(detail.battleFacts){
     if(detail.battleDetails){
-     text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+112,12,KINGDOM_UI.ink,'center',w-48);
-     text(ctx,detail.battleFacts.slice(2).join(' · '),x+w/2,y+130,12,KINGDOM_UI.ink,'center',w-48);
-     if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+148,12,KINGDOM_UI.ink,'center',w-48);
+     text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+86,12,KINGDOM_UI.ink,'center',w-48);
+     text(ctx,detail.battleFacts.slice(2).join(' · '),x+w/2,y+102,12,KINGDOM_UI.ink,'center',w-48);
+     if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+118,12,KINGDOM_UI.ink,'center',w-48);
      if(state.treasureChoice?.selected){
       const choice=state.treasureChoice,selected=choice.options.find(item=>item.id===choice.selected);
-      if(selected)text(ctx,`宝物：${choice.options.map(item=>item.label).join('、')} · 选${selected.label}`,x+w/2,y+166,11,KINGDOM_UI.ink,'center',w-48);
+      if(selected)text(ctx,`宝物：${choice.options.map(item=>item.label).join('、')} · 选${selected.label}`,x+w/2,y+134,11,KINGDOM_UI.ink,'center',w-48);
      }
     }else{
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+119,13,KINGDOM_UI.ink,'center',w-48);
