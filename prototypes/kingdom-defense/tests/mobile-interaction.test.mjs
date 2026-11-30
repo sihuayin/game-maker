@@ -2079,3 +2079,9 @@ vm.runInContext('game.wave=game.l.waves;game.lives=4;finishDefenseGame(game,true
 finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));assert.equal(finalSave.bestLives[14],8,'低分重玩不降低成绩');
 tutorialButton('levels');assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='campaign:14'&&item.cleared)",world),'终关完成可返回选关查看成绩');
 vm.runInContext('campaignProgress=undefined',world);assert.equal(vm.runInContext('kingdomProgress().bestLives[14]',world),8,'冷读取保留终关最佳成绩');
+// In battle the barricade control explains why repairs are unavailable.
+await vm.runInContext('openKingdomLevel(7)',world);tutorialButton('lesson-close');
+vm.runInContext('game.coins=100;game.barricade.hp=30;beginDefenseWave(game);reportEvent({kind:"wave-started"})',world);
+assert.ok(vm.runInContext("layout().buttons.some(button=>button.id==='barricade-repair')",world),'战斗中仍可查看路障状态');
+button('barricade-repair');assert.equal(vm.runInContext('hint',world),'战斗中无法修复路障');
+assert.equal(vm.runInContext('game.coins',world),100);assert.equal(vm.runInContext('game.barricade.hp',world),30);assert.equal(vm.runInContext('overlay',world),null);

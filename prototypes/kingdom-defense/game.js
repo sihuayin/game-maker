@@ -2873,7 +2873,9 @@ function performHud(id){
  }
  if(id==='barricade-repair'){
   const barricade=game.barricade;
-  if(!barricade||game.paused||game.done||game.phase!=='build')return;
+  if(!barricade||game.paused||game.done)return;
+  if(game.phase==='wave'){hint='战斗中无法修复路障';return;}
+  if(game.phase!=='build')return;
   if(barricade.hp>=barricade.max){hint='路障耐久已满';return;}
   if(game.coins<barricade.repairCost){hint='金币不足';return;}
   overlay={type:'confirm',title:'修复路障？',message:`花费 ${barricade.repairCost} 金币，恢复至 ${barricade.max} 耐久`,action:{type:'barricade-repair'}};

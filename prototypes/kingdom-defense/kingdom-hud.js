@@ -352,7 +352,7 @@ function kingdomHudLayout(width,height,view){
  const hint=hintWidth>=66&&!breaches.length&&(showInfo||showHint)?{x:hintLeft,y:hintY+(showInfo?0:6),w:hintWidth,h:showInfo?41:35}:null;
  const chrome=[status,...buttons,...(title.w>=66?[title]:[]),...[map,tray,hint,routeChoice].filter(Boolean)];
  if(gateMarker&&[tray,hint].some(rect=>rect&&kingdomRectOverlap(rect,gateMarker)>0))gateMarker=null;
- if(view.state?.barricade&&view.state.phase==='build'&&!view.state.done&&!view.overlay){
+ if(view.state?.barricade&&['build','wave'].includes(view.state.phase)&&!view.state.done&&!view.overlay){
   const occupied=[...buttons,...options,map,tray,closeSelection,gateMarker,status,title,capsule].filter(Boolean);
   const width=108,height=actionTap;
   const candidates=[];
@@ -699,7 +699,7 @@ function drawKingdomHud(ctx,width,height,view,images){
   }
   else if(b.id==='barricade-repair'){
    const barricade=state.barricade;
-   text(ctx,'修复路障',cx,cy-9,14,color,'center',b.w-8);
+   text(ctx,state.phase==='wave'?'路障状态':'修复路障',cx,cy-9,14,color,'center',b.w-8);
    text(ctx,`${barricade.hp}/${barricade.max} · ${barricade.repairCost}金`,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
   }
   else if(b.id==='scout'){
