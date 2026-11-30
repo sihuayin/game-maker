@@ -433,7 +433,16 @@ function reportEvent(event){
   effects.push({kind,x:event.impact.x,y:event.impact.y,life:duration,max:duration,radius:event.shot.splashRadius??18});
   sound('hit');
  }
- else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){if(game.barricade)game.barricade.hurt=.3;event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');hint=event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';}
+ else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){
+  if(game.barricade)game.barricade.hurt=.3;
+  event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');
+  hint=event.treasureGuardTriggered?'工具箱保住路障 · 剩余 1 耐久':event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';
+  if(event.treasureGuardTriggered&&battleFeedback){
+   const path=event.enemy.route===undefined?game.l.path:game.l.paths[event.enemy.route];
+   const point=positionAlongPath(path,event.enemy.d);
+   if(point)addKingdomBattleMark(point,'工具箱保住路障',KINGDOM_UI.gold,1.4,{compact:'路障保住'});
+  }
+ }
  else if(event.kind==='boss-phase')hint=event.enemy.a.bossSpeedMultiplier?`${event.enemy.a.name}加速推进`:`${event.enemy.a.name}已受重伤`;
  else if(event.kind==='hit'&&event.target.a){event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hit'){event.soldier.attackTime=kingdomPoseDuration('soldier','attack');event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}

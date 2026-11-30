@@ -104,8 +104,9 @@ function advanceDefenseEnemies(state, dt, tileSize, emit = () => {}) {
           enemy.barricadeCooldown = enemy.a.attackInterval ?? 1;
           const previous = barricade.hp;
           barricade.hp = Math.max(0, barricade.hp - (enemy.a.barricadeDamage ?? barricade.normalDamage));
-          if (!barricade.hp && barricade.treasureGuard) { barricade.hp=1; barricade.treasureGuard=false; }
-          emit({ kind: barricade.hp ? 'barricade-hit' : 'barricade-broken', enemy, previous, hp: barricade.hp });
+          const treasureGuardTriggered = !barricade.hp && !!barricade.treasureGuard;
+          if (treasureGuardTriggered) { barricade.hp=1; barricade.treasureGuard=false; }
+          emit({ kind: barricade.hp ? 'barricade-hit' : 'barricade-broken', enemy, previous, hp: barricade.hp, ...(treasureGuardTriggered ? { treasureGuardTriggered: true } : {}) });
         }
       } else enemy.d += travel;
     }

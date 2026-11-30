@@ -2166,6 +2166,15 @@ vm.runInContext('game.coins=100;game.barricade.hp=30;beginDefenseWave(game);repo
 assert.ok(vm.runInContext("layout().buttons.some(button=>button.id==='barricade-repair')",world),'战斗中仍可查看路障状态');
 button('barricade-repair');assert.equal(vm.runInContext('hint',world),'战斗中无法修复路障');
 assert.equal(vm.runInContext('game.coins',world),100);assert.equal(vm.runInContext('game.barricade.hp',world),30);assert.equal(vm.runInContext('overlay',world),null);
+vm.runInContext(`(()=>{
+ game.barricade.hp=5;game.barricade.treasureGuard=true;
+ const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=game.barricade.distance;
+ advanceDefenseEnemies(game,.05,60,reportEvent);
+})()`,world);
+assert.equal(vm.runInContext('game.barricade.hp',world),1,'工具箱在真实致命攻击时保留路障');
+assert.equal(vm.runInContext('hint',world),'工具箱保住路障 · 剩余 1 耐久');
+assert.ok(vm.runInContext("effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='工具箱保住路障')",world),'保住路障时产生战斗高光');
+vm.runInContext('game.enemies=[];game.barricade.hp=30',world);
 button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'战斗中可进入援军选点');
 vm.runInContext("game.loot.held='ballista'",world);button('loot');
 assert.equal(vm.runInContext('game.supportSelecting',world),false,'弩车选点取消援军选点');
