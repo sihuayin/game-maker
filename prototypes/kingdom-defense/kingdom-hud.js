@@ -979,6 +979,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    }else{
     text(ctx,message,x+w/2,y+(compactTreasure?34:detail.supportDetails&&detail.earlyBattleFacts?48:detail.battleDetails?51:invite?inviteTop*.52:report?60:81),14,KINGDOM_UI.ink,'center',w-52);
     if(detail.type==='lesson')text(ctx,detail.extra,x+w/2,y+103,14,KINGDOM_UI.ink,'center',w-52);
+    if(detail.type==='pause'&&state?.levelConfig?.barricadeChallenge&&state.barricade)text(ctx,'挑战：胜利时路障仍有耐久',x+w/2,y+103,13,KINGDOM_UI.ink,'center',w-52);
     if(progress&&!detail.supportDetails)text(ctx,progress,x+w/2,y+(detail.battleDetails?69:invite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
    if(detail.supportDetails){

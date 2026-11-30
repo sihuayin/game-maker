@@ -2421,6 +2421,17 @@ vm.runInContext("reset(4);game.wave=2;game.lives=0;finishDefenseGame(game,false)
 assert.ok(vm.runInContext('overlay.battleFacts.length>=2',world),'失败且无特殊事件仍展示两项实际战绩');
 vm.runInContext("reset(8);game.wave=4;game.barricade.hp=120;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true})",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),undefined,'未配置挑战的路障关卡不出现挑战结果');
+vm.runInContext('reset(7)',world);button('pause');drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('挑战：胜利时路障仍有耐久'),'关闭关卡说明后可在暂停界面再次查看挑战目标');
+const challengeViewport={...viewport},challengeOrientation=portraitViewport.matches;
+Object.assign(viewport,{width:480,height:270,left:0,top:0});portraitViewport.matches=false;window.kingdomInsets=()=>({top:24,bottom:24});vm.runInContext('resize(true)',world);
+combatLabels=[];vm.runInContext('draw()',world);
+assert.ok(combatLabels.find(item=>item.value==='挑战：胜利时路障仍有耐久').y+8<vm.runInContext('layout().overlayButtons[0].y',world),'短屏挑战目标不遮挡暂停操作');combatLabels=null;
+delete window.kingdomInsets;Object.assign(viewport,challengeViewport);portraitViewport.matches=challengeOrientation;vm.runInContext('resize(true)',world);tutorialButton('resume');
+vm.runInContext("game.phase='wave';game.barricade.hp=0",world);button('pause');drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('挑战：胜利时路障仍有耐久'),'战斗中路障破损后仍可查看挑战目标');tutorialButton('resume');
+vm.runInContext('reset(8)',world);button('pause');drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(!drawn.includes('挑战：胜利时路障仍有耐久'),'没有配置挑战的关卡不展示目标');tutorialButton('resume');
 await vm.runInContext('openKingdomLevel(9)',world);
 vm.runInContext("game.levelConfig={...game.levelConfig,treasureWave:4};game.wave=4;game.phase='build';game.countdown=null;reportEvent({kind:'wave-ended',reward:50})",world);
 assert.equal(vm.runInContext('overlay?.type',world),'treasure','宝物与首领预告同波时先选择奖励');
