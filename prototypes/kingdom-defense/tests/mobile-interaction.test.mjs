@@ -2192,6 +2192,25 @@ assert.equal(vm.runInContext('game.countdown',world),null,'奖励选择期间倒
 const campaignCoins=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
 tutorialButton(`treasure:${campaignCoins}`);
 assert.equal(vm.runInContext('game.countdown',world),5,'领取后恢复既有倒计时');
+// Returning from the background must retain the pending choice and stay paused after selecting it.
+vm.runInContext("reset(4);game.wave=2;game.phase='build';game.countdown=5;reportEvent({kind:'wave-ended',reward:50})",world);
+const backgroundOptions=Array.from(vm.runInContext('overlay.options.map(item=>item.id)',world));
+const backgroundCoins=vm.runInContext('game.coins',world);
+document.hidden=true;documentEvents.visibilitychange();
+vm.runInContext("performHud('treasure:0');frame(12000);frame(16000)",world);
+assert.equal(vm.runInContext('game.coins',world),backgroundCoins,'后台不能领取宝物');
+assert.equal(vm.runInContext('game.countdown',world),null,'后台不推进自动开波');
+document.hidden=false;documentEvents.visibilitychange();
+assert.deepEqual(Array.from(vm.runInContext('overlay.options.map(item=>item.id)',world)),backgroundOptions,'回到前台保留原来的宝物候选');
+const resumedCoins=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
+tutorialButton(`treasure:${resumedCoins}`);
+assert.equal(vm.runInContext('game.coins',world),backgroundCoins+40,'回到前台可领取原来的奖励');
+assert.equal(vm.runInContext('game.paused',world),true,'领取后仍需玩家主动继续');
+assert.equal(vm.runInContext('game.countdown',world),5,'暂停时保留波间倒计时');
+vm.runInContext('frame(20000);frame(22000)',world);
+assert.equal(vm.runInContext('game.countdown',world),5,'主动继续之前倒计时不减少');
+tutorialButton('resume');
+assert.equal(vm.runInContext('game.paused',world),false);
 vm.runInContext("game.wave=game.l.waves;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),undefined,'没有路障的关卡不展示路障挑战');
 assert.ok(vm.runInContext('overlay.battleFacts.length>=2',world),'无特殊事件时至少展示两项实际战绩');
