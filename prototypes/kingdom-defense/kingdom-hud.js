@@ -353,7 +353,7 @@ function kingdomHudLayout(width,height,view){
  const chrome=[status,...buttons,...(title.w>=66?[title]:[]),...[map,tray,hint,routeChoice].filter(Boolean)];
  if(gateMarker&&[tray,hint].some(rect=>rect&&kingdomRectOverlap(rect,gateMarker)>0))gateMarker=null;
  if(view.state?.barricade&&['build','wave'].includes(view.state.phase)&&!view.state.done&&!view.overlay){
-  const occupied=[...buttons,...options,map,tray,closeSelection,gateMarker,status,title,capsule].filter(Boolean);
+  const occupied=[...buttons,...options,map,tray,closeSelection,gateMarker,status,title,capsule,hint].filter(Boolean);
   const width=108,height=actionTap;
   const candidates=[];
   for(let y=bottom-height;y>=top+tap+8;y-=height+6)for(let x=right-width;x>=left;x-=width+6)candidates.push({id:'barricade-repair',x,y,w:width,h:height});

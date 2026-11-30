@@ -521,9 +521,10 @@ for(const [width,height,left,right,bottom,top] of [[320,568,0,0,0,0],[390,844,0,
 }
 for(const label of ['王城统帅 · 北路','另一条路也有敌军','工兵 ×1','王城统帅 ×1','旗手 ×1'])assert.ok(labels.includes(label),`${label} 在敌情中可见`);
 for(const [width,height,left,right,bottom,top=0] of [[320,568,0,0,0],[480,270,24,0,18],[740,320,42,0,25,22],[844,390,47,47,21]]){
- const view={state:{phase:'wave',barricade:{hp:30,max:120,repairCost:40}},insets:{left,right,bottom,top},navigation:true};
+ const view={state:{phase:'wave',barricade:{hp:30,max:120,repairCost:40}},hint:'战斗中无法修复路障',insets:{left,right,bottom,top},navigation:true};
  const layout=world.kingdomHudLayout(width,height,view),repair=layout.buttons.find(button=>button.id==='barricade-repair');
  assert.ok(repair,`${width}×${height} 战斗中可查看路障状态`);
  assert.ok(repair.w>=44&&repair.h>=44&&repair.x>=left&&repair.x+repair.w<=width-right&&repair.y>=top&&repair.y+repair.h<=height-bottom);
  for(const other of layout.buttons.filter(button=>button!==repair))assert.equal(world.kingdomRectOverlap(repair,other),0,'路障入口不遮挡其他控件');
+ if(layout.hint)assert.equal(world.kingdomRectOverlap(repair,layout.hint),0,'路障入口不遮挡不可修复提示');
 }
