@@ -2103,6 +2103,7 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
   sprite(animation.frames[frame],x,y+5+h*(192-ground)/192,w,h);
   if(tower.type==='marker')drawKingdomText(ctx,'标',x,y-48*towerScale,18,'#e1bdff');
   if(tower.level&&tower.type!=='marker')drawKingdomUpgrade(tower.type,x,y,tower.level);
+  if(tower===game.spearTower)drawKingdomGlyph(ctx,'pierce',x,y+13,Math.max(17,15/camera.scale),KINGDOM_UI.gold);
   if(repair&&!game.routeGate){
    const scale=camera.scale,badgeX=x+15/scale,badgeY=y+3/scale;
    ctx.save();ctx.beginPath();ctx.arc(badgeX,badgeY,10/scale,0,2*Math.PI);
@@ -2158,7 +2159,7 @@ function hudItems(building,repairRoute){
  }),{id:'build:barracks',label:'兵营',asset:'barracks',attackIcon:'rally',attackColor:KINGDOM_ATTACK_ICONS_COLOR.rally,price:content.barracks.cost,disabled:game.paused||game.coins<content.barracks.cost}];
 }
 function kingdomBuildingInfo({unit,name,type,current,next}){
- const title=unit.reinforcementTime>0?name:`${name} · ${unit.level+1}级`;
+ const title=unit.reinforcementTime>0?name:`${name} · ${unit.level+1}级${unit===game.spearTower?' · 黄金枪':''}`;
  const details=type==='barracks'?`兵员生命 ${current.hp} · 伤害 ${current.damage} · 补员 ${current.respawnTime}秒`
   :current.attack==='mark'?`标记增伤 ${Math.round((current.markMultiplier-1)*100)}% · 持续 ${current.markDuration}秒 · 射程 ${current.range}`
   :`${KINGDOM_ATTACK_ATTRIBUTES[current.attribute]} ${current.damage} · ${current.interval}秒/${current.coneDegrees?'跳':'击'} · 射程 ${current.range}`;

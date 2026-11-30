@@ -2241,11 +2241,26 @@ const spearChoice=vm.runInContext("overlay.options.findIndex(item=>item.id==='sp
 tutorialButton(`treasure:${spearChoice}`);
 vm.runInContext('selectKingdomSite(0)',world);assert.match(vm.runInContext('hint',world),/装备黄金枪/);button('equip-spear');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower.slot',world),0,'黄金枪由玩家选塔装备');
+assert.match(vm.runInContext('kingdomBuildingInfo(selectedKingdomBuilding()).title',world),/黄金枪/,'选中装备塔可查看黄金枪状态');
+const spearMarkers=()=>vm.runInContext(`(()=>{
+ const glyph=drawKingdomGlyph,marks=[];
+ try{drawKingdomGlyph=(ctx,id,x,y,size,color)=>{if(id==='pierce'&&color===KINGDOM_UI.gold)marks.push({x,y});return glyph(ctx,id,x,y,size,color)};draw();}
+ finally{drawKingdomGlyph=glyph;}
+ return marks;
+})()`,world);
+assert.equal(spearMarkers().length,1,'战场为装备塔显示唯一黄金枪标识');
 vm.runInContext('game.coins=500',world);button('upgrade');
 assert.equal(vm.runInContext('game.spearTower.level',world),1,'升级保留黄金枪');
+assert.match(vm.runInContext('kingdomBuildingInfo(selectedKingdomBuilding()).title',world),/黄金枪/,'升级后仍显示装备状态');
+assert.equal(spearMarkers().length,1,'升级后战场标识保留');
 button('remove');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower',world),null,'出售后可重新装备');
 assert.equal(vm.runInContext('game.treasure',world),'spear');
+assert.equal(spearMarkers().length,0,'出售后战场不再显示旧塔标识');
+vm.runInContext("buildTower(game,1,'archer',content.towers);selectKingdomSite(1)",world);
+button('equip-spear');tutorialButton('confirm-accept');
+assert.equal(vm.runInContext('game.spearTower.slot',world),1,'出售后可指定另一座塔');
+assert.equal(spearMarkers().length,1,'重新装备后只显示新塔标识');
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
 assert.deepEqual(Array.from(vm.runInContext('content.levels.map(level=>level.treasureWave??0)',world)),[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2],'宝物从第五关起逐步开放');
 for(const index of [4,5]){
