@@ -3966,7 +3966,9 @@
     {
       "id": "campaign-8",
       "name": "守住路障",
-      "support": { "charges": 2 },
+      "support": {
+        "charges": 2
+      },
       "treasureWave": 2,
       "theme": "valley",
       "cameraStart": [
@@ -4082,6 +4084,38 @@
             {
               "enemy": "raider",
               "at": 3.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.78
+            },
+            {
+              "enemy": "raider",
+              "at": 5.5
+            },
+            {
+              "enemy": "raider",
+              "at": 5.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.78
+            },
+            {
+              "enemy": "raider",
+              "at": 7.5
+            },
+            {
+              "enemy": "raider",
+              "at": 7.78
             }
           ]
         },
@@ -4119,6 +4153,38 @@
             {
               "enemy": "goblin",
               "at": 3.28
+            },
+            {
+              "enemy": "brute",
+              "at": 4.5
+            },
+            {
+              "enemy": "brute",
+              "at": 4.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.78
+            },
+            {
+              "enemy": "raider",
+              "at": 6.5
+            },
+            {
+              "enemy": "raider",
+              "at": 6.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.78
             }
           ]
         },
@@ -4164,6 +4230,46 @@
             {
               "enemy": "brute",
               "at": 4.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.78
+            },
+            {
+              "enemy": "brute",
+              "at": 5.5
+            },
+            {
+              "enemy": "brute",
+              "at": 5.78
+            },
+            {
+              "enemy": "raider",
+              "at": 6.5
+            },
+            {
+              "enemy": "raider",
+              "at": 6.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.78
+            },
+            {
+              "enemy": "brute",
+              "at": 8.5
+            },
+            {
+              "enemy": "brute",
+              "at": 8.78
             }
           ]
         }
