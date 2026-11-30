@@ -20,7 +20,7 @@ export async function runEighthEngineerExperiment() {
   const strikes=[];
   for(let tick=0;tick<2000&&state.barricade.hp>0;tick++)
    engine.advanceDefenseEnemies(state,.05,60,event=>{
-    if(event.kind==='barricade-hit'||event.kind==='barricade-broken')strikes.push({time:Number((tick*.05).toFixed(2)),hp:event.hp});
+    if(event.kind==='barricade-hit'||event.kind==='barricade-broken')strikes.push({time:Number(((tick+1)*.05).toFixed(2)),hp:event.hp});
    });
   if(state.barricade.hp>0)throw new Error('实验超时：路障未被摧毁');
   return {strikes: strikes.length,breakAtSeconds:strikes.at(-1).time,remainingHp:strikes.map(strike=>strike.hp)};
