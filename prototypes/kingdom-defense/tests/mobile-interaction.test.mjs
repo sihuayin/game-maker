@@ -2261,6 +2261,17 @@ vm.runInContext("buildTower(game,1,'archer',content.towers);selectKingdomSite(1)
 button('equip-spear');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower.slot',world),1,'出售后可指定另一座塔');
 assert.equal(spearMarkers().length,1,'重新装备后只显示新塔标识');
+button('upgrade');button('upgrade');
+vm.runInContext('repairSlots=[1]',world);
+const markerSpacing=vm.runInContext(`(()=>{
+ const glyph=drawKingdomGlyph,marks=[];
+ try{drawKingdomGlyph=(ctx,id,x,y,size,color)=>{if(color===KINGDOM_UI.gold&&['pierce','rank','upgrade'].includes(id))marks.push({id,x,y,size});return glyph(ctx,id,x,y,size,color)};draw();}
+ finally{drawKingdomGlyph=glyph;}
+ const spear=marks.find(mark=>mark.id==='pierce');
+ return marks.filter(mark=>mark.id!=='pierce').map(mark=>Math.hypot(spear.x-mark.x,spear.y-mark.y)*camera.scale);
+})()`,world);
+assert.ok(markerSpacing.length>=3&&markerSpacing.every(distance=>distance>15),'黄金枪标识避开三级塔等级点与补防标记');
+vm.runInContext('repairSlots=[]',world);
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
 assert.deepEqual(Array.from(vm.runInContext('content.levels.map(level=>level.treasureWave??0)',world)),[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2],'宝物从第五关起逐步开放');
 for(const index of [4,5]){

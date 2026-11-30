@@ -2103,7 +2103,7 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
   sprite(animation.frames[frame],x,y+5+h*(192-ground)/192,w,h);
   if(tower.type==='marker')drawKingdomText(ctx,'标',x,y-48*towerScale,18,'#e1bdff');
   if(tower.level&&tower.type!=='marker')drawKingdomUpgrade(tower.type,x,y,tower.level);
-  if(tower===game.spearTower)drawKingdomGlyph(ctx,'pierce',x,y+13,Math.max(17,15/camera.scale),KINGDOM_UI.gold);
+  if(tower===game.spearTower)drawKingdomGlyph(ctx,'pierce',x-25/camera.scale,y+27/camera.scale,17/camera.scale,KINGDOM_UI.gold);
   if(repair&&!game.routeGate){
    const scale=camera.scale,badgeX=x+15/scale,badgeY=y+3/scale;
    ctx.save();ctx.beginPath();ctx.arc(badgeX,badgeY,10/scale,0,2*Math.PI);
