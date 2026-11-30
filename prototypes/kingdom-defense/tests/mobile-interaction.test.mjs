@@ -1971,6 +1971,33 @@ assert.ok(run("game.loot.held==='order'&&game.wave===0&&game.coins===150"),'重�
 assert.equal(JSON.parse(saved.get(fordDraftKey)).order,'held','战令继续随新布防保存');
 saved.delete(fordDraftKey);
 console.log('击杀掉落通过随机触发、自动到账、攻速、临时援军、满槽替换和触控回归');
+// Flag defeat feedback is tied to a real kill and does not claim overlapping protection is gone.
+const bannerFeedback=vm.runInContext(`(()=>{
+ reset(0);battleFeedback=true;
+ const flag=spawnDefenseEnemy(game,content.enemies.banner),other=spawnDefenseEnemy(game,content.enemies.banner),ally=spawnDefenseEnemy(game,content.enemies.goblin);
+ flag.d=100;other.d=105;ally.d=110;
+ const hit=resolveCombatHit(game,flag,{damage:10000},60);
+ reportEvent({kind:'hit',target:flag,hit});
+ const mark=effects.find(effect=>effect.kind==='battle-mark'&&effect.text.includes('旗手倒下'));
+ const protection=defenseProtectionSnapshot(game,[ally],enemy=>positionAlongPath(game.l.path,enemy.d)).get(ally);
+ const ordinary=spawnDefenseEnemy(game,content.enemies.goblin);ordinary.d=110;
+ reportEvent({kind:'hit',target:ordinary,hit:resolveCombatHit(game,ordinary,{damage:10000},60)});
+ const count=effects.filter(effect=>effect.kind==='battle-mark'&&effect.text.includes('旗手倒下')).length;
+ reportEvent({kind:'soldier-hit',target:other,hit:resolveCombatHit(game,other,{damage:10000},60),soldier:{}});
+ const soldierCount=effects.filter(effect=>effect.kind==='battle-mark'&&effect.text.includes('旗手倒下')).length;
+ battleFeedback=false;
+ const mutedFlag=spawnDefenseEnemy(game,content.enemies.banner);mutedFlag.d=115;
+ reportEvent({kind:'hit',target:mutedFlag,hit:resolveCombatHit(game,mutedFlag,{damage:10000},60)});
+ const mutedCount=effects.filter(effect=>effect.kind==='battle-mark'&&effect.text.includes('旗手倒下')).length;
+ battleFeedback=true;
+ return {text:mark?.text,compact:mark?.compact,protection,count,soldierCount,mutedCount};
+})()`,world);
+assert.equal(bannerFeedback.text,'旗手倒下 · 该旗保护解除');
+assert.equal(bannerFeedback.compact,'旗手倒下');
+assert.ok(bannerFeedback.protection>0,'另一旗手仍可保护同伴');
+assert.equal(bannerFeedback.count,1,'普通敌人击杀不会产生旗手提示');
+assert.equal(bannerFeedback.soldierCount,2,'士兵击败旗手也会产生提示');
+assert.equal(bannerFeedback.mutedCount,2,'关闭战斗高光时不增加旗手提示');
 
 function finishStonePass(){
  run("finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()");

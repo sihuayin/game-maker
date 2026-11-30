@@ -669,6 +669,7 @@ function rememberEnemyDeath(enemy,reward){
  if(!point)return;
  const {x,y}=point;
  game.deaths.push({kind:enemy.a.sprite,x,y,facing:enemy.facing??1,time:0});
+ if(battleFeedback&&enemy.a.bannerProtection)addKingdomBattleMark({x,y},'旗手倒下 · 该旗保护解除',KINGDOM_UI.gold,1.4,{compact:'旗手倒下'});
  rollKingdomLoot(x,y);
  if(!(reward>0))return;
  const nearby=effects.find(effect=>effect.kind==='reward'&&effect.max-effect.life<=.22&&Math.hypot(effect.x-x,effect.y-y)<46);
