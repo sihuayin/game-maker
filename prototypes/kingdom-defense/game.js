@@ -61,9 +61,9 @@ const KINGDOM_LOOT={gold:{label:'金币袋',glyph:'coin',color:'#ffe291'},order:
 const KINGDOM_ORDER_SECONDS=6;
 const KINGDOM_ORDER_BONUS=.35;
 const KINGDOM_REINFORCEMENT_SECONDS=12;
-const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备塔 · 每3击追加半伤'},
+const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备攻击塔 · 每3击追加半伤'},
  {id:'kit',label:'工匠工具箱',description:'修障减10金 · 免破1次'},
- {id:'banner',label:'穿甲旗帜',description:'标记后穿刺伤害+25%'},
+ {id:'banner',label:'穿甲旗帜',description:'标记后 · 穿刺伤害+25%'},
  {id:'coins',label:'金币补给',description:'立即获得 40 金'}];
 function kingdomTreasureOptions(state){
  const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade)
