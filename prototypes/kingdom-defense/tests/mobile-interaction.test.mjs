@@ -2234,6 +2234,8 @@ tutorialButton(`treasure:${treasureId}`);
 assert.equal(vm.runInContext('overlay',world),null);
 assert.equal(vm.runInContext('game.coins',world),beforeTreasure+40,'选择金币保底到账');
 assert.equal(vm.runInContext('game.loot.held',world),'order');
+vm.runInContext("reset(4);game.wave=2;game.phase='build';waveLeaks={north:2,south:1};reportEvent({kind:'wave-ended',reward:50});draw()",world);
+assert.ok(drawn.includes('先建攻击塔再装备'),'双路漏怪时宝物选项仍直接说明黄金枪条件');
 vm.runInContext("reset(7);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50});overlay.options=[KINGDOM_TREASURES.find(item=>item.id==='spear')]",world);
 tutorialButton('treasure:0');
 assert.equal(vm.runInContext('hint',world),'先建攻击塔，再装备黄金枪','无攻击塔时提示先建塔');
