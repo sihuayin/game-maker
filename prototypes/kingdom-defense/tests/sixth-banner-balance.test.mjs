@@ -13,11 +13,11 @@ function play(plan,reduction){
  const game=engine.createDefenseState(5,{...level,cells:[],obstacles:[],waves:level.waves.length},level);
  const enemies=structuredClone(content.enemies);enemies.banner.bannerProtection.reduction=reduction;
  const rules={tileSize:60,towers:content.towers,enemies};
- const waves=[];let next=0;
+ const waves=[],builds=[];let next=0;
  for(let index=0;index<level.waves.length&&!game.done;index++){
   while(next<plan.length){
    const [slot,type]=plan[next],result=type==='barracks'?engine.buildBarracks(game,slot,content.barracks):engine.buildTower(game,slot,type,content.towers);
-   if(!result.ok){assert.equal(result.reason,'insufficient-coins');break;}next++;
+   if(!result.ok){assert.equal(result.reason,'insufficient-coins');break;}builds.push({wave:index+1,slot,type});next++;
   }
   assert.ok(engine.beginDefenseWave(game));let overlapSteps=0;
   for(let tick=0;tick<12000&&game.phase==='wave'&&!game.done;tick++){
@@ -27,12 +27,13 @@ function play(plan,reduction){
   }
   assert.notEqual(game.phase,'wave','波次应结束');waves.push({lives:game.lives,coins:game.coins,overlapSteps});
  }
- return {won:game.done&&game.lives>0,lives:game.lives,waves};
+ return {won:game.done&&game.lives>0,lives:game.lives,waves,builds};
 }
 const plans=[['火炮、箭塔与法师塔',[[2,'cannon'],[4,'archer'],[0,'mage'],[1,'archer'],[3,'archer'],[5,'archer']]],['法师塔、火炮与兵营',[[1,'mage'],[2,'cannon'],[0,'barracks'],[4,'archer'],[3,'archer'],[5,'archer']]]];
 for(const [name,plan] of plans){
  const shield=play(plan,.3),baseline=play(plan,0);
  assert.ok(shield.won&&baseline.won,`${name} 有无保护均可通关`);
+ assert.deepEqual(shield.builds,baseline.builds,'旗手保护对照的建造类型、位置和波次一致');
  if(name==='火炮、箭塔与法师塔')assert.ok(shield.lives<baseline.lives,'相同布防下旗手保护可增加漏怪');
  assert.ok(shield.waves.some(wave=>wave.overlapSteps>0),'旗手与同伴在保护范围内');
  console.log(`${name}：旗手保护 ${JSON.stringify(shield.waves)}；保护关闭 ${JSON.stringify(baseline.waves)}`);
