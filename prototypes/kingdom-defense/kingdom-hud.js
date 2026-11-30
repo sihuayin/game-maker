@@ -328,8 +328,8 @@ function kingdomHudLayout(width,height,view){
     :isFordChallenge(view.state?.trialVersion)?['power-mode','resume']:['wave-mode','power-mode','resume']):['retry'];
   const removeCard=type==='confirm'&&view.overlay.action?.type==='remove'?options.find(item=>item.id==='remove'):null;
   // Keep the destructive confirmation outside the original tap area.
-  const buttonGap=removeCard?Math.max(10,removeCard.w):10;
-  const buttonWidth=ids.length===1?172:(w-54-(ids.length-1)*buttonGap)/ids.length;
+  const buttonGap=type==='treasure'?6:removeCard?Math.max(10,removeCard.w):10;
+  const buttonWidth=ids.length===1?172:(w-(type==='treasure'?24:54)-(ids.length-1)*buttonGap)/ids.length;
   const start=centerX-(buttonWidth*ids.length+(ids.length-1)*buttonGap)/2;
   const primary=view.overlay.reportOpen?null:ids.at(-1);
   const buttonBottom=view.overlay.battleFacts?54:replay?62:invite||report?52:unused&&view.overlay.failedWaveLeaks?68:view.overlay.nextHint||unused?60:73;

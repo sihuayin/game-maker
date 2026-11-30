@@ -7,6 +7,16 @@ vm.runInContext(await readFile(new URL('../kingdom-ui-skin.js',import.meta.url),
 vm.runInContext(await readFile(new URL('../kingdom-hud.js',import.meta.url),'utf8'),world);
 vm.runInContext(await readFile(new URL('../kingdom-loot-motion.js',import.meta.url),'utf8'),world);
 const nextLevel={type:'win',nextName:'暮影山道',nextIn:4};
+for(const [width,height,insets] of [[320,180,{left:12,right:12}],[480,270,{left:24,right:24}],[320,568,{}]]){
+ const treasure={type:'treasure',options:[{id:'spear'},{id:'banner'},{id:'coins'}]};
+ const layout=world.kingdomHudLayout(width,height,{overlay:treasure,insets});
+ assert.equal(layout.overlayButtons.length,3);
+ for(const [index,card] of layout.overlayButtons.entries()){
+  assert.ok(card.w>=68&&card.h>=44,'宝物卡片保留触控面积和说明宽度');
+  assert.ok(card.x>=(insets.left??0)&&card.x+card.w<=width-(insets.right??0),'宝物卡片位于安全区内');
+  for(const next of layout.overlayButtons.slice(index+1))assert.ok(!world.kingdomRectOverlap(card,next),'宝物卡片互不遮挡');
+ }
+}
 for(const [width,height] of [[320,568],[390,844],[844,390]]){
  const view={items:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],anchor:{x:width/2,y:height/2},overlay:null,levelIndex:0};
  const layout=world.kingdomHudLayout(width,height,view);
