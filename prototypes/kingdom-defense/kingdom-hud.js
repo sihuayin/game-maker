@@ -942,7 +942,7 @@ function drawKingdomHud(ctx,width,height,view,images){
      if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+148,12,KINGDOM_UI.ink,'center',w-48);
     }else{
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+119,13,KINGDOM_UI.ink,'center',w-48);
-     text(ctx,detail.barricadeChallenge?'挑战完成 · 路障仍有耐久':'挑战未完成 · 守住路障',x+w/2,y+141,12,KINGDOM_UI.ink,'center',w-48);
+     if(detail.barricadeChallenge!==undefined)text(ctx,detail.barricadeChallenge?'挑战完成 · 路障仍有耐久':'挑战未完成 · 守住路障',x+w/2,y+141,12,KINGDOM_UI.ink,'center',w-48);
     }
    }
    if(detail.nextName&&!detail.battleFacts){

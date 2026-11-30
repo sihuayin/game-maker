@@ -239,6 +239,10 @@ for(let levelIndex=0;levelIndex<world.fixture.levels.length;levelIndex++){
  let buildIndex=0;
  if(!finale&&!fords){const [bx,by]=level.slots[2];mapTap(bx,by);button('build:barracks');}
  for(let wave=0;wave<level.waves.length;wave++){
+  if(vm.runInContext("overlay?.type==='treasure'",world)){
+   const index=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
+   tutorialButton(`treasure:${index}`);
+  }
   if(levelIndex===1&&wave===1){
    drawn.length=0;vm.runInContext('draw()',world);
    assert.ok(drawn.some(text=>/^北路 \d+ · 重甲1$/.test(text)),'第二关能直接从战场旗标读到下一波重甲路线');
@@ -1192,6 +1196,10 @@ for(const plan of specialistPlans){
  vm.runInContext(`resize(true);reset(${plan.level});camera.fit=true;configureCamera()`,world);
  let purchased=0;
  for(let wave=0;wave<level.waves.length;wave++){
+  if(vm.runInContext("overlay?.type==='treasure'",world)){
+   const index=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
+   tutorialButton(`treasure:${index}`);
+  }
   if(plan.upgrades.includes(wave)){
    mapTap(...level.slots[plan.focusSlot]);button('upgrade');
    const close=vm.runInContext('layout().closeSelection',world);
@@ -2148,6 +2156,23 @@ button('remove');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower',world),null,'出售后可重新装备');
 assert.equal(vm.runInContext('game.treasure',world),'spear');
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
+assert.deepEqual(Array.from(vm.runInContext('content.levels.map(level=>level.treasureWave??0)',world)),[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2],'宝物从第五关起逐步开放');
+await vm.runInContext('openKingdomLevel(4)',world);
+vm.runInContext("game.wave=2;game.phase='build';game.countdown=5;reportEvent({kind:'wave-ended',reward:50})",world);
+assert.equal(vm.runInContext('overlay?.type',world),'treasure','第五关奖励按候选波次出现');
+assert.equal(vm.runInContext('game.countdown',world),null,'奖励选择期间倒计时暂停');
+const campaignCoins=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
+tutorialButton(`treasure:${campaignCoins}`);
+assert.equal(vm.runInContext('game.countdown',world),5,'领取后恢复既有倒计时');
+vm.runInContext("game.wave=game.l.waves;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
+assert.equal(vm.runInContext('overlay.barricadeChallenge',world),undefined,'没有路障的关卡不展示路障挑战');
+await vm.runInContext('openKingdomLevel(9)',world);
+vm.runInContext("game.levelConfig={...game.levelConfig,treasureWave:4};game.wave=4;game.phase='build';game.countdown=null;reportEvent({kind:'wave-ended',reward:50})",world);
+assert.equal(vm.runInContext('overlay?.type',world),'treasure','宝物与首领预告同波时先选择奖励');
+const beforeBossChoice=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
+tutorialButton(`treasure:${beforeBossChoice}`);
+assert.equal(vm.runInContext('overlay?.type',world),'scout','奖励后保留首领预告');
+assert.ok(vm.runInContext('overlay.bossNotice',world));
 // The result reports observed events and a challenge which does not affect victory.
 vm.runInContext("reset(7);game.barricade.hp=30;game.wave=4;reportEvent({kind:'support-block'});reportEvent({kind:'goal-contact',contact:{}});game.spearStats={damage:23,kills:1};finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.ok(drawn.includes('援军拦截 1 人 · 黄金枪伤害 23'),'结算展示真实的两项战绩');

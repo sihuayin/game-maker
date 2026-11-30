@@ -2654,6 +2654,7 @@
     },
     {
       "name": "王城守卫",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "tacticalUpgrades": true,
       "theme": "highlands",
@@ -3619,6 +3620,7 @@
     {
       "id": "campaign-6",
       "name": "旗手初现",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -3791,6 +3793,7 @@
     {
       "id": "campaign-7",
       "name": "标记协同",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -4301,6 +4304,7 @@
     {
       "id": "campaign-9",
       "name": "工兵逼近",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -4480,6 +4484,7 @@
     {
       "id": "campaign-10",
       "name": "废弃要塞",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -4688,6 +4693,7 @@
     {
       "id": "campaign-11",
       "name": "旧路新防",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -4936,6 +4942,7 @@
     {
       "id": "campaign-12",
       "name": "荒原峡谷",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -5245,6 +5252,7 @@
     {
       "id": "campaign-13",
       "name": "双威胁",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -5492,6 +5500,7 @@
     {
       "id": "campaign-14",
       "name": "终战预演",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
@@ -5774,6 +5783,7 @@
     {
       "id": "campaign-15",
       "name": "王城外壁",
+      "treasureWave": 2,
       "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [

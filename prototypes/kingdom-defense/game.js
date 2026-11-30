@@ -500,8 +500,9 @@ function reportEvent(event){
   hint=bonus?`补给+${base} · 零漏+${bonus}`:summary?`${summary} · +${base}金币`:`守城补给 +${base}金币`;
   const scout=nextKingdomWaveScout();
   if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
-   game.treasureOffered=true;game.countdown=null;
-   overlay={type:'treasure',options:kingdomTreasureOptions(game)};last=0;
+   game.treasureOffered=true;
+   const countdown=game.countdown;game.countdown=null;
+   overlay={type:'treasure',options:kingdomTreasureOptions(game),countdown,scout:scout.bossNotice?scout:null};last=0;
   }else if(scout.bossNotice){
    if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
    overlay=scout;last=0;
@@ -555,9 +556,10 @@ function reportEvent(event){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
-   facts.push(`漏怪 ${game.totalLeaks??0} 人`,`路障 ${game.barricade?.hp??0}/${game.barricade?.max??0}`);
+   facts.push(`漏怪 ${game.totalLeaks??0} 人`);
+   if(game.barricade)facts.push(`路障 ${game.barricade.hp}/${game.barricade.max}`);
    overlay.battleFacts=facts;
-   overlay.barricadeChallenge=event.win&&game.barricade?.hp>0;
+   if(game.barricade)overlay.barricadeChallenge=event.win&&game.barricade.hp>0;
    if(event.win)overlay.nextIn=null;
   }
   if(game.loot.held)overlay.unusedLoot={type:game.loot.held,...KINGDOM_LOOT[game.loot.held]};
@@ -2783,11 +2785,12 @@ function performHud(id){
  if(overlay?.type==='treasure'){
   const index=Number(id.slice('treasure:'.length));
   if(!id.startsWith('treasure:')||!Number.isInteger(index)||!overlay.options[index]||document.hidden)return;
-  const item=overlay.options[index];game.treasure=item.id;
+  const item=overlay.options[index],{countdown,scout}=overlay;game.treasure=item.id;
   if(item.id==='coins')game.coins+=40;
   if(item.id==='kit'&&game.barricade){game.barricade.repairCost=Math.max(0,game.barricade.repairCost-10);game.barricade.treasureGuard=true;}
   if(item.id==='banner')game.markPiercingBonus=.25;
-  overlay=null;last=0;hint=item.id==='spear'?'选择攻击塔装备黄金枪':`获得${item.label}`;return;
+  game.countdown=scout&&Number.isFinite(countdown)?Math.max(countdown,8):countdown;
+  overlay=scout??null;last=0;hint=item.id==='spear'?'选择攻击塔装备黄金枪':`获得${item.label}`;return;
  }
  if(id==='trial-report-details'||id==='trial-report-back'){
   if(game.done&&overlay?.trial&&overlay.report){
