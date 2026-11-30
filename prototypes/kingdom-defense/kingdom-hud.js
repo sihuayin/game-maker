@@ -815,8 +815,8 @@ function drawKingdomHud(ctx,width,height,view,images){
     if(status)text(ctx,status,cx,cy+10,10,KINGDOM_UI.gold,'center',b.w-8);
    }
   }
-  else if(b.id==='levels'&&layout.supportNoticeFallback){
-   text(ctx,'选关',cx,cy-8,12,color,'center',b.w-8);
+  else if((b.id==='levels'||b.id==='continue-campaign')&&layout.supportNoticeFallback){
+   text(ctx,b.id==='levels'?'选关':'继续战役',cx,cy-8,12,color,'center',b.w-8);
    text(ctx,state.supportLastEnd.reason==='defeated'?'援军阵亡':'援军撤离',cx,cy+10,10,KINGDOM_UI.gold,'center',b.w-6);
   }
   else {

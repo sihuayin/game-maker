@@ -444,6 +444,11 @@ for(const [width,height,insets] of [[320,180,{left:24,right:24}],[480,200,{top:1
  assert.ok(layout.buttons.some(button=>button.id==='gate-confirm'),'闸门预览保留确认按钮');
  const before=labels.length;world.drawKingdomHud(ctx,320,180,view,images);
  assert.ok(labels.slice(before).some(label=>String(label).includes('援军阵亡')),'闸门预览时仍显示撤离原因');
+ const continuing={...view,canContinueCampaign:true};
+ const continued=world.kingdomHudLayout(320,180,continuing);
+ const start=labels.length;world.drawKingdomHud(ctx,320,180,continuing,images);
+ assert.ok(continued.buttons.some(button=>button.id==='continue-campaign'),'保留继续战役按钮');
+ assert.ok(labels.slice(start).includes('继续战役')&&labels.slice(start).includes('援军阵亡'),'继续战役入口保留含义及撤离提示');
 }
 for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[320,568,{}]]){
  const view={state:{phase:'build',wave:2,supportCharges:1,supportLastEnd:{wave:2,reason:'defeated'}},navigation:true,insets,repairRoutes:[{id:'north',count:2},{id:'south',count:1}]};
