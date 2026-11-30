@@ -602,7 +602,7 @@ function reportEvent(event){
    const failedWaveLeaks=Object.fromEntries(Object.keys(game.l.paths).map(route=>[route,waveLeaks[route]??0]));
    overlay={type:'lose',failedWaveLeaks};
   }else overlay={type:'lose',message:kingdomWaveLeaks()};
-  if(!game.trialBridge&&[2,3].includes(game.i)){
+  if(!game.trialBridge&&game.i>=0&&game.i<4){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
    if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);

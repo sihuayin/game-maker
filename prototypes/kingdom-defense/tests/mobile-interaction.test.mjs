@@ -448,7 +448,7 @@ for(let wave=0;wave<world.fixture.levels[1].waves.length&&!vm.runInContext('game
 }
 assert.equal(vm.runInContext('overlay.type',world),'lose','失守时在画布内显示失败');
 vm.runInContext('draw()',world);
-assert.ok(drawn.some(text=>text.startsWith('本波 · 北路漏')),'失败面板显示失守路线');
+assert.ok(drawn.some(text=>text.startsWith('北路漏')),'失败面板显示失守路线');
 const retry=vm.runInContext("layout().overlayButtons.find(item=>item.id==='retry')",world);tap(retry.x+retry.w/2,retry.y+retry.h/2);
 assert.equal(vm.runInContext('game.lives',world),world.fixture.levels[1].initialLives,'画布重试恢复初始生命');
 assert.equal(vm.runInContext('game.coins',world),world.fixture.levels[1].initialCoins,'画布重试恢复初始金币');
@@ -2513,8 +2513,7 @@ for(const index of [0,1,2,3])for(const win of [true,false]){
  })()`,world);
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.some(text=>String(text).includes('多杀 3 人')),`${index+1} 关${win?'胜利':'失败'}显示多杀`);
- if(win&&index<2)assert.ok(drawn.includes(`第 ${vm.runInContext('game.wave',world)} 波 · 余 ${vm.runInContext('game.lives',world)} 命 · 多杀 3 人`),'使用简短战报保留波次和生命');
- if(index>=2)assert.ok(drawn.includes('单次多杀 3 人 · 漏怪 0 人'),'前期战报首页展示两项真实事实');
+ assert.ok(drawn.includes('单次多杀 3 人 · 漏怪 0 人'),'前期战报首页展示两项真实事实');
  assert.equal(vm.runInContext('overlay.battleFacts',world),undefined,'前期沿用现有结算');
  if(win){
   assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='next')",world),'仍可进入下一关');
@@ -2524,10 +2523,28 @@ for(const index of [0,1,2,3])for(const win of [true,false]){
 }
 vm.runInContext("reset(1);waveLeaks={north:2,south:1};reportEvent({kind:'multi-kill',count:3,towerType:'cannon',sourceSlot:0});finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
 drawn.length=0;vm.runInContext('draw()',world);
-assert.ok(drawn.includes('失守 · 多杀 3 人')&&drawn.some(text=>String(text).includes('北路漏2')&&String(text).includes('南路漏1')),'多杀不覆盖双路失守线索');
+assert.ok(drawn.includes('单次多杀 3 人 · 漏怪 0 人')&&drawn.some(text=>String(text).includes('北路漏2')&&String(text).includes('南路漏1')),'多杀不覆盖双路失守线索');
 vm.runInContext("reset(0);finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
 drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(!drawn.some(text=>String(text).includes('多杀')),'没有多杀不虚构战绩');
+for(const index of [0,1])for(const win of [true,false]){
+ vm.runInContext(`reset(${index});game.wave=2;reportEvent({kind:'multi-kill',count:4,towerType:'cannon',sourceSlot:0});reportEvent({kind:'goal-contact',contact:{route:'north'}});finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}})`,world);
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('单次多杀 4 人 · 漏怪 1 人'),'首两关胜败首页展示实际战绩');
+ tutorialButton('early-support-details');drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('单次多杀 4 人 · 漏怪 1 人'),'首两关可查看战绩详情');
+ assert.equal(vm.runInContext('overlay.nextIn',world),null,'打开详情后暂停自动进入下一关');
+ tutorialButton('support-details-back');
+ assert.equal(vm.runInContext('overlay.supportDetails',world),false,'首两关可返回原结算');
+}
+const firstResultsViewport={...viewport},firstResultsOrientation=portraitViewport.matches;
+Object.assign(viewport,{width:480,height:270,left:0,top:0});portraitViewport.matches=false;window.kingdomInsets=()=>({top:24,bottom:24});vm.runInContext('resize(true)',world);
+vm.runInContext("reset(1);game.wave=2;waveLeaks={north:2,south:1};game.totalLeaks=3;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+drawn.length=0;combatLabels=[];vm.runInContext('draw()',world);
+const firstFacts=combatLabels.find(item=>item.value==='漏怪 3 人 · 剩余生命 10');
+const laneFacts=combatLabels.find(item=>item.value==='北路漏2 · 南路漏1');
+assert.ok(firstFacts&&laneFacts&&laneFacts.y-firstFacts.y>=16&&laneFacts.y+8<vm.runInContext('layout().overlayButtons[0].y',world),'第二关短屏分路线索与战绩及按钮分开');combatLabels=null;
+delete window.kingdomInsets;Object.assign(viewport,firstResultsViewport);portraitViewport.matches=firstResultsOrientation;vm.runInContext('resize(true)',world);
 for(const index of [2,3])for(const win of [true,false]){
  vm.runInContext(`(()=>{
   campaignProgress={version:3,level:${index},unlocked:4,cleared:[],bestLives:{}};
