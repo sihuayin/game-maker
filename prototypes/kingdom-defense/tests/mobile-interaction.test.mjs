@@ -2209,6 +2209,17 @@ for(const ending of ['time','soldiers']){
  assert.equal(vm.runInContext('game.support',world),null,`${ending} 后援军撤离`);
  assert.notEqual(vm.runInContext('hint',world),'援军仍在场，撤离后可再次召唤',`${ending} 后不保留在场提示`);
 }
+vm.runInContext(`(()=>{
+ reset(7);beginDefenseWave(game);
+ const point=positionAlongPath(game.l.path,300);
+ if(!deployDefenseSupport(game,point,content.barracks).ok)throw Error('援军部署失败');
+ const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=300;
+ for(let tick=0;tick<60&&!game.supportBlocks;tick++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent);
+ if(!enemy.blockedBy)throw Error('援军未实际拦截');
+ finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});
+})()`,world);
+assert.equal(vm.runInContext('game.supportBlocks',world),1,'真实援军拦截只记一名敌人');
+assert.ok(vm.runInContext("overlay.battleFacts.includes('援军拦截 1 人')",world),'真实拦截进入失守战报');
 vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.supportCharges',world),2,'重试恢复援军次数');
 // The key-wave reward does not consume or overwrite the existing item slot.
 const rewardSteps=vm.runInContext(`(()=>{
