@@ -18,6 +18,7 @@ const portraitViewport={matches:false};
 const reducedMotion={matches:false};
 const window={devicePixelRatio:2,matchMedia:query=>query.includes('reduced-motion')?reducedMotion:portraitViewport,addEventListener:()=>{}};
 const saved=new Map(),localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
+saved.set('kingdom-defense-support-guide-v1','done');
 class ImageStub{set src(value){this.name=value;queueMicrotask(()=>this.onload());}}
 const settleAssets=()=>new Promise(resolve=>setImmediate(resolve));
 const world=vm.createContext({document,window,localStorage,console,fetch:()=>new Promise(()=>{}),
@@ -2087,15 +2088,20 @@ vm.runInContext('game.wave=game.l.waves;game.lives=4;finishDefenseGame(game,true
 finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));assert.equal(finalSave.bestLives[14],8,'低分重玩不降低成绩');
 tutorialButton('levels');assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='campaign:14'&&item.cleared)",world),'终关完成可返回选关查看成绩');
 vm.runInContext('campaignProgress=undefined',world);assert.equal(vm.runInContext('kingdomProgress().bestLives[14]',world),8,'冷读取保留终关最佳成绩');
-// A returning player sees a dismissible support explanation on first use.
+// A returning player sees a dismissible explanation upon the first supported battle.
+saved.delete('kingdom-defense-support-guide-v1');
 await vm.runInContext('openKingdomLevel(2)',world);
 vm.runInContext('overlay=null;beginDefenseWave(game);reportEvent({kind:"wave-started"})',world);
-button('support');assert.equal(vm.runInContext('overlay?.type',world),'lesson','首次使用支援先说明操作');
+assert.equal(vm.runInContext('overlay?.type',world),'lesson','首次进入支援战斗自动说明操作');
+assert.equal(vm.runInContext('kingdomLiveBattle()',world),false,'说明展示期间战斗暂停');
 drawn.length=0;vm.runInContext('draw()',world);assert.ok(drawn.includes('继续战斗'),'战斗中的说明显示正确返回操作');
 assert.equal(vm.runInContext('game.supportCharges',world),2,'查看说明不消耗次数');
 tutorialButton('lesson-close');assert.equal(vm.runInContext('overlay',world),null);
+assert.equal(saved.get('kingdom-defense-support-guide-v1'),'done','关闭说明后下次不重复');
 button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'关闭说明后可正常选点');
 button('support');
+vm.runInContext("reset(8);beginDefenseWave(game);reportEvent({kind:'wave-started'})",world);
+assert.equal(vm.runInContext('overlay',world),null,'更换关卡后不重复已读说明');
 for(const [width,height] of [[568,320],[480,270],[390,844]]){
  for(let index=2;index<15;index++){
   vm.runInContext(`reset(${index});screen.width=${width};screen.height=${height};beginDefenseWave(game);reportEvent({kind:'wave-started'})`,world);

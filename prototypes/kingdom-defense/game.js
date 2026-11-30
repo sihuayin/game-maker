@@ -354,6 +354,12 @@ function playKingdomMusic(time){
   osc.type='sine';osc.frequency.setValueAtTime(notes[musicStep%notes.length],now);gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.012,now+.05);gain.gain.exponentialRampToValueAtTime(.001,now+.48);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.5);musicStep++;lastMusic=time;
  }catch{lastMusic=time;}
 }
+function showKingdomSupportGuide(){
+ if(!game?.supportCharges||game.supportGuideSeen)return false;
+ try{if(localStorage.getItem(SUPPORT_GUIDE_KEY)==='done')return false;}catch{}
+ overlay={type:'lesson',title:'王国支援',message:'点支援后选择道路，召唤士兵拦截敌人',extra:'再次点支援取消选点 · 只在战斗中使用',supportGuide:true};
+ last=0;return true;
+}
 function reportEvent(event){
  if(event.kind==='step-start'){
   effects=effects.filter(e=>(e.life-=event.dt)>0);game.deaths=game.deaths.filter(d=>(d.time+=event.dt)<.7);
@@ -486,6 +492,7 @@ function reportEvent(event){
    ?{seen:new WeakSet(),counts:{},frontCount:game.queue.filter(spawn=>spawn.route===undefined&&spawn.id===wave.timing.front).length}
    :null;
   hint=game.trialBridge?fordTrialBattleHint():game.routeGate?'敌人过岔口前，可以改道一次':'点击防御塔升级';
+  if(game.wave===1&&!overlay)showKingdomSupportGuide();
   sound('wave');
  }
  else if(event.kind==='wave-ended'){
@@ -2970,11 +2977,7 @@ function performHud(id){
  if(id==='support'){
   if(game.supportSelecting){game.supportSelecting=false;hint='已取消召唤';return;}
   if(game.done||game.paused||game.phase!=='wave'||!game.supportCharges||game.support){hint='支援需在战斗中使用，且援军不可同时部署';return;}
-  let learned=game.supportGuideSeen;
-  try{learned||=localStorage.getItem(SUPPORT_GUIDE_KEY)==='done';}catch{}
-  if(!learned){
-   overlay={type:'lesson',title:'王国支援',message:'点支援后选择道路，召唤士兵拦截敌人',extra:'再次点支援取消选点 · 只在战斗中使用',supportGuide:true};last=0;return;
-  }
+  if(showKingdomSupportGuide())return;
   selected=null;settingRally=false;game.loot.placing=false;game.supportSelecting=true;hint='点击亮起的道路召唤援军';return;
  }
  if(id==='ford-reset'&&game.paused&&!overlay&&isFordPreparation(game)){
