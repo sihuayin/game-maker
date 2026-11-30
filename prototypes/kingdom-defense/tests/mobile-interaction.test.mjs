@@ -2530,7 +2530,7 @@ assert.ok(!drawn.some(text=>String(text).includes('多杀')),'没有多杀不虚
 for(const index of [2,3])for(const win of [true,false]){
  vm.runInContext(`(()=>{
   campaignProgress={version:3,level:${index},unlocked:4,cleared:[],bestLives:{}};
-  reset(${index});game.wave=1;reportEvent({kind:'support-ended',reason:'defeated'});
+  reset(${index});game.wave=1;const enemy={};reportEvent({kind:'support-block',enemy});reportEvent({kind:'support-block',enemy});reportEvent({kind:'support-ended',reason:'defeated'});
   game.wave=2;finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}});
  })()`,world);
  if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'第三关邀约保留');
@@ -2538,6 +2538,7 @@ for(const index of [2,3])for(const win of [true,false]){
  vm.runInContext("overlay.failedWaveLeaks={north:2,south:0};overlay.unusedLoot={type:'order',label:'战令',glyph:'check',color:'#fff'}",world);
  tutorialButton('early-support-details');drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes('第 1 波 · 援军全部阵亡'),'前期胜败可回看真实撤离');
+ assert.ok(drawn.includes('援军拦截 1 人'),'前期援军记录显示去重后的实际拦截');
  assert.ok(!drawn.some(text=>String(text).includes('★')||String(text).includes('北路漏')||String(text).includes('本局未使用')),'记录页不绘制结算评级、漏怪或战利品');
  assert.equal(vm.runInContext('layout().resultLoot',world),null,'记录页不占用战利品布局');
  assert.ok(!vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'记录页只显示返回');
@@ -2547,3 +2548,15 @@ for(const index of [2,3])for(const win of [true,false]){
  if(win)assert.ok(drawn.some(text=>String(text).includes('★')),'返回后恢复评级');
  if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'返回后邀约仍可用');
 }
+vm.runInContext("reset(2);game.wave=1;reportEvent({kind:'support-block',enemy:{}});finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='early-support-details')",world),'援军仍在场时也可查看拦截记录');
+const earlyViewport={...viewport},earlyOrientation=portraitViewport.matches;
+Object.assign(viewport,{width:480,height:270,left:0,top:0});portraitViewport.matches=false;window.kingdomInsets=()=>({top:24,bottom:24});vm.runInContext('resize(true)',world);
+tutorialButton('early-support-details');drawn.length=0;combatLabels=[];vm.runInContext('draw()',world);
+assert.ok(drawn.includes('援军拦截 1 人')&&!drawn.some(value=>String(value).includes('援军全部阵亡')||String(value).includes('援军时间结束')),'没有撤离事件时只展示实际拦截');
+assert.ok(combatLabels.find(item=>item.value==='援军拦截 1 人').y+8<vm.runInContext('layout().overlayButtons[0].y',world),'短屏安全区内拦截记录不遮挡返回');combatLabels=null;
+vm.runInContext("game.supportLastEnd={wave:1,reason:'expired'}",world);combatLabels=[];vm.runInContext('draw()',world);
+assert.ok(combatLabels.find(item=>item.value==='援军拦截 1 人').y+8<vm.runInContext('layout().overlayButtons[0].y',world),'短屏安全区内撤离及拦截两行不遮挡返回');combatLabels=null;
+delete window.kingdomInsets;Object.assign(viewport,earlyViewport);portraitViewport.matches=earlyOrientation;vm.runInContext('resize(true)',world);
+vm.runInContext("reset(2);finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+assert.ok(!vm.runInContext("layout().overlayButtons.some(item=>item.id==='early-support-details')",world),'没有援军事件时不展示记录入口');

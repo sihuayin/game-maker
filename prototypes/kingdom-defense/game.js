@@ -2845,7 +2845,7 @@ function performHud(id){
  if(!game)return;
  if(id==='battle-details'&&overlay?.battleFacts){overlay.nextIn=null;overlay.battleDetails=true;return;}
  if(id==='battle-details-back'&&overlay?.battleFacts){overlay.battleDetails=false;return;}
- if(id==='early-support-details'&&game.supportLastEnd&&['win','lose'].includes(overlay?.type)){overlay.nextIn=null;overlay.supportDetails=true;return;}
+ if(id==='early-support-details'&&(game.supportLastEnd||game.supportBlocks)&&['win','lose'].includes(overlay?.type)){overlay.nextIn=null;overlay.supportDetails=true;return;}
  if(id==='support-details'&&overlay?.battleDetails&&game.supportLastEnd){overlay.supportDetails=true;return;}
  if(id==='support-details-back'&&overlay?.supportDetails){overlay.supportDetails=false;return;}
  if(overlay?.type==='treasure'){

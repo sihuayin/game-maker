@@ -312,7 +312,7 @@ function kingdomHudLayout(width,height,view){
   const invite=view.overlay.trialInvite&&!view.overlay.supportDetails;
   const laneReport=view.overlay.laneRepairResults?.length||view.overlay.failedWaveLeaks;
   const w=Math.min(landscape?414:350,span);
-  const h=view.overlay.type==='treasure'?Math.min(194,bottom-top):view.overlay.battleFacts?Math.min(250,bottom-top):view.overlay.type==='ford-replay'?166:invite?Math.min(246,bottom-top):report?234:view.overlay.nextHint||unused?242:
+  const h=view.overlay.type==='treasure'?Math.min(194,bottom-top):view.overlay.battleFacts?Math.min(250,bottom-top):view.overlay.supportDetails?Math.min(218,bottom-top):view.overlay.type==='ford-replay'?166:invite?Math.min(246,bottom-top):report?234:view.overlay.nextHint||unused?242:
    view.overlay.nextName?218:laneReport?212:194;
   const x=centerX-w/2,y=invite?Math.max(top,centerY-h/2):centerY-h/2;
   dialog={x,y,w,h};
@@ -326,7 +326,7 @@ function kingdomHudLayout(width,height,view){
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels'])
    :type==='pause'?(isFordPreparation(view.state)?['ford-reset','power-mode','resume']
     :isFordChallenge(view.state?.trialVersion)?['power-mode','resume']:['wave-mode','power-mode','resume']):['retry'];
-  if(!view.overlay.supportDetails&&!view.overlay.battleFacts&&!view.overlay.trial&&view.state?.supportLastEnd&&(type==='win'||type==='lose'))ids.unshift('early-support-details');
+  if(!view.overlay.supportDetails&&!view.overlay.battleFacts&&!view.overlay.trial&&(view.state?.supportLastEnd||view.state?.supportBlocks)&&(type==='win'||type==='lose'))ids.unshift('early-support-details');
   const removeCard=type==='confirm'&&view.overlay.action?.type==='remove'?options.find(item=>item.id==='remove'):null;
   // Keep the destructive confirmation outside the original tap area.
   const buttonGap=type==='treasure'?6:removeCard?Math.max(10,removeCard.w):10;
@@ -981,7 +981,8 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    if(detail.supportDetails){
      const end=state.supportLastEnd;
-     text(ctx,`第 ${end.wave} 波 · ${end.reason==='defeated'?'援军全部阵亡':'援军时间结束'}`,x+w/2,y+102,13,KINGDOM_UI.ink,'center',w-48);
+     if(end)text(ctx,`第 ${end.wave} 波 · ${end.reason==='defeated'?'援军全部阵亡':'援军时间结束'}`,x+w/2,y+102,13,KINGDOM_UI.ink,'center',w-48);
+     if(!detail.battleFacts&&state.supportBlocks)text(ctx,`援军拦截 ${state.supportBlocks} 人`,x+w/2,y+(end?122:102),13,KINGDOM_UI.ink,'center',w-48);
    }else if(detail.battleFacts){
     if(detail.battleDetails){
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+86,12,KINGDOM_UI.ink,'center',w-48);
