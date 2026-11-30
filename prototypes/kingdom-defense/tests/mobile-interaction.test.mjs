@@ -2102,6 +2102,21 @@ button('support');assert.equal(vm.runInContext('game.supportSelecting',world),tr
 button('support');
 vm.runInContext("reset(8);beginDefenseWave(game);reportEvent({kind:'wave-started'})",world);
 assert.equal(vm.runInContext('overlay',world),null,'更换关卡后不重复已读说明');
+saved.delete('kingdom-defense-support-guide-v1');
+vm.runInContext("reset(8);game.countdown=0;advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+assert.equal(vm.runInContext('overlay?.supportGuide',world),true,'老玩家直接进入后续关卡时自动开波也展示说明');
+assert.equal(vm.runInContext('kingdomLiveBattle()',world),false,'自动开波的说明期间停止战斗');
+assert.equal(vm.runInContext('game.enemies.length',world),0,'引导弹出后本帧不生成敌人');
+assert.equal(vm.runInContext('game.clock',world),0,'引导弹出后本帧不推进波次时钟');
+tutorialButton('lesson-close');
+assert.equal(vm.runInContext('game.paused',world),false,'关闭引导后继续战斗');
+saved.delete('kingdom-defense-support-guide-v1');
+vm.runInContext("reset(8);game.countdown=0;advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+document.hidden=true;documentEvents.visibilitychange();
+document.hidden=false;documentEvents.visibilitychange();
+drawn.length=0;vm.runInContext('draw()',world);assert.ok(drawn.includes('关闭说明'),'后台返回后正确提示需先关闭说明');
+tutorialButton('lesson-close');assert.equal(vm.runInContext('game.paused',world),true,'后台返回后仍需玩家恢复战斗');
+tutorialButton('resume');assert.equal(vm.runInContext('game.paused',world),false);
 for(const [width,height] of [[568,320],[480,270],[390,844]]){
  for(let index=2;index<15;index++){
   vm.runInContext(`reset(${index});screen.width=${width};screen.height=${height};beginDefenseWave(game);reportEvent({kind:'wave-started'})`,world);

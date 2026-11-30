@@ -989,7 +989,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    const confirmation=detail.action?.type;
    const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
     'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复','equip-spear':'确认装备'})[confirmation]??'切换关卡',
-    'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':detail.supportGuide?'继续战斗':'开始布防',
+    'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':detail.supportGuide?(detail.keepPaused?'关闭说明':'继续战斗'):'开始布防',
     'ford-reset':'重置布防',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
     'power-mode':view.powerSaving?'关闭省电':'开启省电',

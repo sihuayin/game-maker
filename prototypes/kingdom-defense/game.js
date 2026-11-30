@@ -358,6 +358,7 @@ function showKingdomSupportGuide(){
  if(!game?.supportCharges||game.supportGuideSeen)return false;
  try{if(localStorage.getItem(SUPPORT_GUIDE_KEY)==='done')return false;}catch{}
  overlay={type:'lesson',title:'王国支援',message:'点支援后选择道路，召唤士兵拦截敌人',extra:'再次点支援取消选点 · 只在战斗中使用',supportGuide:true};
+ game.paused=true;
  last=0;return true;
 }
 function reportEvent(event){
@@ -2930,7 +2931,7 @@ function performHud(id){
  }
  if(id==='tutorial-skip'){finishTutorial();return;}
  if(id==='lesson-close'&&overlay?.type==='lesson'){
-  if(overlay.supportGuide){game.supportGuideSeen=true;try{localStorage.setItem(SUPPORT_GUIDE_KEY,'done');}catch{}}
+  if(overlay.supportGuide){game.supportGuideSeen=true;game.paused=!!overlay.keepPaused;try{localStorage.setItem(SUPPORT_GUIDE_KEY,'done');}catch{}}
   overlay=null;last=0;invalidateKingdomView();return;
  }
  if(id==='tutorial-next'&&overlay?.type==='tutorial'){if(overlay.step<3)overlay.step++;else finishTutorial();return;}
@@ -3239,6 +3240,7 @@ document.addEventListener('visibilitychange',()=>{
  last=0;
  if(!document.hidden){resize(true);invalidateKingdomView();return;}
  if(overlay?.type==='loading')levelLoadNeedsResume=true;
+ if(overlay?.supportGuide)overlay.keepPaused=true;
  if(frameRequested&&typeof cancelAnimationFrame==='function'&&frameRequestId!==undefined){
   cancelAnimationFrame(frameRequestId);
  }
