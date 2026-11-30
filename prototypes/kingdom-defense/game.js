@@ -61,15 +61,15 @@ const KINGDOM_LOOT={gold:{label:'金币袋',glyph:'coin',color:'#ffe291'},order:
 const KINGDOM_ORDER_SECONDS=6;
 const KINGDOM_ORDER_BONUS=.35;
 const KINGDOM_REINFORCEMENT_SECONDS=12;
-const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备攻击塔 · 额外一击'},
- {id:'kit',label:'工匠工具箱',description:'修障减价 · 首次保住路障'},
- {id:'banner',label:'穿甲旗帜',description:'标记敌人 · 穿刺伤害提高'},
+const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备塔 · 每3击追加半伤'},
+ {id:'kit',label:'工匠工具箱',description:'修障减10金 · 免破1次'},
+ {id:'banner',label:'穿甲旗帜',description:'标记后穿刺伤害+25%'},
  {id:'coins',label:'金币补给',description:'立即获得 40 金'}];
 function kingdomTreasureOptions(state){
  const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade)
   &&(item.id!=='banner'||(Number.isInteger(state.i)&&content?.towers.marker&&kingdomTowerAvailable(content.towers.marker,state.i,content))));
  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
- const chosen=options.slice(0,2).map(item=>item.id==='spear'&&!kingdomSpearTargetAvailable(state)?{...item,description:'建攻击塔装备 · 额外一击'}:item),fallback=KINGDOM_TREASURES.find(item=>item.id==='coins');
+ const chosen=options.slice(0,2).map(item=>item.id==='spear'&&!kingdomSpearTargetAvailable(state)?{...item,description:'建攻击塔装备 · 3击追加半伤'}:item),fallback=KINGDOM_TREASURES.find(item=>item.id==='coins');
  while(chosen.length<3)chosen.push(fallback);
  return chosen;
 }

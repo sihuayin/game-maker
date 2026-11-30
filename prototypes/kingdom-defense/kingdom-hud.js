@@ -1032,8 +1032,9 @@ function drawKingdomHud(ctx,width,height,view,images){
      text(ctx,'练习把前后队分到两桥',b.x+b.w/2,b.y+31,11,KINGDOM_UI.cream,'center',b.w-10);
     }else if(b.id.startsWith('treasure:')){
      const item=detail.options[Number(b.id.slice('treasure:'.length))];
-     text(ctx,item.label,b.x+b.w/2,b.y+14,13,KINGDOM_UI.gold,'center',b.w-8);
-     text(ctx,item.description,b.x+b.w/2,b.y+32,10,KINGDOM_UI.cream,'center',b.w-8);
+     const lines=item.description.split(' · ');
+     text(ctx,item.label,b.x+b.w/2,b.y+(lines.length>1?10:14),13,KINGDOM_UI.gold,'center',b.w-8);
+     lines.forEach((line,index)=>text(ctx,line,b.x+b.w/2,b.y+(lines.length>1?24+index*13:32),10,KINGDOM_UI.cream,'center',b.w-8));
     }else if(b.id==='battle-details')text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,12,KINGDOM_UI.cream,'center',b.w-8);
     else if(b.id==='ford-variant'&&fordOffersFlank(detail))drawFordChallengeLabel(ctx,b,detail);
     else text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,15,KINGDOM_UI.cream,'center',b.w-16);
