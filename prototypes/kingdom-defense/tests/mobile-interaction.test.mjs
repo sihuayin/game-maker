@@ -2527,3 +2527,16 @@ assert.ok(drawn.includes('失守 · 多杀 3 人')&&drawn.some(text=>String(text
 vm.runInContext("reset(0);finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
 drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(!drawn.some(text=>String(text).includes('多杀')),'没有多杀不虚构战绩');
+for(const index of [2,3])for(const win of [true,false]){
+ vm.runInContext(`(()=>{
+  campaignProgress={version:3,level:${index},unlocked:4,cleared:[],bestLives:{}};
+  reset(${index});game.wave=1;reportEvent({kind:'support-ended',reason:'defeated'});
+  game.wave=2;finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}});
+ })()`,world);
+ if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'第三关邀约保留');
+ tutorialButton('early-support-details');drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('第 1 波 · 援军全部阵亡'),'前期胜败可回看真实撤离');
+ assert.ok(!vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'记录页只显示返回');
+ tutorialButton('support-details-back');assert.equal(vm.runInContext('overlay.supportDetails',world),false,'返回原结算');
+ if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'返回后邀约仍可用');
+}

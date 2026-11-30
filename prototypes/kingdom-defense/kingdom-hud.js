@@ -309,7 +309,7 @@ function kingdomHudLayout(width,height,view){
  }else if(view.overlay && view.overlay.type!=='loading'){
   const report=view.overlay.report;
   const unused=view.overlay.unusedLoot;
-  const invite=view.overlay.trialInvite;
+  const invite=view.overlay.trialInvite&&!view.overlay.supportDetails;
   const laneReport=view.overlay.laneRepairResults?.length||view.overlay.failedWaveLeaks;
   const w=Math.min(landscape?414:350,span);
   const h=view.overlay.type==='treasure'?Math.min(194,bottom-top):view.overlay.battleFacts?Math.min(250,bottom-top):view.overlay.type==='ford-replay'?166:invite?Math.min(246,bottom-top):report?234:view.overlay.nextHint||unused?242:
@@ -326,6 +326,7 @@ function kingdomHudLayout(width,height,view){
    :type==='win'?(view.overlay.nextName?['levels','retry','next']:['retry','levels'])
    :type==='pause'?(isFordPreparation(view.state)?['ford-reset','power-mode','resume']
     :isFordChallenge(view.state?.trialVersion)?['power-mode','resume']:['wave-mode','power-mode','resume']):['retry'];
+  if(!view.overlay.supportDetails&&!view.overlay.battleFacts&&!view.overlay.trial&&view.state?.supportLastEnd&&(type==='win'||type==='lose'))ids.unshift('early-support-details');
   const removeCard=type==='confirm'&&view.overlay.action?.type==='remove'?options.find(item=>item.id==='remove'):null;
   // Keep the destructive confirmation outside the original tap area.
   const buttonGap=type==='treasure'?6:removeCard?Math.max(10,removeCard.w):10;
@@ -978,11 +979,11 @@ function drawKingdomHud(ctx,width,height,view,images){
     if(detail.type==='lesson')text(ctx,detail.extra,x+w/2,y+103,14,KINGDOM_UI.ink,'center',w-52);
     if(progress)text(ctx,progress,x+w/2,y+(detail.battleDetails?69:detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
-   if(detail.battleFacts){
-    if(detail.supportDetails){
+   if(detail.supportDetails){
      const end=state.supportLastEnd;
      text(ctx,`第 ${end.wave} 波 · ${end.reason==='defeated'?'援军全部阵亡':'援军时间结束'}`,x+w/2,y+102,13,KINGDOM_UI.ink,'center',w-48);
-    }else if(detail.battleDetails){
+   }else if(detail.battleFacts){
+    if(detail.battleDetails){
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+86,12,KINGDOM_UI.ink,'center',w-48);
      text(ctx,detail.battleFacts.slice(2,4).join(' · '),x+w/2,y+102,12,KINGDOM_UI.ink,'center',w-48);
      const extra=[...detail.battleFacts.slice(4),...(state.spearStats?[`黄金枪击杀 ${state.spearStats.kills} 人`]:[])];
@@ -996,7 +997,7 @@ function drawKingdomHud(ctx,width,height,view,images){
      if(detail.barricadeChallenge!==undefined)text(ctx,detail.barricadeChallenge?'挑战完成 · 路障仍有耐久':'挑战未完成 · 守住路障',x+w/2,y+141,12,KINGDOM_UI.ink,'center',w-48);
     }
    }
-   if(detail.nextName&&!detail.battleFacts){
+   if(detail.nextName&&!detail.battleFacts&&!detail.supportDetails){
     const next=Number.isFinite(detail.nextIn)?`${Math.ceil(detail.nextIn)} 秒后进入`:'下一关';
     text(ctx,`${next} · ${detail.nextName}`,x+w/2,y+(detail.trialInvite?inviteTop*.90:detail.nextHint?119:125),14,KINGDOM_UI.ink,'center',w-48);
     if(detail.nextHint)text(ctx,detail.nextHint,x+w/2,y+137,14,KINGDOM_UI.ink,'center',w-48);
@@ -1038,7 +1039,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     text(ctx,`${label} · 本局未使用`,x+w/2+8,y+h/2,12,KINGDOM_UI.cream,'center',w-32);
    }
    const confirmation=detail.action?.type;
-   const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','support-details':'援军记录','support-details-back':'返回战绩','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
+   const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','support-details':'援军记录','early-support-details':'援军记录','support-details-back':detail.battleFacts?'返回战绩':'返回结算','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
     'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复','equip-spear':'确认装备'})[confirmation]??'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':detail.supportGuide?(detail.keepPaused?'关闭说明':'继续战斗'):'开始布防',
     'ford-reset':'重置布防',
