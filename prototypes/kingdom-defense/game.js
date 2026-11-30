@@ -69,7 +69,7 @@ function kingdomTreasureOptions(state){
  const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade)
   &&(item.id!=='banner'||(Number.isInteger(state.i)&&content?.towers.marker&&kingdomTowerAvailable(content.towers.marker,state.i,content))));
  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
- const chosen=options.slice(0,2).map(item=>item.id==='spear'&&!kingdomSpearTargetAvailable(state)?{...item,description:'先建攻击塔再装备'}:item),fallback=KINGDOM_TREASURES.find(item=>item.id==='coins');
+ const chosen=options.slice(0,2).map(item=>item.id==='spear'&&!kingdomSpearTargetAvailable(state)?{...item,description:'建攻击塔 · 额外一击'}:item),fallback=KINGDOM_TREASURES.find(item=>item.id==='coins');
  while(chosen.length<3)chosen.push(fallback);
  return chosen;
 }
