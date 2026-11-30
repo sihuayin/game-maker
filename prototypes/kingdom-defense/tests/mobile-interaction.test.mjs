@@ -2285,6 +2285,17 @@ vm.runInContext('frame(10500)',world);
 assert.ok(vm.runInContext('game.countdown<1&&game.phase==="build"',world),'关闭菜单后倒计时继续');
 vm.runInContext("selectKingdomSite(0);performHud('start')",world);
 assert.equal(vm.runInContext('game.phase',world),'wave','暂停倒计时时仍可主动开波');
+vm.runInContext(`(()=>{
+ reset(7);game.coins=1000;game.treasure='spear';game.countdown=2;camera.fit=true;configureCamera();
+ buildBarracks(game,0,content.barracks);buildTower(game,1,'marker',content.towers);
+ const temporary=buildTower(game,2,'ballista',content.towers).tower;temporary.reinforcementTime=12;
+})()`,world);
+for(const slot of [0,1,2]){
+ vm.runInContext(`selectKingdomSite(${slot})`,world);
+ assert.equal(vm.runInContext('kingdomSpearCountdownHeld()',world),false,'兵营、标记塔和临时弩车不能装备黄金枪，也不暂停计时');
+}
+vm.runInContext("buildTower(game,3,'archer',content.towers);selectKingdomSite(3);game.countdown=null",world);
+assert.equal(vm.runInContext('kingdomSpearCountdownHeld()',world),false,'手动开波模式不显示倒计时暂停');
 vm.runInContext('reset(7)',world);
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
 assert.deepEqual(Array.from(vm.runInContext('content.levels.map(level=>level.treasureWave??0)',world)),[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2],'宝物从第五关起逐步开放');
