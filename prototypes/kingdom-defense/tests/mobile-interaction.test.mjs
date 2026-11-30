@@ -2371,7 +2371,8 @@ for(const index of [0,1,2,3])for(const win of [true,false]){
   finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}});
  })()`,world);
  drawn.length=0;vm.runInContext('draw()',world);
- assert.ok(drawn.some(text=>String(text).includes('单次多杀 3 人')),`${index+1} 关${win?'胜利':'失败'}显示多杀`);
+ assert.ok(drawn.some(text=>String(text).includes('多杀 3 人')),`${index+1} 关${win?'胜利':'失败'}显示多杀`);
+ assert.ok(drawn.includes(`第 ${vm.runInContext('game.wave',world)} 波 · 余 ${vm.runInContext('game.lives',world)} 命 · 多杀 3 人`),'使用简短战报保留波次和生命');
  assert.equal(vm.runInContext('overlay.battleFacts',world),undefined,'前期沿用现有结算');
  if(win){
   assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='next')",world),'仍可进入下一关');
@@ -2381,4 +2382,4 @@ for(const index of [0,1,2,3])for(const win of [true,false]){
 }
 vm.runInContext("reset(0);finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
 drawn.length=0;vm.runInContext('draw()',world);
-assert.ok(!drawn.some(text=>String(text).includes('单次多杀')),'没有多杀不虚构战绩');
+assert.ok(!drawn.some(text=>String(text).includes('多杀')),'没有多杀不虚构战绩');
