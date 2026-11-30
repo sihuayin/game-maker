@@ -372,6 +372,7 @@ function reportEvent(event){
   for(const barracks of [...game.barracks,...(game.support?[game.support]:[])])for(const soldier of barracks.soldiers){soldier.attackTime=Math.max(0,(soldier.attackTime||0)-event.dt);soldier.hurtTime=Math.max(0,(soldier.hurtTime||0)-event.dt);}
   return;
  }
+ if(event.kind==='step-end'&&!game.support&&(hint==='援军仍在场，撤离后可再次召唤'||hint==='援军仍在场，本关次数已用完'))hint='';
  if(event.kind==='step-end'&&fordCrossings){
   for(const enemy of game.enemies)recordFordCrossing(enemy);
   if(game.wave===2&&game.fordTimingLesson==='approach'&&fordTimingStatus(game.levelConfig.waves[1],defenseGateAvailable(game))==='ready'){

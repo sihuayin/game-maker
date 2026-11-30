@@ -2197,6 +2197,18 @@ vm.runInContext("game.phase='wave';game.supportCharges=0",world);button('support
 assert.equal(vm.runInContext('hint',world),'援军仍在场，本关次数已用完');
 vm.runInContext('game.support=null',world);button('support');
 assert.equal(vm.runInContext('hint',world),'本关支援次数已用完');
+for(const ending of ['time','soldiers']){
+ vm.runInContext(`(()=>{
+  reset(7);beginDefenseWave(game);
+  deployDefenseSupport(game,positionAlongPath(game.l.path,300),content.barracks);
+  performHud('support');
+  if('${ending}'==='time')game.support.remaining=.001;
+  else game.support.soldiers=[];
+  advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent);
+ })()`,world);
+ assert.equal(vm.runInContext('game.support',world),null,`${ending} 后援军撤离`);
+ assert.notEqual(vm.runInContext('hint',world),'援军仍在场，撤离后可再次召唤',`${ending} 后不保留在场提示`);
+}
 vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.supportCharges',world),2,'重试恢复援军次数');
 // The key-wave reward does not consume or overwrite the existing item slot.
 const rewardSteps=vm.runInContext(`(()=>{
