@@ -367,7 +367,17 @@ function kingdomHudLayout(width,height,view){
   const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
   if(place){buttons.push(place);chrome.push(place);}
  }
- return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,gateMarker,loot,resultLoot,routeChoice};
+ let spearHint=null;
+ if(!view.overlay&&!hint&&view.state?.phase==='build'&&!view.state.done&&view.state.treasure==='spear'&&!view.state.spearTower&&
+  ['先建攻击塔，再装备黄金枪','选择攻击塔装备黄金枪','选择新塔装备黄金枪','点穿刺图标装备黄金枪'].includes(view.hint)){
+  const w=Math.min(220,span),h=28,occupied=[...buttons,...options,status,title.w>=66?title:null,map,tray,closeSelection,gateMarker,capsule,routeChoice].filter(Boolean);
+  for(let y=top+tap+6;y+h<=bottom&&!spearHint;y+=8)for(let x=left;x+w<=right;x+=8){
+   const candidate={x,y,w,h};
+   if(occupied.every(rect=>!kingdomRectOverlap(candidate,rect))){spearHint=candidate;break;}
+  }
+  if(spearHint)chrome.push(spearHint);
+ }
+ return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,spearHint,gateMarker,loot,resultLoot,routeChoice};
 }
 
 function fordOffersFlank({nextTrialVersion,nextRaidRoute}){
@@ -814,6 +824,11 @@ function drawKingdomHud(ctx,width,height,view,images){
    if(showRange)text(ctx,info.rangeLabel,x+w-10,y+13,10,'#b0e8f1','right',77);
    drawKingdomSelectionBenefit(ctx,info,x+10,y+29,w-20);
   }else text(ctx,view.hint,x+8,y+h/2,13,KINGDOM_UI.cream,'left',w-18);
+ }
+ if(layout.spearHint){
+  const {x,y,w,h}=layout.spearHint;
+  chrome('plaque',layout.spearHint);
+  text(ctx,view.hint,x+8,y+h/2,13,KINGDOM_UI.cream,'left',w-16);
  }
  if(layout.map)drawKingdomTacticalMap(ctx,images,layout.map,view.navigation,view.quietPanels);
  if(layout.tray){

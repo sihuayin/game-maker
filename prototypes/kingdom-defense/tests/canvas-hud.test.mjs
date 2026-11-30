@@ -409,6 +409,13 @@ for(const [width,height] of [[280,540],[320,568],[844,390]]){
   }
  }
 }
+for(const [width,height,insets] of [[568,320,{}],[480,270,{top:12,bottom:12}],[320,568,{}]]){
+ const view={state:{phase:'build',treasure:'spear',supportCharges:1},hint:'先建攻击塔，再装备黄金枪',navigation:true,insets,repairRoutes:[{id:'north',count:2},{id:'south',count:1}]};
+ const layout=world.kingdomHudLayout(width,height,view);
+ assert.ok(layout.spearHint,`${width}×${height} 双路漏怪时仍显示黄金枪提示`);
+ assert.ok([...layout.buttons,layout.map,layout.status,layout.title.w>=66?layout.title:null].filter(Boolean).every(rect=>!overlaps(rect,layout.spearHint)),'黄金枪提示避开路线卡和触控区');
+ assert.ok(layout.chrome.includes(layout.spearHint),'战斗标记避开黄金枪提示');
+}
 for(const label of ['敌情','第2波敌情','北路','南路','重甲兽人','返回布防'])assert.ok(labels.includes(label),`${label} 在画布内绘制`);
 assert.ok(calls.some(([id])=>id==='portrait-brute'),'敌情面板绘制实际兵种近像');
 for(const [width,height,left,right,bottom] of deviceSizes){
