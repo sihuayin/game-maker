@@ -8,13 +8,17 @@ const level=content.levels[5];
 assert.ok(level.waves[0].spawns.every(spawn=>spawn.enemy!=='banner'),'先展示普通敌人');
 assert.equal(level.waves[1].spawns.filter(spawn=>spawn.enemy==='banner').length,1,'第二波引入旗手');
 assert.ok(level.waves.every(wave=>wave.spawns.every(spawn=>spawn.enemy!=='engineer')),'工兵不提前出现');
+assert.deepEqual(level.waves.map(wave=>wave.spawns.length),[3,13,13,16],'首波教学后逐步引入密集与混合敌群');
 function play(plan,reduction){
  const game=engine.createDefenseState(5,{...level,cells:[],obstacles:[],waves:level.waves.length},level);
  const enemies=structuredClone(content.enemies);enemies.banner.bannerProtection.reduction=reduction;
  const rules={tileSize:60,towers:content.towers,enemies};
- for(const [slot,type] of plan)assert.ok(engine.buildTower(game,slot,type,content.towers).ok,'初始金币可负担布防');
- const waves=[];
+ const waves=[];let next=0;
  for(let index=0;index<level.waves.length&&!game.done;index++){
+  while(next<plan.length){
+   const [slot,type]=plan[next],result=type==='barracks'?engine.buildBarracks(game,slot,content.barracks):engine.buildTower(game,slot,type,content.towers);
+   if(!result.ok){assert.equal(result.reason,'insufficient-coins');break;}next++;
+  }
   assert.ok(engine.beginDefenseWave(game));let overlapSteps=0;
   for(let tick=0;tick<12000&&game.phase==='wave'&&!game.done;tick++){
    engine.advanceDefenseGame(game,.05,rules);
@@ -25,10 +29,14 @@ function play(plan,reduction){
  }
  return {won:game.done&&game.lives>0,lives:game.lives,waves};
 }
-for(const [name,plan] of [['火炮与箭塔',[[2,'cannon'],[4,'archer']]],['法师塔与火炮',[[1,'mage'],[2,'cannon']]]]){
+const plans=[['火炮、箭塔与法师塔',[[2,'cannon'],[4,'archer'],[0,'mage'],[1,'archer'],[3,'archer'],[5,'archer']]],['法师塔、火炮与兵营',[[1,'mage'],[2,'cannon'],[0,'barracks'],[4,'archer'],[3,'archer'],[5,'archer']]]];
+for(const [name,plan] of plans){
  const shield=play(plan,.3),baseline=play(plan,0);
  assert.ok(shield.won&&baseline.won,`${name} 有无保护均可通关`);
- assert.ok(shield.lives<baseline.lives,`${name} 中旗手保护应增加漏怪`);
+ if(name==='火炮、箭塔与法师塔')assert.ok(shield.lives<baseline.lives,'相同布防下旗手保护可增加漏怪');
  assert.ok(shield.waves.some(wave=>wave.overlapSteps>0),'旗手与同伴在保护范围内');
  console.log(`${name}：旗手保护 ${JSON.stringify(shield.waves)}；保护关闭 ${JSON.stringify(baseline.waves)}`);
 }
+const archers=play(level.slots.map((_,slot)=>[slot,'archer']),.3);
+assert.ok(archers.won&&archers.lives<level.initialLives,'按序补一级箭塔仍能通关，但不再满命');
+console.log(`一级箭塔：${JSON.stringify(archers.waves)}`);

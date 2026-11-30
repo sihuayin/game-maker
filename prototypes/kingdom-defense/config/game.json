@@ -3707,19 +3707,55 @@
           "spawns": [
             {
               "enemy": "goblin",
-              "at": 0
-            },
-            {
-              "enemy": "banner",
-              "at": 1
+              "at": 0.0
             },
             {
               "enemy": "goblin",
-              "at": 2
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.96
+            },
+            {
+              "enemy": "banner",
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.96
             },
             {
               "enemy": "raider",
-              "at": 3
+              "at": 3.0
+            },
+            {
+              "enemy": "raider",
+              "at": 3.32
+            },
+            {
+              "enemy": "raider",
+              "at": 3.64
+            },
+            {
+              "enemy": "raider",
+              "at": 3.96
             }
           ]
         },
@@ -3728,23 +3764,55 @@
           "spawns": [
             {
               "enemy": "brute",
-              "at": 0
+              "at": 0.0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.32
+            },
+            {
+              "enemy": "brute",
+              "at": 0.64
             },
             {
               "enemy": "goblin",
-              "at": 1
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64
             },
             {
               "enemy": "banner",
-              "at": 2
+              "at": 2.0
             },
             {
               "enemy": "goblin",
-              "at": 3
+              "at": 3.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.64
             },
             {
               "enemy": "raider",
-              "at": 4
+              "at": 4.0
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64
             }
           ]
         },
@@ -3753,27 +3821,67 @@
           "spawns": [
             {
               "enemy": "goblin",
-              "at": 0
-            },
-            {
-              "enemy": "raider",
-              "at": 1
-            },
-            {
-              "enemy": "banner",
-              "at": 2
+              "at": 0.0
             },
             {
               "enemy": "goblin",
-              "at": 3
+              "at": 0.32
             },
             {
-              "enemy": "brute",
-              "at": 4
+              "enemy": "goblin",
+              "at": 0.64
             },
             {
               "enemy": "raider",
-              "at": 5
+              "at": 1.0
+            },
+            {
+              "enemy": "raider",
+              "at": 1.32
+            },
+            {
+              "enemy": "raider",
+              "at": 1.64
+            },
+            {
+              "enemy": "banner",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.64
+            },
+            {
+              "enemy": "brute",
+              "at": 4.0
+            },
+            {
+              "enemy": "brute",
+              "at": 4.32
+            },
+            {
+              "enemy": "brute",
+              "at": 4.64
+            },
+            {
+              "enemy": "raider",
+              "at": 5.0
+            },
+            {
+              "enemy": "raider",
+              "at": 5.32
+            },
+            {
+              "enemy": "raider",
+              "at": 5.64
             }
           ]
         }
