@@ -922,7 +922,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     case 'error': title='加载失败';message=detail.message;break;
     case 'confirm': title=detail.title;message=detail.message;break;
     case 'lesson': title=detail.title;message=detail.message;break;
-    case 'treasure': title='选择本关宝物';message='选择一项 · 只在本关生效';break;
+    case 'treasure': title='选择本关宝物';message=detail.supportEnd?(detail.supportEnd==='defeated'?'援军阵亡 · 宝物仅本关生效':'援军撤离 · 宝物仅本关生效'):'选择一项 · 只在本关生效';break;
     case 'tutorial': {
      const step=detail.step??0;
      [title,message]=steps[step];progress=`${step+1} / ${steps.length}`;

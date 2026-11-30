@@ -550,7 +550,8 @@ function reportEvent(event){
    const countdown=game.countdown;game.countdown=null;
    const options=kingdomTreasureOptions(game);
    game.treasureChoice={options:options.map(({id,label})=>({id,label})),selected:null};
-   overlay={type:'treasure',options,countdown,scout:scout.bossNotice?scout:null};last=0;
+   overlay={type:'treasure',options,countdown,scout:scout.bossNotice?scout:null,
+    ...(game.supportLastEnd?.wave===game.wave?{supportEnd:game.supportLastEnd.reason}: {})};last=0;
    return false;
   }else if(scout.bossNotice){
    if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
@@ -604,7 +605,6 @@ function reportEvent(event){
   if(game.levelConfig.treasureWave){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
-   if(game.supportLastEnd)facts.push(game.supportLastEnd.reason==='defeated'?'援军全部阵亡':'援军时间结束');
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
    if(game.bannerHits)facts.push(`旗帜生效 ${game.bannerHits} 次`);
    if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);

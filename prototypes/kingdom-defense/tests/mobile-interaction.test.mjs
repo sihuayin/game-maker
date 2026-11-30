@@ -2230,9 +2230,9 @@ for(const ending of ['time','soldiers']){
  assert.ok(vm.runInContext(`effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='${ending==='time'?'援军时间结束':'援军全部阵亡'}')`,world),'撤离原因产生独立高光');
  vm.runInContext("game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);
  assert.match(vm.runInContext('hint',world),ending==='time'?/援军撤离/:/援军阵亡/,'波末补给不会抹掉同波撤离原因');
- vm.runInContext('finishDefenseGame(game,false);reportEvent({kind:"finished",win:false})',world);
- assert.ok(vm.runInContext(`overlay.battleFacts.includes('${ending==='time'?'援军时间结束':'援军全部阵亡'}')`,world),'战报保留本局最后一次撤离原因');
 }
+vm.runInContext("reset(7);game.wave=2;game.phase='wave';reportEvent({kind:'support-ended',reason:'defeated'});game.phase='build';reportEvent({kind:'wave-ended',reward:50});draw()",world);
+assert.ok(drawn.includes('援军阵亡 · 宝物仅本关生效'),'宝物弹窗保留同波援军撤离原因');
 vm.runInContext(`(()=>{
  reset(7);beginDefenseWave(game);
  const point=positionAlongPath(game.l.path,300);
