@@ -3966,6 +3966,7 @@
     {
       "id": "campaign-8",
       "name": "守住路障",
+      "support": { "charges": 2 },
       "theme": "valley",
       "cameraStart": [
         470,

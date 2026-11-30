@@ -590,6 +590,7 @@ function advanceKingdomLoot(dt){
 function useKingdomLoot(){
  const {loot}=game;
  if(game.done||game.paused||!loot.held||loot.loading)return;
+ game.supportSelecting=false;
  if(loot.held==='order'){
   if(loot.orderTime>0)return;
   loot.held=null;loot.orderTime=KINGDOM_ORDER_SECONDS;sound('build');
@@ -1984,6 +1985,21 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
    drawKingdomText(ctx,`路障 ${barrier.hp}/${barrier.max}`,p.x,p.y-30,13,barrier.hp?'#f6d17d':'#e1d5c3');
   }
  }
+ if(game.supportSelecting){
+  ctx.save();ctx.strokeStyle='#a7e9f4';ctx.lineWidth=10/camera.scale;ctx.lineCap='round';ctx.lineJoin='round';
+  for(const path of Object.values(game.l.paths??{main:game.l.path})){
+   ctx.beginPath();path.forEach(([x,y],index)=>index?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+  }
+  if(pointer.id!==null&&!pointer.control){
+   const offset=cameraOffset(),point={x:(pointer.lastX-offset.x)/camera.scale,y:(pointer.lastY-offset.y)/camera.scale};
+   const road=nearestBarracksRoad(game,point),goal=game.levelConfig.goalContact;
+   if(road&&road.distance<=20&&(!goal||Math.hypot(road.point.x-goal.x,road.point.y-goal.y)>=(game.levelConfig.goalRallyExclusion??0))){
+    ctx.beginPath();ctx.arc(road.point.x,road.point.y,content.barracks.blockRange+7,0,2*Math.PI);
+    ctx.fillStyle='rgba(107,210,235,.25)';ctx.fill();ctx.strokeStyle='#a7e9f4';ctx.lineWidth=2/camera.scale;ctx.stroke();
+   }
+  }
+  ctx.restore();
+ }
  for(const effect of effects)drawKingdomGroundImpact(effect);
  const building=selectedKingdomBuilding(),preview=activeKingdomBuildPreview();
  const upgradeRoute=building&&kingdomRepairUpgradeRoute(building);
@@ -2886,7 +2902,7 @@ function performHud(id){
  if(id==='support'){
   if(game.supportSelecting){game.supportSelecting=false;hint='已取消召唤';return;}
   if(game.done||game.paused||game.phase!=='wave'||!game.supportCharges||game.support){hint='支援需在战斗中使用，且援军不可同时部署';return;}
-  selected=null;settingRally=false;game.loot.placing=false;game.supportSelecting=true;hint='点击道路召唤援军';return;
+  selected=null;settingRally=false;game.loot.placing=false;game.supportSelecting=true;hint='点击亮起的道路召唤援军';return;
  }
  if(id==='ford-reset'&&game.paused&&!overlay&&isFordPreparation(game)){
   overlay={type:'confirm',title:'重置布防？',message:'恢复预置防线和初始金币',action:{type:'ford-reset'}};

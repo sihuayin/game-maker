@@ -2086,6 +2086,10 @@ assert.ok(vm.runInContext("layout().buttons.some(button=>button.id==='barricade-
 button('barricade-repair');assert.equal(vm.runInContext('hint',world),'战斗中无法修复路障');
 assert.equal(vm.runInContext('game.coins',world),100);assert.equal(vm.runInContext('game.barricade.hp',world),30);assert.equal(vm.runInContext('overlay',world),null);
 button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'战斗中可进入援军选点');
+vm.runInContext("game.loot.held='ballista'",world);button('loot');
+assert.equal(vm.runInContext('game.supportSelecting',world),false,'弩车选点取消援军选点');
+assert.equal(vm.runInContext('game.loot.placing',world),true);
+button('support');assert.equal(vm.runInContext('game.loot.placing',world),false,'援军选点取消弩车选点');
 button('support');assert.equal(vm.runInContext('game.supportSelecting',world),false,'取消不消耗次数');
 assert.equal(vm.runInContext('game.supportCharges',world),2);
 button('support');vm.runInContext('camera.fit=true;configureCamera()',world);

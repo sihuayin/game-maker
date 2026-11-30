@@ -7,7 +7,7 @@ function createDefenseState(index, base, levelConfig) {
     wave: 0, phase: 'build', towers: [], barracks: [], enemies: [], shots: [], deaths: [], queue: [], clock: 0,
     speed: 1, done: false, homeHurt: 0, bursts: [], paused: false,
     countdown: waveCountdown(levelConfig, 0),
-    ...(levelConfig.id === 'campaign-8' ? { supportCharges: 2, support: null } : {}),
+    ...(levelConfig.support ? { supportCharges: levelConfig.support.charges, support: null } : {}),
     ...(levelConfig.routeGate ? { routeGate: createDefenseRouteGate(levelConfig) } : {}),
     ...(levelConfig.barricade ? { barricade: createDefenseBarricade(levelConfig.barricade) } : {})
   };
