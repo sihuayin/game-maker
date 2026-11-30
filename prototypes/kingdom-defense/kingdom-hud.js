@@ -959,7 +959,10 @@ function drawKingdomHud(ctx,width,height,view,images){
      message=detail.failedWaveLeaks?`第 ${state.wave} 波 · 失守前漏怪`
       :detail.report?`守到第 ${state.wave} 波`:detail.message?`本波 · ${detail.message}`:'调整防线，再试一次';
    }
-   if(!detail.trial&&!detail.battleFacts&&state?.bestMultiKill){
+   if(detail.earlyBattleFacts&&!detail.supportDetails){
+    message=detail.earlyBattleFacts.slice(0,2).join(' · ');
+    if(detail.type==='lose'&&detail.message)message+=` · ${detail.message}`;
+   }else if(!detail.trial&&!detail.battleFacts&&state?.bestMultiKill){
     if(detail.type==='win')message=`第 ${state.wave} 波 · 余 ${state.lives} 命 · 多杀 ${state.bestMultiKill} 人`;
     else if(detail.type==='lose')title=`失守 · 多杀 ${state.bestMultiKill} 人`;
    }

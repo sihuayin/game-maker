@@ -2513,7 +2513,8 @@ for(const index of [0,1,2,3])for(const win of [true,false]){
  })()`,world);
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.some(text=>String(text).includes('多杀 3 人')),`${index+1} 关${win?'胜利':'失败'}显示多杀`);
- if(win)assert.ok(drawn.includes(`第 ${vm.runInContext('game.wave',world)} 波 · 余 ${vm.runInContext('game.lives',world)} 命 · 多杀 3 人`),'使用简短战报保留波次和生命');
+ if(win&&index<2)assert.ok(drawn.includes(`第 ${vm.runInContext('game.wave',world)} 波 · 余 ${vm.runInContext('game.lives',world)} 命 · 多杀 3 人`),'使用简短战报保留波次和生命');
+ if(index>=2)assert.ok(drawn.includes('单次多杀 3 人 · 漏怪 0 人'),'前期战报首页展示两项真实事实');
  assert.equal(vm.runInContext('overlay.battleFacts',world),undefined,'前期沿用现有结算');
  if(win){
   assert.ok(vm.runInContext("layout().overlayButtons.some(button=>button.id==='next')",world),'仍可进入下一关');
@@ -2535,6 +2536,8 @@ for(const index of [2,3])for(const win of [true,false]){
  })()`,world);
  if(win&&index===2)assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='trial-invite')",world),'第三关邀约保留');
  if(win)assert.ok(vm.runInContext('overlay.rating>0',world),'胜利结算包含评级');
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('援军拦截 1 人 · 漏怪 0 人'),'胜败首页展示拦截和漏怪');
  vm.runInContext("overlay.failedWaveLeaks={north:2,south:0};overlay.unusedLoot={type:'order',label:'战令',glyph:'check',color:'#fff'}",world);
  tutorialButton('early-support-details');drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes('第 1 波 · 援军全部阵亡'),'前期胜败可回看真实撤离');
@@ -2560,3 +2563,8 @@ assert.ok(combatLabels.find(item=>item.value==='援军拦截 1 人').y+8<vm.runI
 delete window.kingdomInsets;Object.assign(viewport,earlyViewport);portraitViewport.matches=earlyOrientation;vm.runInContext('resize(true)',world);
 vm.runInContext("reset(2);finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
 assert.ok(!vm.runInContext("layout().overlayButtons.some(item=>item.id==='early-support-details')",world),'没有援军事件时不展示记录入口');
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('漏怪 0 人 · 剩余生命 10'),'无特殊事件时以实际漏怪和生命补足');
+vm.runInContext("reset(3);game.wave=2;waveLeaks={north:2,south:1};game.totalLeaks=3;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.some(value=>String(value).includes('漏怪 3 人')&&String(value).includes('北路漏2')&&String(value).includes('南路漏1')),'失败战报保留分路漏怪线索');

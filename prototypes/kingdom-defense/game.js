@@ -602,6 +602,14 @@ function reportEvent(event){
    const failedWaveLeaks=Object.fromEntries(Object.keys(game.l.paths).map(route=>[route,waveLeaks[route]??0]));
    overlay={type:'lose',failedWaveLeaks};
   }else overlay={type:'lose',message:kingdomWaveLeaks()};
+  if(!game.trialBridge&&[2,3].includes(game.i)){
+   const facts=[];
+   if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
+   if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);
+   facts.push(`漏怪 ${game.totalLeaks??0} 人`);
+   if(facts.length<2)facts.push(`剩余生命 ${game.lives}`);
+   overlay.earlyBattleFacts=facts;
+  }
   if(game.levelConfig.treasureWave){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
