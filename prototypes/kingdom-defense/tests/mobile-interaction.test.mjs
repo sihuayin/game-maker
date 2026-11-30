@@ -2174,6 +2174,19 @@ vm.runInContext(`(()=>{
 assert.equal(vm.runInContext('game.barricade.hp',world),1,'工具箱在真实致命攻击时保留路障');
 assert.equal(vm.runInContext('hint',world),'工具箱保住路障 · 剩余 1 耐久');
 assert.ok(vm.runInContext("effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='工具箱保住路障')",world),'保住路障时产生战斗高光');
+vm.runInContext(`(()=>{
+ game.enemies=[];game.barricade.hp=120;
+ const engineer=spawnDefenseEnemy(game,content.enemies.engineer);engineer.d=game.barricade.distance;
+ advanceDefenseEnemies(game,.05,60,reportEvent);
+})()`,world);
+assert.equal(vm.runInContext('hint',world),'工兵破障 · 耐久 −25','工兵实际攻击时显示耐久损失');
+assert.equal(vm.runInContext('game.barricade.hp',world),95,'提示与真实耐久一致');
+vm.runInContext(`(()=>{
+ game.enemies=[];game.barricade.hp=5;game.barricade.treasureGuard=true;
+ const engineer=spawnDefenseEnemy(game,content.enemies.engineer);engineer.d=game.barricade.distance;
+ advanceDefenseEnemies(game,.05,60,reportEvent);
+})()`,world);
+assert.equal(vm.runInContext('hint',world),'工具箱保住路障 · 剩余 1 耐久','宝物生效时优先显示实际保护');
 vm.runInContext('game.enemies=[];game.barricade.hp=30',world);
 button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'战斗中可进入援军选点');
 vm.runInContext("game.loot.held='ballista'",world);button('loot');

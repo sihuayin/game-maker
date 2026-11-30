@@ -442,7 +442,9 @@ function reportEvent(event){
  else if(event.kind==='barricade-hit'||event.kind==='barricade-broken'){
   if(game.barricade)game.barricade.hurt=.3;
   event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');
-  hint=event.treasureGuardTriggered?'工具箱保住路障 · 剩余 1 耐久':event.kind==='barricade-broken'?'路障损坏，敌人继续前进':'路障受击';
+  const engineer=event.enemy.a.combatId==='engineer';
+  const damage=event.previous-event.hp;
+  hint=event.treasureGuardTriggered?'工具箱保住路障 · 剩余 1 耐久':event.kind==='barricade-broken'?'路障损坏，敌人继续前进':engineer?`工兵破障 · 耐久 −${damage}`:'路障受击';
   if(event.treasureGuardTriggered&&battleFeedback){
    const path=event.enemy.route===undefined?game.l.path:game.l.paths[event.enemy.route];
    const point=positionAlongPath(path,event.enemy.d);
