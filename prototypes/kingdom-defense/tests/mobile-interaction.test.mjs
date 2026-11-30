@@ -2123,3 +2123,15 @@ button('remove');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower',world),null,'出售后可重新装备');
 assert.equal(vm.runInContext('game.treasure',world),'spear');
 assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');
+// The result reports observed events and a challenge which does not affect victory.
+vm.runInContext("reset(7);game.barricade.hp=30;game.wave=4;reportEvent({kind:'support-block'});reportEvent({kind:'goal-contact',contact:{}});game.spearStats={damage:23,kills:1};finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
+assert.ok(drawn.includes('援军拦截 1 人 · 黄金枪伤害 23'),'结算展示真实的两项战绩');
+assert.ok(drawn.includes('挑战完成 · 路障仍有耐久'),'胜利时路障尚有耐久即可完成挑战');
+assert.ok(vm.runInContext('layout().overlayButtons.some(b=>b.id==="battle-details")',world),'可查看详细战绩');
+tutorialButton('battle-details');assert.equal(vm.runInContext('overlay.battleDetails',world),true);
+assert.equal(vm.runInContext('overlay.nextIn',world),null,'打开详情后不自动切关');
+tutorialButton('battle-details-back');
+vm.runInContext("reset(7);game.barricade.hp=0;game.wave=4;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
+assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'胜利时路障损坏不完成挑战');
+vm.runInContext("reset(7);game.barricade.hp=120;game.wave=4;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});draw()",world);
+assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'失败时不完成挑战');

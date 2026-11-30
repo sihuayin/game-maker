@@ -312,14 +312,14 @@ function kingdomHudLayout(width,height,view){
   const invite=view.overlay.trialInvite;
   const laneReport=view.overlay.laneRepairResults?.length||view.overlay.failedWaveLeaks;
   const w=Math.min(landscape?414:350,span);
-  const h=view.overlay.type==='ford-replay'?166:invite?Math.min(246,bottom-top):report?234:view.overlay.nextHint||unused?242:
+  const h=view.overlay.battleFacts?Math.min(250,bottom-top):view.overlay.type==='ford-replay'?166:invite?Math.min(246,bottom-top):report?234:view.overlay.nextHint||unused?242:
    view.overlay.nextName?218:laneReport?212:194;
   const x=centerX-w/2,y=invite?Math.max(top,centerY-h/2):centerY-h/2;
   dialog={x,y,w,h};
-  if(unused)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
+  if(unused&&!view.overlay.battleFacts)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
-  const ids=type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
+  const ids=view.overlay.battleDetails?['battle-details-back']:view.overlay.battleFacts?(type==='win'&&view.overlay.nextName?['battle-details','retry','next']:['battle-details','retry','levels']):type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
    :type==='error'?(view.overlay.recover?['load-recover','load-retry']:view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']:type==='lesson'?['lesson-close']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
@@ -332,7 +332,7 @@ function kingdomHudLayout(width,height,view){
   const buttonWidth=ids.length===1?172:(w-54-(ids.length-1)*buttonGap)/ids.length;
   const start=centerX-(buttonWidth*ids.length+(ids.length-1)*buttonGap)/2;
   const primary=view.overlay.reportOpen?null:ids.at(-1);
-  const buttonBottom=replay?62:invite||report?52:unused&&view.overlay.failedWaveLeaks?68:view.overlay.nextHint||unused?60:73;
+  const buttonBottom=view.overlay.battleFacts?54:replay?62:invite||report?52:unused&&view.overlay.failedWaveLeaks?68:view.overlay.nextHint||unused?60:73;
   overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+buttonGap),y:y+h-buttonBottom,w:buttonWidth,h:invite||report||unused?44:48,primary:id===primary,disabled:replay==='loading'}));
   if(removeCard&&kingdomRectOverlap(removeCard,overlayButtons[1])){
    const [cancel,accept]=overlayButtons;
@@ -935,7 +935,16 @@ function drawKingdomHud(ctx,width,height,view,images){
     if(detail.type==='lesson')text(ctx,detail.extra,x+w/2,y+103,14,KINGDOM_UI.ink,'center',w-52);
     if(progress)text(ctx,progress,x+w/2,y+(detail.trialInvite?inviteTop*.71:report?78:103),11,KINGDOM_UI.ink);
    }
-   if(detail.nextName){
+   if(detail.battleFacts){
+    if(detail.battleDetails){
+     text(ctx,detail.battleFacts.join(' · '),x+w/2,y+119,12,KINGDOM_UI.ink,'center',w-48);
+     if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+140,12,KINGDOM_UI.ink,'center',w-48);
+    }else{
+     text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+119,13,KINGDOM_UI.ink,'center',w-48);
+     text(ctx,detail.barricadeChallenge?'挑战完成 · 路障仍有耐久':'挑战未完成 · 守住路障',x+w/2,y+141,12,KINGDOM_UI.ink,'center',w-48);
+    }
+   }
+   if(detail.nextName&&!detail.battleFacts){
     const next=Number.isFinite(detail.nextIn)?`${Math.ceil(detail.nextIn)} 秒后进入`:'下一关';
     text(ctx,`${next} · ${detail.nextName}`,x+w/2,y+(detail.trialInvite?inviteTop*.90:detail.nextHint?119:125),14,KINGDOM_UI.ink,'center',w-48);
     if(detail.nextHint)text(ctx,detail.nextHint,x+w/2,y+137,14,KINGDOM_UI.ink,'center',w-48);
@@ -977,7 +986,7 @@ function drawKingdomHud(ctx,width,height,view,images){
     text(ctx,`${label} · 本局未使用`,x+w/2+8,y+h/2,12,KINGDOM_UI.cream,'center',w-32);
    }
    const confirmation=detail.action?.type;
-   const actions={'replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
+   const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
     'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复','equip-spear':'确认装备'})[confirmation]??'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':'开始布防',
     'ford-reset':'重置布防',

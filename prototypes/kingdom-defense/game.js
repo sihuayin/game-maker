@@ -430,7 +430,12 @@ function reportEvent(event){
  else if(event.kind==='soldier-hit'){event.soldier.attackTime=kingdomPoseDuration('soldier','attack');event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');if(event.hit?.kind==='enemy-defeated')rememberEnemyDeath(event.target,event.hit.reward);}
  else if(event.kind==='soldier-hurt'){event.soldier.hurtTime=kingdomPoseDuration('soldier','hit');event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');}
  else if(event.kind==='soldier-defeated')game.deaths.push({kind:'soldier',x:event.soldier.x,y:event.soldier.y,facing:event.soldier.facing??1,time:0});
+ else if(event.kind==='support-block'){
+  game.supportSeen??=new WeakSet();
+  if(!event.enemy||!game.supportSeen.has(event.enemy)){if(event.enemy)game.supportSeen.add(event.enemy);game.supportBlocks=(game.supportBlocks??0)+1;}
+ }
  else if(event.kind==='goal-contact'){
+  game.totalLeaks=(game.totalLeaks??0)+1;
   const route=event.contact?.route??'main';
   waveLeaks[route]=(waveLeaks[route]??0)+1;
   if(game.trialReport&&route in game.trialReport.leaks){
@@ -541,6 +546,15 @@ function reportEvent(event){
    const failedWaveLeaks=Object.fromEntries(Object.keys(game.l.paths).map(route=>[route,waveLeaks[route]??0]));
    overlay={type:'lose',failedWaveLeaks};
   }else overlay={type:'lose',message:kingdomWaveLeaks()};
+  if(game.levelConfig.treasureWave){
+   const facts=[];
+   if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
+   if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
+   facts.push(`漏怪 ${game.totalLeaks??0} 人`,`路障 ${game.barricade?.hp??0}/${game.barricade?.max??0}`);
+   overlay.battleFacts=facts;
+   overlay.barricadeChallenge=event.win&&game.barricade?.hp>0;
+   if(event.win)overlay.nextIn=null;
+  }
   if(game.loot.held)overlay.unusedLoot={type:game.loot.held,...KINGDOM_LOOT[game.loot.held]};
   selected=null;settingRally=false;
  }
@@ -986,7 +1000,7 @@ function kingdomLevelLesson(level,barricade){
  const lessons={
   'campaign-6':['旗手初现','旗手保护附近同伴','旗手倒下或同伴离开范围后解除'],
   'campaign-7':['标记协同','标记塔不直接攻击','配合其他塔造成更多伤害'],
-  'campaign-8':['守住路障','路障已损坏，修复后可阻挡敌人',`波间可花 ${barricade?.repairCost??40} 金币修复`],
+  'campaign-8':['守住路障','可选挑战：胜利时路障仍有耐久',`路障损坏 · 波间花 ${barricade?.repairCost??40} 金币修复`],
   'campaign-9':['工兵逼近','工兵破坏路障更快','兵营士兵可拦截工兵']
  };
  const lesson=lessons[level.id];
@@ -2758,6 +2772,8 @@ function performHud(id){
   return;
  }
  if(!game)return;
+ if(id==='battle-details'&&overlay?.battleFacts){overlay.nextIn=null;overlay.battleDetails=true;return;}
+ if(id==='battle-details-back'&&overlay?.battleFacts){overlay.battleDetails=false;return;}
  if(overlay?.type==='treasure'){
   const index=Number(id.slice('treasure:'.length));
   if(!id.startsWith('treasure:')||!Number.isInteger(index)||!overlay.options[index]||document.hidden)return;

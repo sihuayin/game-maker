@@ -77,7 +77,7 @@ function advanceBarracks(state,dt,positionOf,emit,groups=state.barracks) {
         if(dist>0){soldier.x+=dx/dist*move;soldier.y+=dy/dist*move;soldier.walkTime=(soldier.walkTime||0)+dt;if(Math.abs(dx)>1) soldier.facing=dx<0?-1:1;}
         if(dist>spec.blockRange) continue;
         enemy=state.enemies.filter(e=>!e.remove&&!e.blockedBy).map(e=>({e,p:positionOf(e)})).filter(v=>v.p && Math.hypot(v.p.x-soldier.x,v.p.y-soldier.y)<=spec.blockRange).sort((a,b)=>Math.hypot(a.p.x-soldier.x,a.p.y-soldier.y)-Math.hypot(b.p.x-soldier.x,b.p.y-soldier.y))[0]?.e;
-        if(enemy){soldier.target=enemy;enemy.blockedBy=soldier;enemy.meleeCool=0;}
+        if(enemy){soldier.target=enemy;enemy.blockedBy=soldier;enemy.meleeCool=0;if(barracks.temporary)emit({kind:'support-block',soldier,enemy});}
       }
       if(!enemy) continue;
       soldier.moving=false;
