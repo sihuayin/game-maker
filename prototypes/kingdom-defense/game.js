@@ -1990,6 +1990,12 @@ function drawBattlefield(bounds,elapsed,hud,gate,roadsReady=false,lootPlacements
   for(const path of Object.values(game.l.paths??{main:game.l.path})){
    ctx.beginPath();path.forEach(([x,y],index)=>index?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
   }
+  const exclusion=game.levelConfig.goalRallyExclusion??0,contact=game.levelConfig.goalContact;
+  if(exclusion&&contact){
+   ctx.beginPath();ctx.arc(contact.x,contact.y,exclusion,0,2*Math.PI);
+   ctx.fillStyle='rgba(180,60,50,.25)';ctx.fill();ctx.strokeStyle='#f3a49c';ctx.lineWidth=2/camera.scale;ctx.stroke();
+   drawKingdomText(ctx,'城堡附近不可部署',contact.x,contact.y-exclusion-8,13,'#f3a49c');
+  }
   if(pointer.id!==null&&!pointer.control){
    const offset=cameraOffset(),point={x:(pointer.lastX-offset.x)/camera.scale,y:(pointer.lastY-offset.y)/camera.scale};
    const road=nearestBarracksRoad(game,point),goal=game.levelConfig.goalContact;
