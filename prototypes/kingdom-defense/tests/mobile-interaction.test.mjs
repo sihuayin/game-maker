@@ -2122,3 +2122,4 @@ assert.equal(vm.runInContext('game.spearTower.level',world),1,'升级保留黄�
 button('remove');tutorialButton('confirm-accept');
 assert.equal(vm.runInContext('game.spearTower',world),null,'出售后可重新装备');
 assert.equal(vm.runInContext('game.treasure',world),'spear');
+assert.equal(vm.runInContext('kingdomTreasureOptions({barricade:null}).length',world),3,'候选不足也提供三项可选奖励');

@@ -67,7 +67,9 @@ const KINGDOM_TREASURES=[{id:'spear',label:'黄金枪',description:'装备攻击
 function kingdomTreasureOptions(state){
  const options=KINGDOM_TREASURES.filter(item=>item.id!=='coins'&&(item.id!=='kit'||state.barricade));
  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
- return [...options.slice(0,2),KINGDOM_TREASURES.find(item=>item.id==='coins')];
+ const chosen=options.slice(0,2),fallback=KINGDOM_TREASURES.find(item=>item.id==='coins');
+ while(chosen.length<3)chosen.push(fallback);
+ return chosen;
 }
 const oppositeFordBridge=route=>route==='north'?'south':'north';
 let progressWriteError;
