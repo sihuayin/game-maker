@@ -463,9 +463,10 @@ function reportEvent(event){
  else if(event.kind==='soldier-hurt'){event.soldier.hurtTime=kingdomPoseDuration('soldier','hit');event.enemy.attackTime=kingdomPoseDuration(event.enemy.a.sprite,'attack');}
  else if(event.kind==='soldier-defeated')game.deaths.push({kind:'soldier',x:event.soldier.x,y:event.soldier.y,facing:event.soldier.facing??1,time:0});
  else if(event.kind==='support-block'){
+  if(!event.enemy)return;
   game.supportSeen??=new WeakSet();
-  if(!event.enemy||!game.supportSeen.has(event.enemy)){
-   if(event.enemy)game.supportSeen.add(event.enemy);
+  if(!game.supportSeen.has(event.enemy)){
+   game.supportSeen.add(event.enemy);
    game.supportBlocks=(game.supportBlocks??0)+1;
    if(event.soldier)addKingdomBattleMark(event.soldier,'援军拦截',KINGDOM_UI.gold,1.1,{});
   }

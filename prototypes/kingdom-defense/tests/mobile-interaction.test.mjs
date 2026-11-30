@@ -2394,7 +2394,7 @@ vm.runInContext("reset(7);game.wave=2;game.phase='build';reportEvent({kind:'wave
 const offeredLabels=Array.from(vm.runInContext('overlay.options.map(item=>item.label)',world));
 const resultChoice=vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world);
 tutorialButton(`treasure:${resultChoice}`);
-vm.runInContext("game.barricade.hp=30;game.wave=4;reportEvent({kind:'support-block'});reportEvent({kind:'goal-contact',contact:{}});game.spearStats={damage:23,kills:1};battleFeedback=false;for(const count of [2,4,3])reportEvent({kind:'multi-kill',count,towerType:'cannon',sourceSlot:0});battleFeedback=true;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
+vm.runInContext("game.barricade.hp=30;game.wave=4;reportEvent({kind:'support-block'});if(game.supportBlocks)throw Error('无敌人事件不能计数');const intercepted={};reportEvent({kind:'support-block',enemy:intercepted});reportEvent({kind:'support-block',enemy:intercepted});reportEvent({kind:'goal-contact',contact:{}});game.spearStats={damage:23,kills:1};battleFeedback=false;for(const count of [2,4,3])reportEvent({kind:'multi-kill',count,towerType:'cannon',sourceSlot:0});battleFeedback=true;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.ok(drawn.includes('援军拦截 1 人 · 黄金枪伤害 23'),'结算展示真实的两项战绩');
 assert.ok(drawn.includes('挑战完成 · 路障仍有耐久'),'胜利时路障尚有耐久即可完成挑战');
 assert.ok(vm.runInContext('layout().overlayButtons.some(b=>b.id==="battle-details")',world),'可查看详细战绩');
