@@ -2246,7 +2246,7 @@ drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes('选择新塔装备黄金枪'),'双路漏怪卡出现时建塔后提示仍可见');
 vm.runInContext('selectKingdomSite(0)',world);drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes('点穿刺图标装备黄金枪'),'选中新塔后仍显示装备操作提示');
-assert.equal(vm.runInContext("KINGDOM_TREASURES.find(item=>item.id==='banner').description",world),'标记后 · 穿刺伤害+25%','旗帜明确依赖既有标记及增伤');
+assert.equal(vm.runInContext("KINGDOM_TREASURES.find(item=>item.id==='banner').description",world),'标记后 · 穿刺+25%','旗帜明确依赖既有标记及增伤');
 assert.equal(vm.runInContext("KINGDOM_TREASURES.find(item=>item.id==='kit').description",world),'修障减10金 · 免破1次','工具箱列出两项效果');
 vm.runInContext("reset(7);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50});overlay.options=[KINGDOM_TREASURES.find(item=>item.id==='spear')]",world);
 tutorialButton('treasure:0');
