@@ -29,6 +29,17 @@ assert.equal(endings.filter(event=>event.kind==='support-ended').length,1,'自�
 assert.equal(endings.find(event=>event.kind==='support-ended').reason,'expired');
 assert.ok(game.enemies.every(enemy=>!enemy.blockedBy),'撤离释放被拦截的敌人');
 console.log('援军部署、拦截和暂停通过');
+const fallen=engine.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+assert.ok(engine.beginDefenseWave(fallen));
+assert.ok(engine.deployDefenseSupport(fallen,p,content.barracks).ok);
+for(let i=0;i<2;i++){
+ const enemy=engine.spawnDefenseEnemy(fallen,{sprite:'goblin',hp:1000,speed:0,damage:1000,attackInterval:1,reward:0});
+ enemy.d=60;
+}
+const defeatEvents=[];
+for(let i=0;i<100&&fallen.support;i++)engine.advanceDefenseGame(fallen,.05,rules,event=>defeatEvents.push(event));
+assert.equal(defeatEvents.filter(event=>event.kind==='soldier-defeated').length,2,'两名援军在实际交战中倒下');
+assert.equal(defeatEvents.filter(event=>event.kind==='support-ended'&&event.reason==='defeated').length,1,'全员阵亡只报告一次');
 for(const win of [true,false]){
  const battle=engine.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
  assert.ok(engine.beginDefenseWave(battle));

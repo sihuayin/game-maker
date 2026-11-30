@@ -2228,6 +2228,10 @@ for(const ending of ['time','soldiers']){
  assert.equal(vm.runInContext('game.support',world),null,`${ending} 后援军撤离`);
  assert.equal(vm.runInContext('hint',world),ending==='time'?'援军时间结束':'援军全部阵亡',`${ending} 后解释撤离原因`);
  assert.ok(vm.runInContext(`effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='${ending==='time'?'援军时间结束':'援军全部阵亡'}')`,world),'撤离原因产生独立高光');
+ vm.runInContext("game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);
+ assert.match(vm.runInContext('hint',world),ending==='time'?/援军撤离/:/援军阵亡/,'波末补给不会抹掉同波撤离原因');
+ vm.runInContext('finishDefenseGame(game,false);reportEvent({kind:"finished",win:false})',world);
+ assert.ok(vm.runInContext(`overlay.battleFacts.includes('${ending==='time'?'援军时间结束':'援军全部阵亡'}')`,world),'战报保留本局最后一次撤离原因');
 }
 vm.runInContext(`(()=>{
  reset(7);beginDefenseWave(game);

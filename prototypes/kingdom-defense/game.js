@@ -480,6 +480,7 @@ function reportEvent(event){
  }
  else if(event.kind==='support-ended'){
   hint=event.reason==='defeated'?'援军全部阵亡':'援军时间结束';
+  game.supportLastEnd={wave:game.wave,reason:event.reason};
   if(event.point&&battleFeedback)addKingdomBattleMark(event.point,hint,KINGDOM_UI.gold,1.2,{});
  }
  else if(event.kind==='goal-contact'){
@@ -542,6 +543,7 @@ function reportEvent(event){
   const {base,bonus}=lastWaveReward;
   const summary=kingdomWaveLeaks();
   hint=bonus?`补给+${base} · 零漏+${bonus}`:summary?`${summary} · +${base}金币`:`守城补给 +${base}金币`;
+  if(game.supportLastEnd?.wave===game.wave)hint+=game.supportLastEnd.reason==='defeated'?' · 援军阵亡':' · 援军撤离';
   const scout=nextKingdomWaveScout();
   if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
    game.treasureOffered=true;
@@ -602,6 +604,7 @@ function reportEvent(event){
   if(game.levelConfig.treasureWave){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
+   if(game.supportLastEnd)facts.push(game.supportLastEnd.reason==='defeated'?'援军全部阵亡':'援军时间结束');
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
    if(game.bannerHits)facts.push(`旗帜生效 ${game.bannerHits} 次`);
    if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);
