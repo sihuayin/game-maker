@@ -964,6 +964,7 @@ function kingdomLevelConfig(index,trialBridge='south',trialVersion='base'){
  if(index!==FORD_TRIAL)return content.levels[index];
  const trial=content.fordTrial;
  const level={...content.levels.find(level=>level.id===trial.mapId),...trial};
+ delete level.support;
  if(isFordChallenge(trialVersion)){
   const wave=trial.waves.at(-1),route=trial.sideRaidVariantRoute??'north';
   const armor=trialVersion==='armor'?trial.armoredRaid:null;

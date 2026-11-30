@@ -2083,6 +2083,7 @@ vm.runInContext('campaignProgress=undefined',world);assert.equal(vm.runInContext
 await vm.runInContext('openKingdomLevel(2)',world);
 vm.runInContext('overlay=null;beginDefenseWave(game);reportEvent({kind:"wave-started"})',world);
 button('support');assert.equal(vm.runInContext('overlay?.type',world),'lesson','首次使用支援先说明操作');
+drawn.length=0;vm.runInContext('draw()',world);assert.ok(drawn.includes('继续战斗'),'战斗中的说明显示正确返回操作');
 assert.equal(vm.runInContext('game.supportCharges',world),2,'查看说明不消耗次数');
 tutorialButton('lesson-close');assert.equal(vm.runInContext('overlay',world),null);
 button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true,'关闭说明后可正常选点');
@@ -2098,6 +2099,11 @@ for(const [width,height] of [[568,320],[480,270],[390,844]]){
  }
 }
 vm.runInContext('screen.width=390;screen.height=844;resize(true)',world);
+for(const version of ['base','flank','armor']){
+ vm.runInContext(`reset('ford-trial','south','${version}');beginDefenseWave(game);reportEvent({kind:'wave-started'})`,world);
+ assert.equal(vm.runInContext('game.supportCharges',world),undefined,`${version} 试守不继承正式关卡支援`);
+ assert.equal(vm.runInContext("layout().buttons.some(item=>item.id==='support')",world),false,`${version} 试守不显示支援按钮`);
+}
 // In battle the barricade control explains why repairs are unavailable.
 await vm.runInContext('openKingdomLevel(7)',world);tutorialButton('lesson-close');
 vm.runInContext('game.coins=100;game.barricade.hp=30;beginDefenseWave(game);reportEvent({kind:"wave-started"})',world);
