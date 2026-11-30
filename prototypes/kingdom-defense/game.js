@@ -2631,6 +2631,7 @@ function kingdomRepairCountdownHeld(anchor){
 function kingdomSpearCountdownHeld(anchor){
  if(!Number.isFinite(game?.countdown)||game.phase!=='build'||game.treasure!=='spear'||game.spearTower||settingRally||game.loot.placing||!(anchor??kingdomSelectionAnchor()))return false;
  const building=selectedKingdomBuilding();
+ if(!building)return selected!==null&&game.towers.length+game.barracks.length<game.l.slots.length;
  return !!(building&&building.type!=='barracks'&&building.current.attack!=='mark'&&!building.unit.reinforcementTime);
 }
 
@@ -3126,7 +3127,10 @@ function performHud(id){
   if(result.ok){
    const firstRepair=recordKingdomLaneRepair(result.tower);
    refreshKingdomLaneRepair();
-   saveFordDraft();sound('build');hint=campaignPreparationStep()?'':game.phase==='build'&&game.treasure==='spear'&&!game.spearTower&&result.tower&&spec.levels[result.tower.level].attack!=='mark'?'选择新塔装备黄金枪':type==='barracks'?'点击兵营设置集结点':game.phase==='build'?'点击右下开始波次':'建造成功';selected=null;buildPreview=null;
+   const spearCandidate=game.phase==='build'&&game.treasure==='spear'&&!game.spearTower&&result.tower&&spec.levels[result.tower.level].attack!=='mark';
+   saveFordDraft();sound('build');hint=campaignPreparationStep()?'':spearCandidate?'点穿刺图标装备黄金枪':type==='barracks'?'点击兵营设置集结点':game.phase==='build'?'点击右下开始波次':'建造成功';
+   if(!spearCandidate)selected=null;
+   buildPreview=null;
    if(firstRepair&&Number.isFinite(game.countdown)&&game.countdown<LANE_REPAIR_SWITCH_SECONDS){
     const followUp=kingdomLaneFollowUp();
     if(followUp&&followUp.price<=game.coins)giveKingdomRepairSwitchTime();
