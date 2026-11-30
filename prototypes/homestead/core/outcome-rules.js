@@ -10,6 +10,12 @@ function resolveGoalContact(state, enemy) {
 // Presentation chooses text and effects; the core owns the terminal state.
 function finishDefenseGame(state, win) {
   if (!state || state.done) return null;
+  if (state.support) {
+    for (const soldier of state.support.soldiers) {
+      if (soldier.target?.blockedBy === soldier) soldier.target.blockedBy = null;
+    }
+    state.support = null;
+  }
   state.done = true;
   state.phase = 'done';
   return { kind: win ? 'victory' : 'defeat' };

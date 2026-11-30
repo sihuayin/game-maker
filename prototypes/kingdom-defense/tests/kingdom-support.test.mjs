@@ -25,3 +25,13 @@ for(let i=0;i<200&&game.support;i++)engine.advanceDefenseGame(game,.05,rules);
 assert.equal(game.support,null,'持续时间结束后撤离');
 assert.ok(game.enemies.every(enemy=>!enemy.blockedBy),'撤离释放被拦截的敌人');
 console.log('援军部署、拦截和暂停通过');
+for(const win of [true,false]){
+ const battle=engine.createDefenseState(7,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+ assert.ok(engine.beginDefenseWave(battle));
+ assert.ok(engine.deployDefenseSupport(battle,p,content.barracks).ok);
+ for(let i=0;i<80;i++)engine.advanceDefenseGame(battle,.05,rules);
+ const enemy=battle.enemies[0];assert.ok(enemy.blockedBy,'结束前敌人被援军拦截');
+ engine.finishDefenseGame(battle,win);
+ assert.equal(battle.support,null,'胜败后移除临时援军');
+ assert.equal(enemy.blockedBy,null,'胜败后释放援军拦截的敌人');
+}
