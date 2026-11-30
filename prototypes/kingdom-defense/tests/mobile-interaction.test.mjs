@@ -2462,8 +2462,17 @@ tutorialButton('battle-details');tutorialButton('support-details');drawn.length=
 assert.ok(drawn.includes('第 2 波 · 援军全部阵亡'),'失败后可回看真实撤离原因和波次');
 tutorialButton('support-details-back');assert.equal(vm.runInContext('overlay.battleDetails&&!overlay.supportDetails',world),true,'可返回完整战绩');
 vm.runInContext("reset(7);game.wave=3;reportEvent({kind:'support-ended',reason:'expired'});game.wave=4;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true})",world);
-tutorialButton('battle-details');tutorialButton('support-details');drawn.length=0;vm.runInContext('draw()',world);
+tutorialButton('battle-details');
+const reportViewport={...viewport},reportOrientation=portraitViewport.matches;
+Object.assign(viewport,{width:480,height:270,left:0,top:0});portraitViewport.matches=false;window.kingdomInsets=()=>({top:24,bottom:24});vm.runInContext('resize(true)',world);
+const detailButtons=vm.runInContext('layout().overlayButtons',world);
+assert.equal(detailButtons.length,2,'短屏战绩页有两个独立入口');
+assert.ok(detailButtons[0].x+detailButtons[0].w<=detailButtons[1].x,'两个入口互不重叠');
+tutorialButton('support-details');drawn.length=0;combatLabels=[];vm.runInContext('draw()',world);
 assert.ok(drawn.includes('第 3 波 · 援军时间结束'),'胜利后可回看自然撤离');
+assert.ok(combatLabels.find(item=>item.value==='第 3 波 · 援军时间结束').y+8<vm.runInContext('layout().overlayButtons[0].y',world),'短屏安全区内记录不遮挡返回按钮');combatLabels=null;
+tutorialButton('support-details-back');assert.equal(vm.runInContext('overlay.supportDetails',world),false,'短屏可点返回战绩');
+delete window.kingdomInsets;Object.assign(viewport,reportViewport);portraitViewport.matches=reportOrientation;vm.runInContext('resize(true)',world);
 vm.runInContext("reset(7);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50})",world);
 const lossOptions=Array.from(vm.runInContext('overlay.options.map(item=>item.label)',world));
 tutorialButton(`treasure:${vm.runInContext("overlay.options.findIndex(item=>item.id==='coins')",world)}`);
