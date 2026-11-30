@@ -332,7 +332,7 @@ function kingdomHudLayout(width,height,view){
   const buttonWidth=ids.length===1?172:(w-(type==='treasure'?24:54)-(ids.length-1)*buttonGap)/ids.length;
   const start=centerX-(buttonWidth*ids.length+(ids.length-1)*buttonGap)/2;
   const primary=view.overlay.reportOpen?null:ids.at(-1);
-  const buttonBottom=type==='treasure'&&h<150?50:view.overlay.battleFacts?54:replay?62:invite||report?52:unused&&view.overlay.failedWaveLeaks?68:view.overlay.nextHint||unused?60:73;
+  const buttonBottom=type==='treasure'&&h<170?50:view.overlay.battleFacts?54:replay?62:invite||report?52:unused&&view.overlay.failedWaveLeaks?68:view.overlay.nextHint||unused?60:73;
   overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+buttonGap),y:y+h-buttonBottom,w:buttonWidth,h:invite||report||unused?44:48,primary:id===primary,disabled:replay==='loading'}));
   if(removeCard&&kingdomRectOverlap(removeCard,overlayButtons[1])){
    const [cancel,accept]=overlayButtons;
@@ -944,7 +944,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    const finalWave=report?.finalWave;
    const inviteTop=layout.dialog.h-108;
-   const compactTreasure=detail.type==='treasure'&&layout.dialog.h<150;
+   const compactTreasure=detail.type==='treasure'&&layout.dialog.h<170;
    if(compactTreasure)text(ctx,title,x+w/2,y+14,16,KINGDOM_UI.ink,'center',w-32);
    else drawKingdomHeading(ctx,title,x+w/2,y+(detail.battleDetails?28:detail.trialInvite?inviteTop*.23:finalWave?28:report?34:44),w-48);
    if(report&&detail.trial){

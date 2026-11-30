@@ -7,10 +7,12 @@ vm.runInContext(await readFile(new URL('../kingdom-ui-skin.js',import.meta.url),
 vm.runInContext(await readFile(new URL('../kingdom-hud.js',import.meta.url),'utf8'),world);
 vm.runInContext(await readFile(new URL('../kingdom-loot-motion.js',import.meta.url),'utf8'),world);
 const nextLevel={type:'win',nextName:'暮影山道',nextIn:4};
-for(const [width,height,insets] of [[320,180,{left:12,right:12,top:24,bottom:24}],[320,180,{left:24,right:24}],[480,270,{left:24,right:24}],[320,568,{}]]){
+for(const [width,height,insets] of [[320,180,{left:12,right:12,top:24,bottom:24}],[320,180,{left:24,right:24}],[480,166,{}],[480,176,{}],[480,270,{left:24,right:24}],[320,568,{}]]){
  const treasure={type:'treasure',options:[{id:'spear'},{id:'banner'},{id:'coins'}]};
  const layout=world.kingdomHudLayout(width,height,{overlay:treasure,insets});
  assert.equal(layout.overlayButtons.length,3);
+ const messageY=layout.dialog.y+(layout.dialog.h<170?34:81);
+ assert.ok(messageY+8<=layout.overlayButtons[0].y,'说明文字与宝物卡片分开');
  for(const [index,card] of layout.overlayButtons.entries()){
   assert.ok(card.w>=68&&card.h>=44,'宝物卡片保留触控面积和说明宽度');
   assert.ok(card.x>=(insets.left??0)&&card.x+card.w<=width-(insets.right??0),'宝物卡片位于安全区内');
