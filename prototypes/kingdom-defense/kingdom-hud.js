@@ -554,7 +554,9 @@ function drawKingdomTacticalMap(ctx,images,map,navigation,quietPanels=false){
 function drawKingdomScout(ctx,images,layout,scout,pressed){
  const {x,y,w,h,compactBoss}=layout.scoutPanel,text=drawKingdomText;
  drawKingdomDialog(ctx,images,{x,y,w,h});
- drawKingdomHeading(ctx,`第${scout.wave}波敌情`,x+w/2,y+(compactBoss?20:35),w-48);
+ const threats=[...new Set(scout.routes.flatMap(route=>route.units.filter(unit=>unit.threat).map(unit=>`${unit.name}${unit.threat}`)))];
+ if(threats.length)text(ctx,`第${scout.wave}波 · ${threats.join(' · ')}`,x+w/2,y+(compactBoss?20:35),15,KINGDOM_UI.ink,'center',w-48);
+ else drawKingdomHeading(ctx,`第${scout.wave}波敌情`,x+w/2,y+(compactBoss?20:35),w-48);
  if(!compactBoss&&scout.lastWave)text(ctx,`上一波 · ${scout.lastWave}`,scout.armor?x+24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.armor?'left':'center',scout.armor?w*.52-24:w-48);
  if(!compactBoss&&scout.armor)text(ctx,`重甲抗箭 ${scout.armor}%`,scout.lastWave?x+w-24:x+w/2,y+59,13,KINGDOM_UI.ink,scout.lastWave?'right':'center',scout.lastWave?w*.45-24:w-48);
  if(scout.bossNotice){
@@ -575,11 +577,11 @@ function drawKingdomScout(ctx,images,layout,scout,pressed){
    if(scout.bossNotice){
     const size=compactBoss?22:30,rowHeight=compactBoss?25:38,unitTop=compactBoss?23:25;
     if(portrait)ctx.drawImage(portrait,center-column/2+2,card.y+unitTop+row*rowHeight,size,size-2);
-    text(ctx,`${unit.name}${unit.threat?`·${unit.threat}`:''} ×${unit.count}`,center+size/2-3,card.y+unitTop+size/2+row*rowHeight,12,KINGDOM_UI.cream,'center',column-size-6);
+    text(ctx,`${unit.name} ×${unit.count}`,center+size/2-3,card.y+unitTop+size/2+row*rowHeight,12,KINGDOM_UI.cream,'center',column-size-6);
    }else{
     if(portrait)ctx.drawImage(portrait,center-24,card.y+22,36,32);
     text(ctx,`×${unit.count}`,center+17,card.y+42,14,KINGDOM_UI.gold);
-    text(ctx,`${unit.name}${unit.threat?`·${unit.threat}`:''}`,center,card.y+64,12,KINGDOM_UI.cream,'center',column-6);
+    text(ctx,unit.name,center,card.y+64,12,KINGDOM_UI.cream,'center',column-6);
    }
   }
  }

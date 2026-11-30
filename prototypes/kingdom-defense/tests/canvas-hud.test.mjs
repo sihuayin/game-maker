@@ -268,8 +268,8 @@ const roadMarks=Array.from({length:11},(_,i)=>({x:260+i*32,y:baseTray.tray.y+27}
 const clearTray=world.kingdomHudLayout(844,390,{state:{phase:'build'},anchor:{x:422,y:223},items:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],roadMarks});
 assert.notEqual(clearTray.tray.y,baseTray.tray.y,'建造面板有空间时避开主路');
 // The in-game UI uses each of the actual skin assets, including the result panel.
-const calls=[],labels=[],circles=[];
-const ctx=new Proxy({drawImage:(img,...args)=>calls.push([img.id,args]),fillText:value=>labels.push(value),arc:(x,y,r)=>circles.push({x,y,r})},
+const calls=[],labels=[],circles=[],textWidths=[];
+const ctx=new Proxy({drawImage:(img,...args)=>calls.push([img.id,args]),fillText:(value,x,y,maxWidth)=>{labels.push(value);textWidths.push({value,maxWidth});},arc:(x,y,r)=>circles.push({x,y,r})},
  {get:(target,key)=>key in target?target[key]:()=>{},set:(target,key,value)=>{target[key]=value;return true;}});
 const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>[id,{id,complete:true,naturalWidth:512,naturalHeight:512}]));
 for(const id of Object.keys(images))assert.ok((await readFile(new URL(`../assets/${id}.png`,import.meta.url))).length>0,`${id} 素材可加载`);
@@ -578,7 +578,8 @@ for(const [width,height,left,right,bottom,top] of [[320,568,0,0,0,0],[390,844,0,
  for(const rect of layout.overlayButtons)assert.ok(rect.h>=44&&rect.x>=0&&rect.x+rect.w<=width&&rect.y>=0&&rect.y+rect.h<=height,'首领敌情和返回按钮不超出屏幕');
  assert.ok(layout.scoutPanel.y>=top&&layout.scoutPanel.y+layout.scoutPanel.h<=height-bottom,'首领敌情面板完整显示');
 }
-for(const label of ['王城统帅 · 北路','另一条路也有敌军','工兵·破障 ×1','王城统帅 ×1','旗手·护同伴 ×1'])assert.ok(labels.includes(label),`${label} 在敌情中可见`);
+for(const label of ['第5波 · 工兵破障 · 旗手护同伴','王城统帅 · 北路','另一条路也有敌军','工兵 ×1','王城统帅 ×1','旗手 ×1'])assert.ok(labels.includes(label),`${label} 在敌情中可见`);
+assert.ok(textWidths.filter(item=>item.value==='第5波 · 工兵破障 · 旗手护同伴').every(item=>item.maxWidth>=220),'双威胁摘要使用整行宽度，避免挤入兵种窄列');
 for(const [width,height,left,right,bottom,top=0] of [[320,568,0,0,0],[480,270,24,0,18],[740,320,42,0,25,22],[844,390,47,47,21]]){
  const view={state:{phase:'wave',barricade:{hp:30,max:120,repairCost:40}},hint:'战斗中无法修复路障',insets:{left,right,bottom,top},navigation:true};
  const layout=world.kingdomHudLayout(width,height,view),repair=layout.buttons.find(button=>button.id==='barricade-repair');
