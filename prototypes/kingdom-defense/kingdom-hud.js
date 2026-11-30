@@ -319,7 +319,7 @@ function kingdomHudLayout(width,height,view){
   if(unused&&!view.overlay.battleFacts)resultLoot={x:centerX-75,y:y+(report?.finalWave?160:report?143:view.overlay.nextHint?153:138),w:150,h:report?.finalWave?20:23,type:unused.type};
   const type=view.overlay.type;
   const replay=type==='ford-replay'?view.overlay.video:null;
-  const ids=view.overlay.battleDetails?['battle-details-back']:view.overlay.battleFacts?(type==='win'&&view.overlay.nextName?['battle-details','retry','next']:['battle-details','retry','levels']):type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
+  const ids=view.overlay.battleDetails?['battle-details-back']:view.overlay.battleFacts?(type==='win'&&view.overlay.nextName?['battle-details','levels','retry','next']:['battle-details','retry','levels']):type==='treasure'?view.overlay.options.map((_,index)=>`treasure:${index}`):replay?(['ready','loading'].includes(replay)?['replay-ad','replay-start']:['replay-start'])
    :type==='error'?(view.overlay.recover?['load-recover','load-retry']:view.state&&!view.overlay.retryOnly?['load-cancel','load-retry']:['load-retry'])
    :type==='confirm'?['confirm-cancel','confirm-accept']:type==='tutorial'?['tutorial-skip','tutorial-next']:type==='lesson'?['lesson-close']
    :view.overlay.reportOpen?fordReplayDetails(view.overlay)
@@ -937,8 +937,9 @@ function drawKingdomHud(ctx,width,height,view,images){
    }
    if(detail.battleFacts){
     if(detail.battleDetails){
-     text(ctx,detail.battleFacts.join(' · '),x+w/2,y+119,12,KINGDOM_UI.ink,'center',w-48);
-     if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+140,12,KINGDOM_UI.ink,'center',w-48);
+     text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+112,12,KINGDOM_UI.ink,'center',w-48);
+     text(ctx,detail.battleFacts.slice(2).join(' · '),x+w/2,y+130,12,KINGDOM_UI.ink,'center',w-48);
+     if(state.spearStats)text(ctx,`黄金枪击杀 ${state.spearStats.kills} 人`,x+w/2,y+148,12,KINGDOM_UI.ink,'center',w-48);
     }else{
      text(ctx,detail.battleFacts.slice(0,2).join(' · '),x+w/2,y+119,13,KINGDOM_UI.ink,'center',w-48);
      text(ctx,detail.barricadeChallenge?'挑战完成 · 路障仍有耐久':'挑战未完成 · 守住路障',x+w/2,y+141,12,KINGDOM_UI.ink,'center',w-48);
@@ -1007,7 +1008,8 @@ function drawKingdomHud(ctx,width,height,view,images){
      const item=detail.options[Number(b.id.slice('treasure:'.length))];
      text(ctx,item.label,b.x+b.w/2,b.y+14,13,KINGDOM_UI.gold,'center',b.w-8);
      text(ctx,item.description,b.x+b.w/2,b.y+32,10,KINGDOM_UI.cream,'center',b.w-8);
-    }else if(b.id==='ford-variant'&&fordOffersFlank(detail))drawFordChallengeLabel(ctx,b,detail);
+    }else if(b.id==='battle-details')text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,12,KINGDOM_UI.cream,'center',b.w-8);
+    else if(b.id==='ford-variant'&&fordOffersFlank(detail))drawFordChallengeLabel(ctx,b,detail);
     else text(ctx,actions[b.id],b.x+b.w/2,b.y+b.h/2,15,KINGDOM_UI.cream,'center',b.w-16);
    }
   }

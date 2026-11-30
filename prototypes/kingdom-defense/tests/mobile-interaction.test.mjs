@@ -2128,6 +2128,7 @@ vm.runInContext("reset(7);game.barricade.hp=30;game.wave=4;reportEvent({kind:'su
 assert.ok(drawn.includes('援军拦截 1 人 · 黄金枪伤害 23'),'结算展示真实的两项战绩');
 assert.ok(drawn.includes('挑战完成 · 路障仍有耐久'),'胜利时路障尚有耐久即可完成挑战');
 assert.ok(vm.runInContext('layout().overlayButtons.some(b=>b.id==="battle-details")',world),'可查看详细战绩');
+assert.ok(vm.runInContext('layout().overlayButtons.some(b=>b.id==="levels")',world),'胜利后仍可返回选关');
 tutorialButton('battle-details');assert.equal(vm.runInContext('overlay.battleDetails',world),true);
 assert.equal(vm.runInContext('overlay.nextIn',world),null,'打开详情后不自动切关');
 tutorialButton('battle-details-back');

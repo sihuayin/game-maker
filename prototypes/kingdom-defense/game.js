@@ -432,7 +432,11 @@ function reportEvent(event){
  else if(event.kind==='soldier-defeated')game.deaths.push({kind:'soldier',x:event.soldier.x,y:event.soldier.y,facing:event.soldier.facing??1,time:0});
  else if(event.kind==='support-block'){
   game.supportSeen??=new WeakSet();
-  if(!event.enemy||!game.supportSeen.has(event.enemy)){if(event.enemy)game.supportSeen.add(event.enemy);game.supportBlocks=(game.supportBlocks??0)+1;}
+  if(!event.enemy||!game.supportSeen.has(event.enemy)){
+   if(event.enemy)game.supportSeen.add(event.enemy);
+   game.supportBlocks=(game.supportBlocks??0)+1;
+   if(event.soldier)addKingdomBattleMark(event.soldier,'援军拦截',KINGDOM_UI.gold,1.1,{});
+  }
  }
  else if(event.kind==='goal-contact'){
   game.totalLeaks=(game.totalLeaks??0)+1;
@@ -1000,7 +1004,7 @@ function kingdomLevelLesson(level,barricade){
  const lessons={
   'campaign-6':['旗手初现','旗手保护附近同伴','旗手倒下或同伴离开范围后解除'],
   'campaign-7':['标记协同','标记塔不直接攻击','配合其他塔造成更多伤害'],
-  'campaign-8':['守住路障','可选挑战：胜利时路障仍有耐久',`路障损坏 · 波间花 ${barricade?.repairCost??40} 金币修复`],
+  'campaign-8':['守住路障','修复路障可阻挡敌人',`波间花 ${barricade?.repairCost??40} 金币修复 · 胜利时守住路障可完成挑战`],
   'campaign-9':['工兵逼近','工兵破坏路障更快','兵营士兵可拦截工兵']
  };
  const lesson=lessons[level.id];
