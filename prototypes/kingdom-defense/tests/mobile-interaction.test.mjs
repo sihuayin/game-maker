@@ -2153,6 +2153,18 @@ assert.equal(vm.runInContext('game.supportCharges',world),1,'点击道路部署�
 assert.equal(vm.runInContext('game.support.soldiers.length',world),2);
 vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.supportCharges',world),2,'重试恢复援军次数');
 // The key-wave reward does not consume or overwrite the existing item slot.
+const rewardSteps=vm.runInContext(`(()=>{
+ reset(7);game.wave=2;game.phase='wave';game.waveReward=50;game.waveStartLives=game.lives;game.queue=[];game.enemies=[];
+ let steps=0;
+ advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},event=>{
+  if(event.kind==='step-start')steps++;
+  return reportEvent(event);
+ });
+ return steps;
+})()`,world);
+assert.equal(vm.runInContext('overlay.type',world),'treasure','正常结算第二波后展示宝物');
+assert.equal(rewardSteps,1,'宝物弹出后同一帧内不再推进战斗子步');
+vm.runInContext('reset(7)',world);
 vm.runInContext("game.wave=2;game.phase='build';game.loot.held='order';reportEvent({kind:'wave-ended',reward:50})",world);
 assert.equal(vm.runInContext('overlay.type',world),'treasure','第二波后选择宝物');
 assert.equal(vm.runInContext('game.loot.held',world),'order','宝物不占用原道具槽');

@@ -512,6 +512,7 @@ function reportEvent(event){
    game.treasureOffered=true;
    const countdown=game.countdown;game.countdown=null;
    overlay={type:'treasure',options:kingdomTreasureOptions(game),countdown,scout:scout.bossNotice?scout:null};last=0;
+   return false;
   }else if(scout.bossNotice){
    if(Number.isFinite(game.countdown))game.countdown=Math.max(game.countdown,8);
    overlay=scout;last=0;

@@ -112,7 +112,12 @@ function stepDefenseGame(state, dt, rules, emit) {
   if (wave?.kind === 'victory') {
     finishDefenseGame(state, true);
     emit({ ...wave, kind: 'finished', win: true });
-  } else if (wave) emit({ ...wave, kind: 'wave-ended' });
+  } else if (wave) {
+    // A caller opening a modal can stop the remaining substeps of this frame.
+    const stop = emit({ ...wave, kind: 'wave-ended' }) === false;
+    emit({ kind: 'step-end', dt });
+    return stop;
+  }
   emit({ kind: 'step-end', dt });
 }
 
@@ -125,7 +130,7 @@ function advanceDefenseGame(state, elapsed, rules, emit = () => {}) {
   let remaining = Math.min(elapsed, 0.05) * (rules.speed ?? state.speed);
   while (remaining > 1e-9 && !state.done) {
     const dt = Math.min(1 / 60, remaining);
-    stepDefenseGame(state, dt, rules, emit);
+    if (stepDefenseGame(state, dt, rules, emit)) break;
     remaining -= dt;
   }
 }
