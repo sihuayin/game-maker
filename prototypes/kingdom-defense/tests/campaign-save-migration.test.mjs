@@ -13,6 +13,12 @@ memory.set(key,old);const migrated=vm.runInContext('readKingdomProgress()',world
 assert.equal(migrated.unlocked,5);assert.equal(migrated.level,4);assert.equal(migrated.bestLives[4],6);assert.equal(memory.get('kingdom-defense-progress-backup-v2'),old);
 assert.equal(vm.runInContext('readKingdomProgress().unlocked',world),5,'migration is idempotent');
 memory.set(key,JSON.stringify({version:3,level:6,unlocked:6,cleared:[0,1,2,3],bestLives:{0:10}}));const inconsistent=vm.runInContext('readKingdomProgress()',world);assert.equal(inconsistent.unlocked,4,'fifth level must be cleared');assert.equal(inconsistent.level,4);
+memory.set(key,JSON.stringify({version:3,level:14,unlocked:14,cleared:[0,1,2,3,4],bestLives:{4:8}}));
+const inflated=vm.runInContext('readKingdomProgress()',world);assert.equal(inflated.unlocked,5,'第五关胜利只证明第六关解锁');assert.equal(inflated.level,5,'最近关卡不能超过可验证的解锁');
+memory.set(key,JSON.stringify({version:3,level:9,unlocked:9,cleared:[0,1,2,3,4,5,6],bestLives:{4:8,6:6}}));
+const supported=vm.runInContext('readKingdomProgress()',world);assert.equal(supported.unlocked,7,'以已验证的第七关胜利解锁第八关');assert.equal(supported.bestLives[6],6);
+memory.set(key,JSON.stringify({version:3,level:12,unlocked:12,cleared:[0,1,10],bestLives:{10:8}}));
+const missingFifth=vm.runInContext('readKingdomProgress()',world);assert.equal(missingFifth.unlocked,4,'缺少第五关胜利仍不可越过第一章');assert.equal(missingFifth.bestLives[10],8,'保留可确认的既有成绩');
 memory.set(key,'{broken');assert.throws(()=>vm.runInContext('readKingdomProgress()',world),/存档损坏/);assert.equal(memory.get(key),'{broken');
 memory.set(key,JSON.stringify({version:99,level:0}));assert.throws(()=>vm.runInContext('readKingdomProgress()',world),/无法读取/);assert.equal(JSON.parse(memory.get(key)).version,99);
 memory.clear();memory.set(key,old);failedKey='kingdom-defense-progress-backup-v2';assert.throws(()=>vm.runInContext('readKingdomProgress()',world),/迁移失败/);assert.equal(memory.get(key),old,'failed backup never overwrites old save');

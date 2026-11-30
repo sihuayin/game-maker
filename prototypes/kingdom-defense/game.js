@@ -86,7 +86,8 @@ function readKingdomProgress({migrate=true}={}){
    return Number.isInteger(score)&&score>0&&score<=content.levels[index].initialLives?[[index,score]]:[];
   }));
   if(Object.keys(bestLives).length!==Object.keys(saved.bestLives??{}).length)throw new KingdomProgressError('存档成绩异常，原始数据已保留');
-  const unlocked=cleared.includes(4)&&content.levels.length>5?Math.max(saved.unlocked,5):Math.min(saved.unlocked,4);
+  const confirmed=cleared.reduce((highest,index)=>Math.max(highest,Math.min(index+1,content.levels.length-1)),0);
+  const unlocked=cleared.includes(4)?Math.max(Math.min(saved.unlocked,4),confirmed):Math.min(saved.unlocked,4);
   progress={...empty,level:Math.min(saved.level,unlocked),unlocked,cleared,bestLives};
  }
  if(saved.version!==3&&migrate){
