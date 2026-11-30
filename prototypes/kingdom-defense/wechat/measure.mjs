@@ -12,7 +12,10 @@ const dir=await mkdtemp(path.join(tmpdir(),'kingdom-wechat-measure-'));
 try{
  execFileSync(process.execPath,[fileURLToPath(new URL('./build.mjs',import.meta.url))],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir},stdio:'pipe'});
  const manifest=JSON.parse(await readFile(path.join(dir,'game.json'),'utf8'));
- const groups=[{name:'main',files:['game.js','game.json']},...await Promise.all(manifest.subpackages.map(async pack=>({
+ const allFiles=(await readdir(dir,{recursive:true,withFileTypes:true})).filter(entry=>entry.isFile())
+  .map(entry=>path.relative(dir,path.join(entry.parentPath,entry.name)).split(path.sep).join('/'));
+ const roots=manifest.subpackages.map(pack=>pack.root.replace(/\/+$/,'')+'/');
+ const groups=[{name:'main',files:allFiles.filter(file=>file!=='project.config.json'&&!roots.some(root=>file.startsWith(root))).sort()},...await Promise.all(manifest.subpackages.map(async pack=>({
   name:pack.name,files:(await readdir(path.join(dir,pack.root),{recursive:true,withFileTypes:true}))
    .filter(entry=>entry.isFile()).map(entry=>path.relative(dir,path.join(entry.parentPath,entry.name)).split(path.sep).join('/')).sort()
  })))];
