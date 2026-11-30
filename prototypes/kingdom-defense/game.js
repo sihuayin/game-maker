@@ -478,6 +478,10 @@ function reportEvent(event){
    if(event.soldier)addKingdomBattleMark(event.soldier,'援军拦截',KINGDOM_UI.gold,1.1,{});
   }
  }
+ else if(event.kind==='support-ended'){
+  hint=event.reason==='defeated'?'援军全部阵亡':'援军时间结束';
+  if(event.point&&battleFeedback)addKingdomBattleMark(event.point,hint,KINGDOM_UI.gold,1.2,{});
+ }
  else if(event.kind==='goal-contact'){
   game.totalLeaks=(game.totalLeaks??0)+1;
   const route=event.contact?.route??'main';

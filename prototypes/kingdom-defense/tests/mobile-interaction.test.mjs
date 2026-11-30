@@ -2226,7 +2226,8 @@ for(const ending of ['time','soldiers']){
   advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent);
  })()`,world);
  assert.equal(vm.runInContext('game.support',world),null,`${ending} 后援军撤离`);
- assert.notEqual(vm.runInContext('hint',world),'援军仍在场，撤离后可再次召唤',`${ending} 后不保留在场提示`);
+ assert.equal(vm.runInContext('hint',world),ending==='time'?'援军时间结束':'援军全部阵亡',`${ending} 后解释撤离原因`);
+ assert.ok(vm.runInContext(`effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='${ending==='time'?'援军时间结束':'援军全部阵亡'}')`,world),'撤离原因产生独立高光');
 }
 vm.runInContext(`(()=>{
  reset(7);beginDefenseWave(game);

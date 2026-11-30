@@ -118,4 +118,5 @@ function advanceDefenseSupport(state,dt,positionOf,emit) {
   if (support.remaining>0 && support.soldiers.length) return;
   for(const soldier of support.soldiers) if(soldier.target?.blockedBy===soldier) soldier.target.blockedBy=null;
   state.support=null;
+  emit({kind:'support-ended',reason:support.soldiers.length?'expired':'defeated',point:support.rally});
 }

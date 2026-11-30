@@ -23,8 +23,10 @@ assert.ok(events.some(event=>event.kind==='support-block'),'只在真实拦截�
 const remaining=game.support.remaining;
 game.paused=true;engine.advanceDefenseGame(game,.05,rules);assert.equal(game.support.remaining,remaining,'暂停不消耗援军时间');
 game.paused=false;
-for(let i=0;i<200&&game.support;i++)engine.advanceDefenseGame(game,.05,rules);
+const endings=[];for(let i=0;i<200&&game.support;i++)engine.advanceDefenseGame(game,.05,rules,event=>endings.push(event));
 assert.equal(game.support,null,'持续时间结束后撤离');
+assert.equal(endings.filter(event=>event.kind==='support-ended').length,1,'自然撤离只报告一次');
+assert.equal(endings.find(event=>event.kind==='support-ended').reason,'expired');
 assert.ok(game.enemies.every(enemy=>!enemy.blockedBy),'撤离释放被拦截的敌人');
 console.log('援军部署、拦截和暂停通过');
 for(const win of [true,false]){
