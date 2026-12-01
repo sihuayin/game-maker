@@ -900,6 +900,14 @@ for(const bridge of ['south','north']){
  assert.deepEqual(ready.signals,['gate'],'完整分流窗口高亮预览入口');
  assert.ok(ready.labels.has('后队可改')&&ready.labels.has('点按预览'),'由实战位置开启时机提示');
  assert.equal(vm.runInContext('kingdomGateView().movable',world),11,'时机窗口包含已出场和待出场的全部轻兵');
+ vm.runInContext(`(()=>{
+  const enemy=game.enemies.find(enemy=>enemy.gateControlled);
+  const before=kingdomGateView(), old=enemy.hp;
+  enemy.hp=0;
+  const after=kingdomGateView(),turn=fordTurnSnapshot(after);
+  if(after.locked.north!==before.locked.north-1||Object.values(turn.retained).reduce((a,b)=>a+b,0)!==after.locked.north+after.locked.south)throw new Error('死亡敌人不能计入视图或留队');
+  enemy.hp=old;
+ })()`,world);
  button('gate');
  const confirm=drawTrialGateFeedback();
  assert.deepEqual(confirm.signals,['gate-confirm'],'打开预览后仅高亮确认按钮');

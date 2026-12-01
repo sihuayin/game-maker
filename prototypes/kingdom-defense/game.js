@@ -1624,7 +1624,7 @@ function fordTurnSnapshot(view){
  const count=(group,type)=>{group[type]=(group[type]??0)+1;};
  for(const spawn of game.queue)if(spawn.route===undefined)count(redirected,content.enemies[spawn.id].sprite);
  for(const enemy of game.enemies){
-  if(!enemy.gateControlled||enemy.remove)continue;
+  if(!enemy.gateControlled||enemy.remove||enemy.removed||enemy.hp<=0)continue;
   count(enemyBeforeDefenseFork(enemy,game.routeGate)?redirected:retained,enemy.a.sprite);
  }
  return {wave:game.wave,from:view.route,to:view.next,retained,redirected,count:view.movable};
@@ -1651,7 +1651,7 @@ function kingdomGateView(){
   else fixed[spawn.route]++;
  }
  if(!preparing)for(const enemy of game.enemies){
-  if(enemy.remove)continue;
+  if(enemy.remove||enemy.removed||enemy.hp<=0)continue;
   if(!enemy.gateControlled)fixed[enemy.route]++;
   else if(enemyBeforeDefenseFork(enemy,gate)){
    movable++;
