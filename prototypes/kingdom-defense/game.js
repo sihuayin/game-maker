@@ -406,10 +406,10 @@ function reportEvent(event){
   shot.visualDistance=aim?Math.hypot(aim.x-shot.x,aim.y-shot.y):0;
   sound(`shoot-${event.tower.type}`);
  }
- else if(event.kind==='marked'&&battleFeedback&&!game.markerHintShown){
+ else if(event.kind==='marked'&&battleFeedback&&!game.markerHintShown&&!effects.some(effect=>effect.markerHint)){
   const enemy=event.marked,path=enemy.route===undefined?game.l.path:game.l.paths?.[enemy.route];
   const point=path&&positionAlongPath(path,enemy.d);
-  if(point){addKingdomBattleMark(point,'已标记 · 配合攻击',KINGDOM_UI.gold,1.4,{compact:'标记协同'});game.markerHintShown=true;}
+  if(point){addKingdomBattleMark(point,'已标记 · 配合攻击',KINGDOM_UI.gold,1.4,{compact:'标记协同'});effects.at(-1).markerHint=true;}
  }
  else if(event.kind==='direct-hit'&&event.hit){
   const {shot,impact,target}=event;
@@ -760,6 +760,7 @@ function drawKingdomBattleMarks(focus,healthBars,rewardLabels,marks){
    drawKingdomBattlePanel(ctx,badge.x,badge.y,w,h);
    drawKingdomText(ctx,label,badge.x+w/2,badge.y+h/2,12*pixel,color,'center',w-8*pixel);
    if(mark.bannerFeedback)game.bannerFeedbackSeen=true;
+   if(mark.markerHint)game.markerHintShown=true;
    break;
   }
  }
