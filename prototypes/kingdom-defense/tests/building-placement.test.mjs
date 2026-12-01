@@ -120,17 +120,19 @@ vm.runInContext(`reset(1);images=frameImages;
  drawKingdomCombatants(42);`,world);
 assert.deepEqual(calls.map(([id])=>id),[back,front],'按脚底坐标绘制，前排友军显示在后方敌人上层');
 const bossEmblems=vm.runInContext(`(()=>{
- const original=drawKingdomGlyph,seen=[],previousScreen={...screen},previousCamera={...camera};
+ const original=drawKingdomGlyph,originalText=drawKingdomText,seen=[],marks=[],previousScreen={...screen},previousCamera={...camera};
  drawKingdomGlyph=(ctx,id,x,y,size,color)=>{if(id==='siege-chief'||id==='royal-chief')seen.push({id,size,color});};
+ drawKingdomText=(ctx,text,x,y)=>{if(text==='标')marks.push(x);};
  try{
   reset(0);screen.width=480;screen.height=270;camera.scale=.5;
-  game.enemies=['siege_boss','final_boss','brute'].map((id,index)=>({a:content.enemies[id],d:100+index*100,hp:100,max:100,walkTime:0}));
+  game.enemies=['siege_boss','final_boss','brute'].map((id,index)=>({a:content.enemies[id],d:100+index*100,hp:100,max:100,walkTime:0,markTime:index<2?1:0}));
   drawKingdomCombatants(42);
-  return seen;
- }finally{drawKingdomGlyph=original;Object.assign(screen,previousScreen);Object.assign(camera,previousCamera);}
+  return {seen,marks,positions:game.enemies.slice(0,2).map(enemy=>positionAlongPath(game.l.path,enemy.d).x)};
+ }finally{drawKingdomGlyph=original;drawKingdomText=originalText;Object.assign(screen,previousScreen);Object.assign(camera,previousCamera);}
 })()`,world);
-assert.equal(bossEmblems.map(item=>item.id).join(','),'siege-chief,royal-chief','两种首领显示不同徽记，普通重甲不显示');
-assert.ok(bossEmblems.every(item=>item.size*.5>=20),'缩放后徽记在小屏保持可见尺寸');
+assert.equal(bossEmblems.seen.map(item=>item.id).join(','),'siege-chief,royal-chief','两种首领显示不同徽记，普通重甲不显示');
+assert.ok(bossEmblems.seen.every(item=>item.size*.5>=20),'缩放后徽记在小屏保持可见尺寸');
+assert.ok(bossEmblems.marks.every((x,i)=>x<bossEmblems.positions[i]),'首领被标记时文字位于徽记对侧');
 const atlas=await readFile(new URL('../assets/upgrade-standards.png',import.meta.url));
 assert.deepEqual([atlas.readUInt32BE(16),atlas.readUInt32BE(20)],[256,64],'图集含四面建筑升级旗');
 world.standardImage={'upgrade-standards':{id:'upgrade-standards'}};
