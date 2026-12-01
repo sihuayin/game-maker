@@ -2213,6 +2213,7 @@ vm.runInContext(`(()=>{
 })()`,world);
 assert.equal(vm.runInContext('game.barricade.hp',world),1,'工具箱在真实致命攻击时保留路障');
 assert.equal(vm.runInContext('hint',world),'工具箱保住路障 · 剩余 1 耐久');
+assert.equal(vm.runInContext('game.treasureGuardSaves',world),1,'真实保护事件被记录');
 assert.ok(vm.runInContext("effects.some(effect=>effect.kind==='battle-mark'&&effect.text==='工具箱保住路障')",world),'保住路障时产生战斗高光');
 vm.runInContext(`(()=>{
  game.enemies=[];game.barricade.hp=120;
@@ -2563,11 +2564,22 @@ drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes('标记增伤 1 次 · 旗帜生效 1 次'),'失守结算展示真实标记和穿甲旗帜触发');
 vm.runInContext("reset(7);game.barricade.hp=0;game.wave=4;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.equal(vm.runInContext('game.treasureChoice',world),undefined,'重试不会沿用上局宝物记录');
+assert.equal(vm.runInContext('game.treasureGuardSaves',world),undefined,'重试不会沿用工具箱保护记录');
 assert.equal(vm.runInContext('game.bestMultiKill',world),undefined,'重试不会沿用上局多杀');
 assert.equal(vm.runInContext('game.bannerHits',world),undefined,'重试不会沿用旗帜统计');
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'胜利时路障损坏不完成挑战');
 vm.runInContext("reset(7);game.barricade.hp=120;game.wave=4;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});draw()",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'失败时不完成挑战');
+for(const win of [true,false]){
+ vm.runInContext(`(()=>{
+  reset(7);game.wave=2;game.phase='wave';game.barricade.hp=5;game.barricade.treasureGuard=true;
+  const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=game.barricade.distance;
+  advanceDefenseEnemies(game,.05,60,reportEvent);
+  finishDefenseGame(game,${win});reportEvent({kind:'finished',win:${win}});
+ })()`,world);
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('工具箱保障 1 次 · 漏怪 0 人'),'胜败结算展示真实的工具箱保护');
+}
 // Early campaign results keep their existing navigation while showing the best multi-kill.
 for(const index of [0,1,2,3])for(const win of [true,false]){
  vm.runInContext(`(()=>{
