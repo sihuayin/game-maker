@@ -106,6 +106,7 @@ for(const speed of [1,2]){
   const before=vm.runInContext('JSON.stringify({wave:game.wave,route:game.routeGate.route,queue:game.queue,enemies:game.enemies,coins:game.coins,lives:game.lives,clock:game.clock})',world);
   if(mode==='paused')vm.runInContext("performHud('gate')",world);
   else vm.runInContext('gatePreview=true',world);
+  assert.equal(vm.runInContext(mode==='paused'?"kingdomActiveOverlay()?.type==='ford-decision'":"gatePreview&&defenseGateAvailable(game)",world),true,`${speed}× ${mode} 预览已打开`);
   vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',world);
   results[mode]={before,clock:vm.runInContext('game.clock',world),initialClock:JSON.parse(before).clock};
  }
