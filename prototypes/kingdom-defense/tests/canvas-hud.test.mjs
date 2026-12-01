@@ -334,6 +334,13 @@ const calls=[],labels=[],circles=[],textWidths=[];
 const ctx=new Proxy({drawImage:(img,...args)=>calls.push([img.id,args]),fillText:(value,x,y,maxWidth)=>{labels.push(value);textWidths.push({value,maxWidth});},arc:(x,y,r)=>circles.push({x,y,r})},
  {get:(target,key)=>key in target?target[key]:()=>{},set:(target,key,value)=>{target[key]=value;return true;}});
 const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>[id,{id,complete:true,naturalWidth:512,naturalHeight:512}]));
+{
+ labels.length=0;
+ const snapshot={route:'north',next:'south',movable:11,locked:{north:2,south:0},fixed:{north:0,south:4}};
+ const view={insets:{left:24,top:24,bottom:18},overlay:{type:'ford-decision',mode:'lesson',snapshot,frontDefeated:true}};
+ world.drawKingdomHud(ctx,480,270,view,images);
+ assert.ok(['已过线：北桥 2','可改道：南桥 11','固定侧袭：南桥 4','重甲已被击败，可自行选择'].every(label=>labels.includes(label)),'决策页绘制真实数据及重甲提示');
+}
 for(const id of Object.keys(images))assert.ok((await readFile(new URL(`../assets/${id}.png`,import.meta.url))).length>0,`${id} 素材可加载`);
 const state={lives:10,coins:150,wave:1,l:{waves:3},levelConfig:{name:'绿谷边境'},phase:'build'};
 const lootLayout=world.kingdomHudLayout(667,375,{state,loot:{ready:true},insets:{left:22,right:22}});
