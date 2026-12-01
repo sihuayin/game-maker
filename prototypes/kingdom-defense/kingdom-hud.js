@@ -82,7 +82,7 @@ function kingdomHudLayout(width,height,view){
  const titleWidth=landscape?Math.min(134,(controlsY===top?topRight-toolsWidth:right)-titleX-6):Math.min(140,Math.max(72,width-158));
  const title={x:titleX,y:landscape?top+4:top+52,w:titleWidth,h:36};
  const choosing=view.gate?.choosing;
- const choiceWidth=Math.min(288,span),choiceHeight=64;
+ const choiceWidth=Math.min(landscape&&span<480?260:288,span),choiceHeight=64;
  const confirmWidth=choosing?Math.ceil(choiceWidth*.53):landscape?116:108;
  const routeChoice=choosing?{x:right-choiceWidth,y:bottom-choiceHeight-48-6,w:choiceWidth,h:48}:null;
  const buttons=[

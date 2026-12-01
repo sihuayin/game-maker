@@ -127,6 +127,13 @@ for(const anchor of [{x:150,y:100},{x:390,y:130}]){
  assert.ok(!overlaps(layout.tray,layout.routeChoice),'建造菜单避开暂停说明');
 }
 {
+ const gate={training:true,choosing:true,preview:true,available:true,anchor:{x:240,y:135}};
+ const view={gate,navigation:true,insets:{left:24,bottom:18},state:{phase:'wave'},anchor:{x:154,y:110},items:['upgrade','details','remove'].map(id=>({id,glyph:id}))};
+ const layout=world.kingdomHudLayout(480,270,view);
+ assert.ok(layout.gateSummary&&!overlaps(layout.tray,layout.routeChoice),'短横屏建造管理与选路说明共存');
+ assert.ok(layout.options.every(option=>!overlaps(option,layout.routeChoice)),'管理按钮不被暂停说明遮挡');
+}
+{
  const gate={training:true,preview:true,available:true,anchor:{x:284,y:160}};
  const view={gate,state:{phase:'wave'},gateEnemies:[{x:364,y:130,w:196,h:66}]};
  const layout=world.kingdomHudLayout(568,320,view);
