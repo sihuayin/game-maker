@@ -5,6 +5,15 @@ const script=await readFile(new URL('../seventh-experiment.js',import.meta.url),
 const html=await readFile(new URL('../seventh-experiment.html',import.meta.url),'utf8');
 const fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
 assert.ok(html.indexOf('seventh-experiment.js')<html.indexOf('game.js'),'隔离脚本先加载');
+const loader=html.match(/<script>\s*(if \(window\.seventhExperimentReady === true\)[\s\S]*?)<\/script>/)?.[1];
+assert.ok(loader,'游戏启动受隔离状态控制');
+for(const ready of [false,true]){
+ const added=[],status={},button={};
+ const context=vm.createContext({window:{seventhExperimentReady:ready},document:{createElement:()=>({}),body:{appendChild:item=>added.push(item)},getElementById:()=>status,querySelector:()=>button}});
+ vm.runInContext(loader,context);
+ assert.equal(added.length,ready?1:0,'隔离失败不能加载游戏');
+ if(!ready){assert.equal(button.disabled,true);assert.match(status.textContent,/隔离未能启动/);}
+}
 for(const [mode,expected] of [['base',fixture.levels[6].hpMultiplier],['candidate',1.5]]){
  const realStorage=new Map([['kingdom-defense-progress-v1','original']]);
  const world=vm.createContext({URLSearchParams,location:{search:`?mode=${mode}`},window:{localStorage:{getItem:key=>realStorage.get(key),setItem:(key,value)=>realStorage.set(key,value)},fetch:async()=>({ok:true,json:async()=>structuredClone(fixture)})}});

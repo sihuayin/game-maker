@@ -19,3 +19,5 @@ const fetch=async (...args)=>{
   return config;
  }};
 };
+
+window.seventhExperimentReady=true;
