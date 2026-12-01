@@ -66,6 +66,15 @@ for(const x of [100,422,790]){
  }
 }
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+for(const [width,height,insets] of [[480,270,{left:24,right:24,bottom:18}],[568,320,{left:20,right:20,bottom:18}]])for(const loot of [null,{ready:true}]){
+ const view={state:{phase:'build',wave:1,done:false,l:{waves:4},levelConfig:{name:'标记协同'}},hint:'补给+50 · 可补塔',navigation:true,insets,loot};
+ const layout=world.kingdomHudLayout(width,height,view);
+ assert.ok(layout.hint,'第七关补塔提示在小屏安全区内可见');
+ assert.ok(layout.hint.w>=120,'补塔提示有足够宽度展示补给和操作建议');
+ assert.ok(layout.hint.x>=insets.left&&layout.hint.x+layout.hint.w<=width-insets.right&&layout.hint.y+layout.hint.h<=height-insets.bottom,'提示不越过安全区');
+ assert.ok(layout.buttons.every(button=>!overlaps(layout.hint,button)),'提示不遮挡按钮');
+ if(layout.map)assert.ok(!overlaps(layout.hint,layout.map),'提示不遮挡战术地图');
+}
 for(const [width,height,insets] of [[480,270,{left:24,bottom:18}],[568,320,{left:20,right:20,bottom:18}]]){
  for(const mode of ['battle','lesson','waiting','build']){
   const layout=world.kingdomHudLayout(width,height,{insets,overlay:{type:'ford-decision',mode},state:{phase:mode==='build'?'build':'wave'}});
