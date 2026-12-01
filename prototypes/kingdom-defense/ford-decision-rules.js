@@ -31,7 +31,3 @@ function validFordDecision(ticket,state){
  const current=fordDecisionSnapshot(state);
  return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot);
 }
-function confirmFordDecision(ticket,state){
- if(!validFordDecision(ticket,state))return false;
- return switchDefenseRouteGate(state,true);
-}

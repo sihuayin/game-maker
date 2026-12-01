@@ -45,15 +45,15 @@ function enemyBeforeDefenseFork(enemy, gate) {
   return enemy.gateControlled && !enemy.remove && enemy.d < gate.forkDistance;
 }
 
-function defenseGateAvailable(state, allowPaused = false) {
+function defenseGateAvailable(state) {
   const gate = state.routeGate;
-  return !!gate && state.phase === 'wave' && !state.done && (allowPaused || !state.paused) && !gate.used &&
+  return !!gate && state.phase === 'wave' && !state.done && !state.paused && !gate.used &&
     (state.queue.some(spawn => spawn.route === undefined) ||
      state.enemies.some(enemy => enemyBeforeDefenseFork(enemy, gate)));
 }
 
-function switchDefenseRouteGate(state, allowPaused = false) {
-  if (!defenseGateAvailable(state, allowPaused)) return false;
+function switchDefenseRouteGate(state) {
+  if (!defenseGateAvailable(state)) return false;
   const gate = state.routeGate;
   gate.route = gate.routes.find(route => route !== gate.route);
   gate.used = true;
