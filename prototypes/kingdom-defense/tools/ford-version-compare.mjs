@@ -16,7 +16,8 @@ const sourceFiles=[...scripts.map(file=>'prototypes/homestead/'+file),...ui.map(
 const sourceSha256=Object.fromEntries(await Promise.all(sourceFiles.map(async file=>[file,createHash('sha256').update(await readFile(new URL(file,root))).digest('hex')])));
 async function createWorld(version){
  const ctx=new Proxy({createPattern:()=>({})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
- const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:()=>{},setPointerCapture:()=>{}};
+ const events={};
+ const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:(name,handler)=>{events[name]=handler;},setPointerCapture:()=>{}};
  const storage=new Map([['kingdom-defense-support-guide-v1','done']]);
  const world=vm.createContext({console,document:{getElementById:()=>canvas,addEventListener:()=>{},hidden:false},window:{devicePixelRatio:1,matchMedia:()=>({matches:false}),addEventListener:()=>{}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},Image:class{set src(v){queueMicrotask(()=>this.onload?.());}},fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
  for(const file of scripts)vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
@@ -24,13 +25,19 @@ async function createWorld(version){
  const source=version==='historic'?execFileSync('git',['show',`${oldRevision}:${gamePath}`],{cwd:root,encoding:'utf8'}):await readFile(new URL('../game.js',import.meta.url),'utf8');
  vm.runInContext(source,world);world.fixture=JSON.parse(config);
  vm.runInContext("content=fixture;Math.random=()=>.5;reset('ford-trial','south');performHud('start');performHud('gate');performHud("+(version==='historic'?"'gate-confirm'":"'ford-decision-confirm'")+");for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
- return world;
+ return {world,events};
 }
 const worlds={historic:await createWorld('historic'),current:await createWorld('current')};
-const baseline=structuredClone(vm.runInContext('game',worlds.current));
+const baseline=structuredClone(vm.runInContext('game',worlds.current.world));
+function tapControl(world,events,id,overlay=false){
+ const rect=vm.runInContext(`layout().${overlay?'overlayButtons':'buttons'}.find(button=>button.id===${JSON.stringify(id)})`,world);
+ assert.ok(rect,`${id} 触控区域存在`);
+ const event={pointerId:1,isPrimary:true,clientX:rect.x+rect.w/2,clientY:rect.y+rect.h/2,timeStamp:100};
+ events.pointerdown(event);events.pointerup({...event,timeStamp:101});
+}
 const rows=[];
 for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for(const version of ['historic','current']){
- const w=worlds[version];w.baseline=structuredClone(baseline);
+ const {world:w,events}=worlds[version];w.baseline=structuredClone(baseline);
  let kills=0,battleSeconds=0;const handler=w.reportEvent;
  w.reportEvent=e=>{if(e.kind==='step-start')battleSeconds+=e.dt;if((e.kind==='hit'||e.kind==='soldier-hit')&&e.hit?.kind==='enemy-defeated')kills++;handler(e);};
  vm.runInContext(`game=baseline;game.speed=${speed};overlay=null;performHud('start')`,w);
@@ -40,7 +47,7 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for
   assert.equal(vm.runInContext('kingdomGateView().timing',w),timing,`${version} ${timing} 窗口`);
  }
  const openedAt=timing==='none'?null:battleSeconds;
- if(timing!=='none')vm.runInContext("performHud('gate')",w);
+ if(timing!=='none')tapControl(w,events,'gate');
  if(timing!=='none'){
  assert.equal(vm.runInContext(version==='historic'?'gatePreview':"kingdomActiveOverlay()?.type==='ford-decision'",w),true);
  }
@@ -50,7 +57,7 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for
  try{if(timing!=='none')vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',w);}finally{w.reportEvent=viewingHandler;}
  assert.ok(Math.abs(viewingSimulationSeconds-(timing==='none'||version==='current'?0:.25))<1e-8);
  const atConfirmation=JSON.parse(vm.runInContext('JSON.stringify(kingdomGateView())',w));
- if(timing!=='none')vm.runInContext(version==='historic'?"performHud('gate-confirm')":"performHud('ford-decision-confirm')",w);
+ if(timing!=='none')tapControl(w,events,version==='historic'?'gate-confirm':'ford-decision-confirm',version==='current');
  const result=JSON.parse(vm.runInContext('JSON.stringify({route:game.routeGate.route,used:game.routeGate.used,result:gateResult})',w));
  assert.equal(result.used,timing!=='none');if(timing!=='none')assert.equal(result.result.count,atConfirmation.movable);
  try{vm.runInContext(`for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);}finally{w.reportEvent=handler;}
@@ -59,4 +66,4 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for
 }
 for(const speed of [1,2])for(const timing of ['early','ready','late','none']){const [old,current]=rows.filter(r=>r.speed===speed&&r.timing===timing);assert.equal(old.before,current.before);assert.equal(old.openedAt,current.openedAt);assert.deepEqual(old.opening,current.opening);}
 for(const timing of ['early','ready','late','none'])for(const version of ['historic','current']){const [one,two]=rows.filter(r=>r.timing===timing&&r.version===version);assert.deepEqual({...one,speed:0},{...two,speed:0},`${version} ${timing} 两种速度的模拟条件一致`);}
-console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256,configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎和配置；程序调用 HUD，非真实触控、真人或真机；查看墙钟模拟 0.5 秒。',rows},null,2));
+console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256,configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎、HUD 和配置；程序模拟画布指针，非真人或真机；查看墙钟模拟 0.5 秒。',rows},null,2));
