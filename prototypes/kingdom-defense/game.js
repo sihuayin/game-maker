@@ -389,7 +389,7 @@ function reportEvent(event){
    fordDecision=openFordDecision(game);last=0;
    viewDirty=true;
   }else if(teaching==='closed'){
-   game.fordTimingLesson='missed';hint='主力已过线，本波无法改道';viewDirty=true;
+   game.fordTimingLesson='missed';hint='本波没有可改主力';viewDirty=true;
   }
   return;
  }

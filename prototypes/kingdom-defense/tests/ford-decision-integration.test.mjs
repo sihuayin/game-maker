@@ -82,3 +82,8 @@ assert.equal(vm.runInContext('kingdomActiveOverlay().type',world),'ford-decision
 vm.runInContext("performHud('ford-decision-confirm')",world);
 assert.equal(vm.runInContext('game.routeGate.used',world),true);
 assert.equal(vm.runInContext('kingdomActiveOverlay().type',world),'pause','后台返回确认后仍暂停');
+
+vm.runInContext("reset('ford-trial','south','base',null,true);game.phase='wave';game.wave=2;game.routeGate.route='north';game.routeGate.used=false;game.fordTimingLesson='approach';game.queue=[];game.enemies=[{a:{sprite:'brute'},gateControlled:true,route:'north',d:0,hp:0,remove:true}];fordCrossings={seen:new WeakSet(),counts:{},frontCount:1};reportEvent({kind:'step-end'})",world);
+assert.equal(vm.runInContext('game.fordTimingLesson',world),'missed','无可改主力时解除教学等待');
+assert.equal(vm.runInContext('hint',world),'本波没有可改主力','被击败的敌人不能被误称过线');
+assert.equal(vm.runInContext('fordDecision',world),null,'无可改主力时不弹出决策页');
