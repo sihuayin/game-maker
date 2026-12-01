@@ -92,3 +92,4 @@ vm.runInContext("reset('ford-trial','south','base',null,true);game.phase='wave';
 assert.equal(vm.runInContext('game.phase',world),'build','空波正常结算');
 assert.equal(vm.runInContext('game.fordTimingLesson',world),'missed','结算时结束教学等待');
 assert.equal(saved.get('kingdom-defense-ford-preparation-v1'),undefined,'错过窗口不记录教学完成');
+assert.match(vm.runInContext('hint',world),/没有可改主力/,'结算保留窗口结束提示');

@@ -547,7 +547,8 @@ function reportEvent(event){
  }
  else if(event.kind==='wave-ended'){
   viewDirty=true;
-  if(game.trialBridge&&game.wave===2&&['approach','observing'].includes(game.fordTimingLesson))game.fordTimingLesson='missed';
+  const missedFordLesson=game.trialBridge&&game.wave===2&&['approach','observing'].includes(game.fordTimingLesson);
+  if(missedFordLesson)game.fordTimingLesson='missed';
   game.supportSelecting=false;
   delete game.laneBreachReturnView;
   game.laneRepairResults=kingdomLaneRepairComparisons();
@@ -557,6 +558,7 @@ function reportEvent(event){
   const {base,bonus}=lastWaveReward;
   const summary=kingdomWaveLeaks();
   hint=bonus?`补给+${base} · 零漏+${bonus}`:summary?`${summary} · +${base}金币`:`守城补给 +${base}金币`;
+  if(missedFordLesson)hint='本波没有可改主力';
   if(game.supportLastEnd?.wave===game.wave)hint+=game.supportLastEnd.reason==='defeated'?' · 援军阵亡':' · 援军撤离';
   const scout=nextKingdomWaveScout();
   if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
