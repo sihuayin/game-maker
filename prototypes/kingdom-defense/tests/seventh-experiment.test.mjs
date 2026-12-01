@@ -29,11 +29,12 @@ for(const [mode,expected] of [['base',1],['candidate',1.5]]){
 console.log('第七关对照入口隔离与候选配置通过');
 // Exercise the real startup sequence using the isolated config and storage.
 for(const mode of ['base','candidate']){
- const drawn=[],handlers={},ctx=new Proxy({createPattern:()=>({}),fillText:value=>drawn.push(value)},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
+ const drawn=[],handlers={},documentHandlers={},ctx=new Proxy({createPattern:()=>({}),fillText:value=>drawn.push(value)},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
  const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:(name,fn)=>{handlers[name]=fn;},setPointerCapture:()=>{}};
  const realStorage=new Map([['kingdom-defense-progress-v1','original']]);
  const win={devicePixelRatio:1,location:{search:`?mode=${mode}`},matchMedia:()=>({matches:false}),addEventListener:()=>{},localStorage:{getItem:k=>realStorage.get(k),setItem:(k,v)=>realStorage.set(k,v)},fetch:async()=>({ok:true,json:async()=>structuredClone(fixture)})};
- const world=vm.createContext({URLSearchParams,location:win.location,window:win,document:{getElementById:()=>canvas,addEventListener:()=>{},hidden:false},console,Image:class{set src(v){queueMicrotask(()=>this.onload?.());}},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
+ const document={getElementById:()=>canvas,addEventListener:(name,handler)=>{documentHandlers[name]=handler;},hidden:false};
+ const world=vm.createContext({URLSearchParams,location:win.location,window:win,document,console,Image:class{set src(v){queueMicrotask(()=>this.onload?.());}},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
  vm.runInContext(script,world);
  for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
  for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
@@ -80,6 +81,11 @@ for(const mode of ['base','candidate']){
  tap(closeEmpty.x+closeEmpty.w/2,closeEmpty.y+closeEmpty.h/2);
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes(expectedHint),'取消选择空地后恢复波间提示');
+ document.hidden=true;documentHandlers.visibilitychange();document.hidden=false;documentHandlers.visibilitychange();
+ assert.equal(vm.runInContext('game.paused',world),true,'后台返回仍暂停');
+ button('resume',true);
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes(expectedHint),'后台恢复后仍可看到波间建议');
  tap(empty.x,empty.y);button('build:archer');
  assert.equal(vm.runInContext('game.seventhReinforceHint',world),undefined,'成功补塔后不再恢复旧建议');
  vm.runInContext("performHud('start')",world);

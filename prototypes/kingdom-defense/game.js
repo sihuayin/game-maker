@@ -3139,7 +3139,7 @@ function performHud(id){
   return;
  }
  if(id==='resume'||id==='pause'){
-  if(!game.done){game.paused=id==='pause'&&!game.paused;if(game.paused)game.supportSelecting=false;last=0;if(!game.paused&&hint==='已暂停，点击继续')hint='点击空地建塔 · 拖动战场';}
+  if(!game.done){game.paused=id==='pause'&&!game.paused;if(game.paused)game.supportSelecting=false;last=0;if(!game.paused&&hint==='已暂停，点击继续')hint=game.phase==='build'?(game.seventhReinforceHint??'点击空地建塔 · 拖动战场'):'点击空地建塔 · 拖动战场';}
   return;
  }
  if(id==='wave-mode'&&game.paused&&!overlay){toggleKingdomAutoStart();return;}
