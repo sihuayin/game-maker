@@ -642,7 +642,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    [`已过线：${fordBridgeCounts(s.locked)}`,`可改道：${s.movable?`${FORD_BRIDGES[s.next]} ${s.movable}`:'无'}`,`固定侧袭：${fordBridgeCounts(s.fixed)}`];
   const first=y+(compact?43:58),step=compact?14:Math.min(21,Math.max(14,(h-136)/3));
   rows.forEach((line,index)=>text(ctx,line,x+14,first+index*step,13,KINGDOM_UI.cream,'left',w-28));
-  const note=detail.mode==='waiting'?'重甲尚未过线 · 返回观察':detail.mode==='build'?'开战后才能确认':detail.frontDefeated?'重甲已败 · 可改含待出场':'可改人数包含待出场主力';
+  const note=detail.mode==='waiting'?'重甲未过线 · 可改含待出场':detail.mode==='build'?'开战后才能确认':detail.frontDefeated?'重甲已败 · 可改含待出场':'可改人数包含待出场主力';
   text(ctx,note,x+14,y+h-61,compact?10:11,KINGDOM_UI.gold,'left',w-28);
   const labels={'ford-decision-back':detail.mode==='build'?'返回布防':'返回观察','ford-decision-keep':'保留原路','ford-decision-confirm':'确认改道'};
   for(const button of layout.overlayButtons){drawKingdomBattlePanel(ctx,button.x,button.y,button.w,button.h,false,button.primary,view.pressed===button.id);text(ctx,labels[button.id],button.x+button.w/2,button.y+button.h/2,14,KINGDOM_UI.cream,'center',button.w-8);}

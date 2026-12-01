@@ -349,6 +349,9 @@ const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>
  const first=textPositions.find(item=>item.value==='已过线：北桥 2');
  assert.ok(first.y-bridge.y>=12,'双桥示意不遮挡首行数据');
  assert.ok(note.y-fixed.y>=12&&note.y+6<=compactLayout.overlayButtons[0].y,'大顶部安全区内数据、说明及按钮分开');
+ labels.length=0;
+ world.drawKingdomHud(ctx,480,270,{...view,overlay:{...view.overlay,mode:'waiting'}},images);
+ assert.ok(labels.includes('重甲未过线 · 可改含待出场'),'等待重甲时仍解释待出场');
 }
 for(const id of Object.keys(images))assert.ok((await readFile(new URL(`../assets/${id}.png`,import.meta.url))).length>0,`${id} 素材可加载`);
 const state={lives:10,coins:150,wave:1,l:{waves:3},levelConfig:{name:'绿谷边境'},phase:'build'};
