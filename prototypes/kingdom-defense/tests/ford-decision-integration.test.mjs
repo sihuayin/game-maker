@@ -96,3 +96,21 @@ assert.match(vm.runInContext('hint',world),/没有可改主力/,'结算保留窗
 vm.runInContext("if(overlay?.type==='treasure')performHud('treasure:0');if(overlay?.type==='scout')performHud('scout-back')",world);
 drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes('本波无可改主力'),'补防按钮存在时仍能看到窗口结束提示');
+
+// Compare the same deterministic battle state over equal frame time. The legacy
+// flag exercises the existing slow-preview frame path, not a human playtest.
+for(const speed of [1,2]){
+ const results={};
+ for(const mode of ['paused','legacy']){
+  vm.runInContext(`reset('ford-trial','south');Math.random=()=>.5;performHud('start');game.speed=${speed};last=100;frame(150)`,world);
+  const before=vm.runInContext('JSON.stringify({wave:game.wave,route:game.routeGate.route,queue:game.queue,enemies:game.enemies,coins:game.coins,lives:game.lives,clock:game.clock})',world);
+  if(mode==='paused')vm.runInContext("performHud('gate')",world);
+  else vm.runInContext('gatePreview=true',world);
+  vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',world);
+  results[mode]={before,clock:vm.runInContext('game.clock',world),initialClock:JSON.parse(before).clock};
+ }
+ assert.equal(results.paused.before,results.legacy.before,`${speed}× 对照从相同状态开始`);
+ assert.equal(results.paused.clock,results.paused.initialClock,`${speed}× 决策页冻结模拟`);
+ assert.ok(Math.abs((results.legacy.initialClock-results.legacy.clock)-.25)<1e-8,`${speed}× 旧预览按 0.5 倍速推进`);
+}
+console.log('双渡口相同状态下的暂停与旧预览计时对照通过');
