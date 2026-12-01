@@ -1140,11 +1140,21 @@ for(const timing of ['early','late','none']){
  console.log(`试守第二波 ${timing} · 剩余 ${vm.runInContext('game.lives',world)} 命`);
 }
 
-// Same opening and deterministic random stream for all second-wave choices.
+// Recreate presentation state, but use an independent copy of one battle state for every choice.
 const timingComparison=[];
+let secondWaveBaseline,baselineBeforeComparisons;
 for(const speed of [1,2])for(const timing of ['early','ready','late','none']){
  vm.runInContext("reset('ford-trial','south');Math.random=()=>.5",world);
  button('start');confirmTrialGate();finishCurrentWave();buildTrialBridge('north');
+ if(!secondWaveBaseline){
+  secondWaveBaseline=structuredClone(vm.runInContext('game',world));
+  baselineBeforeComparisons=structuredClone(secondWaveBaseline);
+ }
+ world.copiedFordState=structuredClone(secondWaveBaseline);
+ vm.runInContext('game=copiedFordState',world);
+ assert.notEqual(world.copiedFordState,secondWaveBaseline,'每组使用独立的波前战斗状态');
+ assert.notEqual(world.copiedFordState.loot,secondWaveBaseline.loot,'掉落状态不会在各组间共享');
+ assert.notEqual(world.copiedFordState.barracks[0].soldiers,secondWaveBaseline.barracks[0].soldiers,'士兵状态不会在各组间共享');
  const opening=vm.runInContext("JSON.stringify({wave:game.wave,phase:game.phase,coins:game.coins,lives:game.lives,loot:game.loot,treasure:game.treasure,countdown:game.countdown,routeGate:game.routeGate,towers:game.towers,barracks:game.barracks.map(({slot,type,level,rally,soldiers})=>({slot,type,level,rally,soldiers})),queue:game.queue,enemies:game.enemies,shots:game.shots,nextWave:game.levelConfig.waves[game.wave]})",world);
  if(speed===2)button('speed');
  button('start');
@@ -1182,6 +1192,7 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none']){
   timingComparison.push({speed,timing,opening,snapshot,components,redirected,decisionTime,kills,lives:vm.runInContext('game.lives',world),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',world))});
  }finally{world.reportEvent=original;}
 }
+assert.deepEqual(secondWaveBaseline,baselineBeforeComparisons,'各组战斗不会修改用于复制的波前状态');
 for(const timing of ['early','ready','late','none']){
  const [one,two]=timingComparison.filter(result=>result.timing===timing);
  assert.equal(one.opening,two.opening,'两种速度使用相同波前布防与资源');
