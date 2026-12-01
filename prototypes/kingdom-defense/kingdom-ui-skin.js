@@ -90,6 +90,14 @@ function drawKingdomGlyph(ctx,id,x,y,size,color=KINGDOM_UI.cream,angle=0){
   }
  }
  else if(id==='rally'){path();ctx.moveTo(-6,10);ctx.lineTo(-6,-10);ctx.lineTo(8,-7);ctx.lineTo(3,-1);ctx.lineTo(-6,-2);ctx.closePath();fill();}
+ else if(id==='siege-chief'){
+  path();ctx.moveTo(-10,-8);ctx.lineTo(10,-8);ctx.lineTo(10,3);ctx.lineTo(0,10);ctx.lineTo(-10,3);ctx.closePath();fill();
+  ctx.strokeStyle='#302318';path();ctx.moveTo(-6,-3);ctx.lineTo(6,-3);ctx.moveTo(-4,1);ctx.lineTo(4,1);ctx.stroke();
+ }
+ else if(id==='royal-chief'){
+  path();ctx.moveTo(-10,-7);ctx.lineTo(-5,-3);ctx.lineTo(0,-10);ctx.lineTo(5,-3);ctx.lineTo(10,-7);ctx.lineTo(8,7);ctx.lineTo(-8,7);ctx.closePath();fill();
+  ctx.strokeStyle='#302318';path();ctx.moveTo(-6,3);ctx.lineTo(6,3);ctx.stroke();
+ }
  else if(id==='lock'){
   path();ctx.moveTo(-5,-2);ctx.lineTo(-5,-5);ctx.quadraticCurveTo(-5,-10,0,-10);
   ctx.quadraticCurveTo(5,-10,5,-5);ctx.lineTo(5,-2);ctx.lineWidth=5;ctx.stroke();

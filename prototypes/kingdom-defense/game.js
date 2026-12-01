@@ -1556,6 +1556,8 @@ function drawKingdomCombatants(soldierSize,elapsed=0,focus,gate,bounds,markZones
  for(const {x,y,size,unit} of enemies){
   const nearby=bars.filter(bar=>Math.abs(bar.x-x)<bar.width/2+size*.65&&bar.y<y);
   const top=Math.min(y-size*.85,...nearby.map(bar=>bar.y-5/camera.scale));
+  const bossEmblem=unit.a.combatId==='siege_boss'?'siege-chief':unit.a.combatId==='final_boss'?'royal-chief':null;
+  if(bossEmblem)drawKingdomGlyph(ctx,bossEmblem,x+size*.48,y-size*.6,20/camera.scale,bossEmblem==='siege-chief'?'#e8aa67':'#d5b6f0');
   if(unit.a.barricadeDamage)drawKingdomText(ctx,'工',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffbb76');
   if(unit.a.boss)drawKingdomText(ctx,`${unit.a.name}${unit.bossEnraged?(unit.a.bossSpeedMultiplier?' · 加速':' · 重伤'):''}`,x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ff9080');
   if(unit.a.bannerProtection)drawKingdomText(ctx,'旗',x,top-4/camera.scale,Math.max(13,12/camera.scale),'#ffe08a');
