@@ -66,6 +66,16 @@ for(const x of [100,422,790]){
  }
 }
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+for(const [width,height,insets] of [[480,270,{left:24,bottom:18}],[568,320,{left:20,right:20,bottom:18}]]){
+ for(const mode of ['battle','lesson','waiting','build']){
+  const layout=world.kingdomHudLayout(width,height,{insets,overlay:{type:'ford-decision',mode},state:{phase:mode==='build'?'build':'wave'}});
+  const buttons=layout.overlayButtons;
+  assert.ok(layout.dialog&&buttons.length>=1,'分流决策页有可操作按钮');
+  assert.ok(buttons.every(button=>button.w>=44&&button.h>=44&&button.x>=insets.left&&button.x+button.w<=width-(insets.right??0)&&button.y+button.h<=height-insets.bottom),'决策按钮符合触控与安全区');
+  assert.ok(buttons.every((button,i)=>buttons.slice(i+1).every(other=>!overlaps(button,other))),'决策按钮互不重叠');
+  assert.equal(buttons.some(button=>button.id==='ford-decision-confirm'),mode==='battle'||mode==='lesson','波间与等待重甲不可确认');
+ }
+}
 assert.equal(Array.from(world.fordGateSummary({locked:{north:2,south:1},fixed:{north:0,south:4},movable:0,next:'south'})).join('|'),
  '已过线：北桥 2 / 南桥 1|可改道：无|固定侧袭：南桥 4','零可改与两桥队伍均按实际状态表达');
 for(const [width,height] of [[320,568],[480,270],[844,390]]){

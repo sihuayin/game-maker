@@ -223,7 +223,14 @@ function kingdomHudLayout(width,height,view){
   }
  }
  let overlayButtons=[],scoutPanel=null,levelPanel=null,dialog=null,resultLoot=null;
- if(view.overlay?.type==='levels'){
+ if(view.overlay?.type==='ford-decision'){
+  const w=Math.min(420,span),h=Math.min(230,bottom-top),x=centerX-w/2,y=centerY-h/2;
+  dialog={x,y,w,h};
+  const mode=view.overlay.mode,ids=mode==='build'?['ford-decision-back']:mode==='waiting'?['ford-decision-back']:
+   mode==='lesson'?['ford-decision-back','ford-decision-keep','ford-decision-confirm']:['ford-decision-back','ford-decision-confirm'];
+  const gap=8,buttonWidth=(w-24-gap*(ids.length-1))/ids.length;
+  overlayButtons=ids.map((id,index)=>({id,x:x+12+index*(buttonWidth+gap),y:y+h-52,w:buttonWidth,h:44,primary:id==='ford-decision-confirm'}));
+ }else if(view.overlay?.type==='levels'){
   const columns=landscape||width>=560?2:1;
   const pageSize=5,pageCount=Math.ceil(view.overlay.levels.length/pageSize),page=Math.max(0,Math.min(view.overlay.page??0,pageCount-1));
   const first=page*pageSize,visibleLevels=view.overlay.levels.slice(first,first+pageSize),showTrial=!!view.trial&&page===0;
@@ -621,6 +628,22 @@ function drawKingdomScout(ctx,images,layout,scout,pressed){
 
 function drawKingdomHud(ctx,width,height,view,images){
  const layout=view.layout??kingdomHudLayout(width,height,view),state=view.state;
+ if(view.overlay?.type==='ford-decision'){
+  const {x,y,w,h}=layout.dialog,detail=view.overlay,s=detail.snapshot;
+  ctx.save();ctx.fillStyle='#1b2a20';ctx.fillRect(0,0,width,height);
+  drawKingdomBattlePanel(ctx,x,y,w,h);
+  const text=drawKingdomText,cx=x+w/2;
+  text(ctx,detail.mode==='build'?'下一波预计 · 尚未改道':'战斗暂停 · 分流决策',cx,y+18,16,KINGDOM_UI.gold,'center',w-20);
+  text(ctx,`入口 → 北桥 / 南桥 → 城堡`,cx,y+43,13,KINGDOM_UI.cream,'center',w-20);
+  const routes=counts=>['north','south'].filter(id=>counts[id]).map(id=>`${FORD_BRIDGES[id]} ${counts[id]}`).join(' / ')||'无';
+  const rows=detail.mode==='build'?[`预计主力：${FORD_BRIDGES[s.route]} ${s.movable}`,`预计固定侧袭：${routes(s.fixed)}`,`可引向：${FORD_BRIDGES[s.next]}`]:
+   [`已过线：${routes(s.locked)}`,`可改道：${s.movable?`${FORD_BRIDGES[s.next]} ${s.movable}`:'无'}`,`固定侧袭：${routes(s.fixed)}`];
+  rows.forEach((line,index)=>text(ctx,line,x+14,y+67+index*21,13,KINGDOM_UI.cream,'left',w-28));
+  text(ctx,detail.mode==='waiting'?'重甲尚未过线 · 返回观察':detail.mode==='build'?'开战后才能确认':'可改人数包含待出场主力',x+14,y+h-69,11,KINGDOM_UI.gold,'left',w-28);
+  const labels={'ford-decision-back':detail.mode==='build'?'返回布防':'返回观察','ford-decision-keep':'保留原路','ford-decision-confirm':'确认改道'};
+  for(const button of layout.overlayButtons){drawKingdomBattlePanel(ctx,button.x,button.y,button.w,button.h,false,button.primary,view.pressed===button.id);text(ctx,labels[button.id],button.x+button.w/2,button.y+button.h/2,14,KINGDOM_UI.cream,'center',button.w-8);}
+  ctx.restore();return layout;
+ }
  if(view.overlay?.type==='welcome'){
   ctx.save();
   ctx.fillStyle='#101b15c9';ctx.fillRect(0,0,width,height);
