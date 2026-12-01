@@ -15,6 +15,7 @@ const plans=[{name:'一级箭塔',builds:content.levels[5].slots.map((_,slot)=>[
 function play(plan,factor){
  const level=structuredClone(content.levels[5]);
  level.waves[1].spawns.forEach(spawn=>{spawn.at*=factor;});
+ assert.deepEqual(level.waves[1].spawns.map(({at,...spawn})=>spawn),content.levels[5].waves[1].spawns.map(({at,...spawn})=>spawn),'候选保留敌人顺序及非时间字段');
  const game=engine.createDefenseState(5,{...level,cells:[],obstacles:[],waves:level.waves.length},level);
  const rules={tileSize:60,towers:content.towers,enemies:content.enemies},waves=[],builds=[];
  let next=0;
@@ -32,9 +33,9 @@ function play(plan,factor){
    engine.advanceDefenseGame(game,.05,rules,emit);peak=Math.max(peak,game.enemies.length);
   }
   assert.notEqual(game.phase,'wave');
-  waves.push({wave:wave+1,seconds:Number(seconds.toFixed(2)),kills,leaks,peak,lives:game.lives,coins:game.coins});
+  waves.push({wave:wave+1,seconds:Number(seconds.toFixed(2)),kills,leaks,sampledPeak:peak,lives:game.lives,coins:game.coins});
  }
  return {plan:plan.name,factor,builds,waves,won:game.done&&game.lives>0};
 }
 const rows=plans.flatMap(plan=>[1,1.5,2].map(factor=>play(plan,factor)));
-console.log(JSON.stringify({sourceSha256:hashes,secondWaveSpawns:content.levels[5].waves[1].spawns,rows,limitations:'仅改变第二波出场时间；无随机掉落、宝物或支援；引擎模拟不代表界面体验、真人或微信真机。'},null,2));
+console.log(JSON.stringify({sourceSha256:hashes,secondWaveSpawns:content.levels[5].waves[1].spawns,rows,limitations:'仅改变第二波出场时间；在场人数峰值每 0.05 秒采样，可能低于瞬时峰值；无随机掉落、宝物或支援；引擎模拟不代表界面体验、真人或微信真机。'},null,2));
