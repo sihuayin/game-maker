@@ -27,7 +27,7 @@ const world=vm.createContext({document,window,localStorage,console,fetch:()=>new
  cancelAnimationFrame(id){frameQueue.delete(id);}
 });
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
-for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
 world.fixture.levels=world.fixture.levels.slice(0,5);
 await vm.runInContext('content=fixture;openKingdomLevel(0)',world);
@@ -900,6 +900,7 @@ for(const bridge of ['south','north']){
  assert.deepEqual(ready.signals,['gate'],'完整分流窗口高亮预览入口');
  assert.ok(ready.labels.has('后队可改')&&ready.labels.has('点按预览'),'由实战位置开启时机提示');
  assert.equal(vm.runInContext('kingdomGateView().movable',world),11,'时机窗口包含已出场和待出场的全部轻兵');
+ assert.equal(vm.runInContext('JSON.stringify((({movable,locked,fixed})=>({movable,locked,fixed}))(kingdomGateView()))',world),vm.runInContext('JSON.stringify((({movable,locked,fixed})=>({movable,locked,fixed}))(fordDecisionSnapshot(game)))',world),'试守视图和决策快照使用一致的人数');
  vm.runInContext(`(()=>{
   const enemy=game.enemies.find(enemy=>enemy.gateControlled);
   const before=kingdomGateView(), old=enemy.hp;

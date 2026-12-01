@@ -27,7 +27,7 @@ const saved=new Map();
 const localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
 const world=vm.createContext({localStorage,document:{getElementById:()=>canvas,addEventListener:()=>{}},window:{addEventListener:()=>{},devicePixelRatio:1},fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>{},console});
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
-for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=config;
 vm.runInContext("content=fixture;reset(0);images={'castle-damage-0':{id:'castle-damage-0'}};drawBattlefield()",world);
 // Visual flight starts at the muzzle and converges to the target's body without

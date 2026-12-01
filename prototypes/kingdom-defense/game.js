@@ -1637,8 +1637,8 @@ function kingdomGateView(){
  const wave=game.levelConfig.waves[preparing?game.wave:game.wave-1];
  const route=preparing?wave.gateRoute:gate.route;
  const next=gate.routes.find(id=>id!==route);
- const fixed={north:0,south:0};
- const locked={north:0,south:0};
+ let fixed={north:0,south:0};
+ let locked={north:0,south:0};
  const pending=preparing?wave.spawns:game.queue;
  const campaignTiming=!game.trialBridge&&wave.timing;
  const front=!preparing&&campaignTiming?.front;
@@ -1658,6 +1658,10 @@ function kingdomGateView(){
    if(enemy.a.sprite===front)frontCanMove=true;
   }
   else locked[enemy.route]++;
+ }
+ if(game.trialBridge){
+  const snapshot=fordDecisionSnapshot(game);
+  if(snapshot){({fixed,locked,movable}=snapshot);}
  }
  const main=preparing?wave.spawns.filter(spawn=>!spawn.route):[];
  const timing=campaignTiming&&available
