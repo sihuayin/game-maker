@@ -1750,6 +1750,28 @@ assert.ok(drawn.includes('45 → 55')&&vm.runInContext("hudView().buildingInfo.m
 button('upgrade');drawn.length=0;vm.runInContext('draw()',world);
 assert.ok(drawn.includes('轻兵 2→1 炮'),'王城火炮二级升三级可一炮清满血轻兵');
 
+// Formal campaign uses the legacy slow preview at either selected battle speed.
+for(const speed of [1,2]){
+ vm.runInContext('reset(3);game.wave=2',world);
+ if(speed===2)button('speed');
+ button('start');button('gate');
+ assert.ok(vm.runInContext('gatePreview&&!fordDecision',world),'正式战役触控打开旧预览');
+ let simulated=0;
+ const original=world.reportEvent;
+ world.reportEvent=event=>{if(event.kind==='step-start')simulated+=event.dt;original(event);};
+ try{vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',world);}
+ finally{world.reportEvent=original;}
+ assert.ok(Math.abs(simulated-.25)<1e-8,`${speed}× 下旧预览以 0.5× 推进`);
+ button('gate');
+ assert.ok(vm.runInContext('!gatePreview&&!game.routeGate.used',world),'取消不消耗改道机会');
+ button('gate');
+ const expected=vm.runInContext('kingdomGateView().movable',world);
+ button('gate-confirm');
+ assert.equal(vm.runInContext('gateResult.count',world),expected,'画布确认使用当前真实人数');
+ assert.ok(vm.runInContext("game.routeGate.used&&game.routeGate.route==='south'&&!gatePreview",world),'确认后主力改走目标桥');
+ assert.equal(vm.runInContext('game.speed',world),speed,'结束预览保留原战斗速度');
+}
+
 vm.runInContext('reset(3);game.wave=2',world);
 button('start');button('gate');
 while(vm.runInContext("kingdomGateView().timing!=='late'&&defenseGateAvailable(game)",world))runTrialSteps(1);
