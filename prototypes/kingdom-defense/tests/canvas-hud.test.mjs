@@ -66,6 +66,8 @@ for(const x of [100,422,790]){
  }
 }
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+assert.equal(Array.from(world.fordGateSummary({locked:{north:2,south:1},fixed:{north:0,south:4},movable:0,next:'south'})).join('|'),
+ '已过线：北桥 2 / 南桥 1|可改道：无|固定侧袭：南桥 4','零可改与两桥队伍均按实际状态表达');
 for(const [width,height] of [[320,568],[480,270],[844,390]]){
  const levels=Array.from({length:15},(_,index)=>({name:`关卡${index+1}`,locked:index>6}));
  for(let page=0;page<3;page++){
@@ -97,6 +99,17 @@ const closedTray=world.kingdomHudLayout(844,390,towerView).tray;
 const expandedTray=world.kingdomHudLayout(844,390,{...towerView,buildingInfo:{detailLines:['伤害','射程']}}).tray;
 assert.ok(closedTray.side&&closedTray.side===expandedTray.side,'留得下详情时保持面板在原侧');
 const deviceSizes=[[480,270,24,0,18],[540,300,24,0,18],[568,320,0,0,0],[667,375,0,0,0],[812,375,44,44,21],[844,390,47,47,21],[740,360,34,0,18],[740,320,42,0,25,22],[923,412,24,0,18],[1133,744,0,0,20],[1194,834,0,0,20],[1440,900,0,0,0]];
+for(const [width,height,left,right,bottom,top=0] of deviceSizes){
+ for(const choosing of [false,true]){
+  const gate={training:true,choosing,preview:true,available:true,anchor:{x:width/2,y:height/2}};
+  const layout=world.kingdomHudLayout(width,height,{gate,navigation:true,insets:{left,right,bottom,top},state:{phase:'wave'}});
+  const panel=layout.gateSummary;
+  assert.ok(panel,`${width}×${height} 显示分流清单`);
+  assert.ok(panel.x>=left&&panel.x+panel.w<=width-right&&panel.y>=top&&panel.y+panel.h<=height-bottom,'清单位于安全区');
+  assert.ok([...layout.buttons,layout.map,layout.routeChoice,layout.gateMarker].filter(Boolean).every(rect=>!overlaps(panel,rect)),'清单避开触控和教学提示');
+  assert.ok(layout.chrome.includes(panel),'战场提示避开清单');
+ }
+}
 for(const [width,height,left,right,bottom] of [[320,568,0,0,0],...deviceSizes]){
  const gate={choosing:true,preview:true,available:true};
  const layout=world.kingdomHudLayout(width,height,{gate,navigation:true,insets:{left,right,bottom},state:{phase:'wave'}});

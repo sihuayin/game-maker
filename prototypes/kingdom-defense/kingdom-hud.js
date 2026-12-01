@@ -8,6 +8,14 @@ function kingdomLandscape(width,height){return width>=440&&width>=height;}
 function isFordChallenge(version){return version==='flank'||version==='armor';}
 function isFordPreparation(state){return state?.phase==='build'&&state.wave===0&&isFordChallenge(state.trialVersion);}
 
+function fordGateSummary(gate){
+ const destinations=counts=>Object.entries(FORD_BRIDGES).filter(([route])=>counts[route]>0)
+  .map(([route,name])=>`${name} ${counts[route]}`).join(' / ')||'无';
+ return [`已过线：${destinations(gate.locked)}`,
+  `可改道：${gate.movable?`${FORD_BRIDGES[gate.next]} ${gate.movable}（含待出场）`:'无'}`,
+  `固定侧袭：${destinations(gate.fixed)}`];
+}
+
 function kingdomMapVisible(width,height,view){
  return !!view.navigation&&(width<height?width>=280&&height>=540:width>=500&&height>=300&&!view.fit);
 }
@@ -389,9 +397,20 @@ function kingdomHudLayout(width,height,view){
   }
   if(spearHint)chrome.push(spearHint);
  }
+ let gateSummary=null;
+ if(!view.overlay&&view.gate?.training&&view.gate.preview){
+  const w=Math.min(196,span),h=66;
+  const capsuleRect=capsule?{x:capsule.left,y:capsule.top,w:capsule.right-capsule.left,h:capsule.bottom-capsule.top}:null;
+  const occupied=[...buttons,...options,status,title.w>=66?title:null,map,tray,closeSelection,gateMarker,hint,routeChoice,supportNotice,spearHint,capsuleRect].filter(Boolean);
+  for(let y=bottom-h;y>=top&&!gateSummary;y-=6)for(let x=right-w;x>=left;x-=6){
+   const candidate={x,y,w,h};
+   if(occupied.every(rect=>!kingdomRectOverlap(candidate,rect))){gateSummary=candidate;break;}
+  }
+  if(gateSummary)chrome.push(gateSummary);
+ }
  const spearTrayHint=!view.overlay&&!hint&&!spearHint&&!!tray&&view.hint==='点穿刺图标装备黄金枪'&&options.some(item=>item.id==='equip-spear');
  const supportNoticeFallback=!view.overlay&&!supportNotice&&view.state?.phase==='build'&&!view.state.done&&supportEnd&&supportEnd.wave===view.state.wave&&(repairRoutes.length||view.repairChoices);
- return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,supportNotice,supportNoticeFallback,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice};
+ return {top:0,bottom:height,buttons,options,overlayButtons,map,scoutPanel,levelPanel,dialog,tray,closeSelection,status,title,chrome,hint,supportNotice,supportNoticeFallback,spearHint,spearTrayHint,gateMarker,loot,resultLoot,routeChoice,gateSummary};
 }
 
 function fordOffersFlank({nextTrialVersion,nextRaidRoute}){
@@ -834,6 +853,11 @@ function drawKingdomHud(ctx,width,height,view,images){
   drawKingdomGlyph(ctx,'pause',cx-45,y+14,17,KINGDOM_UI.gold);
   text(ctx,'暂停选路',cx+11,y+14,21,KINGDOM_UI.cream);
   text(ctx,'选路后可继续建塔',cx,y+34,16,KINGDOM_UI.cream,'center',w-20);
+ }
+ if(layout.gateSummary){
+  const {x,y,w,h}=layout.gateSummary;
+  drawKingdomBattlePanel(ctx,x,y,w,h);
+  fordGateSummary(view.gate).forEach((line,index)=>text(ctx,line,x+9,y+13+index*20,12,KINGDOM_UI.cream,'left',w-18));
  }
  if(layout.hint){
   const {x,y,w,h}=layout.hint,info=view.buildingInfo;

@@ -903,12 +903,14 @@ for(const bridge of ['south','north']){
  button('gate');
  const confirm=drawTrialGateFeedback();
  assert.deepEqual(confirm.signals,['gate-confirm'],'打开预览后仅高亮确认按钮');
+ assert.ok(confirm.labels.has('已过线：北桥 2')&&confirm.labels.has('可改道：南桥 11（含待出场）')&&confirm.labels.has('固定侧袭：无'),'清单使用实战数据分别说明三组');
  assert.ok(confirm.labels.has('确认改走南桥'),'确认前可见目标桥');
  assert.match(confirm.labels.get('11 敌').font,/20px/,'确认按钮用大字显示可改道人数');
  assert.ok(drawn.includes('过线锁定')&&drawn.includes('北桥 · 锁定 2')&&!drawn.includes('南桥 · 改道 11'),'桥牌讲已锁定队伍，确认按钮讲能改道的人数');
  assert.ok(!drawn.includes('改道人数含待出场主力'),'实战预览收起额外说明');
  button('gate');
  assert.deepEqual(drawTrialGateFeedback().signals,['gate'],'取消预览后高亮回到闸门');
+ assert.ok(!drawn.includes('固定侧袭：无'),'取消后收起清单');
  button('gate');
  confirmTrialGate(true);
  const result=drawTrialGateFeedback();
@@ -933,6 +935,7 @@ for(const bridge of ['south','north']){
  if(bridge==='south'){
   button('gate');drawn.length=0;vm.runInContext('draw()',world);
   assert.ok(drawn.includes('17 敌')&&drawn.includes('南桥 · 固定侧袭 4')&&!drawn.includes('南桥 · 改道 17'),'确认按钮和固定侧袭桥牌各显示对应的一组人');
+  assert.ok(drawn.includes('已过线：无')&&drawn.includes('可改道：南桥 17（含待出场）')&&drawn.includes('固定侧袭：南桥 4'),'末波清单区分未出场主力和固定侧袭');
   confirmTrialGate(true);
  }
  assert.equal(vm.runInContext('game.routeGate.route',world),bridge,'北桥打法留主力原路，南桥打法主动改道');
@@ -1126,6 +1129,7 @@ for(const timing of ['early','late','none']){
   assert.equal(remaining+locked,vm.runInContext('game.queue.length+game.enemies.length',world),'两牌人数和仍在波次中的主力一致');
   const late=drawTrialGateFeedback();
   assert.deepEqual(late.signals,[],'有轻兵过线后撤下时机高亮');
+  assert.ok(late.labels.has(`已过线：北桥 ${locked}`)&&late.labels.has(`可改道：南桥 ${remaining}（含待出场）`),'清单随敌人过线实时更新');
   assert.ok(late.labels.has('后队已有敌过线'),'提示部分轻兵已锁定路线');
   assert.ok(drawn.includes(`北桥 · 锁定 ${locked}`)&&!drawn.includes(`南桥 · 改道 ${remaining}`)&&late.labels.has(`${remaining} 敌`),'战场路牌与确认按钮同步更新各自的计数');
   confirmTrialGate(true);
