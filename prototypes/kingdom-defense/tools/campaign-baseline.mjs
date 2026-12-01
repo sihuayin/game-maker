@@ -25,7 +25,7 @@ const levels=content.levels.map((level,index)=>({
  waves:level.waves.map((wave,waveIndex)=>{
   const schedule=engine.createWaveSchedule(wave,level);
   const enemies={};for(const unit of schedule.queue)enemies[unit.id]=(enemies[unit.id]??0)+1;
-  return {number:waveIndex+1,enemies,total:schedule.queue.length,reward:schedule.reward??null,spawnSchedule:schedule.queue,
+  return {number:waveIndex+1,enemies,total:schedule.queue.length,reward:schedule.reward??null,initialDelay:schedule.initialDelay??0,spawnSchedule:schedule.queue,
    route:wave.gateRoute??null,treasureAfterWave:level.treasureWave===waveIndex+1,
    decisionOpportunities:{beforeWave:['建造、升级、拆除和调整集结点（取决于资源与已有建筑）',...(level.barricade?['检查路障并按状态修复']:[])],
     duringWave:[...(level.routeGate?['可用窗口内选择闸门路线']:[]),...(level.support?['可用时选择援军位置']:[]),'掉落出现时选择是否使用']}};
