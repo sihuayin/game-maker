@@ -37,7 +37,7 @@ function kingdomBuildTray(w,h,anchor,area,obstacles,roads,repairRoads,preferredS
   candidates.push({x:area.x,y:top,w,h},{x:area.x+area.w-w,y:top,w,h});
  }
  for(const obstacle of obstacles){
-  candidates.push({x:obstacle.x+obstacle.w+6,y,w,h},{x,y:obstacle.y-h-6,w,h});
+  candidates.push({x:obstacle.x+obstacle.w+6,y,w,h},{x:obstacle.x-w-6,y,w,h},{x,y:obstacle.y-h-6,w,h});
  }
  let best=null,bestCost=Infinity,bestRoads=Infinity;
  let preferred=null,preferredCost=Infinity,preferredRoads=Infinity;
@@ -163,7 +163,7 @@ function kingdomHudLayout(width,height,view){
   const ceiling=landscape?controlsY+tap+3:top+100,floor=bottom-actionTap-3;
   const managing=items[0].glyph!==undefined;
   const idealWidth=managing?Math.max(48,tap):compact?64:76;
-  const obstacles=[map,gateMarker,...buttons].filter(Boolean);
+  const obstacles=[map,gateMarker,...buttons,...(view.gate?.training&&view.gate.preview?[routeChoice]:[])].filter(Boolean);
   const availableHeight=floor-ceiling;
   const plainHeader=view.buildingInfo?.details&&availableHeight>=116?60:44;
   const traySpan=compactRepairLoot&&span>=items.length*50+62?span-50:span;

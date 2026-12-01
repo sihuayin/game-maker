@@ -118,6 +118,15 @@ for(const anchor of [{x:150,y:100},{x:390,y:130}]){
  assert.ok(!overlaps(layout.gateSummary,layout.tray),'清单避开建造菜单');
 }
 {
+ const gate={training:true,choosing:true,preview:true,available:true,anchor:{x:284,y:160}};
+ const view={gate,navigation:true,insets:{left:20,right:20,bottom:18},state:{phase:'wave'},anchor:{x:160,y:210},items:Array.from({length:6},(_,i)=>({id:`build:${i}`}))};
+ const layout=world.kingdomHudLayout(568,320,view);
+ assert.ok(layout.gateSummary,'带安全区选点时清单仍可见');
+ for(const rect of [...layout.buttons,...layout.options,layout.tray,layout.map,layout.routeChoice].filter(Boolean))
+  assert.ok(!overlaps(layout.gateSummary,rect),'清单避开建造菜单和选路控件');
+ assert.ok(!overlaps(layout.tray,layout.routeChoice),'建造菜单避开暂停说明');
+}
+{
  const gate={training:true,preview:true,available:true,anchor:{x:284,y:160}};
  const view={gate,state:{phase:'wave'},gateEnemies:[{x:364,y:130,w:196,h:66}]};
  const layout=world.kingdomHudLayout(568,320,view);
