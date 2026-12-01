@@ -406,6 +406,11 @@ function reportEvent(event){
   shot.visualDistance=aim?Math.hypot(aim.x-shot.x,aim.y-shot.y):0;
   sound(`shoot-${event.tower.type}`);
  }
+ else if(event.kind==='marked'&&battleFeedback&&!game.markerHintShown){
+  const enemy=event.marked,path=enemy.route===undefined?game.l.path:game.l.paths?.[enemy.route];
+  const point=path&&positionAlongPath(path,enemy.d);
+  if(point){addKingdomBattleMark(point,'已标记 · 配合攻击',KINGDOM_UI.gold,1.4,{compact:'标记协同'});game.markerHintShown=true;}
+ }
  else if(event.kind==='direct-hit'&&event.hit){
   const {shot,impact,target}=event;
   const effect=shot.visualEffect;

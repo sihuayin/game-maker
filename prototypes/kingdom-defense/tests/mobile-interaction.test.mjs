@@ -2079,6 +2079,20 @@ for(const [index,title,phrase] of [[5,'旗手初现','保护附近同伴'],[6,'�
  }
 }
 await vm.runInContext('openKingdomLevel(5)',world);vm.runInContext("overlay={type:'welcome',resumeCampaign:true}",world);tutorialButton('welcome-campaign');assert.equal(vm.runInContext('overlay.type',world),'lesson','恢复战役后仍展示新机制');tutorialButton('lesson-close');
+vm.runInContext(`(()=>{
+ reset(6);battleFeedback=true;game.phase='wave';game.queue=[];
+ if(!buildTower(game,0,'marker',content.towers).ok)throw Error('标记塔建造失败');
+ const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=200;
+ for(let i=0;i<50&&!game.markerHintShown;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent);
+ if(!enemy.markTime)throw Error('真实标记未生效');
+})()`,world);
+assert.equal(vm.runInContext("effects.filter(effect=>effect.text==='已标记 · 配合攻击').length",world),1,'真实标记产生一次协同提示');
+vm.runInContext("reportEvent({kind:'marked',marked:game.enemies[0]})",world);
+assert.equal(vm.runInContext("effects.filter(effect=>effect.text==='已标记 · 配合攻击').length",world),1,'重复标记不反复刷屏');
+vm.runInContext("(()=>{reset(6);battleFeedback=false;const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=200;reportEvent({kind:'marked',marked:enemy})})()",world);
+assert.equal(vm.runInContext('game.markerHintShown',world),undefined,'关闭高光时不显示或消耗首次提示');
+vm.runInContext("battleFeedback=true;reportEvent({kind:'marked',marked:game.enemies[0]})",world);
+assert.ok(vm.runInContext('game.markerHintShown',world),'重新开启高光后仍可显示提示');
 for(const [index,wave,label,absent] of [[5,1,'旗手护同伴','工兵破障'],[8,0,'工兵破障','旗手护同伴']]){
  vm.runInContext(`reset(${index});game.wave=${wave};game.phase='build'`,world);button('scout');drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.some(value=>String(value).includes(label))&&!drawn.some(value=>String(value).includes(absent)),'敌情仅为本波实际出现的特殊敌人标出作用');
