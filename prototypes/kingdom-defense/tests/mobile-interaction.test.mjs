@@ -1140,6 +1140,54 @@ for(const timing of ['early','late','none']){
  console.log(`试守第二波 ${timing} · 剩余 ${vm.runInContext('game.lives',world)} 命`);
 }
 
+// Same opening and deterministic random stream for all second-wave choices.
+const timingComparison=[];
+for(const speed of [1,2])for(const timing of ['early','ready','late','none']){
+ vm.runInContext("reset('ford-trial','south');Math.random=()=>.5",world);
+ button('start');confirmTrialGate();finishCurrentWave();buildTrialBridge('north');
+ const opening=vm.runInContext("JSON.stringify({coins:game.coins,lives:game.lives,towers:game.towers.map(({slot,type,level})=>({slot,type,level})),barracks:game.barracks.map(({slot,type,level,rally})=>({slot,type,level,rally})),route:game.routeGate.route})",world);
+ if(speed===2)button('speed');
+ button('start');
+ let battleTime=0,kills=0;
+ const original=world.reportEvent;
+ world.reportEvent=event=>{if(event.kind==='step-start')battleTime+=event.dt;if((event.kind==='hit'||event.kind==='soldier-hit')&&event.hit?.kind==='enemy-defeated')kills++;original(event);};
+ const step=()=>vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,world);
+ try{
+  if(timing==='ready'||timing==='late'){
+   for(let i=0;i<500&&vm.runInContext("kingdomGateView().timing!=='ready'",world);i++)step();
+   assert.equal(vm.runInContext('kingdomGateView().timing',world),'ready');
+  }
+  if(timing==='late'){
+   for(let i=0;i<500&&vm.runInContext("kingdomGateView().timing!=='late'",world);i++)step();
+   assert.equal(vm.runInContext('kingdomGateView().timing',world),'late');
+  }
+  let snapshot=null,redirected=0;
+  if(timing!=='none'){
+   button('gate');
+   snapshot=JSON.parse(vm.runInContext('JSON.stringify(fordDecision.snapshot)',world));
+   tutorialButton('ford-decision-confirm');
+   redirected=vm.runInContext('gateResult.count',world);
+   assert.equal(redirected,snapshot.movable,'确认数量来自真实决策状态');
+   assert.equal(vm.runInContext('game.routeGate.route',world),snapshot.next);
+   assert.ok(vm.runInContext('game.enemies.filter(enemy=>enemy.gateControlled&&enemyBeforeDefenseFork(enemy,game.routeGate)).every(enemy=>enemy.route===game.routeGate.route)',world),'岔口前主力实际改走目标桥');
+  }
+  const decisionTime=battleTime;
+  for(let i=0;i<20000&&vm.runInContext("game.phase==='wave'&&!game.done",world);i++)step();
+  assert.notEqual(vm.runInContext('game.phase',world),'wave','第二波完成结算');
+  timingComparison.push({speed,timing,opening,snapshot,redirected,decisionTime,kills,lives:vm.runInContext('game.lives',world),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',world))});
+ }finally{world.reportEvent=original;}
+}
+for(const timing of ['early','ready','late','none']){
+ const [one,two]=timingComparison.filter(result=>result.timing===timing);
+ assert.equal(one.opening,two.opening,'两种速度使用相同波前布防与资源');
+ assert.deepEqual({...one,speed:0},{...two,speed:0},`${timing} 使用相同模拟状态时战果一致`);
+}
+assert.equal(new Set(timingComparison.map(result=>result.opening)).size,1,'四种时机共用相同波前条件');
+assert.equal(timingComparison[0].snapshot.locked.north,0,'提前时前队尚未过线');
+assert.equal(timingComparison[1].snapshot.locked.north,2,'准时选择时两名重甲已过线');
+assert.ok(timingComparison[2].snapshot.locked.north>2&&timingComparison[2].snapshot.movable>0,'晚拨时轻兵已有过线且仍有可改主力');
+console.log('双渡口第二波触控对照 '+JSON.stringify(timingComparison));
+
 // In an undefended run, allow the first group to pass the fork to check split reports.
 vm.runInContext("reset('ford-trial','south');game.towers=[];game.barracks=[]",world);
 button('start');runTrialSteps(162);
