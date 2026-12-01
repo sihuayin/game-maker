@@ -30,6 +30,6 @@ function play(plan,omission,hpMultiplier){
  }
  return {plan:plan.name,omission,hpMultiplier,builds,waves,won:state.done&&state.lives>0};
 }
-const multipliers=[...new Set([level.hpMultiplier??1,1.3,1.5])];
+const multipliers=[...new Set([1,level.hpMultiplier??1,1.3,1.5])];
 const rows=multipliers.flatMap(multiplier=>plans.flatMap(plan=>[false,true].map(omission=>play(plan,omission,multiplier))));
 console.log(JSON.stringify({sourceSha256,baselineHpMultiplier:level.hpMultiplier??1,rows,limitations:'生命倍率仅为模拟候选，正式配置不变；固定建造顺序；失误模拟为首波仅建第一座塔、之后按正常收入补塔；不使用宝物、掉落、支援或升级；引擎模拟不是界面、真人或微信真机验收。'},null,2));
