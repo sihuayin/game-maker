@@ -57,6 +57,13 @@ for(let i=0;i<70;i++)engine.advanceDefenseGame(gateGame,.05,gateRules);
 assert.ok(gateGame.enemies.filter(unit=>unit.a.sprite==='goblin').every(unit=>unit.route==='south'),'后续主力也走新路线');
 assert.equal(gateGame.enemies.find(unit=>unit.a.sprite==='brute').route,'north','尚未出发的侧袭单位按预告路线进入');
 assert.equal(engine.switchDefenseRouteGate(gateGame),false,'当波只允许一次改道');
+const interruptGame=engine.createDefenseState(3,{path:fords.path,paths:fords.paths,slots:fords.slots,cells:[],obstacles:[],waves:1},gateScenario);
+assert.equal(engine.beginDefenseWave(interruptGame),true);
+let steps=0,stop=false;
+engine.advanceDefenseGame(interruptGame,.05,{...gateRules,speed:2,shouldStop:()=>stop},event=>{
+ if(event.kind==='step-end'){steps++;stop=true;}
+});
+assert.equal(steps,1,'教学选择触发后立即停止同帧剩余子步');
 
 const rewards={...sample,cleanWaveBonus:6};
 const supplyGame=engine.createDefenseState(0,{path:sample.path,slots:sample.slots,cells:[],obstacles:[],waves:3},rewards);

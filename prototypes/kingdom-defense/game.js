@@ -1669,10 +1669,11 @@ function kingdomGateView(){
   if(snapshot){({fixed,locked,movable}=snapshot);}
  }
  const main=preparing?wave.spawns.filter(spawn=>!spawn.route):[];
- const timing=campaignTiming&&available
+ let timing=campaignTiming&&available
   ?fordCrossings?.counts[campaignTiming.rear]?'late':frontCanMove?'wait':'ready'
   :fordTimingStatus(wave,available);
  const introSecondWave=!!game.trialIntro&&game.wave===2&&!preparing;
+ if(introSecondWave&&game.fordTimingLesson==='choose'&&game.fordFrontDefeated)timing='ready';
  const choosing=introSecondWave&&game.fordTimingLesson==='choose';
  const keptOriginal=introSecondWave&&game.fordTimingLesson==='keep';
  const timingLesson=fordPreparationLesson()||introSecondWave&&game.fordTimingLesson==='approach';
@@ -3394,7 +3395,7 @@ function frame(t){
    }
    if(!notices.size)delete game.laneBreachNotices;
   }
-  if(live)advanceDefenseGame(game,elapsed,{tileSize:60,towers:content.towers,enemies:content.enemies,speed},reportEvent);
+  if(live)advanceDefenseGame(game,elapsed,{tileSize:60,towers:content.towers,enemies:content.enemies,speed,shouldStop:()=>game.fordTimingLesson==='choose'},reportEvent);
   else{
    game.deaths=game.deaths.filter(death=>(death.time+=dt)<.7);
    effects=effects.filter(effect=>(effect.life-=dt)>0);

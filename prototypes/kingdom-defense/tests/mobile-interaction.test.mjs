@@ -674,20 +674,21 @@ console.log(`首玩试守确认后 ${firstGroupHit.toFixed(2)} 秒群伤、${fir
 const openingTrial=vm.runInContext("kingdomLevelConfig(FORD_TRIAL,'south')",world);
 {
  const outcome=vm.runInContext(`(()=>{
-  const old=game,oldCrossings=fordCrossings,oldHint=hint;
+  const old=game,oldCrossings=fordCrossings,oldHint=hint,oldSelected=selected,oldDetails=detailedBuilding,oldRally=settingRally,oldPreview=buildPreview,oldDirty=viewDirty;
   try{
-   reset('ford-trial','south','base',null,true);
+   game={...old,routeGate:{...old.routeGate},loot:{...old.loot}};
    game.phase='wave';game.wave=2;game.fordTimingLesson='approach';
    game.routeGate.used=false;game.routeGate.route='north';
    game.queue=[{id:'goblin'}];
    game.enemies=[{a:{sprite:'brute'},gateControlled:true,route:'north',d:0,hp:0,remove:true}];
    fordCrossings={seen:new WeakSet(),counts:{},frontCount:1};
    reportEvent({kind:'step-end'});
-   return {lesson:game.fordTimingLesson,defeated:game.fordFrontDefeated};
-  }finally{game=old;fordCrossings=oldCrossings;hint=oldHint;}
+   return {lesson:game.fordTimingLesson,defeated:game.fordFrontDefeated,canConfirm:!kingdomGateView().waitingForHeavy};
+  }finally{game=old;fordCrossings=oldCrossings;hint=oldHint;selected=oldSelected;detailedBuilding=oldDetails;settingRally=oldRally;buildPreview=oldPreview;viewDirty=oldDirty;}
  })()`,world);
  assert.equal(outcome.lesson,'choose','重甲在过线前被击败时教学仍进入选择');
  assert.equal(outcome.defeated,true,'被击败提示依据真实过线记录');
+ assert.equal(outcome.canConfirm,true,'重甲被击败后不应禁止改道');
 }
 for(const {slot,type} of world.fixture.fordTrial.openings.north){mapTap(...openingTrial.slots[slot]);button(`build:${type}`);}
 button('gate');

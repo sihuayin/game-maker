@@ -128,7 +128,7 @@ function advanceDefenseGame(state, elapsed, rules, emit = () => {}) {
   if (advanceWaveCountdown(state, countdownElapsed) && beginDefenseWave(state)) emit({ kind: 'wave-started' });
   if (state.done || state.paused) return;
   let remaining = Math.min(elapsed, 0.05) * (rules.speed ?? state.speed);
-  while (remaining > 1e-9 && !state.done) {
+  while (remaining > 1e-9 && !state.done && !rules.shouldStop?.()) {
     const dt = Math.min(1 / 60, remaining);
     if (stepDefenseGame(state, dt, rules, emit)) break;
     remaining -= dt;
