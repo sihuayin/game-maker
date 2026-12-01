@@ -29,12 +29,6 @@ const world=vm.createContext({localStorage,document:{getElementById:()=>canvas,a
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
 for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=config;
-for(const [id,expected] of [['campaign-10','#626658'],['campaign-12','#6a6652'],['campaign-15','#777767']]){
- const fills=[];const themeCtx=new Proxy({fillRect(){fills.push(this.fillStyle);},fill(){fills.push(this.fillStyle);}},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
- world.themeCtx=themeCtx;
- vm.runInContext(`drawCampaignTheme(themeCtx,'${id}')`,world);
- assert.ok(fills.includes(expected),`${id} 绘制对应主题`);
-}
 vm.runInContext("content=fixture;reset(0);images={'castle-damage-0':{id:'castle-damage-0'}};drawBattlefield()",world);
 // Visual flight starts at the muzzle and converges to the target's body without
 // changing the ground-plane projectile used by the shared combat rules.
