@@ -24,7 +24,11 @@ function fordDecisionSnapshot(state){
 }
 function openFordDecision(state){
  const snapshot=fordDecisionSnapshot(state);
- return snapshot?{state,snapshot,queue:[...(state.queue??[])],enemies:[...(state.enemies??[])],active:true}:null;
+ return snapshot?{state,snapshot,queue:[...(state.queue??[])],enemies:[...(state.enemies??[])],signature:fordDecisionSignature(state),active:true}:null;
+}
+function fordDecisionSignature(state){
+ return JSON.stringify({queue:(state.queue??[]).map(({id,route})=>[id,route]),
+  enemies:(state.enemies??[]).map(enemy=>[enemy.d,enemy.route,enemy.gateControlled,enemy.remove,enemy.removed,enemy.hp,enemy.a?.sprite])});
 }
 function closeFordDecision(ticket){
  if(ticket)ticket.active=false;
@@ -34,5 +38,5 @@ function validFordDecision(ticket,state){
  if(ticket.queue.length!==state.queue.length||ticket.enemies.length!==state.enemies.length||
   ticket.queue.some((spawn,index)=>spawn!==state.queue[index])||ticket.enemies.some((enemy,index)=>enemy!==state.enemies[index]))return false;
  const current=fordDecisionSnapshot(state);
- return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot);
+ return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot)&&fordDecisionSignature(state)===ticket.signature;
 }
