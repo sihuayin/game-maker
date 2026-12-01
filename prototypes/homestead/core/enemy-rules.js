@@ -42,7 +42,7 @@ function createDefenseRouteGate(level) {
 }
 
 function enemyBeforeDefenseFork(enemy, gate) {
-  return enemy.gateControlled && !enemy.remove && enemy.d < gate.forkDistance;
+  return enemy.gateControlled && !enemy.remove && !enemy.removed && (enemy.hp === undefined || enemy.hp > 0) && enemy.d < gate.forkDistance;
 }
 
 function defenseGateAvailable(state) {

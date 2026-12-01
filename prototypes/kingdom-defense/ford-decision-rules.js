@@ -17,7 +17,7 @@ function fordDecisionSnapshot(state){
  if(!preparing)for(const enemy of state.enemies){
   if(enemy.remove||enemy.removed||enemy.hp!==undefined&&enemy.hp<=0)continue;
   if(!enemy.gateControlled){if(Object.hasOwn(fixed,enemy.route))fixed[enemy.route]++;}
-  else if(enemy.d<gate.forkDistance)movable++;
+  else if(enemyBeforeDefenseFork(enemy,gate))movable++;
   else if(Object.hasOwn(locked,enemy.route))locked[enemy.route]++;
  }
  return {preparing,route,next,movable,locked,fixed,wave:state.wave,used:!!gate.used};
