@@ -1142,10 +1142,15 @@ for(const timing of ['early','late','none']){
 
 // Recreate presentation state, but use an independent copy of one battle state for every choice.
 const timingComparison=[];
-let secondWaveBaseline,baselineBeforeComparisons;
+let secondWaveBaseline,baselineBeforeComparisons,presentationBaseline,waveStartBaseline;
 for(const speed of [1,2])for(const timing of ['early','ready','late','none']){
  vm.runInContext("reset('ford-trial','south');Math.random=()=>.5",world);
  button('start');confirmTrialGate();finishCurrentWave();buildTrialBridge('north');
+ const presentation=vm.runInContext(`JSON.stringify({camera,selected,settingRally,buildPreview,detailedBuilding,
+  hint,overlay,scoutedRoute,gatePreview,gateAnimation,gatePulse,gateResult,fordDecision,repairSlots,waveLeaks,
+  effects,lootAnimations,lastWaveReward,pointer})`,world);
+ if(presentationBaseline===undefined)presentationBaseline=presentation;
+ else assert.equal(presentation,presentationBaseline,'重建的波前画布和操作状态一致');
  if(!secondWaveBaseline){
   secondWaveBaseline=structuredClone(vm.runInContext('game',world));
   baselineBeforeComparisons=structuredClone(secondWaveBaseline);
@@ -1158,6 +1163,11 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none']){
  const opening=vm.runInContext("JSON.stringify({wave:game.wave,phase:game.phase,coins:game.coins,lives:game.lives,loot:game.loot,treasure:game.treasure,countdown:game.countdown,routeGate:game.routeGate,towers:game.towers,barracks:game.barracks.map(({slot,type,level,rally,soldiers})=>({slot,type,level,rally,soldiers})),queue:game.queue,enemies:game.enemies,shots:game.shots,nextWave:game.levelConfig.waves[game.wave]})",world);
  if(speed===2)button('speed');
  button('start');
+ const waveStart=vm.runInContext(`JSON.stringify({waveLeaks,gatePreview,gateAnimation,gatePulse,gateResult,fordDecision,
+  crossing:fordCrossings&&{counts:fordCrossings.counts,frontCount:fordCrossings.frontCount},
+  lesson:game.fordTimingLesson,queue:game.queue,routeGate:game.routeGate})`,world);
+ if(waveStartBaseline===undefined)waveStartBaseline=waveStart;
+ else assert.equal(waveStart,waveStartBaseline,'开波后分流计数、队列和教学状态一致');
  let battleTime=0,kills=0;
  const original=world.reportEvent;
  world.reportEvent=event=>{if(event.kind==='step-start')battleTime+=event.dt;if((event.kind==='hit'||event.kind==='soldier-hit')&&event.hit?.kind==='enemy-defeated')kills++;original(event);};
