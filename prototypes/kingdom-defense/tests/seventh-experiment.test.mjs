@@ -86,6 +86,11 @@ for(const mode of ['base','candidate']){
  button('resume',true);
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes(expectedHint),'后台恢复后仍可看到波间建议');
+ vm.runInContext("while(game.towers.length+game.barracks.length<game.l.slots.length-1){const slot=game.l.slots.findIndex((_,i)=>!game.towers.some(t=>t.slot===i)&&!game.barracks.some(b=>b.slot===i));buildTower(game,slot,'archer',{archer:{...content.towers.archer,cost:0}})};game.loot.held='ballista';game.loot.placing=true;deployKingdomReinforcement(game.l.slots.findIndex((_,i)=>!game.towers.some(t=>t.slot===i)&&!game.barracks.some(b=>b.slot===i)))",world);
+ assert.equal(vm.runInContext('game.seventhReinforceHint',world),undefined,'援军占用最后空地后清除补塔建议');
+ document.hidden=true;documentHandlers.visibilitychange();document.hidden=false;documentHandlers.visibilitychange();button('resume',true);
+ assert.ok(!vm.runInContext("hint.includes('可补塔')",world),'后台恢复不显示过期的补塔建议');
+ vm.runInContext("removeTower(game,game.loot.reinforcement);game.loot.reinforcement=null;game.towers=game.towers.filter(t=>t.slot===0);game.seventhReinforceHint=hint="+JSON.stringify(expectedHint),world);
  tap(empty.x,empty.y);button('build:archer');
  assert.equal(vm.runInContext('game.seventhReinforceHint',world),undefined,'成功补塔后不再恢复旧建议');
  vm.runInContext("performHud('start')",world);

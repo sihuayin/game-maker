@@ -730,6 +730,7 @@ function deployKingdomReinforcement(slot){
  if(!ok){hint='请选择空地基';return;}
  tower.reinforcementTime=KINGDOM_REINFORCEMENT_SECONDS;
  Object.assign(game.loot,{held:null,placing:false,reinforcement:tower});
+ if(!kingdomHasFreeSlot())delete game.seventhReinforceHint;
  refreshKingdomLaneRepair();
  hint='援军弩车已部署';sound('build');
 }
