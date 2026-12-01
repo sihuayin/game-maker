@@ -2328,6 +2328,18 @@ vm.runInContext('selectKingdomSite(0)',world);drawn.length=0;vm.runInContext('dr
 assert.ok(drawn.includes('点穿刺图标装备黄金枪'),'选中新塔后仍显示装备操作提示');
 assert.equal(vm.runInContext("KINGDOM_TREASURES.find(item=>item.id==='banner').description",world),'标记后 · 穿刺+25%','旗帜明确依赖既有标记及增伤');
 assert.equal(vm.runInContext("KINGDOM_TREASURES.find(item=>item.id==='kit').description",world),'修障减10金 · 免破1次','工具箱列出两项效果');
+vm.runInContext("reset(7);game.wave=2;game.phase='build';game.coins=100;reportEvent({kind:'wave-ended',reward:50});overlay.options=[KINGDOM_TREASURES.find(item=>item.id==='kit')]",world);
+tutorialButton('treasure:0');
+assert.equal(vm.runInContext('game.barricade.repairCost',world),30,'工具箱降低实际修复价格');
+button('barricade-repair');tutorialButton('confirm-cancel');
+assert.equal(vm.runInContext('game.treasureRepairSavings',world),undefined,'取消修复不计节省');
+button('barricade-repair');tutorialButton('confirm-accept');
+assert.equal(vm.runInContext('game.treasureRepairSavings',world),10,'成功修复按原价和实付差额计节省');
+vm.runInContext('game.barricade.hp=20;game.coins=0',world);button('barricade-repair');
+assert.equal(vm.runInContext('game.treasureRepairSavings',world),10,'金币不足不计节省');
+vm.runInContext('game.wave=4;finishDefenseGame(game,false);reportEvent({kind:"finished",win:false})',world);
+assert.ok(vm.runInContext("overlay.battleFacts.includes('修障节省 10 金')",world),'失守结算保留真实节省');
+vm.runInContext('reset(7)',world);assert.equal(vm.runInContext('game.treasureRepairSavings',world),undefined,'重试清除本局节省');
 vm.runInContext("reset(7);game.wave=2;game.phase='build';reportEvent({kind:'wave-ended',reward:50});overlay.options=[KINGDOM_TREASURES.find(item=>item.id==='spear')]",world);
 tutorialButton('treasure:0');
 assert.equal(vm.runInContext('hint',world),'先建攻击塔，再装备黄金枪','无攻击塔时提示先建塔');

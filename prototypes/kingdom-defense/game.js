@@ -623,6 +623,7 @@ function reportEvent(event){
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
    if(game.bannerHits)facts.push(`旗帜生效 ${game.bannerHits} 次`);
    if(game.treasureGuardSaves)facts.push(`工具箱保障 ${game.treasureGuardSaves} 次`);
+   if(game.treasureRepairSavings)facts.push(`修障节省 ${game.treasureRepairSavings} 金`);
    if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);
    facts.push(`漏怪 ${game.totalLeaks??0} 人`);
    if(game.barricade)facts.push(`路障 ${game.barricade.hp}/${game.barricade.max}`);
@@ -3020,6 +3021,10 @@ function performHud(id){
   if(action.type==='level'){openKingdomLevel(action.index);return;}
   if(action.type==='barricade-repair'){
    const result=repairDefenseBarricade(game);
+   if(result.ok&&game.treasure==='kit'){
+    const regularCost=game.levelConfig.barricade?.repairCost;
+    if(Number.isFinite(regularCost))game.treasureRepairSavings=(game.treasureRepairSavings??0)+Math.max(0,regularCost-result.cost);
+   }
    hint=result.ok?'路障已修复':result.reason==='insufficient-coins'?'金币不足':result.reason==='full'?'路障耐久已满':'暂时无法修复';
    return;
   }
