@@ -635,8 +635,8 @@ function drawKingdomHud(ctx,width,height,view,images){
   ctx.save();ctx.fillStyle='#1b2a20';ctx.fillRect(0,0,width,height);
   drawKingdomBattlePanel(ctx,x,y,w,h);
   const text=drawKingdomText,cx=x+w/2;
-  text(ctx,detail.mode==='build'?'下一波预计 · 尚未改道':'战斗暂停 · 分流决策',cx,y+18,16,KINGDOM_UI.gold,'center',w-20);
   const compact=h<185,tiny=h<150;
+  text(ctx,detail.mode==='build'?'下一波预计 · 尚未改道':'战斗暂停 · 分流决策',cx,y+(tiny?12:18),tiny?12:16,KINGDOM_UI.gold,'center',w-20);
   text(ctx,`入口→北桥/南桥→城堡 · ${FORD_BRIDGES[s.route]}拟改${FORD_BRIDGES[s.next]}`,cx,y+(tiny?27:compact?30:43),tiny?9:compact?11:13,KINGDOM_UI.cream,'center',w-20);
   const rows=detail.mode==='build'?[`预计主力：${FORD_BRIDGES[s.route]} ${s.movable}`,`预计固定侧袭：${fordBridgeCounts(s.fixed)}`,`可引向：${FORD_BRIDGES[s.next]}`]:
    [`已过线：${fordBridgeCounts(s.locked)}`,`可改道：${s.movable?`${FORD_BRIDGES[s.next]} ${s.movable}`:'无'}`,`固定侧袭：${fordBridgeCounts(s.fixed)}`];

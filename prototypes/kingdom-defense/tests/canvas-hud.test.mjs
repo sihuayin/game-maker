@@ -358,6 +358,8 @@ const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>
  const tinyNote=textPositions.find(item=>item.value==='重甲已败 · 可改含待出场');
  const tinyBridge=textPositions.find(item=>item.value==='入口→北桥/南桥→城堡 · 北桥拟改南桥');
  const tinyFirst=textPositions.find(item=>item.value==='已过线：北桥 2');
+ const tinyTitle=textPositions.find(item=>item.value==='战斗暂停 · 分流决策');
+ assert.ok(tinyBridge.y-tinyTitle.y>=11,'极小安全区标题与桥线分开');
  assert.ok(tinyFirst.y-tinyBridge.y>=10,'极小安全区桥线与数据分开');
  assert.ok(tinyNote.y-tinyFixed.y>=9&&tinyNote.y+5<=tinyLayout.overlayButtons[0].y,'极小安全区说明不遮挡数据及按钮');
 }
