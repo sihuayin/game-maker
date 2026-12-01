@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const script=await readFile(new URL('../seventh-experiment.js',import.meta.url),'utf8');
+const html=await readFile(new URL('../seventh-experiment.html',import.meta.url),'utf8');
+const fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+assert.ok(html.indexOf('seventh-experiment.js')<html.indexOf('game.js'),'隔离脚本先加载');
+for(const [mode,expected] of [['base',fixture.levels[6].hpMultiplier],['candidate',1.5]]){
+ const realStorage=new Map([['kingdom-defense-progress-v1','original']]);
+ const world=vm.createContext({URLSearchParams,location:{search:`?mode=${mode}`},window:{localStorage:{getItem:key=>realStorage.get(key),setItem:(key,value)=>realStorage.set(key,value)},fetch:async()=>({ok:true,json:async()=>structuredClone(fixture)})}});
+ vm.runInContext(script,world);
+ assert.equal(vm.runInContext("JSON.parse(localStorage.getItem('kingdom-defense-progress-v1')).level",world),6);
+ vm.runInContext("localStorage.setItem('kingdom-defense-progress-v1','temporary')",world);
+ assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','正式存档不受影响');
+ const actual=await vm.runInContext("fetch('config/game.json').then(response=>response.json())",world);
+ assert.equal(actual.levels[6].hpMultiplier,expected);
+ assert.deepEqual(actual.levels.filter((_,i)=>i!==6),fixture.levels.filter((_,i)=>i!==6),'其他关卡配置不变');
+ assert.equal(actual.levels[6].name,mode==='candidate'?'候选 · 标记协同':'基线 · 标记协同');
+}
+console.log('第七关对照入口隔离与候选配置通过');
+// Exercise the real startup sequence using the isolated config and storage.
+for(const mode of ['base','candidate']){
+ const handlers={},ctx=new Proxy({createPattern:()=>({})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
+ const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:(name,fn)=>{handlers[name]=fn;},setPointerCapture:()=>{}};
+ const realStorage=new Map([['kingdom-defense-progress-v1','original']]);
+ const win={devicePixelRatio:1,location:{search:`?mode=${mode}`},matchMedia:()=>({matches:false}),addEventListener:()=>{},localStorage:{getItem:k=>realStorage.get(k),setItem:(k,v)=>realStorage.set(k,v)},fetch:async()=>({ok:true,json:async()=>structuredClone(fixture)})};
+ const world=vm.createContext({URLSearchParams,location:win.location,window:win,document:{getElementById:()=>canvas,addEventListener:()=>{},hidden:false},console,Image:class{set src(v){queueMicrotask(()=>this.onload?.());}},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
+ vm.runInContext(script,world);
+ for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
+ for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+ for(let i=0;i<10;i++)await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(vm.runInContext('game?.i',world),6,'真实启动进入第七关');
+ assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:fixture.levels[6].hpMultiplier);
+ assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','启动仍不写入正式存档');
+}
