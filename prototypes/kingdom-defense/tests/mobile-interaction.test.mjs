@@ -2570,6 +2570,7 @@ assert.equal(vm.runInContext('game.bannerHits',world),undefined,'重试不会沿
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'胜利时路障损坏不完成挑战');
 vm.runInContext("reset(7);game.barricade.hp=120;game.wave=4;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});draw()",world);
 assert.equal(vm.runInContext('overlay.barricadeChallenge',world),false,'失败时不完成挑战');
+assert.ok(!vm.runInContext("overlay.battleFacts.some(fact=>fact.includes('工具箱保障'))",world),'没有保护事件时不虚构工具箱战绩');
 for(const win of [true,false]){
  vm.runInContext(`(()=>{
   reset(7);game.wave=2;game.phase='wave';game.barricade.hp=5;game.barricade.treasureGuard=true;
