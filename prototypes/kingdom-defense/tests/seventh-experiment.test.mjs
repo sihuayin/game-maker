@@ -41,4 +41,23 @@ for(const mode of ['base','candidate']){
  assert.equal(vm.runInContext('game?.i',world),6,'真实启动进入第七关');
  assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:fixture.levels[6].hpMultiplier);
  assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','启动仍不写入正式存档');
+ const tap=(x,y)=>{const event={pointerId:1,isPrimary:true,clientX:x,clientY:y,timeStamp:100};handlers.pointerdown(event);handlers.pointerup({...event,timeStamp:101});};
+ const button=(id,overlay=false)=>{
+  const rect=vm.runInContext(`layout().${overlay?'overlayButtons':'buttons'}.concat(layout().options??[]).find(item=>item.id===${JSON.stringify(id)})`,world);
+  assert.ok(rect,`${id} 触控区域存在`);tap(rect.x+rect.w/2,rect.y+rect.h/2);
+ };
+ button('lesson-close',true);
+ const point=vm.runInContext('(()=>{const offset=cameraOffset(),[x,y]=game.l.slots[0];return {x:offset.x+x*camera.scale,y:offset.y+y*camera.scale}})()',world);
+ tap(point.x,point.y);button('build:archer');
+ assert.equal(vm.runInContext('game.towers.length',world),1,'画布操作能够建塔');
+ button('start');
+ assert.equal(vm.runInContext('game.phase',world),'wave','画布操作开始波次');
+ if(vm.runInContext("overlay?.supportGuide===true",world))button('lesson-close',true);
+ vm.runInContext('advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)',world);
+ assert.equal(vm.runInContext('game.enemies[0].max',world),fixture.enemies.goblin.hp*(mode==='candidate'?1.5:fixture.levels[6].hpMultiplier),'实际生成敌人使用对应倍率');
+ vm.runInContext("game.lives=0;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
+ button('retry',true);
+ assert.equal(vm.runInContext('game.i',world),6,'重试留在第七关');
+ assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:fixture.levels[6].hpMultiplier,'重试保留选择的倍率');
+ assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','建塔与重试仍不写入正式存档');
 }
