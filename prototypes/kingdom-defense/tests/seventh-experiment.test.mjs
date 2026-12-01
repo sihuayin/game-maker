@@ -60,4 +60,21 @@ for(const mode of ['base','candidate']){
  assert.equal(vm.runInContext('game.i',world),6,'重试留在第七关');
  assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:fixture.levels[6].hpMultiplier,'重试保留选择的倍率');
  assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','建塔与重试仍不写入正式存档');
+ // Play the full level using normal resources, then check the victory write and next level.
+ vm.runInContext("overlay=null;Math.random=()=>.5",world);
+ for(let wave=0;wave<fixture.levels[6].waves.length;wave++){
+  vm.runInContext("for(let slot=0;slot<game.l.slots.length;slot++)if(!game.towers.some(t=>t.slot===slot))buildTower(game,slot,'archer',content.towers)",world);
+  vm.runInContext("performHud('start');if(overlay?.supportGuide)performHud('lesson-close')",world);
+  vm.runInContext("for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+  assert.notEqual(vm.runInContext('game.phase',world),'wave','波次能正常结束');
+  if(vm.runInContext("overlay?.type==='treasure'",world))vm.runInContext("performHud('treasure:0')",world);
+  if(vm.runInContext("overlay?.type==='scout'",world))vm.runInContext("performHud('scout-back')",world);
+ }
+ assert.ok(vm.runInContext("game.done&&game.lives>0&&overlay?.type==='win'",world),'正常资源完成第七关');
+ assert.ok(vm.runInContext("JSON.parse(localStorage.getItem('kingdom-defense-progress-v1')).cleared.includes(6)",world),'胜利写入临时成绩');
+ assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','胜利不写入正式存档');
+ vm.runInContext("performHud('next')",world);
+ for(let i=0;i<10;i++)await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(vm.runInContext('game.i',world),7,'可从结果进入下一关');
+ assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','切关不写入正式存档');
 }
