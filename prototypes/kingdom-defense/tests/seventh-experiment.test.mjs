@@ -73,6 +73,17 @@ for(const mode of ['base','candidate']){
  tap(close.x+close.w/2,close.y+close.h/2);
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes(expectedHint),'关闭菜单后画布恢复补给、补塔及援军提示');
+ const empty=vm.runInContext('(()=>{const o=cameraOffset(),[x,y]=game.l.slots[1];return {x:o.x+x*camera.scale,y:o.y+y*camera.scale}})()',world);
+ tap(empty.x,empty.y);
+ assert.ok(vm.runInContext('layout().tray',world),'选择空地打开建造菜单');
+ const closeEmpty=vm.runInContext('layout().closeSelection',world);
+ tap(closeEmpty.x+closeEmpty.w/2,closeEmpty.y+closeEmpty.h/2);
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes(expectedHint),'取消选择空地后恢复波间提示');
+ tap(empty.x,empty.y);button('build:archer');
+ assert.equal(vm.runInContext('game.seventhReinforceHint',world),undefined,'成功补塔后不再恢复旧建议');
+ vm.runInContext("performHud('start')",world);
+ assert.equal(vm.runInContext('game.seventhReinforceHint',world),undefined,'下一波不沿用旧建议');
  vm.runInContext('reset(6)',world);
  // Play the full level using normal resources, then check the victory write and next level.
  vm.runInContext("overlay=null;Math.random=()=>.5",world);

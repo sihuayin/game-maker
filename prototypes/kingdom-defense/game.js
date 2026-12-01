@@ -521,6 +521,7 @@ function reportEvent(event){
   sound('hit');
  }
  else if(event.kind==='wave-started'){
+  delete game.seventhReinforceHint;
   viewDirty=true;
   if(game.laneRepairs){
    const routes=kingdomRepairedRoutes();
@@ -562,6 +563,7 @@ function reportEvent(event){
    game.coins>=content.towers.archer.cost)hint=`补给+${base+bonus} · 可补塔`;
   if(missedFordLesson)hint='本波没有可改主力';
   if(game.supportLastEnd?.wave===game.wave)hint+=game.supportLastEnd.reason==='defeated'?' · 援军阵亡':' · 援军撤离';
+  if(game.i===6&&game.wave===1&&hint.includes(' · 可补塔'))game.seventhReinforceHint=hint;
   const scout=nextKingdomWaveScout();
   if(game.levelConfig.treasureWave===game.wave&&!game.treasureOffered){
    game.treasureOffered=true;
@@ -3215,7 +3217,7 @@ function performHud(id){
   if(overlay?.nextName)openKingdomLevel(game.i+1,{back:{...overlay,nextIn:null}});
   return;
  }
- if(id==='close-selection'){selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;if(!hint.includes(' · 可补塔'))hint='';return;}
+ if(id==='close-selection'){selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;hint=game.phase==='build'?(game.seventhReinforceHint??''):'';return;}
  if(selected===null||game.paused||game.done)return;
  const building=selectedKingdomBuilding();
  const barracks=building?.type==='barracks'?building.unit:null,tower=building&&!barracks?building.unit:null;
@@ -3226,7 +3228,7 @@ function performHud(id){
  if(id==='rally'&&barracks){settingRally=!settingRally;hint=settingRally?'点击道路设置集结点':'已取消设置集结点';return;}
  if(id==='upgrade'){
   const result=barracks?upgradeBarracks(game,barracks,building.next):tower?upgradeTower(game,tower,content.towers):null;
-  if(result?.ok){recordKingdomLaneRepair(result.tower);refreshKingdomLaneRepair();saveFordDraft();}
+  if(result?.ok){delete game.seventhReinforceHint;recordKingdomLaneRepair(result.tower);refreshKingdomLaneRepair();saveFordDraft();}
   hint=result?.ok?`${building.name}已升到${building.unit.level+1}级`:'金币不足';return;
  }
  if(id==='remove'&&(barracks||tower)){overlay={type:'confirm',title:`拆除${building.name}？`,message:tower&&tower===game.spearTower?'黄金枪返回待装备，拆除不返还金币':'拆除后不返还金币',action:{type:'remove',slot:selected}};return;}
@@ -3235,6 +3237,7 @@ function performHud(id){
   if(type!=='barracks'&&(!spec||!kingdomTowerAvailable(spec,game.i,content)))return;
   const result=type==='barracks'?buildBarracks(game,selected,content.barracks):buildTower(game,selected,type,content.towers);
   if(result.ok){
+   delete game.seventhReinforceHint;
    const firstRepair=recordKingdomLaneRepair(result.tower);
    refreshKingdomLaneRepair();
    const spearCandidate=game.phase==='build'&&game.treasure==='spear'&&!game.spearTower&&result.tower&&spec.levels[result.tower.level].attack!=='mark';
