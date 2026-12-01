@@ -39,7 +39,7 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for
   for(let i=0;i<1000&&vm.runInContext(`kingdomGateView().timing!=='${timing}'`,w);i++)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
   assert.equal(vm.runInContext('kingdomGateView().timing',w),timing,`${version} ${timing} 窗口`);
  }
- const openedAt=battleSeconds;
+ const openedAt=timing==='none'?null:battleSeconds;
  if(timing!=='none')vm.runInContext("performHud('gate')",w);
  if(timing!=='none'){
  assert.equal(vm.runInContext(version==='historic'?'gatePreview':"kingdomActiveOverlay()?.type==='ford-decision'",w),true);
@@ -55,7 +55,7 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for
  assert.equal(result.used,timing!=='none');if(timing!=='none')assert.equal(result.result.count,atConfirmation.movable);
  try{vm.runInContext(`for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);}finally{w.reportEvent=handler;}
  assert.notEqual(vm.runInContext('game.phase',w),'wave');
- rows.push({speed,timing,version,before,openedAt,viewingSimulationSeconds,opening:{movable:opening.movable,locked:opening.locked,fixed:opening.fixed},confirmation:{movable:atConfirmation.movable,locked:atConfirmation.locked,fixed:atConfirmation.fixed},result,kills,lives:vm.runInContext('game.lives',w),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',w))});
+ rows.push({speed,timing,version,before,openedAt,viewingSimulationSeconds,opening:timing==='none'?null:{movable:opening.movable,locked:opening.locked,fixed:opening.fixed},confirmation:timing==='none'?null:{movable:atConfirmation.movable,locked:atConfirmation.locked,fixed:atConfirmation.fixed},result,kills,lives:vm.runInContext('game.lives',w),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',w))});
 }
 for(const speed of [1,2])for(const timing of ['early','ready','late','none']){const [old,current]=rows.filter(r=>r.speed===speed&&r.timing===timing);assert.equal(old.before,current.before);assert.equal(old.openedAt,current.openedAt);assert.deepEqual(old.opening,current.opening);}
 for(const timing of ['early','ready','late','none'])for(const version of ['historic','current']){const [one,two]=rows.filter(r=>r.timing===timing&&r.version===version);assert.deepEqual({...one,speed:0},{...two,speed:0},`${version} ${timing} 两种速度的模拟条件一致`);}
