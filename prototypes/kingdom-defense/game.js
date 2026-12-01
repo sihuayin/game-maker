@@ -547,6 +547,7 @@ function reportEvent(event){
  }
  else if(event.kind==='wave-ended'){
   viewDirty=true;
+  if(game.trialBridge&&game.wave===2&&['approach','observing'].includes(game.fordTimingLesson))game.fordTimingLesson='missed';
   game.supportSelecting=false;
   delete game.laneBreachReturnView;
   game.laneRepairResults=kingdomLaneRepairComparisons();

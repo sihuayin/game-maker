@@ -87,3 +87,8 @@ vm.runInContext("reset('ford-trial','south','base',null,true);game.phase='wave';
 assert.equal(vm.runInContext('game.fordTimingLesson',world),'missed','无可改主力时解除教学等待');
 assert.equal(vm.runInContext('hint',world),'本波没有可改主力','被击败的敌人不能被误称过线');
 assert.equal(vm.runInContext('fordDecision',world),null,'无可改主力时不弹出决策页');
+saved.delete('kingdom-defense-ford-preparation-v1');
+vm.runInContext("reset('ford-trial','south','base',null,true);game.phase='wave';game.wave=2;game.fordTimingLesson='approach';game.queue=[];game.enemies=[];game.shots=[];game.waveReward=20;game.waveStartLives=game.lives;fordCrossings={seen:new WeakSet(),counts:{},frontCount:1};advanceDefenseGame(game,0.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+assert.equal(vm.runInContext('game.phase',world),'build','空波正常结算');
+assert.equal(vm.runInContext('game.fordTimingLesson',world),'missed','结算时结束教学等待');
+assert.equal(saved.get('kingdom-defense-ford-preparation-v1'),undefined,'错过窗口不记录教学完成');
