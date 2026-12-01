@@ -18,6 +18,11 @@ assert.equal(world.validFordDecision(ticket,state),false,'战况变化拒绝旧�
 state.queue.pop();state.routeGate.used=true;
 assert.equal(world.validFordDecision(ticket,state),false,'同一波不能再次拨闸');
 assert.equal(world.validFordDecision(ticket,{...state,routeGate:{...state.routeGate,used:false}}),false,'新战斗实例不能使用旧决策');
+state.routeGate.used=false;
+const original=state.queue[0];state.queue[0]={id:'goblin'};
+assert.equal(world.validFordDecision(ticket,state),false,'人数不变但队伍变化仍拒绝旧决策');
+state.queue[0]=original;world.closeFordDecision(ticket);
+assert.equal(world.validFordDecision(ticket,state),false,'页面关闭后旧决策失效');
 const build={phase:'build',done:false,wave:0,routeGate:{route:'north',routes:['north','south']},levelConfig:{waves:[{gateRoute:'south',spawns:[{enemy:'goblin'},{enemy:'raider',route:'north'}]}]}};
 const upcoming=world.fordDecisionSnapshot(build);
 assert.equal(upcoming.preparing,true);assert.equal(upcoming.movable,1);assert.equal(upcoming.fixed.north,1);assert.equal(upcoming.route,'south');

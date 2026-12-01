@@ -24,10 +24,15 @@ function fordDecisionSnapshot(state){
 }
 function openFordDecision(state){
  const snapshot=fordDecisionSnapshot(state);
- return snapshot?{state,snapshot}:null;
+ return snapshot?{state,snapshot,queue:[...(state.queue??[])],enemies:[...(state.enemies??[])],active:true}:null;
+}
+function closeFordDecision(ticket){
+ if(ticket)ticket.active=false;
 }
 function validFordDecision(ticket,state){
- if(!ticket||ticket.state!==state||state.done||state.phase!=='wave'||state.routeGate?.used)return false;
+ if(!ticket?.active||ticket.state!==state||state.done||state.phase!=='wave'||state.routeGate?.used)return false;
+ if(ticket.queue.length!==state.queue.length||ticket.enemies.length!==state.enemies.length||
+  ticket.queue.some((spawn,index)=>spawn!==state.queue[index])||ticket.enemies.some((enemy,index)=>enemy!==state.enemies[index]))return false;
  const current=fordDecisionSnapshot(state);
  return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot);
 }
