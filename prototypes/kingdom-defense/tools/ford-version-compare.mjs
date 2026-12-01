@@ -36,15 +36,16 @@ function tapControl(world,events,id,overlay=false){
  events.pointerdown(event);events.pointerup({...event,timeStamp:101});
 }
 const rows=[];
-for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for(const version of ['historic','current']){
+for(const speed of [1,2])for(const timing of ['early','ready','late','none','return'])for(const version of ['historic','current']){
  const {world:w,events}=worlds[version];w.baseline=structuredClone(baseline);
  let kills=0,battleSeconds=0;const handler=w.reportEvent;
  w.reportEvent=e=>{if(e.kind==='step-start')battleSeconds+=e.dt;if((e.kind==='hit'||e.kind==='soldier-hit')&&e.hit?.kind==='enemy-defeated')kills++;handler(e);};
  vm.runInContext(`game=baseline;game.speed=${speed};overlay=null;performHud('start')`,w);
  const before=vm.runInContext('JSON.stringify({queue:game.queue,coins:game.coins,lives:game.lives,route:game.routeGate.route,clock:game.clock})',w);
- if(timing==='ready'||timing==='late'){
-  for(let i=0;i<1000&&vm.runInContext(`kingdomGateView().timing!=='${timing}'`,w);i++)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
-  assert.equal(vm.runInContext('kingdomGateView().timing',w),timing,`${version} ${timing} 窗口`);
+ if(timing==='ready'||timing==='late'||timing==='return'){
+  const target=timing==='return'?'ready':timing;
+  for(let i=0;i<1000&&vm.runInContext(`kingdomGateView().timing!=='${target}'`,w);i++)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
+  assert.equal(vm.runInContext('kingdomGateView().timing',w),target,`${version} ${timing} 窗口`);
  }
  const openedAt=timing==='none'?null:battleSeconds;
  if(timing!=='none')tapControl(w,events,'gate');
@@ -56,14 +57,25 @@ for(const speed of [1,2])for(const timing of ['early','ready','late','none'])for
  w.reportEvent=e=>{if(e.kind==='step-start')viewingSimulationSeconds+=e.dt;viewingHandler(e);};
  try{if(timing!=='none')vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',w);}finally{w.reportEvent=viewingHandler;}
  assert.ok(Math.abs(viewingSimulationSeconds-(timing==='none'||version==='current'?0:.25))<1e-8);
+ let returnedAt=null,reopenedAt=null;
+ if(timing==='return'){
+  tapControl(w,events,version==='historic'?'gate':'ford-decision-back',version==='current');
+  returnedAt=battleSeconds;
+  assert.equal(vm.runInContext('game.routeGate.used',w),false,'返回观察不消耗机会');
+  assert.equal(vm.runInContext(version==='historic'?'gatePreview':'!!fordDecision',w),false,'返回关闭预览');
+  vm.runInContext(`for(let i=0;i<10;i++)advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
+  reopenedAt=battleSeconds;
+  tapControl(w,events,'gate');
+  assert.equal(vm.runInContext(version==='historic'?'gatePreview':'!!fordDecision',w),true,'返回后可再次打开');
+ }
  const atConfirmation=JSON.parse(vm.runInContext('JSON.stringify(kingdomGateView())',w));
  if(timing!=='none')tapControl(w,events,version==='historic'?'gate-confirm':'ford-decision-confirm',version==='current');
  const result=JSON.parse(vm.runInContext('JSON.stringify({route:game.routeGate.route,used:game.routeGate.used,result:gateResult})',w));
  assert.equal(result.used,timing!=='none');if(timing!=='none')assert.equal(result.result.count,atConfirmation.movable);
  try{vm.runInContext(`for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);}finally{w.reportEvent=handler;}
  assert.notEqual(vm.runInContext('game.phase',w),'wave');
- rows.push({speed,timing,version,before,openedAt,viewingSimulationSeconds,opening:timing==='none'?null:{movable:opening.movable,locked:opening.locked,fixed:opening.fixed},confirmation:timing==='none'?null:{movable:atConfirmation.movable,locked:atConfirmation.locked,fixed:atConfirmation.fixed},result,kills,lives:vm.runInContext('game.lives',w),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',w))});
+ rows.push({speed,timing,version,before,openedAt,returnedAt,reopenedAt,viewingSimulationSeconds,opening:timing==='none'?null:{movable:opening.movable,locked:opening.locked,fixed:opening.fixed},confirmation:timing==='none'?null:{movable:atConfirmation.movable,locked:atConfirmation.locked,fixed:atConfirmation.fixed},result,kills,lives:vm.runInContext('game.lives',w),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',w))});
 }
-for(const speed of [1,2])for(const timing of ['early','ready','late','none']){const [old,current]=rows.filter(r=>r.speed===speed&&r.timing===timing);assert.equal(old.before,current.before);assert.equal(old.openedAt,current.openedAt);assert.deepEqual(old.opening,current.opening);}
-for(const timing of ['early','ready','late','none'])for(const version of ['historic','current']){const [one,two]=rows.filter(r=>r.timing===timing&&r.version===version);assert.deepEqual({...one,speed:0},{...two,speed:0},`${version} ${timing} 两种速度的模拟条件一致`);}
+for(const speed of [1,2])for(const timing of ['early','ready','late','none','return']){const [old,current]=rows.filter(r=>r.speed===speed&&r.timing===timing);assert.equal(old.before,current.before);assert.equal(old.openedAt,current.openedAt);assert.deepEqual(old.opening,current.opening);}
+for(const timing of ['early','ready','late','none','return'])for(const version of ['historic','current']){const [one,two]=rows.filter(r=>r.timing===timing&&r.version===version);assert.deepEqual({...one,speed:0},{...two,speed:0},`${version} ${timing} 两种速度的模拟条件一致`);}
 console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256,configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎、HUD 和配置；程序模拟画布指针，非真人或真机；查看墙钟模拟 0.5 秒。',rows},null,2));
