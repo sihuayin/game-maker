@@ -12,8 +12,9 @@ for(const source of bytes.slice(1,-1))vm.runInContext(source.toString('utf8'),en
 const plans=[{name:'标记与箭塔',builds:[[0,'archer'],[1,'marker'],[2,'cannon'],[3,'archer'],[4,'archer'],[5,'archer']]},
  {name:'弩炮与箭塔',builds:[[0,'archer'],[1,'ballista'],[2,'cannon'],[3,'archer'],[4,'archer'],[5,'archer']]},
  {name:'一级箭塔',builds:level.slots.map((_,slot)=>[slot,'archer'])}];
-function play(plan,omission){
- const state=engine.createDefenseState(6,{...level,cells:[],obstacles:[],waves:level.waves.length},level);
+function play(plan,omission,hpMultiplier){
+ const candidate={...level,hpMultiplier};
+ const state=engine.createDefenseState(6,{...candidate,cells:[],obstacles:[],waves:level.waves.length},candidate);
  const rules={tileSize:60,towers:content.towers,enemies:content.enemies},waves=[],builds=[];let next=0;
  for(let wave=0;wave<level.waves.length&&!state.done;wave++){
   while(next<plan.builds.length&&(!omission||wave!==0||next<1)){
@@ -27,7 +28,8 @@ function play(plan,omission){
   assert.notEqual(state.phase,'wave');
   waves.push({wave:wave+1,seconds:Number(seconds.toFixed(2)),kills,leaks,marks,lives:state.lives,coins:state.coins});
  }
- return {plan:plan.name,omission,builds,waves,won:state.done&&state.lives>0};
+ return {plan:plan.name,omission,hpMultiplier,builds,waves,won:state.done&&state.lives>0};
 }
-const rows=plans.flatMap(plan=>[false,true].map(omission=>play(plan,omission)));
-console.log(JSON.stringify({sourceSha256,rows,limitations:'固定建造顺序；失误模拟为首波仅建第一座塔、之后按正常收入补塔；不使用宝物、掉落、支援或升级；引擎模拟不是界面、真人或微信真机验收。'},null,2));
+const multipliers=[...new Set([level.hpMultiplier??1,1.3,1.5])];
+const rows=multipliers.flatMap(multiplier=>plans.flatMap(plan=>[false,true].map(omission=>play(plan,omission,multiplier))));
+console.log(JSON.stringify({sourceSha256,baselineHpMultiplier:level.hpMultiplier??1,rows,limitations:'生命倍率仅为模拟候选，正式配置不变；固定建造顺序；失误模拟为首波仅建第一座塔、之后按正常收入补塔；不使用宝物、掉落、支援或升级；引擎模拟不是界面、真人或微信真机验收。'},null,2));

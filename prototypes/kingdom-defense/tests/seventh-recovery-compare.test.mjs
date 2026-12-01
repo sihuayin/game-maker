@@ -6,7 +6,9 @@ const root=new URL('../../../',import.meta.url);
 const report=JSON.parse(execFileSync(process.execPath,['prototypes/kingdom-defense/tools/seventh-recovery-compare.mjs'],{cwd:root,encoding:'utf8'}));
 const config=readFileSync(new URL('../config/game.json',import.meta.url));
 assert.equal(report.sourceSha256['prototypes/kingdom-defense/config/game.json'],createHash('sha256').update(config).digest('hex'));
-assert.equal(report.rows.length,6);
+const expectedMultipliers=new Set([JSON.parse(config).levels[6].hpMultiplier??1,1.3,1.5]);
+assert.equal(report.rows.length,6*expectedMultipliers.size);
+assert.deepEqual(new Set(report.rows.map(row=>row.hpMultiplier)),expectedMultipliers);
 for(const row of report.rows){
  assert.ok(row.waves.length>0&&typeof row.won==='boolean');
  if(row.omission)assert.equal(row.builds.filter(build=>build.wave===1).length,1,'失误组首波只建一座');
