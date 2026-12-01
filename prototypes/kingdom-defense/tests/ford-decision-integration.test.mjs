@@ -119,7 +119,7 @@ for(const speed of [1,2]){
   results[mode]={before,clock,initialClock:JSON.parse(before).clock,openingView,confirmationView,result};
  }
  assert.equal(results.paused.before,results.legacy.before,`${speed}× 对照从相同状态开始`);
- assert.deepEqual(results.paused.openingView,results.legacy.openingView,`${speed}× 两种预览打开时显示相同分组`);
+ assert.deepEqual(results.paused.openingView,results.legacy.openingView,`${speed}× 两种预览打开时的规则快照一致`);
  assert.deepEqual(results.paused.confirmationView,results.paused.openingView,`${speed}× 暂停期间分组不变`);
  assert.equal(results.legacy.confirmationView.movable,results.legacy.openingView.movable-1,`${speed}× 旧预览期间敌人过线后可改人数减少`);
  assert.equal(results.paused.clock,results.paused.initialClock,`${speed}× 决策页冻结模拟`);
