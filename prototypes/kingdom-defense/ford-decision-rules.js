@@ -1,0 +1,37 @@
+'use strict';
+// Pure snapshot rules for the independent ford decision page.
+function fordDecisionSnapshot(state){
+ const gate=state?.routeGate;
+ if(!gate||state.done||!['wave','build'].includes(state.phase))return null;
+ const preparing=state.phase==='build';
+ const wave=preparing?state.levelConfig?.waves?.[state.wave]:null;
+ if(preparing&&!wave)return null;
+ const route=preparing?wave.gateRoute:gate.route;
+ const next=gate.routes.find(id=>id!==route);
+ const locked={north:0,south:0},fixed={north:0,south:0};
+ let movable=0;
+ for(const spawn of preparing?wave.spawns:state.queue){
+  if(spawn.route===undefined)movable++;
+  else if(Object.hasOwn(fixed,spawn.route))fixed[spawn.route]++;
+ }
+ if(!preparing)for(const enemy of state.enemies){
+  if(enemy.remove||enemy.removed||enemy.hp!==undefined&&enemy.hp<=0)continue;
+  if(!enemy.gateControlled){if(Object.hasOwn(fixed,enemy.route))fixed[enemy.route]++;}
+  else if(enemy.d<gate.forkDistance)movable++;
+  else if(Object.hasOwn(locked,enemy.route))locked[enemy.route]++;
+ }
+ return {preparing,route,next,movable,locked,fixed,wave:state.wave,used:!!gate.used};
+}
+function openFordDecision(state){
+ const snapshot=fordDecisionSnapshot(state);
+ return snapshot?{state,snapshot}:null;
+}
+function validFordDecision(ticket,state){
+ if(!ticket||ticket.state!==state||state.done||state.phase!=='wave'||state.routeGate?.used)return false;
+ const current=fordDecisionSnapshot(state);
+ return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot);
+}
+function confirmFordDecision(ticket,state){
+ if(!validFordDecision(ticket,state))return false;
+ return switchDefenseRouteGate(state,true);
+}
