@@ -370,7 +370,9 @@ function kingdomHudLayout(width,height,view){
  const showHint=view.hint&&(!tray||view.hint!=='点按建造 · 长按看范围')&&!repairRoutes.length&&!view.repairChoices;
  const hintWidth=Math.min(hintRight-hintLeft,showInfo?252:Math.max(110,(view.hint?.length??0)*13+20));
  let hint=hintWidth>=66&&!breaches.length&&(showInfo||showHint)?{x:hintLeft,y:hintY+(showInfo?0:6),w:hintWidth,h:showInfo?41:35}:null;
- if(showHint&&view.hint?.includes(' · 可补塔')&&!breaches.length&&(!hint||hint.w<120)){
+ const reinforceHint=view.hint?.includes(' · 可补塔');
+ if(reinforceHint&&tray)hint=null;
+ if(reinforceHint&&showHint&&!tray&&!breaches.length&&(!hint||hint.w<120)){
   const raised={x:left,y:Math.min(map?.y??bottom-actionTap,bottom-actionTap)-41,w:Math.min(180,right-left),h:35};
   if(raised.y>=top&&buttons.every(button=>!kingdomRectOverlap(raised,button))&&(!map||!kingdomRectOverlap(raised,map)))hint=raised;
  }

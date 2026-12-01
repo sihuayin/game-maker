@@ -75,6 +75,12 @@ for(const [width,height,insets] of [[480,270,{left:24,right:24,bottom:18}],[568,
  assert.ok(layout.buttons.every(button=>!overlaps(layout.hint,button)),'提示不遮挡按钮');
  if(layout.map)assert.ok(!overlaps(layout.hint,layout.map),'提示不遮挡战术地图');
 }
+for(const anchor of [{x:70,y:120},{x:120,y:150}]){
+ const view={state:{phase:'build',wave:1,done:false,l:{waves:4},levelConfig:{name:'标记协同'}},hint:'补给+50 · 可补塔',navigation:true,insets:{left:24,right:24,bottom:18},loot:{ready:true},anchor,items:[{id:'upgrade'},{id:'remove'}]};
+ const layout=world.kingdomHudLayout(480,270,view);
+ assert.ok(layout.tray,'选中建筑时有菜单');
+ assert.equal(layout.hint,null,'补塔提示让开已打开的塔菜单');
+}
 for(const [width,height,insets] of [[480,270,{left:24,bottom:18}],[568,320,{left:20,right:20,bottom:18}]]){
  for(const mode of ['battle','lesson','waiting','build']){
   const layout=world.kingdomHudLayout(width,height,{insets,overlay:{type:'ford-decision',mode},state:{phase:mode==='build'?'build':'wave'}});
