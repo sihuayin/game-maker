@@ -4,7 +4,8 @@ import vm from 'node:vm';
 const root=new URL('../../homestead/',import.meta.url),engine=vm.createContext({});
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL(file,root),'utf8'),engine);
 const content=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
-const level=content.levels[6];
+// Preserve the historical fixed-two-tower comparison at its original health.
+const level={...content.levels[6],hpMultiplier:1};
 assert.equal(content.towers.marker.unlockAt,7,'第七关解锁标记塔');
 assert.equal(content.towers.marker.levels[0].markMultiplier,1.3,'对照记录对应当前候选倍率');
 function play(plan,markMultiplier){

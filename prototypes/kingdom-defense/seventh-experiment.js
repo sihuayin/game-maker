@@ -15,7 +15,7 @@ const fetch=async (...args)=>{
   const candidate=new URLSearchParams(location.search).get('mode')==='candidate';
   const level=config.levels[6];
   level.name=candidate?'候选 · 标记协同':'基线 · 标记协同';
-  if(candidate)level.hpMultiplier=1.5;
+  level.hpMultiplier=candidate?1.5:1;
   return config;
  }};
 };

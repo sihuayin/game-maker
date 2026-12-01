@@ -14,13 +14,13 @@
 </head>
 <body>
   <canvas id="game" tabindex="0" aria-label="王国边境塔防游戏。拖动战场查看地图，点击空地建造防御建筑。" role="application">你的浏览器不支持游戏画布。</canvas>
-<div id="experiment-choice"><strong>第七关压力对照 · 临时进度</strong><p>选择要试玩的版本；刷新后进度重置。</p><p id="experiment-current"></p><div><a id="experiment-base" href="?mode=base">当前版本</a><a id="experiment-candidate" href="?mode=candidate">生命 1.5 倍候选</a><button onclick="document.getElementById('experiment-choice').remove()">开始试玩</button></div></div>
+<div id="experiment-choice"><strong>第七关压力对照 · 临时进度</strong><p>选择要试玩的版本；刷新后进度重置。</p><p id="experiment-current"></p><div><a id="experiment-base" href="?mode=base">原基线 1.0 倍</a><a id="experiment-candidate" href="?mode=candidate">新版 1.5 倍</a><button onclick="document.getElementById('experiment-choice').remove()">开始试玩</button></div></div>
 <script>
   const experimentMode=new URLSearchParams(location.search).get('mode')==='candidate'?'candidate':'base';
-  document.getElementById('experiment-current').textContent=experimentMode==='candidate'?'当前选择：生命 1.5 倍候选':'当前选择：当前版本';
+  document.getElementById('experiment-current').textContent=experimentMode==='candidate'?'当前选择：新版 1.5 倍':'当前选择：原基线 1.0 倍';
   document.getElementById(`experiment-${experimentMode}`).setAttribute('aria-current','page');
 </script>
-<script src="seventh-experiment.js"></script>
+<script src="seventh-experiment.js?v=2"></script>
 <script src="../homestead/wave-schedule.js"></script><script src="../homestead/collision-geometry.js?v=3"></script><script src="../homestead/enemy-animation.js"></script><script src="../homestead/home-damage.js"></script><script src="../homestead/core/combat-rules.js?v=11"></script><script src="../homestead/core/tower-actions.js"></script><script src="../homestead/core/wave-rules.js?v=3"></script><script src="../homestead/core/projectile-rules.js"></script><script src="../homestead/core/outcome-rules.js?v=2"></script><script src="../homestead/core/enemy-rules.js?v=14"></script><script src="../homestead/core/tower-fire.js?v=6"></script><script src="../homestead/core/barracks-rules.js?v=5"></script><script src="../homestead/core/game-runtime.js?v=12"></script><script src="../homestead/canvas-hud.js"></script><script src="touch-controls.js?v=6"></script><script src="scene-details.js?v=9"></script><script src="kingdom-ui-skin.js?v=12"></script><script src="kingdom-hud.js?v=120"></script><script src="kingdom-loot-motion.js?v=3"></script><script src="kingdom-assets.js?v=4"></script><script src="ford-decision-rules.js?v=2"></script><script>
   if (window.seventhExperimentReady === true) {
     const gameScript=document.createElement('script');

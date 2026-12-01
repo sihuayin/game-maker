@@ -9,6 +9,11 @@ assert.equal(report.sourceSha256['prototypes/kingdom-defense/config/game.json'],
 const expectedMultipliers=new Set([JSON.parse(config).levels[6].hpMultiplier??1,1.3,1.5]);
 assert.equal(report.rows.length,6*expectedMultipliers.size);
 assert.deepEqual(new Set(report.rows.map(row=>row.hpMultiplier)),expectedMultipliers);
+assert.equal(JSON.parse(config).levels[6].hpMultiplier,1.5,'正式第七关采用待试玩的生命候选');
+for(const row of report.rows.filter(row=>row.hpMultiplier===1.5)){
+ assert.ok(row.won,'正常资源补塔方案和首波少建的补救方案可通关');
+ if(!row.omission)assert.equal(row.waves.at(-1).lives,10,'已验证的正常布防仍可满命');
+}
 for(const row of report.rows){
  assert.ok(row.waves.length>0&&typeof row.won==='boolean');
  if(row.omission)assert.equal(row.builds.filter(build=>build.wave===1).length,1,'失误组首波只建一座');

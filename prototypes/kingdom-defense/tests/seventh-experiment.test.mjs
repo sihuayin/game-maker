@@ -14,7 +14,7 @@ for(const ready of [false,true]){
  assert.equal(added.length,ready?1:0,'隔离失败不能加载游戏');
  if(!ready){assert.equal(button.disabled,true);assert.match(status.textContent,/隔离未能启动/);}
 }
-for(const [mode,expected] of [['base',fixture.levels[6].hpMultiplier],['candidate',1.5]]){
+for(const [mode,expected] of [['base',1],['candidate',1.5]]){
  const realStorage=new Map([['kingdom-defense-progress-v1','original']]);
  const world=vm.createContext({URLSearchParams,location:{search:`?mode=${mode}`},window:{localStorage:{getItem:key=>realStorage.get(key),setItem:(key,value)=>realStorage.set(key,value)},fetch:async()=>({ok:true,json:async()=>structuredClone(fixture)})}});
  vm.runInContext(script,world);
@@ -39,7 +39,7 @@ for(const mode of ['base','candidate']){
  for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
  for(let i=0;i<10;i++)await new Promise(resolve=>setImmediate(resolve));
  assert.equal(vm.runInContext('game?.i',world),6,'真实启动进入第七关');
- assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:fixture.levels[6].hpMultiplier);
+ assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:1);
  assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','启动仍不写入正式存档');
  const tap=(x,y)=>{const event={pointerId:1,isPrimary:true,clientX:x,clientY:y,timeStamp:100};handlers.pointerdown(event);handlers.pointerup({...event,timeStamp:101});};
  const button=(id,overlay=false)=>{
@@ -54,11 +54,11 @@ for(const mode of ['base','candidate']){
  assert.equal(vm.runInContext('game.phase',world),'wave','画布操作开始波次');
  if(vm.runInContext("overlay?.supportGuide===true",world))button('lesson-close',true);
  vm.runInContext('advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)',world);
- assert.equal(vm.runInContext('game.enemies[0].max',world),fixture.enemies.goblin.hp*(mode==='candidate'?1.5:fixture.levels[6].hpMultiplier),'实际生成敌人使用对应倍率');
+ assert.equal(vm.runInContext('game.enemies[0].max',world),fixture.enemies.goblin.hp*(mode==='candidate'?1.5:1),'实际生成敌人使用对应倍率');
  vm.runInContext("game.lives=0;finishDefenseGame(game,false);reportEvent({kind:'finished',win:false})",world);
  button('retry',true);
  assert.equal(vm.runInContext('game.i',world),6,'重试留在第七关');
- assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:fixture.levels[6].hpMultiplier,'重试保留选择的倍率');
+ assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:1,'重试保留选择的倍率');
  assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','建塔与重试仍不写入正式存档');
  // Play the full level using normal resources, then check the victory write and next level.
  vm.runInContext("overlay=null;Math.random=()=>.5",world);
