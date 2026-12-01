@@ -1188,6 +1188,48 @@ assert.equal(timingComparison[1].snapshot.locked.north,2,'准时选择时两名�
 assert.ok(timingComparison[2].snapshot.locked.north>2&&timingComparison[2].snapshot.movable>0,'晚拨时轻兵已有过线且仍有可改主力');
 console.log('双渡口第二波触控对照 '+JSON.stringify(timingComparison));
 
+// Replay the same two waves, then inspect and reroute the third wave at both speeds.
+const flankComparison=[];
+for(const speed of [1,2]){
+ vm.runInContext("reset('ford-trial','south');Math.random=()=>.5",world);
+ button('start');confirmTrialGate();finishCurrentWave();buildTrialBridge('north');
+ button('start');waitForTrialGateWindow();confirmTrialGate();finishCurrentWave();
+ const opening=vm.runInContext("JSON.stringify({coins:game.coins,lives:game.lives,loot:game.loot,towers:game.towers.map(({slot,type,level})=>({slot,type,level})),barracks:game.barracks.map(({slot,level,rally})=>({slot,level,rally}))})",world);
+ if(speed===2)button('speed');
+ button('start');
+ for(let i=0;i<42;i++)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,world);
+ const routes=()=>JSON.parse(vm.runInContext("JSON.stringify({active:game.enemies.filter(enemy=>!enemy.gateControlled).map(enemy=>enemy.route),queued:game.queue.filter(spawn=>spawn.route!==undefined).map(spawn=>spawn.route)})",world));
+ const before=routes();
+ assert.ok(before.active.length&&before.queued.length,'侧袭已有出场且仍有待出场单位');
+ assert.ok([...before.active,...before.queued].every(route=>route==='south'),'侧袭按配置固定走南桥');
+ button('gate');
+ const snapshot=JSON.parse(vm.runInContext('JSON.stringify(fordDecision.snapshot)',world));
+ assert.equal(snapshot.fixed.south,before.active.length+before.queued.length,'预览按实际在场和待出场统计侧袭');
+ assert.deepEqual(routes(),before,'打开预览不改变固定侧袭');
+ tutorialButton('ford-decision-back');
+ assert.deepEqual(routes(),before,'返回观察不改变固定侧袭');
+ assert.equal(vm.runInContext('game.routeGate.used',world),false,'返回不消耗改道');
+ button('gate');tutorialButton('ford-decision-confirm');
+ assert.deepEqual(routes(),before,'确认改道后固定侧袭仍走原桥');
+ assert.equal(vm.runInContext('game.routeGate.route',world),snapshot.next);
+ assert.equal(vm.runInContext('gateResult.count',world),snapshot.movable);
+ assert.ok(vm.runInContext('game.enemies.filter(enemy=>enemy.gateControlled&&enemyBeforeDefenseFork(enemy,game.routeGate)).every(enemy=>enemy.route===game.routeGate.route)',world),'岔口前主力走改道目标桥');
+ const redirected=vm.runInContext('gateResult.count',world);
+ let kills=0;
+ const original=world.reportEvent;
+ world.reportEvent=event=>{if((event.kind==='hit'||event.kind==='soldier-hit')&&event.hit?.kind==='enemy-defeated')kills++;original(event);};
+ try{
+  for(let i=0;i<20000&&vm.runInContext("game.phase==='wave'&&!game.done",world);i++){
+   vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,world);
+   assert.ok(routes().active.every(route=>route==='south'),'后续出场侧袭仍走原桥');
+  }
+ }finally{world.reportEvent=original;}
+ assert.notEqual(vm.runInContext('game.phase',world),'wave','第三波结束');
+ flankComparison.push({speed,opening,before,snapshot,redirected,kills,lives:vm.runInContext('game.lives',world),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',world))});
+}
+assert.deepEqual({...flankComparison[0],speed:0},{...flankComparison[1],speed:0},'两种速度下同模拟状态的侧袭与改道一致');
+console.log('双渡口第三波固定侧袭触控对照 '+JSON.stringify(flankComparison));
+
 // In an undefended run, allow the first group to pass the fork to check split reports.
 vm.runInContext("reset('ford-trial','south');game.towers=[];game.barracks=[]",world);
 button('start');runTrialSteps(162);
