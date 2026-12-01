@@ -806,6 +806,10 @@ function drawKingdomHud(ctx,width,height,view,images){
    drawKingdomGlyph(ctx,'play',b.x+23,cy,18,color);
    text(ctx,'开战',cx+7,cy,20,KINGDOM_UI.cream,'center',b.w-36);
   }
+  else if(b.id==='start'&&state?.fordTimingLesson==='missed'&&state.phase==='build'){
+   text(ctx,'本波无可改主力',cx,cy-9,12,color,'center',b.w-8);
+   text(ctx,'开始下一波',cx,cy+11,12,KINGDOM_UI.gold,'center',b.w-8);
+  }
   else if(b.id==='start'&&!disabled&&isFordChallenge(state.trialVersion)){
    drawKingdomGlyph(ctx,'play',b.x+18,cy-9,17,color);
    text(ctx,'开打末波',cx+8,cy-9,17,color,'center',b.w-34);
