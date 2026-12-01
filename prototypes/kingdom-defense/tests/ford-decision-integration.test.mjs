@@ -102,15 +102,26 @@ assert.ok(drawn.includes('本波无可改主力'),'补防按钮存在时仍能�
 for(const speed of [1,2]){
  const results={};
  for(const mode of ['paused','legacy']){
-  vm.runInContext(`reset('ford-trial','south');Math.random=()=>.5;performHud('start');game.speed=${speed};last=100;frame(150)`,world);
+  vm.runInContext(`reset('ford-trial','south');Math.random=()=>.5;performHud('start');game.speed=${speed};last=100;frame(150);game.enemies[0].d=game.routeGate.forkDistance-1`,world);
   const before=vm.runInContext('JSON.stringify({wave:game.wave,route:game.routeGate.route,queue:game.queue,enemies:game.enemies,coins:game.coins,lives:game.lives,clock:game.clock})',world);
   if(mode==='paused')vm.runInContext("performHud('gate')",world);
   else vm.runInContext('gatePreview=true',world);
   assert.equal(vm.runInContext(mode==='paused'?"kingdomActiveOverlay()?.type==='ford-decision'":"gatePreview&&defenseGateAvailable(game)",world),true,`${speed}× ${mode} 预览已打开`);
+  const openingView=JSON.parse(vm.runInContext('JSON.stringify(fordDecisionSnapshot(game))',world));
   vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',world);
-  results[mode]={before,clock:vm.runInContext('game.clock',world),initialClock:JSON.parse(before).clock};
+  const confirmationView=JSON.parse(vm.runInContext('JSON.stringify(fordDecisionSnapshot(game))',world));
+  const clock=vm.runInContext('game.clock',world);
+  vm.runInContext(mode==='paused'?"performHud('ford-decision-confirm')":"performHud('gate-confirm')",world);
+  const result=JSON.parse(vm.runInContext('JSON.stringify({used:game.routeGate.used,route:game.routeGate.route,result:gateResult,lives:game.lives})',world));
+  assert.equal(result.used,true,`${speed}× ${mode} 可确认改道`);
+  assert.equal(result.route,confirmationView.next);
+  assert.equal(result.result.count,confirmationView.movable,'确认结果使用当前实际人数');
+  results[mode]={before,clock,initialClock:JSON.parse(before).clock,openingView,confirmationView,result};
  }
  assert.equal(results.paused.before,results.legacy.before,`${speed}× 对照从相同状态开始`);
+ assert.deepEqual(results.paused.openingView,results.legacy.openingView,`${speed}× 两种预览打开时显示相同分组`);
+ assert.deepEqual(results.paused.confirmationView,results.paused.openingView,`${speed}× 暂停期间分组不变`);
+ assert.equal(results.legacy.confirmationView.movable,results.legacy.openingView.movable-1,`${speed}× 旧预览期间敌人过线后可改人数减少`);
  assert.equal(results.paused.clock,results.paused.initialClock,`${speed}× 决策页冻结模拟`);
  assert.ok(Math.abs((results.legacy.initialClock-results.legacy.clock)-.25)<1e-8,`${speed}× 旧预览按 0.5 倍速推进`);
 }
