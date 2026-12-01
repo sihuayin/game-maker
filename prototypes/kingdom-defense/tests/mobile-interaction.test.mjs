@@ -903,6 +903,11 @@ for(const bridge of ['south','north']){
  button('gate');
  const confirm=drawTrialGateFeedback();
  assert.deepEqual(confirm.signals,['gate-confirm'],'打开预览后仅高亮确认按钮');
+ assert.ok(vm.runInContext(`(() => {
+  const offset=cameraOffset(), size=kingdomEnemySize(game.enemies[0].a.sprite,kingdomSoldierSize())*camera.scale;
+  const point=positionAlongPath(game.l.paths[game.enemies[0].route],game.enemies[0].d), box=hudView().gateEnemies[0];
+  return box.x<=offset.x+point.x*camera.scale-size/2 && box.y<=offset.y+point.y*camera.scale-size;
+ })()`,world),'清单避让范围覆盖敌人实际尺寸');
  assert.ok(confirm.labels.has('已过线：北桥 2')&&confirm.labels.has('可改道：南桥 11（含待出场）')&&confirm.labels.has('固定侧袭：无'),'清单使用实战数据分别说明三组');
  assert.ok(confirm.labels.has('确认改走南桥'),'确认前可见目标桥');
  assert.match(confirm.labels.get('11 敌').font,/20px/,'确认按钮用大字显示可改道人数');
