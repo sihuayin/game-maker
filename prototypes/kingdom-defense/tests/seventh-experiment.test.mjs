@@ -29,7 +29,7 @@ for(const [mode,expected] of [['base',1],['candidate',1.5]]){
 console.log('第七关对照入口隔离与候选配置通过');
 // Exercise the real startup sequence using the isolated config and storage.
 for(const mode of ['base','candidate']){
- const handlers={},ctx=new Proxy({createPattern:()=>({})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
+ const drawn=[],handlers={},ctx=new Proxy({createPattern:()=>({}),fillText:value=>drawn.push(value)},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
  const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:(name,fn)=>{handlers[name]=fn;},setPointerCapture:()=>{}};
  const realStorage=new Map([['kingdom-defense-progress-v1','original']]);
  const win={devicePixelRatio:1,location:{search:`?mode=${mode}`},matchMedia:()=>({matches:false}),addEventListener:()=>{},localStorage:{getItem:k=>realStorage.get(k),setItem:(k,v)=>realStorage.set(k,v)},fetch:async()=>({ok:true,json:async()=>structuredClone(fixture)})};
@@ -60,6 +60,11 @@ for(const mode of ['base','candidate']){
  assert.equal(vm.runInContext('game.i',world),6,'重试留在第七关');
  assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:1,'重试保留选择的倍率');
  assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','建塔与重试仍不写入正式存档');
+ vm.runInContext("buildTower(game,0,'archer',content.towers);performHud('start');if(overlay?.supportGuide)performHud('lesson-close');for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+ assert.equal(vm.runInContext('game.phase',world),'build','首波自然结束后进入布防');
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(drawn.includes('波间可补塔 · 备战下波'),'首波后画布提示波间可补塔');
+ vm.runInContext('reset(6)',world);
  // Play the full level using normal resources, then check the victory write and next level.
  vm.runInContext("overlay=null;Math.random=()=>.5",world);
  for(let wave=0;wave<fixture.levels[6].waves.length;wave++){

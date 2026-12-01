@@ -558,6 +558,8 @@ function reportEvent(event){
   const {base,bonus}=lastWaveReward;
   const summary=kingdomWaveLeaks();
   hint=bonus?`补给+${base} · 零漏+${bonus}`:summary?`${summary} · +${base}金币`:`守城补给 +${base}金币`;
+  if(game.i===6&&game.wave===1&&game.towers.length+game.barracks.length<game.l.slots.length&&
+   game.coins>=content.towers.archer.cost)hint='波间可补塔 · 备战下波';
   if(missedFordLesson)hint='本波没有可改主力';
   if(game.supportLastEnd?.wave===game.wave)hint+=game.supportLastEnd.reason==='defeated'?' · 援军阵亡':' · 援军撤离';
   const scout=nextKingdomWaveScout();
