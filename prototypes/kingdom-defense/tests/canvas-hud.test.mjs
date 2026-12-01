@@ -110,6 +110,19 @@ for(const [width,height,left,right,bottom,top=0] of deviceSizes){
   assert.ok(layout.chrome.includes(panel),'战场提示避开清单');
  }
 }
+for(const anchor of [{x:150,y:100},{x:390,y:130}]){
+ const gate={training:true,choosing:true,preview:true,available:true,anchor:{x:284,y:160}};
+ const view={gate,navigation:true,state:{phase:'wave'},anchor,items:Array.from({length:6},(_,i)=>({id:`build:${i}`}))};
+ const layout=world.kingdomHudLayout(568,320,view);
+ assert.ok(layout.gateSummary,'选点时清单仍然可见');
+ assert.ok(!overlaps(layout.gateSummary,layout.tray),'清单避开建造菜单');
+}
+{
+ const gate={training:true,preview:true,available:true,anchor:{x:284,y:160}};
+ const view={gate,state:{phase:'wave'},gateEnemies:[{x:364,y:130,w:196,h:66}]};
+ const layout=world.kingdomHudLayout(568,320,view);
+ assert.ok(layout.gateSummary&&!overlaps(layout.gateSummary,view.gateEnemies[0]),'有空间时清单避开敌人');
+}
 for(const [width,height,left,right,bottom] of [[320,568,0,0,0],...deviceSizes]){
  const gate={choosing:true,preview:true,available:true};
  const layout=world.kingdomHudLayout(width,height,{gate,navigation:true,insets:{left,right,bottom},state:{phase:'wave'}});

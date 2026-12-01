@@ -2719,6 +2719,11 @@ function hudView(drawMap=false){
   else if((view.gate.intro||view.gate.preview&&!view.gate.preparing)&&!visible)view.hint='';
   const {x,y}=game.levelConfig.routeGate;
   view.gate.anchor={x:offset.x+x*camera.scale,y:offset.y+(y-49)*camera.scale};
+  if(view.gate.training&&view.gate.preview)view.gateEnemies=game.enemies.filter(enemy=>!enemy.remove).map(enemy=>{
+   const path=enemy.route===undefined?game.l.path:game.l.paths[enemy.route];
+   const point=positionAlongPath(path,enemy.d),radius=22*camera.scale;
+   return {x:offset.x+point.x*camera.scale-radius,y:offset.y+point.y*camera.scale-radius,w:radius*2,h:radius*2};
+  });
  }
  if(view.items.length&&landscape){
   view.repairChoices=showRepairStatus||followUp&&building?.unit===followUp.tower?null:kingdomRepairChoices();

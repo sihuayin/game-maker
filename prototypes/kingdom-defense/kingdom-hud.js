@@ -399,12 +399,20 @@ function kingdomHudLayout(width,height,view){
  }
  let gateSummary=null;
  if(!view.overlay&&view.gate?.training&&view.gate.preview){
-  const w=Math.min(196,span),h=66;
+  const h=66;
   const capsuleRect=capsule?{x:capsule.left,y:capsule.top,w:capsule.right-capsule.left,h:capsule.bottom-capsule.top}:null;
   const occupied=[...buttons,...options,status,title.w>=66?title:null,map,tray,closeSelection,gateMarker,hint,routeChoice,supportNotice,spearHint,capsuleRect].filter(Boolean);
-  for(let y=bottom-h;y>=top&&!gateSummary;y-=6)for(let x=right-w;x>=left;x-=6){
-   const candidate={x,y,w,h};
-   if(occupied.every(rect=>!kingdomRectOverlap(candidate,rect))){gateSummary=candidate;break;}
+  let bestEnemyOverlap=Infinity;
+  for(const width of [196,166]){
+   const w=Math.min(width,span);
+   for(let y=bottom-h;y>=top&&bestEnemyOverlap>0;y-=6)for(let x=right-w;x>=left;x-=6){
+    const candidate={x,y,w,h};
+    if(occupied.some(rect=>kingdomRectOverlap(candidate,rect)))continue;
+    const enemyOverlap=(view.gateEnemies??[]).reduce((sum,rect)=>sum+kingdomRectOverlap(candidate,rect),0);
+    if(enemyOverlap<bestEnemyOverlap){gateSummary=candidate;bestEnemyOverlap=enemyOverlap;}
+    if(!enemyOverlap)break;
+   }
+   if(bestEnemyOverlap===0)break;
   }
   if(gateSummary)chrome.push(gateSummary);
  }
