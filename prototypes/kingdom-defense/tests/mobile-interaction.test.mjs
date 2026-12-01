@@ -672,6 +672,23 @@ button('pause');tutorialButton('wave-mode');tutorialButton('wave-mode');tutorial
 assert.equal(vm.runInContext('game.countdown',world),null,'暂停中切换自动模式不跳过首次布防');
 console.log(`首玩试守确认后 ${firstGroupHit.toFixed(2)} 秒群伤、${firstIntroMultiKill.toFixed(2)} 秒多杀`);
 const openingTrial=vm.runInContext("kingdomLevelConfig(FORD_TRIAL,'south')",world);
+{
+ const outcome=vm.runInContext(`(()=>{
+  const old=game,oldCrossings=fordCrossings,oldHint=hint;
+  try{
+   reset('ford-trial','south','base',null,true);
+   game.phase='wave';game.wave=2;game.fordTimingLesson='approach';
+   game.routeGate.used=false;game.routeGate.route='north';
+   game.queue=[{id:'goblin'}];
+   game.enemies=[{a:{sprite:'brute'},gateControlled:true,route:'north',d:0,hp:0,remove:true}];
+   fordCrossings={seen:new WeakSet(),counts:{},frontCount:1};
+   reportEvent({kind:'step-end'});
+   return {lesson:game.fordTimingLesson,defeated:game.fordFrontDefeated};
+  }finally{game=old;fordCrossings=oldCrossings;hint=oldHint;}
+ })()`,world);
+ assert.equal(outcome.lesson,'choose','重甲在过线前被击败时教学仍进入选择');
+ assert.equal(outcome.defeated,true,'被击败提示依据真实过线记录');
+}
 for(const {slot,type} of world.fixture.fordTrial.openings.north){mapTap(...openingTrial.slots[slot]);button(`build:${type}`);}
 button('gate');
 assert.ok(drawTrialGateFeedback().labels.has('仅预览')&&drawn.includes('开战后确认'),'布防预览明确说明路线尚未改动');

@@ -378,11 +378,16 @@ function reportEvent(event){
  if(event.kind==='step-end'&&!game.support&&(hint==='援军仍在场，撤离后可再次召唤'||hint==='援军仍在场，本关次数已用完'))hint='';
  if(event.kind==='step-end'&&fordCrossings){
   for(const enemy of game.enemies)recordFordCrossing(enemy);
-  if(game.wave===2&&game.fordTimingLesson==='approach'&&fordTimingStatus(game.levelConfig.waves[1],defenseGateAvailable(game))==='ready'){
+  const teaching=game.trialBridge&&game.wave===2&&game.fordTimingLesson==='approach'?fordDecisionTeachingStatus(game):null;
+  if(teaching==='ready'){
+   const front=game.levelConfig.waves[1].timing.front;
+   game.fordFrontDefeated=(fordCrossings.counts[front]??0)<fordCrossings.frontCount;
    game.fordTimingLesson='choose';
    selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;
    game.loot.placing=false;
    viewDirty=true;
+  }else if(teaching==='closed'){
+   game.fordTimingLesson='missed';hint='主力已过线，本波无法改道';viewDirty=true;
   }
   return;
  }
