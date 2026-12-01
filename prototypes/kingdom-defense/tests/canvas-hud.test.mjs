@@ -330,8 +330,8 @@ const roadMarks=Array.from({length:11},(_,i)=>({x:260+i*32,y:baseTray.tray.y+27}
 const clearTray=world.kingdomHudLayout(844,390,{state:{phase:'build'},anchor:{x:422,y:223},items:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],roadMarks});
 assert.notEqual(clearTray.tray.y,baseTray.tray.y,'建造面板有空间时避开主路');
 // The in-game UI uses each of the actual skin assets, including the result panel.
-const calls=[],labels=[],circles=[],textWidths=[];
-const ctx=new Proxy({drawImage:(img,...args)=>calls.push([img.id,args]),fillText:(value,x,y,maxWidth)=>{labels.push(value);textWidths.push({value,maxWidth});},arc:(x,y,r)=>circles.push({x,y,r})},
+const calls=[],labels=[],circles=[],textWidths=[],textPositions=[];
+const ctx=new Proxy({drawImage:(img,...args)=>calls.push([img.id,args]),fillText:(value,x,y,maxWidth)=>{labels.push(value);textWidths.push({value,maxWidth});textPositions.push({value,x,y});},arc:(x,y,r)=>circles.push({x,y,r})},
  {get:(target,key)=>key in target?target[key]:()=>{},set:(target,key,value)=>{target[key]=value;return true;}});
 const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>[id,{id,complete:true,naturalWidth:512,naturalHeight:512}]));
 {
@@ -339,7 +339,13 @@ const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>
  const snapshot={route:'north',next:'south',movable:11,locked:{north:2,south:0},fixed:{north:0,south:4}};
  const view={insets:{left:24,top:24,bottom:18},overlay:{type:'ford-decision',mode:'lesson',snapshot,frontDefeated:true}};
  world.drawKingdomHud(ctx,480,270,view,images);
- assert.ok(['已过线：北桥 2','可改道：南桥 11','固定侧袭：南桥 4','重甲已被击败，可自行选择'].every(label=>labels.includes(label)),'决策页绘制真实数据及重甲提示');
+ assert.ok(['已过线：北桥 2','可改道：南桥 11','固定侧袭：南桥 4','重甲已败 · 可改含待出场'].every(label=>labels.includes(label)),'决策页绘制真实数据及重甲提示');
+ textPositions.length=0;
+ const compactView={...view,insets:{left:24,top:80,bottom:18}};
+ const compactLayout=world.drawKingdomHud(ctx,480,270,compactView,images);
+ const fixed=textPositions.find(item=>item.value==='固定侧袭：南桥 4');
+ const note=textPositions.find(item=>item.value==='重甲已败 · 可改含待出场');
+ assert.ok(note.y-fixed.y>=12&&note.y+6<=compactLayout.overlayButtons[0].y,'大顶部安全区内数据、说明及按钮分开');
 }
 for(const id of Object.keys(images))assert.ok((await readFile(new URL(`../assets/${id}.png`,import.meta.url))).length>0,`${id} 素材可加载`);
 const state={lives:10,coins:150,wave:1,l:{waves:3},levelConfig:{name:'绿谷边境'},phase:'build'};
