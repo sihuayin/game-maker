@@ -60,8 +60,15 @@ for(const mode of ['base','candidate']){
  assert.equal(vm.runInContext('game.i',world),6,'重试留在第七关');
  assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:1,'重试保留选择的倍率');
  assert.equal(realStorage.get('kingdom-defense-progress-v1'),'original','建塔与重试仍不写入正式存档');
- vm.runInContext("buildTower(game,0,'archer',content.towers);performHud('start');if(overlay?.supportGuide)performHud('lesson-close');for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+ vm.runInContext("buildTower(game,0,'archer',content.towers);performHud('start');if(overlay?.supportGuide)performHud('lesson-close')",world);
+ tap(point.x,point.y);
+ assert.ok(vm.runInContext('layout().tray',world),'战中选塔后菜单打开');
+ vm.runInContext("for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
  assert.equal(vm.runInContext('game.phase',world),'build','首波自然结束后进入布防');
+ drawn.length=0;vm.runInContext('draw()',world);
+ assert.ok(!drawn.includes(`补给+${fixture.levels[6].waves[0].reward} · 可补塔`),'塔菜单打开时提示让位');
+ const close=vm.runInContext('layout().closeSelection',world);
+ tap(close.x+close.w/2,close.y+close.h/2);
  drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.includes(`补给+${fixture.levels[6].waves[0].reward} · 可补塔`),'首波后画布同时提示补给和补塔');
  vm.runInContext('reset(6)',world);

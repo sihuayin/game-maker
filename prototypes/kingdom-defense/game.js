@@ -3215,7 +3215,7 @@ function performHud(id){
   if(overlay?.nextName)openKingdomLevel(game.i+1,{back:{...overlay,nextIn:null}});
   return;
  }
- if(id==='close-selection'){selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;hint='';return;}
+ if(id==='close-selection'){selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;if(!hint.endsWith(' · 可补塔'))hint='';return;}
  if(selected===null||game.paused||game.done)return;
  const building=selectedKingdomBuilding();
  const barracks=building?.type==='barracks'?building.unit:null,tower=building&&!barracks?building.unit:null;
