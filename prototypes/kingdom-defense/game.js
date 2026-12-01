@@ -2903,12 +2903,22 @@ function performHud(id){
    game.routeGate.used=true;finishFordTimingLesson('keep');dismissFordDecision();return;
   }
   if(id==='ford-decision-confirm'&&(page.mode==='battle'||page.mode==='lesson')){
+   if(!validFordDecision(fordDecision,game)){dismissFordDecision();hint='战况已变化，请重新查看';return;}
    const view=fordDecision.snapshot,turn=game.trialReport?fordTurnSnapshot(view):null;
    if(!commitFordDecision(fordDecision,game,{waitingForHeavy:game.fordTimingLesson==='approach'&&fordDecisionTeachingStatus(game)==='waiting'})){
     dismissFordDecision();hint='战况已变化，请重新查看';return;
    }
    if(page.mode==='lesson'||game.fordTimingLesson==='observing')finishFordTimingLesson(null);
    gateAnimation=.42;gatePulse=FORD_PULSE_DURATION;gateResult={route:view.next,count:view.movable};
+   if(fordIntroActive()){
+    const [x,y]=game.levelConfig.routeGate.bridges[view.next];
+    addKingdomBattleMark({x,y},`${view.movable} 敌改道`,KINGDOM_ROUTES[view.next].color,1.8,{bridge:view.next});
+   }else if(battleFeedback){
+    const bridges=game.levelConfig.routeGate.bridges;
+    const [fromX,fromY]=bridges[view.route],[toX,toY]=bridges[view.next];
+    addKingdomBattleMark({x:fromX,y:fromY},`${FORD_BRIDGES[view.route]}留队 ${view.locked[view.route]}`,FORD_LOCK_COLOR,1.8,{bridge:view.route});
+    addKingdomBattleMark({x:toX,y:toY},`${FORD_BRIDGES[view.next]}改道 ${view.movable}`,KINGDOM_ROUTES[view.next].color,1.8,{bridge:view.next});
+   }
    if(turn){game.trialReport.redirected+=turn.count;game.trialReport.turns.push(turn);}
    dismissFordDecision();sound('build');return;
   }

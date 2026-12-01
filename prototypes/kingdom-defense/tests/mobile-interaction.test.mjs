@@ -642,6 +642,8 @@ const beforeIntroTurn=Array.from(vm.runInContext('game.enemies.map(enemy=>enemy.
 tutorialButton('ford-decision-confirm');
 assert.deepEqual(Array.from(vm.runInContext('game.enemies.map(enemy=>enemy.d)',world)),beforeIntroTurn,'确认不改变敌人位置');
 assert.equal(vm.runInContext('gateResult.count',world),8,'首波实际改道八名敌人');
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('8 敌改道'),'首波确认后保留实际改道反馈');
 const introReport=world.reportEvent;
 let introSeconds=0,flameHits=0,firstGroupHit,firstIntroMultiKill;
 world.reportEvent=event=>{

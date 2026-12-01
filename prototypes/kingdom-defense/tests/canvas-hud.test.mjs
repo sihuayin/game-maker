@@ -345,13 +345,21 @@ const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>
  const compactLayout=world.drawKingdomHud(ctx,480,270,compactView,images);
  const fixed=textPositions.find(item=>item.value==='固定侧袭：南桥 4');
  const note=textPositions.find(item=>item.value==='重甲已败 · 可改含待出场');
- const bridge=textPositions.find(item=>item.value==='入口 → 北桥 / 南桥 → 城堡');
+ const bridge=textPositions.find(item=>item.value==='入口→北桥/南桥→城堡 · 北桥拟改南桥');
  const first=textPositions.find(item=>item.value==='已过线：北桥 2');
  assert.ok(first.y-bridge.y>=12,'双桥示意不遮挡首行数据');
  assert.ok(note.y-fixed.y>=12&&note.y+6<=compactLayout.overlayButtons[0].y,'大顶部安全区内数据、说明及按钮分开');
  labels.length=0;
  world.drawKingdomHud(ctx,480,270,{...view,overlay:{...view.overlay,mode:'waiting'}},images);
  assert.ok(labels.includes('重甲未过线 · 可改含待出场'),'等待重甲时仍解释待出场');
+ textPositions.length=0;
+ const tinyLayout=world.drawKingdomHud(ctx,480,270,{...view,insets:{left:24,top:100,bottom:18}},images);
+ const tinyFixed=textPositions.find(item=>item.value==='固定侧袭：南桥 4');
+ const tinyNote=textPositions.find(item=>item.value==='重甲已败 · 可改含待出场');
+ const tinyBridge=textPositions.find(item=>item.value==='入口→北桥/南桥→城堡 · 北桥拟改南桥');
+ const tinyFirst=textPositions.find(item=>item.value==='已过线：北桥 2');
+ assert.ok(tinyFirst.y-tinyBridge.y>=10,'极小安全区桥线与数据分开');
+ assert.ok(tinyNote.y-tinyFixed.y>=9&&tinyNote.y+5<=tinyLayout.overlayButtons[0].y,'极小安全区说明不遮挡数据及按钮');
 }
 for(const id of Object.keys(images))assert.ok((await readFile(new URL(`../assets/${id}.png`,import.meta.url))).length>0,`${id} 素材可加载`);
 const state={lives:10,coins:150,wave:1,l:{waves:3},levelConfig:{name:'绿谷边境'},phase:'build'};
