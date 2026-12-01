@@ -40,3 +40,14 @@ function validFordDecision(ticket,state){
  const current=fordDecisionSnapshot(state);
  return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot)&&fordDecisionSignature(state)===ticket.signature;
 }
+// The teaching prompt must not wait forever for a front enemy defeated before the fork.
+function fordDecisionTeachingStatus(state){
+ const snapshot=fordDecisionSnapshot(state);
+ if(!snapshot||snapshot.preparing)return null;
+ if(!snapshot.movable||snapshot.used)return 'closed';
+ const front=state.levelConfig?.waves?.[state.wave-1]?.timing?.front;
+ if(!front)return null;
+ const pending=state.queue.some(spawn=>spawn.route===undefined&&spawn.id===front)||
+  state.enemies.some(enemy=>enemy.a?.sprite===front&&enemyBeforeDefenseFork(enemy,state.routeGate));
+ return pending?'waiting':'ready';
+}

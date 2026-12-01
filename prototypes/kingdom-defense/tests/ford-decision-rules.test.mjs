@@ -34,6 +34,16 @@ const build={phase:'build',done:false,wave:0,routeGate:{route:'north',routes:['n
 const upcoming=world.fordDecisionSnapshot(build);
 assert.equal(upcoming.preparing,true);assert.equal(upcoming.movable,1);assert.equal(upcoming.fixed.north,1);assert.equal(upcoming.route,'south');
 assert.equal(world.validFordDecision(world.openFordDecision(build),build),false,'波间不能拨闸');
+const lesson={phase:'wave',done:false,wave:2,routeGate:{route:'north',routes:['north','south'],forkDistance:100,used:false},queue:[{id:'brute'},{id:'goblin'}],enemies:[],levelConfig:{waves:[{}, {timing:{front:'brute'}}]}};
+assert.equal(world.fordDecisionTeachingStatus(lesson),'waiting','待出场的重甲仍需等待');
+lesson.queue.shift();lesson.enemies.push({gateControlled:true,d:40,route:'north',hp:20,a:{sprite:'brute'}});
+assert.equal(world.fordDecisionTeachingStatus(lesson),'waiting','岔口前的存活重甲仍需等待');
+lesson.enemies[0].d=100;
+assert.equal(world.fordDecisionTeachingStatus(lesson),'ready','重甲过线后可选择');
+lesson.enemies[0].d=40;lesson.enemies[0].hp=0;
+assert.equal(world.fordDecisionTeachingStatus(lesson),'ready','重甲被击败后不会无限等待');
+lesson.queue=[];
+assert.equal(world.fordDecisionTeachingStatus(lesson),'closed','没有可改主力时关闭教学等待');
 const invalidEnemy={gateControlled:true,d:10,route:'north',hp:0};
 const removedEnemy={gateControlled:true,d:10,route:'north',removed:true};
 const live={gateControlled:true,d:10,route:'north',hp:10};
