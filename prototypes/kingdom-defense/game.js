@@ -2008,6 +2008,27 @@ function drawKingdomRoads(context){
  if(game.routeGate&&bridge)for(const [x,y] of Object.values(level.routeGate.bridges))context.drawImage(bridge,x-68,y-39,136,82);
 }
 
+// Decorative edge silhouettes sit beneath roads, buildings and combat units.
+function drawCampaignTheme(context,id){
+ if(!['campaign-10','campaign-12','campaign-15'].includes(id))return;
+ context.save();
+ if(id==='campaign-12'){
+  context.fillStyle='#6a6652';
+  for(const [x,y] of [[0,30],[245,25],[490,25],[735,30],[0,500],[250,500],[500,500],[750,500]]){
+   context.beginPath();context.moveTo(x,y);context.lineTo(x+75,y-24);context.lineTo(x+170,y);context.lineTo(x+200,y+30);context.lineTo(x,y+30);context.closePath();context.fill();
+  }
+ }else{
+  context.fillStyle=id==='campaign-10'?'#626658':'#777767';
+  for(const y of [10,500])for(let x=0;x<1000;x+=70){
+   context.fillRect(x,y,58,32);context.fillRect(x+10,y-8,15,10);context.fillRect(x+37,y-8,15,10);
+  }
+  if(id==='campaign-10'){
+   context.fillStyle='#3e4b3e';
+   for(const [x,y] of [[140,10],[490,10],[770,500]])context.fillRect(x,y,28,32);
+  }
+ }
+ context.restore();
+}
 function drawKingdomTerrain(context,offset,bounds){
  const {dpr}=screen;
  context.setTransform(dpr,0,0,dpr,0,0);
@@ -2016,6 +2037,7 @@ function drawKingdomTerrain(context,offset,bounds){
  const w=bounds.right-bounds.left,h=bounds.bottom-bounds.top;
  context.fillStyle=kingdomGroundPattern(context,`ground-${game.levelConfig.theme}`,'#3b5934');
  context.fillRect(bounds.left,bounds.top,w,h);
+ drawCampaignTheme(context,game.levelConfig.id);
  const backdrop=game.levelConfig.battleArt?.backdrop;
  if(backdrop){
   context.fillStyle='#24352959';context.fillRect(bounds.left,bounds.top,w,h);
