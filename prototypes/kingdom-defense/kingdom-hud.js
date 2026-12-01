@@ -162,7 +162,8 @@ function kingdomHudLayout(width,height,view){
  if(anchor&&items.length&&(landscape||detailLines)){
   const ceiling=landscape?controlsY+tap+3:top+100,floor=bottom-actionTap-3;
   const managing=items[0].glyph!==undefined;
-  const idealWidth=managing?Math.max(48,tap):compact?64:76;
+  const compactFordMenu=!!(view.gate?.training&&view.gate.choosing&&compact&&!managing&&items.length>4);
+  const idealWidth=managing?Math.max(48,tap):compactFordMenu?44:compact?64:76;
   const obstacles=[map,gateMarker,...buttons,...(view.gate?.training&&view.gate.preview?[routeChoice]:[])].filter(Boolean);
   const availableHeight=floor-ceiling;
   const plainHeader=view.buildingInfo?.details&&availableHeight>=116?60:44;
@@ -182,7 +183,7 @@ function kingdomHudLayout(width,height,view){
     view.roadMarks??[],view.repairRoadMarks??[],preferredSide);
    return {panel,cardWidth,cardHeight,gap,header,sideDetails,detailWidth};
   };
-  const canGrid=!managing&&landscape&&items.length>4&&availableHeight>=plainHeader+8+2*48+6;
+  const canGrid=!managing&&landscape&&items.length>4&&(compactFordMenu||availableHeight>=plainHeader+8+2*48+6);
   let columns=canGrid?3:items.length;
   const preferredSide=detailLines?place(columns,null).panel.side:null;
   let arrangement=place(columns,detailLines,preferredSide);

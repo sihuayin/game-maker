@@ -134,6 +134,16 @@ for(const anchor of [{x:150,y:100},{x:390,y:130}]){
  assert.ok(layout.options.every(option=>!overlaps(option,layout.routeChoice)),'管理按钮不被暂停说明遮挡');
 }
 {
+ const gate={training:true,choosing:true,preview:true,available:true,anchor:{x:240,y:135}};
+ const view={gate,navigation:true,insets:{left:24,bottom:18},state:{phase:'wave'},anchor:{x:154,y:110},items:Array.from({length:6},(_,i)=>({id:`build:${i}`}))};
+ const layout=world.kingdomHudLayout(480,270,view);
+ assert.ok(layout.gateSummary&&!overlaps(layout.tray,layout.routeChoice),'短屏六塔菜单与分流预览共存');
+ for(const option of layout.options){
+  assert.ok(option.w>=44&&option.h>=44,'建造操作保留触控大小');
+  assert.ok([...layout.buttons,layout.routeChoice].every(rect=>!overlaps(option,rect)),'建造操作不被选路遮挡');
+ }
+}
+{
  const gate={training:true,preview:true,available:true,anchor:{x:284,y:160}};
  const view={gate,state:{phase:'wave'},gateEnemies:[{x:364,y:130,w:196,h:66}]};
  const layout=world.kingdomHudLayout(568,320,view);
