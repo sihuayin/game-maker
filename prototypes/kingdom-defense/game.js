@@ -1643,14 +1643,14 @@ function kingdomGateView(){
  const campaignTiming=!game.trialBridge&&wave.timing;
  const front=!preparing&&campaignTiming?.front;
  let movable=0,frontCanMove=false;
- for(const spawn of pending){
+ if(!game.trialBridge)for(const spawn of pending){
   if(spawn.route===undefined){
    movable++;
    if(front&&content.enemies[spawn.id].sprite===front)frontCanMove=true;
   }
   else fixed[spawn.route]++;
  }
- if(!preparing)for(const enemy of game.enemies){
+ if(!game.trialBridge&&!preparing)for(const enemy of game.enemies){
   if(enemy.remove||enemy.removed||enemy.hp<=0)continue;
   if(!enemy.gateControlled)fixed[enemy.route]++;
   else if(enemyBeforeDefenseFork(enemy,gate)){

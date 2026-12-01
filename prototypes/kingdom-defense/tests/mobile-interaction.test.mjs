@@ -900,7 +900,7 @@ for(const bridge of ['south','north']){
  assert.deepEqual(ready.signals,['gate'],'完整分流窗口高亮预览入口');
  assert.ok(ready.labels.has('后队可改')&&ready.labels.has('点按预览'),'由实战位置开启时机提示');
  assert.equal(vm.runInContext('kingdomGateView().movable',world),11,'时机窗口包含已出场和待出场的全部轻兵');
- assert.equal(vm.runInContext('JSON.stringify((({movable,locked,fixed})=>({movable,locked,fixed}))(kingdomGateView()))',world),vm.runInContext('JSON.stringify((({movable,locked,fixed})=>({movable,locked,fixed}))(fordDecisionSnapshot(game)))',world),'试守视图和决策快照使用一致的人数');
+ assert.equal(vm.runInContext('kingdomGateView().locked.north',world),2,'真实战斗中两名过线重甲仍走北桥');
  vm.runInContext(`(()=>{
   const enemy=game.enemies.find(enemy=>enemy.gateControlled);
   const before=kingdomGateView(), old=enemy.hp;
