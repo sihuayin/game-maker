@@ -17,15 +17,17 @@ vm.runInContext(bytes[2].toString('utf8'),engine);
 const simulation=spawnSync(process.execPath,[simulationPath],{cwd:root,encoding:'utf8'});
 const levels=content.levels.map((level,index)=>({
  number:index+1,id:level.id??null,name:level.name,initialCoins:level.initialCoins,initialLives:level.initialLives,
+ killRewardMultiplier:level.killRewardMultiplier??1,cleanWaveBonus:level.cleanWaveBonus??0,
  availableTowers:Object.entries(content.towers).filter(([,tower])=>(tower.unlockAt??1)<=index+1).map(([id,tower])=>({id,cost:tower.cost})),
  barracksCost:content.barracks.cost,support:level.support??null,treasureWave:level.treasureWave??null,
+ treasureCandidates:level.treasureWave?['黄金枪',...(level.barricade?['工匠工具箱']:[]),...((content.towers.marker?.unlockAt??1)<=index+1&&content.towers.marker?['穿甲旗帜']:[]),'金币补给（候选不足时填充）']:[],
  routeGate:level.routeGate??null,barricade:level.barricade??null,
  waves:level.waves.map((wave,waveIndex)=>{
   const schedule=engine.createWaveSchedule(wave,level);
   const enemies={};for(const unit of schedule.queue)enemies[unit.id]=(enemies[unit.id]??0)+1;
-  return {number:waveIndex+1,enemies,total:schedule.queue.length,reward:schedule.reward??null,
-   route:wave.gateRoute??null,treasureChoice:level.treasureWave===waveIndex+1,
-   decisionOpportunities:{betweenWaves:['建造、升级、拆除和调整集结点（取决于资源与已有建筑）',...(level.barricade?['检查路障并按状态修复']:[])],
+  return {number:waveIndex+1,enemies,total:schedule.queue.length,reward:schedule.reward??null,spawnSchedule:schedule.queue,
+   route:wave.gateRoute??null,treasureAfterWave:level.treasureWave===waveIndex+1,
+   decisionOpportunities:{beforeWave:['建造、升级、拆除和调整集结点（取决于资源与已有建筑）',...(level.barricade?['检查路障并按状态修复']:[])],
     duringWave:[...(level.routeGate?['可用窗口内选择闸门路线']:[]),...(level.support?['可用时选择援军位置']:[]),'掉落出现时选择是否使用']}};
  })
 }));
