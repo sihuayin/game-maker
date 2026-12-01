@@ -63,14 +63,16 @@ for(const mode of ['base','candidate']){
  vm.runInContext("buildTower(game,0,'archer',content.towers);performHud('start');if(overlay?.supportGuide)performHud('lesson-close')",world);
  tap(point.x,point.y);
  assert.ok(vm.runInContext('layout().tray',world),'战中选塔后菜单打开');
+ if(mode==='candidate')vm.runInContext("game.supportLastEnd={wave:1,reason:'defeated'}",world);
  vm.runInContext("for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
  assert.equal(vm.runInContext('game.phase',world),'build','首波自然结束后进入布防');
+ const expectedHint=`补给+${fixture.levels[6].waves[0].reward} · 可补塔${mode==='candidate'?' · 援军阵亡':''}`;
  drawn.length=0;vm.runInContext('draw()',world);
- assert.ok(!drawn.includes(`补给+${fixture.levels[6].waves[0].reward} · 可补塔`),'塔菜单打开时提示让位');
+ assert.ok(!drawn.includes(expectedHint),'塔菜单打开时提示让位');
  const close=vm.runInContext('layout().closeSelection',world);
  tap(close.x+close.w/2,close.y+close.h/2);
  drawn.length=0;vm.runInContext('draw()',world);
- assert.ok(drawn.includes(`补给+${fixture.levels[6].waves[0].reward} · 可补塔`),'首波后画布同时提示补给和补塔');
+ assert.ok(drawn.includes(expectedHint),'关闭菜单后画布恢复补给、补塔及援军提示');
  vm.runInContext('reset(6)',world);
  // Play the full level using normal resources, then check the victory write and next level.
  vm.runInContext("overlay=null;Math.random=()=>.5",world);
