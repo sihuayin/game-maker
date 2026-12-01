@@ -46,6 +46,16 @@ assert.equal(bannerState.markerHits,2,'未标记、士兵和零伤害不计入�
 assert.equal(bannerState.bannerHits,1,'零伤害不计为有效触发');
 marked.hp=1;
 assert.equal(e.resolveCombatHit(bannerState,marked,piercing,60).bannerTriggered,true,'致命命中也报告旗帜生效');
+assert.equal(bannerState.markerHits,2,'基础伤害已足以击杀时没有额外有效标记伤害');
+const marginal=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:100});marginal.hp=25;marginal.markTime=1;marginal.markMultiplier=1.2;
+e.resolveCombatHit(bannerState,marginal,{damage:20,attribute:'blast',sourceSlot:0},60);
+assert.equal(bannerState.markerHits,3,'标记增伤即使致命也只在实际损失大于基础伤害时计数');
+const protectedEnemy=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:100});protectedEnemy.hp=15;protectedEnemy.markTime=1;protectedEnemy.markMultiplier=1.2;
+e.resolveCombatHit(bannerState,protectedEnemy,{damage:20,attribute:'blast',sourceSlot:0},60,.5);
+assert.equal(bannerState.markerHits,4,'对照基础伤害包含旗手保护');
+const flaggedEnemy=e.spawnDefenseEnemy(bannerState,{...c.enemies.goblin,hp:100});flaggedEnemy.hp=20;flaggedEnemy.markTime=1;flaggedEnemy.markMultiplier=1.2;
+e.resolveCombatHit(bannerState,flaggedEnemy,{damage:20,attribute:'piercing',sourceSlot:0},60,.5);
+assert.equal(bannerState.markerHits,5,'对照基础伤害保留穿甲旗帜加成');
 // A single actual piercing shot can trigger the flag separately on each marked enemy.
 const rayLevel={path:[[0,0],[300,0]],slots:[[0,0]],initialCoins:200,initialLives:10,hpMultiplier:1,waves:[{reward:0,spawns:[]}]};
 const rayState=e.createDefenseState(0,{...rayLevel,cells:[],obstacles:[],waves:1},rayLevel);

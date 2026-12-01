@@ -92,10 +92,12 @@ function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
   if (!target || target.remove || target.removed) return null;
   const isEnemy = Boolean(target.a);
   const marked=isEnemy && shot.sourceSlot !== undefined && target.markTime > 0;
-  const multiplier = (1 - reduction) * (marked ? target.markMultiplier : 1) * (marked&&shot.attribute==='piercing' ? 1+(state.markPiercingBonus??0) : 1);
+  const baseMultiplier = (1 - reduction) * (marked&&shot.attribute==='piercing' ? 1+(state.markPiercingBonus??0) : 1);
+  const multiplier = baseMultiplier * (marked ? target.markMultiplier : 1);
   const before=target.hp;
   const killed = applyCombatDamage(target, shot, isEnemy, multiplier);
-  if (marked && target.markMultiplier > 1 && target.hp < before)
+  const damageWithoutMark = marked ? combatDamageAmount(target.a,shot) * baseMultiplier : 0;
+  if (marked && target.markMultiplier > 1 && Math.min(before, before-target.hp) > Math.min(before, damageWithoutMark))
     state.markerHits=(state.markerHits??0)+1;
   const bannerTriggered = marked && shot.attribute==='piercing' && (state.markPiercingBonus??0)>0 && target.hp<before;
   if (bannerTriggered)
