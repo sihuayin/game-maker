@@ -2859,7 +2859,8 @@ function performHud(id){
   return;
  }
  if(!game)return;
- if(id==='battle-details'&&overlay?.battleFacts){overlay.nextIn=null;overlay.battleDetails=true;return;}
+ if(id==='battle-details'&&overlay?.battleFacts){overlay.nextIn=null;overlay.battleDetails=true;overlay.battleDetailsPage=0;return;}
+ if(id==='battle-details-page'&&overlay?.battleDetails&&overlay.battleFacts.length+(game.spearStats?1:0)>6){overlay.battleDetailsPage=overlay.battleDetailsPage?0:1;return;}
  if(id==='battle-details-back'&&overlay?.battleFacts){overlay.battleDetails=false;return;}
  if(id==='early-support-details'&&(overlay?.earlyBattleFacts||game.supportLastEnd||game.supportBlocks)&&['win','lose'].includes(overlay?.type)){overlay.nextIn=null;overlay.supportDetails=true;return;}
  if(id==='support-details'&&overlay?.battleDetails&&game.supportLastEnd){overlay.supportDetails=true;return;}
