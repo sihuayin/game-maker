@@ -83,7 +83,7 @@ tutorialButton('resume');
 const frameRates=vm.runInContext(`(()=>{
  const render=draw;
  const replay=saving=>{
-  powerSaving=saving;reset('ford-trial','north');performHud('start');performHud('gate');
+  powerSaving=saving;reset('ford-trial','north');performHud('start');
   let renders=0;draw=()=>{renders++;};
   last=1000;lastPaint=nextPaint=0;
   for(let i=1;i<=120;i++)frame(1000+i*1000/60);
@@ -95,7 +95,7 @@ const frameRates=vm.runInContext(`(()=>{
 assert.equal(frameRates.standard.renders,120);
 assert.equal(frameRates.saving.renders,60,'两秒交战中省电模式把稳定画面更新限制为 60 次');
 assert.equal(frameRates.saving.clock,frameRates.standard.clock,'省电与标准使用相同战斗时间');
-assert.ok(frameRates.saving.preview&&frameRates.standard.preview&&frameRates.saving.clock<1.01,'两种呈现频率均保留闸门的 0.5 倍预览');
+assert.ok(!frameRates.saving.preview&&!frameRates.standard.preview,'帧率对照保持普通战斗');
 assert.equal(frameRates.saving.coins,frameRates.standard.coins);
 assert.equal(frameRates.saving.lives,frameRates.standard.lives);
 button('pause');tutorialButton('power-mode');tutorialButton('resume');
@@ -575,7 +575,8 @@ for(const [width,height] of [[568,320],[667,375]]){
  }
  vm.runInContext("reset('ford-trial','north','flank')",world);
  button('gate');
- assert.deepEqual(bridgeLabels().sort(),['北桥 · 原路','南桥 · 主力×17','侧袭×4 · 固定'].sort(),'预览移走主力时原桥仍显示固定侧袭');
+ bridgeLabels();
+ assert.ok(drawn.includes('下一波预计 · 尚未改道')&&drawn.includes('预计主力：北桥 17'),'波间显示预计信息，不提前改变路线');
 }
 Object.assign(viewport,{width:480,height:270});
 window.kingdomInsets=()=>({left:24,bottom:18,capsule:{left:384,right:472,top:8,bottom:40}});
@@ -629,25 +630,18 @@ assert.ok(firstPrompt.labels.has('等你拨闸')&&!firstPrompt.labels.has('战�
 mapTap(140,450);
 assert.equal(vm.runInContext('layout().hint',world),null,'误点地图不会增加第二条操作提示');
 button('gate');
-assert.ok(control('gate-confirm').h>=48,'小屏确认有完整触控区域');
+assert.ok(vm.runInContext("layout().overlayButtons.find(item=>item.id==='ford-decision-confirm').h>=44",world),'小屏确认保留触控面积');
 const firstPreview=drawTrialGateFeedback();
-assert.deepEqual(firstPreview.signals,['gate-confirm']);
-assert.ok(firstPreview.labels.has('确认改道')&&!firstPreview.labels.has('过线锁定')&&!firstPreview.labels.has('把敌人引到南桥'));
-assert.equal(drawn.filter(label=>label==='南桥').length,2,'首波预览在目标桥与确认按钮同时标出南桥');
-assert.match(firstPreview.labels.get('南桥').font,/22px/,'确认按钮放大目标桥名');
+assert.ok(firstPreview.labels.has('确认改道')&&firstPreview.labels.has('战斗暂停 · 分流决策'));
 vm.runInContext('frame(6200);frame(6250)',world);
-assert.ok(Math.abs(vm.runInContext('game.enemies[0].d',world)-approach-world.fixture.fordTrial.guidedOpening.speed*.025)<1e-7,'初次预览以半速推进');
+assert.equal(vm.runInContext('game.enemies[0].d',world),approach,'决策页冻结敌人');
+tutorialButton('ford-decision-back');
+assert.ok(vm.runInContext('!game.routeGate.used&&!fordDecision',world),'返回观察不消耗机会');
 button('gate');
-assert.deepEqual(drawTrialGateFeedback().signals,['gate'],'取消预览后回到同一个闸门步骤');
-button('gate');
-vm.runInContext('for(let t=6300;t<=9300;t+=50)frame(t)',world);
-assert.ok(vm.runInContext('fordIntroWaiting()&&kingdomGateView().movable===8',world),'预览留给新人充足时间且八敌仍可改道');
 const beforeIntroTurn=Array.from(vm.runInContext('game.enemies.map(enemy=>enemy.d)',world));
-button('gate-confirm');
-assert.deepEqual(Array.from(vm.runInContext('game.enemies.map(enemy=>enemy.d)',world)),beforeIntroTurn,'确认不改变已在场敌人的位置');
-drawn.length=0;vm.runInContext('draw()',world);
-assert.equal(drawn.filter(text=>text==='8 敌改道').length,1,'改道人数只在战场显示一次');
-assert.ok(!drawn.some(text=>text.includes('留队')||text==='把敌人引到南桥'||text==='已改走南桥'),'确认后收起教学和重复战果');
+tutorialButton('ford-decision-confirm');
+assert.deepEqual(Array.from(vm.runInContext('game.enemies.map(enemy=>enemy.d)',world)),beforeIntroTurn,'确认不改变敌人位置');
+assert.equal(vm.runInContext('gateResult.count',world),8,'首波实际改道八名敌人');
 const introReport=world.reportEvent;
 let introSeconds=0,flameHits=0,firstGroupHit,firstIntroMultiKill;
 world.reportEvent=event=>{
@@ -674,7 +668,7 @@ console.log(`首玩试守确认后 ${firstGroupHit.toFixed(2)} 秒群伤、${fir
 const openingTrial=vm.runInContext("kingdomLevelConfig(FORD_TRIAL,'south')",world);
 {
  const outcome=vm.runInContext(`(()=>{
-  const old=game,oldCrossings=fordCrossings,oldHint=hint,oldSelected=selected,oldDetails=detailedBuilding,oldRally=settingRally,oldPreview=buildPreview,oldDirty=viewDirty;
+  const old=game,oldCrossings=fordCrossings,oldHint=hint,oldSelected=selected,oldDetails=detailedBuilding,oldRally=settingRally,oldPreview=buildPreview,oldDirty=viewDirty,oldDecision=fordDecision;
   try{
    game={...old,routeGate:{...old.routeGate},loot:{...old.loot}};
    game.phase='wave';game.wave=2;game.fordTimingLesson='approach';
@@ -684,7 +678,7 @@ const openingTrial=vm.runInContext("kingdomLevelConfig(FORD_TRIAL,'south')",worl
    fordCrossings={seen:new WeakSet(),counts:{},frontCount:1};
    reportEvent({kind:'step-end'});
    return {lesson:game.fordTimingLesson,defeated:game.fordFrontDefeated,canConfirm:!kingdomGateView().waitingForHeavy};
-  }finally{game=old;fordCrossings=oldCrossings;hint=oldHint;selected=oldSelected;detailedBuilding=oldDetails;settingRally=oldRally;buildPreview=oldPreview;viewDirty=oldDirty;}
+  }finally{game=old;fordCrossings=oldCrossings;hint=oldHint;selected=oldSelected;detailedBuilding=oldDetails;settingRally=oldRally;buildPreview=oldPreview;viewDirty=oldDirty;fordDecision=oldDecision;}
  })()`,world);
  assert.equal(outcome.lesson,'choose','重甲在过线前被击败时教学仍进入选择');
  assert.equal(outcome.defeated,true,'被击败提示依据真实过线记录');
@@ -692,34 +686,15 @@ const openingTrial=vm.runInContext("kingdomLevelConfig(FORD_TRIAL,'south')",worl
 }
 for(const {slot,type} of world.fixture.fordTrial.openings.north){mapTap(...openingTrial.slots[slot]);button(`build:${type}`);}
 button('gate');
-assert.ok(drawTrialGateFeedback().labels.has('仅预览')&&drawn.includes('开战后确认'),'布防预览明确说明路线尚未改动');
-assert.ok(drawn.includes('北桥 · 留重甲')&&drawn.includes('南桥 · 引轻兵')&&!drawn.includes('南桥 · 主力×13'),'教学预览标明分队计划');
-button('start');
+assert.ok(drawTrialGateFeedback().labels.has('下一波预计 · 尚未改道'),'波间明确未改道');
+tutorialButton('ford-decision-back');button('start');
 assert.equal(saved.get('kingdom-defense-ford-preparation-v1'),undefined,'选择路线前不记为完成教学');
-assert.ok(vm.runInContext('kingdomGateView().preview',world),'开战保留准备时打开的路线预览');
-const waitingLesson=drawTrialGateFeedback();
-assert.ok(waitingLesson.labels.has('等重甲过线')&&!waitingLesson.labels.has('13 敌'),'确认区优先显示等待原因');
-assert.deepEqual(waitingLesson.signals,[],'等待时确认区不高亮');
-assert.equal(control('gate-confirm').disabled,true,'首次教学中重甲未过线时禁用确认');
-button('gate-confirm');vm.runInContext("performHud('gate-confirm')",world);
-assert.ok(vm.runInContext("!game.routeGate.used&&game.routeGate.route==='north'",world),'等待时误触无效并保留默认路线');
-let previewSeconds=0;
-world.reportEvent=event=>{
- if(event.kind==='step-start')previewSeconds+=event.dt;
- introReport(event);
-};
-try{vm.runInContext('last=34500;frame(34550)',world);}finally{world.reportEvent=introReport;}
-assert.ok(Math.abs(previewSeconds-.05)<1e-7,'首次教学保留路线预览，以正常速度推进到选择点');
 button('gate');
-assert.ok(drawTrialGateFeedback().labels.has('重甲留北桥'),'未预览时仍能看见分队计划');
-vm.runInContext("for(let t=34600;t<=44500&&kingdomGateView().timing!=='ready';t+=50)frame(t)",world);
-const readyLesson=drawTrialGateFeedback();
-assert.ok(vm.runInContext('kingdomGateView().choosing',world),'开战后 10 秒内到达自动暂停选择点');
-assert.deepEqual(readyLesson.signals,['gate-confirm']);
-assert.ok(['改走南桥','11 名轻兵','保留原路','全队走北桥'].every(label=>readyLesson.labels.has(label)),'去向与人数独立成行');
-assert.match(readyLesson.labels.get('11 名轻兵').font,/22px/,'人数和单位以大字一起显示');
-assert.equal(control('gate-confirm').disabled,false,'重甲过线后可以确认');
-assert.ok(readyLesson.labels.has('暂停选路')&&readyLesson.labels.has('选路后可继续建塔'),'选择区就近解释为何暂停及何时能建塔');
+assert.equal(vm.runInContext('kingdomActiveOverlay().mode',world),'waiting','提前查看提示等待重甲');
+assert.ok(!vm.runInContext("layout().overlayButtons.some(item=>item.id==='ford-decision-confirm')",world),'等待时不可确认');
+tutorialButton('ford-decision-back');
+vm.runInContext("for(let t=34600;t<=44500&&game.fordTimingLesson!=='choose';t+=50)frame(t)",world);
+assert.equal(vm.runInContext('kingdomActiveOverlay().mode',world),'lesson','重甲处理后自动进入教学决策');
 const choiceState=vm.runInContext(`({
  lesson:game.fordTimingLesson,preview:gatePreview,used:game.routeGate.used,seen:fordPreparationSeen
 })`,world);
@@ -728,13 +703,13 @@ vm.runInContext('frame(50000);frame(80000);draw()',world);
 assert.equal(vm.runInContext('JSON.stringify(game.enemies.map(enemy=>enemy.d))',world),waitingDistances,'等待选择期间敌人未移动');
 mapTap(...openingTrial.slots[2]);
 assert.ok(vm.runInContext("kingdomGateView().choosing&&kingdomGateView().preview&&kingdomGateView().movable===11",world),'误点地图不会关闭选择或消耗完整改道窗口');
-button('gate-keep');
+tutorialButton('ford-decision-keep');
 assert.ok(vm.runInContext("kingdomLiveBattle()&&game.routeGate.used&&game.routeGate.route==='north'&&game.enemies.every(enemy=>enemy.route==='north')",world),'保留原路后全部敌人继续走北桥');
 assert.ok(drawTrialGateFeedback().labels.has('已保留原路'),'明确反馈保留原路');
 assert.ok(vm.runInContext("!game.trialReport.turns.some(turn=>turn.wave===2)",world),'保留原路不会记为一次改道');
 assert.equal(saved.get('kingdom-defense-ford-preparation-v1'),'done','选择保留原路也完成教学');
 world.choiceState=choiceState;
-vm.runInContext('game.fordTimingLesson=choiceState.lesson;gatePreview=choiceState.preview;game.routeGate.used=choiceState.used;fordPreparationSeen=choiceState.seen',world);
+vm.runInContext('game.fordTimingLesson=choiceState.lesson;gatePreview=choiceState.preview;game.routeGate.used=choiceState.used;fordPreparationSeen=choiceState.seen;fordDecision=openFordDecision(game)',world);
 saved.delete('kingdom-defense-ford-preparation-v1');
 const secondWave=measureTrialSecondWave();
 assert.equal(saved.get('kingdom-defense-ford-preparation-v1'),'done','确认后记录完成教学');
@@ -799,18 +774,15 @@ const gateTap=vm.runInContext("layout().gateMarker",world);
 assert.ok(gateTap,'可点战场闸门，也可点底部按钮');
 tap(gateTap.x+gateTap.w/2,gateTap.y+gateTap.h/2);
 vm.runInContext('draw()',world);
-assert.ok(drawn.includes('预览南桥')&&drawn.some(text=>text.startsWith('南桥 · 主力×')),'开波前显示改道路线与受影响的主力');
-assert.equal(vm.runInContext('game.routeGate.used',world),false,'布防预览不消耗改道');
-button('speed');button('start');
-vm.runInContext('last=100;frame(150)',world);
-const slowClock=vm.runInContext('game.clock',world);
-vm.runInContext('frame(200)',world);
-assert.ok(Math.abs(slowClock-vm.runInContext('game.clock',world)-.025)<1e-9,'闸门预览以 0.5 倍速推进战斗');
-button('gate');
-const restoredClock=vm.runInContext('game.clock',world);
-vm.runInContext('frame(250)',world);
-assert.ok(Math.abs(restoredClock-vm.runInContext('game.clock',world)-.1)<1e-9,'取消预览后实际恢复之前的 2 倍速');
-assert.equal(vm.runInContext('game.routeGate.used',world),false,'取消预览后仍能继续改道');
+assert.ok(drawn.includes('下一波预计 · 尚未改道'),'波间预览不消耗改道');
+tutorialButton('ford-decision-back');button('speed');button('start');button('gate');
+const frozenClock=vm.runInContext('game.clock',world);
+vm.runInContext('last=100;frame(150);frame(200)',world);
+assert.equal(vm.runInContext('game.clock',world),frozenClock,'决策页冻结战斗');
+tutorialButton('ford-decision-back');
+vm.runInContext('last=200;frame(250)',world);
+assert.equal(vm.runInContext('game.speed',world),2,'返回保留先前速度');
+assert.equal(vm.runInContext('game.routeGate.used',world),false,'返回不消耗改道');
 
 function buildTrial(slot,type){mapTap(...trial.slots[slot]);button(`build:${type}`);}
 function buildTrialBridge(bridge){
@@ -821,7 +793,7 @@ function runTrialSteps(count){for(let i=0;i<count;i++)vm.runInContext(combatStep
 function measureTrialSecondWave(){
  const original=world.reportEvent;
  let battleTime=0,hitsInAttack=0,groupHit,multiKill;
- button('gate-confirm');
+ tutorialButton('ford-decision-confirm');
  world.reportEvent=event=>{
   if(event.kind==='step-start')battleTime+=event.dt;
   if(event.kind==='fired')hitsInAttack=0;
@@ -858,7 +830,7 @@ function drawTrialGateFeedback(){
 function confirmTrialGate(previewOpen=false){
  if(!previewOpen)button('gate');
  const before=vm.runInContext('game.enemies.map(({route,d})=>positionAlongPath(game.l.paths[route],d))',world);
- button('gate-confirm');
+ tutorialButton('ford-decision-confirm');
  vm.runInContext('draw()',world);
  const after=vm.runInContext('game.enemies.map(({route,d})=>positionAlongPath(game.l.paths[route],d))',world);
  assert.deepEqual(after,before,'岔口前的敌人改道时落点不跳动');
@@ -910,9 +882,9 @@ for(const bridge of ['south','north']){
  assert.ok(waiting.labels.has('先预览，再等过线'),'重甲仍在岔口前时提示提前慢速预览');
  assert.deepEqual(waiting.signals,[],'等待阶段不高亮确认时机');
  button('gate');
- assert.ok(drawTrialGateFeedback().labels.has('等两名重甲过线'),'打开预览后提示要等哪一队');
- assert.ok(!control('gate-confirm').disabled,'普通试守仍可自行选择提前改道');
- button('gate');
+ assert.ok(drawTrialGateFeedback().labels.has('战斗暂停 · 分流决策'),'打开决策页暂停战斗');
+ assert.ok(vm.runInContext("layout().overlayButtons.some(item=>item.id==='ford-decision-confirm')",world),'普通试守可提前改道');
+ tutorialButton('ford-decision-back');
  waitForTrialGateWindow();
  const ready=drawTrialGateFeedback();
  assert.deepEqual(ready.signals,['gate'],'完整分流窗口高亮预览入口');
@@ -929,20 +901,9 @@ for(const bridge of ['south','north']){
  })()`,world);
  button('gate');
  const confirm=drawTrialGateFeedback();
- assert.deepEqual(confirm.signals,['gate-confirm'],'打开预览后仅高亮确认按钮');
- assert.ok(vm.runInContext(`(() => {
-  const offset=cameraOffset(), size=kingdomEnemySize(game.enemies[0].a.sprite,kingdomSoldierSize())*camera.scale;
-  const point=positionAlongPath(game.l.paths[game.enemies[0].route],game.enemies[0].d), box=hudView().gateEnemies[0];
-  return box.x<=offset.x+point.x*camera.scale-size/2 && box.y<=offset.y+point.y*camera.scale-size;
- })()`,world),'清单避让范围覆盖敌人实际尺寸');
- assert.ok(confirm.labels.has('已过线：北桥 2')&&confirm.labels.has('可改道：南桥 11（含待出场）')&&confirm.labels.has('固定侧袭：无'),'清单使用实战数据分别说明三组');
- assert.ok(confirm.labels.has('确认改走南桥'),'确认前可见目标桥');
- assert.match(confirm.labels.get('11 敌').font,/20px/,'确认按钮用大字显示可改道人数');
- assert.ok(drawn.includes('过线锁定')&&drawn.includes('北桥 · 锁定 2')&&!drawn.includes('南桥 · 改道 11'),'桥牌讲已锁定队伍，确认按钮讲能改道的人数');
- assert.ok(!drawn.includes('改道人数含待出场主力'),'实战预览收起额外说明');
- button('gate');
- assert.deepEqual(drawTrialGateFeedback().signals,['gate'],'取消预览后高亮回到闸门');
- assert.ok(!drawn.includes('固定侧袭：无'),'取消后收起清单');
+ assert.ok(confirm.labels.has('已过线：北桥 2')&&confirm.labels.has('可改道：南桥 11')&&confirm.labels.has('固定侧袭：无'),'决策页按真实状态显示三组');
+ tutorialButton('ford-decision-back');
+ assert.ok(!vm.runInContext('game.routeGate.used',world),'返回不消耗改道');
  button('gate');
  confirmTrialGate(true);
  const result=drawTrialGateFeedback();
@@ -966,8 +927,8 @@ for(const bridge of ['south','north']){
  button('start');runTrialSteps(42);
  if(bridge==='south'){
   button('gate');drawn.length=0;vm.runInContext('draw()',world);
-  assert.ok(drawn.includes('17 敌')&&drawn.includes('南桥 · 固定侧袭 4')&&!drawn.includes('南桥 · 改道 17'),'确认按钮和固定侧袭桥牌各显示对应的一组人');
-  assert.ok(drawn.includes('已过线：无')&&drawn.includes('可改道：南桥 17（含待出场）')&&drawn.includes('固定侧袭：南桥 4'),'末波清单区分未出场主力和固定侧袭');
+  assert.ok(drawn.includes('可改道：南桥 17')&&drawn.includes('固定侧袭：南桥 4'),'决策页区分主力和固定侧袭');
+  assert.ok(drawn.includes('已过线：无')&&drawn.includes('可改人数包含待出场主力'),'末波清单解释待出场主力');
   confirmTrialGate(true);
  }
  assert.equal(vm.runInContext('game.routeGate.route',world),bridge,'北桥打法留主力原路，南桥打法主动改道');
@@ -1151,34 +1112,25 @@ for(const timing of ['early','late','none']){
  if(timing==='early')confirmTrialGate();
  if(timing==='late'){
   waitForTrialGateWindow();
-  button('gate');
-  assert.equal(vm.runInContext('kingdomGateView().movable',world),11,'开始预览仍有十一名轻兵可以改道');
+  assert.equal(vm.runInContext('kingdomGateView().movable',world),11,'开始观察仍有十一名轻兵可以改道');
   for(let i=0;i<160&&vm.runInContext('kingdomGateView().movable',world)>2;i++)runTrialSteps(1);
   assert.equal(vm.runInContext('kingdomGateView().timing',world),'late','后队有敌人越过岔口时显示部分错过');
   const remaining=vm.runInContext('kingdomGateView().movable',world);
   const locked=vm.runInContext('kingdomGateView().locked.north',world);
   assert.ok(remaining>0&&remaining<11&&locked>2,'轻兵过线后，改道人数减少且锁定人数增加');
   assert.equal(remaining+locked,vm.runInContext('game.queue.length+game.enemies.length',world),'两牌人数和仍在波次中的主力一致');
+  button('gate');
   const late=drawTrialGateFeedback();
-  assert.deepEqual(late.signals,[],'有轻兵过线后撤下时机高亮');
-  assert.ok(late.labels.has(`已过线：北桥 ${locked}`)&&late.labels.has(`可改道：南桥 ${remaining}（含待出场）`),'清单随敌人过线实时更新');
-  assert.ok(late.labels.has('后队已有敌过线'),'提示部分轻兵已锁定路线');
-  assert.ok(drawn.includes(`北桥 · 锁定 ${locked}`)&&!drawn.includes(`南桥 · 改道 ${remaining}`)&&late.labels.has(`${remaining} 敌`),'战场路牌与确认按钮同步更新各自的计数');
+  assert.ok(late.labels.has(`已过线：北桥 ${locked}`)&&late.labels.has(`可改道：南桥 ${remaining}`),'决策页显示实际人数');
   confirmTrialGate(true);
   assert.equal(vm.runInContext('gateResult.count',world),remaining,'实际改道数量与确认时的预览相同');
   assert.ok(drawTrialGateFeedback().labels.has(`${remaining} 敌改道`),'晚拨的结果使用实际改道人数');
  }
  if(timing==='none'){
   waitForTrialGateWindow();
-  button('gate');
-  const confirm=vm.runInContext("layout().buttons.find(({id})=>id==='gate-confirm')",world);
-  const touch={pointerId:1,isPrimary:true,clientX:confirm.x+confirm.w/2,clientY:confirm.y+confirm.h/2};
-  events.pointerdown(touch);
   for(let i=0;i<160&&vm.runInContext('defenseGateAvailable(game)',world);i++)runTrialSteps(1);
   assert.equal(vm.runInContext('defenseGateAvailable(game)',world),false,'全部主力过线后窗口关闭');
-  vm.runInContext('last=100;frame(150)',world);
-  events.pointerup(touch);
-  assert.ok(vm.runInContext("!gatePreview&&!gateResult&&game.routeGate.route==='north'",world),'窗口关闭后松手不会误拨');
+  assert.ok(vm.runInContext("!gatePreview&&!gateResult&&game.routeGate.route==='north'",world),'窗口关闭后不会误拨');
   assert.deepEqual(drawTrialGateFeedback().signals,[],'窗口关闭后卸下时机高亮');
  }
  finishCurrentWave();
@@ -1190,7 +1142,7 @@ for(const timing of ['early','late','none']){
 vm.runInContext("reset('ford-trial','south');game.towers=[];game.barracks=[]",world);
 button('start');runTrialSteps(162);
 assert.ok(vm.runInContext("game.enemies.some(e=>e.d>=game.routeGate.forkDistance)&&game.enemies.some(e=>e.d<game.routeGate.forkDistance)",world),'同屏存在已过和未过岔口的敌人');
-button('gate');button('gate-confirm');
+button('gate');tutorialButton('ford-decision-confirm');
 assert.ok(vm.runInContext("game.enemies.every(e=>e.route===(e.d>=game.routeGate.forkDistance?'north':'south'))",world),'过岔口的敌人不会换桥');
 finishCurrentWave();
 assert.ok(vm.runInContext("game.phase==='build'&&waveLeaks.north>0&&waveLeaks.south>0",world),'改道后按实际经过的桥统计漏怪');
@@ -1852,8 +1804,8 @@ const beforeDeploy=run('game.coins');
 button('loot');
 assert.equal(run('game.loot.placing'),true);
 button('gate');
-assert.ok(run("gatePreview&&!game.loot.placing&&game.loot.held==='ballista'"),'拨闸取消部署预览但保留奖励');
-button('loot');
+assert.ok(run("fordDecision&&!game.loot.placing&&game.loot.held==='ballista'"),'打开决策取消部署预览但保留奖励');
+tutorialButton('ford-decision-back');button('loot');
 mapTap(...trial.slots[4]);
 assert.ok(run("game.loot.placing&&game.loot.held==='ballista'"),'占用地基不消耗弩车');
 button('loot');button('loot');
@@ -1895,7 +1847,7 @@ assert.ok(run('!game.loot.held&&!layout().resultLoot&&!lootAnimations.length'),'
 function loseFordChallengeAtCastle(routes=[null,'north'],redirect=false){
  run('game.lives=2;game.towers=[];game.barracks=[]');
  button('start');
- if(redirect){button('gate');button('gate-confirm');}
+ if(redirect){button('gate');tutorialButton('ford-decision-confirm');}
  run(`game.queue=[];for(const route of ${JSON.stringify(routes)}){
   const enemy=spawnDefenseEnemy(game,content.enemies.raider,route??undefined);
   const path=game.l.paths[enemy.route];
@@ -1951,14 +1903,11 @@ buildTrial(0,'cannon');
 buildTrial(2,'archer');
 assert.equal(run('game.coins'),0,'原预算可建桥头火炮和中央箭塔');
 button('gate');
-assert.ok(run("kingdomGateView().preview&&game.wave===0&&!game.routeGate.used"),'布防时只预览，不开波或消耗改道');
-button('gate');
-assert.equal(run('hint'),'主力漏过北桥 · 金边可补防','取消后恢复原补防提示');
-button('gate');button('start');
-assert.ok(run("kingdomGateView().preview&&game.routeGate.route==='south'&&!game.routeGate.used"),'手动开打时保留预览并等待玩家确认');
-button('gate-confirm');
-assert.ok(run("game.routeGate.route==='north'&&game.routeGate.used&&game.trialReport.redirected===17&&game.queue.filter(spawn=>spawn.route==='south').length===4"),
- '确认后改道 17 名主力，固定侧袭仍走南桥');
+assert.ok(run("fordDecision&&game.wave===0&&!game.routeGate.used"),'布防时只预览');
+tutorialButton('ford-decision-back');
+assert.equal(run('hint'),'主力漏过北桥 · 金边可补防','返回后恢复原补防提示');
+button('start');button('gate');tutorialButton('ford-decision-confirm');
+assert.ok(run("game.routeGate.route==='north'&&game.routeGate.used&&game.trialReport.redirected===17&&game.queue.filter(spawn=>spawn.route==='south').length===4"),'确认后主力改道、侧袭不变');
 finishCurrentWave();
 assert.ok(run("overlay.type==='win'&&game.lives===10&&overlay.retryComparison.after===0"),
  '南桥兵营沿用原位，补防并重演北桥分流也可零漏通关');

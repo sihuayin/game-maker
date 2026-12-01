@@ -40,6 +40,15 @@ function validFordDecision(ticket,state){
  const current=fordDecisionSnapshot(state);
  return !!current&&current.movable>0&&JSON.stringify(current)===JSON.stringify(ticket.snapshot)&&fordDecisionSignature(state)===ticket.signature;
 }
+// A decision can be committed while the player remains paused, without changing pause state.
+function commitFordDecision(ticket,state,{waitingForHeavy=false}={}){
+ if(waitingForHeavy||!validFordDecision(ticket,state))return false;
+ const gate=state.routeGate;
+ gate.route=ticket.snapshot.next;gate.used=true;
+ for(const enemy of state.enemies)if(enemyBeforeDefenseFork(enemy,gate))enemy.route=gate.route;
+ closeFordDecision(ticket);
+ return true;
+}
 // The teaching prompt must not wait forever for a front enemy defeated before the fork.
 function fordDecisionTeachingStatus(state){
  const snapshot=fordDecisionSnapshot(state);

@@ -5,6 +5,7 @@ let hint='点击空地建塔 · 拖动战场',overlay={type:'loading',message:'�
 let waveLeaks={};
 let campaignProgress;
 let gatePreview=false,gateAnimation=0,gatePulse=0,gateResult=null,repairSlots=[];
+let fordDecision=null;
 let detailedBuilding=null;
 let battleFeedback=true;
 let classicAttackFeedback=false;
@@ -385,6 +386,7 @@ function reportEvent(event){
    game.fordTimingLesson='choose';
    selected=null;detailedBuilding=null;settingRally=false;buildPreview=null;
    game.loot.placing=false;
+   fordDecision=openFordDecision(game);last=0;
    viewDirty=true;
   }else if(teaching==='closed'){
    game.fordTimingLesson='missed';hint='主力已过线，本波无法改道';viewDirty=true;
@@ -1198,6 +1200,7 @@ function fordOpeningBuildings(level,bridge,version){
 }
 
 function reset(index,trialBridge,trialVersion='base',campaignReturn=null,trialIntro=false){
+ closeFordDecision(fordDecision);fordDecision=null;
  const level=kingdomLevelConfig(index,trialBridge,trialVersion);
  const config=level.countdown?{...level,countdown:{...level.countdown,enabled:kingdomAutoStart()&&level.countdown.enabled}}:level;
  const map={path:config.path,paths:config.paths,slots:config.slots,cells:[],obstacles:[],waves:config.waves.length};
@@ -2561,7 +2564,18 @@ function kingdomAffordableTowerRange(){
  return range;
 }
 
-function kingdomActiveOverlay(){return progressWriteError??overlay??(game?.paused&&!game.done?{type:'pause'}:null);}
+function fordDecisionOverlay(){
+ const snapshot=fordDecision.snapshot;
+ const waiting=game.fordTimingLesson==='approach'&&fordDecisionTeachingStatus(game)==='waiting';
+ return {type:'ford-decision',snapshot,mode:snapshot.preparing?'build':waiting?'waiting':game.fordTimingLesson==='choose'?'lesson':'battle',frontDefeated:!!game.fordFrontDefeated};
+}
+function kingdomActiveOverlay(){return progressWriteError??overlay??(fordDecision?fordDecisionOverlay():null)??(game?.paused&&!game.done?{type:'pause'}:null);}
+function dismissFordDecision(){
+ closeFordDecision(fordDecision);fordDecision=null;last=0;
+ if(game.fordTimingLesson==='choose')game.fordTimingLesson='observing';
+ if(game.phase==='build'&&game.repairAttempt)hint=fordRepairHint();
+ invalidateKingdomView();
+}
 
 function kingdomLocalDay(){
  const date=new Date();
@@ -2880,6 +2894,26 @@ function performHud(id){
   return;
  }
  if(!game)return;
+ if(fordDecision){
+  if(document.hidden)return;
+  const page=fordDecisionOverlay();
+  if(id==='ford-decision-back'){dismissFordDecision();return;}
+  if(id==='ford-decision-keep'&&page.mode==='lesson'){
+   if(!validFordDecision(fordDecision,game)){dismissFordDecision();hint='战况已变化，请重新查看';return;}
+   game.routeGate.used=true;finishFordTimingLesson('keep');dismissFordDecision();return;
+  }
+  if(id==='ford-decision-confirm'&&(page.mode==='battle'||page.mode==='lesson')){
+   const view=fordDecision.snapshot,turn=game.trialReport?fordTurnSnapshot(view):null;
+   if(!commitFordDecision(fordDecision,game,{waitingForHeavy:game.fordTimingLesson==='approach'&&fordDecisionTeachingStatus(game)==='waiting'})){
+    dismissFordDecision();hint='战况已变化，请重新查看';return;
+   }
+   if(page.mode==='lesson'||game.fordTimingLesson==='observing')finishFordTimingLesson(null);
+   gateAnimation=.42;gatePulse=FORD_PULSE_DURATION;gateResult={route:view.next,count:view.movable};
+   if(turn){game.trialReport.redirected+=turn.count;game.trialReport.turns.push(turn);}
+   dismissFordDecision();sound('build');return;
+  }
+  return;
+ }
  if(id==='battle-details'&&overlay?.battleFacts){overlay.nextIn=null;overlay.battleDetails=true;overlay.battleDetailsPage=0;return;}
  if(id==='battle-details-page'&&overlay?.battleDetails&&overlay.battleFacts.length+(game.spearStats?1:0)>6){overlay.battleDetailsPage=overlay.battleDetailsPage?0:1;return;}
  if(id==='battle-details-back'&&overlay?.battleFacts){overlay.battleDetails=false;return;}
@@ -3147,6 +3181,7 @@ function performHud(id){
   if(!view||view.choosing||(!view.preparing&&!view.available))return;
   selected=null;settingRally=false;buildPreview=null;
   game.loot.placing=false;
+  if(game.trialBridge){fordDecision=openFordDecision(game);last=0;return;}
   gatePreview=!view.preview;
   hint=gatePreview?(view.preparing?'开波后可确认改道':'改道人数含待出场主力')
    :view.preparing&&game.repairAttempt?fordRepairHint():game.trialBridge&&!view.preparing?fordTrialBattleHint():'';
@@ -3358,7 +3393,7 @@ document.addEventListener('visibilitychange',()=>{
   audioContext=null;lastSound=0;
  }
 });
-function kingdomLiveBattle(){return game&&!game.done&&!game.paused&&!progressWriteError&&!overlay&&!fordIntroWaiting()&&game.fordTimingLesson!=='choose'&&!kingdomRepairCountdownHeld()&&!kingdomSpearCountdownHeld();}
+function kingdomLiveBattle(){return game&&!game.done&&!game.paused&&!progressWriteError&&!overlay&&!fordDecision&&!fordIntroWaiting()&&game.fordTimingLesson!=='choose'&&!kingdomRepairCountdownHeld()&&!kingdomSpearCountdownHeld();}
 function kingdomResultAnimating(){
  return game?.done&&(overlay?.type==='win'||overlay?.type==='lose')&&
   (game.deaths.length||effects.length||lootAnimations.length||game.homeHurt>0||overlay.armorCelebration);

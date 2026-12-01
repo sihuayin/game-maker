@@ -34,6 +34,13 @@ const build={phase:'build',done:false,wave:0,routeGate:{route:'north',routes:['n
 const upcoming=world.fordDecisionSnapshot(build);
 assert.equal(upcoming.preparing,true);assert.equal(upcoming.movable,1);assert.equal(upcoming.fixed.north,1);assert.equal(upcoming.route,'south');
 assert.equal(world.validFordDecision(world.openFordDecision(build),build),false,'波间不能拨闸');
+const frozen={phase:'wave',done:false,paused:true,wave:2,routeGate:{route:'north',routes:['north','south'],forkDistance:100,used:false},queue:[{id:'goblin'}],enemies:[{gateControlled:true,d:10,route:'north',hp:10}]};
+const decision=world.openFordDecision(frozen);
+assert.equal(world.commitFordDecision(decision,frozen,{waitingForHeavy:true}),false,'等待重甲时不能确认');
+assert.equal(world.commitFordDecision(decision,frozen,{waitingForHeavy:false}),true,'后台暂停时可确认有效决策');
+assert.equal(frozen.paused,true,'确认不解除后台暂停');
+assert.equal(frozen.enemies[0].route,'south');
+assert.equal(world.commitFordDecision(decision,frozen,{waitingForHeavy:false}),false,'不可重复确认');
 const lesson={phase:'wave',done:false,wave:2,routeGate:{route:'north',routes:['north','south'],forkDistance:100,used:false},queue:[{id:'brute'},{id:'goblin'}],enemies:[],levelConfig:{waves:[{}, {timing:{front:'brute'}}]}};
 assert.equal(world.fordDecisionTeachingStatus(lesson),'waiting','待出场的重甲仍需等待');
 lesson.queue.shift();lesson.enemies.push({gateControlled:true,d:40,route:'north',hp:20,a:{sprite:'brute'}});

@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const events={},documentEvents={},frameQueue=new Map();
+let nextFrameId=0;
+const drawn=[];
+let textStyles,strokes,flameFlashes=0,combatLabels;
+const context=new Proxy({
+ fillText:(value,x,y)=>{drawn.push(value);combatLabels?.push({value,x,y});textStyles?.set(value,{font:context.font,color:context.fillStyle});},createPattern:()=>({}),
+ fill:()=>{if(context.fillStyle==='#ffbd77')flameFlashes++;},
+ stroke:()=>strokes?.push([context.strokeStyle,context.lineWidth]),
+ ellipse:(...args)=>assert.ok(args.length>=7,'画布椭圆包含旋转角、起始角和结束角')
+},{get:(target,key)=>key in target?target[key]:()=>{},set:(target,key,value)=>{target[key]=value;return true;}});
+const viewport={left:0,top:0,width:390,height:844};
+const canvas={width:0,height:0,getContext:()=>context,getBoundingClientRect:()=>viewport,addEventListener:(name,fn)=>{events[name]=fn;},setPointerCapture:()=>{}};
+const document={getElementById:()=>canvas,addEventListener:(name,fn)=>{documentEvents[name]=fn;},hidden:false};
+const portraitViewport={matches:false};
+const reducedMotion={matches:false};
+const window={devicePixelRatio:2,matchMedia:query=>query.includes('reduced-motion')?reducedMotion:portraitViewport,addEventListener:()=>{}};
+const saved=new Map(),localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
+saved.set('kingdom-defense-support-guide-v1','done');
+class ImageStub{set src(value){this.name=value;queueMicrotask(()=>this.onload());}}
+const settleAssets=()=>new Promise(resolve=>setImmediate(resolve));
+const world=vm.createContext({document,window,localStorage,console,fetch:()=>new Promise(()=>{}),
+ Image:ImageStub,
+ requestAnimationFrame(callback){frameQueue.set(++nextFrameId,callback);return nextFrameId;},
+ cancelAnimationFrame(id){frameQueue.delete(id);}
+});
+for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
+for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+vm.runInContext("content=fixture;reset('ford-trial','south');screen.width=568;screen.height=320;screen.insets={};resize(true)",world);
+vm.runInContext("performHud('gate')",world);
+assert.equal(vm.runInContext("kingdomActiveOverlay().type",world),'ford-decision');
+assert.equal(vm.runInContext("kingdomActiveOverlay().mode",world),'build');
+const countdown=vm.runInContext('game.countdown',world);
+vm.runInContext('last=100;frame(1100)',world);
+assert.equal(vm.runInContext('game.countdown',world),countdown);
+vm.runInContext("performHud('ford-decision-back');performHud('start');performHud('gate')",world);
+assert.equal(vm.runInContext("kingdomActiveOverlay().mode",world),'battle');
+const clock=vm.runInContext('game.clock',world);
+vm.runInContext('last=100;frame(150)',world);
+assert.equal(vm.runInContext('game.clock',world),clock);
+vm.runInContext("game.paused=true;performHud('ford-decision-confirm')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),true);
+assert.equal(vm.runInContext('game.paused',world),true);
+assert.equal(vm.runInContext("kingdomActiveOverlay().type",world),'pause');
+console.log('试守决策冻结与后台暂停确认通过');
+vm.runInContext("reset('ford-trial','south');performHud('start');performHud('gate')",world);
+const route=vm.runInContext('game.routeGate.route',world);
+vm.runInContext("game.queue[0].id='brute';performHud('ford-decision-confirm')",world);
+assert.equal(vm.runInContext('game.routeGate.route',world),route,'变更后拒绝旧确认');
+assert.equal(vm.runInContext('game.routeGate.used',world),false);
+vm.runInContext("performHud('gate');performHud('ford-decision-back')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),false,'返回不使用拨闸');
+vm.runInContext("reset('ford-trial','south','base',null,true)",world);
+assert.equal(vm.runInContext('fordIntroActive()',world),true);
+vm.runInContext("performHud('gate')",world);
+assert.equal(vm.runInContext("kingdomActiveOverlay().mode",world),'battle');
+const distance=vm.runInContext('game.enemies[0].d',world);
+vm.runInContext('last=100;frame(150)',world);
+assert.equal(vm.runInContext('game.enemies[0].d',world),distance,'首波决策时敌人冻结');
+vm.runInContext("performHud('ford-decision-back');performHud('gate');performHud('ford-decision-confirm')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),true,'首波返回后可再次选择并确认');
+vm.runInContext("reset('ford-trial','south','base',null,true);game.phase='wave';game.wave=2;game.routeGate.route='north';game.routeGate.used=false;game.fordTimingLesson='approach';game.queue=[{id:'goblin'}];game.enemies=[{a:{sprite:'brute'},gateControlled:true,route:'north',d:0,hp:10}];fordCrossings={seen:new WeakSet(),counts:{},frontCount:1}",world);
+vm.runInContext("performHud('gate')",world);
+assert.equal(vm.runInContext('kingdomActiveOverlay().mode',world),'waiting');
+vm.runInContext("performHud('ford-decision-confirm')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),false,'重甲未过线不能确认');
+vm.runInContext("performHud('ford-decision-back');game.enemies[0].d=game.routeGate.forkDistance;reportEvent({kind:'step-end'})",world);
+assert.equal(vm.runInContext('kingdomActiveOverlay().mode',world),'lesson');
+vm.runInContext("performHud('ford-decision-back')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),false);
+vm.runInContext("reportEvent({kind:'step-end'})",world);
+assert.equal(vm.runInContext('fordDecision',world),null,'返回观察后不重复自动弹窗');
+vm.runInContext("performHud('gate');performHud('ford-decision-confirm')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),true,'返回后可再次打开并确认');
+vm.runInContext("reset('ford-trial','south');performHud('start');performHud('gate')",world);
+document.hidden=true;documentEvents.visibilitychange();document.hidden=false;documentEvents.visibilitychange();
+assert.equal(vm.runInContext('kingdomActiveOverlay().type',world),'ford-decision','后台返回保留决策');
+vm.runInContext("performHud('ford-decision-confirm')",world);
+assert.equal(vm.runInContext('game.routeGate.used',world),true);
+assert.equal(vm.runInContext('kingdomActiveOverlay().type',world),'pause','后台返回确认后仍暂停');
