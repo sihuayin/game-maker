@@ -12,6 +12,8 @@ const gamePath='prototypes/kingdom-defense/game.js';
 const config=await readFile(new URL('../config/game.json',import.meta.url));
 const scripts=['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'];
 const ui=['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js'];
+const sourceFiles=[...scripts.map(file=>'prototypes/homestead/'+file),...ui.map(file=>'prototypes/kingdom-defense/'+file),gamePath];
+const sourceSha256=Object.fromEntries(await Promise.all(sourceFiles.map(async file=>[file,createHash('sha256').update(await readFile(new URL(file,root))).digest('hex')])));
 async function createWorld(version){
  const ctx=new Proxy({createPattern:()=>({})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
  const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:()=>{},setPointerCapture:()=>{}};
@@ -29,6 +31,8 @@ const baseline=structuredClone(vm.runInContext('game',worlds.current));
 const rows=[];
 for(const speed of [1,2])for(const version of ['historic','current']){
  const w=worlds[version];w.baseline=structuredClone(baseline);
+ let kills=0;const handler=w.reportEvent;
+ w.reportEvent=e=>{if((e.kind==='hit'||e.kind==='soldier-hit')&&e.hit?.kind==='enemy-defeated')kills++;handler(e);};
  vm.runInContext(`game=baseline;game.speed=${speed};overlay=null;performHud('start')`,w);
  const before=vm.runInContext('JSON.stringify({queue:game.queue,coins:game.coins,lives:game.lives,route:game.routeGate.route,clock:game.clock})',w);
  vm.runInContext("performHud('gate')",w);
@@ -42,11 +46,9 @@ for(const speed of [1,2])for(const version of ['historic','current']){
  vm.runInContext(version==='historic'?"performHud('gate-confirm')":"performHud('ford-decision-confirm')",w);
  const result=JSON.parse(vm.runInContext('JSON.stringify({route:game.routeGate.route,used:game.routeGate.used,result:gateResult})',w));
  assert.equal(result.used,true);assert.equal(result.result.count,atConfirmation.movable);
- let kills=0;const handler=w.reportEvent;
- w.reportEvent=e=>{if((e.kind==='hit'||e.kind==='soldier-hit')&&e.hit?.kind==='enemy-defeated')kills++;handler(e);};
  try{vm.runInContext("for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",w);}finally{w.reportEvent=handler;}
  assert.notEqual(vm.runInContext('game.phase',w),'wave');
  rows.push({speed,version,before,viewingSimulationSeconds,opening:{movable:opening.movable,locked:opening.locked,fixed:opening.fixed},confirmation:{movable:atConfirmation.movable,locked:atConfirmation.locked,fixed:atConfirmation.fixed},result,kills,lives:vm.runInContext('game.lives',w),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',w))});
 }
 for(const speed of [1,2]){const [old,current]=rows.filter(r=>r.speed===speed);assert.equal(old.before,current.before);assert.deepEqual(old.opening,current.opening);}
-console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎和配置；程序调用 HUD，非真实触控、真人或真机；查看墙钟模拟 0.5 秒。',rows},null,2));
+console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256,configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎和配置；程序调用 HUD，非真实触控、真人或真机；查看墙钟模拟 0.5 秒。',rows},null,2));
