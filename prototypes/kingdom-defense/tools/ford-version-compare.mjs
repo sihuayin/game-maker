@@ -1,0 +1,52 @@
+// Replays the historic trial UI against the current UI using the same current rules.
+// This is a programmatic comparison, not a human or device playtest.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+
+const oldRevision='61ec241fe5a757d712516ed95aece8394bfe892d';
+const root=new URL('../../../',import.meta.url);
+const gamePath='prototypes/kingdom-defense/game.js';
+const config=await readFile(new URL('../config/game.json',import.meta.url));
+const scripts=['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'];
+const ui=['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js'];
+async function createWorld(version){
+ const ctx=new Proxy({createPattern:()=>({})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});
+ const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:568,height:320}),addEventListener:()=>{},setPointerCapture:()=>{}};
+ const storage=new Map([['kingdom-defense-support-guide-v1','done']]);
+ const world=vm.createContext({console,document:{getElementById:()=>canvas,addEventListener:()=>{},hidden:false},window:{devicePixelRatio:1,matchMedia:()=>({matches:false}),addEventListener:()=>{}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},Image:class{set src(v){queueMicrotask(()=>this.onload?.());}},fetch:()=>new Promise(()=>{}),requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
+ for(const file of scripts)vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
+ for(const file of ui)vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+ const source=version==='historic'?execFileSync('git',['show',`${oldRevision}:${gamePath}`],{cwd:root,encoding:'utf8'}):await readFile(new URL('../game.js',import.meta.url),'utf8');
+ vm.runInContext(source,world);world.fixture=JSON.parse(config);
+ vm.runInContext("content=fixture;Math.random=()=>.5;reset('ford-trial','south');performHud('start');performHud('gate');performHud("+(version==='historic'?"'gate-confirm'":"'ford-decision-confirm'")+");for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",world);
+ return world;
+}
+const worlds={historic:await createWorld('historic'),current:await createWorld('current')};
+const baseline=structuredClone(vm.runInContext('game',worlds.current));
+const rows=[];
+for(const speed of [1,2])for(const version of ['historic','current']){
+ const w=worlds[version];w.baseline=structuredClone(baseline);
+ vm.runInContext(`game=baseline;game.speed=${speed};overlay=null;performHud('start')`,w);
+ const before=vm.runInContext('JSON.stringify({queue:game.queue,coins:game.coins,lives:game.lives,route:game.routeGate.route,clock:game.clock})',w);
+ vm.runInContext("performHud('gate')",w);
+ assert.equal(vm.runInContext(version==='historic'?'gatePreview':"kingdomActiveOverlay()?.type==='ford-decision'",w),true);
+ const opening=JSON.parse(vm.runInContext('JSON.stringify(kingdomGateView())',w));
+ let viewingSimulationSeconds=0;const viewingHandler=w.reportEvent;
+ w.reportEvent=e=>{if(e.kind==='step-start')viewingSimulationSeconds+=e.dt;viewingHandler(e);};
+ try{vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',w);}finally{w.reportEvent=viewingHandler;}
+ assert.ok(Math.abs(viewingSimulationSeconds-(version==='historic'?.25:0))<1e-8);
+ const atConfirmation=JSON.parse(vm.runInContext('JSON.stringify(kingdomGateView())',w));
+ vm.runInContext(version==='historic'?"performHud('gate-confirm')":"performHud('ford-decision-confirm')",w);
+ const result=JSON.parse(vm.runInContext('JSON.stringify({route:game.routeGate.route,used:game.routeGate.used,result:gateResult})',w));
+ assert.equal(result.used,true);assert.equal(result.result.count,atConfirmation.movable);
+ let kills=0;const handler=w.reportEvent;
+ w.reportEvent=e=>{if((e.kind==='hit'||e.kind==='soldier-hit')&&e.hit?.kind==='enemy-defeated')kills++;handler(e);};
+ try{vm.runInContext("for(let i=0;i<20000&&game.phase==='wave'&&!game.done;i++)advanceDefenseGame(game,.05,{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)",w);}finally{w.reportEvent=handler;}
+ assert.notEqual(vm.runInContext('game.phase',w),'wave');
+ rows.push({speed,version,before,viewingSimulationSeconds,opening:{movable:opening.movable,locked:opening.locked,fixed:opening.fixed},confirmation:{movable:atConfirmation.movable,locked:atConfirmation.locked,fixed:atConfirmation.fixed},result,kills,lives:vm.runInContext('game.lives',w),leaks:JSON.parse(vm.runInContext('JSON.stringify(waveLeaks)',w))});
+}
+for(const speed of [1,2]){const [old,current]=rows.filter(r=>r.speed===speed);assert.equal(old.before,current.before);assert.deepEqual(old.opening,current.opening);}
+console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎和配置；程序调用 HUD，非真实触控、真人或真机；查看墙钟模拟 0.5 秒。',rows},null,2));
