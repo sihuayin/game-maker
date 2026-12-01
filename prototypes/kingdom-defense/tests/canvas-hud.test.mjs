@@ -345,6 +345,9 @@ const images=Object.fromEntries(['ui-frame','ui-plaque','ui-parchment'].map(id=>
  const compactLayout=world.drawKingdomHud(ctx,480,270,compactView,images);
  const fixed=textPositions.find(item=>item.value==='固定侧袭：南桥 4');
  const note=textPositions.find(item=>item.value==='重甲已败 · 可改含待出场');
+ const bridge=textPositions.find(item=>item.value==='入口 → 北桥 / 南桥 → 城堡');
+ const first=textPositions.find(item=>item.value==='已过线：北桥 2');
+ assert.ok(first.y-bridge.y>=12,'双桥示意不遮挡首行数据');
  assert.ok(note.y-fixed.y>=12&&note.y+6<=compactLayout.overlayButtons[0].y,'大顶部安全区内数据、说明及按钮分开');
 }
 for(const id of Object.keys(images))assert.ok((await readFile(new URL(`../assets/${id}.png`,import.meta.url))).length>0,`${id} 素材可加载`);

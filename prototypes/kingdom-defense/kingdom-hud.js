@@ -636,10 +636,11 @@ function drawKingdomHud(ctx,width,height,view,images){
   drawKingdomBattlePanel(ctx,x,y,w,h);
   const text=drawKingdomText,cx=x+w/2;
   text(ctx,detail.mode==='build'?'下一波预计 · 尚未改道':'战斗暂停 · 分流决策',cx,y+18,16,KINGDOM_UI.gold,'center',w-20);
-  text(ctx,`入口 → 北桥 / 南桥 → 城堡`,cx,y+43,13,KINGDOM_UI.cream,'center',w-20);
+  const compact=h<185;
+  text(ctx,`入口 → 北桥 / 南桥 → 城堡`,cx,y+(compact?30:43),compact?11:13,KINGDOM_UI.cream,'center',w-20);
   const rows=detail.mode==='build'?[`预计主力：${FORD_BRIDGES[s.route]} ${s.movable}`,`预计固定侧袭：${fordBridgeCounts(s.fixed)}`,`可引向：${FORD_BRIDGES[s.next]}`]:
    [`已过线：${fordBridgeCounts(s.locked)}`,`可改道：${s.movable?`${FORD_BRIDGES[s.next]} ${s.movable}`:'无'}`,`固定侧袭：${fordBridgeCounts(s.fixed)}`];
-  const compact=h<185,first=y+(compact?43:58),step=compact?14:Math.min(21,Math.max(14,(h-136)/3));
+  const first=y+(compact?43:58),step=compact?14:Math.min(21,Math.max(14,(h-136)/3));
   rows.forEach((line,index)=>text(ctx,line,x+14,first+index*step,13,KINGDOM_UI.cream,'left',w-28));
   const note=detail.mode==='waiting'?'重甲尚未过线 · 返回观察':detail.mode==='build'?'开战后才能确认':detail.frontDefeated?'重甲已败 · 可改含待出场':'可改人数包含待出场主力';
   text(ctx,note,x+14,y+h-61,compact?10:11,KINGDOM_UI.gold,'left',w-28);
