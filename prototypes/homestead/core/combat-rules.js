@@ -95,6 +95,8 @@ function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
   const multiplier = (1 - reduction) * (marked ? target.markMultiplier : 1) * (marked&&shot.attribute==='piercing' ? 1+(state.markPiercingBonus??0) : 1);
   const before=target.hp;
   const killed = applyCombatDamage(target, shot, isEnemy, multiplier);
+  if (marked && target.markMultiplier > 1 && target.hp < before)
+    state.markerHits=(state.markerHits??0)+1;
   const bannerTriggered = marked && shot.attribute==='piercing' && (state.markPiercingBonus??0)>0 && target.hp<before;
   if (bannerTriggered)
     state.bannerHits=(state.bannerHits??0)+1;

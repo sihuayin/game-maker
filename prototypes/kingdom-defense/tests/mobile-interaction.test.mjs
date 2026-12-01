@@ -2104,6 +2104,15 @@ vm.runInContext("(()=>{reset(6);battleFeedback=false;const enemy=spawnDefenseEne
 assert.equal(vm.runInContext('game.markerHintShown',world),undefined,'关闭高光时不显示或消耗首次提示');
 vm.runInContext("battleFeedback=true;reportEvent({kind:'marked',marked:game.enemies[0]})",world);
 assert.ok(vm.runInContext('effects.some(effect=>effect.markerHint)',world),'重新开启高光后仍可显示提示');
+vm.runInContext(`(()=>{
+ reset(6);game.wave=2;const enemy=spawnDefenseEnemy(game,content.enemies.goblin);
+ enemy.markTime=1;enemy.markMultiplier=1.3;
+ resolveCombatHit(game,enemy,{damage:5,sourceSlot:0},60);
+ finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});
+})()`,world);
+drawn.length=0;vm.runInContext('draw()',world);
+assert.ok(drawn.includes('标记增伤 1 次 · 漏怪 0 人'),'失守战报展示真实标记增伤命中');
+vm.runInContext('reset(6)',world);assert.equal(vm.runInContext('game.markerHits',world),undefined,'重试清除标记增伤统计');
 for(const [index,wave,label,absent] of [[5,1,'旗手护同伴','工兵破障'],[8,0,'工兵破障','旗手护同伴']]){
  vm.runInContext(`reset(${index});game.wave=${wave};game.phase='build'`,world);button('scout');drawn.length=0;vm.runInContext('draw()',world);
  assert.ok(drawn.some(value=>String(value).includes(label))&&!drawn.some(value=>String(value).includes(absent)),'敌情仅为本波实际出现的特殊敌人标出作用');
@@ -2537,7 +2546,7 @@ vm.runInContext(`(()=>{
  finishDefenseGame(game,false);reportEvent({kind:'finished',win:false});
 })()`,world);
 drawn.length=0;vm.runInContext('draw()',world);
-assert.ok(drawn.includes('旗帜生效 1 次 · 漏怪 0 人'),'失守结算展示真实的穿甲旗帜触发');
+assert.ok(drawn.includes('标记增伤 1 次 · 旗帜生效 1 次'),'失守结算展示真实标记和穿甲旗帜触发');
 vm.runInContext("reset(7);game.barricade.hp=0;game.wave=4;finishDefenseGame(game,true);reportEvent({kind:'finished',win:true});draw()",world);
 assert.equal(vm.runInContext('game.treasureChoice',world),undefined,'重试不会沿用上局宝物记录');
 assert.equal(vm.runInContext('game.bestMultiKill',world),undefined,'重试不会沿用上局多杀');

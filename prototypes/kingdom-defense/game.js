@@ -618,6 +618,7 @@ function reportEvent(event){
   if(game.levelConfig.treasureWave){
    const facts=[];
    if(game.supportBlocks)facts.push(`援军拦截 ${game.supportBlocks} 人`);
+   if(game.markerHits)facts.push(`标记增伤 ${game.markerHits} 次`);
    if(game.spearStats?.damage)facts.push(`黄金枪伤害 ${Math.round(game.spearStats.damage)}`);
    if(game.bannerHits)facts.push(`旗帜生效 ${game.bannerHits} 次`);
    if(game.bestMultiKill)facts.push(`单次多杀 ${game.bestMultiKill} 人`);
