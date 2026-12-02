@@ -7,13 +7,16 @@ function kingdomSceneDetails(level){
  const clutter=[],ground=[];
  const castle=level.path.at(-1);
  const pass=!!level.battleArt;
+ const theme=({'campaign-10':'fortress','campaign-12':'canyon','campaign-15':'wall'})[level.id];
+ // Later battlefields reuse existing assets, but should not look like villages.
+ const rugged=!!theme;
  const groups=[
-  {asset:'water-pond',count:pass?0:1,size:140,road:112,slot:110,spacing:125},
-  {asset:'cottage',count:pass?2:4,size:84,road:pass?135:95,slot:95,spacing:86},
-  {asset:'haystacks',count:pass?1:4,size:47,road:66,slot:65,spacing:52},
-  {asset:'tree',count:pass?16:25,size:68,road:pass?88:70,slot:72,spacing:53},
-  {asset:'bush-cluster',count:pass?15:24,size:38,road:54,slot:52,spacing:35},
-  {asset:'rock-cluster',count:pass?11:15,size:28,road:47,slot:48,spacing:28}
+  {asset:'water-pond',count:pass||rugged?0:1,size:140,road:112,slot:110,spacing:125},
+  {asset:'cottage',count:rugged?0:pass?2:4,size:84,road:pass?135:95,slot:95,spacing:86},
+  {asset:'haystacks',count:rugged?0:pass?1:4,size:47,road:66,slot:65,spacing:52},
+  {asset:'tree',count:rugged?10:pass?16:25,size:68,road:pass?88:70,slot:72,spacing:53},
+  {asset:'bush-cluster',count:rugged?10:pass?15:24,size:38,road:54,slot:52,spacing:35},
+  {asset:'rock-cluster',count:rugged?20:pass?11:15,size:rugged?39:28,road:rugged?58:47,slot:rugged?58:48,spacing:rugged?38:28}
  ];
  for(const group of groups){
   let placed=0;
@@ -33,7 +36,6 @@ function kingdomSceneDetails(level){
   if(d<28||d>96||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<35))continue;
   ground.push({x,y,size:1.3+random()*2.5,kind:d<45?'pebble':'grass'});
  }
- const theme=({'campaign-10':'fortress','campaign-12':'canyon','campaign-15':'wall'})[level.id];
  if(theme)for(let i=0;i<90;i++){
   const x=200+random()*550,y=130+random()*240,size=4+random()*3;
   if(roadDistance(x,y)<44+size*1.5||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<55+size*1.5))continue;

@@ -7,6 +7,8 @@ vm.runInContext(await readFile(new URL('../scene-details.js',import.meta.url),'u
 const config=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
 for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
  const level=config.levels[index],details=context.kingdomSceneDetails(level);
+ assert.ok(!details.clutter.some(item=>['cottage','haystacks','water-pond'].includes(item.asset)),`${level.name} 不出现村庄装饰`);
+ assert.ok(details.clutter.filter(item=>item.asset==='rock-cluster').length>=15,`${level.name} 以岩石布置战场`);
  const visible=details.ground.filter(mark=>mark.kind===theme&&mark.x>=200&&mark.x<=750&&mark.y>=130&&mark.y<=370);
  assert.ok(visible.length>=3,`${level.name} 的主题标记出现在战场中央视野`);
  for(const mark of details.ground.filter(mark=>mark.kind===theme)){
@@ -17,7 +19,7 @@ for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
 for(const level of config.levels){
  const details=context.kingdomSceneDetails(level),paths=Object.values(level.paths??{main:level.path});
  assert.ok(details.clutter.length>=25,`${level.name} 有足够装饰`);
- assert.ok(details.clutter.some(item=>item.asset==='cottage'),`${level.name} 有村庄建筑`);
+ if(!['campaign-10','campaign-12','campaign-15'].includes(level.id))assert.ok(details.clutter.some(item=>item.asset==='cottage'),`${level.name} 有村庄建筑`);
  for(const item of details.clutter){
   assert.ok(paths.every(path=>context.distanceToPath(item.x,item.y,path)>=47),`${item.asset} 不覆盖道路`);
   assert.ok(level.slots.every(([x,y])=>Math.hypot(item.x-x,item.y-y)>=48),`${item.asset} 不覆盖建造位`);
