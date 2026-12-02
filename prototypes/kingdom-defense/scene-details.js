@@ -35,9 +35,9 @@ function kingdomSceneDetails(level){
  }
  const theme=({'campaign-10':'fortress','campaign-12':'canyon','campaign-15':'wall'})[level.id];
  if(theme)for(let i=0;i<90;i++){
-  const x=200+random()*550,y=130+random()*240;
-  if(roadDistance(x,y)<45||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<55))continue;
-  ground.push({x,y,size:4+random()*3,kind:theme});
+  const x=200+random()*550,y=130+random()*240,size=4+random()*3;
+  if(roadDistance(x,y)<44+size*1.5||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<55+size*1.5))continue;
+  ground.push({x,y,size,kind:theme});
  }
  const padClearance=level.slots.map(([x,y])=>Math.max(0,roadDistance(x,y+4)-63));
  return {clutter:clutter.sort((a,b)=>a.y-b.y),ground,padClearance};

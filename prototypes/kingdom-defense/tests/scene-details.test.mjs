@@ -9,9 +9,9 @@ for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
  const level=config.levels[index],details=context.kingdomSceneDetails(level);
  const visible=details.ground.filter(mark=>mark.kind===theme&&mark.x>=200&&mark.x<=750&&mark.y>=130&&mark.y<=370);
  assert.ok(visible.length>=3,`${level.name} 的主题标记出现在战场中央视野`);
- for(const mark of visible){
-  assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(mark.x,mark.y,path)>=45),'主题标记避开道路');
-  assert.ok(level.slots.every(([x,y])=>Math.hypot(mark.x-x,mark.y-y)>=55),'主题标记避开地基');
+ for(const mark of details.ground.filter(mark=>mark.kind===theme)){
+  assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(mark.x,mark.y,path)>=44+mark.size*1.5),'主题标记轮廓避开道路');
+  assert.ok(level.slots.every(([x,y])=>Math.hypot(mark.x-x,mark.y-y)>=55+mark.size*1.5),'主题标记轮廓避开地基');
  }
 }
 for(const level of config.levels){
