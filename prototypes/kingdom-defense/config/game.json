@@ -4682,6 +4682,9 @@
       "initialCoins": 260,
       "initialLives": 10,
       "hpMultiplier": 1.5,
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.6 } }
+      },
       "spawnInterval": 1,
       "waveReward": 0,
       "waves": [
@@ -4710,6 +4713,10 @@
               "at": 0
             },
             {
+              "enemy": "brute",
+              "at": 0.65
+            },
+            {
               "enemy": "goblin",
               "at": 1
             },
@@ -4737,6 +4744,14 @@
             {
               "enemy": "brute",
               "at": 2
+            },
+            {
+              "enemy": "brute",
+              "at": 2.65
+            },
+            {
+              "enemy": "brute",
+              "at": 3.3
             },
             {
               "enemy": "raider",
@@ -4770,6 +4785,14 @@
             {
               "enemy": "brute",
               "at": 4
+            },
+            {
+              "enemy": "brute",
+              "at": 4.65
+            },
+            {
+              "enemy": "brute",
+              "at": 5.3
             }
           ]
         },
