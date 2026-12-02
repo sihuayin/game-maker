@@ -383,7 +383,19 @@ function kingdomHudLayout(width,height,view){
   const width=108,height=actionTap;
   const candidates=[];
   for(let y=bottom-height;y>=top+tap+8;y-=height+6)for(let x=right-width;x>=left;x-=width+6)candidates.push({id:'barricade-repair',x,y,w:width,h:height});
-  const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
+  let place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
+  if(!place&&view.state.phase==='build'){
+   const xs=[right-width,...occupied.flatMap(rect=>[rect.x-width,rect.x+rect.w])].sort((a,b)=>b-a);
+   const ys=[bottom-height,...occupied.flatMap(rect=>[rect.y-height,rect.y+rect.h])].sort((a,b)=>b-a);
+   for(const y of ys){
+    for(const x of xs){
+     if(x<left||x+width>right||y<top+tap+8||y+height>bottom)continue;
+     const candidate={id:'barricade-repair',x,y,w:width,h:height};
+     if(occupied.every(other=>!kingdomRectOverlap(candidate,other))){place=candidate;break;}
+    }
+    if(place)break;
+   }
+  }
   if(place){buttons.push(place);chrome.push(place);}
  }
  if(view.state?.supportCharges!==undefined&&!view.state.done&&!view.overlay){

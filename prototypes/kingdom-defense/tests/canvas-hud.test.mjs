@@ -693,6 +693,13 @@ for(const [width,height] of [[320,568],[480,270],[568,320],[844,390]])for(const 
  for(const other of [...layout.buttons.filter(button=>button!==support),...layout.options,layout.map,layout.tray,layout.closeSelection,layout.status].filter(Boolean))
   assert.equal(world.kingdomRectOverlap(support,other),0,'支援不覆盖菜单或其他触控区');
  assert.equal(world.canvasHudHit([support],support.x+support.w/2,support.y+support.h/2).id,'support');
+ view.state.phase='build';
+ const build=world.kingdomHudLayout(480,270,view),repair=build.buttons.find(button=>button.id==='barricade-repair');
+ assert.ok(repair,'波间打开建塔菜单时仍可修复路障');
+ assert.ok(repair.w>=44&&repair.h>=44&&repair.x>=24&&repair.x+repair.w<=480&&repair.y>=0&&repair.y+repair.h<=252);
+ for(const other of [...build.buttons.filter(button=>button!==repair),...build.options,build.map,build.tray,build.closeSelection,build.status].filter(Boolean))
+  assert.equal(world.kingdomRectOverlap(repair,other),0,'修障不覆盖菜单或其他触控区');
+ assert.equal(world.canvasHudHit([repair],repair.x+repair.w/2,repair.y+repair.h/2).id,'barricade-repair');
 }
 const bossScout={type:'scout',wave:5,bossNotice:{title:'王城统帅 · 北路',detail:'另一条路也有敌军'},armor:25,routes:[
  {id:'north',units:[{name:'工兵',threat:'破障',sprite:'raider',count:1},{name:'王城统帅',sprite:'brute',count:1}]},
