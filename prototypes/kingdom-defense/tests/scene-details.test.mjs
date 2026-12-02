@@ -9,6 +9,11 @@ for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
  const level=config.levels[index],details=context.kingdomSceneDetails(level);
  assert.ok(!details.clutter.some(item=>['cottage','haystacks','water-pond'].includes(item.asset)),`${level.name} 不出现村庄装饰`);
  assert.ok(details.clutter.filter(item=>item.asset==='rock-cluster').length>=15,`${level.name} 以岩石布置战场`);
+ for(const item of details.clutter){
+  const height=item.size*(item.asset==='tree'?1.18:1);
+  const radius=Math.hypot(item.size/2,Math.max(height-item.size*.3,item.size*.3));
+  assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(item.x,item.y,path)>=39+radius),`${level.name} 的 ${item.asset} 轮廓避开道路`);
+ }
  const visible=details.ground.filter(mark=>mark.kind===theme&&mark.x>=200&&mark.x<=750&&mark.y>=130&&mark.y<=370);
  assert.ok(visible.length>=3,`${level.name} 的主题标记出现在战场中央视野`);
  for(const mark of details.ground.filter(mark=>mark.kind===theme)){

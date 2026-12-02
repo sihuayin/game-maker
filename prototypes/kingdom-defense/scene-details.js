@@ -25,6 +25,8 @@ function kingdomSceneDetails(level){
    if(pass&&x>275&&x<474&&y>125&&y<310)continue;
    if(roadDistance(x,y)<group.road||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<group.slot)||Math.hypot(x-930,y-castle[1])<140||clutter.some(p=>Math.hypot(x-p.x,y-p.y)<Math.max(group.spacing,p.spacing)*.8))continue;
    const height=size*(group.asset==='tree'?1.18:1),bottom=y+size*.3,top=bottom-height;
+   // The sprite extends above its ground anchor; keep its entire bounds off the road.
+   if(rugged&&roadDistance(x,y)<39+Math.hypot(size/2,Math.max(y-top,bottom-y)))continue;
    if(level.slots.some(([sx,sy])=>x-size/2<sx+44&&x+size/2>sx-44&&top<sy+13&&bottom>sy-83))continue;
    if((level.scenery??[]).some(prop=>x-size/2<prop.x+prop.width/2&&x+size/2>prop.x-prop.width/2&&top<prop.y+prop.height/2&&bottom>prop.y-prop.height/2))continue;
    clutter.push({asset:group.asset,x,y,size,spacing:group.spacing});placed++;
