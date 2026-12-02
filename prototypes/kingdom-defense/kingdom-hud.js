@@ -61,6 +61,17 @@ function kingdomBuildTray(w,h,anchor,area,obstacles,roads,repairRoads,preferredS
  return preferred&&preferredRoads<=bestRoads?preferred:best;
 }
 
+function kingdomControlEdgePlacement(id,width,height,occupied,left,right,minY,bottom){
+ const xs=[right-width,...occupied.flatMap(rect=>[rect.x-width,rect.x+rect.w])].sort((a,b)=>b-a);
+ const ys=[bottom-height,...occupied.flatMap(rect=>[rect.y-height,rect.y+rect.h])].sort((a,b)=>b-a);
+ for(const y of ys)for(const x of xs){
+  if(x<left||x+width>right||y<minY||y+height>bottom)continue;
+  const candidate={id,x,y,w:width,h:height};
+  if(occupied.every(other=>!kingdomRectOverlap(candidate,other)))return candidate;
+ }
+ return null;
+}
+
 function kingdomHudLayout(width,height,view){
  const safe=view.insets??{},landscape=kingdomLandscape(width,height);
  const margin=landscape&&height<350?8:12;
@@ -384,18 +395,7 @@ function kingdomHudLayout(width,height,view){
   const candidates=[];
   for(let y=bottom-height;y>=top+tap+8;y-=height+6)for(let x=right-width;x>=left;x-=width+6)candidates.push({id:'barricade-repair',x,y,w:width,h:height});
   let place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
-  if(!place&&view.state.phase==='build'){
-   const xs=[right-width,...occupied.flatMap(rect=>[rect.x-width,rect.x+rect.w])].sort((a,b)=>b-a);
-   const ys=[bottom-height,...occupied.flatMap(rect=>[rect.y-height,rect.y+rect.h])].sort((a,b)=>b-a);
-   for(const y of ys){
-    for(const x of xs){
-     if(x<left||x+width>right||y<top+tap+8||y+height>bottom)continue;
-     const candidate={id:'barricade-repair',x,y,w:width,h:height};
-     if(occupied.every(other=>!kingdomRectOverlap(candidate,other))){place=candidate;break;}
-    }
-    if(place)break;
-   }
-  }
+  if(!place&&view.state.phase==='build')place=kingdomControlEdgePlacement('barricade-repair',width,height,occupied,left,right,top+tap+8,bottom);
   if(place){buttons.push(place);chrome.push(place);}
  }
  if(view.state?.supportCharges!==undefined&&!view.state.done&&!view.overlay){
@@ -404,18 +404,7 @@ function kingdomHudLayout(width,height,view){
   for(let y=bottom-actionTap;y>=top+tap+8;y-=actionTap+6)for(let x=right-108;x>=left;x-=114)candidates.push({id:'support',x,y,w:108,h:actionTap});
   let place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
   // Try control edges when the coarse grid skips a usable gap.
-  if(!place){
-   const xs=[right-108,...occupied.flatMap(rect=>[rect.x-108,rect.x+rect.w])].sort((a,b)=>b-a);
-   const ys=[bottom-actionTap,...occupied.flatMap(rect=>[rect.y-actionTap,rect.y+rect.h])].sort((a,b)=>b-a);
-   for(const y of ys){
-    for(const x of xs){
-     if(x<left||x+108>right||y<top+tap+8||y+actionTap>bottom)continue;
-     const candidate={id:'support',x,y,w:108,h:actionTap};
-     if(occupied.every(other=>!kingdomRectOverlap(candidate,other))){place=candidate;break;}
-    }
-    if(place)break;
-   }
-  }
+  if(!place)place=kingdomControlEdgePlacement('support',108,actionTap,occupied,left,right,top+tap+8,bottom);
   if(place){buttons.push(place);chrome.push(place);}
  }
  let supportNotice=null;
