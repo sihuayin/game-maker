@@ -1,0 +1,840 @@
+{
+  "historicGameRevision": "61ec241fe5a757d712516ed95aece8394bfe892d",
+  "currentHead": "40bef537365108c1c089aea2b51e0b9452c124d6",
+  "sourceSha256": {
+    "prototypes/homestead/wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "prototypes/homestead/collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "prototypes/homestead/enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "prototypes/homestead/home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "prototypes/homestead/core/combat-rules.js": "237ee1413571d4dd9b23876538d1c65c5e972e158cd606c38a4a07589f646d9d",
+    "prototypes/homestead/core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "prototypes/homestead/core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "prototypes/homestead/core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "prototypes/homestead/core/outcome-rules.js": "ff6e3b1cfdb6cdb1c4317bc941cd2ef33bfc8f57d5adc7784a4ab637034271e5",
+    "prototypes/homestead/core/enemy-rules.js": "020cda34734e4e541117cd617f8d0327795f6da2bc5df73861806b8427c531ad",
+    "prototypes/homestead/core/tower-fire.js": "cd334babd156718f8fe7cfc695f00b368c94d5e9fbc5cbd499f89bded1a93f96",
+    "prototypes/homestead/core/barracks-rules.js": "1feb7e4b227a386a02c186c4037b2c7b98c9f9c068691b5a0b14762b7deed623",
+    "prototypes/homestead/core/game-runtime.js": "d767010ba83cfa4595d76b66b4f5ab906f2fd9aa19262f008369199704a6254e",
+    "prototypes/homestead/canvas-hud.js": "cfdb653aaf58f4d56c50a06d4b6caa65c284562929ba36ca7486ce26268d274c",
+    "prototypes/kingdom-defense/touch-controls.js": "d502313fb8d2b9ce7036624a05a3133bc0acd61b1b9d0b1b9cb4e9f1cac684ca",
+    "prototypes/kingdom-defense/scene-details.js": "42a274773fa795fc8dbba17463bf499d31eaffb09e9911c8be2c8711f64ac29e",
+    "prototypes/kingdom-defense/kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84",
+    "prototypes/kingdom-defense/kingdom-hud.js": "8f6277581eb45d9abe4a0acf6e9b9771f6312bab5aee507bf946742d39e25091",
+    "prototypes/kingdom-defense/kingdom-loot-motion.js": "cda60cca30a3bd21ba6709cea2ef00bbd6bc88b5571bf02348b95808a4ad678a",
+    "prototypes/kingdom-defense/kingdom-assets.js": "0d000e16342eade139bf98e038dae01fbc23e338e15ede29ef6821934e26a6be",
+    "prototypes/kingdom-defense/ford-decision-rules.js": "2e32123d56cef52801609808bba0271dcee525ecf047186efec83593be04910a",
+    "prototypes/kingdom-defense/game.js": "4a12a909a4d66dcf7a5a62c1d7a53cf4dcfeebf385a2def5acb0ccf718ebd10b"
+  },
+  "configSha256": "d67e6a4fd91f196e5341a3fda36bf16818258f10d187bebb33530a3f6a554d32",
+  "limitations": "历史 game.js 与当前共享引擎、HUD 和配置；程序模拟画布指针，非真人或真机；查看墙钟模拟 0.5 秒。",
+  "rows": [
+    {
+      "speed": 1,
+      "timing": "early",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "early",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "ready",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "ready",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "late",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 9,
+        "locked": {
+          "north": 4,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 9
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "north": 4
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "late",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 10
+        }
+      },
+      "kills": 10,
+      "lives": 7,
+      "leaks": {
+        "north": 3
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "none",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "none",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "return",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.300000000000033,
+      "reopenedAt": 9.800000000000058,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "return",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.05000000000003,
+      "reopenedAt": 9.550000000000054,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "early",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "early",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "ready",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "ready",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "late",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 9,
+        "locked": {
+          "north": 4,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 9
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "north": 4
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "late",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 10
+        }
+      },
+      "kills": 10,
+      "lives": 7,
+      "leaks": {
+        "north": 3
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "none",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "none",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "return",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.300000000000033,
+      "reopenedAt": 9.800000000000058,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "return",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.05000000000003,
+      "reopenedAt": 9.550000000000054,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    }
+  ]
+}
