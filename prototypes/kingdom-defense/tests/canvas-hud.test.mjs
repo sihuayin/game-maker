@@ -185,6 +185,13 @@ for(const [width,height,left,right,bottom] of [[320,568,0,0,0],...deviceSizes]){
  assert.equal(confirm.y+confirm.h,keep.y+keep.h,'保留和改道并排');
  if(map)assert.ok(![routeChoice,confirm,keep].some(rect=>overlaps(rect,map)),'选择区避开小地图');
 }
+for(const [width,height] of [[480,270],[568,320],[740,320],[844,390]]){
+ const gate={choosing:true,preview:true,available:true,anchor:{x:200,y:120}};
+ const state={phase:'wave',done:false,supportCharges:2,barricade:{hp:0,max:120,repairCost:40},levelConfig:{},l:{waves:4}};
+ const layout=world.kingdomHudLayout(width,height,{gate,state,navigation:true,insets:{left:24,bottom:18},loot:{ready:true}});
+ for(const button of layout.buttons.filter(item=>['support','barricade-repair'].includes(item.id)))
+  assert.equal(world.kingdomRectOverlap(button,layout.routeChoice),0,'支援和路障按钮避开暂停选路说明');
+}
 for(const [width,height,left,right,bottom,top=0] of deviceSizes){
  const capsule={left:width-94,right:width-8,top:top+7,bottom:top+40};
  const insets={left,right,top,bottom,capsule};
