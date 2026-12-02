@@ -5,6 +5,15 @@ const context=vm.createContext({});
 vm.runInContext(`function distanceToPath(x,y,path){let best=Infinity;for(let i=1;i<path.length;i++){const [ax,ay]=path[i-1],[bx,by]=path[i],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));best=Math.min(best,Math.hypot(x-ax-t*dx,y-ay-t*dy));}return best;}`,context);
 vm.runInContext(await readFile(new URL('../scene-details.js',import.meta.url),'utf8'),context);
 const config=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
+ const level=config.levels[index],details=context.kingdomSceneDetails(level);
+ const visible=details.ground.filter(mark=>mark.kind===theme&&mark.x>=200&&mark.x<=750&&mark.y>=130&&mark.y<=370);
+ assert.ok(visible.length>=3,`${level.name} 的主题标记出现在战场中央视野`);
+ for(const mark of visible){
+  assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(mark.x,mark.y,path)>=45),'主题标记避开道路');
+  assert.ok(level.slots.every(([x,y])=>Math.hypot(mark.x-x,mark.y-y)>=55),'主题标记避开地基');
+ }
+}
 for(const level of config.levels){
  const details=context.kingdomSceneDetails(level),paths=Object.values(level.paths??{main:level.path});
  assert.ok(details.clutter.length>=25,`${level.name} 有足够装饰`);

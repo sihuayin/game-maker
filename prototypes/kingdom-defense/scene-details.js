@@ -33,12 +33,29 @@ function kingdomSceneDetails(level){
   if(d<28||d>96||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<35))continue;
   ground.push({x,y,size:1.3+random()*2.5,kind:d<45?'pebble':'grass'});
  }
+ const theme=({'campaign-10':'fortress','campaign-12':'canyon','campaign-15':'wall'})[level.id];
+ if(theme)for(let i=0;i<90;i++){
+  const x=200+random()*550,y=130+random()*240;
+  if(roadDistance(x,y)<45||level.slots.some(([sx,sy])=>Math.hypot(x-sx,y-sy)<55))continue;
+  ground.push({x,y,size:4+random()*3,kind:theme});
+ }
  const padClearance=level.slots.map(([x,y])=>Math.max(0,roadDistance(x,y+4)-63));
  return {clutter:clutter.sort((a,b)=>a.y-b.y),ground,padClearance};
 }
 function drawKingdomGroundDetails(ctx,details,bounds){
  for(const mark of details.ground){
   if(bounds&&(mark.x<bounds.left-8||mark.x>bounds.right+8||mark.y<bounds.top-8||mark.y>bounds.bottom+8))continue;
+  if(['fortress','canyon','wall'].includes(mark.kind)){
+   const s=mark.size;
+   ctx.fillStyle=({fortress:'#797869c9',canyon:'#9b8060c9',wall:'#89877ac9'})[mark.kind];
+   ctx.beginPath();ctx.moveTo(mark.x-1.5*s,mark.y);ctx.lineTo(mark.x-.8*s,mark.y-.65*s);
+   ctx.lineTo(mark.x+s,mark.y-.55*s);ctx.lineTo(mark.x+1.5*s,mark.y+.2*s);
+   ctx.lineTo(mark.x+.6*s,mark.y+.65*s);ctx.lineTo(mark.x-s,mark.y+.5*s);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#343d3080';ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(mark.x-.3*s,mark.y-.55*s);ctx.lineTo(mark.x+.1*s,mark.y);
+   ctx.lineTo(mark.x-.2*s,mark.y+.5*s);ctx.stroke();
+   continue;
+  }
   ctx.fillStyle=mark.kind==='pebble'?'#957746ac':'#42652ab0';
   ctx.beginPath();ctx.ellipse(mark.x,mark.y,mark.size*1.5,mark.size*.65,0,0,Math.PI*2);ctx.fill();
   ctx.fillStyle=mark.kind==='pebble'?'#edcc8ea0':'#a8b14cbd';
