@@ -36,9 +36,10 @@ const modifiedSources=sourceFiles.filter((file,i)=>{
  return original.status!==0||!original.stdout.equals(bytes[i]);
 });
 const results=new Map([...simulation.stdout.matchAll(/^(\d+) .*?：剩余 (\d+) 命，存档解锁 \d+$/gm)].map(match=>[Number(match[1]),Number(match[2])]));
+if(simulation.status===0&&(results.size!==content.levels.length||content.levels.some((_,i)=>!results.has(i+1))))throw new Error('连续性模拟结果不完整，无法计算风险');
 const arrowRisk=[7,9,10,15].map(level=>({level,lives:results.get(level)??null,fullLives:results.has(level)?results.get(level)===content.levels[level-1].initialLives:null}));
 const result={head:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256:hashes,modifiedSources,
- scope:'配置清单与引擎自动模拟；不代表画布操作、真人试玩或微信真机。宝物的具体选择、可用资源和操作时机需以实战状态为准。',
+ scope:'配置清单与引擎自动模拟；哈希仅覆盖列出的模拟来源，并非完整游戏或微信构建；不代表画布操作、真人试玩或微信真机。宝物的具体选择、可用资源和操作时机需以实战状态为准。',
  levels,arrowRisk,sixthWaveCounts:levels[5].waves.map(wave=>wave.total),
  simulation:{command:`node ${simulationPath}`,exitCode:simulation.status,stdout:simulation.stdout,stderr:simulation.stderr}};
 console.log(JSON.stringify(result,null,2));
