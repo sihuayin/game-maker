@@ -472,6 +472,11 @@ function reportEvent(event){
  else if(event.kind==='boss-phase')hint=event.enemy.a.bossSpeedMultiplier?`${event.enemy.a.name}加速推进`:`${event.enemy.a.name}已受重伤`;
  else if(event.kind==='hit'&&event.target.a){
   event.target.hurt=kingdomPoseDuration(event.target.a.sprite,'hit');
+  if(event.hit?.markerBonus&&!game.markerBonusSeen&&battleFeedback&&!effects.some(effect=>effect.markerBonus)){
+   const path=event.target.route===undefined?game.l.path:game.l.paths?.[event.target.route];
+   const point=path&&positionAlongPath(path,event.target.d);
+   if(point){addKingdomBattleMark(point,'标记生效 · 伤害提升',KINGDOM_UI.gold,1.4,{compact:'标记增伤'});effects.at(-1).markerBonus=true;}
+  }
   if(event.hit?.bannerTriggered&&!game.bannerFeedbackSeen&&battleFeedback&&!effects.some(effect=>effect.bannerFeedback)){
     const path=event.target.route===undefined?game.l.path:game.l.paths[event.target.route];
     const point=positionAlongPath(path,event.target.d);
@@ -780,6 +785,7 @@ function drawKingdomBattleMarks(focus,healthBars,rewardLabels,marks){
    drawKingdomText(ctx,label,badge.x+w/2,badge.y+h/2,12*pixel,color,'center',w-8*pixel);
    if(mark.bannerFeedback)game.bannerFeedbackSeen=true;
    if(mark.markerHint)game.markerHintShown=true;
+   if(mark.markerBonus)game.markerBonusSeen=true;
    break;
   }
  }

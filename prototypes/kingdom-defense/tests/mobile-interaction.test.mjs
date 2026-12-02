@@ -2230,6 +2230,22 @@ assert.equal(vm.runInContext('game.markerHintShown',world),undefined,'关闭高�
 vm.runInContext("battleFeedback=true;reportEvent({kind:'marked',marked:game.enemies[0]})",world);
 assert.ok(vm.runInContext('effects.some(effect=>effect.markerHint)',world),'重新开启高光后仍可显示提示');
 vm.runInContext(`(()=>{
+ reset(6);battleFeedback=true;const enemy=spawnDefenseEnemy(game,content.enemies.goblin);enemy.d=200;
+ enemy.markTime=1;enemy.markMultiplier=1.3;
+ const hit=resolveCombatHit(game,enemy,{damage:5,sourceSlot:0},60);
+ reportEvent({kind:'hit',target:enemy,hit});reportEvent({kind:'hit',target:enemy,hit});
+})()`,world);
+assert.equal(vm.runInContext("effects.filter(effect=>effect.markerBonus).length",world),1,'真实增伤只产生一个待显示提示');
+vm.runInContext(`(()=>{const mark=effects.find(effect=>effect.markerBonus);
+ drawKingdomBattleMarks({zones:[],bounds:{left:10000,top:10000,right:10100,bottom:10100}},[],[],[mark]);
+ if(game.markerBonusSeen)throw Error('镜头外不能消耗提示');
+ effects=[];const enemy=game.enemies[0];const hit=resolveCombatHit(game,enemy,{damage:5,sourceSlot:0},60);
+ reportEvent({kind:'hit',target:enemy,hit});
+ drawKingdomBattleMarks({zones:[],bounds:{left:-1000,top:-1000,right:2000,bottom:2000}},[],[],effects.filter(effect=>effect.markerBonus));
+ if(!game.markerBonusSeen)throw Error('可见提示应记录已显示');effects=[];reportEvent({kind:'hit',target:enemy,hit});
+})()`,world);
+assert.equal(vm.runInContext('effects.filter(effect=>effect.markerBonus).length',world),0,'显示后不重复提示');
+vm.runInContext(`(()=>{
  reset(6);game.wave=2;const enemy=spawnDefenseEnemy(game,content.enemies.goblin);
  enemy.markTime=1;enemy.markMultiplier=1.3;
  resolveCombatHit(game,enemy,{damage:5,sourceSlot:0},60);

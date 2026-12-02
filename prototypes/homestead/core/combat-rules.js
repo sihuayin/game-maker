@@ -97,7 +97,8 @@ function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
   const before=target.hp;
   const killed = applyCombatDamage(target, shot, isEnemy, multiplier);
   const damageWithoutMark = marked ? combatDamageAmount(target.a,shot) * baseMultiplier : 0;
-  if (marked && target.markMultiplier > 1 && Math.min(before, before-target.hp) > Math.min(before, damageWithoutMark))
+  const markerBonus = marked && target.markMultiplier > 1 && Math.min(before, before-target.hp) > Math.min(before, damageWithoutMark);
+  if (markerBonus)
     state.markerHits=(state.markerHits??0)+1;
   const bannerTriggered = marked && shot.attribute==='piercing' && (state.markPiercingBonus??0)>0 && target.hp<before;
   if (bannerTriggered)
@@ -107,7 +108,7 @@ function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
     state.spearStats.damage += Math.max(0,Math.min(before,before-target.hp));
     if(killed)state.spearStats.kills++;
   }
-  if (!killed) return bannerTriggered ? { kind: 'hit', bannerTriggered: true } : { kind: 'hit' };
+  if (!killed) return { kind: 'hit', ...(bannerTriggered ? { bannerTriggered: true } : {}), ...(markerBonus ? { markerBonus: true } : {}) };
   let result;
   if (isEnemy) {
     target.remove = true;
@@ -130,6 +131,7 @@ function resolveCombatHit(state, target, shot, tileSize, reduction = 0) {
   }
   if (state.focus === target) state.focus = null;
   if (bannerTriggered) result.bannerTriggered = true;
+  if (markerBonus) result.markerBonus = true;
   return result;
 }
 
