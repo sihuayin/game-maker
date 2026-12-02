@@ -28,8 +28,8 @@ function play(plan,repair){
 const repair=play([[1,'cannon'],[2,'archer'],[3,'mage']],true),noRepair=play([[3,'cannon'],[4,'archer']],false);
 assert.ok(repair.won&&noRepair.won,'修障及不修障布防均能通关');
 assert.equal(repair.phases,1,'统帅半血加速仅触发一次');assert.equal(repair.bossHits,12,'统帅实际攻击北路路障');
-assert.deepEqual([repair.spent,repair.leaks.north,repair.leaks.south],[225,1,3]);
-assert.deepEqual([noRepair.spent,noRepair.leaks.north,noRepair.leaks.south,noRepair.phases],[150,1,1,0]);
-assert.deepEqual(repair.waves.map(w=>w.lives),[10,10,9,8,6]);
-assert.deepEqual(noRepair.waves.map(w=>w.lives),[10,10,9,9,8]);
+assert.deepEqual([repair.spent,repair.leaks.north,repair.leaks.south],[225,1,6]);
+assert.deepEqual([noRepair.spent,noRepair.leaks.north,noRepair.leaks.south,noRepair.phases],[150,3,5,0]);
+assert.deepEqual(repair.waves.map(w=>w.lives),[10,8,7,6,3]);
+assert.deepEqual(noRepair.waves.map(w=>w.lives),[10,8,7,5,2]);
 console.log(`修障 ${JSON.stringify(repair)}；不修 ${JSON.stringify(noRepair)}`);

@@ -606,7 +606,10 @@ function drawKingdomScout(ctx,images,layout,scout,pressed){
  if(scout.bossNotice){
   const top=y+(compactBoss?42:58+(scout.lastWave||scout.armor?19:0));
   text(ctx,scout.bossNotice.title,x+w/2,top,14,KINGDOM_UI.ink,'center',w-48);
-  if(scout.bossNotice.detail)text(ctx,scout.bossNotice.detail,x+w/2,top+18,13,KINGDOM_UI.ink,'center',w-48);
+  if(compactBoss&&scout.armor){
+   if(scout.bossNotice.detail)text(ctx,scout.bossNotice.detail,x+24,top+18,13,KINGDOM_UI.ink,'left',(w-48)*.58);
+   text(ctx,`重甲抗箭 ${scout.armor}%`,x+w-24,top+18,13,KINGDOM_UI.ink,'right',(w-48)*.42);
+  }else if(scout.bossNotice.detail)text(ctx,scout.bossNotice.detail,x+w/2,top+18,13,KINGDOM_UI.ink,'center',w-48);
  }
  for(const [i,route] of scout.routes.entries()){
   const card=layout.overlayButtons[i],info=KINGDOM_ROUTES[route.id]??KINGDOM_ROUTES.main;

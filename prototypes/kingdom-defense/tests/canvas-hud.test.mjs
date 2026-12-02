@@ -685,6 +685,10 @@ for(const [width,height,left,right,bottom,top] of [[320,568,0,0,0,0],[390,844,0,
  assert.ok(layout.scoutPanel.y>=top&&layout.scoutPanel.y+layout.scoutPanel.h<=height-bottom,'首领敌情面板完整显示');
 }
 for(const label of ['第5波 · 工兵破障 · 旗手护同伴','王城统帅 · 北路','另一条路也有敌军','工兵 ×1','王城统帅 ×1','旗手 ×1'])assert.ok(labels.includes(label),`${label} 在敌情中可见`);
+labels.length=0;
+world.drawKingdomHud(ctx,480,270,{state:{wave:4,l:{waves:5},levelConfig:{name:'王城外壁'},phase:'build'},insets:{left:24,right:0,bottom:18,top:0},navigation:{paths:[],castle:{x:0,y:0},camera:{left:0,top:0,right:0,bottom:0},enemies:[]},overlay:bossScout},images);
+assert.ok(labels.some(label=>label.includes('重甲抗箭 25%')),'矮屏首领敌情仍显示重甲抗性');
+assert.ok(labels.some(label=>label.includes('另一条路也有敌军')),'矮屏保留另一条路提示');
 assert.ok(textWidths.filter(item=>item.value==='第5波 · 工兵破障 · 旗手护同伴').every(item=>item.maxWidth>=220),'双威胁摘要使用整行宽度，避免挤入兵种窄列');
 for(const [width,height,left,right,bottom,top=0] of [[320,568,0,0,0],[480,270,24,0,18],[740,320,42,0,25,22],[844,390,47,47,21]]){
  const view={state:{phase:'wave',barricade:{hp:30,max:120,repairCost:40}},hint:'战斗中无法修复路障',insets:{left,right,bottom,top},navigation:true};
