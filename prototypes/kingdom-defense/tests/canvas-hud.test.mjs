@@ -676,6 +676,17 @@ for(const [width,height] of [[320,568],[480,270],[568,320],[844,390]])for(const 
  assert.ok(repair.x>=0&&repair.y>=0&&repair.x+repair.w<=width&&repair.y+repair.h<=height);
  assert.ok([...layout.buttons.filter(button=>button!==repair),layout.map].filter(Boolean).every(other=>!overlaps(repair,other)),'修障触控区不覆盖其他按钮和地图');
 }
+{
+ const view={state:{phase:'wave',done:false,supportCharges:2,barricade:{hp:0,max:120,repairCost:40},levelConfig:{},l:{waves:4}},
+  insets:{left:24,right:0,bottom:18},items:Array.from({length:6},(_,i)=>({id:`tower:${i}`})),
+  anchor:{x:240,y:135},loot:{ready:true},navigation:true};
+ const layout=world.kingdomHudLayout(480,270,view),support=layout.buttons.find(button=>button.id==='support');
+ assert.ok(support,'横屏打开建塔菜单时仍可召唤支援');
+ assert.ok(support.w>=44&&support.h>=44&&support.x>=24&&support.x+support.w<=480&&support.y>=0&&support.y+support.h<=252);
+ for(const other of [...layout.buttons.filter(button=>button!==support),...layout.options,layout.map,layout.tray,layout.closeSelection,layout.status].filter(Boolean))
+  assert.equal(world.kingdomRectOverlap(support,other),0,'支援不覆盖菜单或其他触控区');
+ assert.equal(world.canvasHudHit([support],support.x+support.w/2,support.y+support.h/2).id,'support');
+}
 const bossScout={type:'scout',wave:5,bossNotice:{title:'王城统帅 · 北路',detail:'另一条路也有敌军'},armor:25,routes:[
  {id:'north',units:[{name:'工兵',threat:'破障',sprite:'raider',count:1},{name:'王城统帅',sprite:'brute',count:1}]},
  {id:'south',units:[{name:'重甲兽人',sprite:'brute',count:1},{name:'旗手',threat:'护同伴',sprite:'raider',count:1},{name:'掠夺者',sprite:'raider',count:1}]}]};

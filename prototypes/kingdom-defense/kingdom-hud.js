@@ -390,7 +390,20 @@ function kingdomHudLayout(width,height,view){
   const occupied=[...buttons,...options,map,tray,closeSelection,gateMarker,status,title,capsule,hint].filter(Boolean);
   const candidates=[];
   for(let y=bottom-actionTap;y>=top+tap+8;y-=actionTap+6)for(let x=right-108;x>=left;x-=114)candidates.push({id:'support',x,y,w:108,h:actionTap});
-  const place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
+  let place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
+  // Try control edges when the coarse grid skips a usable gap.
+  if(!place){
+   const xs=[right-108,...occupied.flatMap(rect=>[rect.x-108,rect.x+rect.w])].sort((a,b)=>b-a);
+   const ys=[bottom-actionTap,...occupied.flatMap(rect=>[rect.y-actionTap,rect.y+rect.h])].sort((a,b)=>b-a);
+   for(const y of ys){
+    for(const x of xs){
+     if(x<left||x+108>right||y<top+tap+8||y+actionTap>bottom)continue;
+     const candidate={id:'support',x,y,w:108,h:actionTap};
+     if(occupied.every(other=>!kingdomRectOverlap(candidate,other))){place=candidate;break;}
+    }
+    if(place)break;
+   }
+  }
   if(place){buttons.push(place);chrome.push(place);}
  }
  let supportNotice=null;
