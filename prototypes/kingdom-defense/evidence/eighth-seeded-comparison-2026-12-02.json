@@ -1,0 +1,1318 @@
+{
+  "head": "d6d5194839136241dde4837bbc3ac52aa1b84e4f",
+  "configSha256": "d67e6a4fd91f196e5341a3fda36bf16818258f10d187bebb33530a3f6a554d32",
+  "sourceSha256": {
+    "prototypes/homestead/wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "prototypes/homestead/collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "prototypes/homestead/enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "prototypes/homestead/home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "prototypes/homestead/core/combat-rules.js": "237ee1413571d4dd9b23876538d1c65c5e972e158cd606c38a4a07589f646d9d",
+    "prototypes/homestead/core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "prototypes/homestead/core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "prototypes/homestead/core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "prototypes/homestead/core/outcome-rules.js": "ff6e3b1cfdb6cdb1c4317bc941cd2ef33bfc8f57d5adc7784a4ab637034271e5",
+    "prototypes/homestead/core/enemy-rules.js": "020cda34734e4e541117cd617f8d0327795f6da2bc5df73861806b8427c531ad",
+    "prototypes/homestead/core/tower-fire.js": "cd334babd156718f8fe7cfc695f00b368c94d5e9fbc5cbd499f89bded1a93f96",
+    "prototypes/homestead/core/barracks-rules.js": "1feb7e4b227a386a02c186c4037b2c7b98c9f9c068691b5a0b14762b7deed623",
+    "prototypes/homestead/core/game-runtime.js": "d767010ba83cfa4595d76b66b4f5ab906f2fd9aa19262f008369199704a6254e",
+    "prototypes/homestead/canvas-hud.js": "cfdb653aaf58f4d56c50a06d4b6caa65c284562929ba36ca7486ce26268d274c",
+    "prototypes/kingdom-defense/touch-controls.js": "d502313fb8d2b9ce7036624a05a3133bc0acd61b1b9d0b1b9cb4e9f1cac684ca",
+    "prototypes/kingdom-defense/scene-details.js": "42a274773fa795fc8dbba17463bf499d31eaffb09e9911c8be2c8711f64ac29e",
+    "prototypes/kingdom-defense/kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84",
+    "prototypes/kingdom-defense/kingdom-hud.js": "8f6277581eb45d9abe4a0acf6e9b9771f6312bab5aee507bf946742d39e25091",
+    "prototypes/kingdom-defense/kingdom-loot-motion.js": "cda60cca30a3bd21ba6709cea2ef00bbd6bc88b5571bf02348b95808a4ad678a",
+    "prototypes/kingdom-defense/kingdom-assets.js": "0d000e16342eade139bf98e038dae01fbc23e338e15ede29ef6821934e26a6be",
+    "prototypes/kingdom-defense/ford-decision-rules.js": "2e32123d56cef52801609808bba0271dcee525ecf047186efec83593be04910a",
+    "prototypes/kingdom-defense/game.js": "4a12a909a4d66dcf7a5a62c1d7a53cf4dcfeebf385a2def5acb0ccf718ebd10b"
+  },
+  "scriptSha256": "be372b936474b315f888944b319fad58b6175edfdf6f095659665ddb115b4fd9",
+  "historicRevision": "545c1357ab172bb42b36132463a49563045feedc",
+  "differences": [
+    {
+      "index": 10,
+      "old": {
+        "enemy": "raider",
+        "at": 5.5
+      },
+      "candidate": {
+        "enemy": "goblin",
+        "at": 5.5
+      }
+    },
+    {
+      "index": 11,
+      "old": {
+        "enemy": "raider",
+        "at": 5.78
+      },
+      "candidate": {
+        "enemy": "goblin",
+        "at": 5.78
+      }
+    },
+    {
+      "index": 14,
+      "old": {
+        "enemy": "raider",
+        "at": 7.5
+      },
+      "candidate": {
+        "enemy": "goblin",
+        "at": 7.5
+      }
+    },
+    {
+      "index": 15,
+      "old": {
+        "enemy": "raider",
+        "at": 7.78
+      },
+      "candidate": {
+        "enemy": "goblin",
+        "at": 7.78
+      }
+    }
+  ],
+  "limitations": "当前游戏与引擎，原版只还原第二波四个敌人；固定步长 VM 程序模拟，非浏览器、真人或微信真机。仅记录可取得的漏怪路线。",
+  "rows": [
+    {
+      "mode": "base",
+      "seed": 20261130,
+      "waves": [
+        {
+          "wave": 1,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 0,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 1,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 2,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 3,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 0,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 91,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 3,
+          "leaks": [],
+          "drops": [],
+          "simulationSeconds": 6.349999999999983,
+          "treasure": null
+        },
+        {
+          "wave": 2,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 4,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "treasure",
+              "selected": "coins"
+            }
+          ],
+          "before": {
+            "coins": 31,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 344,
+            "lives": 9,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 28.299999999999674,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 2,
+              "simulationSeconds": 14.716666666666978,
+              "type": "gold",
+              "amount": 8
+            }
+          ],
+          "simulationSeconds": 28.299999999999674,
+          "treasure": {
+            "options": [
+              {
+                "id": "spear",
+                "label": "黄金枪"
+              },
+              {
+                "id": "kit",
+                "label": "工匠工具箱"
+              },
+              {
+                "id": "coins",
+                "label": "金币补给"
+              }
+            ],
+            "selected": "coins",
+            "coinsBefore": 304,
+            "coinsAfter": 344
+          }
+        },
+        {
+          "wave": 3,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 5,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 284,
+            "lives": 9,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 573,
+            "lives": 8,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 40.68333333333231,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 3,
+              "simulationSeconds": 19.350000000000183,
+              "type": "order",
+              "amount": 0
+            }
+          ],
+          "simulationSeconds": 40.69999999999897,
+          "treasure": null
+        },
+        {
+          "wave": 4,
+          "actions": [],
+          "before": {
+            "coins": 573,
+            "lives": 8,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 895,
+            "lives": 4,
+            "barricade": 0,
+            "held": "order",
+            "phase": "done",
+            "done": true
+          },
+          "kills": 16,
+          "leaks": [
+            {
+              "simulationSeconds": 40.183333333332335,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.39999999999893,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.68333333333225,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 44.68333333333208,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 4,
+              "simulationSeconds": 20.13333333333347,
+              "type": "gold",
+              "amount": 8
+            }
+          ],
+          "simulationSeconds": 44.68333333333208,
+          "treasure": null
+        }
+      ],
+      "won": true,
+      "failureWave": null
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261130,
+      "waves": [
+        {
+          "wave": 1,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 0,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 1,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 2,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 3,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 0,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 91,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 3,
+          "leaks": [],
+          "drops": [],
+          "simulationSeconds": 6.349999999999983,
+          "treasure": null
+        },
+        {
+          "wave": 2,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 4,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "treasure",
+              "selected": "coins"
+            }
+          ],
+          "before": {
+            "coins": 31,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 341,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 16,
+          "leaks": [],
+          "drops": [
+            {
+              "wave": 2,
+              "simulationSeconds": 12.450000000000198,
+              "type": "gold",
+              "amount": 8
+            }
+          ],
+          "simulationSeconds": 23.299999999999958,
+          "treasure": {
+            "options": [
+              {
+                "id": "spear",
+                "label": "黄金枪"
+              },
+              {
+                "id": "kit",
+                "label": "工匠工具箱"
+              },
+              {
+                "id": "coins",
+                "label": "金币补给"
+              }
+            ],
+            "selected": "coins",
+            "coinsBefore": 301,
+            "coinsAfter": 341
+          }
+        },
+        {
+          "wave": 3,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 5,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 281,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 570,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 40.68333333333231,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 3,
+              "simulationSeconds": 19.350000000000183,
+              "type": "order",
+              "amount": 0
+            }
+          ],
+          "simulationSeconds": 40.69999999999897,
+          "treasure": null
+        },
+        {
+          "wave": 4,
+          "actions": [],
+          "before": {
+            "coins": 570,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 892,
+            "lives": 5,
+            "barricade": 0,
+            "held": "order",
+            "phase": "done",
+            "done": true
+          },
+          "kills": 16,
+          "leaks": [
+            {
+              "simulationSeconds": 40.183333333332335,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.39999999999893,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.68333333333225,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 44.68333333333208,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 4,
+              "simulationSeconds": 20.13333333333347,
+              "type": "gold",
+              "amount": 8
+            }
+          ],
+          "simulationSeconds": 44.68333333333208,
+          "treasure": null
+        }
+      ],
+      "won": true,
+      "failureWave": null
+    },
+    {
+      "mode": "base",
+      "seed": 20261131,
+      "waves": [
+        {
+          "wave": 1,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 0,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 1,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 2,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 3,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 0,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 91,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 3,
+          "leaks": [],
+          "drops": [],
+          "simulationSeconds": 6.349999999999983,
+          "treasure": null
+        },
+        {
+          "wave": 2,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 4,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "treasure",
+              "selected": "coins"
+            }
+          ],
+          "before": {
+            "coins": 31,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 336,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 28.299999999999674,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 2,
+              "simulationSeconds": 14.716666666666978,
+              "type": "order",
+              "amount": 0
+            }
+          ],
+          "simulationSeconds": 28.299999999999674,
+          "treasure": {
+            "options": [
+              {
+                "id": "banner",
+                "label": "穿甲旗帜"
+              },
+              {
+                "id": "kit",
+                "label": "工匠工具箱"
+              },
+              {
+                "id": "coins",
+                "label": "金币补给"
+              }
+            ],
+            "selected": "coins",
+            "coinsBefore": 296,
+            "coinsAfter": 336
+          }
+        },
+        {
+          "wave": 3,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 5,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 276,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 578,
+            "lives": 8,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 40.68333333333231,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 3,
+              "simulationSeconds": 18.11666666666692,
+              "type": "gold",
+              "amount": 13
+            }
+          ],
+          "simulationSeconds": 40.69999999999897,
+          "treasure": null
+        },
+        {
+          "wave": 4,
+          "actions": [],
+          "before": {
+            "coins": 578,
+            "lives": 8,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 904,
+            "lives": 4,
+            "barricade": 0,
+            "held": "order",
+            "phase": "done",
+            "done": true
+          },
+          "kills": 16,
+          "leaks": [
+            {
+              "simulationSeconds": 40.183333333332335,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.39999999999893,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.68333333333225,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 44.68333333333208,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 4,
+              "simulationSeconds": 14.616666666666973,
+              "type": "gold",
+              "amount": 12
+            }
+          ],
+          "simulationSeconds": 44.68333333333208,
+          "treasure": null
+        }
+      ],
+      "won": true,
+      "failureWave": null
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261131,
+      "waves": [
+        {
+          "wave": 1,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 0,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 1,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 2,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 3,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 0,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 91,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 3,
+          "leaks": [],
+          "drops": [],
+          "simulationSeconds": 6.349999999999983,
+          "treasure": null
+        },
+        {
+          "wave": 2,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 4,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "treasure",
+              "selected": "coins"
+            }
+          ],
+          "before": {
+            "coins": 31,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 333,
+            "lives": 10,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 16,
+          "leaks": [],
+          "drops": [
+            {
+              "wave": 2,
+              "simulationSeconds": 12.450000000000198,
+              "type": "order",
+              "amount": 0
+            }
+          ],
+          "simulationSeconds": 23.299999999999958,
+          "treasure": {
+            "options": [
+              {
+                "id": "banner",
+                "label": "穿甲旗帜"
+              },
+              {
+                "id": "kit",
+                "label": "工匠工具箱"
+              },
+              {
+                "id": "coins",
+                "label": "金币补给"
+              }
+            ],
+            "selected": "coins",
+            "coinsBefore": 293,
+            "coinsAfter": 333
+          }
+        },
+        {
+          "wave": 3,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 5,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 273,
+            "lives": 10,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 575,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 40.68333333333231,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 3,
+              "simulationSeconds": 18.11666666666692,
+              "type": "gold",
+              "amount": 13
+            }
+          ],
+          "simulationSeconds": 40.69999999999897,
+          "treasure": null
+        },
+        {
+          "wave": 4,
+          "actions": [],
+          "before": {
+            "coins": 575,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 901,
+            "lives": 5,
+            "barricade": 0,
+            "held": "order",
+            "phase": "done",
+            "done": true
+          },
+          "kills": 16,
+          "leaks": [
+            {
+              "simulationSeconds": 40.183333333332335,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.39999999999893,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.68333333333225,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 44.68333333333208,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 4,
+              "simulationSeconds": 14.616666666666973,
+              "type": "gold",
+              "amount": 12
+            }
+          ],
+          "simulationSeconds": 44.68333333333208,
+          "treasure": null
+        }
+      ],
+      "won": true,
+      "failureWave": null
+    },
+    {
+      "mode": "base",
+      "seed": 20261132,
+      "waves": [
+        {
+          "wave": 1,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 0,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 1,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 2,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 3,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 0,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 91,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 3,
+          "leaks": [],
+          "drops": [],
+          "simulationSeconds": 6.349999999999983,
+          "treasure": null
+        },
+        {
+          "wave": 2,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 4,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "treasure",
+              "selected": "coins"
+            }
+          ],
+          "before": {
+            "coins": 31,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 345,
+            "lives": 9,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 28.299999999999674,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 2,
+              "simulationSeconds": 14.716666666666978,
+              "type": "gold",
+              "amount": 9
+            }
+          ],
+          "simulationSeconds": 28.299999999999674,
+          "treasure": {
+            "options": [
+              {
+                "id": "kit",
+                "label": "工匠工具箱"
+              },
+              {
+                "id": "banner",
+                "label": "穿甲旗帜"
+              },
+              {
+                "id": "coins",
+                "label": "金币补给"
+              }
+            ],
+            "selected": "coins",
+            "coinsBefore": 305,
+            "coinsAfter": 345
+          }
+        },
+        {
+          "wave": 3,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 5,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 285,
+            "lives": 9,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 574,
+            "lives": 8,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 40.68333333333231,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 3,
+              "simulationSeconds": 19.350000000000183,
+              "type": "order",
+              "amount": 0
+            }
+          ],
+          "simulationSeconds": 40.69999999999897,
+          "treasure": null
+        },
+        {
+          "wave": 4,
+          "actions": [],
+          "before": {
+            "coins": 574,
+            "lives": 8,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 896,
+            "lives": 4,
+            "barricade": 0,
+            "held": "order",
+            "phase": "done",
+            "done": true
+          },
+          "kills": 16,
+          "leaks": [
+            {
+              "simulationSeconds": 40.183333333332335,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.39999999999893,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.68333333333225,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 44.68333333333208,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 4,
+              "simulationSeconds": 20.13333333333347,
+              "type": "gold",
+              "amount": 8
+            }
+          ],
+          "simulationSeconds": 44.68333333333208,
+          "treasure": null
+        }
+      ],
+      "won": true,
+      "failureWave": null
+    },
+    {
+      "mode": "candidate",
+      "seed": 20261132,
+      "waves": [
+        {
+          "wave": 1,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 0,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 1,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 2,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "build",
+              "slot": 3,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 0,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 91,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 3,
+          "leaks": [],
+          "drops": [],
+          "simulationSeconds": 6.349999999999983,
+          "treasure": null
+        },
+        {
+          "wave": 2,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 4,
+              "type": "archer",
+              "cost": 60
+            },
+            {
+              "kind": "treasure",
+              "selected": "coins"
+            }
+          ],
+          "before": {
+            "coins": 31,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 342,
+            "lives": 10,
+            "barricade": 0,
+            "held": null,
+            "phase": "build",
+            "done": false
+          },
+          "kills": 16,
+          "leaks": [],
+          "drops": [
+            {
+              "wave": 2,
+              "simulationSeconds": 12.450000000000198,
+              "type": "gold",
+              "amount": 9
+            }
+          ],
+          "simulationSeconds": 23.299999999999958,
+          "treasure": {
+            "options": [
+              {
+                "id": "kit",
+                "label": "工匠工具箱"
+              },
+              {
+                "id": "banner",
+                "label": "穿甲旗帜"
+              },
+              {
+                "id": "coins",
+                "label": "金币补给"
+              }
+            ],
+            "selected": "coins",
+            "coinsBefore": 302,
+            "coinsAfter": 342
+          }
+        },
+        {
+          "wave": 3,
+          "actions": [
+            {
+              "kind": "build",
+              "slot": 5,
+              "type": "archer",
+              "cost": 60
+            }
+          ],
+          "before": {
+            "coins": 282,
+            "lives": 10,
+            "barricade": 0,
+            "held": null
+          },
+          "after": {
+            "coins": 571,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order",
+            "phase": "build",
+            "done": false
+          },
+          "kills": 15,
+          "leaks": [
+            {
+              "simulationSeconds": 40.68333333333231,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 3,
+              "simulationSeconds": 19.350000000000183,
+              "type": "order",
+              "amount": 0
+            }
+          ],
+          "simulationSeconds": 40.69999999999897,
+          "treasure": null
+        },
+        {
+          "wave": 4,
+          "actions": [],
+          "before": {
+            "coins": 571,
+            "lives": 9,
+            "barricade": 0,
+            "held": "order"
+          },
+          "after": {
+            "coins": 893,
+            "lives": 5,
+            "barricade": 0,
+            "held": "order",
+            "phase": "done",
+            "done": true
+          },
+          "kills": 16,
+          "leaks": [
+            {
+              "simulationSeconds": 40.183333333332335,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.39999999999893,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 41.68333333333225,
+              "route": "main"
+            },
+            {
+              "simulationSeconds": 44.68333333333208,
+              "route": "main"
+            }
+          ],
+          "drops": [
+            {
+              "wave": 4,
+              "simulationSeconds": 20.13333333333347,
+              "type": "gold",
+              "amount": 8
+            }
+          ],
+          "simulationSeconds": 44.68333333333208,
+          "treasure": null
+        }
+      ],
+      "won": true,
+      "failureWave": null
+    }
+  ]
+}
