@@ -2384,11 +2384,11 @@ function nextKingdomWaveScout(){
  for(const [id,path] of Object.entries({...game.l.paths,main:game.l.path})){
   const units=counts.get(id);
   if(units)routes.push({id,path,leaks:waveLeaks[id]??0,units:[...units].map(([unit,count])=>({
-   name:content.enemies[unit].name,sprite:content.enemies[unit].sprite,count,
+   id:unit,name:content.enemies[unit].name,sprite:content.enemies[unit].sprite,count,
    threat:unit==='banner'?'护同伴':unit==='engineer'?'破障':null
   }))});
  }
- const armored=routes.some(route=>route.units.some(unit=>unit.sprite==='brute'));
+ const armored=routes.some(route=>route.units.some(unit=>unit.id==='brute'));
  const boss=[...counts].flatMap(([route,units])=>[...units.keys()].filter(id=>content.enemies[id]?.boss).map(id=>({id,route})))[0];
  const bossNotice=boss?{title:`${content.enemies[boss.id].name} · ${KINGDOM_ROUTES[boss.route]?.label??boss.route}`,
   detail:boss.id==='siege_boss'?'督军与工兵将攻击路障':boss.id==='final_boss'?'另一条路也有敌军':''}:null;
