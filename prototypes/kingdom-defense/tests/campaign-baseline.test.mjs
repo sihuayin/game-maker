@@ -8,6 +8,13 @@ const config=JSON.parse(readFileSync(new URL('../config/game.json',import.meta.u
 assert.equal(output.simulation.exitCode,0,'自动模拟必须成功，不能将失败报告为基线');
 assert.equal(output.levels.length,config.levels.length);
 assert.equal(output.sourceSha256['prototypes/kingdom-defense/config/game.json'],createHash('sha256').update(readFileSync(new URL('../config/game.json',import.meta.url))).digest('hex'));
+assert.ok(Array.isArray(output.modifiedSources),'记录源码是否不同于提交版本');
+for(const number of [7,9,10,15]){
+ const result=output.arrowRisk.find(risk=>risk.level===number);
+ assert.ok(result&&typeof result.lives==='number',`第 ${number} 关风险来自模拟结果`);
+ assert.equal(result.fullLives,result.lives===config.levels[number-1].initialLives);
+}
+assert.deepEqual(output.sixthWaveCounts,output.levels[5].waves.map(wave=>wave.total));
 assert.deepEqual(output.levels[5].waves.map(wave=>wave.total),[3,13,13,16],'第六关第二波人数应据实记录');
 assert.ok(!output.levels[5].availableTowers.some(tower=>tower.id==='marker'));
 assert.ok(output.levels[6].availableTowers.some(tower=>tower.id==='marker'),'标记塔解锁关卡应正确');

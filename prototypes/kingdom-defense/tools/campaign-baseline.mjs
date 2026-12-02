@@ -31,9 +31,15 @@ const levels=content.levels.map((level,index)=>({
     duringWave:[...(level.routeGate?['可用窗口内选择闸门路线']:[]),...(level.support?['可用时选择援军位置']:[]),'掉落出现时选择是否使用']}};
  })
 }));
-const result={head:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256:hashes,
+const modifiedSources=sourceFiles.filter((file,i)=>{
+ const original=spawnSync('git',['show',`HEAD:${file}`],{cwd:root});
+ return original.status!==0||!original.stdout.equals(bytes[i]);
+});
+const results=new Map([...simulation.stdout.matchAll(/^(\d+) .*?：剩余 (\d+) 命，存档解锁 \d+$/gm)].map(match=>[Number(match[1]),Number(match[2])]));
+const arrowRisk=[7,9,10,15].map(level=>({level,lives:results.get(level)??null,fullLives:results.has(level)?results.get(level)===content.levels[level-1].initialLives:null}));
+const result={head:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256:hashes,modifiedSources,
  scope:'配置清单与引擎自动模拟；不代表画布操作、真人试玩或微信真机。宝物的具体选择、可用资源和操作时机需以实战状态为准。',
- levels,risks:['第 7、9、10、15 关纯箭塔满命风险需复核','第 6 关第二波人数跃升需复核'],
+ levels,arrowRisk,sixthWaveCounts:levels[5].waves.map(wave=>wave.total),
  simulation:{command:`node ${simulationPath}`,exitCode:simulation.status,stdout:simulation.stdout,stderr:simulation.stderr}};
 console.log(JSON.stringify(result,null,2));
 if(simulation.status!==0)process.exitCode=1;
