@@ -2185,6 +2185,21 @@ tutorialButton('confirm-cancel');assert.equal(vm.runInContext('game.barricade.hp
 button('barricade-repair');tutorialButton('confirm-accept');assert.equal(vm.runInContext('game.barricade.hp',world),120);assert.equal(vm.runInContext('game.coins',world),20);
 vm.runInContext('game.barricade.hp=20',world);button('barricade-repair');assert.equal(vm.runInContext('hint',world),'金币不足');assert.equal(vm.runInContext('game.barricade.hp',world),20);
 button('pause');assert.equal(vm.runInContext('game.barricade.hp',world),20);tutorialButton('resume');
+// The compact controls retain their real actions and cancellation behavior.
+viewport.width=480;viewport.height=240;
+vm.runInContext("reset(0);screen.width=480;screen.height=240;screen.insets={left:24,right:24,bottom:12};game.barricade=createDefenseBarricade({distance:100,maxHp:120,initialHp:0,repairCost:40,normalDamage:10});game.supportCharges=2;game.coins=200;game.loot.held='order';camera.x=500;camera.y=275;selected=0;game.l.slots[0]=[500,275]",world);
+assert.ok(control('barricade-repair')?.compact,'紧凑布局提供修障入口');
+button('barricade-repair');assert.equal(vm.runInContext('overlay.type',world),'confirm');
+tutorialButton('confirm-cancel');assert.equal(vm.runInContext('game.coins',world),200,'取消紧凑修障不扣钱');
+button('barricade-repair');tutorialButton('confirm-accept');assert.equal(vm.runInContext('game.barricade.hp',world),120);
+viewport.height=220;
+vm.runInContext("screen.height=220;overlay=null;game.phase='wave';game.support=null;game.supportCharges=2;game.loot.held='order';selected=0",world);
+assert.ok(control('support')?.compact,'战斗中紧凑布局提供支援入口');
+button('support');assert.equal(vm.runInContext('game.supportSelecting',world),true);
+button('support');assert.equal(vm.runInContext('game.supportSelecting',world),false);
+assert.equal(vm.runInContext('game.supportCharges',world),2,'取消紧凑支援选点不消耗次数');
+viewport.width=390;viewport.height=844;vm.runInContext('screen.width=390;screen.height=844;screen.insets={};resize(true)',world);
+viewport.width=844;viewport.height=390;vm.runInContext('screen.width=844;screen.height=390;resize(true)',world);
 // The full campaign remains reachable by pages after unlocking level six.
 const campaign=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));world.fixture=campaign;
 vm.runInContext("content=fixture;campaignProgress={version:3,level:4,unlocked:5,cleared:[0,1,2,3,4],bestLives:{}};overlay=null;progressWriteError=null;reset(4)",world);

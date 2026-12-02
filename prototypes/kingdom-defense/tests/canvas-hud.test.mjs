@@ -701,6 +701,23 @@ for(const [width,height] of [[320,568],[480,270],[568,320],[844,390]])for(const 
   assert.equal(world.kingdomRectOverlap(repair,other),0,'修障不覆盖菜单或其他触控区');
  assert.equal(world.canvasHudHit([repair],repair.x+repair.w/2,repair.y+repair.h/2).id,'barricade-repair');
 }
+{
+ const view={state:{phase:'build',done:false,supportCharges:2,barricade:{hp:0,max:120,repairCost:40},levelConfig:{},l:{waves:4}},
+  insets:{left:24,right:24,bottom:12},items:Array.from({length:6},(_,i)=>({id:`tower:${i}`})),
+  anchor:{x:240,y:120},loot:{ready:true},navigation:true};
+ const layout=world.kingdomHudLayout(480,240,view);
+ for(const id of ['support','barricade-repair']){
+  const button=layout.buttons.find(item=>item.id===id);
+  assert.ok(button?.compact&&button.w===44&&button.h===44,`${id} 在狭窄空隙使用完整触控区`);
+  assert.ok(button.x>=24&&button.x+button.w<=456&&button.y>=0&&button.y+button.h<=228);
+  for(const other of [...layout.buttons.filter(item=>item!==button),...layout.options,layout.map,layout.tray,layout.closeSelection,layout.status].filter(Boolean))
+   assert.equal(world.kingdomRectOverlap(button,other),0,`${id} 不遮挡其他控件`);
+  assert.equal(world.canvasHudHit([button],button.x+22,button.y+22).id,id);
+ }
+ const before=labels.length;
+ world.drawKingdomHud(ctx,480,240,{...view,levelIndex:7,levelCount:15},images);
+ assert.ok(labels.slice(before).includes('修障')&&labels.slice(before).includes('支援'),'紧凑入口使用可辨认的短标签');
+}
 const bossScout={type:'scout',wave:5,bossNotice:{title:'王城统帅 · 北路',detail:'另一条路也有敌军'},armor:25,routes:[
  {id:'north',units:[{name:'工兵',threat:'破障',sprite:'raider',count:1},{name:'王城统帅',sprite:'brute',count:1}]},
  {id:'south',units:[{name:'重甲兽人',sprite:'brute',count:1},{name:'旗手',threat:'护同伴',sprite:'raider',count:1},{name:'掠夺者',sprite:'raider',count:1}]}]};

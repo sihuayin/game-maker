@@ -396,6 +396,10 @@ function kingdomHudLayout(width,height,view){
   for(let y=bottom-height;y>=top+tap+8;y-=height+6)for(let x=right-width;x>=left;x-=width+6)candidates.push({id:'barricade-repair',x,y,w:width,h:height});
   let place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
   if(!place&&view.state.phase==='build')place=kingdomControlEdgePlacement('barricade-repair',width,height,occupied,left,right,top+tap+8,bottom);
+  if(!place&&view.state.phase==='build'){
+   place=kingdomControlEdgePlacement('barricade-repair',44,44,occupied,left,right,top+tap+8,bottom);
+   if(place)place.compact=true;
+  }
   if(place){buttons.push(place);chrome.push(place);}
  }
  if(view.state?.supportCharges!==undefined&&!view.state.done&&!view.overlay){
@@ -405,6 +409,10 @@ function kingdomHudLayout(width,height,view){
   let place=candidates.find(rect=>occupied.every(other=>!kingdomRectOverlap(rect,other)));
   // Try control edges when the coarse grid skips a usable gap.
   if(!place)place=kingdomControlEdgePlacement('support',108,actionTap,occupied,left,right,top+tap+8,bottom);
+  if(!place){
+   place=kingdomControlEdgePlacement('support',44,44,occupied,left,right,top+tap+8,bottom);
+   if(place)place.compact=true;
+  }
   if(place){buttons.push(place);chrome.push(place);}
  }
  let supportNotice=null;
@@ -809,14 +817,14 @@ function drawKingdomHud(ctx,width,height,view,images){
    if(status)text(ctx,status,cx,cy+11,11,disabled?color:KINGDOM_ROUTES[gate.preview||gate.repairTarget?gate.next:gate.route].color,'center',b.w-10);
   }
   else if(b.id==='support'){
-   text(ctx,state.supportSelecting?'取消选点':'王国支援',cx,cy-9,14,color,'center',b.w-8);
+   text(ctx,state.supportSelecting?(b.compact?'取消':'取消选点'):(b.compact?'支援':'王国支援'),cx,cy-9,14,color,'center',b.w-8);
    const status=state.support?(state.phase==='wave'?`在场 ${Math.ceil(state.support.remaining)} 秒`:'在场 · 波间暂停'):`剩余 ${state.supportCharges} 次`;
-   text(ctx,status,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
+   text(ctx,b.compact?(state.support?'在场':`${state.supportCharges}次`):status,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
   }
   else if(b.id==='barricade-repair'){
    const barricade=state.barricade;
-   text(ctx,state.phase==='wave'?'路障状态':'修复路障',cx,cy-9,14,color,'center',b.w-8);
-   text(ctx,`${barricade.hp}/${barricade.max} · ${barricade.repairCost}金`,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
+   text(ctx,b.compact?'修障':state.phase==='wave'?'路障状态':'修复路障',cx,cy-9,14,color,'center',b.w-8);
+   text(ctx,b.compact?`${barricade.repairCost}金`:`${barricade.hp}/${barricade.max} · ${barricade.repairCost}金`,cx,cy+11,11,KINGDOM_UI.gold,'center',b.w-8);
   }
   else if(b.id==='scout'){
    const titleY=cy-(view.scoutLesson?8:0);
