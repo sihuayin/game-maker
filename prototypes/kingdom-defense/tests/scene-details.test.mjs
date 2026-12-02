@@ -12,7 +12,7 @@ for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
  for(const item of details.clutter){
   const height=item.size*(item.asset==='tree'?1.18:1);
   const radius=Math.hypot(item.size/2,Math.max(height-item.size*.3,item.size*.3));
-  assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(item.x,item.y,path)>=39+radius),`${level.name} 的 ${item.asset} 轮廓避开道路`);
+  assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(item.x,item.y,path)>=44+radius),`${level.name} 的 ${item.asset} 轮廓避开道路`);
  }
  const visible=details.ground.filter(mark=>mark.kind===theme&&mark.x>=200&&mark.x<=750&&mark.y>=130&&mark.y<=370);
  assert.ok(visible.length>=3,`${level.name} 的主题标记出现在战场中央视野`);
