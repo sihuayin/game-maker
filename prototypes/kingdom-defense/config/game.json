@@ -4475,6 +4475,9 @@
       "initialCoins": 240,
       "initialLives": 10,
       "hpMultiplier": 1,
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.6 } }
+      },
       "spawnInterval": 1,
       "waveReward": 0,
       "waves": [
@@ -4524,6 +4527,14 @@
               "at": 0
             },
             {
+              "enemy": "brute",
+              "at": 0.6
+            },
+            {
+              "enemy": "brute",
+              "at": 1.2
+            },
+            {
               "enemy": "banner",
               "at": 1
             },
@@ -4555,6 +4566,14 @@
             {
               "enemy": "brute",
               "at": 2
+            },
+            {
+              "enemy": "brute",
+              "at": 2.6
+            },
+            {
+              "enemy": "brute",
+              "at": 3.2
             },
             {
               "enemy": "banner",
