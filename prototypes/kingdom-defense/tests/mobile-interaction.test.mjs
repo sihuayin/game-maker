@@ -2306,6 +2306,12 @@ assert.ok(drawn.includes('王国边境 · 战役完成'),'终关结算明确展�
 assert.equal(vm.runInContext('overlay.complete',world),true);assert.equal(vm.runInContext('overlay.nextName',world),undefined);
 let finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));
 assert.ok(finalSave.cleared.includes(14));assert.equal(finalSave.bestLives[14],8);assert.equal(finalSave.level,14);
+tutorialButton('retry');
+vm.runInContext('game.wave=2;game.lives=0;finishDefenseGame(game,false);reportEvent({kind:"finished",win:false})',world);
+assert.equal(JSON.parse(saved.get('kingdom-defense-progress-v1')).bestLives[14],8,'终关失败不覆盖历史最好成绩');
+tutorialButton('retry');assert.equal(vm.runInContext('game.i',world),14);assert.equal(vm.runInContext('game.lives',world),10,'失败后可重新挑战');
+assert.equal(JSON.parse(saved.get('kingdom-defense-progress-v1')).bestLives[14],8,'重试保留历史最好成绩');
+vm.runInContext('game.wave=game.l.waves;game.lives=8;finishDefenseGame(game,true);reportEvent({kind:"finished",win:true})',world);
 tutorialButton('retry');assert.equal(vm.runInContext('game.i',world),14);assert.equal(vm.runInContext('game.wave',world),0);
 vm.runInContext('game.wave=game.l.waves;game.lives=4;finishDefenseGame(game,true);reportEvent({kind:"finished",win:true})',world);
 finalSave=JSON.parse(saved.get('kingdom-defense-progress-v1'));assert.equal(finalSave.bestLives[14],8,'低分重玩不降低成绩');
