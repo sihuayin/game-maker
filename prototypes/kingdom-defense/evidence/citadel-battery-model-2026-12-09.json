@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "method": "deterministic real combat model; isolated scheduling scenarios plus fifteen-map campaign with earned permanent head purchases; not human difficulty data",
+  "method": "deterministic real combat model; isolated scheduling scenarios plus fifteen-map campaign with automatic permanent head growth; not human difficulty data",
   "checks": [
     "nearest-first fair rotation while targets survive",
     "two heads cover missed third road next volley",
@@ -13,17 +13,17 @@
     "reallocate after target death",
     "identical mid-rotation snapshot resume",
     "reject malformed mounts and duplicate jobs",
-    "earned upgrades, head cap and defeat/reload persistence",
+    "automatic upgrades, head cap and defeat/reload persistence",
     "v2 save migration and raw backup"
   ],
   "campaign": [
     {
       "level": 1,
-      "heads": 1,
+      "heads": 2,
       "attack": 2,
-      "speed": 1,
+      "speed": 2,
       "lives": 30,
-      "materials": 210,
+      "materials": 35,
       "crossfires": 0,
       "salvos": 0
     },
@@ -39,21 +39,21 @@
     },
     {
       "level": 3,
-      "heads": 2,
+      "heads": 3,
       "attack": 4,
       "speed": 4,
       "lives": 30,
-      "materials": 320,
-      "crossfires": 4,
-      "salvos": 35
+      "materials": 90,
+      "crossfires": 5,
+      "salvos": 60
     },
     {
       "level": 4,
       "heads": 3,
       "attack": 5,
-      "speed": 4,
+      "speed": 5,
       "lives": 30,
-      "materials": 290,
+      "materials": 150,
       "crossfires": 8,
       "salvos": 76
     },
@@ -61,49 +61,49 @@
       "level": 5,
       "heads": 3,
       "attack": 6,
-      "speed": 5,
+      "speed": 6,
       "lives": 30,
-      "materials": 325,
+      "materials": 160,
       "crossfires": 13,
       "salvos": 69
     },
     {
       "level": 6,
-      "heads": 3,
-      "attack": 7,
+      "heads": 4,
+      "attack": 6,
       "speed": 6,
       "lives": 30,
-      "materials": 345,
+      "materials": 185,
       "crossfires": 10,
-      "salvos": 145
+      "salvos": 154
     },
     {
       "level": 7,
-      "heads": 3,
-      "attack": 8,
+      "heads": 4,
+      "attack": 7,
       "speed": 7,
       "lives": 30,
-      "materials": 280,
-      "crossfires": 10,
-      "salvos": 160
+      "materials": 165,
+      "crossfires": 9,
+      "salvos": 170
     },
     {
       "level": 8,
-      "heads": 3,
-      "attack": 8,
-      "speed": 8,
-      "lives": 30,
-      "materials": 445,
-      "crossfires": 12,
-      "salvos": 199
-    },
-    {
-      "level": 9,
       "heads": 4,
       "attack": 8,
       "speed": 8,
       "lives": 30,
-      "materials": 470,
+      "materials": 95,
+      "crossfires": 8,
+      "salvos": 231
+    },
+    {
+      "level": 9,
+      "heads": 4,
+      "attack": 9,
+      "speed": 8,
+      "lives": 30,
+      "materials": 190,
       "crossfires": 15,
       "salvos": 268
     },
@@ -121,19 +121,19 @@
       "level": 11,
       "heads": 4,
       "attack": 10,
-      "speed": 9,
+      "speed": 10,
       "lives": 30,
-      "materials": 350,
+      "materials": 25,
       "crossfires": 15,
       "salvos": 309
     },
     {
       "level": 12,
       "heads": 4,
-      "attack": 10,
+      "attack": 11,
       "speed": 10,
       "lives": 30,
-      "materials": 430,
+      "materials": 60,
       "crossfires": 18,
       "salvos": 289
     },
@@ -141,19 +141,19 @@
       "level": 13,
       "heads": 4,
       "attack": 11,
-      "speed": 10,
+      "speed": 11,
       "lives": 30,
-      "materials": 490,
+      "materials": 120,
       "crossfires": 19,
       "salvos": 350
     },
     {
       "level": 14,
       "heads": 4,
-      "attack": 11,
+      "attack": 12,
       "speed": 11,
       "lives": 28,
-      "materials": 510,
+      "materials": 95,
       "crossfires": 40,
       "salvos": 229
     },
@@ -161,9 +161,9 @@
       "level": 15,
       "heads": 4,
       "attack": 12,
-      "speed": 11,
+      "speed": 12,
       "lives": 16,
-      "materials": 530,
+      "materials": 115,
       "crossfires": 56,
       "salvos": 267
     }

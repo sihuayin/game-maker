@@ -47,32 +47,24 @@ assert.ok(rotating.volley);const resumed=M.restore(clone(rotating));tick(rotatin
 assert.ok(M.valid(rotating));const invalid=clone(resumed);invalid.heads.pop();assert.equal(M.valid(invalid),false);
 const badJob=clone(resumed);badJob.volley={jobs:[{head:0,lane:'west'},{head:0,lane:'east'},{head:2,lane:'north'}],served:[]};assert.equal(M.valid(badJob),false);
 
-// New permanent heads are bought with actually earned wave rewards.
+// Permanent heads grow automatically from earned wave rewards.
 const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};let store=P.create(storage,()=>1765267200000),p=store.load(),s;
-p=store.launch(0);s=p.active;assert.equal(store.upgrade(s,'heads').ok,false,'initial 40 materials cannot buy a 60-material second head');
+p=store.launch(0);s=p.active;assert.equal(p.heads,1);assert.equal(store.upgrade,undefined);
 const reports=[];
 for(let level=0;level<C.levels.length;level++){
   p=store.launch(level);s=p.active;
   for(let steps=0;!['won','lost'].includes(s.phase)&&steps<20000;steps++){
     if(s.phase==='workshop'){
-      const headUpgrade=store.upgrade(s,'heads');if(headUpgrade.ok){p=headUpgrade.profile;s=p.active;}
-      for(let i=0;i<2;i++){const upgrade=store.upgrade(s,p.attack<=p.speed?'attack':'speed');if(upgrade.ok){p=upgrade.profile;s=p.active;}}
       for(const [slot,id]of [['core','split'],['item','bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
-      M.begin(s,p);const money=p.materials;assert.equal(store.upgrade(s,'heads').ok,false);assert.equal(store.value().materials,money);
+      M.begin(s,p);
     }
     const phase=s.phase;M.advance(s,.02);if(s.phase!==phase){p=store.save(s);s=p.active;}
   }
-  assert.equal(s.phase,'won',`earned head upgrades clear map ${level+1}`);if(level>=1)assert.ok(p.heads>1);assert.equal(s.heads.length,p.heads);
+  assert.equal(s.phase,'won',`automatic heads clear map ${level+1}`);if(level>=1)assert.ok(p.heads>1);assert.equal(s.heads.length,p.heads);
   const expected=clone(M.loadout(p));store=P.create(storage,()=>1765267200000);p=store.load();assert.deepEqual(clone(M.loadout(p)),expected);
   reports.push({level:level+1,heads:p.heads,attack:p.attack,speed:p.speed,lives:s.lives,materials:p.materials,crossfires:s.stats.crossfires,salvos:s.stats.salvos});
 }
-assert.ok(p.heads>=3);p=store.launch(0);
-// Replay earned stages until the fourth mount is affordable; no injected currency.
-for(let attempt=0;p.heads<4&&attempt<3;attempt++){
-  s=p.active;while(!['won','lost'].includes(s.phase)){if(s.phase==='workshop')M.begin(s,p);const phase=s.phase;M.advance(s,.02);if(s.phase!==phase){p=store.save(s);s=p.active;}}
-  const bought=store.upgrade(s,'heads');if(bought.ok)p=bought.profile;if(p.heads<4)p=store.launch(0);
-}
-assert.equal(p.heads,4);p=store.launch(0);assert.equal(p.active.heads.length,4);assert.equal(store.upgrade(p.active,'heads').ok,false,'four is the head cap');
+assert.equal(p.heads,4);p=store.launch(0);assert.equal(p.active.heads.length,4);
 p.active.phase='lost';p.active.lives=0;p=store.save(p.active);p=store.launch(0);assert.equal(p.heads,4,'defeat preserves mounts');
 
 const legacy=JSON.parse(await readFile(new URL('./fixtures/citadel-v2.json',import.meta.url),'utf8')),raw=JSON.stringify(legacy);
@@ -82,5 +74,5 @@ assert.equal(upgraded.active.rewardStats.kills,legacy.active.stats.kills,'migrat
 for(const key of ['materials','attack','speed','weapon','core','item','unlocked','cleared','unlocks'])assert.deepEqual(clone(upgraded[key]),clone(legacy[key]));
 assert.deepEqual(clone(upgraded.active.machines),clone(legacy.active.machines));oldStore.save(upgraded.active);assert.equal(oldMemory.get(P.key+'-backup'),raw);
 
-await writeFile(new URL('../evidence/citadel-battery-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic real combat model; isolated scheduling scenarios plus fifteen-map campaign with earned permanent head purchases; not human difficulty data',checks:['nearest-first fair rotation while targets survive','two heads cover missed third road next volley','four independently aimed heads damage four roads','surplus heads join closest-road salvo','separate origins and per-head bomb marks','emergency preemption while turning','nearer infantry before distant vehicle focus','out-of-range fallback','reallocate after target death','identical mid-rotation snapshot resume','reject malformed mounts and duplicate jobs','earned upgrades, head cap and defeat/reload persistence','v2 save migration and raw backup'],campaign:reports},null,2)+'\n');
-console.log('Citadel battery: rotation, independent multi-road fire, surplus salvos, nearest targets, physical projectiles, earned head growth, save/resume and v2 migration passed.');
+await writeFile(new URL('../evidence/citadel-battery-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic real combat model; isolated scheduling scenarios plus fifteen-map campaign with automatic permanent head growth; not human difficulty data',checks:['nearest-first fair rotation while targets survive','two heads cover missed third road next volley','four independently aimed heads damage four roads','surplus heads join closest-road salvo','separate origins and per-head bomb marks','emergency preemption while turning','nearer infantry before distant vehicle focus','out-of-range fallback','reallocate after target death','identical mid-rotation snapshot resume','reject malformed mounts and duplicate jobs','automatic upgrades, head cap and defeat/reload persistence','v2 save migration and raw backup'],campaign:reports},null,2)+'\n');
+console.log('Citadel battery: rotation, independent multi-road fire, surplus salvos, nearest targets, physical projectiles, automatic head growth, save/resume and v2 migration passed.');

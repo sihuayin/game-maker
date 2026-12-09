@@ -21,15 +21,16 @@ try{
   for(const e of ['TouchStart','TouchEnd','TouchMove','TouchCancel','Hide','Show','WindowResize'])wx['on'+e]=f=>handlers[e]=f;
   const context=vm.createContext({wx,console,queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)});
   vm.runInContext(bundle,context);await new Promise(r=>setImmediate(r));
-  const value=()=>JSON.parse(memory.get(key)),labels=()=>draws.map(d=>d.t);
+  const value=()=>JSON.parse(memory.get(key)),labels=()=>draws.map(d=>d.t),C=vm.runInContext('CitadelConfig',scope);
+  const worth=p=>p.materials+['attack','speed'].reduce((sum,k)=>sum+Array.from({length:p[k]},(_,i)=>C.cost(i)).reduce((a,b)=>a+b,0),0)+Array.from({length:p.heads-1},(_,i)=>C.headCost(i+1)).reduce((a,b)=>a+b,0);
   async function tap(label){const b=draws.findLast(d=>d.t===label);assert.ok(b,`visible ${label}`);const e={changedTouches:[{identifier:1,clientX:b.x,clientY:b.y}]};handlers.TouchStart(e);handlers.TouchEnd(e);await new Promise(r=>setImmediate(r));}
-  assert.equal(created,0,'no ad object before user requests a bonus');const cash=value().materials;
+  assert.equal(created,0,'no ad object before user requests a bonus');const cash=value().materials,budget=worth(value());
   await tap('看视频 · 额外60工料');assert.equal(value().materials,cash);assert.ok(labels().some(s=>s.includes('未看完')));
   mode='unavailable';await tap('看视频 · 额外60工料');assert.equal(value().materials,cash);assert.ok(labels().some(s=>s.includes('暂不可用')));
   // Reject only the reward write, after the pre-ad checkpoint has succeeded.
   mode='completed';ad.show=()=>{shown++;queueMicrotask(()=>{refuse=true;listeners.close({isEnded:true});});return Promise.resolve();};
   await tap('看视频 · 额外60工料');assert.equal(value().materials,cash);assert.ok(labels().includes('重试保存'));
-  refuse=false;await tap('重试保存');assert.equal(value().materials,cash+60);assert.ok(!labels().includes('看视频 · 额外60工料'));
+  refuse=false;await tap('重试保存');assert.equal(worth(value()),budget+60,'reward may automatically fund growth but never lose value');assert.ok(!labels().includes('看视频 · 额外60工料'));
   assert.equal(created,1);assert.equal(loaded,3);assert.equal(shown,3);
   // Default build and explicitly disabled config do not create rewarded ads.
   await writeFile(config,JSON.stringify({enabled:false}));execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env,stdio:'pipe'});

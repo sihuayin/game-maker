@@ -12,25 +12,22 @@ const storage={getItem:k=>memory.get(k)??null,setItem(k,v){if(failWrite)throw ne
 let store=P.create(storage,()=>1765267200000),p=store.load();
 assert.equal(p.materials,40);
 assert.throws(()=>store.launch(4),/尚未解锁/);
-p=store.launch(0);let s=p.active;
-failWrite=true;assert.throws(()=>store.upgrade(s,'attack'),/保存失败/);failWrite=false;
+failWrite=true;assert.throws(()=>store.launch(0),/保存失败/);failWrite=false;
 assert.equal(store.value().attack,0);assert.equal(store.value().materials,40);
-assert.ok(store.upgrade(s,'attack').ok);p=store.value();s=p.active;
-assert.equal(p.attack,1);assert.equal(p.materials,0);
-assert.equal(store.upgrade(s,'speed').ok,false,'cannot overspend');
+p=store.launch(0);let s=p.active;
+assert.equal(p.attack,1);assert.equal(p.materials,0);assert.equal(store.upgrade,undefined,'permanent attributes have no purchase action');
 const reports=[];
 for(let level=0;level<C.levels.length;level++) {
   p=store.launch(level);s=p.active;
   let steps=0;
   while(!['won','lost'].includes(s.phase)&&steps++<16000) {
     if(s.phase==='workshop') {
-      for(let i=0;i<2;i++){const edit=store.upgrade(s,p.attack<=p.speed?'attack':'speed');if(edit.ok){p=edit.profile;s=p.active;}}
       // A single-head investment path switches to vehicle-focused arrows for
       // the final siege maps rather than retaining its crowd-clearing setup.
       for(const [slot,id]of [['core',level>=13?'return':'split'],['item',level>=13?'breaker':'bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
       assert.ok(M.begin(s,p));
       assert.deepEqual(clone(s.loadout),clone(M.loadout(p)),'each wave uses the same permanent weapon');
-      const money=p.materials;assert.equal(store.upgrade(s,'attack').ok,false,'upgrade unavailable during combat');assert.equal(store.value().materials,money);
+      assert.equal(store.upgrade,undefined,'combat does not expose manual upgrades');
     }
     const phase=s.phase;M.advance(s,.02);
     if(s.phase!==phase) {
@@ -38,7 +35,7 @@ for(let level=0;level<C.levels.length;level++) {
       const materials=p.materials;const again=store.save(s);assert.equal(again.materials,materials,'repeated checkpoint never duplicates rewards');p=again;s=p.active;
     }
   }
-  assert.equal(s.phase,'won',`normal earned-upgrade path clears level ${level+1}`);
+  assert.equal(s.phase,'won',`automatic growth path clears level ${level+1}`);
   assert.equal(s.stats.machines+s.stats.vehicleLeaks,C.levels[level].waves.reduce((n,w)=>n+w.vehicles.length,0),'every scheduled vehicle is destroyed or reaches the castle');
   assert.ok(M.valid(s));
   const rank=p.attack,speed=p.speed,weapon=p.weapon,core=p.core,item=p.item;
@@ -98,5 +95,5 @@ const recovery=P.create(storage);assert.throws(()=>recovery.load(),/损坏/);ass
 assert.ok(recovery.recover());assert.equal(memory.get(P.key+'-before-recovery'),'broken');
 memory.set(P.key,oldPrimary);
 
-await writeFile(new URL('../evidence/citadel-growth-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic model; real earned currency upgrades plus isolated mechanic assertions, not human win rate',campaign:reports,mechanics:{frostRatio:slowedDistance/normalDistance,deathExplosions:bomb.stats.explosions,blastDamage:bomb.stats.blastDamage}},null,2)+'\n');
-console.log('Citadel: earned permanent growth across all fifteen maps, reward idempotency, defeat/reload, physical rotation, real slow, expiry and death-explosion cascade passed.');
+await writeFile(new URL('../evidence/citadel-growth-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic model; automatic growth from earned wave currency plus isolated mechanic assertions, not human win rate',campaign:reports,mechanics:{frostRatio:slowedDistance/normalDistance,deathExplosions:bomb.stats.explosions,blastDamage:bomb.stats.blastDamage}},null,2)+'\n');
+console.log('Citadel: automatic permanent growth across all fifteen maps, reward idempotency, defeat/reload, physical rotation, real slow, expiry and death-explosion cascade passed.');

@@ -30,7 +30,7 @@ try {
     function step(ms=20){time+=ms;frames.shift()?.(time);}
     function tapAt(x,y){const e={changedTouches:[{identifier:1,clientX:x,clientY:y}]};handlers.TouchStart(e);handlers.TouchEnd(e);}
     function tap(label){
-      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['提升攻击','提升攻速','扩建弩头','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
+      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='军械配装')&&['切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('军械配装');
       if(!draws.some(d=>d.t==='优先道路')&&draws.some(d=>d.t==='道路')&&['自动','西路','北路','东路','南路'].includes(label))tap('道路');
       const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
@@ -42,8 +42,10 @@ try {
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
   game.tapAt(initialView.offset[0]+home.x*initialView.scale[0],initialView.offset[1]+(home.y-10)*initialView.scale[1]);
-  assert.ok(game.labels().includes('城防工坊'),'tapping the magnified castle opens upgrades');game.tap('收起');assert.ok(game.labels().includes('工坊'));
-  game.tap('提升攻击');assert.equal(game.value().attack,1);
+  assert.ok(!game.labels().some(t=>['提升攻击','提升攻速','扩建弩头'].includes(t)),'growth cards are read-only');
+  const beforeAttributeTap=storage.get(key);game.tap('攻击');assert.equal(storage.get(key),beforeAttributeTap,'tapping an attribute cannot spend or upgrade');
+  assert.ok(game.labels().includes('城防工坊'),'tapping the magnified castle shows automatic attributes');game.tap('收起');assert.ok(game.labels().includes('工坊'));
+  assert.equal(game.value().attack,1);assert.equal(game.value().materials,0,'initial growth is automatic');
   game=await launch();assert.equal(game.value().attack,1);assert.ok(game.labels().includes('迎击第1波'));
   game.tap('迎击第1波');for(let i=0;i<80;i++)game.step();
   const beforeView=game.view(),beforeDrag=storage.get(key);assert.ok(beforeView.scale[0]>=.9,'default view preserves legible units');
@@ -72,8 +74,6 @@ try {
       assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
     } else if(s.phase==='lost')throw new Error(`native reference path lost at ${s.level+1}`);
     if(game.labels().some(t=>/^迎击第\d波$/.test(t))) {
-      game.tap('扩建弩头');
-      for(let i=0;i<2;i++){const current=game.value();game.tap(current.attack<=current.speed?'提升攻击':'提升攻速');}
       let current=game.value();
       if(current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
       if(current.unlocks.includes('bomb')) {while(game.value().item!=='bomb')game.tap('切换道具');}
@@ -112,19 +112,19 @@ try {
   }
   game=await launch(667,375,true);assert.ok(game.labels().includes('资源加载失败，点击重试'));game.setPackageFail(false);game.tapAt(200,100);await new Promise(resolve=>setImmediate(resolve));assert.ok(game.labels().includes('迎击第1波'));
   storage.set(key,fullSave);
-  game=await launch(568,320,false,true);assert.equal(game.value().attack,0);assert.equal(game.value().materials,40);
-  game.tap('提升攻击');game.tap('迎击第1波');for(let i=0;i<1000;i++)game.step();
+  game=await launch(568,320,false,true);assert.equal(game.value().attack,1);assert.equal(game.value().materials,0);
+  game.tap('迎击第1波');for(let i=0;i<1000;i++)game.step();
   game.handlers.Hide();game.handlers.Show();assert.equal(storage.get(key),fullSave,'isolated touch play cannot mutate the main game');
   const diagnostic=JSON.parse(storage.get('kingdom-defense-playtest-report-v1'));assert.ok(diagnostic.first.firstShot>=0);assert.ok(diagnostic.performance.frame.count>0);
   assert.ok(game.labels().includes('继续战斗')||game.labels().includes('迎击第2波'));
   if(game.labels().includes('继续战斗'))game.tap('继续战斗');
   game.tap(game.labels().includes('选择关卡')?'选择关卡':'关卡');game.tap('试玩记录');assert.ok(game.labels().includes('本机试玩记录'));game.tap('返回地图');
-  game.tap('试玩记录');game.tap('重新从零试玩');assert.ok(game.labels().includes('确认重开试玩'));game.tap('返回记录');assert.equal(game.value().attack,1);
-  game.tap('重新从零试玩');game.tap('确认重开试玩');assert.equal(game.value().attack,0);assert.equal(game.value().materials,40);assert.equal(storage.get(key),fullSave);
+  game.tap('试玩记录');game.tap('重新从零试玩');assert.ok(game.labels().includes('确认重开试玩'));game.tap('返回记录');assert.ok(game.value().attack>=1);
+  game.tap('重新从零试玩');game.tap('确认重开试玩');assert.equal(game.value().attack,1);assert.equal(game.value().materials,0);assert.equal(storage.get(key),fullSave);
   storage.set(key+'-backup',fullSave);storage.set(key,'broken');game=await launch();
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
   await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
-  console.log('Citadel native bundle: fifteen maps, persistent upgrade purchases, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
+  console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

@@ -32,7 +32,7 @@ assert.equal(p.materials,723);assert.deepEqual(clone(M.loadout(p)),clone(M.loado
 assert.equal(memory.get(P.key),raw,'reading migration cannot overwrite the original');
 fail=true;assert.throws(()=>store.launch(5),/保存失败/);fail=false;
 assert.equal(memory.get(P.key),raw);assert.equal(store.value().materials,723);
-p=store.launch(5);assert.equal(p.active.level,5);assert.equal(p.materials,723);assert.equal(memory.get(P.key+'-backup'),raw);
+p=store.launch(5);assert.equal(p.active.level,5);assert.equal(p.heads,4);assert.equal(p.attack,7);assert.equal(p.speed,6);assert.equal(p.materials,183);assert.equal(memory.get(P.key+'-backup'),raw);
 store=P.create(storage);p=store.load();assert.equal(p.unlocked,5);assert.equal(p.active.level,5);
 assert.equal(memory.get('kingdom-defense-progress-v1'),classic,'published mode save untouched');
 assert.throws(()=>store.launch(14),/尚未解锁/);

@@ -34,7 +34,7 @@ const CitadelModel = (() => {
     const totals={infantry:0,vehicle:0,stone:0};let worst=null;
     for(const [lane,damage]of Object.entries(s.losses)){let sum=0;for(const k of Object.keys(totals)){totals[k]+=damage[k];sum+=damage[k];}if(sum>(worst?.damage??0))worst={lane,damage:sum};}
     const dominant=Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0];
-    const advice=totals[dominant]>0?{infantry:'步兵漏入较多：可提升攻速、分路设防或用寒霜留敌。',vehicle:'撞城损失较多：可用铁矢拆车、提升攻击或集火车架。',stone:'投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。'}[dominant]:'这次防线没有新增城防损失，可换一套配装再试。';
+    const advice=totals[dominant]>0?{infantry:'步兵漏入较多：可用散射清群、分路设防或用寒霜留敌。',vehicle:'撞城损失较多：可用铁矢拆车、贯穿重箭或集火车架。',stone:'投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。'}[dominant]:'这次防线没有新增城防损失，可换一套配装再试。';
     return {totals,worst,advice,legacy:s.legacyDamage};
   }
   function position(s,lane,d) {const r=CitadelConfig.route(s.home,lane),t=Math.min(1,d/r.length);return{x:r.start.x+(r.end.x-r.start.x)*t,y:r.start.y+(r.end.y-r.start.y)*t};}

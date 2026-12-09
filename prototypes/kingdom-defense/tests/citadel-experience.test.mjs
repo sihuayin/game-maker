@@ -3,28 +3,27 @@ import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
 const context=vm.createContext({});for(const f of ['config','model','progress','playtest'])vm.runInContext(await readFile(new URL(`../citadel/${f}.js`,import.meta.url),'utf8'),context);
 const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',context),clone=v=>JSON.parse(JSON.stringify(v));
-const routes={attack:['attack','attack','speed','heads'],speed:['speed','speed','attack','heads'],coverage:['heads','attack','speed']};
+const routes={pierce:['pierce','return','bomb'],frost:['pierce','return','frost'],fan:['fan','split','bomb']};
 const runs=[];
 for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
   const memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>seed);let p=store.load(),totalSeconds=0;const levels=[];
   for(let level=0;level<C.levels.length;level++){
-    p=store.launch(level);let s=p.active,cursor=0,wall=0;const investments=[];
+    p=store.launch(level);let s=p.active,wall=0;const growth=[];
     for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
       if(s.phase==='workshop'){
-        for(let i=0;i<3;i++){const kind=order[cursor++%order.length],money=p.materials,change=store.upgrade(s,kind);if(change.ok){p=change.profile;s=p.active;investments.push({wave:s.wave+1,kind,cost:money-p.materials});}}
-        for(const [slot,id]of [['core','return'],['item','bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
+        for(const [slot,id]of [['weapon',order[0]],['core',order[1]],['item',order[2]]])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
         M.begin(s,p);
       }
       const before=s.phase;M.advance(s,.02);wall+=.02;
-      if(s.phase!==before){p=store.save(s);s=p.active;}
+      if(s.phase!==before){const prior=p;p=store.save(s);s=p.active;if(p.attack!==prior.attack||p.speed!==prior.speed||p.heads!==prior.heads)growth.push({wave:s.wave,attack:p.attack,speed:p.speed,heads:p.heads,materials:p.materials});}
     }
-    assert.equal(s.phase,'won',`${route}, seed ${seed}, map ${level+1} can progress with earned upgrades`);
+    assert.equal(s.phase,'won',`${route}, seed ${seed}, map ${level+1} can progress with automatic growth`);
     assert.ok(s.clock<180,'short stages cannot leave long idle periods');
     const outcome=M.debrief(s),sum=Object.values(outcome.totals).reduce((n,v)=>n+v,0);
     assert.equal(sum,30-s.lives,'loss summary accounts for actual lost health');
     if(level===0){assert.ok(s.milestones.firstShot<5);assert.ok(s.milestones.firstKill<8);assert.ok(s.milestones.firstVehicle<20);}
     if(level===1)assert.equal(s.stats.peakRoads,3,'second map really pressures three roads');
-    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),investments});
+    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),growth});
     totalSeconds+=wall;
   }
   runs.push({route,seed,totalSimulationSeconds:+totalSeconds.toFixed(2),levels});
@@ -52,8 +51,8 @@ assert.equal(d.report().first.firstShot,3);for(const ms of [16,17,20,1000])d.sam
 full=true;assert.doesNotThrow(()=>d.flush());assert.ok(d.report().storageError);full=false;d.flush();assert.equal(d.report().storageError,'');
 const beforeClose=d.report().elapsedSeconds;now+=3600000;const cold=T.create(storage,()=>now);assert.equal(cold.report().first.firstShot,3);assert.equal(cold.report().elapsedSeconds,beforeClose,'closed-app time is excluded after restoring local diagnostics');assert.deepEqual(clone(cold.report().samples),clone(d.report().samples));
 assert.deepEqual(clone(T.create(storage,()=>now,true).report().first),{},'confirmed trial reset begins a fresh measurement');
-const primary=P.create(storage,()=>1);primary.load();const profile=primary.launch(0),mainRaw=local.get(P.key);const trial=P.create(storage,()=>1,P.key+'-playtest');assert.equal(trial.load().materials,40);const trialProfile=trial.launch(0);trial.upgrade(trialProfile.active,'attack');assert.equal(local.get(P.key),mainRaw);assert.equal(profile.attack,0);
-assert.throws(()=>primary.resetTrial(),/只能/);const previousTrial=local.get(P.key+'-playtest');const reset=trial.resetTrial();assert.equal(reset.attack,0);assert.equal(reset.materials,40);assert.equal(local.get(P.key+'-playtest-backup'),previousTrial);assert.equal(local.get(P.key),mainRaw);
+const primary=P.create(storage,()=>1);primary.load();const profile=primary.launch(0),mainRaw=local.get(P.key);const trial=P.create(storage,()=>1,P.key+'-playtest');assert.equal(trial.load().materials,40);const trialProfile=trial.launch(0);assert.equal(local.get(P.key),mainRaw);assert.equal(profile.attack,1);
+assert.throws(()=>primary.resetTrial(),/只能/);const previousTrial=local.get(P.key+'-playtest');const reset=trial.resetTrial();assert.equal(reset.attack,1);assert.equal(reset.materials,0);assert.equal(local.get(P.key+'-playtest-backup'),previousTrial);assert.equal(local.get(P.key),mainRaw);
 
-await writeFile(new URL('../evidence/citadel-experience-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'24 fresh-profile deterministic model campaigns (three investment priorities × eight seeds), normal earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','fifteen-map fresh progression','three-road pressure','investment costs and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-experience-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'24 fresh-profile deterministic model campaigns (three equipment loadouts × eight seeds), automatic attribute growth, earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','fifteen-map fresh progression','three-road pressure','automatic growth and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
 console.log('Citadel experience: 24 fresh campaigns, first-action timing, reload growth, real loss causes, isolation and local diagnostics passed.');

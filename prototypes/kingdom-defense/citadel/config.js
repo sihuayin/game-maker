@@ -50,7 +50,7 @@ const CitadelConfig = (() => {
     ['last-citadel','最后堡垒',535,300,['west','north','east','south'],'finale',56,270,6400],
   ];
   const themes={
-    intro:{color:'#819776',titles:['初次接敌','木盾来袭','守住老家'],brief:'城防自动开火，波间回收工料可永久强化。'},
+    intro:{color:'#819776',titles:['初次接敌','木盾来袭','守住老家'],brief:'城防自动开火，波后回收工料自动提升攻击、攻速与弩头。'},
     cross:{color:'#7b9071',titles:['双路分守','盾车与快兵','三路攻城'],brief:'快兵与盾车分路推进，弩头不足时轮转补防。'},
     horn:{color:'#92967b',titles:['号角先遣','辎重增援','断援之战'],brief:'号角尚在就会持续出兵；断援、控场与拆车都可应对。'},
     swarm:{color:'#84966e',titles:['兵潮试探','侧翼夹击','四路合围'],brief:'密集步兵与快兵混编，殉爆清群或散射控场。'},
@@ -87,6 +87,15 @@ const CitadelConfig = (() => {
   const interval = (rank,heads=1) => +(.86 * Math.pow(.86, Math.min(rank,6))*Math.pow(.95,Math.max(0,rank-6))*(1+(heads-1)*.12)).toFixed(3);
   const cost = rank => rank<6?40+rank*25:190+(rank-6)*45;
   const headCost = count => 110 + (count-1)*120;
+  const growthPlan=Array.from({length:maxRank},(_,i)=>[
+    {kind:'attack',rank:i+1},{kind:'speed',rank:i+1},
+    ...(i===1?[{kind:'heads',rank:2}]:i===2?[{kind:'heads',rank:3}]:i===5?[{kind:'heads',rank:4}]:[]),
+  ]).flat();
+  function nextGrowth(profile){
+    const step=growthPlan.find(s=>profile[s.kind]<s.rank);if(!step)return null;
+    const rank=profile[step.kind],price=step.kind==='heads'?headCost(rank):cost(rank);
+    return {kind:step.kind,rank:rank+1,cost:price,name:{attack:'攻击',speed:'攻速',heads:'弩头'}[step.kind]};
+  }
   function mounts(count=1) {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
   }
@@ -95,5 +104,5 @@ const CitadelConfig = (() => {
     const start = directions[id];
     return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,route};
 })();

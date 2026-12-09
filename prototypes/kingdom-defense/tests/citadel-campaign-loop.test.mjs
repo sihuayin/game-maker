@@ -41,10 +41,11 @@ store=P.create(storage);profile=store.load();assert.equal(profile.item,'breaker'
 
 // Video rewards are optional, successful-completion only and idempotent.
 s=profile.active;s.phase='won';s.lives=25;profile=store.save(s);s=profile.active;
-const cash=profile.materials,id=`${s.runId}:bonus`;assert.equal(store.claimBonus(s,id,false).ok,false);assert.equal(store.claimBonus(s,'wrong',true).ok,false);
+const worth=p=>p.materials+['attack','speed'].reduce((sum,k)=>sum+Array.from({length:p[k]},(_,i)=>C.cost(i)).reduce((a,b)=>a+b,0),0)+Array.from({length:p.heads-1},(_,i)=>C.headCost(i+1)).reduce((a,b)=>a+b,0);
+const cash=profile.materials,budget=worth(profile),id=`${s.runId}:bonus`;assert.equal(store.claimBonus(s,id,false).ok,false);assert.equal(store.claimBonus(s,'wrong',true).ok,false);
 fail=true;assert.throws(()=>store.claimBonus(s,id,true),/保存失败/);fail=false;assert.equal(store.value().materials,cash);
-profile=store.claimBonus(s,id,true).profile;assert.equal(profile.materials,cash+60);assert.equal(store.claimBonus(s,id,true).ok,false);
-store=P.create(storage);profile=store.load();assert.equal(store.claimBonus(profile.active,id,true).ok,false);assert.equal(profile.materials,cash+60);
+profile=store.claimBonus(s,id,true).profile;assert.equal(worth(profile),budget+60);assert.equal(store.claimBonus(s,id,true).ok,false);
+store=P.create(storage);profile=store.load();assert.equal(store.claimBonus(profile.active,id,true).ok,false);assert.equal(worth(profile),budget+60);
 
 await writeFile(new URL('../evidence/citadel-campaign-loop-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic campaign comparisons with fixed low investment; isolated inventory, challenge and reward persistence cases; not human win rates',openingFirstVolley:opening.events.find(e=>e.kind==='battery-fired').at,comparisons,finale,checks:['three simultaneous roads','fast troops actually move faster','seeded road variation preserves HP budget and exact resume','armor and iron damage modifiers','challenge guaranteed acquisition','wave drops and RNG cannot reroll by saving','failed writes preserve inventory and rewards','cumulative objective counts use wave deltas','optional video reward completion, retry and duplicate rejection']},null,2)+'\n');
 console.log('Citadel campaign loop: differentiated waves, investment/equipment outcomes, seeded arrivals, challenges, drops and optional reward persistence passed.');

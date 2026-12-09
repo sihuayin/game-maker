@@ -20,6 +20,9 @@ const CitadelProgress = (() => {
   function create(storage,now=()=>Date.now(),storageKey=key) {
     const key=storageKey;
     let profile;
+    function grow(p){
+      let next;while((next=CitadelConfig.nextGrowth(p))&&p.materials>=next.cost){p.materials-=next.cost;p[next.kind]++;}
+    }
     function load() {
       let raw;try{raw=storage.getItem(key);}catch{throw new Error('无法读取城防进度，请重试');}
       if(raw==null||raw===''){profile=empty();profile.arsenal.rng=(now()>>>0)||0x4d595df4;return copy(profile);}
@@ -65,6 +68,9 @@ const CitadelProgress = (() => {
         p.unlocked=Math.max(p.unlocked,Math.min(CitadelConfig.levels.length-1,s.level+1));
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
       }
+      // Growth is part of the same atomic wave reward as currency and loot.
+      // A live legacy battle keeps its saved loadout until the next workshop.
+      if(['recovery','workshop','won','lost'].includes(s.phase))grow(p);
     }
     function save(state,muted=profile?.muted??false) {
       if(!profile)load();const p=copy(profile);
@@ -75,28 +81,23 @@ const CitadelProgress = (() => {
       if(!profile)load();
       if(!completed||!state||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
       if(profile.active?.runId!==state.runId||profile.active.phase!=='won'||profile.bonusClaims.includes(id))return {ok:false,profile:copy(profile)};
-      const p=copy(profile);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);return {ok:true,profile:write(p)};
+      const p=copy(profile);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
     }
     function launch(index) {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
-      const p=copy(profile);p.serial++;
+      const p=copy(profile);p.serial++;grow(p);
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
       return write(p);
     }
     function resetTrial(){
       if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
-      if(!profile)load();const p=empty();p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);return write(p);
+      if(!profile)load();const p=empty();p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);return write(p);
     }
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
       p.active=CitadelModel.restore(state);CitadelModel.equip(p.active,p);
       return {ok:true,profile:write(p)};
-    }
-    function upgrade(state,kind) {
-      if(kind==='heads')return edit(state,p=>{const count=p.heads,cost=CitadelConfig.headCost(count);if(count>=4||p.materials<cost)return false;p.materials-=cost;p.heads++;return true;});
-      if(!['attack','speed'].includes(kind))return {ok:false,profile:copy(profile)};
-      return edit(state,p=>{const rank=p[kind],cost=CitadelConfig.cost(rank);if(rank>=CitadelConfig.maxRank||p.materials<cost)return false;p.materials-=cost;p[kind]++;return true;});
     }
     function equip(state,slot,id) {
       const catalogs={weapon:CitadelConfig.weapons,core:CitadelConfig.cores,item:CitadelConfig.items};
@@ -112,7 +113,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,resetTrial,upgrade,equip,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,resetTrial,equip,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty};
 })();
