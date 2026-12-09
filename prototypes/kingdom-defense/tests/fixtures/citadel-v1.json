@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "revision": 9,
+  "serial": 2,
+  "materials": 83,
+  "attack": 3,
+  "speed": 2,
+  "weapon": "pierce",
+  "core": "return",
+  "item": "bomb",
+  "unlocked": 1,
+  "cleared": [
+    0
+  ],
+  "bestLives": {
+    "0": 28
+  },
+  "unlocks": [
+    "base",
+    "none",
+    "pierce",
+    "fan",
+    "return",
+    "split",
+    "frost",
+    "bomb"
+  ],
+  "muted": false,
+  "active": {
+    "version": 1,
+    "level": 1,
+    "runId": "citadel-2",
+    "seed": 1,
+    "home": {
+      "x": 520,
+      "y": 310
+    },
+    "lanes": [
+      "west",
+      "north",
+      "east"
+    ],
+    "phase": "wave",
+    "wave": 1,
+    "lives": 30,
+    "maxLives": 30,
+    "clock": 3.5000000000000027,
+    "waveClock": 3.5000000000000027,
+    "transition": 0,
+    "loadout": {
+      "attack": 3,
+      "speed": 2,
+      "weapon": "pierce",
+      "core": "return",
+      "item": "bomb"
+    },
+    "priority": "auto",
+    "focus": "hull",
+    "angle": -3.141592653589794,
+    "aim": 3.141592653589793,
+    "cooldown": 0.1569999999999996,
+    "guardCooldown": -3.5000000000000027,
+    "enemies": [
+      {
+        "id": "e16",
+        "lane": "west",
+        "d": 48.27999999999999,
+        "hp": 46,
+        "maxHp": 46,
+        "speed": 34,
+        "heavy": false,
+        "radius": 12,
+        "slow": 0,
+        "mark": 0,
+        "dead": false,
+        "x": 73.27999999999999,
+        "y": 310,
+        "length": 495
+      },
+      {
+        "id": "e21",
+        "lane": "west",
+        "d": 18,
+        "hp": 101.2,
+        "maxHp": 101.2,
+        "speed": 25,
+        "heavy": true,
+        "radius": 17,
+        "slow": 0,
+        "mark": 0,
+        "dead": false,
+        "x": 43,
+        "y": 310,
+        "length": 495
+      },
+      {
+        "id": "e27",
+        "lane": "west",
+        "d": 0.68,
+        "hp": 46,
+        "maxHp": 46,
+        "speed": 34,
+        "heavy": false,
+        "radius": 12,
+        "slow": 0,
+        "mark": 0,
+        "dead": false,
+        "x": 25.68,
+        "y": 310,
+        "length": 495
+      },
+      {
+        "id": "e28",
+        "lane": "east",
+        "d": 0.68,
+        "hp": 46,
+        "maxHp": 46,
+        "speed": 34,
+        "heavy": false,
+        "radius": 12,
+        "slow": 0,
+        "mark": 0,
+        "dead": false,
+        "x": 1014.32,
+        "y": 310,
+        "length": 495
+      }
+    ],
+    "machines": [
+      {
+        "id": "m26",
+        "lane": "west",
+        "x": 255,
+        "y": 310,
+        "theta": 0,
+        "hp": 320,
+        "maxHp": 320,
+        "dead": false,
+        "fire": 0,
+        "fireIn": 0,
+        "spawn": 4.4,
+        "spawnIn": 1.4799999999999995,
+        "parts": [
+          {
+            "id": "m26-hull",
+            "kind": "hull",
+            "name": "车架",
+            "x": 255,
+            "y": 310,
+            "angle": 0,
+            "w": 62,
+            "h": 54,
+            "hp": 201.20000000000002,
+            "maxHp": 320,
+            "dead": false
+          },
+          {
+            "id": "m26-shield",
+            "kind": "shield",
+            "name": "木盾",
+            "x": 303,
+            "y": 310,
+            "angle": 0,
+            "w": 12,
+            "h": 102,
+            "hp": 0,
+            "maxHp": 100,
+            "dead": true
+          },
+          {
+            "id": "m26-horn",
+            "kind": "horn",
+            "name": "号角",
+            "x": 247,
+            "y": 376,
+            "angle": 0,
+            "w": 32,
+            "h": 32,
+            "hp": 65,
+            "maxHp": 65,
+            "dead": false
+          }
+        ]
+      }
+    ],
+    "bullets": [
+      {
+        "id": 14,
+        "shot": 13,
+        "x": 570,
+        "y": 303,
+        "ox": 520,
+        "oy": 303,
+        "dx": -1,
+        "dy": 0,
+        "speed": 500,
+        "power": 44.550000000000004,
+        "left": 6,
+        "max": 6,
+        "hits": [],
+        "kind": "main",
+        "phase": "back",
+        "travel": 480,
+        "range": 900,
+        "dead": false,
+        "return": true,
+        "split": false
+      },
+      {
+        "id": 15,
+        "shot": 13,
+        "x": 570,
+        "y": 317,
+        "ox": 520,
+        "oy": 317,
+        "dx": -1,
+        "dy": 0,
+        "speed": 500,
+        "power": 44.550000000000004,
+        "left": 6,
+        "max": 6,
+        "hits": [],
+        "kind": "main",
+        "phase": "back",
+        "travel": 480,
+        "range": 900,
+        "dead": false,
+        "return": true,
+        "split": false
+      },
+      {
+        "id": 19,
+        "shot": 18,
+        "x": 920,
+        "y": 303,
+        "ox": 520,
+        "oy": 303,
+        "dx": -1,
+        "dy": 0,
+        "speed": 500,
+        "power": 44.550000000000004,
+        "left": 6,
+        "max": 6,
+        "hits": [],
+        "kind": "main",
+        "phase": "back",
+        "travel": 130,
+        "range": 900,
+        "dead": false,
+        "return": true,
+        "split": false
+      },
+      {
+        "id": 20,
+        "shot": 18,
+        "x": 920,
+        "y": 317,
+        "ox": 520,
+        "oy": 317,
+        "dx": -1,
+        "dy": 0,
+        "speed": 500,
+        "power": 44.550000000000004,
+        "left": 6,
+        "max": 6,
+        "hits": [],
+        "kind": "main",
+        "phase": "back",
+        "travel": 130,
+        "range": 900,
+        "dead": false,
+        "return": true,
+        "split": false
+      },
+      {
+        "id": 24,
+        "shot": 23,
+        "x": 240,
+        "y": 317,
+        "ox": 520,
+        "oy": 317,
+        "dx": -1,
+        "dy": 1.2246467991473532e-16,
+        "speed": 500,
+        "power": 59.400000000000006,
+        "left": 4,
+        "max": 6,
+        "hits": [
+          "m26-shield",
+          "m26-hull"
+        ],
+        "kind": "main",
+        "phase": "out",
+        "travel": 280,
+        "range": 900,
+        "dead": false,
+        "return": true,
+        "split": false
+      },
+      {
+        "id": 25,
+        "shot": 23,
+        "x": 240,
+        "y": 303,
+        "ox": 520,
+        "oy": 303,
+        "dx": -1,
+        "dy": 1.2246467991473532e-16,
+        "speed": 500,
+        "power": 59.400000000000006,
+        "left": 4,
+        "max": 6,
+        "hits": [
+          "m26-shield",
+          "m26-hull"
+        ],
+        "kind": "main",
+        "phase": "out",
+        "travel": 280,
+        "range": 900,
+        "dead": false,
+        "return": true,
+        "split": false
+      }
+    ],
+    "queue": [
+      {
+        "at": 4.199999999999999,
+        "lane": "west",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "at": 4.199999999999999,
+        "lane": "east",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "at": 4.8999999999999995,
+        "lane": "west",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "at": 4.8999999999999995,
+        "lane": "east",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "at": 5.6,
+        "lane": "west",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "at": 5.6,
+        "lane": "east",
+        "hp": 101.2,
+        "heavy": true
+      },
+      {
+        "at": 6.3,
+        "lane": "west",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "at": 6.3,
+        "lane": "east",
+        "hp": 46,
+        "heavy": false
+      },
+      {
+        "kind": "machine",
+        "at": 12,
+        "lane": "west",
+        "hp": 100,
+        "shield": 50,
+        "horn": 30
+      }
+    ],
+    "effects": [
+      {
+        "kind": "mark",
+        "x": 1002.76,
+        "y": 310,
+        "life": 0.5,
+        "remaining": 0.13999999999999985
+      },
+      {
+        "kind": "death",
+        "x": 1002.76,
+        "y": 310,
+        "life": 0.5,
+        "remaining": 0.13999999999999985
+      },
+      {
+        "kind": "explosion",
+        "x": 1002.76,
+        "y": 310,
+        "life": 0.75,
+        "remaining": 0.48999999999999977,
+        "radius": 92
+      },
+      {
+        "kind": "hit",
+        "x": 303,
+        "y": 310,
+        "life": 0.15,
+        "remaining": 0.009999999999999988
+      },
+      {
+        "kind": "hit",
+        "x": 303,
+        "y": 310,
+        "life": 0.15,
+        "remaining": 0.009999999999999988
+      },
+      {
+        "kind": "break",
+        "x": 303,
+        "y": 310,
+        "life": 0.85,
+        "remaining": 0.7099999999999999,
+        "name": "木盾"
+      },
+      {
+        "kind": "hit",
+        "x": 255,
+        "y": 310,
+        "life": 0.15,
+        "remaining": 0.06999999999999999
+      },
+      {
+        "kind": "hit",
+        "x": 255,
+        "y": 310,
+        "life": 0.15,
+        "remaining": 0.06999999999999999
+      }
+    ],
+    "blasts": [],
+    "shotMarks": [
+      3,
+      8,
+      13,
+      18
+    ],
+    "events": [
+      {
+        "at": 0,
+        "kind": "wave-start",
+        "wave": 1,
+        "loadout": {
+          "attack": 3,
+          "speed": 2,
+          "weapon": "pierce",
+          "core": "return",
+          "item": "bomb"
+        }
+      },
+      {
+        "at": 0.92,
+        "kind": "marked-death",
+        "id": "e1"
+      },
+      {
+        "at": 1.66,
+        "kind": "marked-death",
+        "id": "e11"
+      },
+      {
+        "at": 2.3,
+        "kind": "marked-death",
+        "id": "e2"
+      },
+      {
+        "at": 3,
+        "kind": "machine-arrived",
+        "lane": "west",
+        "id": "m26"
+      },
+      {
+        "at": 3.14,
+        "kind": "marked-death",
+        "id": "e22"
+      },
+      {
+        "at": 3.36,
+        "kind": "shield"
+      }
+    ],
+    "nextId": 29,
+    "stats": {
+      "kills": 8,
+      "leaks": 0,
+      "castleHits": 0,
+      "shots": 5,
+      "parts": 1,
+      "machines": 0,
+      "guardKills": 0,
+      "slowed": 0,
+      "marked": 4,
+      "explosions": 4,
+      "blastDamage": 46,
+      "turns": 0,
+      "damage": 586.8
+    },
+    "pending": null,
+    "settlements": [],
+    "lastReward": 0
+  }
+}

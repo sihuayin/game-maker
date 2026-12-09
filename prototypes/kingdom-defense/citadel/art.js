@@ -23,29 +23,38 @@ const CitadelArt = (() => {
     label(c,'我的城堡',0,105,15);c.restore();
   }
   function machine(c,m) {
+    if(m.leaked)return;
     c.save();c.translate(m.x,m.y);c.rotate(m.theta);
-    for(const y of [-26,26])for(const x of [-22,22]){c.fillStyle='#5f4b30';c.beginPath();c.arc(x,y,11,0,Math.PI*2);c.fill();c.strokeStyle='#d1ae6c';c.lineWidth=2;c.stroke();}
+    if(m.dead)c.globalAlpha=.45;
+    for(const y of [-26,26])for(const x of [-22,22]){c.save();c.translate(x,y);c.rotate(m.d/11);c.fillStyle='#5f4b30';c.beginPath();c.arc(0,0,11,0,Math.PI*2);c.fill();c.strokeStyle='#d1ae6c';c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(-9,0);c.lineTo(9,0);c.moveTo(0,-9);c.lineTo(0,9);c.stroke();c.restore();}
     c.restore();
     for(const p of m.parts) {
       c.save();c.translate(p.x,p.y);c.rotate(p.angle);
       if(p.dead||m.dead){c.globalAlpha=.5;c.rotate(.3);box(c,0,0,p.w*.65,p.h*.5,'#766e4e');c.restore();continue;}
-      const fills={hull:'#956e3f',shield:'#b39460',horn:'#8d713e',cannon:'#8a875f'};
+      const fills={hull:CitadelConfig.vehicles[m.type].color,shield:'#b39460',horn:'#8d713e',cannon:'#8a875f'};
       box(c,0,0,p.w,p.h,fills[p.kind]);
       c.strokeStyle='#d2b173';c.lineWidth=3;c.beginPath();
       if(p.kind==='shield'){for(const y of [-p.h*.34,0,p.h*.34]){c.moveTo(-p.w/2,y);c.lineTo(p.w/2,y);}}
       else if(p.kind==='horn'){c.moveTo(-10,-8);c.quadraticCurveTo(12,-3,8,11);c.moveTo(4,10);c.lineTo(14,10);}
       else if(p.kind==='cannon'){c.moveTo(-12,12);c.lineTo(12,-12);c.moveTo(6,-16);c.lineTo(18,-8);}
+      else if(m.type==='ram'){c.lineWidth=9;c.moveTo(-30,0);c.lineTo(41,0);}
+      else if(m.type==='supply'){c.moveTo(-24,-20);c.lineTo(24,-20);c.lineTo(24,20);c.lineTo(-24,20);c.closePath();c.moveTo(-15,-20);c.lineTo(-15,20);c.moveTo(15,-20);c.lineTo(15,20);}
       else{for(const y of [-16,0,16]){c.moveTo(-26,y);c.lineTo(26,y);}}
       c.stroke();c.restore();
       c.fillStyle='#334b3a';c.fillRect(p.x-19,p.y-p.h/2-10,38,4);c.fillStyle='#e8c276';c.fillRect(p.x-19,p.y-p.h/2-10,38*p.hp/p.maxHp,4);
       if(p.kind==='horn'||p.kind==='cannon')label(c,p.name,p.x,p.y+32,12);
     }
-    if(!m.dead&&m.fire){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
+    if(m.dead)return;
+    label(c,m.name,m.x,m.y-82,13);
+    if(m.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(m.x,m.y,63,46,m.theta,0,Math.PI*2);c.stroke();}
+    if(m.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=3;c.beginPath();c.arc(m.x+20,m.y-42,11,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(m.x+24,m.y-52);c.lineTo(m.x+30,m.y-60);c.stroke();}
+    if(m.fire&&m.length-m.d<=m.stop+1e-7){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
   }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
   function battle(c,s,rect,{reduced=false}={}) {
     const v=viewport(rect),level=CitadelConfig.levels[s.level];
     projection=v.squash;c.save();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
+    c.beginPath();c.rect(0,0,1040,600);c.clip();
     c.fillStyle=level.color;c.fillRect(0,0,1040,600);
     if(assets.ground?.width){c.globalAlpha=.19;c.fillStyle=c.createPattern(assets.ground,'repeat');c.fillRect(0,0,1040,600);c.globalAlpha=1;}
     for(let i=0;i<32;i++){const x=(i*179+37)%1040,y=(i*113+17)%600;c.fillStyle=i%2?'#a1b18a44':'#516c5140';c.beginPath();c.ellipse(x,y,22,7,0,0,Math.PI*2);c.fill();}
@@ -58,6 +67,9 @@ const CitadelArt = (() => {
       const t=.12,x=r.start.x+(r.end.x-r.start.x)*t,y=r.start.y+(r.end.y-r.start.y)*t;
       box(c,x,y,52,28,lane===current?'#415c45':'#64745a');label(c,CitadelConfig.directions[lane].name,x,y,14);
     }
+    c.fillStyle='#efdba510';c.strokeStyle='#f4e2b0a6';c.lineWidth=2;c.setLineDash([8,9]);
+    c.beginPath();c.arc(s.home.x,s.home.y,CitadelConfig.attackRange,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
+    label(c,'固定射程',s.home.x+CitadelConfig.attackRange*.6,s.home.y-CitadelConfig.attackRange*.65,14,'#f9edcb');
     for(const m of s.machines)machine(c,m);
     for(const e of s.enemies) {
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();

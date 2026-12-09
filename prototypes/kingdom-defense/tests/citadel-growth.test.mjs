@@ -37,7 +37,7 @@ for(let level=0;level<5;level++) {
     }
   }
   assert.equal(s.phase,'won',`normal earned-upgrade path clears level ${level+1}`);
-  assert.equal(s.stats.machines,3);
+  assert.equal(s.stats.machines+s.stats.vehicleLeaks,C.levels[level].waves.reduce((n,w)=>n+w.vehicles.length,0),'every scheduled vehicle is destroyed or reaches the castle');
   assert.ok(M.valid(s));
   const rank=p.attack,speed=p.speed,weapon=p.weapon,core=p.core,item=p.item;
   store=P.create(storage);p=store.load();
@@ -82,7 +82,7 @@ M.spawn(leaked,{lane:'west',d:length-47,hp:500});M.damage(leaked,leaked.enemies[
 for(let i=0;i<20;i++)M.advance(leaked,.02);
 assert.equal(leaked.stats.leaks,1);assert.equal(leaked.stats.explosions,0,'leaking a marked enemy is not a kill');
 
-const turn=isolated();M.spawn(turn,{lane:'east',d:30,hp:999});M.selectLane(turn,'east');
+const turn=isolated();M.spawn(turn,{lane:'east',d:C.route(turn.home,'east').length-240,hp:999});M.selectLane(turn,'east');
 const oldAngle=turn.angle;M.advance(turn,.02);
 assert.ok(Math.abs(turn.angle-oldAngle)<=.105&&Math.abs(turn.angle-oldAngle)>0,'turret physically turns instead of teleporting');
 assert.equal(M.threatLane(turn),'east');

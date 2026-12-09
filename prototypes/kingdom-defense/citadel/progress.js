@@ -19,6 +19,7 @@ const CitadelProgress = (() => {
       if(raw==null||raw===''){profile=empty();return copy(profile);}
       let p;try{p=JSON.parse(raw);}catch{throw new Error('城防存档损坏，原记录已保留');}
       if(!valid(p))throw new Error('城防存档不完整，原记录已保留');
+      if(p.active)p.active=CitadelModel.restore(p.active);
       profile=p;return copy(profile);
     }
     function write(p) {
@@ -49,7 +50,7 @@ const CitadelProgress = (() => {
     }
     function save(state,muted=profile?.muted??false) {
       if(!profile)load();const p=copy(profile);
-      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=copy(state);settle(p,s);if(['workshop','won','lost'].includes(s.phase))s.loadout=CitadelModel.loadout(p);p.active=s;}
+      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);settle(p,s);if(['workshop','won','lost'].includes(s.phase))s.loadout=CitadelModel.loadout(p);p.active=s;}
       p.muted=muted;return write(p);
     }
     function launch(index) {
@@ -61,7 +62,7 @@ const CitadelProgress = (() => {
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
-      p.active=copy(state);p.active.loadout=CitadelModel.loadout(p);
+      p.active=CitadelModel.restore(state);p.active.loadout=CitadelModel.loadout(p);
       return {ok:true,profile:write(p)};
     }
     function upgrade(state,kind) {

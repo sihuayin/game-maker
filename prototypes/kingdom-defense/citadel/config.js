@@ -1,6 +1,14 @@
 'use strict';
 
 const CitadelConfig = (() => {
+  // Combat distance is in battlefield coordinates, independent of device size
+  // and all permanent attack/speed upgrades.
+  const attackRange = 280;
+  const vehicles = {
+    supply:{name:'运兵辎重车',speed:27,impact:4,stop:0,color:'#9a7847'},
+    ram:{name:'撞城盾车',speed:30,impact:5,stop:0,color:'#86734f'},
+    siege:{name:'投石攻城车',speed:24,impact:5,stop:205,color:'#7d8062'},
+  };
   const directions = {
     west: {name: '西路', x: 25, y: 310}, north: {name: '北路', x: 530, y: 22},
     east: {name: '东路', x: 1015, y: 310}, south: {name: '南路', x: 530, y: 578},
@@ -12,8 +20,8 @@ const CitadelConfig = (() => {
   };
   const cores = {none: {name: '普通箭'}, return: {name: '回旋箭', detail: '重箭折返，回程再次命中'}, split: {name: '裂箭', detail: '命中分出两枚追踪副箭'}};
   const items = {
-    none: {name: '未装备'}, frost: {name: '寒霜箭囊', detail: '命中步兵：减速40%，持续2秒'},
-    bomb: {name: '殉爆印记', detail: '每轮首名命中敌兵挂弹，6秒内被击杀会炸伤周围'},
+    none: {name: '未装备'}, frost: {name: '寒霜箭囊', detail: '命中步兵或载具：减速40%，持续2秒'},
+    bomb: {name: '殉爆印记', detail: '每轮首名命中敌人挂弹，6秒内击毁会炸伤周围'},
   };
   const wave = (lanes, count, hp, cart, gap = .7) => ({lanes, count, hp, cart, gap});
   const levels = [
@@ -33,6 +41,17 @@ const CitadelConfig = (() => {
       detail: '重甲与投石车从四面接近。带着之前养成的兵器守住王城。',
       waves: [wave(['west','north','east'], 34, 88, {lane:'north',hp:900,shield:320,horn:110,fire:9}), wave(['east','south','west'], 42, 100, {lane:'west',hp:1100,shield:380,horn:125,fire:8}), wave(['west','north','east','south'], 50, 112, {lane:'east',hp:1450,shield:480,horn:140,fire:7})]},
   ];
+  // Vehicles share the arrival queue with infantry. They enter on the road;
+  // only the first tutorial courier starts partway along its approach.
+  levels.forEach((level,index)=>level.waves.forEach((w,waveIndex)=>{
+    w.cart.type=w.cart.fire?'siege':w.cart.horn?'supply':'ram';
+    w.vehicles=[{at:3,...w.cart}];
+    if(index>=1||waveIndex===2){
+      const lane=w.lanes.find(lane=>lane!==w.cart.lane)??w.cart.lane;
+      w.vehicles.push({at:9,type:'ram',lane,hp:Math.round(w.cart.hp*.42),shield:Math.round(w.cart.shield*.45),horn:0});
+    }
+    if(index>=3&&waveIndex===2)w.vehicles.push({at:15,type:'supply',lane:w.lanes.at(-1),hp:Math.round(w.cart.hp*.35),shield:0,horn:65,spawn:5});
+  }));
   const assets = {
     ground:'ground-valley.png',castle:'castle.png',
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
@@ -45,5 +64,5 @@ const CitadelConfig = (() => {
     const start = directions[id];
     return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
   }
-  return {version:1,title:'王国边境 · 我的城防',directions,weapons,cores,items,levels,assets,power,interval,cost,evolved,route};
+  return {version:2,title:'王国边境 · 我的城防',attackRange,vehicles,directions,weapons,cores,items,levels,assets,power,interval,cost,evolved,route};
 })();

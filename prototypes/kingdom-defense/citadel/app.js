@@ -96,8 +96,10 @@ const CitadelApp = (() => {
       fit(`${CitadelConfig.evolved(game.loadout)?'进化·':''}${CitadelConfig.weapons[game.loadout.weapon].name} · ${core} · ${item}`,x+2,y+9,right-x-4,12);
       const ids=['auto',...game.lanes],gap=5,n=ids.length+1,w=(right-x-gap*(n-1))/n;
       ids.forEach((id,i)=>{
-        const count=id==='auto'?game.enemies.length:game.enemies.filter(e=>e.lane===id).length;
-        button(`lane:${id}`,id==='auto'?'自动':CitadelConfig.directions[id].name,x+i*(w+gap),y+26,w,44,{selected:game.priority===id,detail:count?`${count}名敌兵`:id==='auto'?'自主转向':'暂无敌兵'});
+        const units=[...game.enemies,...game.machines.filter(m=>!m.dead)].filter(e=>id==='auto'||e.lane===id),cars=units.filter(e=>e.type).length;
+        const inRange=units.some(e=>e.parts?e.parts.some(p=>!p.dead&&CitadelModel.withinRange(game,p)):CitadelModel.withinRange(game,e));
+        const count=units.length-cars,detail=units.length?`${count}兵${cars?`·${cars}车`:''}${inRange?'':'·接近'}`:id==='auto'?'自主转向':'暂无敌军';
+        button(`lane:${id}`,id==='auto'?'自动':CitadelConfig.directions[id].name,x+i*(w+gap),y+26,w,44,{selected:game.priority===id,detail});
       });
       const labels={hull:'拆车架',horn:'断援军',cannon:'废投石'};
       button('focus',labels[game.focus],x+(n-1)*(w+gap),y+26,w,44,{detail:'点按切换'});
@@ -125,7 +127,7 @@ const CitadelApp = (() => {
       }
       button('core','切换箭型',rx,p.y+(compact?155:172),cw,44,{disabled:!profile.unlocks.includes('return'),detail:{none:'普通箭',return:'回旋 · 往返命中',split:'裂箭 · 分出副箭'}[profile.core]});
       button('item','切换道具',rx+cw+10,p.y+(compact?155:172),cw,44,{disabled:!profile.unlocks.includes('frost'),detail:{none:'未装备',frost:'寒霜 · 减速40%',bomb:'殉爆 · 死亡波及'}[profile.item]});
-      if(p.h>=326)fit(profile.item==='bomb'?'6秒内击杀挂弹敌兵，会炸伤周围敌军。':profile.item==='frost'?'寒霜命中步兵：减速40%，持续2秒。':'首波缴获后，工匠会为弩台添上新装。',rx,p.y+249,rw,12);
+      if(p.h>=326)fit(profile.item==='bomb'?'挂弹6秒内击杀敌兵或整车，炸伤周围敌军。':profile.item==='frost'?'命中步兵或载具：减速40%，持续2秒。':'射程圈内自动开火，升级攻击与攻速不改变射程。',rx,p.y+249,rw,12);
       const by=p.y+p.h-(compact?50:56);
       button('levels','选择关卡',p.x+20,by,Math.min(140,left+5),44);
       const label=game.phase==='won'||game.phase==='lost'?'重守本关':`迎击第${game.wave+1}波`;

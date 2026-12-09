@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "method": "deterministic combat assertions; synthetic states for interaction coverage, legacy fixture from commit 3fd50f3",
+  "attackRange": 280,
+  "checks": [
+    "fixed range on five maps and three weapon forms",
+    "outgoing/return/fragments clipped to range",
+    "shield entry acquisition and physical interception",
+    "pinned out-of-range fallback",
+    "shared wave schedule",
+    "vehicle and parts move together",
+    "whole-vehicle slow ratio 0.6",
+    "moving horn reinforcement and destruction",
+    "whole-vehicle mark, component break, death blast and outside-range splash",
+    "castle impact without death blast",
+    "catapult deployment and cancelled shots",
+    "identical resumed simulation",
+    "v1 snapshot migration, profile preservation and raw backup"
+  ]
+}

@@ -1,46 +1,63 @@
 {
   "date": "2026-12-09",
   "method": "actual generated native bundle driven with touch through simulated wx APIs; not a physical device",
+  "attackRange": 280,
+  "movingVehicles": true,
+  "vehicleTypes": [
+    "ram",
+    "supply",
+    "siege"
+  ],
   "clears": [
     {
       "level": 1,
       "attack": 2,
       "speed": 1,
-      "materials": 190,
+      "materials": 195,
       "lives": 30,
-      "explosions": 0
+      "explosions": 0,
+      "vehicles": 4,
+      "vehicleLeaks": 0
     },
     {
       "level": 2,
       "attack": 3,
       "speed": 3,
-      "materials": 240,
+      "materials": 275,
       "lives": 30,
-      "explosions": 32
+      "explosions": 28,
+      "vehicles": 6,
+      "vehicleLeaks": 0
     },
     {
       "level": 3,
-      "attack": 4,
+      "attack": 5,
       "speed": 4,
-      "materials": 305,
+      "materials": 230,
       "lives": 30,
-      "explosions": 35
+      "explosions": 37,
+      "vehicles": 6,
+      "vehicleLeaks": 0
     },
     {
       "level": 4,
-      "attack": 5,
+      "attack": 6,
       "speed": 5,
-      "materials": 320,
+      "materials": 255,
       "lives": 30,
-      "explosions": 31
+      "explosions": 31,
+      "vehicles": 7,
+      "vehicleLeaks": 0
     },
     {
       "level": 5,
       "attack": 6,
       "speed": 6,
-      "materials": 285,
-      "lives": 28,
-      "explosions": 44
+      "materials": 420,
+      "lives": 30,
+      "explosions": 55,
+      "vehicles": 7,
+      "vehicleLeaks": 0
     }
   ]
 }
