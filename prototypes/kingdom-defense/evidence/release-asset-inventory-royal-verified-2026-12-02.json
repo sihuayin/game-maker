@@ -1,0 +1,2136 @@
+{
+  "format": "kingdom-release-asset-inventory/v1",
+  "configSha256": "edf520f0180fb24807f47c7b658a1a703d465cff4590c7fbe0f84243cef8173f",
+  "scope": "临时干净构建中实际打包的 PNG；不含代码绘制、音频、平台压缩包和素材授权结论",
+  "sourceGuide": "prototypes/kingdom-defense/art/README.md",
+  "assetCount": 229,
+  "totalBytes": 11864392,
+  "assets": [
+    {
+      "asset": "assets/animation/archer-tower-east-1.png",
+      "package": "battle-assets",
+      "bytes": 40024,
+      "sha256": "074adb1b986e7e8c1c2eed48191c9180847b25786d8f1842efb2f8215356b23d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-east-2.png",
+      "package": "battle-assets",
+      "bytes": 40342,
+      "sha256": "071edb59ea067afbadd9696b0f84dcccd4185fe9ff4249a5b035224efaf17d3a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-east-3.png",
+      "package": "battle-assets",
+      "bytes": 42740,
+      "sha256": "291dcb33be6289f13786aff74dcc01f01c2c0aac367cf46b194a8c9db1be48ff",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-east-4.png",
+      "package": "battle-assets",
+      "bytes": 40244,
+      "sha256": "723079bdc1defe5339a5809d37fd81b51647b7d11c92f409cf38de6942bea545",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-north-1.png",
+      "package": "battle-assets",
+      "bytes": 37183,
+      "sha256": "bb451d503f39d716e8676e52eb0c782b9af65f12014ac0f01594a1d49acd4f63",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-north-2.png",
+      "package": "battle-assets",
+      "bytes": 37553,
+      "sha256": "ef314e4b66165ff3b2a544702c11e835f9feb901181d7b4b99f44dc25f1f3fba",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-north-3.png",
+      "package": "battle-assets",
+      "bytes": 36918,
+      "sha256": "8d2b62d3ad25d14ea368b0918d01f173a42097f731dd891cd8090e458c5520d3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-north-4.png",
+      "package": "battle-assets",
+      "bytes": 37426,
+      "sha256": "f6c16b1f7de16af5ba25079f6a961ea9c9323509c042a2604a0763cfd6f6632c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-south-1.png",
+      "package": "battle-assets",
+      "bytes": 35374,
+      "sha256": "24f13603c752c537606500f0110d0553c7a29de042a7b3da4f2d3d7e3d4cefcd",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-south-2.png",
+      "package": "battle-assets",
+      "bytes": 35522,
+      "sha256": "4921982d8c5156c29fe39e5376c8c3351c93ca3c41b4406a2d20932f953eecc9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-south-3.png",
+      "package": "battle-assets",
+      "bytes": 36632,
+      "sha256": "9e3acbd1220ddea137be6e7f964451f4329445386413d296088ff05c85930a3a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-south-4.png",
+      "package": "battle-assets",
+      "bytes": 35377,
+      "sha256": "5a9fbb0fa4131ac53c74d60a87c05d50e1cb734e6fbe18f13fdd5d54be386398",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-west-1.png",
+      "package": "battle-assets",
+      "bytes": 39984,
+      "sha256": "e76a0cc6126cea1a58db046a7d06008fa5bf37fcd103e5652716c9fec0203066",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-west-2.png",
+      "package": "battle-assets",
+      "bytes": 40210,
+      "sha256": "3540b702393f5b97e6f573bb7e1bbafca3076f00b2d6485b9360d4978d009fcd",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-west-3.png",
+      "package": "battle-assets",
+      "bytes": 41515,
+      "sha256": "57f90cc13bb23f986f7ba3e8cfeb65c156d9227c688692aa08bfa886845fdc46",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/archer-tower-west-4.png",
+      "package": "battle-assets",
+      "bytes": 39178,
+      "sha256": "20ad6ff4e48d2becb75bd646902002e4079a41d365ed788d6aeb8d85c1016010",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-east-1.png",
+      "package": "battle-assets",
+      "bytes": 18314,
+      "sha256": "790c9514744c548c8bcd4e35570abccdedbe712394dc8d03def3d2a83c980b56",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-east-2.png",
+      "package": "battle-assets",
+      "bytes": 18251,
+      "sha256": "49dd177bba8e38a845367a46700591fbf88026a3170b05dd61b8d9d58defc7f7",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-east-3.png",
+      "package": "battle-assets",
+      "bytes": 18150,
+      "sha256": "aa95c79d6dfb64d45d685784ceba54ccacd290313eb8ccbd763fcdc818975356",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-east-4.png",
+      "package": "battle-assets",
+      "bytes": 18346,
+      "sha256": "aec5bb4758054980a3d6afdace1b606a8cc10f8ae33cadcf0287b8a77ce45d12",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-north-1.png",
+      "package": "battle-assets",
+      "bytes": 18461,
+      "sha256": "1b722f7d92db6be2db882253dbf08cb1c9ae3b98c456c64aa9bc3570ebbded83",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-north-2.png",
+      "package": "battle-assets",
+      "bytes": 18488,
+      "sha256": "d9cddc68942690a2b016c0336804220394446a7976f83c316f6331fc92258748",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-north-3.png",
+      "package": "battle-assets",
+      "bytes": 18183,
+      "sha256": "f26436f94f096d4359347b1ae187db7d5015d7f725926da11bdc9229b3eef7de",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-north-4.png",
+      "package": "battle-assets",
+      "bytes": 18455,
+      "sha256": "9ed25b40ae2479be8dfe8eeff99c12c85a2cba75cb2727e2b07f681394f37ac0",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-south-1.png",
+      "package": "battle-assets",
+      "bytes": 18402,
+      "sha256": "7eb4403a9f0ffb3a8cac072d78ed78947e50a554d31197b1175245df203b5b64",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-south-2.png",
+      "package": "battle-assets",
+      "bytes": 18201,
+      "sha256": "da8700fa47950b555fdde86ef82e3a3eaab74096df0c8a495e03ab0dbd010ca4",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-south-3.png",
+      "package": "battle-assets",
+      "bytes": 18073,
+      "sha256": "41cb8a980c40b73bad38c4d9971a5df62e7bea7805b10b909021e4f84b5ecadd",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-south-4.png",
+      "package": "battle-assets",
+      "bytes": 18427,
+      "sha256": "caf5aff3e7b2368229a243b44f721e6c4181478dcc641a868656c0df3d8ad30a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-west-1.png",
+      "package": "battle-assets",
+      "bytes": 18383,
+      "sha256": "f59d84ee630eda5f7e3dd2ed7705a45ee5d94feecd60d6da2832e9b26a321a56",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-west-2.png",
+      "package": "battle-assets",
+      "bytes": 18220,
+      "sha256": "b8c84f0a4b2f87e3d7984485767d60e873314d4cfe03d48efb69e1385c5f7c5e",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-west-3.png",
+      "package": "battle-assets",
+      "bytes": 18125,
+      "sha256": "fd3cdb1c7b456314e062142dd05549d48aa81ee878156ee1c3b96f558ac2feaf",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/ballista-tower-west-4.png",
+      "package": "battle-assets",
+      "bytes": 18391,
+      "sha256": "e6f5ad632975c0c6f30b618f8304472370bf9d1dbeea7781455ebbfc4105d432",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-attack-1.png",
+      "package": "battle-assets",
+      "bytes": 31846,
+      "sha256": "52e6ba808c24b6212ce0bb09bca932ea9dc29a31984ba9f1effa8a79664470b4",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-attack-2.png",
+      "package": "battle-assets",
+      "bytes": 32238,
+      "sha256": "c7b66562ba471c26543beed750501ef6514d395527c972cc2a79c55cfa4d71b5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-attack-3.png",
+      "package": "battle-assets",
+      "bytes": 30094,
+      "sha256": "0e3978b8e2e689a99cbd77c77d1f0c781523b2f4bdfdff9f15bf07af4d4ba5d0",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-attack-4.png",
+      "package": "battle-assets",
+      "bytes": 31960,
+      "sha256": "155783e18f684e92fd41990fc4cb6ab67f5b21f1ff94d8c5e559a28dc554c404",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-death-1.png",
+      "package": "battle-assets",
+      "bytes": 47027,
+      "sha256": "60a7a0bd9f25cf9a9d712e914a6299cf2cbc7c5a926a82c85edc1b21748ebaa5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-death-2.png",
+      "package": "battle-assets",
+      "bytes": 42071,
+      "sha256": "e2a5860ef656968e883336a610a80278c1f9c3424d64f44bc915468fb47e0469",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-death-3.png",
+      "package": "battle-assets",
+      "bytes": 37265,
+      "sha256": "727b766aacc0827c6d6048942289d448f3d3aa6b6f26fd8c81aff9640aad3d36",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-death-4.png",
+      "package": "battle-assets",
+      "bytes": 30915,
+      "sha256": "f63b99ef1d069ea7898432054e8df2bb7c1866613cb849014b04e6254422e54d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-hit-1.png",
+      "package": "battle-assets",
+      "bytes": 44788,
+      "sha256": "68b60f29b3b2847bfdd8019837bec7003907de625e7b704d0201d56cba986721",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-hit-2.png",
+      "package": "battle-assets",
+      "bytes": 43095,
+      "sha256": "c6908f9be32fde09216a5613dfd9d91f7f60d7dc152c725d9406204588031121",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-hit-3.png",
+      "package": "battle-assets",
+      "bytes": 41019,
+      "sha256": "52fee15f546aea004a367a9fd5f77ddec29341c0a5f3ddef45e81ae865435681",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-hit-4.png",
+      "package": "battle-assets",
+      "bytes": 44503,
+      "sha256": "fe598e0914f8342b97a5a265ef9656b81c18d00da1b92e74c0871835ed9abfd5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-idle.png",
+      "package": "battle-assets",
+      "bytes": 44840,
+      "sha256": "b4c552f28b30dda0b8340c27adc80f5becd69a5234bf7a283f21d0c387d67b2b",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-walk-1.png",
+      "package": "battle-assets",
+      "bytes": 42363,
+      "sha256": "73617f4e91ea5a4c9dea7d445ce67f25e502a7fb4d7d7832d291fe7ea661a5dc",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-walk-2.png",
+      "package": "battle-assets",
+      "bytes": 40294,
+      "sha256": "c3c577edd52858a9d748806523536e16454f3f4a8a98605e10df5339e3332692",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-walk-3.png",
+      "package": "battle-assets",
+      "bytes": 40816,
+      "sha256": "0b4f369a0881ce5b8d1b9fd49191bfa9013bc43a2078139e5ac935515508ef4d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/brute-walk-4.png",
+      "package": "battle-assets",
+      "bytes": 40438,
+      "sha256": "15b306d4055319a0dec11167f9461cc26d67c1f03cce7cd237b9acf83e0dde31",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-east-1.png",
+      "package": "battle-assets",
+      "bytes": 34126,
+      "sha256": "1a303f4733fbce9c4a5d3e733da5d382b83799d22d696b74c2eafc60846f99d7",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-east-2.png",
+      "package": "battle-assets",
+      "bytes": 35786,
+      "sha256": "92bdc8a7a9ec118b3e317a3bc9fefc85a97cb41519f6c9ff9a2b7a958880135d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-east-3.png",
+      "package": "battle-assets",
+      "bytes": 38487,
+      "sha256": "c690faa3eb275129c6724f0ca8904a1cb6bfaebc8efaf48156607328d33e0cd3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-east-4.png",
+      "package": "battle-assets",
+      "bytes": 34339,
+      "sha256": "83b1c189e6c4acaaf05d652ee447e9fef7d3a6df13cfa71b9dfc19d38bf4c41c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-north-1.png",
+      "package": "battle-assets",
+      "bytes": 34813,
+      "sha256": "b926b1cf40f9a6bd6634e051abc880801b2c379eb198ed9c2dcbef2245cbc002",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-north-2.png",
+      "package": "battle-assets",
+      "bytes": 36415,
+      "sha256": "3549b9e8dd9fa1aa2fe4f85aeeec3d11f4fd997b96690a74db81dc57be82b232",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-north-3.png",
+      "package": "battle-assets",
+      "bytes": 38175,
+      "sha256": "d0340f35a76b63ce1d6680924355cba0761db99710373a4f30d2c9185deb41c7",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-north-4.png",
+      "package": "battle-assets",
+      "bytes": 34567,
+      "sha256": "0ad996dcc68981b6effffd1bba05f10984b139a3274846e5421cebef97292179",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-south-1.png",
+      "package": "battle-assets",
+      "bytes": 34127,
+      "sha256": "8bdf964300ffa9773093d7f06557caf0e722104d941756fd41c0269b2d970f36",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-south-2.png",
+      "package": "battle-assets",
+      "bytes": 34788,
+      "sha256": "21c1fa7b494ec0326ecfdb259dff91768333f44a631aadcde18e5c379dcb1cc8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-south-3.png",
+      "package": "battle-assets",
+      "bytes": 35970,
+      "sha256": "66442a8f5ea10885cfb2cc62a422fc63feb91ae2e826a10ea9ede4aa64163b39",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-south-4.png",
+      "package": "battle-assets",
+      "bytes": 33948,
+      "sha256": "737a9b6b0144fbf74fa4ddf055a7f496949912320e56c1e171a655d18a22bb5f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-west-1.png",
+      "package": "battle-assets",
+      "bytes": 33904,
+      "sha256": "0bcb7c9c67fbaedf2f60edb9aff99faa31a7c93af2cba5df99c4f706ab46b0cc",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-west-2.png",
+      "package": "battle-assets",
+      "bytes": 35230,
+      "sha256": "d73585f3e6cf7c3bb430510cc30de43afb261426365f174f0c0fe8116424c8b4",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-west-3.png",
+      "package": "battle-assets",
+      "bytes": 37200,
+      "sha256": "f97272bf5e48ee04b275edd72bd1398b39ccc2d075588ec93294811693a55948",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/cannon-tower-west-4.png",
+      "package": "battle-assets",
+      "bytes": 33985,
+      "sha256": "62d11385832218d2ee083fb560aa6385c876aff7afecbcc8962de9385e788849",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/castle-impact-1.png",
+      "package": "battle-assets",
+      "bytes": 3762,
+      "sha256": "c8a5204e0718b388c584ea1543c259f6bdf58ec5ab4e52fb2032a78a696437d8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/castle-impact-2.png",
+      "package": "battle-assets",
+      "bytes": 2273,
+      "sha256": "1f3aff68c408c7962df8dfe824e77198526d8a20914f9925b81a42c892cc5984",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/castle-impact-3.png",
+      "package": "battle-assets",
+      "bytes": 2176,
+      "sha256": "443f89d9f850f04636fbbfa8eeb6564d54fcb83911e688cd8c82dad7b2e82b20",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-east-1.png",
+      "package": "battle-assets",
+      "bytes": 18097,
+      "sha256": "e85ad4e9c9e8e92f036a68d4d12244d9a503863707f4d66f6c5f307c74da84bf",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-east-2.png",
+      "package": "battle-assets",
+      "bytes": 18256,
+      "sha256": "e2373cdfd1c21afed91bd5668ede458b3f58e0f6e9596b3039cdc11e04ff9939",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-east-3.png",
+      "package": "battle-assets",
+      "bytes": 18215,
+      "sha256": "f83788965b96432c32eb23f8c25f48b7bcc835deb523718faa1a83b2060b95c7",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-east-4.png",
+      "package": "battle-assets",
+      "bytes": 18225,
+      "sha256": "856ee0f070eb8a433e27a22dfed0655ca2a3ca04dc79dd6d886309861cfd9614",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-north-1.png",
+      "package": "battle-assets",
+      "bytes": 18208,
+      "sha256": "b12ee28911616ddb491055b0e185eb511b92d2e75ead7cfad0a1b93e09c08404",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-north-2.png",
+      "package": "battle-assets",
+      "bytes": 18316,
+      "sha256": "b22cfffc3c5fc8e71a0c711acdf49fbf06ff50817658b12873e0d65acd755d33",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-north-3.png",
+      "package": "battle-assets",
+      "bytes": 18324,
+      "sha256": "76fa3301f2c62332f6c367d563908715365f9fca6b2ae968cdbb4857663cf051",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-north-4.png",
+      "package": "battle-assets",
+      "bytes": 18359,
+      "sha256": "490c30860d5010182531a3e7fc906afcb04b8349d69c3a86191f40dbb2ea052e",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-south-1.png",
+      "package": "battle-assets",
+      "bytes": 18230,
+      "sha256": "b95ab3b40cb4e6a3156f7e6e8b3a00b26aa410fd525d8921bb484062d9deed3d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-south-2.png",
+      "package": "battle-assets",
+      "bytes": 18171,
+      "sha256": "c4f1eec4873f3dc9aa1e67359b45c06ed3fd1d8310f802eb1f85593e6bb42726",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-south-3.png",
+      "package": "battle-assets",
+      "bytes": 18079,
+      "sha256": "a8a506b35500e9e5e88f8d51e52acbe6064b483f060725cee767ccaeddbc5e9d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-south-4.png",
+      "package": "battle-assets",
+      "bytes": 18083,
+      "sha256": "e803e28c573d4c5965840b5a6ac9a5124781d240b31e0d21990b21d3ac2a6304",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-west-1.png",
+      "package": "battle-assets",
+      "bytes": 18071,
+      "sha256": "5fe3dc080dddc84691e345d4ef339ed21f22a6f767535b86e5ff1a7323208a17",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-west-2.png",
+      "package": "battle-assets",
+      "bytes": 18220,
+      "sha256": "7a89e5a4eb9489dbd715f64704ce750bde09d7c073d8c51d7e0e9d8ced01c2d3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-west-3.png",
+      "package": "battle-assets",
+      "bytes": 18170,
+      "sha256": "7efd6a0ab8a8eed2fee0136bc2dba3fa4119ef683ecba429f3a1ec24655db627",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/flame-tower-west-4.png",
+      "package": "battle-assets",
+      "bytes": 18182,
+      "sha256": "c7ef2eb4e85d4a59b0d3b8e54a69dc069288adffd5e9f4fc16f03f57ee481e00",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-attack-1.png",
+      "package": "battle-assets",
+      "bytes": 24891,
+      "sha256": "23d15ff2c946a0d93c2c9dd96c7a93d02b2571c687e120ebcfbe1f93a9a5d32b",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-attack-2.png",
+      "package": "battle-assets",
+      "bytes": 26235,
+      "sha256": "e741380fcbaca746a757243457ffe0e8843b5fa6093997a14a8449c1cc4a1702",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-attack-3.png",
+      "package": "battle-assets",
+      "bytes": 24541,
+      "sha256": "f88d4f1f9858b32564378c148e4848409222500c19b25a5129fe777103c77011",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-attack-4.png",
+      "package": "battle-assets",
+      "bytes": 26152,
+      "sha256": "5f30dd850d1c3d322e329644e780db219ae4d46f0c4a9c5d6062fa2157668539",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-death-1.png",
+      "package": "battle-assets",
+      "bytes": 36402,
+      "sha256": "8297446d19cd5da9b6631ea82c7454c1480cb35cb076872df500ecbcf5587f17",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-death-2.png",
+      "package": "battle-assets",
+      "bytes": 34714,
+      "sha256": "c4979b053aa69fcc90fabfad37095129ac7c8e7d61e13852f3aeb290f0d0a826",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-death-3.png",
+      "package": "battle-assets",
+      "bytes": 31078,
+      "sha256": "006ddd803974afed808984e549730b8b7c2791a7e81465f2ec46ad26dcae2d51",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-death-4.png",
+      "package": "battle-assets",
+      "bytes": 26102,
+      "sha256": "0f71ea58a0b6641df4f8bc22f883e44e298abac602ae1c70d6aacfb92f4146b8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-hit-1.png",
+      "package": "battle-assets",
+      "bytes": 40529,
+      "sha256": "67539f808f7bdc18878f50c39245a85993034318ea8451e66c0a4adad01659f5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-hit-2.png",
+      "package": "battle-assets",
+      "bytes": 38534,
+      "sha256": "735929fe8f13bd4bb1801127694b92148c1cedd2a9331217257c5eccf14538a5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-hit-3.png",
+      "package": "battle-assets",
+      "bytes": 38283,
+      "sha256": "78246eb9c89296af426da18e0d35a05c7ff02062279ff5852654d7cb4520623d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-hit-4.png",
+      "package": "battle-assets",
+      "bytes": 40475,
+      "sha256": "db4915481a2d1e9f5a7bf336d00a5897e5d067ad38010c3ae76f9c4037fa0f10",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-idle.png",
+      "package": "battle-assets",
+      "bytes": 41052,
+      "sha256": "3debb62a65c991935be50a9a0b426d0764ddb90230645ea5e0cfeb70ab9146d1",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-walk-1.png",
+      "package": "battle-assets",
+      "bytes": 38767,
+      "sha256": "021b59994edafbb32a39c812726960cd9bfb50ae2a6cb0e1aca55904eb3017ea",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-walk-2.png",
+      "package": "battle-assets",
+      "bytes": 35413,
+      "sha256": "051b2b9e14cd4517da74c8b62e33114e2f34b1d6d140b4ffaf13c97deb25dbd9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-walk-3.png",
+      "package": "battle-assets",
+      "bytes": 36485,
+      "sha256": "622b3ee9876c1277fcdb8ab0c5cd91cdbc0ce181e406962424767a198316d508",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/goblin-walk-4.png",
+      "package": "battle-assets",
+      "bytes": 38919,
+      "sha256": "2f090e43a4b63c2a38160c7e4ea55826770cc14960cbed9ad1f44cd0a1ec9f4c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-east-1.png",
+      "package": "battle-assets",
+      "bytes": 31647,
+      "sha256": "d89bc05a65169936db0d70425d82e296081893ae33391f6c7a7619a92476de1e",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-east-2.png",
+      "package": "battle-assets",
+      "bytes": 34892,
+      "sha256": "10a1da0503c98009e36c89f6161262eee8583b5e642fd984a47459b5c28ab2c9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-east-3.png",
+      "package": "battle-assets",
+      "bytes": 38177,
+      "sha256": "89def54136706aa39afcc697bdf90580dfc601038640a407cb230f8087303fff",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-east-4.png",
+      "package": "battle-assets",
+      "bytes": 32543,
+      "sha256": "f81ba6726464182f3a797e613fd27b8064573a06c4466ea0bd5156f3ed5b6b18",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-north-1.png",
+      "package": "battle-assets",
+      "bytes": 31483,
+      "sha256": "5558ef687a4bde1fcd1db4035d0bd1ff992a8ff0001d7d35e717d8eebdd7270d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-north-2.png",
+      "package": "battle-assets",
+      "bytes": 33969,
+      "sha256": "50d4c6c4c108804783d61353e7738f01cad32da257bfa6ae7f9e196c2c50a542",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-north-3.png",
+      "package": "battle-assets",
+      "bytes": 34140,
+      "sha256": "2e98029a1d5322fbc145a51d0a1410d46f049f481b1464a88cdeb0d23ad54390",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-north-4.png",
+      "package": "battle-assets",
+      "bytes": 31175,
+      "sha256": "9e55f810eed64bc1c5b29d70e1fd6c3cc962242ee02bcf2ad8e3f593492756d9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-south-1.png",
+      "package": "battle-assets",
+      "bytes": 30109,
+      "sha256": "4f997251b5f45774560be25dbe9c9461b862bcaec2e82e3d5056841ac4ac41a2",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-south-2.png",
+      "package": "battle-assets",
+      "bytes": 32270,
+      "sha256": "a430e668fcd572bac1a5461995bda1eff28f2e9f843e557b7f63b6bea03fa65c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-south-3.png",
+      "package": "battle-assets",
+      "bytes": 33924,
+      "sha256": "443fc353916044cb32b720f73562078d1b84ef9fe35a74780aa6ff5dc91cea12",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-south-4.png",
+      "package": "battle-assets",
+      "bytes": 29879,
+      "sha256": "27c6691a48078e25024c97659af8282589989ae4ac50cd1d99d427a8a744507c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-west-1.png",
+      "package": "battle-assets",
+      "bytes": 31682,
+      "sha256": "38782f8cc3b670f529f072d47584a821ba392ac6fc663df2a1d33d48996cb2f4",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-west-2.png",
+      "package": "battle-assets",
+      "bytes": 34947,
+      "sha256": "f9ca4d78a7ee6a4fe57e8d2397e70695ede6427499a4f3a659be5b0917d8e4bf",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-west-3.png",
+      "package": "battle-assets",
+      "bytes": 38137,
+      "sha256": "22212b15e85cf354dcdc040ed9483e5345153a883421eecb83af96b6419007bc",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/mage-tower-west-4.png",
+      "package": "battle-assets",
+      "bytes": 31338,
+      "sha256": "246f4eb2a6a4c572622ff46cc448489cb301d0a9b147d0640359b91528224fa0",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-attack-1.png",
+      "package": "battle-assets",
+      "bytes": 34812,
+      "sha256": "947e57247e3ecd6895e65cef8f4ca9d159ee9682a0a36290fc9b4afc8b10e018",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-attack-2.png",
+      "package": "battle-assets",
+      "bytes": 31602,
+      "sha256": "e1d44d0c39f0bb5561d2ef1a5003ada764da69a483922ad73c37bc26481f51ed",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-attack-3.png",
+      "package": "battle-assets",
+      "bytes": 35740,
+      "sha256": "d56dce11a5682708efdaca3b4f4170ad0130ccb04400dae61e63f97d9ed98b3b",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-attack-4.png",
+      "package": "battle-assets",
+      "bytes": 36311,
+      "sha256": "3fffe051faa244bd3bf9c0f9d66138eeb41dc071c5a849efabbee21c29c3fb7e",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-death-1.png",
+      "package": "battle-assets",
+      "bytes": 38712,
+      "sha256": "3f15633e09fb5404dfe0890194fd2b24969aaeb1d2ca784ce5f1d2334ac0ea2a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-death-2.png",
+      "package": "battle-assets",
+      "bytes": 33154,
+      "sha256": "44dbea830f8b54f572cd631421562e81c047d27c4b50a7ff234045edc267d8d3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-death-3.png",
+      "package": "battle-assets",
+      "bytes": 30456,
+      "sha256": "d53f9f946b4cdb023904858f59a29938748d5f9bd08bfd0bb49b8c0e60267789",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-death-4.png",
+      "package": "battle-assets",
+      "bytes": 26661,
+      "sha256": "01a28e677106df7ee8fa009f5fe74d9535a3b6f3efeabe1bbcf6171fc56ffe99",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-hit-1.png",
+      "package": "battle-assets",
+      "bytes": 40628,
+      "sha256": "77c9a66525185394aa2ef03fef7f76a225e5814a30f7081ab7eb6c282248a85d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-hit-2.png",
+      "package": "battle-assets",
+      "bytes": 39672,
+      "sha256": "a1f83915451ecb3680edf773977507fc40247cfe35d8612e783a0021722d5b40",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-hit-3.png",
+      "package": "battle-assets",
+      "bytes": 37005,
+      "sha256": "21842206585d28aaeaf56509265800557826954a4a9a620583f7b611031e86b1",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-hit-4.png",
+      "package": "battle-assets",
+      "bytes": 37888,
+      "sha256": "7fdf562e646e2505bca1f65a990368e767c44a9a0a19125fa245a3dfc433ab05",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-idle.png",
+      "package": "battle-assets",
+      "bytes": 34395,
+      "sha256": "8626d489f63b7e8200d5a7e5d1097136f7168d780469c02d57b606110450a18d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-walk-1.png",
+      "package": "battle-assets",
+      "bytes": 35720,
+      "sha256": "c2ee1c08b1b903d5c12c35c388d2a9f81e2ced22ec8019543b871fa147770c01",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-walk-2.png",
+      "package": "battle-assets",
+      "bytes": 34492,
+      "sha256": "e27a427119adeb80a425e9d306a39e10a0f79cd19dfa218932fc5ee52fe8909e",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-walk-3.png",
+      "package": "battle-assets",
+      "bytes": 35715,
+      "sha256": "7db5f1347813e2b94b21e876ac5ac8e855231e1f8f26b26a78c62e3d6b3db206",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/raider-walk-4.png",
+      "package": "battle-assets",
+      "bytes": 34736,
+      "sha256": "64937d6380e8fab01c356215ca6c18003f32f51bb8c471f35d017bd7365cb535",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/royalunique-attack-1.png",
+      "package": "chapter-3",
+      "bytes": 23597,
+      "sha256": "e54a68f8463e03174f411000839f49fc6a419ea449f98add11701f655ab510ed",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-attack-v2/pack/v1/authoring/generated/royal-commander-attack.attack.png",
+        "inputSha256": "874c26b1d8b2f0437773c24daa0a65036be4cb174d68ff76b5580d9c808eab7b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-attack-2.png",
+      "package": "chapter-3",
+      "bytes": 24470,
+      "sha256": "a28a4bdd30569880331b261854f1c51f8f8fd6794f3f45f08a4f169afb15c162",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-attack-v2/pack/v1/authoring/generated/royal-commander-attack.attack.png",
+        "inputSha256": "874c26b1d8b2f0437773c24daa0a65036be4cb174d68ff76b5580d9c808eab7b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-attack-3.png",
+      "package": "chapter-3",
+      "bytes": 22567,
+      "sha256": "f73b2127b47bd5f8d0f6445f79807f2c2024917a784347fc9474128e9ec481f1",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-attack-v2/pack/v1/authoring/generated/royal-commander-attack.attack.png",
+        "inputSha256": "874c26b1d8b2f0437773c24daa0a65036be4cb174d68ff76b5580d9c808eab7b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-attack-4.png",
+      "package": "chapter-3",
+      "bytes": 23230,
+      "sha256": "aad1b37b955c2c41d494746f228c6eaefce7b9b25f9c70a2e89c596e30d78826",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-attack-v2/pack/v1/authoring/generated/royal-commander-attack.attack.png",
+        "inputSha256": "874c26b1d8b2f0437773c24daa0a65036be4cb174d68ff76b5580d9c808eab7b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-death-1.png",
+      "package": "chapter-3",
+      "bytes": 34283,
+      "sha256": "fb7fb8186ae5d005225b5f8e06cf19108a5873f788b679fc5b9615baa702645b",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-death.death.png",
+        "inputSha256": "90364af05b04a756c34276cbbb9b83aee84e61693e260e3588122cc2db91414b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-death-2.png",
+      "package": "chapter-3",
+      "bytes": 32960,
+      "sha256": "c31b64222716fe3f7a93c7630708f7da66770a1f9528e125049809490e884a78",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-death.death.png",
+        "inputSha256": "90364af05b04a756c34276cbbb9b83aee84e61693e260e3588122cc2db91414b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-death-3.png",
+      "package": "chapter-3",
+      "bytes": 26107,
+      "sha256": "8a05f1c1bfc173ff822ae2983979c68905e89a1dae6b6be46c6e9102d3954318",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-death.death.png",
+        "inputSha256": "90364af05b04a756c34276cbbb9b83aee84e61693e260e3588122cc2db91414b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-death-4.png",
+      "package": "chapter-3",
+      "bytes": 15866,
+      "sha256": "dff67c456c6bbede45242416067a7d895830f129b7828fa36300b29e16f56b1f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-death.death.png",
+        "inputSha256": "90364af05b04a756c34276cbbb9b83aee84e61693e260e3588122cc2db91414b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-hit-1.png",
+      "package": "chapter-3",
+      "bytes": 33263,
+      "sha256": "0cdd7570970723e395ba993c9ccfbeefc67f310b56c73a6411ba0e9440ddcf29",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-hit.hit.png",
+        "inputSha256": "8db357dd79b630d483ed9c7689c26d70f6d9d65e22b8524548f253f87ebad75b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-hit-2.png",
+      "package": "chapter-3",
+      "bytes": 32715,
+      "sha256": "aa282e88706e5d0b7fd9729a9068485aa51cb772d7f73ec6f68132f3ec06fad6",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-hit.hit.png",
+        "inputSha256": "8db357dd79b630d483ed9c7689c26d70f6d9d65e22b8524548f253f87ebad75b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-hit-3.png",
+      "package": "chapter-3",
+      "bytes": 33012,
+      "sha256": "8704fddbbcbbc674de2a0d982420f582973c6b2547a8dfd2c692b2ae8a5da9d4",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-hit.hit.png",
+        "inputSha256": "8db357dd79b630d483ed9c7689c26d70f6d9d65e22b8524548f253f87ebad75b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-hit-4.png",
+      "package": "chapter-3",
+      "bytes": 33722,
+      "sha256": "85edfccb0022fb69be47d05f7eba58a08454be622d61516c3074e513108f33d2",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-hit.hit.png",
+        "inputSha256": "8db357dd79b630d483ed9c7689c26d70f6d9d65e22b8524548f253f87ebad75b",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-idle.png",
+      "package": "chapter-3",
+      "bytes": 32138,
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-walk.walk.png",
+        "inputSha256": "9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-walk-1.png",
+      "package": "chapter-3",
+      "bytes": 32138,
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-walk.walk.png",
+        "inputSha256": "9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-walk-2.png",
+      "package": "chapter-3",
+      "bytes": 32006,
+      "sha256": "35208aad0226f8199da32408baf2c5931c76cd6bb3aa7ebd0d156ca57b7adc5b",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-walk.walk.png",
+        "inputSha256": "9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-walk-3.png",
+      "package": "chapter-3",
+      "bytes": 31297,
+      "sha256": "06500b1092738ac88585a8e43e8bbf6dbfcffe0890267069d5e4e3d6ae2cc050",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-walk.walk.png",
+        "inputSha256": "9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/royalunique-walk-4.png",
+      "package": "chapter-3",
+      "bytes": 31295,
+      "sha256": "cefaf0c0c006a2143d83d0126a999aead3dc664643281d118a17d2efa1d193cb",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-walk.walk.png",
+        "inputSha256": "9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-attack-1.png",
+      "package": "chapter-2",
+      "bytes": 40024,
+      "sha256": "85b35320bbd4029db89c4f5ea0685ae9d3b908405849de9b435a597aafcdd5bf",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-attack.attack.png",
+        "inputSha256": "6708f577c933889cd379d16e1c318cb16d690ba0795e36cfc6ffb47529f51618",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-attack-2.png",
+      "package": "chapter-2",
+      "bytes": 39790,
+      "sha256": "1cc27c03254b0aa46db2d5e37a425765bb2e87f6681b39cba04104f44427c93f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-attack.attack.png",
+        "inputSha256": "6708f577c933889cd379d16e1c318cb16d690ba0795e36cfc6ffb47529f51618",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-attack-3.png",
+      "package": "chapter-2",
+      "bytes": 39753,
+      "sha256": "55789db1dd3cb0e474904933839513706c83da5be2f1f2c88137754647021b90",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-attack.attack.png",
+        "inputSha256": "6708f577c933889cd379d16e1c318cb16d690ba0795e36cfc6ffb47529f51618",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-attack-4.png",
+      "package": "chapter-2",
+      "bytes": 40657,
+      "sha256": "0377d3395a39f05eaa95e660824f9070eef3053805116b7e2d647e72e39374fc",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-attack.attack.png",
+        "inputSha256": "6708f577c933889cd379d16e1c318cb16d690ba0795e36cfc6ffb47529f51618",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-death-1.png",
+      "package": "chapter-2",
+      "bytes": 42519,
+      "sha256": "8828ac5be272d0d09c1fc54bf4d299094750896e3cd15fa17575f11d842fdba0",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-death.death.png",
+        "inputSha256": "08a3f1ca43d0398831e4cfad8e0ff202e624af70e9263e1d55e91c0b0d767e43",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-death-2.png",
+      "package": "chapter-2",
+      "bytes": 40981,
+      "sha256": "5c024447b8eb41cd2571bc48ae0c916006aacf1db49955ebb1e716d83dcebf77",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-death.death.png",
+        "inputSha256": "08a3f1ca43d0398831e4cfad8e0ff202e624af70e9263e1d55e91c0b0d767e43",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-death-3.png",
+      "package": "chapter-2",
+      "bytes": 39168,
+      "sha256": "ddf505269d520edd7556f9f37e59389c6a4a06bdfdfa92261e6b3c0894f1f208",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-death.death.png",
+        "inputSha256": "08a3f1ca43d0398831e4cfad8e0ff202e624af70e9263e1d55e91c0b0d767e43",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-death-4.png",
+      "package": "chapter-2",
+      "bytes": 28842,
+      "sha256": "c8356fc033615e34fd8967c5d9f791b862e110ca94d47e710a5c50555b50f94d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-death.death.png",
+        "inputSha256": "08a3f1ca43d0398831e4cfad8e0ff202e624af70e9263e1d55e91c0b0d767e43",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-hit-1.png",
+      "package": "chapter-2",
+      "bytes": 46918,
+      "sha256": "b821e2d48ae4dc210087f7306f4187cdcb9d180f3cbe4c07faa5c85eefdfc9f9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-hit.hit.png",
+        "inputSha256": "b859932bff88c9b61fb2170b7a17ee6eba91276a955ad49c8dfb6b2418d20ccd",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-hit-2.png",
+      "package": "chapter-2",
+      "bytes": 47331,
+      "sha256": "ebc3205082cdb69ec4c22f2c80abf5c50165851c05269d7496308d5f2103979a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-hit.hit.png",
+        "inputSha256": "b859932bff88c9b61fb2170b7a17ee6eba91276a955ad49c8dfb6b2418d20ccd",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-hit-3.png",
+      "package": "chapter-2",
+      "bytes": 44912,
+      "sha256": "800c527a1e1e29f65dc6927361d4cc96d57211b7024e523610fb6299692ffded",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-hit.hit.png",
+        "inputSha256": "b859932bff88c9b61fb2170b7a17ee6eba91276a955ad49c8dfb6b2418d20ccd",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-hit-4.png",
+      "package": "chapter-2",
+      "bytes": 43168,
+      "sha256": "1e68d4e67a83789783c75d4929550d2ddf30449695acc55b8132d53d62229c8f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/authoring/generated/siege-warlord-hit.hit.png",
+        "inputSha256": "b859932bff88c9b61fb2170b7a17ee6eba91276a955ad49c8dfb6b2418d20ccd",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-idle.png",
+      "package": "chapter-2",
+      "bytes": 50744,
+      "sha256": "65320d24ae1e991ebb3fadb6b7d1b84d7f05436c1ab308982bf4b477cfb4ff7c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/authoring/generated/siege-warlord-walk.walk.png",
+        "inputSha256": "2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-walk-1.png",
+      "package": "chapter-2",
+      "bytes": 50744,
+      "sha256": "65320d24ae1e991ebb3fadb6b7d1b84d7f05436c1ab308982bf4b477cfb4ff7c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/authoring/generated/siege-warlord-walk.walk.png",
+        "inputSha256": "2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-walk-2.png",
+      "package": "chapter-2",
+      "bytes": 48911,
+      "sha256": "e145187e5df809980977489d98e623cb033b187e2635b6048e66f1f73e9ad935",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/authoring/generated/siege-warlord-walk.walk.png",
+        "inputSha256": "2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-walk-3.png",
+      "package": "chapter-2",
+      "bytes": 50342,
+      "sha256": "666890f20501f750d2d4d259835963ee07a7313068170c86d2e69b67c6b838a0",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/authoring/generated/siege-warlord-walk.walk.png",
+        "inputSha256": "2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/siegeunique-walk-4.png",
+      "package": "chapter-2",
+      "bytes": 49930,
+      "sha256": "121343c32bd0c51b28f5e8dce65cd81ad489bbb9c5602464971e9b98d482fec3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/authoring/generated/siege-warlord-walk.walk.png",
+        "inputSha256": "2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/animation/soldier-attack-1.png",
+      "package": "battle-assets",
+      "bytes": 34046,
+      "sha256": "4399e52ebcfa2e14cae806d1acae7de52a85486cf79c961c6b04b7a794efd861",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-attack-2.png",
+      "package": "battle-assets",
+      "bytes": 38185,
+      "sha256": "8a9af286a3cb1c35fcfbf1b700a771f7a7228a28e5c3deebdd4f1e1c246d4190",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-attack-3.png",
+      "package": "battle-assets",
+      "bytes": 32815,
+      "sha256": "cd421935d10f224b0206ca32db5580a48015eca598754f45d2b43a41106c693d",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-attack-4.png",
+      "package": "battle-assets",
+      "bytes": 32800,
+      "sha256": "09969dec5bf21be39a93c40b79b057b1c618fd01eba4f004867126fa9ab23a01",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-death-1.png",
+      "package": "battle-assets",
+      "bytes": 31274,
+      "sha256": "629f9cb730496d029dfd678bf54d27cda14672a8af73838c7f025c238bc110d5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-death-2.png",
+      "package": "battle-assets",
+      "bytes": 31928,
+      "sha256": "e7ca486359efb0624ecc195d39f084a2a8856dca6d19e191a584d53fa27196b5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-death-3.png",
+      "package": "battle-assets",
+      "bytes": 30930,
+      "sha256": "ad54775fd8e773054f2e0c26ca5a96ca9d514e680058f5faf866327e1043d8ea",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-death-4.png",
+      "package": "battle-assets",
+      "bytes": 22832,
+      "sha256": "c913a5624178f3826697abbe80cc2461a1e596a075e406413acab30a74dac899",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-hit-1.png",
+      "package": "battle-assets",
+      "bytes": 41869,
+      "sha256": "e410c1db1fa7f3cb7149b93333f977d738a671e21b09167decacc36b7619d4f1",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-hit-2.png",
+      "package": "battle-assets",
+      "bytes": 40877,
+      "sha256": "f4708111690eee360d7223aafe745130b4cd589643acb2e31155d566260f1b9f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-hit-3.png",
+      "package": "battle-assets",
+      "bytes": 41121,
+      "sha256": "122eeac23f978a0410c85560289b34e6ce462998a6c78681b5afcf6585b16cd8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-hit-4.png",
+      "package": "battle-assets",
+      "bytes": 41148,
+      "sha256": "59668e515be423e008d657648036ef510d0cb2673b698ba40d04723e1cfb13e6",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-idle.png",
+      "package": "battle-assets",
+      "bytes": 35408,
+      "sha256": "c68353e5ca6c800c0c281b64ae7eb4f70acf1ee8448652890c29ad83ec22237a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-walk-1.png",
+      "package": "battle-assets",
+      "bytes": 34885,
+      "sha256": "7be2a827ebdfa67314e05d679d89aace406b04824e2957d9b564e6cefb6ee606",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-walk-2.png",
+      "package": "battle-assets",
+      "bytes": 32865,
+      "sha256": "b5f0b6a1487f1cbdd7c9c36519b7bbe6ab7e7d974f44119cd7449a85804a08cc",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-walk-3.png",
+      "package": "battle-assets",
+      "bytes": 34287,
+      "sha256": "f7ec27b4b02bb9aeae6ba85ddb8cf8fabae1f14efc34d8a07171cf8a47486dbe",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/animation/soldier-walk-4.png",
+      "package": "battle-assets",
+      "bytes": 34810,
+      "sha256": "cc7f5c0b8f78abdb0872b46dabf888626d6a669a17e9406bb931d4b220473813",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/archer-tower.png",
+      "package": "battle-assets",
+      "bytes": 147064,
+      "sha256": "8065edf26edabd157242755dbdd70dab5e33d7a2104bb052f831a9476e557380",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ballista-tower.png",
+      "package": "battle-assets",
+      "bytes": 17814,
+      "sha256": "4fb461fba7a3d0788d958dd55f561a97d5fbbf6c87e3a835c3e116c784492de8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/barracks.png",
+      "package": "battle-assets",
+      "bytes": 212358,
+      "sha256": "d04229a96f280d64d3302bb67abe47c5e9a904bc2fea7517c969625bd0e80e09",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/bridge-crossing.png",
+      "package": "chapter-1",
+      "bytes": 199138,
+      "sha256": "7889da549ff9811376e96ce280f3a035304807c443e63af08864ce667143e855",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/bush-cluster.png",
+      "package": "battle-assets",
+      "bytes": 173996,
+      "sha256": "4dfa6be4dd46c42e23d14720322006f871c6a8ba7aaa65a838bff560be43e4cd",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/cannon-tower.png",
+      "package": "battle-assets",
+      "bytes": 218247,
+      "sha256": "d36f7d0d4a89bf6460507b0d6db982772deb729a85b2482b53a05320cf1c16f5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/canyon-rock-v1.png",
+      "package": "chapter-3",
+      "bytes": 161047,
+      "sha256": "f7f9bfe85b56f8ef76bd16c5743f0ef446a85df270edf59b0846cd0937b7bf97",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-release-scene-props.py",
+        "input": "art/generated/kingdom-release-scene-props-v1/pack/v1/authoring/generated/canyon-rock-v1.png",
+        "inputSha256": "147bf505822232d7758a6ab576a66a2bf56c5551bfe11e67e87e9bb1f994a2ab",
+        "scriptSha256": "c53d89dabcda1f9d73b680d3b6d6889ccc369c3d84ca1536bc04946de2773628",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/castle-damage-0.png",
+      "package": "battle-assets",
+      "bytes": 138280,
+      "sha256": "8aca2b2b2e44172fffbf383c6f6205f7b7c554a0550b5e93843a0b7785490351",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/castle-damage-1.png",
+      "package": "battle-assets",
+      "bytes": 138276,
+      "sha256": "4ff5765224a2adc95d1d057986dbda3b558a69e2e0d325462d0ce37e9c513f84",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/castle-damage-2.png",
+      "package": "battle-assets",
+      "bytes": 128272,
+      "sha256": "381079781aa5ea829446f606f992531d9e7cd0790571091a28ab583e41a9c924",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/castle-damage-3.png",
+      "package": "battle-assets",
+      "bytes": 97231,
+      "sha256": "e8437707a9e11e81eb9334f3671f3df98c0b1f59a5abcb02ed4fa2f37949c553",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/cottage.png",
+      "package": "battle-assets",
+      "bytes": 206202,
+      "sha256": "3a7350d03953a161af555abfe01292b05c80eb12e32312a53b69c5adb5fe2968",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/flame-tower.png",
+      "package": "battle-assets",
+      "bytes": 17622,
+      "sha256": "a0928751dbf04de6071d6c125e40c7caaaae725e1ea90f2a583172ee54f24e26",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ford-bridge.png",
+      "package": "chapter-1",
+      "bytes": 9145,
+      "sha256": "f18c18d42f0aa904e5a1819fafb33f2220fb89878f1ad4c9025452b0b923bdaa",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ford-signal.png",
+      "package": "chapter-1",
+      "bytes": 39915,
+      "sha256": "dc136ec2ed0b4b06cbe414127bcbc30cdb74229e863b1467cd27746d8b2eb7c9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/fortress-ruin-v1.png",
+      "package": "chapter-2",
+      "bytes": 172218,
+      "sha256": "adc4f9ac69a6b78ce0bbccf12c96cb8d53b1d0be28fce41452dc1588a3aa8df8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-fortress-ruin.py",
+        "input": "art/generated/kingdom-fortress-ruin-candidate-v1/pack/v1/authoring/generated/fortress-ruin.png",
+        "inputSha256": "953c09dda5b98a3e32cf323561e97d9ef075f205ea47c9e2d013b0869ddc31a6",
+        "scriptSha256": "561e65ed19ad58ff260e0628a062ff4a5fc648854f064026a40b2176a34c1733",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/ground-canyon.png",
+      "package": "chapter-3",
+      "bytes": 76800,
+      "sha256": "86a9838d5620af524544118483ef8755655e16c3d9fc21c2b6dd4a1768f157a3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-release-ground.py",
+        "input": "assets/ground-valley.png",
+        "inputSha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783",
+        "scriptSha256": "82b8ee38287c76b58dd1028be6a6ab30613d84ad8087bb058e47b4564517b016",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/ground-fortress.png",
+      "package": "chapter-2",
+      "bytes": 74626,
+      "sha256": "83c9d131719a4f29dd4db2205f88b2baf842db06fdec79b1c0dff54c556460da",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-release-ground.py",
+        "input": "assets/ground-valley.png",
+        "inputSha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783",
+        "scriptSha256": "82b8ee38287c76b58dd1028be6a6ab30613d84ad8087bb058e47b4564517b016",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/ground-highlands.png",
+      "package": "chapter-1",
+      "bytes": 105079,
+      "sha256": "68fac4579f56b0debcb60e2721c76a8f7fdccadb65c082d4edf7be6371dfef96",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ground-valley.png",
+      "package": "battle-assets",
+      "bytes": 102642,
+      "sha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ground-wall.png",
+      "package": "chapter-3",
+      "bytes": 76967,
+      "sha256": "1d31658c3565646ed82ac9b5e69b57b186dc5d192d25e177b2a3b67c1b59f536",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-release-ground.py",
+        "input": "assets/ground-valley.png",
+        "inputSha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783",
+        "scriptSha256": "82b8ee38287c76b58dd1028be6a6ab30613d84ad8087bb058e47b4564517b016",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/haystacks.png",
+      "package": "battle-assets",
+      "bytes": 175070,
+      "sha256": "30593eda00b86bfb54ad97be181f709db42a9fed173ee43b65b1c67dcefd67a9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/highland-hit-poses.png",
+      "package": "chapter-1",
+      "bytes": 4624,
+      "sha256": "9b7df217c045854a956724b078f7d6127d5b6f1017412d27b46a2faf6ec5034a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/highland-pass.png",
+      "package": "chapter-1",
+      "bytes": 333784,
+      "sha256": "2cacb37ff977ffbbc3100a254829d173e2e6c695368cc8604e76cf6734943fa0",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/highland-unit-poses.png",
+      "package": "chapter-1",
+      "bytes": 932609,
+      "sha256": "6b9a6666bbb0e0e192e35b95416c4b6a1c9ea2ce70e1ec267cfcb868c4784c41",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/highland-upgrade-parts.png",
+      "package": "chapter-1",
+      "bytes": 2309,
+      "sha256": "5724ab3291e177e5c48750606fbb8bc86f9fb15ea675a7a55728ab94166de99c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/mage-tower.png",
+      "package": "battle-assets",
+      "bytes": 128172,
+      "sha256": "6d3fb01766fcfa99fc7aac44cdcfa74e63bd7e345fa1031d57e8480775996a53",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/portrait-brute.png",
+      "package": "battle-assets",
+      "bytes": 8243,
+      "sha256": "40492d4ba505ebd2b48d87ddbd87c6c33a035037110f796356185c8fec688df7",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/portrait-goblin.png",
+      "package": "battle-assets",
+      "bytes": 7562,
+      "sha256": "b6b83593dc9d017a2210a9112e9ffabc5916abf2e4420ec42e486b011c140616",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/portrait-raider.png",
+      "package": "battle-assets",
+      "bytes": 7521,
+      "sha256": "8010da0f129cb3560e22a82c404f22865d60357d0a21b9e9619b059692936d05",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/portrait-royalunique.png",
+      "package": "chapter-3",
+      "bytes": 5284,
+      "sha256": "e6349f9b27224f282ae6f90643b6b0051c67206515f51b94a1200f8ec218b337",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-royal-runtime.py",
+        "input": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/authoring/generated/royal-commander-walk.walk.png",
+        "inputSha256": "9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd",
+        "scriptSha256": "84c816a830ce1d3286556b22479fe77033ef3c7dfbfeb9cba533308ab37435b2",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/portrait-siegeunique.png",
+      "package": "chapter-2",
+      "bytes": 7832,
+      "sha256": "df4138a4025fdf55c2e87f62b1fe697bce0656f74f09221ddb2761c2aa8532f8",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-siege-runtime.py",
+        "input": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/authoring/generated/siege-warlord-walk.walk.png",
+        "inputSha256": "2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee",
+        "scriptSha256": "e22402608e7ee4bb5ef05812731816b2b417dcb39e0f7755a12291fdd7e2884a",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/road-texture.png",
+      "package": "battle-assets",
+      "bytes": 84634,
+      "sha256": "4f2c395e83eb6b8e28705b20e318f4b17c9aea1b88a6a5f351e424f6b667ef5c",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/rock-cluster.png",
+      "package": "battle-assets",
+      "bytes": 154571,
+      "sha256": "8e6dd646500c4d629352b25c069780e8496e88fb1fbf1c454d9b53dacd3c40bf",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/royal-keep.png",
+      "package": "chapter-1",
+      "bytes": 79725,
+      "sha256": "b01ae96d5c1683f7e71b437afe087bf39d9dad87d3f2ef99b6e9a574a0ff760b",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/royal-wall-v1.png",
+      "package": "chapter-3",
+      "bytes": 130632,
+      "sha256": "1d8287f547e29c269a7b098399090d5acf6a0eac9028d7c7ba87f9ac9d9d599f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实",
+      "derivation": {
+        "script": "tools/prepare-release-scene-props.py",
+        "input": "art/generated/kingdom-release-scene-props-v1/pack/v1/authoring/generated/royal-wall-v1.png",
+        "inputSha256": "79fa3c3348ab5c867739276a0d8ee03003e1e02922e6969bd64a88216b92a13c",
+        "scriptSha256": "c53d89dabcda1f9d73b680d3b6d6889ccc369c3d84ca1536bc04946de2773628",
+        "status": "制作线索，需核对输出与原始来源"
+      }
+    },
+    {
+      "asset": "assets/stone-gate.png",
+      "package": "chapter-1",
+      "bytes": 162232,
+      "sha256": "6e4dc9c86a493f0f3b55245eb12d61776f2db35b2a2c1d1c7a1a1ea2bda001f2",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/tree.png",
+      "package": "battle-assets",
+      "bytes": 195958,
+      "sha256": "42f80e9411e2b03d80e21ac7e41482d4cdecab70e9b303ccf5c2bf7b57a686d5",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/twin-fords.png",
+      "package": "chapter-1",
+      "bytes": 68631,
+      "sha256": "8939e8f115f2b9238672a9e4ec7d69ac2b41fe24d27da7fc6deb73ecdff0af5f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ui-frame.png",
+      "package": "battle-assets",
+      "bytes": 292066,
+      "sha256": "5d5ac2923686e779a5d4c6f7dfafadd3ade3e2d9138d74227d62380cb644faac",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ui-parchment.png",
+      "package": "battle-assets",
+      "bytes": 248435,
+      "sha256": "075eaa326a1e394926437d018b1b8625a6bee4195cbae6b820b97032c94d3fb9",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/ui-plaque.png",
+      "package": "battle-assets",
+      "bytes": 118565,
+      "sha256": "46e1b66878b5ae36219b2e4a35a294964c924abe4c3096e5e1e1f41b49fa691a",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/upgrade-standards.png",
+      "package": "battle-assets",
+      "bytes": 1916,
+      "sha256": "874b02f7bca36f52f247a4afc6b3ad05d5c292f0f05a656676b9b2b920bf1c1f",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    },
+    {
+      "asset": "assets/water-pond.png",
+      "package": "battle-assets",
+      "bytes": 223074,
+      "sha256": "b34a602e8b77c46ca6bd8ead2b121760d59e4a915bd7617b74078f3bea4b5aa3",
+      "provenance": "待逐项核实",
+      "license": "待逐项核实"
+    }
+  ]
+}

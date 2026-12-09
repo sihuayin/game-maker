@@ -1,0 +1,432 @@
+{
+  "format": "kingdom-siege-browser-observation/1",
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/kingdom-siege-prototype.html",
+  "sourceSha256": "354630cd7d40378977f9f4966f79b6440fc688d4df47c3e34a92d252af984db4",
+  "modelSha256": "9e4ce410620d4dce9faf7898a1bea12e8c3fceda22974582bf7a028e5b3ced1f",
+  "method": "In-app browser UI clicks and actual screenshots, DOM-backed layout reads and real JSON download. No hidden game-state access or state injection.",
+  "approvedDirection": "User confirmed keeping the distinctive mechanics and using the kingdom visual style.",
+  "visuallyObserved": [
+    "Stone-footed wooden ballista with bow arms, strings and bolt rails.",
+    "Three-bow and five-bow growth with rune fittings.",
+    "Enemy wooden chassis, four spoked wheels, reinforced wooden frontal shield, heraldic flag, horn platforms and throwing arm.",
+    "Existing castle, ground and infantry artwork reused.",
+    "Kingdom crest banners, wood/stone/iron palette and physical bolt silhouettes.",
+    "The horn target becomes a wreck and reinforcement sources stop independently."
+  ],
+  "campaign": {
+    "version": "kingdom-siege-presentation/1",
+    "phase": "won",
+    "barrel": "fan",
+    "core": "split",
+    "investment": "helper",
+    "lives": 9,
+    "clock": 47.4,
+    "stats": {
+      "kills": 74,
+      "leaks": 0,
+      "damage": 8044,
+      "shots": 66,
+      "projectiles": 504,
+      "hits": 542,
+      "returnHits": 0,
+      "fragmentHits": 264,
+      "pierceExtraHits": 0,
+      "maxShotKills": 5,
+      "helperKills": 14,
+      "helperDamage": 1142,
+      "castleHits": 5,
+      "partsBroken": 11,
+      "podsBroken": 9,
+      "machinesKilled": 4,
+      "summoned": 18,
+      "shieldDamage": 710,
+      "hullDamage": 2410,
+      "podDamage": 1144,
+      "multiPartShots": 22,
+      "backHullHits": 25,
+      "fragmentPartHits": 119
+    },
+    "results": [
+      {
+        "wave": 1,
+        "name": "守城弩炮",
+        "barrel": null,
+        "core": null,
+        "evolved": false,
+        "investment": null,
+        "priority": "pods",
+        "lives": 14,
+        "seconds": 5.92,
+        "stats": {
+          "kills": 1,
+          "leaks": 0,
+          "damage": 190,
+          "shots": 10,
+          "projectiles": 10,
+          "hits": 10,
+          "returnHits": 0,
+          "fragmentHits": 0,
+          "pierceExtraHits": 0,
+          "maxShotKills": 1,
+          "helperKills": 0,
+          "helperDamage": 0,
+          "castleHits": 0,
+          "partsBroken": 1,
+          "podsBroken": 1,
+          "machinesKilled": 1,
+          "summoned": 1,
+          "shieldDamage": 0,
+          "hullDamage": 120,
+          "podDamage": 40,
+          "multiPartShots": 0,
+          "backHullHits": 0,
+          "fragmentPartHits": 0
+        },
+        "machine": {
+          "name": "号角辎重车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m1-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m1-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 1,
+              "spawnIn": 1.66,
+              "destroyedAt": 2.94
+            }
+          ]
+        }
+      },
+      {
+        "wave": 2,
+        "name": "三联守城弩",
+        "barrel": "fan",
+        "core": null,
+        "evolved": false,
+        "investment": null,
+        "priority": "pods",
+        "lives": 13,
+        "seconds": 15.26,
+        "stats": {
+          "kills": 10,
+          "leaks": 0,
+          "damage": 994,
+          "shots": 21,
+          "projectiles": 63,
+          "hits": 59,
+          "returnHits": 0,
+          "fragmentHits": 0,
+          "pierceExtraHits": 0,
+          "maxShotKills": 2,
+          "helperKills": 0,
+          "helperDamage": 0,
+          "castleHits": 1,
+          "partsBroken": 3,
+          "podsBroken": 2,
+          "machinesKilled": 1,
+          "summoned": 0,
+          "shieldDamage": 210,
+          "hullDamage": 340,
+          "podDamage": 144,
+          "multiPartShots": 2,
+          "backHullHits": 0,
+          "fragmentPartHits": 0
+        },
+        "machine": {
+          "name": "木盾攻城车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m3-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m3-shield",
+              "kind": "shield",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 10.84
+            },
+            {
+              "id": "m3-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.1,
+              "destroyedAt": 7.22
+            },
+            {
+              "id": "m3-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.14,
+              "destroyedAt": 7.98
+            }
+          ]
+        }
+      },
+      {
+        "wave": 3,
+        "name": "三联裂箭弩",
+        "barrel": "fan",
+        "core": "split",
+        "evolved": false,
+        "investment": "helper",
+        "priority": "pods",
+        "lives": 12,
+        "seconds": 8.28,
+        "stats": {
+          "kills": 22,
+          "leaks": 0,
+          "damage": 1650,
+          "shots": 11,
+          "projectiles": 93,
+          "hits": 115,
+          "returnHits": 0,
+          "fragmentHits": 57,
+          "pierceExtraHits": 0,
+          "maxShotKills": 4,
+          "helperKills": 10,
+          "helperDamage": 423,
+          "castleHits": 1,
+          "partsBroken": 3,
+          "podsBroken": 3,
+          "machinesKilled": 1,
+          "summoned": 3,
+          "shieldDamage": 0,
+          "hullDamage": 550,
+          "podDamage": 330,
+          "multiPartShots": 7,
+          "backHullHits": 7,
+          "fragmentPartHits": 26
+        },
+        "machine": {
+          "name": "三号角军车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m14-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m14-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 1,
+              "spawnIn": 1.54,
+              "destroyedAt": 24.04
+            },
+            {
+              "id": "m14-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 2,
+              "spawnIn": 0.64,
+              "destroyedAt": 28.74
+            },
+            {
+              "id": "m14-pod2",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.14,
+              "destroyedAt": 24.04
+            }
+          ]
+        }
+      },
+      {
+        "wave": 4,
+        "name": "五联裂箭弩阵",
+        "barrel": "fan",
+        "core": "split",
+        "evolved": true,
+        "investment": "helper",
+        "priority": "pods",
+        "lives": 9,
+        "seconds": 17.94,
+        "stats": {
+          "kills": 41,
+          "leaks": 0,
+          "damage": 5210,
+          "shots": 24,
+          "projectiles": 338,
+          "hits": 358,
+          "returnHits": 0,
+          "fragmentHits": 207,
+          "pierceExtraHits": 0,
+          "maxShotKills": 5,
+          "helperKills": 4,
+          "helperDamage": 719,
+          "castleHits": 3,
+          "partsBroken": 4,
+          "podsBroken": 3,
+          "machinesKilled": 1,
+          "summoned": 14,
+          "shieldDamage": 500,
+          "hullDamage": 1400,
+          "podDamage": 630,
+          "multiPartShots": 13,
+          "backHullHits": 18,
+          "fragmentPartHits": 93
+        },
+        "machine": {
+          "name": "铁脊攻城塔",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m37-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m37-shield",
+              "kind": "shield",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 34.42
+            },
+            {
+              "id": "m37-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 2,
+              "spawnIn": 0.22,
+              "destroyedAt": 33.84
+            },
+            {
+              "id": "m37-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 8,
+              "spawnIn": 1.36,
+              "destroyedAt": 43.1
+            },
+            {
+              "id": "m37-pod2",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 4,
+              "spawnIn": 1.12,
+              "destroyedAt": 37.74
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "responsive": [
+    {
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "gameRect": {
+        "x": 9,
+        "y": 5,
+        "width": 649,
+        "height": 357
+      },
+      "targetButtonHeight": 44,
+      "pauseAndResume": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "gameRect": {
+        "x": 9,
+        "y": 5,
+        "width": 550,
+        "height": 302
+      },
+      "targetButtonWidth": 80,
+      "targetButtonHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "gameRect": {
+        "x": 9,
+        "y": 66.390625,
+        "width": 372,
+        "height": 521
+      },
+      "targetButtonWidth": 174,
+      "targetButtonHeight": 44
+    }
+  ],
+  "checks": {
+    "initialSingleStart": true,
+    "barrelPreviewAndSelection": true,
+    "runePreviewAndSelection": true,
+    "automaticSupportCrossbow": true,
+    "evolutionAndFinalWave": true,
+    "resultDownloadParsed": true,
+    "consoleErrors": [],
+    "viewportReset": true,
+    "deliveryAtEntry": true,
+    "previousPrototypeUnchanged": true
+  },
+  "scope": "The four-wave browser session began before the final terminology cleanup, final enemy name change and support-crossbow projectile drawing update. Rules and outcomes are identical. Final source was reloaded and first-wave drawing, target controls, small-screen layouts and console were checked afterwards.",
+  "comparison": {
+    "previousSource": "prototypes/kingdom-defense/machine-duel-first-play-prototype.html",
+    "previousSourceSha256": "2fcc5d17a8b1d28f4330c0e0f90bcbbd5f29444da423987d4266f21f4cbb4cfd",
+    "rangeRuns": 24,
+    "rangeUnchanged": true,
+    "firstPlayRuns": 8,
+    "firstPlayUnchanged": true
+  },
+  "export": {
+    "path": "prototypes/kingdom-defense/evidence/kingdom-siege-browser-export-2026-12-09.json",
+    "sha256": "9a2d5d9b1ca79427a52a6644146a6cb9e6da9427918aed62c5c4693a8507080d",
+    "sessionCount": 1
+  },
+  "limits": [
+    "New weapon and siege drawings are Canvas concept art, not final production assets.",
+    "Visual continuity is a design judgment; no blind human style-recognition or usability study.",
+    "Formal multi-tower campaign integration and WeChat device validation are outside this presentation change."
+  ]
+}

@@ -27,7 +27,7 @@ const world=vm.createContext({document,window,localStorage,console,fetch:()=>new
  cancelAnimationFrame(id){frameQueue.delete(id);}
 });
 for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
-for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','audio-cues.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
 world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
 world.fixture=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
 vm.runInContext("content=fixture;reset('ford-trial','south');screen.width=568;screen.height=320;screen.insets={};resize(true)",world);

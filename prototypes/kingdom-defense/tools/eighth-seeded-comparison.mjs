@@ -17,7 +17,7 @@ for(let i=0;i<oldSpawns.length;i++)if(JSON.stringify(oldSpawns[i])!==JSON.string
 assert.equal(differences.length,4);assert.ok(differences.every(d=>d.old.enemy==='raider'&&d.candidate.enemy==='goblin'&&d.old.at===d.candidate.at));
 base.levels[7].waves[1].spawns=structuredClone(oldSpawns);
 const scripts=['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'];
-const ui=['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'];
+const ui=['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','audio-cues.js','game.js'];
 const sourceFiles=[...scripts.map(f=>'prototypes/homestead/'+f),...ui.map(f=>'prototypes/kingdom-defense/'+f)];
 const hashes=Object.fromEntries(await Promise.all(sourceFiles.map(async f=>[f,createHash('sha256').update(await readFile(new URL(f,root))).digest('hex')])));
 async function run(mode,seed){

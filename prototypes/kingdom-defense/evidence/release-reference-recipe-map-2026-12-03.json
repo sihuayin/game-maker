@@ -1,0 +1,272 @@
+{
+  "status": "仅列配方声明的直接参考图，不证明输入实际上发送、最终产物的完整依赖或发布授权",
+  "references": {
+    "battle-reference-v2.png": [
+      {
+        "recipe": "art/boss-concepts-v1-recipe.json",
+        "pack_id": "kingdom-boss-concepts-v1",
+        "assets": [
+          "siege-warlord-concept",
+          "royal-commander-concept"
+        ],
+        "sha256": "ae4e3fcbf2d45fac1b07a65ae457918b85cba0722d2fe7038781256dabecd8d5"
+      },
+      {
+        "recipe": "art/bridge-crossing-v2-recipe.json",
+        "pack_id": "kingdom-bridge-v2",
+        "assets": [
+          "bridge-crossing"
+        ],
+        "sha256": "320ad3e29b12e67fb3a3d62148a425be7199869c932ebca97e571f50f87bf6a3"
+      },
+      {
+        "recipe": "art/build-pad-v1-recipe.json",
+        "pack_id": "kingdom-build-pad-v1",
+        "assets": [
+          "build-pad"
+        ],
+        "sha256": "fcd2fdd966f482784585903d8c0b3d9151a8f7ea941f9f5f0497f6729ca5358c"
+      },
+      {
+        "recipe": "art/castle-damage-v1-recipe.json",
+        "pack_id": "kingdom-castle-damage-v1",
+        "assets": [
+          "castle-damage"
+        ],
+        "sha256": "62eab6e34231a68e147a8d03bacf9ff5bd93129e89a5b56cf2feec19b0be773c"
+      },
+      {
+        "recipe": "art/castle-damage-v2-recipe.json",
+        "pack_id": "kingdom-castle-damage-v2",
+        "assets": [
+          "castle-damage"
+        ],
+        "sha256": "ddfa0480af12e9627afce04653c7d2a01b31eb62db73d5bdeb8149a53256e9b9"
+      },
+      {
+        "recipe": "art/fortress-ruin-candidate-recipe.json",
+        "pack_id": "kingdom-fortress-ruin-candidate-v1",
+        "assets": [
+          "fortress-ruin"
+        ],
+        "sha256": "2651adf9af7c0567811cac0b275d0c977e4bbd1e0f6987f74bb5b3d163a78019"
+      },
+      {
+        "recipe": "art/impact-v1-recipe.json",
+        "pack_id": "kingdom-impact-v1",
+        "assets": [
+          "arrow-impact",
+          "cannon-impact",
+          "magic-impact"
+        ],
+        "sha256": "039c4407a0e72fe1c37641c20883e31397b850c3d5b70654e694785c000f1770"
+      },
+      {
+        "recipe": "art/release-scene-props-v1-recipe.json",
+        "pack_id": "kingdom-release-scene-props-v1",
+        "assets": [
+          "canyon-rock-v1",
+          "royal-wall-v1"
+        ],
+        "sha256": "9951796c6c1d41255bf2986bc8216780dce77c03002d438a4e9a2b448edb5e6f"
+      },
+      {
+        "recipe": "art/royal-actions-candidate-v1-recipe.json",
+        "pack_id": "kingdom-royal-actions-candidate-v1",
+        "assets": [
+          "royal-commander-walk",
+          "royal-commander-attack",
+          "royal-commander-hit",
+          "royal-commander-death"
+        ],
+        "sha256": "50ab9cdc4c64a0478fcc7ec297c2b24188957c81fea9ed5e2d2f0bc73459c540"
+      },
+      {
+        "recipe": "art/royal-attack-v2-recipe.json",
+        "pack_id": "kingdom-royal-attack-v2",
+        "assets": [
+          "royal-commander-attack"
+        ],
+        "sha256": "f3a9ff015eef344ca8ce353fe5201ded3a74674750109ebfb35bbf05cb3880a1"
+      },
+      {
+        "recipe": "art/royal-attack-v3-recipe.json",
+        "pack_id": "kingdom-royal-attack-v3",
+        "assets": [
+          "royal-commander-attack"
+        ],
+        "sha256": "e9913aea9f00b2a20d124723b0fbe44e08ce3867156b5429b88d2d1c2bb6dda3"
+      },
+      {
+        "recipe": "art/royal-concept-v1-recipe.json",
+        "pack_id": "kingdom-royal-concept-v1",
+        "assets": [
+          "royal-commander-concept"
+        ],
+        "sha256": "ee35c5d4cf503b90c7bc0d4df1b2252085befb7b58e3e936669e282fb433940c"
+      },
+      {
+        "recipe": "art/scene-details-v2-recipe.json",
+        "pack_id": "kingdom-scene-details-v2",
+        "assets": [
+          "cottage",
+          "bush-cluster",
+          "rock-cluster",
+          "water-pond",
+          "haystacks"
+        ],
+        "sha256": "acdf6f10d1583c455674a5da2915487c13bff7563d12f80649ec6e7df6708bbf"
+      },
+      {
+        "recipe": "art/siege-actions-candidate-v1-recipe.json",
+        "pack_id": "kingdom-siege-actions-candidate-v1",
+        "assets": [
+          "siege-warlord-attack",
+          "siege-warlord-hit",
+          "siege-warlord-death"
+        ],
+        "sha256": "65fd101d4abe1d94e3ba0b6a2ec8a5a8fd6e69d6ac901229385e6ce615b73d88"
+      },
+      {
+        "recipe": "art/siege-concept-v2-recipe.json",
+        "pack_id": "kingdom-siege-concept-v2",
+        "assets": [
+          "siege-warlord-concept"
+        ],
+        "sha256": "b62d75fb77aaf0d00d80efc6539d59c0d65f677862c1a2549d93f94af3be13b8"
+      },
+      {
+        "recipe": "art/siege-concept-v3-recipe.json",
+        "pack_id": "kingdom-siege-concept-v3",
+        "assets": [
+          "siege-warlord-concept"
+        ],
+        "sha256": "de20804648265f5066a99f6793ef2e029bac964714ee7ede77cded50bc259d5f"
+      },
+      {
+        "recipe": "art/siege-death-ground-v1-recipe.json",
+        "pack_id": "kingdom-siege-death-ground-v1",
+        "assets": [
+          "siege-warlord-death"
+        ],
+        "sha256": "252f49fbb2366dd854eccca18f19207233529abfe316b51407154c60bb592d04"
+      },
+      {
+        "recipe": "art/siege-walk-candidate-v1-recipe.json",
+        "pack_id": "kingdom-siege-walk-candidate-v1",
+        "assets": [
+          "siege-warlord-walk"
+        ],
+        "sha256": "5e3e01aea42b57f80771fdd6e02fb6bae6db2a326965d4f7f4753cb0b87f4ec4"
+      },
+      {
+        "recipe": "art/ui-kit-v2-recipe.json",
+        "pack_id": "kingdom-ui-kit-v2",
+        "assets": [
+          "ui-frame",
+          "ui-plaque",
+          "ui-parchment"
+        ],
+        "sha256": "42022ceb4afa344130de6b73ee6f18476460bf463a6604a64001f796c72a9b4a"
+      }
+    ],
+    "style-reference.png": [
+      {
+        "recipe": "art/kingdom-combat-motion-recipe.json",
+        "pack_id": "kingdom-combat-motion",
+        "assets": [
+          "soldier-walk",
+          "soldier-attack",
+          "soldier-hit",
+          "soldier-death",
+          "goblin-attack",
+          "goblin-hit",
+          "goblin-death",
+          "raider-attack",
+          "raider-hit",
+          "raider-death",
+          "brute-attack",
+          "brute-hit",
+          "brute-death"
+        ],
+        "sha256": "61d688466c5bef13e9edbb293fb169cb80a91d57012c3d2d295704d5b5d4b891"
+      },
+      {
+        "recipe": "art/kingdom-combat-motion-remaining-recipe.json",
+        "pack_id": "kingdom-combat-motion-remaining",
+        "assets": [
+          "raider-attack",
+          "raider-death",
+          "brute-attack",
+          "brute-hit",
+          "brute-death"
+        ],
+        "sha256": "161ef13e310c24e2fb1d7e788c4e96476fda71e2b3975c787c9df226d3f17716"
+      },
+      {
+        "recipe": "art/kingdom-new-units-recipe.json",
+        "pack_id": "kingdom-new-units",
+        "assets": [
+          "barracks",
+          "soldier"
+        ],
+        "sha256": "92dda5ba7b22c321d89e97a828e3943b7294af9f06bab29d1b171e2391ae890d"
+      },
+      {
+        "recipe": "art/kingdom-tower-directions-recipe.json",
+        "pack_id": "kingdom-tower-directions",
+        "assets": [
+          "archer-tower-aim",
+          "cannon-tower-aim",
+          "mage-tower-aim"
+        ],
+        "sha256": "13253cb481b350d85302d909a9871c136302db155fd10cf84444c2b0d9c7f77e"
+      },
+      {
+        "recipe": "art/main-recipe.json",
+        "pack_id": "kingdom-main",
+        "assets": [
+          "castle",
+          "cannon-tower",
+          "mage-tower",
+          "goblin",
+          "raider",
+          "brute",
+          "ground-valley",
+          "ground-highlands"
+        ],
+        "sha256": "e37bf4b6fe4ebfc7653e26278ad133e91f9bb93da7125190fb6ff02aa6b62902"
+      },
+      {
+        "recipe": "art/motion-recipe.json",
+        "pack_id": "kingdom-motion",
+        "assets": [
+          "goblin-walk",
+          "raider-walk",
+          "brute-walk",
+          "archer-tower-attack",
+          "cannon-tower-attack",
+          "mage-tower-attack"
+        ],
+        "sha256": "9fe08e098e3e81c518e6c36ac465f855df0352c65a4fa5b91700a91f2a0b6b97"
+      },
+      {
+        "recipe": "art/road-recipe.json",
+        "pack_id": "kingdom-road",
+        "assets": [
+          "road-texture"
+        ],
+        "sha256": "3768a5b18772db9d1e5c3802318bec7ba3cbc3ade81bf9e4c2d15e9374055c6d"
+      },
+      {
+        "recipe": "art/style-test-recipe.json",
+        "pack_id": "kingdom-style-test",
+        "assets": [
+          "archer-tower",
+          "tree"
+        ],
+        "sha256": "065fcf04a6a9b7d2a5e2f89040e054bcf6e8fd1ee9a8a34aaa7b9b7d61c83192"
+      }
+    ]
+  }
+}

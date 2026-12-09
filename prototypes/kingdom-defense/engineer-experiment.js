@@ -14,8 +14,8 @@ const fetch=async (...args)=>{
  return {ok:true,json:async()=>{
   const config=await response.json(),level=config.levels[7];
   level.name='实验 · 工兵破障';
-  // Replace one raider in waves 2 and 4 without altering the official file.
-  for(const wave of [level.waves[1],level.waves[3]]){
+  // Replace one raider in the first and last combat waves without altering the official file.
+  for(const wave of [level.waves[0],level.waves.at(-1)]){
    const spawn=wave.spawns.find(item=>item.enemy==='raider');
    if(!spawn)throw Error('实验配置缺少可替换的突袭兵');
    spawn.enemy='engineer';

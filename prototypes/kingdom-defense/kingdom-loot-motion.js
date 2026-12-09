@@ -50,12 +50,12 @@ function drawKingdomLootPose(ctx,type,x,y,size,color,pose){
  ctx.restore();
 }
 
-function kingdomLootOrigin(width,height,layout,x,y){
- const obstacles=[...layout.chrome,...[layout.dialog,layout.gateMarker].filter(Boolean)];
+function kingdomLootOrigin(width,height,layout,x,y,protectedAreas=[]){
+ const obstacles=[...layout.chrome,...[layout.dialog,layout.gateMarker].filter(Boolean),...protectedAreas];
  let best,leastOverlap=Infinity;
- for(const [dx,dy] of [[0,-36],[0,40],[-58,-36],[58,-36],[0,-90],[0,86]]){
+ for(const [dx,dy] of [[0,-36],[0,40],[-58,-36],[58,-36],[0,-110],[0,110],[-140,0],[140,0],[-140,-110],[140,-110]]){
   const cx=Math.max(62,Math.min(width-62,x+dx)),cy=Math.max(32,Math.min(height-55,y+dy));
-  const bounds={x:cx-56,y:cy-29,w:112,h:79};
+  const bounds={x:cx-56,y:cy-55,w:112,h:105};
   const overlap=obstacles.reduce((area,item)=>area+kingdomRectOverlap(item,bounds),0);
   if(overlap===0)return {x:cx,y:cy};
   if(overlap<leastOverlap){leastOverlap=overlap;best={x:cx,y:cy};}
@@ -133,7 +133,7 @@ function drawKingdomLootArrival(ctx,effect,target){
  }
 }
 
-function kingdomLootMotionPlacements(width,height,layout,effects,offset,scale){
+function kingdomLootMotionPlacements(width,height,layout,effects,offset,scale,protectedAreas=[]){
  const gateConfirm=layout.buttons.find(button=>button.id==='gate-confirm');
  const gate=layout.buttons.find(button=>button.id==='gate');
  return effects.map(effect=>{
@@ -145,7 +145,7 @@ function kingdomLootMotionPlacements(width,height,layout,effects,offset,scale){
   const flightWidth=gateConfirm&&gate&&target&&target.x+target.w<gate.x?gate.x:width;
   const flightHeight=layout.dialog&&layout.overlayButtons.length
    ?Math.min(height,layout.overlayButtons[0].y):gateConfirm&&flightWidth===width?gateConfirm.y:height;
-  const origin=kingdomLootOrigin(flightWidth,flightHeight,layout,offset.x+effect.x*scale,offset.y+effect.y*scale);
+  const origin=kingdomLootOrigin(flightWidth,flightHeight,layout,offset.x+effect.x*scale,offset.y+effect.y*scale,protectedAreas);
   return {effect,origin,target};
  });
 }
@@ -161,13 +161,15 @@ function kingdomLootMotionBounds({effect,origin,target}){
  return {x:target.x-20,y:target.y-20,w:target.w+40,h:target.h+58};
 }
 
-function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale,placements=kingdomLootMotionPlacements(width,height,layout,effects,offset,scale)){
+function drawKingdomLootMotion(ctx,width,height,layout,effects,offset,scale,placements=kingdomLootMotionPlacements(width,height,layout,effects,offset,scale),protectedAreas=[]){
  const gateConfirm=layout.buttons.find(button=>button.id==='gate-confirm');
  const gate=layout.buttons.find(button=>button.id==='gate');
- const controls=layout.dialog?layout.overlayButtons:[layout.gateMarker,gate,gateConfirm].filter(Boolean);
+ const controls=[...(layout.dialog?layout.overlayButtons:[layout.gateMarker,gate,gateConfirm].filter(Boolean)),...protectedAreas];
  // Protect control pixels even when the reveal or arrival burst extends past its anchor.
  ctx.save();
- for(const {x,y,w,h} of controls){
+ for(const area of controls){
+  const x=Math.max(0,area.x),y=Math.max(0,area.y),right=Math.min(width,area.x+area.w),bottom=Math.min(height,area.y+area.h),w=right-x,h=bottom-y;
+  if(w<=0||h<=0)continue;
   ctx.beginPath();
   ctx.rect(0,0,width,y);
   ctx.rect(0,y,x,h);

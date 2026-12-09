@@ -1,0 +1,39 @@
+{
+  "mirror_commit": "3694c6879e487c108f55677be7dd2ca75b07cc3b",
+  "official_page": "https://kenney.nl/assets/tower-defense",
+  "note": "Sample from third-party mirror; matching official archive has not been established.",
+  "files": [
+    {
+      "name": "towerDefense_001_0.png",
+      "sha256": "d25097c9cdf7f03322fdd4e34af0507410709aa6400a358e1a7a48bf55eb283d"
+    },
+    {
+      "name": "towerDefense_002_0.png",
+      "sha256": "701e420e6ab5827d65878749960b72318de282fe11d758aef10303497e419d32"
+    },
+    {
+      "name": "towerDefense_003_0.png",
+      "sha256": "d135ea8dc07121412924b0f9d5695f202b80cbc34ff58abc4a12274b3e18989f"
+    },
+    {
+      "name": "towerDefense_004_0.png",
+      "sha256": "b2beda285d03fa0f829ef6acb1ed43b2c106eeb35c9eb24f7c382206a7380452"
+    },
+    {
+      "name": "towerDefense_005_0.png",
+      "sha256": "4f153f040e21372b04b7278c3dc206cc702e1b6dfb5611df99ad19ceb03e4969"
+    },
+    {
+      "name": "towerDefense_006_0.png",
+      "sha256": "8e872ac5386e148d9d338337fbbd511c4dc5ab1b589671bf06fb90a808105a4a"
+    },
+    {
+      "name": "towerDefense_007_0.png",
+      "sha256": "0f943702865d3617d4fac8f54cd7fb83a6fc4ff16d2c8d2f0e92a080c6ae3940"
+    },
+    {
+      "name": "towerDefense_008_0.png",
+      "sha256": "fccfc1f9eac7a3cfd0a8cfef3cf621decd53e3d852d67df2ab7551ce4764e095"
+    }
+  ]
+}

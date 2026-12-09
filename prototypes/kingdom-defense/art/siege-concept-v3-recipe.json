@@ -1,0 +1,32 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-siege-concept-v3",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "siege-warlord-concept",
+        "role": "攻城督军",
+        "description": "A single original enemy siege warlord, massive ragged rust-red siege armor, asymmetric spiked shoulder, battered horned helmet, wielding a heavy iron maul, menacing broad silhouette, full body facing right in neutral combat stance. Three-quarter overhead view, hand-painted fantasy tower defense game art, consistent with reference, clear readable silhouette, full body and weapon visible with padding, isolated sprite. No text, no logo, no watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

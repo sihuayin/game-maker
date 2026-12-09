@@ -1,0 +1,139 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-independent-archer-person-south",
+  "version": 1,
+  "createdAt": "2026-12-03T11:14:03.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "archer-person-south"
+      ],
+      "checksum": "sha256:448329d8c66bb0a0f73eb23d0582dc0ef87f676c0547dbefc9dbacf54f2ba28b"
+    }
+  ],
+  "assets": [
+    {
+      "id": "archer-person-south",
+      "kind": "animation",
+      "role": "箭手 south 四帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "archer-person-south.attack1"
+        },
+        {
+          "name": "archer-person-south.attack2"
+        },
+        {
+          "name": "archer-person-south.attack3"
+        },
+        {
+          "name": "archer-person-south.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "archer-person-south.attack1",
+            "archer-person-south.attack2",
+            "archer-person-south.attack3",
+            "archer-person-south.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/archer-person-south.attack.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/archer-person-south.attack.png",
+      "bytes": 1788110,
+      "checksum": "sha256:2a3b5c9847fafb901efceb4e073ef2e2387d7c4b74c011c182a85ea2a3dafcd2"
+    },
+    {
+      "path": "authoring/generated/archer-person-south.attack.prompt.txt",
+      "bytes": 3430,
+      "checksum": "sha256:d17b90120ae4f3d11b8bb3f077d2a64a47324d793542624bc5e76d304079d0f8"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 131,
+      "checksum": "sha256:ed14fe090b6d514c002b61e78e439cc2fe27fe44760b3eb36c1b7f027f925718"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1883,
+      "checksum": "sha256:9b2a1a90722700cb29db15658af351f653978f65bf9a2750844a78d2332ffb28"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 16187,
+      "checksum": "sha256:448329d8c66bb0a0f73eb23d0582dc0ef87f676c0547dbefc9dbacf54f2ba28b"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 636,
+      "checksum": "sha256:e162ccc423256b7cbbe53c6b05b328f6f7da95c0e30c819a5a4be29f9b5f380a"
+    }
+  ]
+}

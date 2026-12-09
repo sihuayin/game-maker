@@ -37,7 +37,7 @@ for(const mode of ['base','candidate']){
  const world=vm.createContext({URLSearchParams,location:win.location,window:win,document,console,Image:class{set src(v){queueMicrotask(()=>this.onload?.());}},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{}});
  vm.runInContext(script,world);
  for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js','canvas-hud.js'])vm.runInContext(await readFile(new URL('../../homestead/'+file,import.meta.url),'utf8'),world);
- for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
+ for(const file of ['touch-controls.js','scene-details.js','kingdom-ui-skin.js','kingdom-hud.js','kingdom-loot-motion.js','kingdom-assets.js','ford-decision-rules.js','audio-cues.js','game.js'])vm.runInContext(await readFile(new URL('../'+file,import.meta.url),'utf8'),world);
  for(let i=0;i<10;i++)await new Promise(resolve=>setImmediate(resolve));
  assert.equal(vm.runInContext('game?.i',world),6,'真实启动进入第七关');
  assert.equal(vm.runInContext('game.levelConfig.hpMultiplier',world),mode==='candidate'?1.5:1);

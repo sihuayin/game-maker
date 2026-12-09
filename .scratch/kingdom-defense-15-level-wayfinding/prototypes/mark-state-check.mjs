@@ -1,0 +1,9 @@
+// Check candidate marking semantics, not a full combat, UI, or balance test.
+import {readFile} from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+const text=await readFile(new URL('./enemy-combat-testbed.mjs',import.meta.url),'utf8'),snippet=text.match(/vm\.runInContext\(`([\s\S]*?)`,world\);/)?.[1];assert.ok(snippet);
+const world=vm.createContext({});for(const f of ['collision-geometry.js','core/combat-rules.js','core/enemy-rules.js'])vm.runInContext(await readFile(new URL('../../../prototypes/homestead/'+f,import.meta.url),'utf8'),world);vm.runInContext(snippet,world);
+const e={a:{sprite:'goblin'},d:50,hp:100},s={l:{path:[[0,0],[1000,0]],slots:[[0,0],[0,0]]},enemies:[e],testMarkers:[{slot:0,cool:0},{slot:1,cool:0}],testParameters:{markRange:100,markDuration:2,markInterval:1,markMultiplier:1.3,bannerRange:100,bannerReduction:.3}};world.experimentState=s;
+world.testbedMark(s,.01,x=>({x:x.d,y:0}));assert.equal(e.mark,2);assert.equal(world.testbedDamage(e,{damage:10,type:'archer'},true),13,'多个标记不叠加');
+s.testMarkers.forEach(t=>t.cool=99);world.testbedMark(s,1,x=>({x:x.d,y:0}));assert.equal(e.mark,1);world.testbedMark(s,1,x=>({x:x.d,y:0}));assert.equal(e.mark,0);assert.equal(world.testbedDamage(e,{damage:10,type:'archer'},true),10);
+s.testMarkers[0].cool=0;world.testbedMark(s,.01,x=>({x:x.d,y:0}));assert.equal(e.mark,2,'重新标记刷新时长');e.remove=true;s.testMarkers[0].cool=0;world.testbedMark(s,.01,x=>({x:x.d,y:0}));assert.equal(world.experimentEvents.filter(x=>x.kind==='mark').length,3,'已移除敌人不能被标记');
+console.log(JSON.stringify({notice:'只检查候选标记函数，不代表运行时与界面集成。',testbedSha256:createHash('sha256').update(text).digest('hex'),checks:['两个标记来源不叠加','倒计时结束解除','重新标记刷新时长','移除敌人不可再标记'],events:world.experimentEvents},null,2));

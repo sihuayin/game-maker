@@ -1,0 +1,3 @@
+Use case: stylized-concept
+Asset type: seamless top-down 2D tower defense game terrain texture, no perspective.
+Create one square repeatable tile of worn muted olive-gray stone and sparse grass for a ruined medieval fortress battlefield. Hand-painted strategy game style, fine irregular stone fragments and soil, soft painterly shading, restrained contrast. No structures, characters, roads, text, shadows, symbols or large objects. All four edges must tile seamlessly with opposite edges. Similar detail scale and mood to the reference image; do not copy its exact texture.

@@ -1,0 +1,126 @@
+{
+  "format": "machine-duel-browser-observation/1",
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/machine-duel-prototype.html",
+  "sourceSha256": "883261ef6ba7440c19536f19cb98b7f51c524145eb59918d74ef73fe2e791ef7",
+  "modelSha256": "0f86e2d29826c8ba7cd7488146ebf04a4f778782674c3699b575f9212f7a390c",
+  "method": "In-app browser UI only; visible clicks, pause/resume, 0.5-second stepping, actual screenshots, DOM-backed layout reads. No access to hidden game state and no browser-side state injection. Real downloads retained in companion JSON.",
+  "campaign": {
+    "build": "pierce-return",
+    "investment": "helper",
+    "phase": "won",
+    "lives": 3,
+    "leaks": 7,
+    "castleHits": 4,
+    "podsBroken": 3,
+    "machinesKilled": 4,
+    "kills": 87,
+    "seconds": 58.86,
+    "notes": [
+      "First wave: switched to pod at 0.1s; pod destroyed at 2.3s, stopped independently.",
+      "Wave two: aimed along hull axis; shield still had126/210 while hull had284/340.",
+      "Wave three: helper purchased using 100 material; 100 became0; core and combined evolution completed.",
+      "No forced target sequence; normal life deductions retained."
+    ]
+  },
+  "practiceAfterPreparation": {
+    "comparisons": [
+      {
+        "build": "pierce-return",
+        "name": "双轨回旋重炮",
+        "investment": "helper",
+        "priority": "hull",
+        "stopped": false,
+        "leaks": 0,
+        "castleHits": 2,
+        "podsBroken": 1,
+        "summoned": 18,
+        "seconds": 18.08
+      },
+      {
+        "build": "fan-split",
+        "name": "五联蜂群堡垒",
+        "investment": "helper",
+        "priority": "pods",
+        "stopped": false,
+        "leaks": 0,
+        "castleHits": 3,
+        "podsBroken": 3,
+        "summoned": 14,
+        "seconds": 17.94
+      }
+    ],
+    "observed": [
+      "Two quick-entry recipes use the same machine and helper investment.",
+      "Practice enters with clock0, hull1400, shield500 and three pods, with Start Shooting enabled.",
+      "Target can be changed before any projectile is fired.",
+      "Switch Build preserves practice mode and investment.",
+      "Pierce-return with hull priority finished with0 leaks and2 bombardments.",
+      "Fan-split with pods selected before first shot finished with0 leaks and3 bombardments,14 summoned soldiers and3 pods destroyed.",
+      "Manual pause and visible stepping showed one pod destroyed while two remained active."
+    ]
+  },
+  "responsive": [
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "gameRect": {
+        "x": 9,
+        "y": 6,
+        "width": 550,
+        "height": 304
+      },
+      "arenaHeight": 156,
+      "targetButtonHeights": [
+        39,
+        39
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "gameRect": {
+        "x": 9,
+        "y": 6,
+        "width": 649,
+        "height": 359
+      },
+      "preparationVerified": true,
+      "startShootingPrimary": true,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "gameRect": {
+        "x": 9,
+        "y": 81.390625,
+        "width": 372,
+        "height": 575
+      },
+      "targetButtonWidth": 172.5,
+      "targetButtonHeight": 42,
+      "horizontalOverflow": false
+    }
+  ],
+  "otherChecks": {
+    "consoleErrors": [],
+    "resultModalExportDownloaded": true,
+    "downloadsParsed": true,
+    "pauseResumeAndStepping": true,
+    "coreAndInvestmentAndEvolution": true,
+    "previousAssemblyAndSiegeFilesUnchanged": true,
+    "viewportOverrideResetAtDelivery": true,
+    "deliveryAtIntro": true
+  },
+  "scope": "Full campaign was observed before adding the practice-only time cap and preparation state. Final practice runs used the final mechanics; subsequent changes to barrel visual separation and status/button wording were checked after reload. 45-second incomplete-practice handling was probed in the model; it was not waited out in the browser.",
+  "limits": [
+    "No human verdict on whether choices are understood or worth replaying.",
+    "No balance claim for all four component combinations; failed campaigns and incomplete practices are retained.",
+    "No real WeChat device performance, ads, retention or long-term progression validation."
+  ]
+}

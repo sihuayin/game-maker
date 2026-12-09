@@ -1,0 +1,157 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-release-scene-props-v1",
+  "version": 1,
+  "createdAt": "2026-12-02T13:42:06.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 2,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 384
+      },
+      "frames": 2,
+      "assets": [
+        "canyon-rock-v1",
+        "royal-wall-v1"
+      ],
+      "checksum": "sha256:d819cca777a2957e27595595fc264f859fafef490a3528aefc4f398b91b23b06"
+    }
+  ],
+  "assets": [
+    {
+      "id": "canyon-rock-v1",
+      "kind": "sprite",
+      "role": "荒原峡谷岩壁",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "canyon-rock-v1"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/canyon-rock-v1.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "royal-wall-v1",
+      "kind": "sprite",
+      "role": "王城外墙",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "royal-wall-v1"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/royal-wall-v1.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/canyon-rock-v1.png",
+      "bytes": 2156843,
+      "checksum": "sha256:147bf505822232d7758a6ab576a66a2bf56c5551bfe11e67e87e9bb1f994a2ab"
+    },
+    {
+      "path": "authoring/generated/canyon-rock-v1.prompt.txt",
+      "bytes": 2062,
+      "checksum": "sha256:67276c2976abdc0001e9b1fff49b5866b0ea080457be7fc28115b3d14b0da741"
+    },
+    {
+      "path": "authoring/generated/royal-wall-v1.png",
+      "bytes": 1830528,
+      "checksum": "sha256:79fa3c3348ab5c867739276a0d8ee03003e1e02922e6969bd64a88216b92a13c"
+    },
+    {
+      "path": "authoring/generated/royal-wall-v1.prompt.txt",
+      "bytes": 2049,
+      "checksum": "sha256:7922ee747d33c9059935ad18195de266cf51b7d4557bed11b17e35b0d7c9a4a0"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 122,
+      "checksum": "sha256:d822f0d8f9d773983f4ee2b6973b9c67427fe1f2d48b1fce8f89ee035b64de13"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1017,
+      "checksum": "sha256:eb75c0ffe7459de0820853904af101bad5fef730603b5614dd93929a6fcf0563"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 15820,
+      "checksum": "sha256:d819cca777a2957e27595595fc264f859fafef490a3528aefc4f398b91b23b06"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 979,
+      "checksum": "sha256:51a1b474b9d12fd4abd45cab2fb4ff9ddbfadb449a8b1b58892446add9131e93"
+    }
+  ]
+}

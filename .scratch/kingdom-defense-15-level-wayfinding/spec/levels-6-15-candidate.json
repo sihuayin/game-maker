@@ -1,0 +1,1814 @@
+{
+  "status": "unvalidated design candidate; not engine-ready",
+  "coordinateSpace": [
+    720,
+    300
+  ],
+  "spawnIntervalSeconds": 1,
+  "levels": [
+    {
+      "level": 6,
+      "workingName": "旗手初现",
+      "initialCoins": 220,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            95
+          ],
+          [
+            220,
+            95
+          ],
+          [
+            220,
+            210
+          ],
+          [
+            470,
+            210
+          ],
+          [
+            470,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ]
+      },
+      "slots": [
+        [
+          140,
+          145
+        ],
+        [
+          265,
+          120
+        ],
+        [
+          300,
+          180
+        ],
+        [
+          400,
+          255
+        ],
+        [
+          505,
+          200
+        ],
+        [
+          575,
+          105
+        ]
+      ],
+      "barrier": null,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 5,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        }
+      ],
+      "role": "单路弯道观察旗手保护；前后塔位形成两处防线"
+    },
+    {
+      "level": 7,
+      "workingName": "标记协同",
+      "initialCoins": 220,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            210
+          ],
+          [
+            160,
+            210
+          ],
+          [
+            160,
+            100
+          ],
+          [
+            390,
+            100
+          ],
+          [
+            390,
+            210
+          ],
+          [
+            530,
+            210
+          ],
+          [
+            530,
+            145
+          ],
+          [
+            700,
+            145
+          ]
+        ]
+      },
+      "slots": [
+        [
+          110,
+          145
+        ],
+        [
+          205,
+          155
+        ],
+        [
+          310,
+          55
+        ],
+        [
+          345,
+          155
+        ],
+        [
+          450,
+          160
+        ],
+        [
+          590,
+          195
+        ]
+      ],
+      "barrier": null,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 5,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        }
+      ],
+      "role": "第七关解锁标记塔；旧塔防线与辅助塔可比较"
+    },
+    {
+      "level": 8,
+      "workingName": "守住路障",
+      "initialCoins": 240,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            150
+          ],
+          [
+            200,
+            150
+          ],
+          [
+            200,
+            230
+          ],
+          [
+            430,
+            230
+          ],
+          [
+            430,
+            130
+          ],
+          [
+            700,
+            130
+          ]
+        ]
+      },
+      "slots": [
+        [
+          110,
+          95
+        ],
+        [
+          155,
+          205
+        ],
+        [
+          250,
+          180
+        ],
+        [
+          365,
+          180
+        ],
+        [
+          490,
+          190
+        ],
+        [
+          585,
+          85
+        ]
+      ],
+      "barrier": [
+        350,
+        230
+      ],
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "brute"
+            }
+          ]
+        }
+      ],
+      "role": "首波展示损坏路障、费用和忽略选项；无工兵"
+    },
+    {
+      "level": 9,
+      "workingName": "工兵逼近",
+      "initialCoins": 240,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            105
+          ],
+          [
+            240,
+            105
+          ],
+          [
+            240,
+            215
+          ],
+          [
+            480,
+            215
+          ],
+          [
+            480,
+            145
+          ],
+          [
+            700,
+            145
+          ]
+        ]
+      },
+      "slots": [
+        [
+          120,
+          155
+        ],
+        [
+          200,
+          55
+        ],
+        [
+          285,
+          155
+        ],
+        [
+          370,
+          260
+        ],
+        [
+          520,
+          190
+        ],
+        [
+          595,
+          90
+        ]
+      ],
+      "barrier": [
+        400,
+        215
+      ],
+      "waves": [
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 5,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        }
+      ],
+      "role": "首波先预告工兵破障，再组合已学旗手"
+    },
+    {
+      "level": 10,
+      "workingName": "废弃要塞",
+      "initialCoins": 260,
+      "initialLives": 10,
+      "theme": "new",
+      "paths": {
+        "N": [
+          [
+            20,
+            220
+          ],
+          [
+            150,
+            220
+          ],
+          [
+            150,
+            110
+          ],
+          [
+            410,
+            110
+          ],
+          [
+            410,
+            205
+          ],
+          [
+            560,
+            205
+          ],
+          [
+            560,
+            140
+          ],
+          [
+            700,
+            140
+          ]
+        ]
+      },
+      "slots": [
+        [
+          95,
+          155
+        ],
+        [
+          205,
+          160
+        ],
+        [
+          310,
+          55
+        ],
+        [
+          365,
+          165
+        ],
+        [
+          470,
+          155
+        ],
+        [
+          600,
+          195
+        ]
+      ],
+      "barrier": [
+        350,
+        110
+      ],
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "brute"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "siege_boss"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        }
+      ],
+      "role": "督军末波走单路；路障后留补防地基"
+    },
+    {
+      "level": 11,
+      "workingName": "旧路新防",
+      "initialCoins": 235,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            80
+          ],
+          [
+            175,
+            80
+          ],
+          [
+            175,
+            200
+          ],
+          [
+            300,
+            200
+          ],
+          [
+            300,
+            90
+          ],
+          [
+            480,
+            90
+          ],
+          [
+            480,
+            210
+          ],
+          [
+            700,
+            210
+          ]
+        ]
+      },
+      "slots": [
+        [
+          110,
+          135
+        ],
+        [
+          220,
+          140
+        ],
+        [
+          250,
+          255
+        ],
+        [
+          360,
+          145
+        ],
+        [
+          430,
+          40
+        ],
+        [
+          545,
+          155
+        ]
+      ],
+      "barrier": null,
+      "waves": [
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "brute"
+            }
+          ]
+        }
+      ],
+      "role": "复用主题但重排蛇形路线，比较弯道覆盖"
+    },
+    {
+      "level": 12,
+      "workingName": "荒原峡谷",
+      "initialCoins": 260,
+      "initialLives": 10,
+      "theme": "new",
+      "paths": {
+        "N": [
+          [
+            20,
+            75
+          ],
+          [
+            220,
+            75
+          ],
+          [
+            360,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ],
+        "S": [
+          [
+            20,
+            225
+          ],
+          [
+            220,
+            225
+          ],
+          [
+            360,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ]
+      },
+      "slots": [
+        [
+          120,
+          130
+        ],
+        [
+          230,
+          35
+        ],
+        [
+          240,
+          255
+        ],
+        [
+          315,
+          145
+        ],
+        [
+          445,
+          100
+        ],
+        [
+          520,
+          205
+        ],
+        [
+          600,
+          100
+        ]
+      ],
+      "barrier": null,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "S",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "S",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 3,
+              "route": "S",
+              "enemy": "brute"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "S",
+              "enemy": "raider"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "S",
+              "enemy": "brute"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        }
+      ],
+      "role": "双入口合流，比较两路前置与合流集中"
+    },
+    {
+      "level": 13,
+      "workingName": "双威胁",
+      "initialCoins": 250,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            125
+          ],
+          [
+            190,
+            125
+          ],
+          [
+            190,
+            225
+          ],
+          [
+            420,
+            225
+          ],
+          [
+            420,
+            120
+          ],
+          [
+            700,
+            120
+          ]
+        ]
+      },
+      "slots": [
+        [
+          110,
+          75
+        ],
+        [
+          140,
+          180
+        ],
+        [
+          230,
+          170
+        ],
+        [
+          335,
+          275
+        ],
+        [
+          485,
+          175
+        ],
+        [
+          580,
+          65
+        ]
+      ],
+      "barrier": [
+        345,
+        225
+      ],
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 4,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 5,
+              "route": "N",
+              "enemy": "goblin"
+            }
+          ]
+        }
+      ],
+      "role": "旗手与工兵组合；路障后仍可补防"
+    },
+    {
+      "level": 14,
+      "workingName": "终战预演",
+      "initialCoins": 270,
+      "initialLives": 10,
+      "theme": "old",
+      "paths": {
+        "N": [
+          [
+            20,
+            80
+          ],
+          [
+            230,
+            80
+          ],
+          [
+            370,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ],
+        "S": [
+          [
+            20,
+            225
+          ],
+          [
+            220,
+            225
+          ],
+          [
+            360,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ]
+      },
+      "slots": [
+        [
+          120,
+          130
+        ],
+        [
+          240,
+          35
+        ],
+        [
+          240,
+          255
+        ],
+        [
+          320,
+          155
+        ],
+        [
+          440,
+          100
+        ],
+        [
+          520,
+          205
+        ],
+        [
+          610,
+          100
+        ]
+      ],
+      "barrier": [
+        275,
+        103
+      ],
+      "waves": [
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "brute"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "S",
+              "enemy": "banner"
+            },
+            {
+              "at": 1,
+              "route": "N",
+              "enemy": "raider"
+            },
+            {
+              "at": 2,
+              "route": "S",
+              "enemy": "goblin"
+            },
+            {
+              "at": 3,
+              "route": "N",
+              "enemy": "engineer"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "brute"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 3,
+              "route": "S",
+              "enemy": "banner"
+            },
+            {
+              "at": 4,
+              "route": "S",
+              "enemy": "raider"
+            }
+          ]
+        }
+      ],
+      "role": "双路预判与路障补救；无新规则"
+    },
+    {
+      "level": 15,
+      "workingName": "王城外壁",
+      "initialCoins": 300,
+      "initialLives": 10,
+      "theme": "new",
+      "paths": {
+        "N": [
+          [
+            20,
+            75
+          ],
+          [
+            220,
+            75
+          ],
+          [
+            360,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ],
+        "S": [
+          [
+            20,
+            225
+          ],
+          [
+            220,
+            225
+          ],
+          [
+            360,
+            150
+          ],
+          [
+            700,
+            150
+          ]
+        ]
+      },
+      "slots": [
+        [
+          120,
+          130
+        ],
+        [
+          230,
+          35
+        ],
+        [
+          240,
+          255
+        ],
+        [
+          315,
+          150
+        ],
+        [
+          450,
+          100
+        ],
+        [
+          520,
+          205
+        ],
+        [
+          610,
+          100
+        ]
+      ],
+      "barrier": [
+        275,
+        104
+      ],
+      "waves": [
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "brute"
+            },
+            {
+              "at": 2,
+              "route": "S",
+              "enemy": "goblin"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "goblin"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "banner"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 3,
+              "route": "S",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "brute"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "goblin"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "banner"
+            },
+            {
+              "at": 3,
+              "route": "S",
+              "enemy": "raider"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "at": 0,
+              "route": "N",
+              "enemy": "engineer"
+            },
+            {
+              "at": 1,
+              "route": "S",
+              "enemy": "brute"
+            },
+            {
+              "at": 2,
+              "route": "N",
+              "enemy": "final_boss"
+            },
+            {
+              "at": 3,
+              "route": "S",
+              "enemy": "banner"
+            },
+            {
+              "at": 4,
+              "route": "S",
+              "enemy": "raider"
+            }
+          ]
+        }
+      ],
+      "role": "终波预告统帅北路、另一条路施压；不绕行"
+    }
+  ]
+}

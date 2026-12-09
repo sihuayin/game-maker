@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+let button,queued,deploys=0,hudCalls=0;
+const boss={a:{boss:true,visualSprite:'siegeunique'},d:250};
+const game={done:false,paused:false,phase:'wave',enemies:[boss],l:{path:[]},supportCharges:2,support:null,supportSelecting:false};
+const context=vm.createContext({game,hint:'',sound:()=>{},content:{barracks:{}},document:{createElement:()=>({style:{},textContent:''}),body:{appendChild:x=>button=x}},requestAnimationFrame:fn=>queued=fn,positionAlongPath:(_path,d)=>({x:d,y:250}),performHud:id=>{assert.equal(id,'support');hudCalls++;game.supportSelecting=true;},deployDefenseSupport:(g,point)=>{deploys++;assert.deepEqual(JSON.parse(JSON.stringify(point)),{x:boss.d-20,y:250});g.supportCharges--;g.support={};return {ok:true};}});
+vm.runInContext(fs.readFileSync(__dirname+'/boss-support-assist.js','utf8'),context);
+queued();assert.equal(deploys,0,'未预约不得部署');
+button.onclick();game.paused=true;queued();assert.equal(deploys,0,'暂停时不得部署');
+game.paused=false;queued();assert.equal(deploys,1);assert.equal(hudCalls,1);assert.equal(game.supportCharges,1);assert.equal(game.supportSelecting,false);assert.match(button.textContent,/已自动部署普通支援/);
+queued();assert.equal(deploys,1,'每次预约只部署一次');
+game.support=null;boss.a.visualSprite='royalunique';boss.d=320;game.l.paths={north:[]};boss.route='north';
+button.onclick();game.paused=true;queued();assert.equal(deploys,1,'统帅暂停时不得部署');
+game.paused=false;game.enemies=[];queued();assert.equal(deploys,1,'尚未出现首领时保持预约');
+game.enemies=[boss];queued();assert.equal(deploys,2,'统帅进入北路拦截区后部署');assert.equal(game.supportCharges,0);
+queued();assert.equal(deploys,2,'统帅同样仅部署一次');
+console.log('Assisted preview uses the normal support action once and respects pause.');

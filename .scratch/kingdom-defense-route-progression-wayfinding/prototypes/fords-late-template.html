@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>双渡口 · 后两波对照原型</title>
+<style>
+html,body{width:100%;height:100%;margin:0;background:#101914;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;width:min(100vw,181.82dvh);height:auto;aspect-ratio:960/528;touch-action:manipulation}
+canvas:focus-visible{outline:2px solid #f0d593;outline-offset:-2px}
+@media (orientation:portrait) and (pointer:coarse){
+  canvas{position:absolute;left:50%;top:50%;width:min(100dvh,181.82vw);transform:translate(-50%,-50%) rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<canvas id="board" width="960" height="528" tabindex="0" aria-label="双渡口后两波对照。选择队形、布防和波次，播放后按时预览及拨闸。空格播放或暂停，P 预览，回车确认，R 重播。"></canvas>
+<script>
+/* BUNDLE */
+</script>
+</body>
+</html>

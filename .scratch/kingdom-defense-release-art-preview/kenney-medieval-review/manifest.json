@@ -1,0 +1,99 @@
+{
+  "mirror_commit": "3694c6879e487c108f55677be7dd2ca75b07cc3b",
+  "official_page": "https://kenney.nl/assets/medieval-rts",
+  "note": "Third-party mirror; official archive comparison pending.",
+  "files": [
+    {
+      "name": "medievalStructure_01.png",
+      "sha256": "d090ddda1e1f0e52c7381b7fe88eab80d45ca86e95d141622a5204744d2ba396"
+    },
+    {
+      "name": "medievalStructure_02.png",
+      "sha256": "c74dbef17fcdf9f7d07a8d046dd26813d8c6a9d05ca3c134955a0a4bd7476faa"
+    },
+    {
+      "name": "medievalStructure_03.png",
+      "sha256": "1cf5fc8d8a36350a3b39bea9915e68b7f903eeb6f30e4e75d5ff61b2b382fc9a"
+    },
+    {
+      "name": "medievalStructure_04.png",
+      "sha256": "9410ef83569f980d6e8c0ea7068ecb08107ad85d0aa2111092fec606479dfbe2"
+    },
+    {
+      "name": "medievalStructure_05.png",
+      "sha256": "7a6e33de1c7fbebf9a00c701a62016ca8c6da3e788ee318f559e38e3feba2df8"
+    },
+    {
+      "name": "medievalStructure_06.png",
+      "sha256": "1e24491dc92df9da0e4905a1b4ae3b6b27d45406299b733e37a6e58990928879"
+    },
+    {
+      "name": "medievalStructure_07.png",
+      "sha256": "4e73da9d362472b1a9a10e54e9df465ef5fd6d6f00d5f225f84290a85704efef"
+    },
+    {
+      "name": "medievalStructure_08.png",
+      "sha256": "ca0910cbb6a2730e07c41d01e45a873f358451d76dd9d04bbd74a598c091f992"
+    },
+    {
+      "name": "medievalStructure_09.png",
+      "sha256": "cb4426fc93f5c246aaefd91f58df06047dbbd0fe35ee884f2e51b4bd18acbc06"
+    },
+    {
+      "name": "medievalStructure_10.png",
+      "sha256": "d41f32436b2f9b0046100a75b17785a52a21a555283770fa7d729b55863d4695"
+    },
+    {
+      "name": "medievalStructure_11.png",
+      "sha256": "bc129c56242a39d2fa0d03f7ccc034294f0514f557b9ad5974a3380eb10eec54"
+    },
+    {
+      "name": "medievalStructure_12.png",
+      "sha256": "11070156d922ea8521104f15f461ed5b5080b8711bc31eb5fd1822681219d1a0"
+    },
+    {
+      "name": "medievalStructure_13.png",
+      "sha256": "1d545be709cec844ec0234b1b7a3f0355ca49a3211c86dd54a891e86baa016c8"
+    },
+    {
+      "name": "medievalStructure_14.png",
+      "sha256": "b1e437db05a0ce130b6b1f514f272679aab19a60f8e98b0791477d78178505a0"
+    },
+    {
+      "name": "medievalStructure_15.png",
+      "sha256": "1eb5a1656e3b8512e3b84adc759c5edc6497ab68d2c6c5ba709a6a8cc983896e"
+    },
+    {
+      "name": "medievalStructure_16.png",
+      "sha256": "56f0865145cca2a6df185b7ef8c352bbe4d93a64004bbea765ceb6625783b4ef"
+    },
+    {
+      "name": "medievalStructure_17.png",
+      "sha256": "39d796a8acc22084901096304d06857fa4f0df238568a90a86a399b749ac3a06"
+    },
+    {
+      "name": "medievalStructure_18.png",
+      "sha256": "08a8ba947f70ffcd2bf753aa4fe07de38223b0399ef1217e14ec154a2acac281"
+    },
+    {
+      "name": "medievalStructure_19.png",
+      "sha256": "18c007b56a62ef68f0281ca04662b36c45581aa2e814dd0f7980fee0f4049649"
+    },
+    {
+      "name": "medievalStructure_20.png",
+      "sha256": "f60eb0c9b3b463792359f4cc52f5aca793924d29af0bba5f8eb72f887a911179"
+    },
+    {
+      "name": "medievalStructure_21.png",
+      "sha256": "0b6bb3597a9d8d7710f2687f2d318ad238c5f391314bab59ba8279ea7cc66201"
+    },
+    {
+      "name": "medievalStructure_22.png",
+      "sha256": "f16ebcec5272c2134f199866e1615acc7b59cbc026f5a9fb31a57d420d3afe21"
+    },
+    {
+      "name": "medievalStructure_23.png",
+      "sha256": "97d65bb6b709ba58cced6291d9c5fe7b384e87d1adb47ddabc93e26a9f08de84"
+    }
+  ]
+}

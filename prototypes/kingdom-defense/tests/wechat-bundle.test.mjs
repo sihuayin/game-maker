@@ -37,40 +37,63 @@ const ctx=new Proxy({
 const canvas={width:0,height:0,getContext:()=>ctx};
 let loadCalls=0;
 let audioCalls=0;
-const param={setValueAtTime(){},exponentialRampToValueAtTime(){}};
-const wx={createCanvas:()=>canvas,getWindowInfo:()=>({windowWidth:844,windowHeight:390,pixelRatio:1,safeArea:{left:47,right:797,top:0,bottom:369}}),getMenuButtonBoundingClientRect:()=>({left:754,right:836,top:8,bottom:40}),getStorageSync:key=>storage.get(key),setStorageSync:(key,value)=>storage.set(key,value),createWebAudioContext:()=>{audioCalls++;return {currentTime:1,state:'running',destination:{},createOscillator:()=>({frequency:param,connect(){},start(){},stop(){}}),createGain:()=>({gain:param,connect(){}}),close(){}};},loadSubpackage:options=>{loadCalls++;queueMicrotask(()=>loadCalls===1?options.fail():options.success());},createImage:()=>{
+const nativePlayers=[],audioAssets=new Map();
+for(const file of await readdir(new URL('resources/audio/',output))){
+ const bytes=await readFile(new URL('resources/audio/'+file,output));
+ assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WAVE');
+ assert.equal(bytes.readUInt16LE(20),1,'使用真机支持的PCM WAV');
+ assert.equal(bytes.readUInt32LE(40),bytes.length-44,'WAV数据长度正确');
+ let nonzero=false;for(let i=44;i<bytes.length;i+=2)if(bytes.readInt16LE(i)!==0){nonzero=true;break;}
+ assert.ok(nonzero,`${file} 包含非静音采样`);
+ assert.ok(!excluded.has('resources/audio/'+file),`${file} 未被排除出微信包`);
+ audioAssets.set('resources/audio/'+file,bytes);
+}
+assert.equal(audioAssets.size,9,'八种音效及一首背景旋律均在共享分包');
+const wx={createCanvas:()=>canvas,getWindowInfo:()=>({windowWidth:844,windowHeight:390,pixelRatio:1,safeArea:{left:47,right:797,top:0,bottom:369}}),getMenuButtonBoundingClientRect:()=>({left:754,right:836,top:8,bottom:40}),getStorageSync:key=>storage.get(key),setStorageSync:(key,value)=>storage.set(key,value),createWebAudioContext:()=>{audioCalls++;throw new Error('WebAudio unavailable');},createInnerAudioContext:options=>{
+ const audio={plays:0,pauses:0,destroyed:false,options,play(){assert.ok(audioAssets.has(this.src),'播放资源已打包');this.plays++;},pause(){this.pauses++;},stop(){},destroy(){this.destroyed=true;},onError(){}};
+ nativePlayers.push(audio);return audio;
+},setInnerAudioOption(){},loadSubpackage:options=>{loadCalls++;queueMicrotask(()=>loadCalls===1?options.fail():options.success());},createImage:()=>{
  const image={width:192,height:192};Object.defineProperty(image,'src',{set(value){imagePaths.push(value);queueMicrotask(async()=>{try{await access(new URL(value,output));image.onload?.();}catch{image.onerror?.();}});}});return image;
 }};
 wx.createCanvas=()=>++canvasCreations===1?canvas:terrainCanvas;
 for(const name of ['onTouchStart','onTouchMove','onTouchEnd','onTouchCancel','onWindowResize','onHide','onShow','onMemoryWarning'])wx[name]=fn=>handlers[name]=fn;
+let shareMenus;
+wx.showShareMenu=options=>{shareMenus=Array.from(options.menus);};
+wx.onShareAppMessage=fn=>{handlers.shareMessage=fn;};
+wx.onShareTimeline=fn=>{handlers.shareTimeline=fn;};
 const world=vm.createContext({wx,console,requestAnimationFrame:fn=>frames.push(fn),queueMicrotask});
 vm.runInContext(bundle,world);
+assert.deepEqual(shareMenus,['shareAppMessage','shareTimeline'],'生成的微信包在资源加载前开启朋友和朋友圈分享');
+assert.deepEqual({...handlers.shareMessage()},{title:content.title,query:''},'生成包的朋友分享使用当前配置游戏名');
+assert.deepEqual({...handlers.shareTimeline()},{title:content.title,query:''},'生成包的朋友圈分享使用当前配置游戏名');
 await new Promise(resolve=>setTimeout(resolve,20));
 assert.ok(texts.includes('资源加载失败，点击屏幕重试'),'分包失败时在游戏内提示重试');
 tap(422,195);
 await new Promise(resolve=>setTimeout(resolve,500));
 assert.equal(loadCalls,3,'重试共享分包后按需加载第一章');
 assert.ok(frames.length,'游戏请求动画帧');frames.shift()(16);
-assert.ok(['重甲留北桥','轻兵引南桥','已有防线 · 3 波','引敌换路线','战役 · 绿谷边境','先学建塔','首关 4 波'].every(label=>texts.includes(label)),'微信首屏直接展示分流玩法并区分短局和战役');
-assert.ok(!['开始第1波','8 秒','选关 1/15'].some(label=>texts.includes(label)),'微信首屏隐藏背景战场控件');
+assert.ok(texts.includes('建造防线'),'微信首次进入直接从第一关开始引导');
 assert.equal(canvas.width,844);assert.equal(canvas.height,390);
 assert.ok(imagePaths.some(path=>path.endsWith('/ground-valley.png')));
 assert.ok(!imagePaths.some(path=>path.endsWith('/ground-highlands.png')),'首关不解码第二关的地形');
 assert.ok(!imagePaths.some(path=>/ballista-tower|flame-tower/.test(path)),'首关不解码未解锁的塔');
 function tap(x,y){const event={changedTouches:[{identifier:2,clientX:x,clientY:y}]};handlers.onTouchStart(event);handlers.onTouchEnd(event);}
-tapLabel('先学建塔');frames.shift()(20);assert.ok(texts.includes('建造防线'),'战役入口保留原有引导');
 tapLabel('跳过引导');frames.shift()(24);assert.ok(texts.includes('点空地建塔'),'跳过引导后进入首关布防');
 tap(390,177);frames.shift()(32);
 const archer=labels.findLast(item=>item.value==='箭塔');
 assert.ok(archer,'当前首关镜头下点击中央地基可打开建造菜单');
 tap(archer.x,archer.y);frames.shift()(40);
-assert.ok(texts.includes('开战'),'通过微信触摸建塔并显示开战按钮');
-assert.equal(storage.get(tutorialKey),'first-build','建成第一座塔时仍处于首次布防');
-assert.equal(audioCalls,1,'建造事件调用微信音效接口');
+assert.ok(texts.includes('开始第1波')&&texts.includes('8 秒'),'微信触摸建塔后显示首波倒计时');
+assert.equal(storage.get(tutorialKey),'done','建成首塔后准备自动开波');
+assert.equal(audioCalls,0,'微信原生声音不依赖WebAudio创建或振荡器支持');
+assert.ok(nativePlayers.some(p=>p.src==='resources/audio/build.wav'&&p.plays>0),'实际触摸建塔触发原生音效播放');
+assert.ok(nativePlayers.some(p=>p.src==='resources/audio/music.wav'&&p.loop&&p.plays>0),'实际运行帧触发原生背景音乐播放');
+assert.ok(nativePlayers.every(p=>!p.obeyMuteSwitch&&!p.options.useWebAudioImplement),'真机使用可配置静音键的原生驱动');
 assert.equal(canvasCreations,2,'微信只创建一张上屏画布和一张离屏缓存');
 assert.equal(terrainBuilds,1,'相机未变时地形只绘制一次');
-assert.equal(terrainCopies,5,'地形缓存可用于入口、引导和实际操作帧');
+assert.equal(terrainCopies,4,'地形缓存可用于引导和实际操作帧');
 handlers.onHide();
+assert.ok(nativePlayers.every(p=>p.destroyed),'微信后台切换释放音频');
 assert.equal(terrainCanvas.width*terrainCanvas.height,1,'切后台释放离屏像素');
 handlers.onShow();
 const beforeResume=texts.length;
@@ -90,6 +113,7 @@ assert.ok(texts.includes('自动开波 · 省电 30 帧'),'微信可在画布设
 assert.equal(storage.get('kingdom-defense-power-saving-v1'),'on');
 tapLabel('关闭省电');frames.shift()(51);
 tapLabel('继续战斗');frames.shift()(52);
+assert.ok(nativePlayers.some(p=>!p.destroyed&&p.src==='resources/audio/music.wav'&&p.plays>0),'回前台再次触摸后恢复原生音乐');
 tapLabel('选关 1/15');frames.shift()(56);
 tapLabel('5  王城守卫');frames.shift()(64);
 tapLabel('切换关卡');
@@ -194,13 +218,19 @@ function clearStonePass(){
   assert.ok(Number.isFinite(coins()),'从画布读取当前金币');
   while(nextSlot<slots.length&&coins()>=content.towers.archer.cost)buildStonePass(slots[nextSlot++],'箭塔');
   campaignTap(`开始第${wave+1}波`);
-  if(texts.includes('点支援后选择道路，召唤士兵拦截敌人')){
+  if(texts.includes('点支援后士兵从城堡沿路迎敌')){
    supportGuideSeen=true;
    assert.ok(texts.includes('继续战斗'),'首次支援说明可在微信中关闭');
    campaignTap('继续战斗');
   }
+  if(wave===0){
+   campaignTap('王国支援');
+   assert.ok(texts.includes('援军出发')||texts.includes('沿路迎敌'),'一次点击后立即派出援军');
+   assert.ok(!texts.includes('点击亮起的道路召唤援军'),'微信包不再要求选点');
+  }
   const next=wave+1===waves?'守卫成功':`开始第${wave+2}波`;
   for(let frame=0;frame<1000&&!texts.includes(next)&&!texts.includes('城堡失守');frame++)paintCampaignFrame(50);
+  if(texts.includes('获得新防御塔！'))paintCampaignFrame(2600);
   assert.ok(texts.includes(next),`石门隘口第 ${wave+1} 波结算`);
  }
  assert.equal(supportGuideSeen,expectSupportGuide,'微信第三关仅在首次进入战斗时展示支援说明');
@@ -226,35 +256,14 @@ assert.ok(!texts.includes('试守双渡口'),'石门隘口再次通关不重复�
 storage.delete(progressKey);
 storage.delete(tutorialKey);
 launchCampaign();
-await waitForCampaignLabel('引敌换路线');
-campaignTap('引敌换路线');
-await waitForCampaignLabel('把敌人引到南桥');
-assert.ok(!texts.includes('选一座桥布防'),'首屏入口直接进入预设战场');
-campaignTap('分流闸门');
-assert.ok(texts.includes('确认改道')&&texts.includes('可改道：南桥 8'),'决策页展示真实目标与人数');
-campaignTap('确认改道');
-for(let i=0;i<380&&!texts.includes('重甲留北桥');i++)paintCampaignFrame(50);
-assert.ok(texts.includes('重甲留北桥')&&texts.includes('轻兵引南桥'),'第二波提示分队');
-campaignTap('重甲留北桥');
-assert.ok(texts.includes('下一波预计 · 尚未改道'),'波间决策明确预计');
-campaignTap('返回布防');campaignTap('开战');
-for(let i=0;i<200&&!texts.includes('保留原路');i++)paintCampaignFrame(50);
-assert.ok(texts.includes('可改道：南桥 11')&&texts.includes('战斗暂停 · 分流决策'),'重甲过线后暂停并展示人数');
-paintCampaignFrame(15000);
-assert.ok(texts.includes('可改道：南桥 11'),'停留时人数保持稳定');
-campaignTap('确认改道');
-assert.ok(texts.includes('已改走南桥')&&texts.includes('11 敌改道'),'微信触控完成完整分流');
-campaignTap('继续战役');campaignTap('继续战役');
 await waitForCampaignLabel('建造防线');
 campaignTap('跳过引导');
 paintCampaignFrame(12000);
-assert.ok(texts.includes('点空地建塔')&&texts.includes('0/4'),'退出首屏试守的新人回到战役首次布防，等待超过原倒计时仍未开波');
+assert.ok(texts.includes('点空地建塔')&&texts.includes('0/4'),'新玩家进入战役首次布防，等待超过原倒计时仍未开波');
 campaignTap('点空地建塔');assert.ok(texts.includes('0/4'),'未建塔时无法点击开波');
 tap(390,177);paintCampaignFrame();campaignTap('箭塔');
 paintCampaignFrame(12000);
-assert.ok(texts.includes('开战')&&texts.includes('0/4'),'微信建成首座塔后仍等待玩家点击开战');
-campaignTap('开战');
-assert.ok(texts.includes('1/4')&&texts.includes('战斗中'),'微信点击开战进入战役第一波');
+assert.ok(texts.includes('1/4')&&texts.includes('战斗中'),'微信建成首塔后倒计时自动进入第一波');
 assert.equal(storage.get(tutorialKey),'done');
 
 // Inspect the configuration passed to the platform at the actual bundle boundary.
@@ -492,3 +501,49 @@ await waitForCampaignLabel('喷火＋兵营');
 campaignTap('喷火＋兵营');settleTrial();campaignTap('同桥再试');
 assert.ok(texts.includes('开始第1波')&&!texts.includes('看视频带战令'),'重新启动仍沿用当天领取记录');
 console.log('微信试守复玩广告通过跳过、提前关闭、加载失败、完整发奖和本机每日限领');
+
+// Verify default entry through the generated package, rather than only checking
+// the save reader: first launch starts at level 1, later launches resume progress.
+storage.clear();
+launchCampaign();
+await waitForCampaignLabel('建造防线');
+assert.ok(texts.includes('选关 1/15')&&texts.includes('0/4'),'无存档默认第一关、尚未开波');
+const returningProgress={version:3,level:8,unlocked:8,cleared:[0,1,2,3,4,5,6,7],bestLives:{0:10}};
+storage.set(progressKey,JSON.stringify(returningProgress));
+storage.set(tutorialKey,'done');
+launchCampaign();
+await waitForCampaignLabel('选关 9/15');
+assert.ok(texts.includes('0/4'),'有存档继续原关卡，从该关第一波重新布防');
+const restoredProgress=JSON.parse(storage.get(progressKey));
+assert.equal(restoredProgress.level,8);
+assert.deepEqual(restoredProgress.cleared,returningProgress.cleared,'返回玩家保留已通关关卡');
+assert.deepEqual(restoredProgress.bestLives,returningProgress.bestLives,'返回玩家保留历史成绩');
+console.log('微信默认入口通过首次第一关、回访续关及成绩保留检查');
+
+// Drive the generated package's animation callbacks without any touch events.
+// Old preview builds could leave manual mode enabled across package updates.
+// Only manual mode explicitly selected in the current setting should persist.
+for(const {legacy,preference,automatic} of [
+ {legacy:null,preference:null,automatic:true},
+ {legacy:'on',preference:null,automatic:true},
+ {legacy:'off',preference:null,automatic:true},
+ {legacy:'off',preference:'on',automatic:true},
+ {legacy:'on',preference:'off',automatic:false}
+]){
+ storage.clear();
+ storage.set(progressKey,JSON.stringify({...returningProgress,level:7}));
+ storage.set(tutorialKey,'done');
+ storage.set('kingdom-defense-support-guide-v1','done');
+ if(legacy!==null)storage.set('kingdom-defense-auto-start-v2',legacy);
+ if(preference!==null)storage.set('kingdom-defense-auto-start-v3',preference);
+ launchCampaign();
+ await waitForCampaignLabel('选关 8/15');
+ assert.ok(texts.includes('0/3'),'第八关进入时尚未开始实战首波');
+ assert.ok(!texts.includes('开始布防'),'第八关没有路障教学弹窗');
+ assert.equal(texts.includes('8 秒'),automatic,'旧手动设置不阻止新版默认倒计时，当前设置仍可选择手动');
+ for(let second=0;second<10;second++)paintCampaignFrame(1000);
+ assert.ok(texts.includes(automatic?'1/3':'0/3'),`设置${preference??'默认'}时，不触摸等待十秒后的波次符合开波设置`);
+ assert.equal(JSON.parse(storage.get(progressKey)).level,7,'修正开波默认值不改变当前关卡');
+ assert.deepEqual(JSON.parse(storage.get(progressKey)).bestLives,returningProgress.bestLives,'开波设置不改变成绩');
+ console.log(`微信无触摸开波检查：旧设置${legacy??'无'}，当前设置${preference??'默认'}，${automatic?'首波已自动开始':'当前主动选择的手动模式仍生效'}`);
+}

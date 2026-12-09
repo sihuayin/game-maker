@@ -1,0 +1,73 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-royal-actions-candidate-v1",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T13:35:53.000Z",
+  "run": {
+    "wallClockMs": 214006,
+    "byStep": {
+      "image": {
+        "calls": 4,
+        "attempts": 4
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "royal-commander-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 64855,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6017,
+        "outputTokens": 1650,
+        "totalTokens": 7667
+      }
+    },
+    {
+      "step": "image",
+      "target": "royal-commander-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 47222,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6023,
+        "outputTokens": 1650,
+        "totalTokens": 7673
+      }
+    },
+    {
+      "step": "image",
+      "target": "royal-commander-hit",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 44326,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6021,
+        "outputTokens": 1650,
+        "totalTokens": 7671
+      }
+    },
+    {
+      "step": "image",
+      "target": "royal-commander-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 55459,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6019,
+        "outputTokens": 1650,
+        "totalTokens": 7669
+      }
+    }
+  ]
+}

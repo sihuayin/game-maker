@@ -1,0 +1,131 @@
+{
+  "timeUtc": "2026-12-02T11:40:25.518378+00:00",
+  "scope": "本机自动测试；不代表真人、真机、授权、正式美术验收",
+  "results": [
+    {
+      "test": "prototypes/kingdom-defense/tests/boss-variant-assets.test.py",
+      "sha256": "5435e736e884b78ad52f4f910e2bef0d83d157f30cc397147cfc4bd6074122bc",
+      "exitCode": 0,
+      "outputTail": [
+        "34 张首领候选帧及两张敌情头像通过尺寸、透明度与脚底检查"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/animation.test.mjs",
+      "sha256": "a78ba77e67287834d0b1cc4a1655c8cce198660048b209dc53d64be421389208",
+      "exitCode": 0,
+      "outputTail": [
+        "动作资源引用、帧数及行走循环检查通过；视觉质量仍需游戏内验收"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/scene-details.test.mjs",
+      "sha256": "9b82cf3612882c0db9487ec6512812f5f6c004dca5ee3a79aae7b4049177522a",
+      "exitCode": 0,
+      "outputTail": [
+        "双威胁: 73 件场景装饰",
+        "终战预演: 73 件场景装饰",
+        "王城外壁: 40 件场景装饰"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/building-placement.test.mjs",
+      "sha256": "fb6ed6b30969b14e6ec430258d85a3893ab2adcc4c933d912fb82c821cd92579",
+      "exitCode": 0,
+      "outputTail": [
+        "15 关的建造位避开道路和桥景，城堡尺寸适中"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/enemy-asset-manifest.test.mjs",
+      "sha256": "7c7efcce69790b91ff6af0cfb827294a46b047b7bc7e6dfd57af90451078dd2c",
+      "exitCode": 0,
+      "outputTail": [
+        "敌人素材根据关卡波次归属"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/asset-loading.test.mjs",
+      "sha256": "b3e80ec5a71a5c86631a5b1b6a3c0c6093470419a25fe178bc5e9fd7916b3c47",
+      "exitCode": 0,
+      "outputTail": [
+        "分关加载检查通过：首关 286 个请求，完整资源清单 226 张图片"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/wechat-chapters-build.test.mjs",
+      "sha256": "ea34a76343b03993b3b2cc1aa19f28933de76f1abdd648f07c359eba188f1e32",
+      "exitCode": 0,
+      "outputTail": [
+        "微信资源按共享和章节唯一分包"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/wechat-chapter-transition.test.mjs",
+      "sha256": "4b29369422adb69e958a251605a9f63afcb526cbffd5536e7cfabc5456f4c90a",
+      "exitCode": 0,
+      "outputTail": [
+        "真实微信构建：章节失败返回、重试、后台暂停及迟到回调通过"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/wechat-platform.test.mjs",
+      "sha256": "6837738b056d93d54e0e0a1bc5f25563e8cb46c7c9f4ff6c44e9a5b9ad16f762",
+      "exitCode": 0,
+      "outputTail": [
+        "微信环境适配：画布、触摸、后台切换和配置检查通过（模拟 API）"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/wechat-no-ads-build.test.mjs",
+      "sha256": "96b7ebe7128434e58a85db86cee4387ec4c595999074bfa55d7d6807566830cb",
+      "exitCode": 0,
+      "outputTail": [
+        "带广告位环境变量构建仍保持无广告"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/wechat-bundle.test.mjs",
+      "sha256": "0ce7f1cecff9999b535881b0521c40f988d7b473b37d5da490859a71404f94c5",
+      "exitCode": 0,
+      "outputTail": [
+        "微信体验工程通过加载重试、首关建塔、第五关、触摸改道、首胜邀约与返回战役",
+        "微信试守复玩广告通过跳过、提前关闭、加载失败、完整发奖和本机每日限领"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/campaign-expansion-rules.test.mjs",
+      "sha256": "70d09857069b426ba6137035d4f9050410bc7b732d551c0f26764dd5e1cd7821",
+      "exitCode": 0,
+      "outputTail": [
+        "旗手保护、标记、路障和首领阶段规则通过"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/tenth-boss-balance.test.mjs",
+      "sha256": "a9cda127ed094f1d1bee6a071e5396db3c5efd1dae524872fbf5e7bc3117ecbd",
+      "exitCode": 0,
+      "outputTail": [
+        "修障 {\"spent\":150,\"won\":true,\"lives\":2,\"phases\":1,\"bossHits\":5,\"engineerHits\":6,\"blockedSteps\":0,\"waves\":[{\"lives\":10,\"coins\":176,\"barricade\":90,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":0},{\"lives\":8,\"coins\":242,\"barricade\":0,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":0},{\"lives\":5,\"coins\":320,\"barricade\":0,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":0},{\"lives\":3,\"coins\":428,\"barricade\":0,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":4},{\"lives\":2,\"coins\":506,\"barricade\":0,\"repairCost\":40,\"bossHits\":5,\"engineerHits\":2}]}；不修 {\"spent\":150,\"won\":true,\"lives\":1,\"phases\":1,\"bossHits\":0,\"engineerHits\":0,\"blockedSteps\":0,\"waves\":[{\"lives\":10,\"coins\":216,\"barricade\":0,\"repairCost\":0,\"bossHits\":0,\"engineerHits\":0},{\"lives\":8,\"coins\":322,\"barricade\":0,\"repairCost\":0,\"bossHits\":0,\"engineerHits\":0},{\"lives\":5,\"coins\":440,\"barricade\":0,\"repairCost\":0,\"bossHits\":0,\"engineerHits\":0},{\"lives\":2,\"coins\":571,\"barricade\":0,\"repairCost\":0,\"bossHits\":0,\"engineerHits\":0},{\"lives\":1,\"coins\":689,\"barricade\":0,\"repairCost\":0,\"bossHits\":0,\"engineerHits\":0}]}；兵营 {\"spent\":165,\"won\":true,\"lives\":10,\"phases\":1,\"bossHits\":0,\"engineerHits\":5,\"blockedSteps\":984,\"waves\":[{\"lives\":10,\"coins\":161,\"barricade\":120,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":0},{\"lives\":10,\"coins\":317,\"barricade\":0,\"repairCost\":0,\"bossHits\":0,\"engineerHits\":0},{\"lives\":10,\"coins\":470,\"barricade\":0,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":0},{\"lives\":10,\"coins\":628,\"barricade\":0,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":5},{\"lives\":10,\"coins\":766,\"barricade\":120,\"repairCost\":40,\"bossHits\":0,\"engineerHits\":0}]}"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/fifteenth-boss-balance.test.mjs",
+      "sha256": "2b623ffc6087ebece31c76e95168fa479deff2f108d9de0f4add497f129fdc1a",
+      "exitCode": 0,
+      "outputTail": [
+        "修障 {\"spent\":225,\"won\":true,\"lives\":3,\"phases\":1,\"bossHits\":12,\"leaks\":{\"north\":1,\"south\":6},\"waves\":[{\"lives\":10,\"coins\":146,\"barricade\":110,\"repairCost\":40},{\"lives\":8,\"coins\":205,\"barricade\":120,\"repairCost\":40},{\"lives\":7,\"coins\":321,\"barricade\":70,\"repairCost\":0},{\"lives\":6,\"coins\":430,\"barricade\":10,\"repairCost\":40},{\"lives\":3,\"coins\":511,\"barricade\":0,\"repairCost\":40}]}；不修 {\"spent\":150,\"won\":true,\"lives\":2,\"phases\":0,\"bossHits\":0,\"leaks\":{\"north\":3,\"south\":5},\"waves\":[{\"lives\":10,\"coins\":261,\"barricade\":0,\"repairCost\":0},{\"lives\":8,\"coins\":360,\"barricade\":0,\"repairCost\":0},{\"lives\":7,\"coins\":476,\"barricade\":0,\"repairCost\":0},{\"lives\":5,\"coins\":592,\"barricade\":0,\"repairCost\":0},{\"lives\":2,\"coins\":713,\"barricade\":0,\"repairCost\":0}]}"
+      ]
+    },
+    {
+      "test": "prototypes/kingdom-defense/tests/mobile-interaction.test.mjs",
+      "sha256": "f511e575267e607333663846b9c941645b8a84053f1dca5057eedb76d1e8bd84",
+      "exitCode": 0,
+      "outputTail": [
+        "王城守卫 / 远程分路触控通关：剩余 6 点生命",
+        "王城守卫 / 南路扇形封锁触控通关：剩余 3 点生命",
+        "击杀掉落通过随机触发、自动到账、攻速、临时援军、满槽替换和触控回归"
+      ]
+    }
+  ]
+}

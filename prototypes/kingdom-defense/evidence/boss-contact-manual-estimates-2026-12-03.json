@@ -1,0 +1,494 @@
+{
+  "status": "32 帧目视估计，非物理接触证明，不代表实战或真机通过",
+  "sourceSize": [
+    192,
+    192
+  ],
+  "groundPixel": 176,
+  "contacts": {
+    "siegeunique-walk-1": {
+      "x": 58,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-walk-2": {
+      "x": 68,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-walk-3": {
+      "x": 65,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-walk-4": {
+      "x": 72,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-attack-1": {
+      "x": 55,
+      "y": 171,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-attack-2": {
+      "x": 46,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-attack-3": {
+      "x": 44,
+      "y": 170,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-attack-4": {
+      "x": 53,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-hit-1": {
+      "x": 55,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-hit-2": {
+      "x": 56,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-hit-3": {
+      "x": 55,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-hit-4": {
+      "x": 56,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-death-1": {
+      "x": 59,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-death-2": {
+      "x": 57,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "siegeunique-death-3": {
+      "x": 42,
+      "y": 165,
+      "part": "body",
+      "confidence": "approximate"
+    },
+    "siegeunique-death-4": {
+      "x": 79,
+      "y": 169,
+      "part": "body",
+      "confidence": "approximate"
+    },
+    "royalunique-walk-1": {
+      "x": 83,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-walk-2": {
+      "x": 83,
+      "y": 171,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-walk-3": {
+      "x": 86,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-walk-4": {
+      "x": 85,
+      "y": 171,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-attack-1": {
+      "x": 73,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-attack-2": {
+      "x": 66,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-attack-3": {
+      "x": 57,
+      "y": 171,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-attack-4": {
+      "x": 73,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-hit-1": {
+      "x": 75,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-hit-2": {
+      "x": 71,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-hit-3": {
+      "x": 73,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-hit-4": {
+      "x": 72,
+      "y": 173,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-death-1": {
+      "x": 72,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-death-2": {
+      "x": 77,
+      "y": 172,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-death-3": {
+      "x": 44,
+      "y": 171,
+      "part": "boot",
+      "confidence": "approximate"
+    },
+    "royalunique-death-4": {
+      "x": 99,
+      "y": 169,
+      "part": "body",
+      "confidence": "approximate"
+    }
+  },
+  "notes": {
+    "siegeunique-walk-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "f4c65aeb0aad937f40efd7e0774b695ec537455363f1684e81dbab64ff362a0b",
+      "original_candidate": [
+        58,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-walk-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "9ebaf0de60b7e639f467d7ff98bafbf9be7495c967555b476795a779921f6824",
+      "original_candidate": [
+        68,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "siegeunique-walk-3": {
+      "support": "靴底附近（估计）",
+      "sha256": "48759ae3c688302af4c84592b1c3939fe30ed22fa2023bd6dfa7d6c927a89918",
+      "original_candidate": [
+        65,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-walk-4": {
+      "support": "靴底附近（估计）",
+      "sha256": "237efa7615269bef6c0d402d59bc6191234f71e240c1f82bfc63c55d05945404",
+      "original_candidate": [
+        72,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-attack-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "24d655bd71ad73acb561f67f892b351d9069a3ed108cc06568e1b7cc5489c7b2",
+      "original_candidate": [
+        55,
+        171
+      ],
+      "y_minus_anchor": -5
+    },
+    "siegeunique-attack-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "3d3efaf5913ea95e59fd0b0b6bedee9d11e385329b7bf1d61daf549fb1c7137a",
+      "original_candidate": [
+        46,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "siegeunique-attack-3": {
+      "support": "靴底附近（估计）",
+      "sha256": "92398c98e70d57c40c2fc37d49f0f7712a055d008cdb2c0184962b998862ad9a",
+      "original_candidate": [
+        44,
+        170
+      ],
+      "y_minus_anchor": -6
+    },
+    "siegeunique-attack-4": {
+      "support": "靴底附近（估计）",
+      "sha256": "0cda943209ba98e7a8aed1f42da998ebbbc633f7cf922aa17c2a68c36cae6d93",
+      "original_candidate": [
+        53,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-hit-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "63d50c310744757d2411b4c8690b5d372649bca520d15b773461fb2172d143b9",
+      "original_candidate": [
+        55,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-hit-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "ea2f8942b7aafb3105118c0eb35896fd757e874a33ee00fe6268a24c02bd29a3",
+      "original_candidate": [
+        56,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-hit-3": {
+      "support": "靴底附近（估计）",
+      "sha256": "09d854c7e1d924fc643fb62cf96f1f16b9097de76077a09aaf5e42ad5251eafb",
+      "original_candidate": [
+        55,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-hit-4": {
+      "support": "靴底附近（估计）",
+      "sha256": "3f877e9ab7ef9aa23f1630660f5e7ac88b8f64af6cce84e60bd2c3babc88f3d2",
+      "original_candidate": [
+        56,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-death-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "b99e2eecf8071fdf36cafc19f9aff6758e16fc3ac4fc5de57729a229476afe15",
+      "original_candidate": [
+        59,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-death-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "ec5cbff6536b10069673c1851a259a91dff833c1c53bb1bf5370382a66a39494",
+      "original_candidate": [
+        57,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "siegeunique-death-3": {
+      "support": "后腿外侧（估计）",
+      "sha256": "9f083642bdcd4ac489938673f231f6cfc2a883ea3e0dc724356fe01a6b1ed0e7",
+      "original_candidate": [
+        84,
+        170
+      ],
+      "y_minus_anchor": -11
+    },
+    "siegeunique-death-4": {
+      "support": "前臂甲下缘（估计）",
+      "sha256": "42a4f8c9930ce1455d5f6871d6af5302904661b20cd0b7d55e2340a81f49b098",
+      "original_candidate": [
+        79,
+        172
+      ],
+      "y_minus_anchor": -7
+    },
+    "royalunique-walk-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97",
+      "original_candidate": [
+        83,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "royalunique-walk-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "35208aad0226f8199da32408baf2c5931c76cd6bb3aa7ebd0d156ca57b7adc5b",
+      "original_candidate": [
+        83,
+        171
+      ],
+      "y_minus_anchor": -5
+    },
+    "royalunique-walk-3": {
+      "support": "靴底附近（估计）",
+      "sha256": "06500b1092738ac88585a8e43e8bbf6dbfcffe0890267069d5e4e3d6ae2cc050",
+      "original_candidate": [
+        86,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "royalunique-walk-4": {
+      "support": "靴底附近（估计）",
+      "sha256": "cefaf0c0c006a2143d83d0126a999aead3dc664643281d118a17d2efa1d193cb",
+      "original_candidate": [
+        85,
+        171
+      ],
+      "y_minus_anchor": -5
+    },
+    "royalunique-attack-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "1487f5c665465020c95d0ccc34402454970d9457d5703c209c90af1fe5c7d6b0",
+      "original_candidate": [
+        73,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "royalunique-attack-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "a0f21e1bf88daa856869442fe65e160bf520c296cb7c4ab92b4ec0a4537d95af",
+      "original_candidate": [
+        66,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "royalunique-attack-3": {
+      "support": "靴底附近（估计）",
+      "sha256": "8d896e85086036745fd465fee337876b43ada6a7ad08beef9b5020e1c0ad391e",
+      "original_candidate": [
+        57,
+        171
+      ],
+      "y_minus_anchor": -5
+    },
+    "royalunique-attack-4": {
+      "support": "靴底附近（估计）",
+      "sha256": "d09a8c4995dbd6d557e42ab23e3e47bc116663fc2e60ed772c829400b2d457b3",
+      "original_candidate": [
+        73,
+        172
+      ],
+      "y_minus_anchor": -4,
+      "previous_sha256": "f2bcf50f0f5567819e5bfa527c622413a3dc18fb00f800b8a836f12ce03aef07",
+      "revision": "2026-12-06: 旧标记 (73,172) 周围 21×20 RGBA 像素与旧帧一致；仍为近似靴底估计。"
+    },
+    "royalunique-hit-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "0cdd7570970723e395ba993c9ccfbeefc67f310b56c73a6411ba0e9440ddcf29",
+      "original_candidate": [
+        75,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "royalunique-hit-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "aa282e88706e5d0b7fd9729a9068485aa51cb772d7f73ec6f68132f3ec06fad6",
+      "original_candidate": [
+        71,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "royalunique-hit-3": {
+      "support": "靴底附近（估计）",
+      "sha256": "8704fddbbcbbc674de2a0d982420f582973c6b2547a8dfd2c692b2ae8a5da9d4",
+      "original_candidate": [
+        73,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "royalunique-hit-4": {
+      "support": "靴底附近（估计）",
+      "sha256": "85edfccb0022fb69be47d05f7eba58a08454be622d61516c3074e513108f33d2",
+      "original_candidate": [
+        72,
+        173
+      ],
+      "y_minus_anchor": -3
+    },
+    "royalunique-death-1": {
+      "support": "靴底附近（估计）",
+      "sha256": "fb7fb8186ae5d005225b5f8e06cf19108a5873f788b679fc5b9615baa702645b",
+      "original_candidate": [
+        72,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "royalunique-death-2": {
+      "support": "靴底附近（估计）",
+      "sha256": "c31b64222716fe3f7a93c7630708f7da66770a1f9528e125049809490e884a78",
+      "original_candidate": [
+        77,
+        172
+      ],
+      "y_minus_anchor": -4
+    },
+    "royalunique-death-3": {
+      "support": "后侧靴底（估计）",
+      "sha256": "8a05f1c1bfc173ff822ae2983979c68905e89a1dae6b6be46c6e9102d3954318",
+      "original_candidate": [
+        70,
+        171
+      ],
+      "y_minus_anchor": -5
+    },
+    "royalunique-death-4": {
+      "support": "前臂甲下缘（估计）",
+      "sha256": "dff67c456c6bbede45242416067a7d895830f129b7828fa36300b29e16f56b1f",
+      "original_candidate": [
+        103,
+        173
+      ],
+      "y_minus_anchor": -7
+    }
+  }
+}

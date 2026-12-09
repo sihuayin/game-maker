@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>路障规则实验</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 18px;background:#f5f3eb;color:#263a2b}h1{margin-bottom:0}h2{font-size:19px;margin:0 0 8px}section{background:white;border:1px solid #d7ddcf;border-radius:12px;padding:16px;margin:12px 0}button{font:inherit;background:#426f4d;color:white;border:0;border-radius:8px;padding:9px 13px;margin:4px;cursor:pointer}button.alt{background:#596b60}button:focus-visible{outline:3px solid #d5aa52}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0}dt{color:#526354;font-size:13px}dd{margin:0;font-weight:650}#message{border-left:4px solid #bf903a;padding:8px 12px;background:#faf6e9}small{color:#59675a}li{margin:7px 0}#map{font-size:18px;overflow-wrap:anywhere}</style>
+<h1>路障规则实验</h1><p>选择修路障、建塔和兵营，观察敌人被谁拦住、路障何时损坏、波后能否补防。</p><p><small>独立模拟原型：只比较规则，敌人的移动、伤害和经济均为演示值；没有接入王国边境现有战斗，也不能证明真实平衡或触屏可读性。</small></p>
+<section><h2>当前战况</h2><p id="map"></p><dl id="state"></dl><p id="message" aria-live="polite"></p></section>
+<section><h2>自由操作</h2><div id="actions"></div><small>每次推进一秒。不能执行的动作会说明原因，且不消耗金币。</small></section>
+<section><h2>引导体验</h2><div id="tabs"></div><p id="scenario"></p><ol id="steps"></ol></section>
+<script>
+const model=(()=>{
+ const initial=()=>({phase:'布防',coins:120,lives:5,wave:1,time:0,tower:false,barracks:false,soldier:0,barrier:0,leaks:0,enemies:[],message:'选择如何花费 120 金；路障与塔和兵营共用预算。'});
+ function reduce(old,action){let s=structuredClone(old),say=x=>(s.message=x,s);
+  const buy=(key,cost,name)=>{if(s.phase!=='布防')return say('请在波间布防。');if(s[key])return say(name+'已经建造。');if(s.coins<cost)return say('金币不足。');s.coins-=cost;s[key]=true;if(key==='barracks')s.soldier=3;return say(`花 ${cost} 金建造${name}。`)};
+  if(action==='tower')return buy('tower',60,'箭塔');if(action==='barracks')return buy('barracks',60,'兵营');
+  if(action==='repair'){if(s.phase!=='布防')return say('战斗中无法修复路障。');if(s.barrier===4)return say('路障完整，无需修复。');if(s.coins<40)return say('金币不足，修复需要 40 金。');s.coins-=40;s.barrier=4;return say('花 40 金将路障修至完整。');}
+  if(action==='start'){if(s.phase!=='布防')return say('本波已经开始。');s.phase='战斗';s.time=0;s.enemies=[];if(s.barracks)s.soldier=3;return say(`第 ${s.wave} 波开始：3 名敌人依次来袭。`);}
+  if(action==='tick'){if(s.phase!=='战斗')return say('请先开始本波。');s.time++;let events=[];
+   if(s.time<=3){s.enemies.push({id:s.time,hp:2,pos:0});events.push(`敌人 ${s.time} 出现`)}
+   for(const e of s.enemies){if(e.hp<=0||e.pos>=4)continue;if(e.pos<2){e.pos++;continue}if(s.soldier>0){s.soldier--;events.push(`士兵阻挡敌人 ${e.id}`);continue}if(s.barrier>0){s.barrier--;events.push(`敌人 ${e.id} 攻击路障${s.barrier===0?'，路障损坏':''}`);continue}e.pos++;if(e.pos===4){s.lives--;s.leaks++;events.push(`敌人 ${e.id} 抵达城堡`)}}
+   if(s.tower){const target=s.enemies.find(e=>e.hp>0&&e.pos>0&&e.pos<4);if(target){target.hp--;if(target.hp===0)events.push(`箭塔击败敌人 ${target.id}`)}}
+   if(s.lives<=0){s.phase='失守';return say('城堡失守。可重置并尝试其他布防。')}
+   if(s.time>=3&&s.enemies.every(e=>e.hp<=0||e.pos>=4)){s.phase='布防';s.coins+=50;s.wave++;events.push('波次结束，获得 50 金，可修路障或补防')}
+   return say(events.join('；')||'敌人正在前进。');}
+  return say('未知操作。');}
+ return {initial,reduce};
+})();
+let s=model.initial(),walk='';const actions=[['tower','建箭塔 · 60 金'],['barracks','建兵营 · 60 金'],['repair','修路障 · 40 金'],['start','开始本波'],['tick','推进 1 秒'],['reset','重新开始']];
+const cases={fort:{name:'路障配合塔',steps:['tower','repair','start','tick','tick','tick','tick','tick','tick','tick','tick','tick'],desc:'路障被敌人攻击时，箭塔继续攻击。观察路障耐久变化。'},soldier:{name:'兵营与路障',steps:['barracks','repair','start','tick','tick','tick','tick','tick','tick','tick','tick','tick'],desc:'士兵先拦截敌人，士兵无法阻挡后路障才承受攻击；没有箭塔时仍可能漏怪。'},miss:{name:'忘记修复与补救',steps:['tower','start','repair','tick','tick','tick','tick','tick','tick','tick','tick','tick','repair'],desc:'开战后尝试修复会被拒绝；波后领固定补给再修复。'}};
+function act(id){if(id==='reset'){s=model.initial();walk=''}else s=model.reduce(s,id);render()}function runCase(id){walk=id;s=model.initial();render()}
+function render(){const active=s.enemies.filter(e=>e.hp>0&&e.pos<4);document.querySelector('#map').textContent=`入口 → ${active.map(e=>`敌${e.id}(生命${e.hp},位置${e.pos})`).join('　')||'空'} → 兵营 → 路障 → 城堡`;
+ const f=[['阶段',s.phase],['波次',s.wave],['战斗时间',`${s.time} 秒`],['金币',s.coins],['城堡生命',s.lives],['箭塔',s.tower?'已建造':'无'],['兵营',s.barracks?`士兵耐久 ${s.soldier}/3`:'无'],['路障',s.barrier?`耐久 ${s.barrier}/4`:'损坏'],['累计漏怪',s.leaks]];document.querySelector('#state').innerHTML=f.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');document.querySelector('#message').textContent=s.message;
+ document.querySelector('#actions').innerHTML=actions.map(([id,label])=>`<button onclick="act('${id}')">${label}</button>`).join('');document.querySelector('#tabs').innerHTML=Object.entries(cases).map(([id,c])=>`<button class="alt" onclick="runCase('${id}')">${c.name}</button>`).join('');document.querySelector('#scenario').textContent=walk?cases[walk].desc:'选一个情景会重置战况；可逐项点按，也可自由操作。';document.querySelector('#steps').innerHTML=walk?cases[walk].steps.map(id=>`<li><button onclick="act('${id}')">${actions.find(x=>x[0]===id)[1]}</button></li>`).join(''):'';}render();
+</script></html>

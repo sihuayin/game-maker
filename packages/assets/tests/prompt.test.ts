@@ -391,6 +391,17 @@ describe("背景画布覆盖：提示词把视口高/宽的下限写给模型（
     viewport: { w: 480, h: 270 },
   });
 
+  it("为设计中需要动作的元素规划动画，保留实现与验收边界", () => {
+    expect(prompt).toContain("玩家、敌人、NPC、机关");
+    expect(prompt).toContain('kind:"animation"');
+    expect(prompt).toContain("名称、帧数、帧率、是否循环、方向、锚点和动作意图");
+    expect(prompt).toContain("不要给静态物件凭空增加动作");
+    expect(prompt).toContain("不能消费的动作应在后续验收中记录为缺口");
+    expect(prompt).toContain("每个所需动作至少两帧");
+    expect(prompt).toContain("行走要有腿部姿态变化的连续帧");
+    expect(prompt).toContain("平移、浮动、旋转、缩放或简单变色不能代替动作帧");
+  });
+
   it("高：写明背景 `size.h` 至少 = 视口高 270（世界高恒 = 视口高）", () => {
     expect(prompt).toMatch(/size\.h.*至少 = 视口高 270/);
     expect(prompt).toMatch(/世界高恒 = 视口高 270/);

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "method": "Developer-operated browser UI. Full four-wave pierce/return run, then player-facing replay UI to choose fan/split and evolve; not human natural replay.",
+  "runs": [
+    {
+      "mode": "four-wave",
+      "barrel": "pierce",
+      "core": "return",
+      "evolved": true,
+      "lives": 10,
+      "kills": 150,
+      "leaks": 0,
+      "returnHits": 119,
+      "seconds": 63.6,
+      "final": {
+        "kills": 78,
+        "leaks": 0,
+        "maxShotKills": 10
+      }
+    },
+    {
+      "mode": "final-replay",
+      "barrel": "fan",
+      "core": "split",
+      "evolved": true,
+      "lives": 10,
+      "kills": 78,
+      "leaks": 0,
+      "fragmentHits": 191,
+      "seconds": 12
+    }
+  ],
+  "lastResultText": "守住了，武器成型！五联蜂群堡垒 · 直道炮位 · 终局1波战绩击败78漏过0回程命中0副弹命中19117 次开火 · 291 枚弹体 · 单次开火最多击败 8 名 · 交战 12.0 秒终局 78 杀 · 0 漏 · 单次开火最多 8 杀这一局你最记得什么？（可跳过）下一局想试什么？（可跳过）换一根炮管，可以造出「蜂巢穿甲炮」。终局敌群保持相同。换装挑战同一终局重打四波结束试玩"
+}

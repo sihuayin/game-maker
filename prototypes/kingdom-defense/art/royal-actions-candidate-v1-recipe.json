@@ -1,0 +1,156 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-royal-actions-candidate-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "royal-commander-walk",
+        "role": "王城统帅 walk 动画",
+        "description": "Same exact tall royal commander from the character reference: dark indigo and gold armor, tall teal plumed helmet, teal cape, long bladed polearm. Original hand-painted fantasy tower defense game art. Four distinct successive poses: four walking poses with alternating feet. Strict 2 by 2 grid of four equal square cells, one full character per cell with complete weapon and padding, consistent costume, face and equipment, aligned ground position. No extra characters, text, logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-royal-concept-v1/pack/v1/authoring/generated/royal-commander-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "royal-commander-attack",
+        "role": "王城统帅 attack 动画",
+        "description": "Same exact tall royal commander from the character reference: dark indigo and gold armor, tall teal plumed helmet, teal cape, long bladed polearm. Original hand-painted fantasy tower defense game art. Four distinct successive poses: weapon raised, wind-up, powerful polearm strike, recovery. Strict 2 by 2 grid of four equal square cells, one full character per cell with complete weapon and padding, consistent costume, face and equipment, aligned ground position. No extra characters, text, logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-royal-concept-v1/pack/v1/authoring/generated/royal-commander-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "royal-commander-hit",
+        "role": "王城统帅 hit 动画",
+        "description": "Same exact tall royal commander from the character reference: dark indigo and gold armor, tall teal plumed helmet, teal cape, long bladed polearm. Original hand-painted fantasy tower defense game art. Four distinct successive poses: neutral, recoiling from impact, stagger, recovery. Strict 2 by 2 grid of four equal square cells, one full character per cell with complete weapon and padding, consistent costume, face and equipment, aligned ground position. No extra characters, text, logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "hit",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-royal-concept-v1/pack/v1/authoring/generated/royal-commander-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "royal-commander-death",
+        "role": "王城统帅 death 动画",
+        "description": "Same exact tall royal commander from the character reference: dark indigo and gold armor, tall teal plumed helmet, teal cape, long bladed polearm. Original hand-painted fantasy tower defense game art. Four distinct successive poses: standing, stumbling, falling, lying defeated. Strict 2 by 2 grid of four equal square cells, one full character per cell with complete weapon and padding, consistent costume, face and equipment, aligned ground position. No extra characters, text, logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "death",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-royal-concept-v1/pack/v1/authoring/generated/royal-commander-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

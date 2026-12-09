@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-independent-archer-person-south",
+  "packVersion": 1,
+  "createdAt": "2026-12-03T11:14:03.000Z",
+  "run": {
+    "wallClockMs": 45004,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "archer-person-south",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 43098,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1129,
+        "outputTokens": 1650,
+        "totalTokens": 2779
+      }
+    }
+  ]
+}

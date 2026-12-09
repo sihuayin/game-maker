@@ -1,0 +1,1028 @@
+{
+  "date": "2026-12-08",
+  "name": "面向兴趣的游戏",
+  "change": "旧预览手动模式不再禁用新版默认自动开波；保留第八关16/16/20和331金",
+  "sourceSha256": {
+    "prototypes/homestead/canvas-hud.js": "cfdb653aaf58f4d56c50a06d4b6caa65c284562929ba36ca7486ce26268d274c",
+    "prototypes/homestead/collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "prototypes/homestead/config-validator.js": "28fdf842885287b262d70772d9ec76cd177efb716b4f02e0604b25c6c327040f",
+    "prototypes/homestead/core/barracks-rules.js": "b204c4512e91a73b61c3e2d0ed34c896fb75d625428a4833460e189dd4b63e42",
+    "prototypes/homestead/core/combat-rules.js": "237ee1413571d4dd9b23876538d1c65c5e972e158cd606c38a4a07589f646d9d",
+    "prototypes/homestead/core/enemy-rules.js": "020cda34734e4e541117cd617f8d0327795f6da2bc5df73861806b8427c531ad",
+    "prototypes/homestead/core/game-runtime.js": "d767010ba83cfa4595d76b66b4f5ab906f2fd9aa19262f008369199704a6254e",
+    "prototypes/homestead/core/outcome-rules.js": "ff6e3b1cfdb6cdb1c4317bc941cd2ef33bfc8f57d5adc7784a4ab637034271e5",
+    "prototypes/homestead/core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "prototypes/homestead/core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "prototypes/homestead/core/tower-fire.js": "cd334babd156718f8fe7cfc695f00b368c94d5e9fbc5cbd499f89bded1a93f96",
+    "prototypes/homestead/core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "prototypes/homestead/enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "prototypes/homestead/home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "prototypes/homestead/map-scale.js": "b448b6d655731ace305ebc3d9131285c977282de51c208d22344af58b09a69a8",
+    "prototypes/homestead/tiled-slice.js": "c41660b45b7dd49a75f859d02008bfc202b6494f84ec8a32498b8ef112af9225",
+    "prototypes/homestead/tower-info.js": "5bfcb4a2e4cc16ec88f24769bb4a05c454c9f3cfc690eab6293603c2394565b4",
+    "prototypes/homestead/wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "prototypes/kingdom-defense/audio-cues.js": "737d19fc3cb43ba73cdf9380689131a3377ef1b504552c90cede57da799bba80",
+    "prototypes/kingdom-defense/config/game.json": "9543f711b602eec4ab8678ccdb1e81b41a295621ac2b1f953ba10cb8ca5cf7cc",
+    "prototypes/kingdom-defense/engineer-experiment.html": "60fe6ce21b313b8b9604b080251f8c81bd2be497c1a27017870dc70735c9d04a",
+    "prototypes/kingdom-defense/engineer-experiment.js": "a48c9283c89c26cd279ee99df146d6b4dd9bbda62a575b04f26fdb8429ab24f4",
+    "prototypes/kingdom-defense/ford-decision-rules.js": "2e32123d56cef52801609808bba0271dcee525ecf047186efec83593be04910a",
+    "prototypes/kingdom-defense/game.js": "3683177999a3d72d4afcb3024b2bada97be972b5692168d9fe7617a408000e98",
+    "prototypes/kingdom-defense/index.html": "ee45ef3326cf439534d463046b5a399acb65407788896b2dc9174cd10cd44d15",
+    "prototypes/kingdom-defense/kingdom-assets.js": "35824508dc9225e6f75384649ced22dbe2881808e064657e62355fdd325d2b3c",
+    "prototypes/kingdom-defense/kingdom-hud.js": "ff2199edc4f6da7c0d54d436f0b270490a31b1f7e9670be16397a3c038f9c1f0",
+    "prototypes/kingdom-defense/kingdom-loot-motion.js": "b546fc5ec8293ed6fac8a496afc64e83d24026da21c4449a536e7cbfa1698187",
+    "prototypes/kingdom-defense/kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84",
+    "prototypes/kingdom-defense/scene-details.js": "84d96552afdd5f0a4e65f318f679c45405efbca8c6314059d1f12589995c46c3",
+    "prototypes/kingdom-defense/seventh-experiment.html": "73127e09e50a12fd15a925bb73c9fd52b37c8271793d4b1e80885d9d18402f4f",
+    "prototypes/kingdom-defense/seventh-experiment.js": "a0ac94e56cfb53c837d507c8ce9d98a20f6ecfc6ad986d892f873a7c78259fb3",
+    "prototypes/kingdom-defense/touch-controls.js": "d502313fb8d2b9ce7036624a05a3133bc0acd61b1b9d0b1b9cb4e9f1cac684ca",
+    "prototypes/kingdom-defense/wechat/audio-assets.mjs": "be4a5311450920e6f221b047f647370fb55480d8d34f6ef68ecd37b4cd40a67c",
+    "prototypes/kingdom-defense/wechat/build.mjs": "5411f5434a20bd104483cc69e0cf3e59f521906080db4f1df4fcde262a00c57b",
+    "prototypes/kingdom-defense/wechat/measure.mjs": "88573741f9969d37b16b8da6072abb9be45f8e4ec8baec284a96a5b548dd5033",
+    "prototypes/kingdom-defense/wechat/platform.js": "ee05a6ad754dddcb38ffd367b2d052d14eff45c00b4e334241ed4ef0329be050"
+  },
+  "files": {
+    "chapter-1/assets/bridge-crossing.png": {
+      "bytes": 199138,
+      "sha256": "7889da549ff9811376e96ce280f3a035304807c443e63af08864ce667143e855"
+    },
+    "chapter-1/assets/ford-bridge.png": {
+      "bytes": 9145,
+      "sha256": "f18c18d42f0aa904e5a1819fafb33f2220fb89878f1ad4c9025452b0b923bdaa"
+    },
+    "chapter-1/assets/ford-signal.png": {
+      "bytes": 39915,
+      "sha256": "dc136ec2ed0b4b06cbe414127bcbc30cdb74229e863b1467cd27746d8b2eb7c9"
+    },
+    "chapter-1/assets/ground-highlands.png": {
+      "bytes": 105079,
+      "sha256": "68fac4579f56b0debcb60e2721c76a8f7fdccadb65c082d4edf7be6371dfef96"
+    },
+    "chapter-1/assets/highland-hit-poses.png": {
+      "bytes": 4624,
+      "sha256": "9b7df217c045854a956724b078f7d6127d5b6f1017412d27b46a2faf6ec5034a"
+    },
+    "chapter-1/assets/highland-pass.png": {
+      "bytes": 333784,
+      "sha256": "2cacb37ff977ffbbc3100a254829d173e2e6c695368cc8604e76cf6734943fa0"
+    },
+    "chapter-1/assets/highland-unit-poses.png": {
+      "bytes": 931883,
+      "sha256": "5aa86b055a6e666d1336228ebd7e05451959bbb654ed833dac8e345773dd0dcb"
+    },
+    "chapter-1/assets/highland-upgrade-parts.png": {
+      "bytes": 2309,
+      "sha256": "5724ab3291e177e5c48750606fbb8bc86f9fb15ea675a7a55728ab94166de99c"
+    },
+    "chapter-1/assets/royal-keep.png": {
+      "bytes": 79725,
+      "sha256": "b01ae96d5c1683f7e71b437afe087bf39d9dad87d3f2ef99b6e9a574a0ff760b"
+    },
+    "chapter-1/assets/stone-gate.png": {
+      "bytes": 162232,
+      "sha256": "6e4dc9c86a493f0f3b55245eb12d61776f2db35b2a2c1d1c7a1a1ea2bda001f2"
+    },
+    "chapter-1/assets/twin-fords.png": {
+      "bytes": 68631,
+      "sha256": "8939e8f115f2b9238672a9e4ec7d69ac2b41fe24d27da7fc6deb73ecdff0af5f"
+    },
+    "chapter-1/game.js": {
+      "bytes": 46,
+      "sha256": "e5d24aefd283af341a62b7c06adb49e23a23d5570bc1154ac9d1827e16513328"
+    },
+    "chapter-2/assets/animation/siegeunique-attack-1.png": {
+      "bytes": 33391,
+      "sha256": "24d655bd71ad73acb561f67f892b351d9069a3ed108cc06568e1b7cc5489c7b2"
+    },
+    "chapter-2/assets/animation/siegeunique-attack-2.png": {
+      "bytes": 33223,
+      "sha256": "3d3efaf5913ea95e59fd0b0b6bedee9d11e385329b7bf1d61daf549fb1c7137a"
+    },
+    "chapter-2/assets/animation/siegeunique-attack-3.png": {
+      "bytes": 33188,
+      "sha256": "92398c98e70d57c40c2fc37d49f0f7712a055d008cdb2c0184962b998862ad9a"
+    },
+    "chapter-2/assets/animation/siegeunique-attack-4.png": {
+      "bytes": 33972,
+      "sha256": "0cda943209ba98e7a8aed1f42da998ebbbc633f7cf922aa17c2a68c36cae6d93"
+    },
+    "chapter-2/assets/animation/siegeunique-death-1.png": {
+      "bytes": 39718,
+      "sha256": "b99e2eecf8071fdf36cafc19f9aff6758e16fc3ac4fc5de57729a229476afe15"
+    },
+    "chapter-2/assets/animation/siegeunique-death-2.png": {
+      "bytes": 34653,
+      "sha256": "ec5cbff6536b10069673c1851a259a91dff833c1c53bb1bf5370382a66a39494"
+    },
+    "chapter-2/assets/animation/siegeunique-death-3.png": {
+      "bytes": 31282,
+      "sha256": "9f083642bdcd4ac489938673f231f6cfc2a883ea3e0dc724356fe01a6b1ed0e7"
+    },
+    "chapter-2/assets/animation/siegeunique-death-4.png": {
+      "bytes": 23763,
+      "sha256": "42a4f8c9930ce1455d5f6871d6af5302904661b20cd0b7d55e2340a81f49b098"
+    },
+    "chapter-2/assets/animation/siegeunique-hit-1.png": {
+      "bytes": 39192,
+      "sha256": "63d50c310744757d2411b4c8690b5d372649bca520d15b773461fb2172d143b9"
+    },
+    "chapter-2/assets/animation/siegeunique-hit-2.png": {
+      "bytes": 39666,
+      "sha256": "ea2f8942b7aafb3105118c0eb35896fd757e874a33ee00fe6268a24c02bd29a3"
+    },
+    "chapter-2/assets/animation/siegeunique-hit-3.png": {
+      "bytes": 37607,
+      "sha256": "09d854c7e1d924fc643fb62cf96f1f16b9097de76077a09aaf5e42ad5251eafb"
+    },
+    "chapter-2/assets/animation/siegeunique-hit-4.png": {
+      "bytes": 36199,
+      "sha256": "3f877e9ab7ef9aa23f1630660f5e7ac88b8f64af6cce84e60bd2c3babc88f3d2"
+    },
+    "chapter-2/assets/animation/siegeunique-idle.png": {
+      "bytes": 42098,
+      "sha256": "f4c65aeb0aad937f40efd7e0774b695ec537455363f1684e81dbab64ff362a0b"
+    },
+    "chapter-2/assets/animation/siegeunique-walk-1.png": {
+      "bytes": 42098,
+      "sha256": "f4c65aeb0aad937f40efd7e0774b695ec537455363f1684e81dbab64ff362a0b"
+    },
+    "chapter-2/assets/animation/siegeunique-walk-2.png": {
+      "bytes": 40677,
+      "sha256": "9ebaf0de60b7e639f467d7ff98bafbf9be7495c967555b476795a779921f6824"
+    },
+    "chapter-2/assets/animation/siegeunique-walk-3.png": {
+      "bytes": 41961,
+      "sha256": "48759ae3c688302af4c84592b1c3939fe30ed22fa2023bd6dfa7d6c927a89918"
+    },
+    "chapter-2/assets/animation/siegeunique-walk-4.png": {
+      "bytes": 41558,
+      "sha256": "237efa7615269bef6c0d402d59bc6191234f71e240c1f82bfc63c55d05945404"
+    },
+    "chapter-2/assets/fortress-ruin-v1.png": {
+      "bytes": 172218,
+      "sha256": "adc4f9ac69a6b78ce0bbccf12c96cb8d53b1d0be28fce41452dc1588a3aa8df8"
+    },
+    "chapter-2/assets/ground-fortress.png": {
+      "bytes": 499500,
+      "sha256": "69b768e50b4250e99faebce1719db4f3257872922290996fd717ba70e7db69ff"
+    },
+    "chapter-2/assets/portrait-siegeunique.png": {
+      "bytes": 6576,
+      "sha256": "576ef0d0a4f09110e554d7c91a0c8617293bf5beb620cf5265dd6d7783673190"
+    },
+    "chapter-2/game.js": {
+      "bytes": 46,
+      "sha256": "e5d24aefd283af341a62b7c06adb49e23a23d5570bc1154ac9d1827e16513328"
+    },
+    "chapter-3/assets/animation/royalunique-attack-1.png": {
+      "bytes": 26646,
+      "sha256": "1487f5c665465020c95d0ccc34402454970d9457d5703c209c90af1fe5c7d6b0"
+    },
+    "chapter-3/assets/animation/royalunique-attack-2.png": {
+      "bytes": 23808,
+      "sha256": "a0f21e1bf88daa856869442fe65e160bf520c296cb7c4ab92b4ec0a4537d95af"
+    },
+    "chapter-3/assets/animation/royalunique-attack-3.png": {
+      "bytes": 23627,
+      "sha256": "8d896e85086036745fd465fee337876b43ada6a7ad08beef9b5020e1c0ad391e"
+    },
+    "chapter-3/assets/animation/royalunique-attack-4.png": {
+      "bytes": 26454,
+      "sha256": "d09a8c4995dbd6d557e42ab23e3e47bc116663fc2e60ed772c829400b2d457b3"
+    },
+    "chapter-3/assets/animation/royalunique-death-1.png": {
+      "bytes": 34283,
+      "sha256": "fb7fb8186ae5d005225b5f8e06cf19108a5873f788b679fc5b9615baa702645b"
+    },
+    "chapter-3/assets/animation/royalunique-death-2.png": {
+      "bytes": 32960,
+      "sha256": "c31b64222716fe3f7a93c7630708f7da66770a1f9528e125049809490e884a78"
+    },
+    "chapter-3/assets/animation/royalunique-death-3.png": {
+      "bytes": 26107,
+      "sha256": "8a05f1c1bfc173ff822ae2983979c68905e89a1dae6b6be46c6e9102d3954318"
+    },
+    "chapter-3/assets/animation/royalunique-death-4.png": {
+      "bytes": 15866,
+      "sha256": "dff67c456c6bbede45242416067a7d895830f129b7828fa36300b29e16f56b1f"
+    },
+    "chapter-3/assets/animation/royalunique-hit-1.png": {
+      "bytes": 33263,
+      "sha256": "0cdd7570970723e395ba993c9ccfbeefc67f310b56c73a6411ba0e9440ddcf29"
+    },
+    "chapter-3/assets/animation/royalunique-hit-2.png": {
+      "bytes": 32715,
+      "sha256": "aa282e88706e5d0b7fd9729a9068485aa51cb772d7f73ec6f68132f3ec06fad6"
+    },
+    "chapter-3/assets/animation/royalunique-hit-3.png": {
+      "bytes": 33012,
+      "sha256": "8704fddbbcbbc674de2a0d982420f582973c6b2547a8dfd2c692b2ae8a5da9d4"
+    },
+    "chapter-3/assets/animation/royalunique-hit-4.png": {
+      "bytes": 33722,
+      "sha256": "85edfccb0022fb69be47d05f7eba58a08454be622d61516c3074e513108f33d2"
+    },
+    "chapter-3/assets/animation/royalunique-idle.png": {
+      "bytes": 32138,
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97"
+    },
+    "chapter-3/assets/animation/royalunique-walk-1.png": {
+      "bytes": 32138,
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97"
+    },
+    "chapter-3/assets/animation/royalunique-walk-2.png": {
+      "bytes": 32006,
+      "sha256": "35208aad0226f8199da32408baf2c5931c76cd6bb3aa7ebd0d156ca57b7adc5b"
+    },
+    "chapter-3/assets/animation/royalunique-walk-3.png": {
+      "bytes": 31297,
+      "sha256": "06500b1092738ac88585a8e43e8bbf6dbfcffe0890267069d5e4e3d6ae2cc050"
+    },
+    "chapter-3/assets/animation/royalunique-walk-4.png": {
+      "bytes": 31295,
+      "sha256": "cefaf0c0c006a2143d83d0126a999aead3dc664643281d118a17d2efa1d193cb"
+    },
+    "chapter-3/assets/canyon-rock-v1.png": {
+      "bytes": 161047,
+      "sha256": "f7f9bfe85b56f8ef76bd16c5743f0ef446a85df270edf59b0846cd0937b7bf97"
+    },
+    "chapter-3/assets/ground-canyon.png": {
+      "bytes": 428863,
+      "sha256": "608e0aa66f32d755c97c7a1d87fd3e529a63d61af664b3bc6ff0c2bfc015fce6"
+    },
+    "chapter-3/assets/ground-wall.png": {
+      "bytes": 456990,
+      "sha256": "37c4ea4ce7aa3ec061c1827d5645e7f56dfd01eccfddaac2f061caedbb05a34f"
+    },
+    "chapter-3/assets/portrait-royalunique.png": {
+      "bytes": 5284,
+      "sha256": "e6349f9b27224f282ae6f90643b6b0051c67206515f51b94a1200f8ec218b337"
+    },
+    "chapter-3/assets/royal-wall-v1.png": {
+      "bytes": 130632,
+      "sha256": "1d8287f547e29c269a7b098399090d5acf6a0eac9028d7c7ba87f9ac9d9d599f"
+    },
+    "chapter-3/game.js": {
+      "bytes": 46,
+      "sha256": "e5d24aefd283af341a62b7c06adb49e23a23d5570bc1154ac9d1827e16513328"
+    },
+    "game.js": {
+      "bytes": 467966,
+      "sha256": "4f404dc2847024786abf0d9d9f480ac5d97e91f07cbe07f1ee3897f8f75ce1b1"
+    },
+    "game.json": {
+      "bytes": 334,
+      "sha256": "78f4c254b0d789d140d549ec3702cc84f8638b835d8ca516eed71b0d57253629"
+    },
+    "project.config.json": {
+      "bytes": 7679,
+      "sha256": "b9e7b842f220a326a3b7acf116e10c8d54754493dc0824bcd1ecc2b6f732e3a6"
+    },
+    "resources/assets/animation/archer-tower-east-1.png": {
+      "bytes": 40024,
+      "sha256": "074adb1b986e7e8c1c2eed48191c9180847b25786d8f1842efb2f8215356b23d"
+    },
+    "resources/assets/animation/archer-tower-east-2.png": {
+      "bytes": 40342,
+      "sha256": "071edb59ea067afbadd9696b0f84dcccd4185fe9ff4249a5b035224efaf17d3a"
+    },
+    "resources/assets/animation/archer-tower-east-3.png": {
+      "bytes": 42740,
+      "sha256": "291dcb33be6289f13786aff74dcc01f01c2c0aac367cf46b194a8c9db1be48ff"
+    },
+    "resources/assets/animation/archer-tower-east-4.png": {
+      "bytes": 40244,
+      "sha256": "723079bdc1defe5339a5809d37fd81b51647b7d11c92f409cf38de6942bea545"
+    },
+    "resources/assets/animation/archer-tower-north-1.png": {
+      "bytes": 37183,
+      "sha256": "bb451d503f39d716e8676e52eb0c782b9af65f12014ac0f01594a1d49acd4f63"
+    },
+    "resources/assets/animation/archer-tower-north-2.png": {
+      "bytes": 37553,
+      "sha256": "ef314e4b66165ff3b2a544702c11e835f9feb901181d7b4b99f44dc25f1f3fba"
+    },
+    "resources/assets/animation/archer-tower-north-3.png": {
+      "bytes": 36918,
+      "sha256": "8d2b62d3ad25d14ea368b0918d01f173a42097f731dd891cd8090e458c5520d3"
+    },
+    "resources/assets/animation/archer-tower-north-4.png": {
+      "bytes": 37426,
+      "sha256": "f6c16b1f7de16af5ba25079f6a961ea9c9323509c042a2604a0763cfd6f6632c"
+    },
+    "resources/assets/animation/archer-tower-south-1.png": {
+      "bytes": 35374,
+      "sha256": "24f13603c752c537606500f0110d0553c7a29de042a7b3da4f2d3d7e3d4cefcd"
+    },
+    "resources/assets/animation/archer-tower-south-2.png": {
+      "bytes": 35522,
+      "sha256": "4921982d8c5156c29fe39e5376c8c3351c93ca3c41b4406a2d20932f953eecc9"
+    },
+    "resources/assets/animation/archer-tower-south-3.png": {
+      "bytes": 36632,
+      "sha256": "9e3acbd1220ddea137be6e7f964451f4329445386413d296088ff05c85930a3a"
+    },
+    "resources/assets/animation/archer-tower-south-4.png": {
+      "bytes": 35377,
+      "sha256": "5a9fbb0fa4131ac53c74d60a87c05d50e1cb734e6fbe18f13fdd5d54be386398"
+    },
+    "resources/assets/animation/archer-tower-west-1.png": {
+      "bytes": 39984,
+      "sha256": "e76a0cc6126cea1a58db046a7d06008fa5bf37fcd103e5652716c9fec0203066"
+    },
+    "resources/assets/animation/archer-tower-west-2.png": {
+      "bytes": 40210,
+      "sha256": "3540b702393f5b97e6f573bb7e1bbafca3076f00b2d6485b9360d4978d009fcd"
+    },
+    "resources/assets/animation/archer-tower-west-3.png": {
+      "bytes": 41515,
+      "sha256": "57f90cc13bb23f986f7ba3e8cfeb65c156d9227c688692aa08bfa886845fdc46"
+    },
+    "resources/assets/animation/archer-tower-west-4.png": {
+      "bytes": 39178,
+      "sha256": "20ad6ff4e48d2becb75bd646902002e4079a41d365ed788d6aeb8d85c1016010"
+    },
+    "resources/assets/animation/ballista-tower-east-1.png": {
+      "bytes": 18314,
+      "sha256": "790c9514744c548c8bcd4e35570abccdedbe712394dc8d03def3d2a83c980b56"
+    },
+    "resources/assets/animation/ballista-tower-east-2.png": {
+      "bytes": 18251,
+      "sha256": "49dd177bba8e38a845367a46700591fbf88026a3170b05dd61b8d9d58defc7f7"
+    },
+    "resources/assets/animation/ballista-tower-east-3.png": {
+      "bytes": 18150,
+      "sha256": "aa95c79d6dfb64d45d685784ceba54ccacd290313eb8ccbd763fcdc818975356"
+    },
+    "resources/assets/animation/ballista-tower-east-4.png": {
+      "bytes": 18346,
+      "sha256": "aec5bb4758054980a3d6afdace1b606a8cc10f8ae33cadcf0287b8a77ce45d12"
+    },
+    "resources/assets/animation/ballista-tower-north-1.png": {
+      "bytes": 18461,
+      "sha256": "1b722f7d92db6be2db882253dbf08cb1c9ae3b98c456c64aa9bc3570ebbded83"
+    },
+    "resources/assets/animation/ballista-tower-north-2.png": {
+      "bytes": 18488,
+      "sha256": "d9cddc68942690a2b016c0336804220394446a7976f83c316f6331fc92258748"
+    },
+    "resources/assets/animation/ballista-tower-north-3.png": {
+      "bytes": 18183,
+      "sha256": "f26436f94f096d4359347b1ae187db7d5015d7f725926da11bdc9229b3eef7de"
+    },
+    "resources/assets/animation/ballista-tower-north-4.png": {
+      "bytes": 18455,
+      "sha256": "9ed25b40ae2479be8dfe8eeff99c12c85a2cba75cb2727e2b07f681394f37ac0"
+    },
+    "resources/assets/animation/ballista-tower-south-1.png": {
+      "bytes": 18402,
+      "sha256": "7eb4403a9f0ffb3a8cac072d78ed78947e50a554d31197b1175245df203b5b64"
+    },
+    "resources/assets/animation/ballista-tower-south-2.png": {
+      "bytes": 18201,
+      "sha256": "da8700fa47950b555fdde86ef82e3a3eaab74096df0c8a495e03ab0dbd010ca4"
+    },
+    "resources/assets/animation/ballista-tower-south-3.png": {
+      "bytes": 18073,
+      "sha256": "41cb8a980c40b73bad38c4d9971a5df62e7bea7805b10b909021e4f84b5ecadd"
+    },
+    "resources/assets/animation/ballista-tower-south-4.png": {
+      "bytes": 18427,
+      "sha256": "caf5aff3e7b2368229a243b44f721e6c4181478dcc641a868656c0df3d8ad30a"
+    },
+    "resources/assets/animation/ballista-tower-west-1.png": {
+      "bytes": 18383,
+      "sha256": "f59d84ee630eda5f7e3dd2ed7705a45ee5d94feecd60d6da2832e9b26a321a56"
+    },
+    "resources/assets/animation/ballista-tower-west-2.png": {
+      "bytes": 18220,
+      "sha256": "b8c84f0a4b2f87e3d7984485767d60e873314d4cfe03d48efb69e1385c5f7c5e"
+    },
+    "resources/assets/animation/ballista-tower-west-3.png": {
+      "bytes": 18125,
+      "sha256": "fd3cdb1c7b456314e062142dd05549d48aa81ee878156ee1c3b96f558ac2feaf"
+    },
+    "resources/assets/animation/ballista-tower-west-4.png": {
+      "bytes": 18391,
+      "sha256": "e6f5ad632975c0c6f30b618f8304472370bf9d1dbeea7781455ebbfc4105d432"
+    },
+    "resources/assets/animation/brute-attack-1.png": {
+      "bytes": 31846,
+      "sha256": "52e6ba808c24b6212ce0bb09bca932ea9dc29a31984ba9f1effa8a79664470b4"
+    },
+    "resources/assets/animation/brute-attack-2.png": {
+      "bytes": 32238,
+      "sha256": "c7b66562ba471c26543beed750501ef6514d395527c972cc2a79c55cfa4d71b5"
+    },
+    "resources/assets/animation/brute-attack-3.png": {
+      "bytes": 30094,
+      "sha256": "0e3978b8e2e689a99cbd77c77d1f0c781523b2f4bdfdff9f15bf07af4d4ba5d0"
+    },
+    "resources/assets/animation/brute-attack-4.png": {
+      "bytes": 31960,
+      "sha256": "155783e18f684e92fd41990fc4cb6ab67f5b21f1ff94d8c5e559a28dc554c404"
+    },
+    "resources/assets/animation/brute-death-1.png": {
+      "bytes": 47027,
+      "sha256": "60a7a0bd9f25cf9a9d712e914a6299cf2cbc7c5a926a82c85edc1b21748ebaa5"
+    },
+    "resources/assets/animation/brute-death-2.png": {
+      "bytes": 42071,
+      "sha256": "e2a5860ef656968e883336a610a80278c1f9c3424d64f44bc915468fb47e0469"
+    },
+    "resources/assets/animation/brute-death-3.png": {
+      "bytes": 37265,
+      "sha256": "727b766aacc0827c6d6048942289d448f3d3aa6b6f26fd8c81aff9640aad3d36"
+    },
+    "resources/assets/animation/brute-death-4.png": {
+      "bytes": 30915,
+      "sha256": "f63b99ef1d069ea7898432054e8df2bb7c1866613cb849014b04e6254422e54d"
+    },
+    "resources/assets/animation/brute-hit-1.png": {
+      "bytes": 44788,
+      "sha256": "68b60f29b3b2847bfdd8019837bec7003907de625e7b704d0201d56cba986721"
+    },
+    "resources/assets/animation/brute-hit-2.png": {
+      "bytes": 43095,
+      "sha256": "c6908f9be32fde09216a5613dfd9d91f7f60d7dc152c725d9406204588031121"
+    },
+    "resources/assets/animation/brute-hit-3.png": {
+      "bytes": 41019,
+      "sha256": "52fee15f546aea004a367a9fd5f77ddec29341c0a5f3ddef45e81ae865435681"
+    },
+    "resources/assets/animation/brute-hit-4.png": {
+      "bytes": 44503,
+      "sha256": "fe598e0914f8342b97a5a265ef9656b81c18d00da1b92e74c0871835ed9abfd5"
+    },
+    "resources/assets/animation/brute-idle.png": {
+      "bytes": 44840,
+      "sha256": "b4c552f28b30dda0b8340c27adc80f5becd69a5234bf7a283f21d0c387d67b2b"
+    },
+    "resources/assets/animation/brute-walk-1.png": {
+      "bytes": 42363,
+      "sha256": "73617f4e91ea5a4c9dea7d445ce67f25e502a7fb4d7d7832d291fe7ea661a5dc"
+    },
+    "resources/assets/animation/brute-walk-2.png": {
+      "bytes": 40294,
+      "sha256": "c3c577edd52858a9d748806523536e16454f3f4a8a98605e10df5339e3332692"
+    },
+    "resources/assets/animation/brute-walk-3.png": {
+      "bytes": 40816,
+      "sha256": "0b4f369a0881ce5b8d1b9fd49191bfa9013bc43a2078139e5ac935515508ef4d"
+    },
+    "resources/assets/animation/brute-walk-4.png": {
+      "bytes": 40438,
+      "sha256": "15b306d4055319a0dec11167f9461cc26d67c1f03cce7cd237b9acf83e0dde31"
+    },
+    "resources/assets/animation/cannon-tower-east-1.png": {
+      "bytes": 34126,
+      "sha256": "1a303f4733fbce9c4a5d3e733da5d382b83799d22d696b74c2eafc60846f99d7"
+    },
+    "resources/assets/animation/cannon-tower-east-2.png": {
+      "bytes": 35786,
+      "sha256": "92bdc8a7a9ec118b3e317a3bc9fefc85a97cb41519f6c9ff9a2b7a958880135d"
+    },
+    "resources/assets/animation/cannon-tower-east-3.png": {
+      "bytes": 38487,
+      "sha256": "c690faa3eb275129c6724f0ca8904a1cb6bfaebc8efaf48156607328d33e0cd3"
+    },
+    "resources/assets/animation/cannon-tower-east-4.png": {
+      "bytes": 34339,
+      "sha256": "83b1c189e6c4acaaf05d652ee447e9fef7d3a6df13cfa71b9dfc19d38bf4c41c"
+    },
+    "resources/assets/animation/cannon-tower-north-1.png": {
+      "bytes": 34813,
+      "sha256": "b926b1cf40f9a6bd6634e051abc880801b2c379eb198ed9c2dcbef2245cbc002"
+    },
+    "resources/assets/animation/cannon-tower-north-2.png": {
+      "bytes": 36415,
+      "sha256": "3549b9e8dd9fa1aa2fe4f85aeeec3d11f4fd997b96690a74db81dc57be82b232"
+    },
+    "resources/assets/animation/cannon-tower-north-3.png": {
+      "bytes": 38175,
+      "sha256": "d0340f35a76b63ce1d6680924355cba0761db99710373a4f30d2c9185deb41c7"
+    },
+    "resources/assets/animation/cannon-tower-north-4.png": {
+      "bytes": 34567,
+      "sha256": "0ad996dcc68981b6effffd1bba05f10984b139a3274846e5421cebef97292179"
+    },
+    "resources/assets/animation/cannon-tower-south-1.png": {
+      "bytes": 34127,
+      "sha256": "8bdf964300ffa9773093d7f06557caf0e722104d941756fd41c0269b2d970f36"
+    },
+    "resources/assets/animation/cannon-tower-south-2.png": {
+      "bytes": 34788,
+      "sha256": "21c1fa7b494ec0326ecfdb259dff91768333f44a631aadcde18e5c379dcb1cc8"
+    },
+    "resources/assets/animation/cannon-tower-south-3.png": {
+      "bytes": 35970,
+      "sha256": "66442a8f5ea10885cfb2cc62a422fc63feb91ae2e826a10ea9ede4aa64163b39"
+    },
+    "resources/assets/animation/cannon-tower-south-4.png": {
+      "bytes": 33948,
+      "sha256": "737a9b6b0144fbf74fa4ddf055a7f496949912320e56c1e171a655d18a22bb5f"
+    },
+    "resources/assets/animation/cannon-tower-west-1.png": {
+      "bytes": 33904,
+      "sha256": "0bcb7c9c67fbaedf2f60edb9aff99faa31a7c93af2cba5df99c4f706ab46b0cc"
+    },
+    "resources/assets/animation/cannon-tower-west-2.png": {
+      "bytes": 35230,
+      "sha256": "d73585f3e6cf7c3bb430510cc30de43afb261426365f174f0c0fe8116424c8b4"
+    },
+    "resources/assets/animation/cannon-tower-west-3.png": {
+      "bytes": 37200,
+      "sha256": "f97272bf5e48ee04b275edd72bd1398b39ccc2d075588ec93294811693a55948"
+    },
+    "resources/assets/animation/cannon-tower-west-4.png": {
+      "bytes": 33985,
+      "sha256": "62d11385832218d2ee083fb560aa6385c876aff7afecbcc8962de9385e788849"
+    },
+    "resources/assets/animation/castle-impact-1.png": {
+      "bytes": 3762,
+      "sha256": "c8a5204e0718b388c584ea1543c259f6bdf58ec5ab4e52fb2032a78a696437d8"
+    },
+    "resources/assets/animation/castle-impact-2.png": {
+      "bytes": 2273,
+      "sha256": "1f3aff68c408c7962df8dfe824e77198526d8a20914f9925b81a42c892cc5984"
+    },
+    "resources/assets/animation/castle-impact-3.png": {
+      "bytes": 2176,
+      "sha256": "443f89d9f850f04636fbbfa8eeb6564d54fcb83911e688cd8c82dad7b2e82b20"
+    },
+    "resources/assets/animation/flame-tower-east-1.png": {
+      "bytes": 18097,
+      "sha256": "e85ad4e9c9e8e92f036a68d4d12244d9a503863707f4d66f6c5f307c74da84bf"
+    },
+    "resources/assets/animation/flame-tower-east-2.png": {
+      "bytes": 18256,
+      "sha256": "e2373cdfd1c21afed91bd5668ede458b3f58e0f6e9596b3039cdc11e04ff9939"
+    },
+    "resources/assets/animation/flame-tower-east-3.png": {
+      "bytes": 18215,
+      "sha256": "f83788965b96432c32eb23f8c25f48b7bcc835deb523718faa1a83b2060b95c7"
+    },
+    "resources/assets/animation/flame-tower-east-4.png": {
+      "bytes": 18225,
+      "sha256": "856ee0f070eb8a433e27a22dfed0655ca2a3ca04dc79dd6d886309861cfd9614"
+    },
+    "resources/assets/animation/flame-tower-north-1.png": {
+      "bytes": 18208,
+      "sha256": "b12ee28911616ddb491055b0e185eb511b92d2e75ead7cfad0a1b93e09c08404"
+    },
+    "resources/assets/animation/flame-tower-north-2.png": {
+      "bytes": 18316,
+      "sha256": "b22cfffc3c5fc8e71a0c711acdf49fbf06ff50817658b12873e0d65acd755d33"
+    },
+    "resources/assets/animation/flame-tower-north-3.png": {
+      "bytes": 18324,
+      "sha256": "76fa3301f2c62332f6c367d563908715365f9fca6b2ae968cdbb4857663cf051"
+    },
+    "resources/assets/animation/flame-tower-north-4.png": {
+      "bytes": 18359,
+      "sha256": "490c30860d5010182531a3e7fc906afcb04b8349d69c3a86191f40dbb2ea052e"
+    },
+    "resources/assets/animation/flame-tower-south-1.png": {
+      "bytes": 18230,
+      "sha256": "b95ab3b40cb4e6a3156f7e6e8b3a00b26aa410fd525d8921bb484062d9deed3d"
+    },
+    "resources/assets/animation/flame-tower-south-2.png": {
+      "bytes": 18171,
+      "sha256": "c4f1eec4873f3dc9aa1e67359b45c06ed3fd1d8310f802eb1f85593e6bb42726"
+    },
+    "resources/assets/animation/flame-tower-south-3.png": {
+      "bytes": 18079,
+      "sha256": "a8a506b35500e9e5e88f8d51e52acbe6064b483f060725cee767ccaeddbc5e9d"
+    },
+    "resources/assets/animation/flame-tower-south-4.png": {
+      "bytes": 18083,
+      "sha256": "e803e28c573d4c5965840b5a6ac9a5124781d240b31e0d21990b21d3ac2a6304"
+    },
+    "resources/assets/animation/flame-tower-west-1.png": {
+      "bytes": 18071,
+      "sha256": "5fe3dc080dddc84691e345d4ef339ed21f22a6f767535b86e5ff1a7323208a17"
+    },
+    "resources/assets/animation/flame-tower-west-2.png": {
+      "bytes": 18220,
+      "sha256": "7a89e5a4eb9489dbd715f64704ce750bde09d7c073d8c51d7e0e9d8ced01c2d3"
+    },
+    "resources/assets/animation/flame-tower-west-3.png": {
+      "bytes": 18170,
+      "sha256": "7efd6a0ab8a8eed2fee0136bc2dba3fa4119ef683ecba429f3a1ec24655db627"
+    },
+    "resources/assets/animation/flame-tower-west-4.png": {
+      "bytes": 18182,
+      "sha256": "c7ef2eb4e85d4a59b0d3b8e54a69dc069288adffd5e9f4fc16f03f57ee481e00"
+    },
+    "resources/assets/animation/goblin-attack-1.png": {
+      "bytes": 24891,
+      "sha256": "23d15ff2c946a0d93c2c9dd96c7a93d02b2571c687e120ebcfbe1f93a9a5d32b"
+    },
+    "resources/assets/animation/goblin-attack-2.png": {
+      "bytes": 26235,
+      "sha256": "e741380fcbaca746a757243457ffe0e8843b5fa6093997a14a8449c1cc4a1702"
+    },
+    "resources/assets/animation/goblin-attack-3.png": {
+      "bytes": 24541,
+      "sha256": "f88d4f1f9858b32564378c148e4848409222500c19b25a5129fe777103c77011"
+    },
+    "resources/assets/animation/goblin-attack-4.png": {
+      "bytes": 26152,
+      "sha256": "5f30dd850d1c3d322e329644e780db219ae4d46f0c4a9c5d6062fa2157668539"
+    },
+    "resources/assets/animation/goblin-death-1.png": {
+      "bytes": 36402,
+      "sha256": "8297446d19cd5da9b6631ea82c7454c1480cb35cb076872df500ecbcf5587f17"
+    },
+    "resources/assets/animation/goblin-death-2.png": {
+      "bytes": 34714,
+      "sha256": "c4979b053aa69fcc90fabfad37095129ac7c8e7d61e13852f3aeb290f0d0a826"
+    },
+    "resources/assets/animation/goblin-death-3.png": {
+      "bytes": 31078,
+      "sha256": "006ddd803974afed808984e549730b8b7c2791a7e81465f2ec46ad26dcae2d51"
+    },
+    "resources/assets/animation/goblin-death-4.png": {
+      "bytes": 26102,
+      "sha256": "0f71ea58a0b6641df4f8bc22f883e44e298abac602ae1c70d6aacfb92f4146b8"
+    },
+    "resources/assets/animation/goblin-hit-1.png": {
+      "bytes": 40529,
+      "sha256": "67539f808f7bdc18878f50c39245a85993034318ea8451e66c0a4adad01659f5"
+    },
+    "resources/assets/animation/goblin-hit-2.png": {
+      "bytes": 38534,
+      "sha256": "735929fe8f13bd4bb1801127694b92148c1cedd2a9331217257c5eccf14538a5"
+    },
+    "resources/assets/animation/goblin-hit-3.png": {
+      "bytes": 38283,
+      "sha256": "78246eb9c89296af426da18e0d35a05c7ff02062279ff5852654d7cb4520623d"
+    },
+    "resources/assets/animation/goblin-hit-4.png": {
+      "bytes": 40475,
+      "sha256": "db4915481a2d1e9f5a7bf336d00a5897e5d067ad38010c3ae76f9c4037fa0f10"
+    },
+    "resources/assets/animation/goblin-idle.png": {
+      "bytes": 41052,
+      "sha256": "3debb62a65c991935be50a9a0b426d0764ddb90230645ea5e0cfeb70ab9146d1"
+    },
+    "resources/assets/animation/goblin-walk-1.png": {
+      "bytes": 38767,
+      "sha256": "021b59994edafbb32a39c812726960cd9bfb50ae2a6cb0e1aca55904eb3017ea"
+    },
+    "resources/assets/animation/goblin-walk-2.png": {
+      "bytes": 35413,
+      "sha256": "051b2b9e14cd4517da74c8b62e33114e2f34b1d6d140b4ffaf13c97deb25dbd9"
+    },
+    "resources/assets/animation/goblin-walk-3.png": {
+      "bytes": 36485,
+      "sha256": "622b3ee9876c1277fcdb8ab0c5cd91cdbc0ce181e406962424767a198316d508"
+    },
+    "resources/assets/animation/goblin-walk-4.png": {
+      "bytes": 38919,
+      "sha256": "2f090e43a4b63c2a38160c7e4ea55826770cc14960cbed9ad1f44cd0a1ec9f4c"
+    },
+    "resources/assets/animation/mage-tower-east-1.png": {
+      "bytes": 31647,
+      "sha256": "d89bc05a65169936db0d70425d82e296081893ae33391f6c7a7619a92476de1e"
+    },
+    "resources/assets/animation/mage-tower-east-2.png": {
+      "bytes": 34892,
+      "sha256": "10a1da0503c98009e36c89f6161262eee8583b5e642fd984a47459b5c28ab2c9"
+    },
+    "resources/assets/animation/mage-tower-east-3.png": {
+      "bytes": 38177,
+      "sha256": "89def54136706aa39afcc697bdf90580dfc601038640a407cb230f8087303fff"
+    },
+    "resources/assets/animation/mage-tower-east-4.png": {
+      "bytes": 32543,
+      "sha256": "f81ba6726464182f3a797e613fd27b8064573a06c4466ea0bd5156f3ed5b6b18"
+    },
+    "resources/assets/animation/mage-tower-north-1.png": {
+      "bytes": 31483,
+      "sha256": "5558ef687a4bde1fcd1db4035d0bd1ff992a8ff0001d7d35e717d8eebdd7270d"
+    },
+    "resources/assets/animation/mage-tower-north-2.png": {
+      "bytes": 33969,
+      "sha256": "50d4c6c4c108804783d61353e7738f01cad32da257bfa6ae7f9e196c2c50a542"
+    },
+    "resources/assets/animation/mage-tower-north-3.png": {
+      "bytes": 34140,
+      "sha256": "2e98029a1d5322fbc145a51d0a1410d46f049f481b1464a88cdeb0d23ad54390"
+    },
+    "resources/assets/animation/mage-tower-north-4.png": {
+      "bytes": 31175,
+      "sha256": "9e55f810eed64bc1c5b29d70e1fd6c3cc962242ee02bcf2ad8e3f593492756d9"
+    },
+    "resources/assets/animation/mage-tower-south-1.png": {
+      "bytes": 30109,
+      "sha256": "4f997251b5f45774560be25dbe9c9461b862bcaec2e82e3d5056841ac4ac41a2"
+    },
+    "resources/assets/animation/mage-tower-south-2.png": {
+      "bytes": 32270,
+      "sha256": "a430e668fcd572bac1a5461995bda1eff28f2e9f843e557b7f63b6bea03fa65c"
+    },
+    "resources/assets/animation/mage-tower-south-3.png": {
+      "bytes": 33924,
+      "sha256": "443fc353916044cb32b720f73562078d1b84ef9fe35a74780aa6ff5dc91cea12"
+    },
+    "resources/assets/animation/mage-tower-south-4.png": {
+      "bytes": 29879,
+      "sha256": "27c6691a48078e25024c97659af8282589989ae4ac50cd1d99d427a8a744507c"
+    },
+    "resources/assets/animation/mage-tower-west-1.png": {
+      "bytes": 31682,
+      "sha256": "38782f8cc3b670f529f072d47584a821ba392ac6fc663df2a1d33d48996cb2f4"
+    },
+    "resources/assets/animation/mage-tower-west-2.png": {
+      "bytes": 34947,
+      "sha256": "f9ca4d78a7ee6a4fe57e8d2397e70695ede6427499a4f3a659be5b0917d8e4bf"
+    },
+    "resources/assets/animation/mage-tower-west-3.png": {
+      "bytes": 38137,
+      "sha256": "22212b15e85cf354dcdc040ed9483e5345153a883421eecb83af96b6419007bc"
+    },
+    "resources/assets/animation/mage-tower-west-4.png": {
+      "bytes": 31338,
+      "sha256": "246f4eb2a6a4c572622ff46cc448489cb301d0a9b147d0640359b91528224fa0"
+    },
+    "resources/assets/animation/raider-attack-1.png": {
+      "bytes": 34812,
+      "sha256": "947e57247e3ecd6895e65cef8f4ca9d159ee9682a0a36290fc9b4afc8b10e018"
+    },
+    "resources/assets/animation/raider-attack-2.png": {
+      "bytes": 31602,
+      "sha256": "e1d44d0c39f0bb5561d2ef1a5003ada764da69a483922ad73c37bc26481f51ed"
+    },
+    "resources/assets/animation/raider-attack-3.png": {
+      "bytes": 35740,
+      "sha256": "d56dce11a5682708efdaca3b4f4170ad0130ccb04400dae61e63f97d9ed98b3b"
+    },
+    "resources/assets/animation/raider-attack-4.png": {
+      "bytes": 36311,
+      "sha256": "3fffe051faa244bd3bf9c0f9d66138eeb41dc071c5a849efabbee21c29c3fb7e"
+    },
+    "resources/assets/animation/raider-death-1.png": {
+      "bytes": 38712,
+      "sha256": "3f15633e09fb5404dfe0890194fd2b24969aaeb1d2ca784ce5f1d2334ac0ea2a"
+    },
+    "resources/assets/animation/raider-death-2.png": {
+      "bytes": 33154,
+      "sha256": "44dbea830f8b54f572cd631421562e81c047d27c4b50a7ff234045edc267d8d3"
+    },
+    "resources/assets/animation/raider-death-3.png": {
+      "bytes": 30456,
+      "sha256": "d53f9f946b4cdb023904858f59a29938748d5f9bd08bfd0bb49b8c0e60267789"
+    },
+    "resources/assets/animation/raider-death-4.png": {
+      "bytes": 26661,
+      "sha256": "01a28e677106df7ee8fa009f5fe74d9535a3b6f3efeabe1bbcf6171fc56ffe99"
+    },
+    "resources/assets/animation/raider-hit-1.png": {
+      "bytes": 40628,
+      "sha256": "77c9a66525185394aa2ef03fef7f76a225e5814a30f7081ab7eb6c282248a85d"
+    },
+    "resources/assets/animation/raider-hit-2.png": {
+      "bytes": 39672,
+      "sha256": "a1f83915451ecb3680edf773977507fc40247cfe35d8612e783a0021722d5b40"
+    },
+    "resources/assets/animation/raider-hit-3.png": {
+      "bytes": 37005,
+      "sha256": "21842206585d28aaeaf56509265800557826954a4a9a620583f7b611031e86b1"
+    },
+    "resources/assets/animation/raider-hit-4.png": {
+      "bytes": 37888,
+      "sha256": "7fdf562e646e2505bca1f65a990368e767c44a9a0a19125fa245a3dfc433ab05"
+    },
+    "resources/assets/animation/raider-idle.png": {
+      "bytes": 34395,
+      "sha256": "8626d489f63b7e8200d5a7e5d1097136f7168d780469c02d57b606110450a18d"
+    },
+    "resources/assets/animation/raider-walk-1.png": {
+      "bytes": 35720,
+      "sha256": "c2ee1c08b1b903d5c12c35c388d2a9f81e2ced22ec8019543b871fa147770c01"
+    },
+    "resources/assets/animation/raider-walk-2.png": {
+      "bytes": 34492,
+      "sha256": "e27a427119adeb80a425e9d306a39e10a0f79cd19dfa218932fc5ee52fe8909e"
+    },
+    "resources/assets/animation/raider-walk-3.png": {
+      "bytes": 35715,
+      "sha256": "7db5f1347813e2b94b21e876ac5ac8e855231e1f8f26b26a78c62e3d6b3db206"
+    },
+    "resources/assets/animation/raider-walk-4.png": {
+      "bytes": 34736,
+      "sha256": "64937d6380e8fab01c356215ca6c18003f32f51bb8c471f35d017bd7365cb535"
+    },
+    "resources/assets/animation/soldier-attack-1.png": {
+      "bytes": 34046,
+      "sha256": "4399e52ebcfa2e14cae806d1acae7de52a85486cf79c961c6b04b7a794efd861"
+    },
+    "resources/assets/animation/soldier-attack-2.png": {
+      "bytes": 38185,
+      "sha256": "8a9af286a3cb1c35fcfbf1b700a771f7a7228a28e5c3deebdd4f1e1c246d4190"
+    },
+    "resources/assets/animation/soldier-attack-3.png": {
+      "bytes": 32815,
+      "sha256": "cd421935d10f224b0206ca32db5580a48015eca598754f45d2b43a41106c693d"
+    },
+    "resources/assets/animation/soldier-attack-4.png": {
+      "bytes": 32800,
+      "sha256": "09969dec5bf21be39a93c40b79b057b1c618fd01eba4f004867126fa9ab23a01"
+    },
+    "resources/assets/animation/soldier-death-1.png": {
+      "bytes": 31274,
+      "sha256": "629f9cb730496d029dfd678bf54d27cda14672a8af73838c7f025c238bc110d5"
+    },
+    "resources/assets/animation/soldier-death-2.png": {
+      "bytes": 31928,
+      "sha256": "e7ca486359efb0624ecc195d39f084a2a8856dca6d19e191a584d53fa27196b5"
+    },
+    "resources/assets/animation/soldier-death-3.png": {
+      "bytes": 30930,
+      "sha256": "ad54775fd8e773054f2e0c26ca5a96ca9d514e680058f5faf866327e1043d8ea"
+    },
+    "resources/assets/animation/soldier-death-4.png": {
+      "bytes": 22832,
+      "sha256": "c913a5624178f3826697abbe80cc2461a1e596a075e406413acab30a74dac899"
+    },
+    "resources/assets/animation/soldier-hit-1.png": {
+      "bytes": 41869,
+      "sha256": "e410c1db1fa7f3cb7149b93333f977d738a671e21b09167decacc36b7619d4f1"
+    },
+    "resources/assets/animation/soldier-hit-2.png": {
+      "bytes": 40877,
+      "sha256": "f4708111690eee360d7223aafe745130b4cd589643acb2e31155d566260f1b9f"
+    },
+    "resources/assets/animation/soldier-hit-3.png": {
+      "bytes": 41121,
+      "sha256": "122eeac23f978a0410c85560289b34e6ce462998a6c78681b5afcf6585b16cd8"
+    },
+    "resources/assets/animation/soldier-hit-4.png": {
+      "bytes": 41148,
+      "sha256": "59668e515be423e008d657648036ef510d0cb2673b698ba40d04723e1cfb13e6"
+    },
+    "resources/assets/animation/soldier-idle.png": {
+      "bytes": 35408,
+      "sha256": "c68353e5ca6c800c0c281b64ae7eb4f70acf1ee8448652890c29ad83ec22237a"
+    },
+    "resources/assets/animation/soldier-walk-1.png": {
+      "bytes": 34885,
+      "sha256": "7be2a827ebdfa67314e05d679d89aace406b04824e2957d9b564e6cefb6ee606"
+    },
+    "resources/assets/animation/soldier-walk-2.png": {
+      "bytes": 32865,
+      "sha256": "b5f0b6a1487f1cbdd7c9c36519b7bbe6ab7e7d974f44119cd7449a85804a08cc"
+    },
+    "resources/assets/animation/soldier-walk-3.png": {
+      "bytes": 34287,
+      "sha256": "f7ec27b4b02bb9aeae6ba85ddb8cf8fabae1f14efc34d8a07171cf8a47486dbe"
+    },
+    "resources/assets/animation/soldier-walk-4.png": {
+      "bytes": 34810,
+      "sha256": "cc7f5c0b8f78abdb0872b46dabf888626d6a669a17e9406bb931d4b220473813"
+    },
+    "resources/assets/archer-tower.png": {
+      "bytes": 147064,
+      "sha256": "8065edf26edabd157242755dbdd70dab5e33d7a2104bb052f831a9476e557380"
+    },
+    "resources/assets/ballista-tower.png": {
+      "bytes": 17814,
+      "sha256": "4fb461fba7a3d0788d958dd55f561a97d5fbbf6c87e3a835c3e116c784492de8"
+    },
+    "resources/assets/barracks.png": {
+      "bytes": 212358,
+      "sha256": "d04229a96f280d64d3302bb67abe47c5e9a904bc2fea7517c969625bd0e80e09"
+    },
+    "resources/assets/bush-cluster.png": {
+      "bytes": 173996,
+      "sha256": "4dfa6be4dd46c42e23d14720322006f871c6a8ba7aaa65a838bff560be43e4cd"
+    },
+    "resources/assets/cannon-tower.png": {
+      "bytes": 218247,
+      "sha256": "d36f7d0d4a89bf6460507b0d6db982772deb729a85b2482b53a05320cf1c16f5"
+    },
+    "resources/assets/castle-damage-0.png": {
+      "bytes": 138280,
+      "sha256": "8aca2b2b2e44172fffbf383c6f6205f7b7c554a0550b5e93843a0b7785490351"
+    },
+    "resources/assets/castle-damage-1.png": {
+      "bytes": 138276,
+      "sha256": "4ff5765224a2adc95d1d057986dbda3b558a69e2e0d325462d0ce37e9c513f84"
+    },
+    "resources/assets/castle-damage-2.png": {
+      "bytes": 128272,
+      "sha256": "381079781aa5ea829446f606f992531d9e7cd0790571091a28ab583e41a9c924"
+    },
+    "resources/assets/castle-damage-3.png": {
+      "bytes": 97231,
+      "sha256": "e8437707a9e11e81eb9334f3671f3df98c0b1f59a5abcb02ed4fa2f37949c553"
+    },
+    "resources/assets/cottage.png": {
+      "bytes": 206202,
+      "sha256": "3a7350d03953a161af555abfe01292b05c80eb12e32312a53b69c5adb5fe2968"
+    },
+    "resources/assets/flame-tower.png": {
+      "bytes": 17622,
+      "sha256": "a0928751dbf04de6071d6c125e40c7caaaae725e1ea90f2a583172ee54f24e26"
+    },
+    "resources/assets/ground-valley.png": {
+      "bytes": 102642,
+      "sha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783"
+    },
+    "resources/assets/haystacks.png": {
+      "bytes": 175070,
+      "sha256": "30593eda00b86bfb54ad97be181f709db42a9fed173ee43b65b1c67dcefd67a9"
+    },
+    "resources/assets/mage-tower.png": {
+      "bytes": 128172,
+      "sha256": "6d3fb01766fcfa99fc7aac44cdcfa74e63bd7e345fa1031d57e8480775996a53"
+    },
+    "resources/assets/portrait-brute.png": {
+      "bytes": 8243,
+      "sha256": "40492d4ba505ebd2b48d87ddbd87c6c33a035037110f796356185c8fec688df7"
+    },
+    "resources/assets/portrait-goblin.png": {
+      "bytes": 7562,
+      "sha256": "b6b83593dc9d017a2210a9112e9ffabc5916abf2e4420ec42e486b011c140616"
+    },
+    "resources/assets/portrait-raider.png": {
+      "bytes": 7521,
+      "sha256": "8010da0f129cb3560e22a82c404f22865d60357d0a21b9e9619b059692936d05"
+    },
+    "resources/assets/road-texture.png": {
+      "bytes": 84634,
+      "sha256": "4f2c395e83eb6b8e28705b20e318f4b17c9aea1b88a6a5f351e424f6b667ef5c"
+    },
+    "resources/assets/rock-cluster.png": {
+      "bytes": 154571,
+      "sha256": "8e6dd646500c4d629352b25c069780e8496e88fb1fbf1c454d9b53dacd3c40bf"
+    },
+    "resources/assets/tree.png": {
+      "bytes": 195958,
+      "sha256": "42f80e9411e2b03d80e21ac7e41482d4cdecab70e9b303ccf5c2bf7b57a686d5"
+    },
+    "resources/assets/ui-frame.png": {
+      "bytes": 292066,
+      "sha256": "5d5ac2923686e779a5d4c6f7dfafadd3ade3e2d9138d74227d62380cb644faac"
+    },
+    "resources/assets/ui-parchment.png": {
+      "bytes": 248435,
+      "sha256": "075eaa326a1e394926437d018b1b8625a6bee4195cbae6b820b97032c94d3fb9"
+    },
+    "resources/assets/ui-plaque.png": {
+      "bytes": 118565,
+      "sha256": "46e1b66878b5ae36219b2e4a35a294964c924abe4c3096e5e1e1f41b49fa691a"
+    },
+    "resources/assets/upgrade-standards.png": {
+      "bytes": 1916,
+      "sha256": "874b02f7bca36f52f247a4afc6b3ad05d5c292f0f05a656676b9b2b920bf1c1f"
+    },
+    "resources/assets/water-pond.png": {
+      "bytes": 223074,
+      "sha256": "b34a602e8b77c46ca6bd8ead2b121760d59e4a915bd7617b74078f3bea4b5aa3"
+    },
+    "resources/audio/build.wav": {
+      "bytes": 5778,
+      "sha256": "b39f09032e25626b759ae5b653d2f62ca70931008fecdbbc94cf3791032dfaca"
+    },
+    "resources/audio/hit.wav": {
+      "bytes": 4896,
+      "sha256": "c7797020e5507f07a71b5db6f8dfb2e71c33f8601ab98c0531515d1bac87b33a"
+    },
+    "resources/audio/lose.wav": {
+      "bytes": 13716,
+      "sha256": "54dd0add6b32847a1782e0e449fed297d712433b4d78db6d8ab838d1c20d8310"
+    },
+    "resources/audio/music.wav": {
+      "bytes": 395180,
+      "sha256": "eaab4a2d1d2bb6f4a11009b8cd47b142a545350e11c7361702806e9beb69d289"
+    },
+    "resources/audio/shoot-archer.wav": {
+      "bytes": 4014,
+      "sha256": "cd4a2d79cc0209b1d60506e2bee1a9f6aaafe7e50abbf42328ce239503267dc0"
+    },
+    "resources/audio/shoot-cannon.wav": {
+      "bytes": 9306,
+      "sha256": "66b70c4d895b9083fdedbbaed61bf35c4c41aa811a06e2d8b1ee7fdd9969343e"
+    },
+    "resources/audio/shoot-mage.wav": {
+      "bytes": 8424,
+      "sha256": "849730ae57217520ed0fb61fa9b3820c6725bf6797013a43b0c80efd3b9cc54e"
+    },
+    "resources/audio/wave.wav": {
+      "bytes": 9306,
+      "sha256": "8f198c5e8f9388650259bfaa7962f2cca555a1b0c09bf78e0c1f15cfe8c13c43"
+    },
+    "resources/audio/win.wav": {
+      "bytes": 13716,
+      "sha256": "c5f43fc0045be6dd4f5b12a1a291aa0efef1cca021f8ceaefcb7b5913a994c13"
+    },
+    "resources/game.js": {
+      "bytes": 46,
+      "sha256": "e5d24aefd283af341a62b7c06adb49e23a23d5570bc1154ac9d1827e16513328"
+    }
+  },
+  "mainBundleSha256": "4f404dc2847024786abf0d9d9f480ac5d97e91f07cbe07f1ee3897f8f75ce1b1",
+  "runtimeMatchesActiveBuild": true
+}

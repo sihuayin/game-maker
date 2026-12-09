@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-siege-walk-candidate-v1",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T12:27:25.000Z",
+  "run": {
+    "wallClockMs": 55233,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "siege-warlord-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 54028,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6026,
+        "outputTokens": 1650,
+        "totalTokens": 7676
+      }
+    }
+  ]
+}

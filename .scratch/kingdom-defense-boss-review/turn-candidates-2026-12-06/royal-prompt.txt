@@ -1,0 +1,3 @@
+Use case: precise-object-edit
+Asset type: one intermediate turn pose for an existing 2D tower defense boss sprite.
+Image 1 is the authoritative upright right-facing king commander model. Create ONE full-body sprite at the midpoint of turning toward the viewer between right-facing and left-facing. Show a single coherent body, one long-handled axe held securely with both hands, and both boots on the same baseline. Preserve the precise narrow dark visor, turquoise plume, dark navy and gold armor, cape, proportions, weapon, illustration style, camera angle and identity. No redesign, no duplicated limbs or weapons, no text, no ground shadow, no effects. Whole figure fully visible, centered on a uniform flat bright magenta (#ff00ff) background for keying.

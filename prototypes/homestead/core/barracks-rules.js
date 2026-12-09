@@ -71,11 +71,19 @@ function advanceBarracks(state,dt,positionOf,emit,groups=state.barracks) {
       if(enemy && (enemy.remove || enemy.blockedBy!==soldier)){soldier.target=null;enemy=null;}
       soldier.cool=Math.max(0,soldier.cool-dt);
       if(!enemy){
+        if(barracks.marchPath){
+          soldier.distance=Math.max(0,soldier.distance-spec.speed*dt);
+          const p=positionAlongPath(barracks.marchPath,soldier.distance),dx=p.x-soldier.x;
+          soldier.moving=soldier.distance>0;
+          soldier.x=p.x;soldier.y=p.y+(soldier.index-(spec.count-1)/2)*8;
+          if(soldier.moving){soldier.walkTime=(soldier.walkTime||0)+dt;if(Math.abs(dx)>1)soldier.facing=dx<0?-1:1;}
+        }else{
         const offset=(soldier.index-(spec.count-1)/2)*14;
         const dx=barracks.rally.x-soldier.x,dy=barracks.rally.y+offset-soldier.y,dist=Math.hypot(dx,dy),move=Math.min(dist,spec.speed*dt);
         soldier.moving=move>0;
         if(dist>0){soldier.x+=dx/dist*move;soldier.y+=dy/dist*move;soldier.walkTime=(soldier.walkTime||0)+dt;if(Math.abs(dx)>1) soldier.facing=dx<0?-1:1;}
         if(dist>spec.blockRange) continue;
+        }
         enemy=state.enemies.filter(e=>!e.remove&&!e.blockedBy).map(e=>({e,p:positionOf(e)})).filter(v=>v.p && Math.hypot(v.p.x-soldier.x,v.p.y-soldier.y)<=spec.blockRange).sort((a,b)=>Math.hypot(a.p.x-soldier.x,a.p.y-soldier.y)-Math.hypot(b.p.x-soldier.x,b.p.y-soldier.y))[0]?.e;
         if(enemy){soldier.target=enemy;enemy.blockedBy=soldier;enemy.meleeCool=0;if(barracks.temporary)emit({kind:'support-block',soldier,enemy});}
       }
@@ -98,25 +106,24 @@ function advanceBarracks(state,dt,positionOf,emit,groups=state.barracks) {
 }
 
 // The support squad shares soldier combat, but never occupies a foundation or respawns.
-function deployDefenseSupport(state,point,spec) {
+function deployDefenseSupport(state,spec) {
   if (!state || state.done || state.paused || state.phase !== 'wave' || !state.supportCharges || state.support) return {ok:false,reason:'inactive'};
-  if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return {ok:false,reason:'invalid-point'};
-  const road=nearestBarracksRoad(state,point);
-  if (!road || road.distance>20) return {ok:false,reason:'not-on-road'};
-  const contact=state.levelConfig.goalContact, goal=contact?[contact.x,contact.y]:state.l.path.at(-1);
-  if (Math.hypot(road.point.x-goal[0],road.point.y-goal[1])<(state.levelConfig.goalRallyExclusion??0)) return {ok:false,reason:'too-close-to-goal'};
+  const routes=state.l.paths??{},pathFor=route=>route===undefined?state.l.path:routes[route];
+  const closest=state.enemies.filter(enemy=>!enemy.remove&&pathFor(enemy.route)).sort((a,b)=>(defensePathGeometry(pathFor(a.route)).total-a.d)-(defensePathGeometry(pathFor(b.route)).total-b.d))[0];
+  const route=closest?.route??state.queue[0]?.route??state.routeGate?.route;
+  const path=pathFor(route)??state.l.path,distance=defensePathGeometry(path).total;
+  const [x,y]=path.at(-1),point={x,y};
   const squadSpec={...spec,count:2};
-  state.support={temporary:true,remaining:8,rally:road.point,spec:squadSpec,pending:[],soldiers:Array.from({length:2},(_,index)=>({index,x:road.point.x,y:road.point.y,hp:spec.hp,max:spec.hp,cool:0,target:null}))};
+  state.support={temporary:true,marchPath:path,route,rally:point,spec:squadSpec,pending:[],soldiers:Array.from({length:2},(_,index)=>({index,x:point.x,y:point.y,distance,hp:spec.hp,max:spec.hp,cool:0,target:null}))};
   state.supportCharges--;
-  return {ok:true,point:road.point};
+  return {ok:true,point,route};
 }
 
 function advanceDefenseSupport(state,dt,positionOf,emit) {
   const support=state.support;
   advanceBarracks(state,dt,positionOf,emit,[support]);
-  support.remaining=Math.max(0,support.remaining-dt);
-  if (support.remaining>0 && support.soldiers.length) return;
+  if (support.soldiers.some(soldier=>soldier.distance>0||soldier.target)) return;
   for(const soldier of support.soldiers) if(soldier.target?.blockedBy===soldier) soldier.target.blockedBy=null;
   state.support=null;
-  emit({kind:'support-ended',reason:support.soldiers.length?'expired':'defeated',point:support.rally});
+  emit({kind:'support-ended',reason:support.soldiers.length?'arrived':'defeated',point:support.soldiers[0]??support.rally});
 }

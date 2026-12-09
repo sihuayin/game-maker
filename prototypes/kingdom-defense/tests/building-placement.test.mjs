@@ -111,6 +111,27 @@ world.frameImages=Object.fromEntries(eastFrames.map(id=>[id,{id}]));
 calls.length=0;
 vm.runInContext('game.towers=[building];images=frameImages;drawBattlefield()',world);
 assert.ok(calls.some(([id])=>eastFrames.includes(id)),'炮塔追踪另一侧目标时，仍播完原方向的射击动作');
+// Exercise all archer animation frames and direction changes in the production
+// renderer. This verifies frame selection and pad alignment, not visual quality
+// or the rights of any isolated replacement art.
+for(const [facing,angle] of Object.entries(angles))for(const [nextFacing,nextAngle] of Object.entries(angles)){
+ const current=config.towers.archer.directions[facing];
+ const next=config.towers.archer.directions[nextFacing];
+ world.building={slot:4,type:'archer',angle:nextAngle,attackAngle:angle,attackTime:0,level:0};
+ world.frameImages=Object.fromEntries([...current.frames,...next.frames].map(id=>[id,{id}]));
+ for(const elapsed of [0,.1,.2]){
+  world.building.attackTime=.3-elapsed;
+  calls.length=0;
+  vm.runInContext('game.towers=[building];images=frameImages;drawBattlefield()',world);
+  const expected=current.frames[Math.min(current.frames.length-1,1+Math.floor(elapsed*current.fps+1e-8))];
+  const draw=calls.find(([id])=>current.frames.includes(id));
+  assert.equal(draw?.[0],expected,`${facing} 射击时锁定方向并按顺序显示动作帧`);
+  assert.ok(Math.abs(draw[2]+draw[4]*ground.archer[facing]/192-(config.levels[0].slots[4][1]+5))<.01,`${facing} 射击动作贴合地基`);
+ }
+ world.building.attackTime=0;calls.length=0;
+ vm.runInContext('game.towers=[building];images=frameImages;drawBattlefield()',world);
+ assert.ok(calls.some(([id])=>id===next.frames[0]),`${facing} 射击结束后切换到 ${nextFacing} 待机帧`);
+}
 const front='animation/soldier-idle',back='animation/goblin-walk-1';
 world.frameImages=Object.fromEntries([front,back].map(id=>[id,{id}]));
 calls.length=0;
@@ -133,6 +154,213 @@ const bossEmblems=vm.runInContext(`(()=>{
 assert.equal(bossEmblems.seen.map(item=>item.id).join(','),'siege-chief,royal-chief','两种首领显示不同徽记，普通重甲不显示');
 assert.ok(bossEmblems.seen.every(item=>item.size*.5>=20),'缩放后徽记在小屏保持可见尺寸');
 assert.ok(bossEmblems.marks.every((x,i)=>x<bossEmblems.positions[i]),'首领被标记时文字位于徽记对侧');
+const bossLabelPlacement=vm.runInContext(`(()=>{
+ reset(0);const a=content.enemies.siege_boss;
+ game.enemies=[{a,d:100,hp:a.hp/2,max:a.hp,bossEnraged:true}];
+ const labels=drawKingdomCombatants(42).bossLabelZones;
+ const box=labels[0];return {count:labels.length,box,top:kingdomBarricadeLabelTop(box.x,box.y,box.w,19,[box],4)};
+})()`,world);
+assert.equal(bossLabelPlacement.count,1,'首领名称与重伤后缀生成避让区域');
+assert.ok(bossLabelPlacement.top+19<bossLabelPlacement.box.y,'路障提示避开首领名称');
+assert.equal(world.kingdomBarricadeLabelTop(0,40,96,19,[],4),40,'没有首领遮挡时路障提示保持原位');
+assert.equal(world.kingdomBarricadeLabelTop(0,40,96,19,[{x:30,y:20,w:60,h:80}],4),-3,'路障提示避开首领身体');
+assert.equal(world.kingdomBarricadeLabelTop(0,40,96,19,[{x:30,y:20,w:60,h:80},{x:30,y:-15,w:60,h:20}],4),-38,'移动后继续避开另一个首领');
+const edgeFocus={bounds:{left:0,top:0,right:320,bottom:180},zones:[{x:0,y:0,w:85,h:30}]};
+const crowd=[{x:95,y:0,w:80,h:62},{x:176,y:0,w:72,h:62},{x:95,y:67,w:75,h:40}];
+const edgePlacement=world.kingdomBarricadeLabelPosition(120,-10,96,19,crowd,4,edgeFocus);
+assert.ok(edgePlacement.x>=0&&edgePlacement.y>=0&&edgePlacement.x+96<=320&&edgePlacement.y+19<=180,'边缘提示保持在可视范围内');
+assert.equal(world.kingdomBattleCover(edgePlacement,edgeFocus),0,'存在空间时避开 HUD');
+assert.ok(crowd.every(box=>world.kingdomRectOverlap(edgePlacement,box)===0),'密集场景有空位时避开角色');
+const filled=world.kingdomBarricadeLabelPosition(0,0,96,19,[{x:0,y:0,w:120,h:30}],4,{bounds:{left:0,top:0,right:120,bottom:30},zones:[]});
+assert.ok(filled.x>=0&&filled.y>=0&&filled.x+96<=120&&filled.y+19<=30&&filled.overlap>0,'无空位时保持可见并承认遮挡');
+{
+ const fills=[],originalFill=ctx.fill;
+ ctx.fill=()=>fills.push(ctx.fillStyle);
+ try{
+  world.drawKingdomBossCrest(100,100,82,1,'brute');
+  assert.equal(fills.length,0,'普通重甲没有首领肩甲');
+  world.drawKingdomBossCrest(100,100,82,1,'siege_boss');
+  world.drawKingdomBossCrest(100,100,82,-1,'final_boss');
+  assert.deepEqual(fills,['#8e422a','#594979'],'两个首领使用不同肩甲');
+ }finally{ctx.fill=originalFill;}
+}
+for(const [id,visual] of [['siege_boss','siegeunique'],['final_boss','royalunique']]){
+ world.bossSpec=config.enemies[id];
+ const names=['idle',...['walk','attack','hit','death'].flatMap(action=>[1,2,3,4].map(i=>`${action}-${i}`))].map(s=>`animation/${visual}-${s}`);
+ world.frameImages=Object.fromEntries(names.map(name=>[name,{id:name}]));
+ for(const [pose,props] of [['walk',{walkTime:0}],['attack',{attackTime:.2}],['hit',{hurt:.2}]]){
+  world.poseProps=props;calls.length=0;
+  vm.runInContext(`reset(0);images=frameImages;game.enemies=[{a:bossSpec,d:100,hp:100,max:200,...poseProps}];drawKingdomCombatants(42)`,world);
+  assert.ok(calls.some(([name])=>String(name).startsWith(`animation/${visual}-${pose}-`)),`${id} ${pose} 绘制专属候选帧`);
+ }
+ for(const action of ['walk','attack','hit','death'])for(let index=0;index<4;index++){
+  const fps=action==='walk'?config.enemies[id].walk.fps:config.actions.brute[action].fps;
+  const elapsed=(index+.1)/fps;
+  world.poseProps=action==='walk'?{walkTime:elapsed}:action==='attack'?{attackTime:4/fps-elapsed}:action==='hit'?{hurt:4/fps-elapsed}:{};
+  world.poseTime=elapsed;calls.length=0;
+  vm.runInContext(`reset(0);images=frameImages;${action==='death'?"game.deaths=[{kind:'brute',visualSprite:bossSpec.visualSprite,x:100,y:100,time:poseTime}];drawBattlefield()":"game.enemies=[{a:bossSpec,d:100,hp:100,max:200,...poseProps}];drawKingdomCombatants(42)"}`,world);
+  assert.ok(calls.some(([name])=>name===`animation/${visual}-${action}-${index+1}`),`${id} ${action} 第 ${index+1} 帧按时序显示`);
+ }
+ calls.length=0;
+ vm.runInContext(`game.enemies=[];game.deaths=[{kind:'brute',visualSprite:bossSpec.visualSprite,x:100,y:100,time:0}];drawBattlefield()`,world);
+ assert.ok(calls.some(([name])=>name===`animation/${visual}-death-1`),`${id} 倒下沿用专属候选帧`);
+}
+// Exercise actual defeat bookkeeping and drawing for both bosses and facings.
+// The common transform is an anchor invariant, not proof of visible contact.
+for(const [id,visual] of [['siege_boss','siegeunique'],['final_boss','royalunique']])for(const facing of [-1,1]){
+ world.bossSpec=config.enemies[id];world.testFacing=facing;
+ world.frameImages=Object.fromEntries(['walk','attack','hit','death'].flatMap(action=>[1,2,3,4].map(index=>{
+  const name=`animation/${visual}-${action}-${index}`;return [name,{id:name}];
+ })));
+ vm.runInContext(`reset(0);images=frameImages;game.enemies=[];game.deaths=[];
+  rememberEnemyDeath({a:bossSpec,d:100,facing:testFacing},0)`,world);
+ assert.equal(vm.runInContext('game.deaths[0].facing',world),facing,`${id} 死亡保留朝向`);
+ const displayed=[];
+ for(let step=0;step<43;step++){
+  calls.length=0;scales.length=0;
+  vm.runInContext(`drawBattlefield();reportEvent({kind:'step-start',dt:1/60})`,world);
+  const drawn=calls.find(([name])=>String(name).startsWith(`animation/${visual}-death-`));
+  if(drawn&&drawn[0]!==displayed.at(-1))displayed.push(drawn[0]);
+  if(drawn)assert.ok(scales.some(([x,y])=>x===facing&&y===1),`${id} 死亡帧保持方向`);
+ }
+ assert.deepEqual(displayed,[1,2,3,4].map(index=>`animation/${visual}-death-${index}`),`${id} ${facing} 死亡按次序绘制四帧`);
+ assert.equal(vm.runInContext('game.deaths.length',world),0,`${id} 死亡动画结束后移除`);
+ for(const action of ['walk','attack','hit','death'])for(let index=1;index<=4;index++){
+  world.unitFrame=`animation/${visual}-${action}-${index}`;
+  calls.length=0;scales.length=0;
+  vm.runInContext('drawKingdomUnit(unitFrame,220,180,testFacing,56)',world);
+  assert.equal(calls[0]?.[0],world.unitFrame,`${id} ${action} ${index} 绘制对应素材`);
+  assert.deepEqual(scales[0],[facing,1],`${id} ${action} ${index} 使用指定方向`);
+  assert.ok(Math.abs(calls[0][2]+calls[0][4]*176/192-3)<.01,`${id} ${action} ${index} 采用统一位置参考`);
+ }
+}
+// Check the actual event and simulation clock, including hits from the soldier,
+// rather than setting attackTime directly to each desired frame.
+world.bossSpec=config.enemies.final_boss;
+world.frameImages=Object.fromEntries(['idle',...['attack','hit'].flatMap(action=>[1,2,3,4].map(i=>`${action}-${i}`))].map(name=>[`animation/royalunique-${name}`,{id:`animation/royalunique-${name}`} ]));
+vm.runInContext(`reset(0);images=frameImages;game.enemies=[{a:bossSpec,d:100,hp:100,max:200,blockedBy:{}}];game.barracks=[];game.support=null;reportEvent({kind:'soldier-hurt',soldier:{},enemy:game.enemies[0]})`,world);
+const actualBossFrames=[];
+for(let step=0;step<44;step++){
+ calls.length=0;
+ vm.runInContext(`drawKingdomCombatants(42);reportEvent({kind:'step-start',dt:1/60})`,world);
+ const drawn=calls.find(([name])=>String(name).startsWith('animation/royalunique-'))?.[0];
+ if(drawn!==actualBossFrames.at(-1))actualBossFrames.push(drawn);
+}
+assert.deepEqual(actualBossFrames,['animation/royalunique-attack-1','animation/royalunique-attack-2','animation/royalunique-attack-3','animation/royalunique-attack-4','animation/royalunique-idle'],'统帅真实攻击事件和步进时间依次渲染四帧后回到待机');
+// A live melee with a durable soldier must not repeatedly restart the boss
+// attack before the first four-frame cycle finishes.
+vm.runInContext(`reset(0);images=frameImages;game.phase='wave';game.barracks=[];
+ const guard={index:0,x:100,y:0,hp:1000,max:1000,cool:100,target:null};
+ const boss={a:bossSpec,d:100,hp:100,max:200,blockedBy:guard,meleeCool:0};guard.target=boss;
+ game.enemies=[boss];game.support={temporary:true,rally:{x:100,y:0},spec:{count:1,blockRange:20,speed:1,attackInterval:1},pending:[],soldiers:[guard]};`,world);
+const meleeFrames=[];
+for(let step=0;step<42;step++){
+ calls.length=0;
+ vm.runInContext(`reportEvent({kind:'step-start',dt:1/60});advanceBarracks(game,1/60,()=>({x:100,y:0}),reportEvent,[game.support]);drawKingdomCombatants(42)`,world);
+ const drawn=calls.find(([name])=>String(name).startsWith('animation/royalunique-'))?.[0];
+ if(drawn!==meleeFrames.at(-1))meleeFrames.push(drawn);
+}
+assert.deepEqual(meleeFrames,['animation/royalunique-attack-1','animation/royalunique-attack-2','animation/royalunique-attack-3','animation/royalunique-attack-4','animation/royalunique-idle'],'持续拦截中的攻击事件不会提前重置统帅四帧动作');
+// Rapid target changes can emit a second melee or barricade hit while the
+// first boss animation is still playing. Damage events must not rewind it.
+for(const [id,visual] of [['siege_boss','siegeunique'],['final_boss','royalunique']])for(const next of ['soldier-hurt','barricade-hit']){
+ world.bossSpec=config.enemies[id];
+ world.frameImages=Object.fromEntries(['idle',...[1,2,3,4].map(i=>`attack-${i}`)].map(name=>[`animation/${visual}-${name}`,{id:`animation/${visual}-${name}`} ]));
+ vm.runInContext(`reset(0);images=frameImages;game.enemies=[{a:bossSpec,d:100,hp:100,max:200,blockedBy:{}}];game.barracks=[];game.support=null;reportEvent({kind:'soldier-hurt',soldier:{},enemy:game.enemies[0]})`,world);
+ const frames=[];
+ for(let step=0;step<44;step++){
+  if(step===20){
+   if(next==='soldier-hurt')vm.runInContext(`reportEvent({kind:'soldier-hurt',soldier:{},enemy:game.enemies[0]})`,world);
+   else vm.runInContext(`reportEvent({kind:'barricade-hit',enemy:game.enemies[0],previous:120,hp:100})`,world);
+  }
+  calls.length=0;vm.runInContext(`drawKingdomCombatants(42);reportEvent({kind:'step-start',dt:1/60})`,world);
+  const drawn=calls.find(([name])=>String(name).startsWith(`animation/${visual}-`))?.[0];
+  if(drawn!==frames.at(-1))frames.push(drawn);
+ }
+ assert.deepEqual(frames,[1,2,3,4].map(i=>`animation/${visual}-attack-${i}`).concat(`animation/${visual}-idle`),`${id} ${next} 不应重置正在播放的攻击`);
+ vm.runInContext(`reportEvent({kind:'soldier-hurt',soldier:{},enemy:game.enemies[0]})`,world);
+ assert.equal(vm.runInContext(`kingdomCombatPose(game.enemies[0].a.sprite,game.enemies[0].attackTime,0)`,world),'animation/brute-attack-1',`${id} 动画结束后新攻击应重新开始`);
+}
+world.frameImages={'animation/brute-walk-1':{id:'animation/brute-walk-1'},'animation/siegeunique-walk-1':{id:'animation/siegeunique-walk-1'}};
+calls.length=0;
+vm.runInContext(`reset(0);images=frameImages;game.enemies=[
+ {a:content.enemies.brute,d:100,hp:100,max:190,walkTime:0},
+ {a:content.enemies.siege_boss,d:250,hp:100,max:600,walkTime:0}];drawKingdomCombatants(42)`,world);
+const ordinaryDraw=calls.find(([id])=>id==='animation/brute-walk-1');
+const bossDraw=calls.find(([id])=>id==='animation/siegeunique-walk-1');
+assert.ok(ordinaryDraw&&bossDraw&&bossDraw[3]>ordinaryDraw[3],'首领候选比普通重甲显示更大，便于辨识');
+const barricadeDrawOrder=vm.runInContext(`(()=>{
+ const oldText=drawKingdomText,oldUnit=drawKingdomUnit,order=[];
+ drawKingdomText=(ctx,text,...rest)=>{if(text.startsWith('路障 '))order.push('durability');return oldText(ctx,text,...rest);};
+ drawKingdomUnit=(...args)=>{order.push('unit');return oldUnit(...args);};
+ try{
+  reset(7);game.enemies=[{a:content.enemies.brute,d:game.barricade.distance,hp:100,max:190,walkTime:0}];
+  drawBattlefield();return order;
+ }finally{drawKingdomText=oldText;drawKingdomUnit=oldUnit;}
+})()`,world);
+assert.ok(barricadeDrawOrder.includes('unit')&&barricadeDrawOrder.lastIndexOf('durability')>barricadeDrawOrder.lastIndexOf('unit'),'路障耐久绘制在敌人上层');
+const barricadeHealthAvoidance=vm.runInContext(`(()=>{
+ const oldTop=kingdomBarricadeLabelPosition,oldCombat=drawKingdomCombatants;let result;
+ try{
+  reset(7);camera.scale=1;
+  const p=positionAlongPath(game.l.path,game.barricade.distance);
+  drawKingdomCombatants=()=>{const bars=[{x:p.x,y:p.y-40,width:24}];bars.bossLabelZones=[];return bars;};
+  kingdomBarricadeLabelPosition=(x,y,w,h,obstacles,gap,focus)=>{
+   const placed=oldTop(x,y,w,h,obstacles,gap,focus);
+   if(w===96&&h===19)result={placed,obstacles};return placed;
+  };
+  drawBattlefield();return result;
+ }finally{kingdomBarricadeLabelPosition=oldTop;drawKingdomCombatants=oldCombat;}
+})()`,world);
+assert.ok(barricadeHealthAvoidance.obstacles.some(box=>box.w===28&&box.h===8),'路障提示避让普通敌人血条');
+const healthBox=barricadeHealthAvoidance.obstacles.find(box=>box.w===28&&box.h===8);
+assert.ok(world.kingdomRectOverlap(barricadeHealthAvoidance.placed,healthBox)===0,'提示避开血条');
+const barricadeActorAvoidance=vm.runInContext(`(()=>{
+ const oldTop=kingdomBarricadeLabelPosition;let result;
+ try{
+  reset(7);camera.scale=1;
+  game.enemies=[{a:content.enemies.brute,d:game.barricade.distance,hp:100,max:190,walkTime:0}];
+  kingdomBarricadeLabelPosition=(x,y,w,h,obstacles,gap,focus)=>{
+   const placed=oldTop(x,y,w,h,obstacles,gap,focus);
+   if(w===96&&h===19)result={x,w,placed,obstacles};return placed;
+  };
+  drawBattlefield();return result;
+ }finally{kingdomBarricadeLabelPosition=oldTop;}
+})()`,world);
+assert.ok(barricadeActorAvoidance.obstacles.some(box=>box.h>19),'普通敌人身体也纳入路障提示避让');
+assert.ok(barricadeActorAvoidance.obstacles.every(box=>!(world.kingdomRectOverlap(barricadeActorAvoidance.placed,box)>0)),'提示不遮挡路障附近角色或血条');
+const durabilityMarkAvoidance=vm.runInContext(`(()=>{
+ const oldMarks=drawKingdomBattleMarks,oldPosition=kingdomBarricadeLabelPosition;let badge,focusZones;
+ try{
+  reset(7);camera.scale=1;
+  effects=[{kind:'battle-mark',x:100,y:100,text:'工兵破障',color:'#fff',life:1,visibleFor:1,width:80}];
+  kingdomBarricadeLabelPosition=(...args)=>{badge=oldPosition(...args);return badge;};
+  drawKingdomBattleMarks=focus=>{focusZones=focus.zones.slice();};
+  drawBattlefield({left:0,top:0,right:1000,bottom:550},0,{chrome:[]});
+  return {badge,focusZones};
+ }finally{drawKingdomBattleMarks=oldMarks;kingdomBarricadeLabelPosition=oldPosition;effects=[];}
+})()`,world);
+assert.ok(durabilityMarkAvoidance.focusZones.some(zone=>zone.x===durabilityMarkAvoidance.badge.x&&zone.y===durabilityMarkAvoidance.badge.y&&zone.w===durabilityMarkAvoidance.badge.w&&zone.h===durabilityMarkAvoidance.badge.h),'战斗提示避让路障耐久标签');
+const offscreenDurability=vm.runInContext(`(()=>{
+ const old=drawKingdomText,labels=[];
+ try{reset(7);camera.scale=1;drawKingdomText=(ctx,text,...args)=>{if(text.startsWith('路障 '))labels.push(text);return old(ctx,text,...args);};
+ drawBattlefield({left:-1000,top:-1000,right:-500,bottom:-500});return labels;
+ }finally{drawKingdomText=old;}
+})()`,world);
+assert.equal(offscreenDurability.length,0,'路障离开视口后不把耐久标签固定在屏幕边缘');
+const denseMark=vm.runInContext(`(()=>{
+ const old=drawKingdomBattlePanel,panels=[];
+ try{
+  reset(7);camera.scale=1;
+  drawKingdomBattlePanel=(ctx,x,y,w,h)=>panels.push({x,y,w,h});
+  const focus={bounds:{left:0,top:0,right:320,bottom:180},zones:[{x:104,y:55,w:96,h:19},
+   {x:60,y:80,w:40,h:45},{x:100,y:80,w:40,h:45},{x:140,y:80,w:40,h:45},{x:180,y:80,w:40,h:45}]};
+  drawKingdomBattleMarks(focus,[],[],[{x:150,y:85,text:'工兵破障 · −25',compact:'工兵 −25',color:'#fff',life:1,width:120}]);
+  return {panels,zones:focus.zones};
+ }finally{drawKingdomBattlePanel=old;}
+})()`,world);
+assert.equal(denseMark.panels.length,1,'密集场景有空位时显示工兵提示');
+assert.ok(denseMark.zones.slice(0,-1).every(zone=>world.kingdomRectOverlap(denseMark.panels[0],zone)===0),'工兵提示避让耐久及密集角色');
 const atlas=await readFile(new URL('../assets/upgrade-standards.png',import.meta.url));
 assert.deepEqual([atlas.readUInt32BE(16),atlas.readUInt32BE(20)],[256,64],'图集含四面建筑升级旗');
 world.standardImage={'upgrade-standards':{id:'upgrade-standards'}};
@@ -269,6 +497,12 @@ assert.ok(gold.deaths===4&&gold.coins,'合并文字保留每只怪的死亡帧�
 assert.equal(combatText[0][0],'+28');
 assert.ok(combatText[0][2]<-20,'金币文字自动放在血条上方');
 assert.ok(combatText[1][2]<combatText[0][2]-30,'同一位置先后出现的两条金币提示分行');
+combatText.length=0;
+vm.runInContext(`drawKingdomCombatEffect({kind:'reward',reward:60,x:100,y:100,life:1,max:1},[],[],null,null,[{x:60,y:20,w:80,h:85}])`,world);
+assert.ok(combatText[0][2]+15*.58<20,'首领击杀金币文字不覆盖身体');
+combatText.length=0;
+vm.runInContext(`drawKingdomCombatEffect({kind:'reward',reward:60,x:100,y:100,life:1,max:1},[],[],null,null,[{x:60,y:20,w:80,h:85},{x:60,y:-5,w:80,h:19}])`,world);
+assert.ok(combatText[0][2]+15*.58< -5,'首领和路障提示同时出现时金币文字避开两者');
 const avoidHud=vm.runInContext(`
  const unit={hp:30,max:60};
  const hidden={x:200,y:70,size:42,unit};

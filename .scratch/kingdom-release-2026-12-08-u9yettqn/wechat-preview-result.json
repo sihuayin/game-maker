@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "tool": "wechatide create_preview_qrcode",
+  "success": true,
+  "size": {
+    "total": 13747355,
+    "packages": [
+      {
+        "name": "main",
+        "size": 377466
+      },
+      {
+        "name": "chapter-1",
+        "size": 1936465
+      },
+      {
+        "name": "chapter-2",
+        "size": 1302540
+      },
+      {
+        "name": "chapter-3",
+        "size": 1684153
+      },
+      {
+        "name": "resources",
+        "size": 8446731
+      }
+    ]
+  },
+  "qrcodeFile": "/Users/sihuayin/.codex/visualizations/2026/12/08/01a25407-ee8f-7062-b678-eac098f9937d/wechat-release-preview-20261208.jpg",
+  "note": "平台预览打包结果，不是上传或发布成功记录。"
+}

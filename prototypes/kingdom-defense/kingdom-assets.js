@@ -2,7 +2,8 @@
 function kingdomSceneAssetNames(level){
  const art=level.battleArt;
  const authored=art?[art.backdrop.asset,art.units,art.impacts,art.upgrades]:[];
- return [`ground-${level.theme}`,...(level.scenery??[]).map(prop=>prop.asset),...authored,...(level.routeGate?['ford-signal','ford-bridge']:[])];
+ const themeProp={'campaign-10':'fortress-ruin-v1','campaign-12':'canyon-rock-v1','campaign-15':'royal-wall-v1'}[level.id];
+ return [`ground-${level.theme}`,...(themeProp?[themeProp]:[]),...(level.scenery??[]).map(prop=>prop.asset),...authored,...(level.routeGate?['ford-signal','ford-bridge']:[])];
 }
 
 function kingdomSharedAssetNames(config){
@@ -21,8 +22,10 @@ function kingdomLevelEnemyAssetNames(config,level){
  return [...new Set([...ids].flatMap(id=>{
   const enemy=config.enemies[id];
   if(!enemy)throw new Error(`未知敌人：${id}`);
-  return [`portrait-${enemy.sprite}`,`animation/${enemy.sprite}-idle`,...enemy.walk.frames,
+  const base=[`portrait-${enemy.sprite}`,`animation/${enemy.sprite}-idle`,...enemy.walk.frames,
    ...Object.values(config.actions?.[enemy.sprite]??{}).flatMap(action=>action.frames)];
+  const visual=enemy.visualSprite?[`portrait-${enemy.visualSprite}`,...base.filter(name=>name.startsWith(`animation/${enemy.sprite}-`)).map(name=>name.replace(`animation/${enemy.sprite}-`,`animation/${enemy.visualSprite}-`))]:[];
+  return [...base,...visual];
  }))];
 }
 

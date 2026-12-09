@@ -8,6 +8,15 @@ function createKingdomWeChatPlatform(wx, config) {
  const dimensions=()=>{const i=info();return {width:i.windowWidth,height:i.windowHeight,dpr:i.pixelRatio||1};};
  const on=(registry,type,fn)=>{(registry[type]??=[]).push(fn);};
  const emit=(registry,type,event)=>{for(const fn of registry[type]??[])fn(event);};
+ // Shared links open the regular game entry instead of inheriting trial/debug queries.
+ const shareContent=()=>({title:config.title,query:''});
+ wx.onShareAppMessage?.(shareContent);
+ const shareMenus=['shareAppMessage'];
+ if(typeof wx.onShareTimeline==='function'){
+  wx.onShareTimeline(shareContent);
+  shareMenus.push('shareTimeline');
+ }
+ wx.showShareMenu?.({menus:shareMenus});
  const canvas={
   get width(){return nativeCanvas.width;},set width(v){nativeCanvas.width=v;},
   get height(){return nativeCanvas.height;},set height(v){nativeCanvas.height=v;},
@@ -47,6 +56,7 @@ function createKingdomWeChatPlatform(wx, config) {
    capsule:validCapsule?capsule:undefined
   };
  },addEventListener(type,fn){on(windowEvents,type,fn);}};
+ if(typeof wx.createInnerAudioContext==='function')window.kingdomAudio=createKingdomNativeAudio(wx);
  function cancelTouch(){
   if(activePointer===null)return;
   const pointerId=activePointer;
@@ -73,6 +83,7 @@ function createKingdomWeChatPlatform(wx, config) {
  wx.onMemoryWarning?.(()=>emit(windowEvents,'memorywarning',{}));
  if(wx.onHide)wx.onHide(()=>{
   cancelTouch();
+  window.kingdomAudio?.close();
   document.hidden=true;emit(docEvents,'visibilitychange',{});
  });
  if(wx.onShow)wx.onShow(()=>{document.hidden=false;emit(docEvents,'visibilitychange',{});emit(windowEvents,'resize',{});});
@@ -84,6 +95,52 @@ function createKingdomWeChatPlatform(wx, config) {
   window.kingdomWatchRewardedVideo=createKingdomRewardedVideoPlayer(wx,config.wechatRewardedAdUnitId);
  }
  return {document,window,Image,AudioContext,fetch,localStorage};
+}
+
+function createKingdomNativeAudio(wx){
+ const players=new Map(),warned=new Set();
+ let unlocked=false,musicPlaying=false,lastShot=0;
+ const warn=(name,error)=>{
+  if(warned.has(name))return;
+  warned.add(name);console.warn('[kingdom-audio]',name,error?.errCode??'',error?.errMsg??error?.message??String(error));
+ };
+ // setInnerAudioOption does not affect WebAudio, so explicitly use the native driver.
+ try{wx.setInnerAudioOption?.({obeyMuteSwitch:false,fail:error=>warn('options',error)});}catch(error){warn('options',error);}
+ function player(name){
+  if(players.has(name))return players.get(name);
+  const audio=wx.createInnerAudioContext({useWebAudioImplement:false});
+  audio.obeyMuteSwitch=false;audio.volume=1;audio.loop=name==='music';
+  audio.onError(error=>{
+   if(players.get(name)!==audio)return;
+   warn(name,error);players.delete(name);if(name==='music')musicPlaying=false;
+   try{audio.destroy();}catch{}
+  });
+  players.set(name,audio);audio.src=`resources/audio/${name}.wav`;return audio;
+ }
+ return {
+  unlock(){unlocked=true;},
+  sound(kind){
+   if(!unlocked)return;
+   const now=Date.now(),shoot=kind.startsWith('shoot');
+   if(shoot&&now-lastShot<80)return;
+   if(shoot)lastShot=now;
+   const name=['build','shoot-archer','shoot-cannon','shoot-mage','hit','wave','win','lose'].includes(kind)?kind:'hit';
+   try{const audio=player(name);audio.stop();audio.play();}catch(error){warn(name,error);}
+  },
+  music(active){
+   const play=!!active&&unlocked;
+   if(play===musicPlaying)return;
+   try{
+    if(play)player('music').play();else players.get('music')?.pause();
+    musicPlaying=play;
+   }catch(error){warn('music',error);}
+  },
+  close(){
+   unlocked=false;musicPlaying=false;lastShot=0;
+   for(const audio of players.values())try{audio.destroy();}catch{}
+   players.clear();
+  }
+ };
 }
 
 function createKingdomRewardedVideoPlayer(wx,adUnitId){

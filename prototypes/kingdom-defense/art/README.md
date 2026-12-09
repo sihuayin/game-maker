@@ -33,3 +33,19 @@
 `python3 prototypes/kingdom-defense/tools/prepare-highland-pass.py` 生成「暮影山道」画面样板。地形图使用手工布置的岩层和现有草地、树木、岩石素材。角色图集从士兵、掠夺者和重甲兽人的 51 张原始姿态帧调色而成，沿用逐帧脚底锚点和播放速度。炮击和冰霜命中各使用四张透明帧，建筑升级组件与原建筑的四方向攻击帧叠加。四张新图按关加载。
 
 `python3 prototypes/kingdom-defense/tools/prepare-campaign-scenes.py` 为石门隘口、双渡口和王城守卫分别绘制岩层、河道和城墙地形，使用现有树木、岩石和地表纹理。三张 1200×840 的透明地形图分别随本关加载。道路、地基和城门坐标来自关卡配置，后三关共享角色及命中帧图集。
+
+第 10、12、15 关的候选地表 `ground-fortress.png`、`ground-canyon.png`、`ground-wall.png` 由 `tools/prepare-release-ground.py` 基于现有 `assets/ground-valley.png` 灰度调色并混合生成，保留原纹理和平铺边缘。原始地表的来源追溯见本文件开头及 `prepare-assets.py`；调色不改变原素材的许可状态。新文件只是主题候选，非独立创作的最终背景。
+
+第 10 关的残墙候选使用项目生图管线生成：配方为 `fortress-ruin-candidate-recipe.json`，参考图为 `battle-reference-v2.png`，原图、实际提示词和单次调用记录保存在 `generated/kingdom-fortress-ruin-candidate-v1/pack/v1/`。运行 `python3 tools/prepare-fortress-ruin.py` 抠底生成 `assets/fortress-ruin-v1.png`。这是待验收的场景候选，生成记录本身不证明素材发布许可。
+
+两名首领的候选帧由 `tools/prepare-boss-variants.py` 对已有 `assets/animation/brute-*` 逐帧调色并添加细描边生成，保留帧画布及脚底边界：攻城督军偏橙，王城统帅偏紫；各有 idle 及行走、攻击、受击、死亡帧。配置中的 `visualSprite` 仅选择绘制资源，实际战斗 sprite、碰撞与属性仍使用原有重甲逻辑。原帧的生成与来源记录见上文，调色不会改变原素材许可状态；候选仍复用相同轮廓与动作，不能称为独立创作的最终首领动画。
+首领敌情头像也由同一脚本对 `portrait-brute.png` 按两种候选色调加工生成，随对应章节加载；来源、许可和候选限制与上述首领动作帧相同。
+
+重甲攻击第 4 帧的左侧混入了相邻动作的武器碎片；`prepare-combat-motion.py` 现在在提取该帧时清除画布左侧残片区域，并重新生成普通重甲及两名首领候选使用的对应帧。原始生成图与账本保留不变，处理后素材的最新追溯见 `evidence/release-boss-upstream-clean-2026-12-02.json`。
+哥布林攻击第 4 帧同样混入相邻帧碎片；提取脚本已对该帧执行同类清理，原图和调用记录保留。最新上游重建记录见 `evidence/release-upstream-goblin-clean-2026-12-02.json`。
+
+2026-12-02：攻城督军独立候选来源、提示词、账本、预览与运行帧处理见 `evidence/siege-warlord-generation-2026-12-02.md`；当前第 10 关使用 `siegeunique` 候选。王城统帅独立静态图和动作图位于 `generated/kingdom-royal-concept-v1/` 与 `generated/kingdom-royal-actions-candidate-v1/`，动作图有跨格武器，尚未接入。第 12/15 关场景物件使用 `release-scene-props-v1-recipe.json` 生成，原图和账本位于 `generated/kingdom-release-scene-props-v1/`，运行 `python3 tools/prepare-release-scene-props.py` 去底。三关新物件均为候选，不代表完整主题、真机或发布许可验收。
+
+王城统帅候选现使用 `royal-attack-v2-recipe.json` 生成的带间距攻击图及既有行走、受击、死亡原图，经 `tools/prepare-royal-runtime.py` 切帧接入 `royalunique`。长短武器在不同动作间不一致，且动作连贯性、真机与发布许可仍需核验；此前“尚未接入”是旧状态。
+
+王城统帅攻击动作更新为 `royal-attack-v3-recipe.json` 生成的长柄斧图；第三帧越界部分由 `tools/prepare-royal-runtime.py` 特殊提取并清除邻格碎片。静态切换对照与验证限制见 `evidence/release-art-gap.md`。此前短柄斧及对应素材状态是历史记录。

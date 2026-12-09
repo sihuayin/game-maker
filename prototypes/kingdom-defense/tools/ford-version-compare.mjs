@@ -110,4 +110,61 @@ for(const speed of [1,2])for(const version of ['historic','current']){
 }
 for(const speed of [1,2]){const [old,current]=thirdRows.filter(r=>r.speed===speed);assert.deepEqual(old.before,current.before);}
 for(const version of ['historic','current']){const [one,two]=thirdRows.filter(r=>r.version===version);assert.deepEqual({...one,speed:0},{...two,speed:0});}
-console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256,scriptSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎、HUD 和配置；程序模拟画布指针，非真人或真机；查看墙钟模拟 0.5 秒。',rows,thirdRows},null,2));
+// Compare the first timing lesson from a shared post-wave-one state.
+const introWorld=worlds.current.world;
+vm.runInContext("reset('ford-trial','south','base',null,true)",introWorld);
+const introConfig=structuredClone(vm.runInContext('game.trialIntro',introWorld));
+const teachingRows=[];
+for(const speed of [1,2])for(const version of ['historic','current']){
+ const {world:w,events}=worlds[version];w.baseline=structuredClone(baseline);w.introConfig=structuredClone(introConfig);
+ vm.runInContext(`game=baseline;game.trialIntro=introConfig;game.speed=${speed};fordPreparationSeen=false;overlay=null;gatePreview=false;performHud('start')`,w);
+ assert.equal(vm.runInContext('game.fordTimingLesson',w),'approach');
+ const before=JSON.parse(vm.runInContext('JSON.stringify({coins:game.coins,lives:game.lives,queue:game.queue,route:game.routeGate.route})',w));
+ tapControl(w,events,'gate');
+ const early=JSON.parse(vm.runInContext('JSON.stringify({lesson:game.fordTimingLesson,view:kingdomGateView(),overlay:kingdomActiveOverlay()?.type??null})',w));
+ tapControl(w,events,version==='historic'?'gate':'ford-decision-back',version==='current');
+ let steps=0;
+ while(vm.runInContext("game.fordTimingLesson==='approach'",w)&&steps++<1500)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
+ assert.equal(vm.runInContext('game.fordTimingLesson',w),'choose','前队处理后进入首次教学选择');
+ const atChoice=JSON.parse(vm.runInContext('JSON.stringify({view:kingdomGateView(),distances:game.enemies.map(e=>e.d),overlay:kingdomActiveOverlay()?.type??null})',w));
+ vm.runInContext('last=100;for(let t=150;t<=600;t+=50)frame(t)',w);
+ const afterWait=JSON.parse(vm.runInContext('JSON.stringify(game.enemies.map(e=>e.d))',w));
+ assert.deepEqual(afterWait,atChoice.distances,'首次教学选择期间战斗冻结');
+ tapControl(w,events,version==='historic'?'gate-confirm':'ford-decision-confirm',version==='current');
+ const after=JSON.parse(vm.runInContext('JSON.stringify({used:game.routeGate.used,route:game.routeGate.route,result:gateResult,seen:fordPreparationSeen})',w));
+ assert.equal(after.used,true);assert.equal(after.seen,true);
+ teachingRows.push({version,speed,before,early,steps,atChoice,after});
+}
+for(const speed of [1,2]){const [old,current]=teachingRows.filter(r=>r.speed===speed);assert.deepEqual(old.before,current.before);}
+// Exercise optional first-lesson branches independently from the same starting state.
+const teachingBranches=[];
+for(const speed of [1,2])for(const version of ['historic','current'])for(const branch of ['keep','return-confirm','return-miss']){
+ const {world:w,events}=worlds[version];w.baseline=structuredClone(baseline);w.introConfig=structuredClone(introConfig);
+ vm.runInContext(`game=baseline;game.trialIntro=introConfig;game.speed=${speed};${branch==='return-miss'?'game.lives=100;':''}fordPreparationSeen=false;overlay=null;gatePreview=false;${version==='current'?'fordDecision=null;':''}performHud('start')`,w);
+ let steps=0;
+ while(vm.runInContext("game.fordTimingLesson==='approach'",w)&&steps++<1500)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
+ assert.equal(vm.runInContext('game.fordTimingLesson',w),'choose');
+ const before=JSON.parse(vm.runInContext('JSON.stringify({lives:game.lives,coins:game.coins,route:game.routeGate.route,used:game.routeGate.used,view:kingdomGateView()})',w));
+ if(branch==='keep')tapControl(w,events,version==='historic'?'gate-keep':'ford-decision-keep',version==='current');
+ else if(version==='historic'){
+  const canReturn=vm.runInContext("layout().overlayButtons.some(b=>b.id==='ford-decision-back')||layout().buttons.some(b=>b.id==='ford-decision-back')",w);
+  assert.equal(canReturn,false,'旧版首次教学选择没有返回观察入口');
+  teachingBranches.push({version,speed,branch,before,available:false});continue;
+ }else{
+  tapControl(w,events,'ford-decision-back',true);
+  assert.equal(vm.runInContext('game.routeGate.used',w),false,'返回观察不消耗机会');
+  if(branch==='return-confirm'){
+   tapControl(w,events,'gate');tapControl(w,events,'ford-decision-confirm',true);
+  }else{
+   let n=0;while(vm.runInContext("game.phase==='wave'&&!game.done",w)&&n++<20000)vm.runInContext(`advanceDefenseGame(game,${.05/speed},{tileSize:60,towers:content.towers,enemies:content.enemies},reportEvent)`,w);
+   assert.notEqual(vm.runInContext('game.phase',w),'wave','错过后波次正常结束');
+  }
+ }
+ const after=JSON.parse(vm.runInContext('JSON.stringify({used:game.routeGate.used,route:game.routeGate.route,lesson:game.fordTimingLesson,seen:fordPreparationSeen,result:gateResult,phase:game.phase})',w));
+ if(branch==='keep'){assert.equal(after.used,true);assert.equal(after.route,before.route);assert.equal(after.seen,true);}
+ if(branch==='return-confirm'){assert.equal(after.used,true);assert.notEqual(after.route,before.route);assert.equal(after.seen,true);}
+ if(branch==='return-miss'){assert.equal(after.seen,false);assert.equal(after.lesson,'missed');}
+ teachingBranches.push({version,speed,branch,before,available:true,after,...(branch==='return-miss'?{fixtureNote:'为观察波次结束，生命设为100'}:{})});
+}
+for(const speed of [1,2]){const [old,current]=teachingBranches.filter(r=>r.speed===speed&&r.branch==='keep');assert.deepEqual(old.before,current.before);}
+console.log(JSON.stringify({historicGameRevision:oldRevision,currentHead:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceSha256,scriptSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),configSha256:createHash('sha256').update(config).digest('hex'),limitations:'历史 game.js 与当前共享引擎、HUD 和配置；程序模拟画布指针，非真人或真机；查看墙钟模拟 0.5 秒。',rows,thirdRows,teachingRows,teachingBranches},null,2));

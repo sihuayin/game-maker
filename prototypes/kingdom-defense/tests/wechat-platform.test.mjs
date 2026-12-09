@@ -46,6 +46,60 @@ platform.localStorage.setItem('progress','level-2');assert.equal(platform.localS
 assert.equal(new platform.AudioContext(),audio,'音效使用微信音频接口');
 await assert.rejects(platform.fetch('unknown'));
 
+// Exercise the native audio route without a WebAudio implementation, as on an
+// environment where constructing or resuming that implementation fails.
+const nativePlayers=[],audioOptions=[];
+const nativeWx={...wx,createWebAudioContext:()=>{throw new Error('WebAudio unavailable');},
+ setInnerAudioOption:options=>audioOptions.push(options),
+ createInnerAudioContext:options=>{
+  const player={options,plays:0,pauses:0,destroyed:false,play(){this.plays++;},pause(){this.pauses++;},stop(){},seek(){},destroy(){this.destroyed=true;},onError(fn){this.error=fn;}};
+  nativePlayers.push(player);return player;
+ }
+};
+const nativePlatform=world.createKingdomWeChatPlatform(nativeWx,{title:'面向兴趣的游戏'});
+assert.ok(nativePlatform.window.kingdomAudio,'微信原生音频不依赖WebAudio创建成功');
+const nativeAudio=nativePlatform.window.kingdomAudio;
+nativeAudio.music(true);
+assert.equal(nativePlayers.length,0,'首次触摸前不自动播放音乐');
+nativeAudio.unlock();nativeAudio.sound('build');nativeAudio.music(true);
+assert.equal(nativePlayers.length,2,'建造音效和背景音乐各创建原生播放器');
+assert.equal(nativePlayers[0].src,'resources/audio/build.wav');
+assert.equal(nativePlayers[1].src,'resources/audio/music.wav');
+assert.equal(nativePlayers[1].loop,true);
+assert.ok(nativePlayers.every(p=>p.plays===1&&p.obeyMuteSwitch===false&&p.options.useWebAudioImplement===false),'原生播放器实际播放且不复用不兼容的WebAudio驱动');
+assert.equal(audioOptions[0].obeyMuteSwitch,false,'配置iOS静音键策略');
+nativeAudio.music(true);assert.equal(nativePlayers[1].plays,1,'每帧同步不会重复重启音乐');
+nativeAudio.music(false);assert.equal(nativePlayers[1].pauses,1,'暂停和静音会暂停背景音乐');
+nativeAudio.music(true);assert.equal(nativePlayers[1].plays,2,'继续时恢复音乐');
+handlers.onHide();assert.ok(nativePlayers.every(p=>p.destroyed),'退后台释放原生播放器');
+nativeAudio.music(true);assert.equal(nativePlayers.length,2,'回前台等待下一次触摸再恢复音频');
+handlers.onShow();nativeAudio.unlock();nativeAudio.sound('build');
+assert.equal(nativePlayers.length,3,'再次触摸后可重建播放器');
+const failedPlayer=nativePlayers.at(-1);
+failedPlayer.error({errCode:10004,errMsg:'test decode failure'});
+assert.equal(failedPlayer.destroyed,true,'播放失败释放播放器而非保留失效实例');
+nativeAudio.sound('build');assert.equal(nativePlayers.length,4,'后续操作可重试播放失败的资源');
+failedPlayer.error({errCode:10004,errMsg:'late failure'});
+nativeAudio.sound('build');assert.equal(nativePlayers.length,4,'旧播放器的迟到错误不会销毁新实例');
+
+const shareConfig={title:'面向兴趣的游戏'};
+for(const supportsTimeline of [false,true]){
+ const shareHandlers={},shareMenus=[];
+ let automaticShares=0;
+ const shareWx={...wx,
+  onShareAppMessage:fn=>{shareHandlers.message=fn;},
+  showShareMenu:options=>shareMenus.push(options.menus),
+  shareAppMessage:()=>{automaticShares++;}
+ };
+ if(supportsTimeline)shareWx.onShareTimeline=fn=>{shareHandlers.timeline=fn;};
+ world.createKingdomWeChatPlatform(shareWx,shareConfig);
+ assert.equal(typeof shareHandlers.message,'function','启动时注册发送给朋友的分享内容');
+ assert.deepEqual({...shareHandlers.message()},{title:shareConfig.title,query:''},'分享使用配置中的游戏名，从默认入口进入，不继承调试参数');
+ assert.deepEqual(Array.from(shareMenus[0]??[]),supportsTimeline?['shareAppMessage','shareTimeline']:['shareAppMessage'],'仅开启当前环境支持的分享菜单');
+ if(supportsTimeline)assert.deepEqual({...shareHandlers.timeline()},{title:shareConfig.title,query:''},'朋友圈分享使用相同游戏名和默认入口');
+ assert.equal(automaticShares,0,'启动仅配置菜单，不自动发起分享');
+}
+
 let expireLoad,finishLoad,shown=0;
 world.setTimeout=fn=>{expireLoad=fn;return 1;};
 world.clearTimeout=()=>{};
@@ -63,4 +117,4 @@ assert.equal(await waiting,'unavailable','广告加载超时可回到开战');
 finishLoad();
 await new Promise(resolve=>setImmediate(resolve));
 assert.equal(shown,0,'超时后迟到的资源不会在战斗中打开视频');
-console.log('微信环境适配：画布、触摸、后台切换和配置检查通过（模拟 API）');
+console.log('微信环境适配：画布、触摸、后台切换、分享菜单和配置检查通过（模拟 API）');

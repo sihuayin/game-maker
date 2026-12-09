@@ -1,0 +1,32 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-fortress-ruin-candidate-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "fortress-ruin",
+        "role": "废弃要塞残墙",
+        "description": "A single original ruined medieval fortress wall fragment, broken stone battlements with rubble and subtle moss, isolated as a compact game scenery sprite. Three-quarter overhead view, hand-painted fantasy tower defense game art, consistent with the reference image, readable silhouette, dark outlines, muted stone and warm moss. Center the entire object with padding. No characters, no road, no text, no logo, no watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

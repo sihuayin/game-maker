@@ -1,0 +1,124 @@
+{
+  "format": "weapon-assembly-playtest/2",
+  "createdAt": "2026-12-09T02:15:24.695Z",
+  "sessions": [
+    {
+      "version": "weapon-assembly/2",
+      "session": 2,
+      "reason": "export",
+      "startedAt": "2026-12-09T02:15:07.662Z",
+      "at": "2026-12-09T02:15:24.694Z",
+      "mode": "range",
+      "formation": "final",
+      "barrel": "fan",
+      "core": "split",
+      "evolved": true,
+      "mount": "front",
+      "phase": "range-done",
+      "lives": 10,
+      "clock": 12,
+      "stats": {
+        "kills": 78,
+        "leaks": 0,
+        "heavyKills": 6,
+        "damage": 3815.9999999999995,
+        "shots": 17,
+        "projectiles": 291,
+        "hits": 270,
+        "returnHits": 0,
+        "fragmentHits": 191,
+        "pierceExtraHits": 0,
+        "maxShotKills": 8,
+        "firstKill": 0.7,
+        "firstHit": 0.7,
+        "evolvedHits": 270
+      },
+      "results": [
+        {
+          "wave": 1,
+          "name": "五联蜂群堡垒",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "mount": "front",
+          "lives": 10,
+          "seconds": 12,
+          "stats": {
+            "kills": 78,
+            "leaks": 0,
+            "heavyKills": 6,
+            "damage": 3815.9999999999995,
+            "shots": 17,
+            "projectiles": 291,
+            "hits": 270,
+            "returnHits": 0,
+            "fragmentHits": 191,
+            "pierceExtraHits": 0,
+            "maxShotKills": 8,
+            "firstKill": 0.7,
+            "firstHit": 0.7,
+            "evolvedHits": 270
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "wave-start",
+          "text": "同场试射开始",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "mount": "front"
+        },
+        {
+          "at": 12,
+          "wave": 1,
+          "kind": "wave-end",
+          "text": "本波击败 78、漏过 0",
+          "name": "五联蜂群堡垒",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "mount": "front",
+          "lives": 10,
+          "seconds": 12,
+          "stats": {
+            "kills": 78,
+            "leaks": 0,
+            "heavyKills": 6,
+            "damage": 3815.9999999999995,
+            "shots": 17,
+            "projectiles": 291,
+            "hits": 270,
+            "returnHits": 0,
+            "fragmentHits": 191,
+            "pierceExtraHits": 0,
+            "maxShotKills": 8,
+            "firstKill": 0.7,
+            "firstHit": 0.7,
+            "evolvedHits": 270
+          }
+        }
+      ],
+      "answers": {
+        "remember": "",
+        "next": ""
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "formation": "final",
+      "build": "五联蜂群堡垒",
+      "evolved": true,
+      "mount": "front",
+      "kills": 78,
+      "leaks": 0,
+      "returnHits": 0,
+      "fragmentHits": 191,
+      "seconds": 12
+    }
+  ]
+}

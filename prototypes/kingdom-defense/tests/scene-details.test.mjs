@@ -5,12 +5,29 @@ const context=vm.createContext({});
 vm.runInContext(`function distanceToPath(x,y,path){let best=Infinity;for(let i=1;i<path.length;i++){const [ax,ay]=path[i-1],[bx,by]=path[i],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));best=Math.min(best,Math.hypot(x-ax-t*dx,y-ay-t*dy));}return best;}`,context);
 vm.runInContext(await readFile(new URL('../scene-details.js',import.meta.url),'utf8'),context);
 const config=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+for(const index of [9,11,14]){
+ const calls=[];
+ const painter=new Proxy({}, {get:(target,key)=>target[key]??((...args)=>calls.push({key,args})),set:(target,key,value)=>(target[key]=value,true)});
+ context.drawKingdomThemeTerrain(painter,config.levels[index]);
+ assert.ok(calls.some(call=>call.key==='fillRect'||call.key==='stroke'),`${config.levels[index].name} 绘制主题地形`);
+ assert.equal(calls.filter(call=>call.key==='save').length,calls.filter(call=>call.key==='restore').length,'主题地形恢复画布状态');
+}
+{
+ const calls=[];const painter=new Proxy({}, {get:()=>()=>calls.push(1)});
+ context.drawKingdomThemeTerrain(painter,config.levels[0]);
+ assert.equal(calls.length,0,'普通关卡不绘制其他关卡的主题地形');
+}
 for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
  const level=config.levels[index],details=context.kingdomSceneDetails(level);
+ if(theme==='fortress')assert.equal(details.clutter.filter(item=>item.asset==='fortress-ruin-v1').length,2,'要塞加载两处新残墙候选');
+ else assert.ok(!details.clutter.some(item=>item.asset==='fortress-ruin-v1'),'其他关卡不放置要塞残墙');
+ if(theme==='canyon')assert.equal(details.clutter.filter(item=>item.asset==='canyon-rock-v1').length,3,'峡谷加载三处岩壁候选');
+ if(theme==='wall')assert.equal(details.clutter.filter(item=>item.asset==='royal-wall-v1').length,2,'王城加载两处外墙候选');
  assert.ok(!details.clutter.some(item=>['cottage','haystacks','water-pond'].includes(item.asset)),`${level.name} 不出现村庄装饰`);
  assert.ok(details.clutter.filter(item=>item.asset==='rock-cluster').length>=15,`${level.name} 以岩石布置战场`);
  for(const item of details.clutter){
   const height=item.size*(item.asset==='tree'?1.18:1);
+  if(['fortress-ruin-v1','canyon-rock-v1','royal-wall-v1'].includes(item.asset))assert.ok(item.x-item.size/2>=0&&item.x+item.size/2<=1000&&item.y+item.size*.3-height>=0&&item.y+item.size*.3<=550,`${item.asset} 保持在地图内`);
   const radius=Math.hypot(item.size/2,Math.max(height-item.size*.3,item.size*.3));
   assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(item.x,item.y,path)>=44+radius),`${level.name} 的 ${item.asset} 轮廓避开道路`);
  }
@@ -19,6 +36,16 @@ for(const [index,theme] of [[9,'fortress'],[11,'canyon'],[14,'wall']]){
  for(const mark of details.ground.filter(mark=>mark.kind===theme)){
   assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(mark.x,mark.y,path)>=44+mark.size*1.5),'主题标记轮廓避开道路');
   assert.ok(level.slots.every(([x,y])=>Math.hypot(mark.x-x,mark.y-y)>=55+mark.size*1.5),'主题标记轮廓避开地基');
+ }
+ {
+  const ruins=details.ground.filter(mark=>mark.kind===`${theme}-ruin`);
+  assert.ok(ruins.length>=3,`${level.name} 有主题地面候选`);
+  for(const mark of ruins){
+   const radius=mark.size*2.3;
+   assert.ok(Object.values(level.paths??{main:level.path}).every(path=>context.distanceToPath(mark.x,mark.y,path)>=44+radius),'残墙避开道路');
+   assert.ok(level.slots.every(([x,y])=>Math.hypot(mark.x-x,mark.y-y)>=65+radius),'残墙避开地基');
+   assert.ok(details.clutter.every(item=>Math.hypot(mark.x-item.x,mark.y-item.y)>=radius+item.size*.6),'主题装饰避开已有场景物件');
+  }
  }
 }
 for(const level of config.levels){

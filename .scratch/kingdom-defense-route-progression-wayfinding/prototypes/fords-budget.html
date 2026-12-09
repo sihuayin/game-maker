@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双渡口金币取舍 · 回放原型</title>
+<style>
+:root{color-scheme:light;--forest:#19352d;--green:#35634c;--ink:#24332b;--muted:#52635a;--paper:#faf8f0;--edge:#d8dace;--wash:#ecede4}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#19352d 0 11rem,#eeeee4 11rem);color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:27px 24px 56px}
+header{color:#fff8e7;margin:0 0 22px}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 4px}
+p{margin:0}
+header p{color:#e2ebdd}
+section{padding:18px 22px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;margin-top:13px}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 7px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:680;margin-bottom:6px}
+fieldset:first-child{grid-column:1/-1}
+.fields p{margin-top:4px;color:var(--muted);font-size:13px}
+button,select{font:inherit;min-height:39px;color:var(--ink);background:#fffdf6;border:1px solid #afbba9;border-radius:7px}
+button{padding:6px 12px;cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:#fff8ea}
+button:hover:not([aria-pressed=true],[aria-selected=true]){background:#e7eddf}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+select{padding:6px 10px;max-width:100%;min-width:145px}
+label.check{display:inline-flex;align-items:center;gap:6px;margin-left:8px;min-height:36px}
+input{accent-color:var(--green);height:16px;width:16px;margin:0}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.report-head{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.result{padding:4px 9px;background:#e6eee1;color:#24513b;border-radius:6px;font-size:13px;font-weight:670}
+.result.blocked{background:#f4e8cf;color:#6e491d}
+.result.lost{background:#f5e3d9;color:#6d3928}
+.waves{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 13px}
+article{background:#f1f2e9;border:1px solid #dce1d4;border-radius:9px;padding:10px 12px}
+article p{color:var(--muted);font-size:13px}
+article p+p{margin-top:3px}
+article strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--muted)}
+tbody tr:nth-last-child(-n+2){background:#eef2e7}
+td.negative{font-weight:650;color:#864c2c}
+.table-scroll{overflow-x:auto}
+.note,#guide-copy{font-size:13px;color:var(--muted);margin:8px 0 2px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:680px){main{padding:20px 12px 32px}section{padding:14px}.fields,.waves{grid-template-columns:1fr}fieldset:first-child{grid-column:auto}h1{font-size:26px}.report-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>双渡口金币取舍</h1>
+  <p>回放原型 · 比较第四波提前升级与第五波补塔。从正式开局复算，沿用双桥夹击队形和固定补给。</p>
+</header>
+<section aria-labelledby="controls-title">
+  <h2 id="controls-title">布防与赏金</h2>
+  <div class="fields">
+    <fieldset>
+      <legend>金币方案</legend>
+      <div id="economies" class="options"></div>
+      <p id="rewards"></p>
+    </fieldset>
+    <fieldset>
+      <legend>第 3 波 · 合流处</legend>
+      <select id="third" aria-label="第 3 波合流处建塔"></select>
+      <label class="check"><input id="split3" type="checkbox">重甲过线后拨闸</label>
+    </fieldset>
+    <fieldset>
+      <legend>第 4 波 · 南桥主力</legend>
+      <select id="fourth" aria-label="第 4 波布防"></select>
+      <label class="check"><input id="split4" type="checkbox">重甲过线后拨闸</label>
+    </fieldset>
+    <fieldset>
+      <legend>第 5 波 · 北桥重甲</legend>
+      <select id="fifth" aria-label="第 5 波布防"></select>
+      <label class="check"><input id="split5" type="checkbox">重甲过线后拨闸</label>
+    </fieldset>
+  </div>
+</section>
+<section aria-labelledby="report-title">
+  <div class="report-head"><h2 id="report-title">波次账本</h2><p id="result" class="result" role="status"></p></div>
+  <div id="waves" class="waves"></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">波次</th><th scope="col">波前</th><th scope="col">支出</th><th scope="col">赏金</th><th scope="col">固定补给</th><th scope="col">零漏奖励</th><th scope="col">结余</th><th scope="col">北漏 / 南漏</th><th scope="col">余命</th></tr></thead>
+    <tbody id="ledger"></tbody>
+  </table></div>
+  <p class="note">金币账本排除随机战利品。选择「战中凑够再买」时，回放在余额第一次足够时执行对应操作。</p>
+</section>
+<section aria-labelledby="guide-title">
+  <h2 id="guide-title">对照示例</h2>
+  <div id="guides" class="options" role="tablist" aria-label="对照场景"></div>
+  <p id="guide-copy"></p>
+  <div id="guide-steps" class="steps"></div>
+</section>
+</main>
+<script>
+const MODEL=(()=>{
+    // Both legacy ID lists and configured groups produce the same timed spawn queue.
+function createWaveSchedule(wave, level) {
+  if (Array.isArray(wave)) {
+    return { reward: level.waveReward, queue: wave.map(id => ({ id, delay: level.spawnInterval })) };
+  }
+  if (wave.spawns) {
+    const spawns=wave.spawns.map((entry,index)=>({...entry,index})).sort((a,b)=>a.at-b.at || a.index-b.index);
+    return {reward:wave.reward,initialDelay:spawns[0]?.at??0,queue:spawns.map((entry,index)=>({
+      id:entry.enemy,...(entry.route===undefined?{}:{route:entry.route}),delay:index+1<spawns.length?spawns[index+1].at-entry.at:0
+    }))};
+  }
+  return {
+    reward: wave.reward,
+    queue: wave.groups.flatMap((group, index) => Array.from({ length: group.count }, (_, i) => ({
+      id: group.enemy,
+      ...(group.route === undefined ? {} : { route: group.route }),
+      delay: i === group.count - 1 && index < wave.groups.length - 1 ? group.after : group.interval
+    })))
+  };
+}
+
+function advanceWaveSchedule(state, dt, spawn) {
+  state.clock -= dt;
+  while (state.queue.length && state.clock <= 0) {
+    const entry = state.queue.shift();
+    spawn(entry.id, entry.route);
+    state.clock += entry.delay;
+  }
+}
+
+// Missing countdown settings preserve the legacy manual-start behavior.
+function waveCountdown(level, wave) {
+  const setting = level.countdown;
+  if (!setting || !setting.enabled) return null;
+  return wave === 0 ? setting.firstWaveSeconds : setting.betweenWavesSeconds;
+}
+
+function advanceWaveCountdown(state, elapsed) {
+  if (state.phase !== 'build' || state.done || state.countdown === null) return false;
+  state.countdown = Math.max(0, state.countdown - Math.max(0, elapsed));
+  return state.countdown <= 0;
+}
+
+// Enemy rewards are awarded once per kill and rounded to whole coins.
+function enemyKillReward(enemy, level) {
+  return Math.round(enemy.reward * (level.killRewardMultiplier ?? 1));
+}
+
+// Distances are measured along a polyline in the game's logical coordinates.
+const defensePathGeometries = new WeakMap();
+
+// A map owns its route arrays for its lifetime. A different map supplies new arrays.
+function defensePathGeometry(points) {
+  let geometry = defensePathGeometries.get(points);
+  if (!geometry) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      lengths.push(length);
+      total += length;
+    }
+    geometry = { lengths, total };
+    defensePathGeometries.set(points, geometry);
+  }
+  return geometry;
+}
+
+function pathSegmentsFor(points, start, end) {
+  const out = [];
+  const { lengths, total } = defensePathGeometry(points);
+  start = Math.max(0, Math.min(total, start));
+  end = Math.max(start, Math.min(total, end));
+  let offset = 0;
+  for (let i = 1; i < points.length && offset <= end; i++) {
+    const a = points[i - 1], b = points[i], len = lengths[i - 1];
+    const lo = Math.max(start, offset), hi = Math.min(end, offset + len);
+    if (lo <= hi && hi >= offset && lo <= offset + len) {
+      const point = d => ({ x: a[0] + (b[0] - a[0]) * (d - offset) / len, y: a[1] + (b[1] - a[1]) * (d - offset) / len });
+      out.push({ from: point(lo), to: point(hi), start: lo, end: hi });
+    }
+    offset += len;
+  }
+  return out;
+}
+
+function segmentHitsHome(from, to, end, tileSize, radius) {
+  const box = { left: end[0] - tileSize / 2 - radius, right: end[0] + tileSize / 2 + radius,
+    top: end[1] - tileSize / 2 - radius, bottom: end[1] + tileSize / 2 + radius };
+  let enter = 0, exit = 1;
+  for (const [a, b, min, max] of [[from.x, to.x, box.left, box.right], [from.y, to.y, box.top, box.bottom]]) {
+    const delta = b - a;
+    if (Math.abs(delta) < 1e-9) { if (a < min || a > max) return false; continue; }
+    let t1 = (min - a) / delta, t2 = (max - a) / delta;
+    if (t1 > t2) [t1, t2] = [t2, t1];
+    enter = Math.max(enter, t1);
+    exit = Math.min(exit, t2);
+    if (enter > exit) return false;
+  }
+  return exit >= 0 && enter <= 1;
+}
+
+function sweptCircleTime(shotStart, shotEnd, targetStart, targetEnd, radius) {
+  const rx = shotStart.x - targetStart.x, ry = shotStart.y - targetStart.y;
+  const vx = (shotEnd.x - shotStart.x) - (targetEnd.x - targetStart.x);
+  const vy = (shotEnd.y - shotStart.y) - (targetEnd.y - targetStart.y);
+  const a = vx * vx + vy * vy, b = 2 * (rx * vx + ry * vy), c = rx * rx + ry * ry - radius * radius;
+  if (c <= 0) return 0;
+  if (a === 0) return Infinity;
+  const disc = b * b - 4 * a * c;
+  if (disc < 0) return Infinity;
+  const t = (-b - Math.sqrt(disc)) / (2 * a);
+  return t >= 0 && t <= 1 ? t : Infinity;
+}
+
+// A missing walk definition preserves the existing single-image animation.
+function enemyWalkFrame(enemy, elapsed) {
+  const walk = enemy.walk;
+  if (!walk) return enemy.sprite;
+  return walk.frames[Math.floor(Math.max(0, elapsed) * walk.fps) % walk.frames.length];
+}
+
+// Keep the last horizontal direction while traveling vertically; process each
+// segment so a frame that crosses a bend uses the most recent movement.
+function enemyFacingAfterTravel(segments, previousFacing = 1) {
+  let facing = previousFacing === -1 ? -1 : 1;
+  for (const segment of segments) {
+    const dx = segment.to.x - segment.from.x;
+    if (Math.abs(dx) > 1e-9) facing = dx < 0 ? -1 : 1;
+  }
+  return facing;
+}
+
+function enemyInitialFacing(path) {
+  if (path.length < 2) return 1;
+  const dx = path[1][0] - path[0][0];
+  return dx < 0 ? -1 : 1;
+}
+
+// Damage visuals follow the proportion of health lost, regardless of level settings.
+function homeDamageStage(lives, initialLives) {
+  const ratio = Math.max(0, lives) / initialLives;
+  if (ratio <= 0.3) return 2;
+  if (ratio <= 0.6) return 1;
+  return 0;
+}
+
+// Legacy monster definitions omit homeDamage and retain the original one-life cost.
+function livesAfterEnemyContact(lives, enemy) {
+  return Math.max(0, lives - (enemy.homeDamage ?? 1));
+}
+
+// Shared combat rules. The caller supplies targeting eligibility and keeps presentation separate.
+function selectCombatTarget(focus, enemies, canAttack, mode = 'first', firstScore = enemy => enemy.d, attribute) {
+  if (canAttack(focus)) return focus;
+  const armored = mode === 'armored';
+  const armor = enemy => enemy.a?.damageReductionByAttribute?.[attribute] ?? enemy.a?.damageReduction ?? 0;
+  const score = armored ? armor : mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : firstScore;
+  let best, bestScore;
+  for (const enemy of enemies) {
+    if (!canAttack(enemy)) continue;
+    const value = score(enemy);
+    if (!best || value > bestScore || (armored && value === bestScore && enemy.hp > best.hp)) {
+      best = enemy;
+      bestScore = value;
+    }
+  }
+  return best;
+}
+
+function combatResistance(enemy, shot) {
+  return enemy?.damageReductionByTower?.[shot.type] ?? enemy?.damageReductionByAttribute?.[shot.attribute] ?? enemy?.damageReduction ?? 0;
+}
+
+function combatDamageAmount(enemy, shot) {
+  return shot.damage * (1 - combatResistance(enemy, shot) * (1 - (shot.armorPierce ?? 0)));
+}
+
+// A valid hit applies damage before slow; the caller handles deaths, rewards and presentation.
+function applyCombatDamage(target, shot, isEnemy) {
+  target.hp -= combatDamageAmount(isEnemy ? target.a : null, shot);
+  const slow = shot.attack === 'slow' ? { duration: shot.slowDuration, factor: shot.slowFactor } : shot.slowEffect;
+  const slowResistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
+  if (isEnemy && slow && slowResistance < 1) {
+    const factor = 1 - (1 - slow.factor) * (1 - slowResistance);
+    target.slow = Math.max(target.slow, slow.duration);
+    target.slowFactor = Math.min(target.slowFactor ?? 1, factor);
+  }
+  return target.hp <= 0;
+}
+
+// Use the same ground angle and range for the combat shape and its preview.
+function selectDirectTowerTargets(shot, enemies, positionOf, isValid) {
+  const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
+  const cone = shot.attack === 'cone';
+  const edge = cone ? Math.cos(shot.coneDegrees * Math.PI / 360) : 0;
+  const targets = [];
+  for (const enemy of enemies) {
+    if (!isValid(enemy)) continue;
+    const p = positionOf(enemy), dx = p.x - shot.x, dy = p.y - shot.y;
+    const distance = Math.hypot(dx, dy), forward = dx * ux + dy * uy;
+    if (distance > shot.range || forward < 0) continue;
+    if (cone ? forward >= distance * edge : Math.abs(dx * uy - dy * ux) <= shot.pierce.halfWidth) {
+      targets.push({ enemy, forward });
+    }
+  }
+  if (cone) return targets.map(({ enemy }) => enemy);
+  return targets.sort((a, b) => a.forward - b.forward).slice(0, shot.pierce.targets).map(({ enemy }) => enemy);
+}
+
+function spreadCombatSlow(primary, enemies, impact, effect, positionOf, isValid) {
+  const nearby = [];
+  for (const enemy of enemies) {
+    if (enemy === primary || !isValid(enemy) || (enemy.a.slowResistance ?? 0) >= 1) continue;
+    const p = positionOf(enemy), distance = Math.hypot(p.x - impact.x, p.y - impact.y);
+    if (distance <= effect.radius) nearby.push({ enemy, distance });
+  }
+  nearby.sort((a, b) => a.distance - b.distance);
+  for (const { enemy } of nearby.slice(0, effect.targets)) {
+    enemy.nearbySlow = effect.duration;
+    enemy.nearbySlowFactor = 1 - (1 - effect.factor) * (1 - (enemy.a.slowResistance ?? 0));
+  }
+}
+
+// Resolves one valid projectile hit; returned events let the presentation show feedback.
+function resolveCombatHit(state, target, shot, tileSize) {
+  if (!target || target.remove || target.removed) return null;
+  const isEnemy = Boolean(target.a);
+  const killed = applyCombatDamage(target, shot, isEnemy);
+  if (!killed) return { kind: 'hit' };
+  let result;
+  if (isEnemy) {
+    target.remove = true;
+    const reward = enemyKillReward(target.a, state.levelConfig);
+    state.coins += reward;
+    result = { kind: 'enemy-defeated', reward };
+  } else {
+    target.removed = true;
+    state.coins += target.reward;
+    const unlocked = [];
+    for (const [cx, cy] of target.cells) {
+      const build = target.buildCells.some(([bx, by]) => bx === cx && by === cy);
+      state.l.cells[cy][cx] = build ? 'build' : 'grass';
+      if (build) {
+        state.l.slots.push([cx * tileSize + tileSize / 2, cy * tileSize + tileSize / 2]);
+        unlocked.push([cx, cy]);
+      }
+    }
+    result = { kind: 'obstacle-cleared', reward: target.reward, unlocked };
+  }
+  if (state.focus === target) state.focus = null;
+  return result;
+}
+
+// Splash is centered at the impact: it affects the chosen obstacle and nearby enemies only.
+function selectSplashTargets(primary, enemies, impact, radius, positionOf, isValid) {
+  const targets = [];
+  if (!primary.a && isValid(primary)) targets.push(primary);
+  for (const enemy of enemies) {
+    const position = positionOf(enemy);
+    if (isValid(enemy) && position && (enemy === primary || Math.hypot(position.x - impact.x, position.y - impact.y) <= radius)) targets.push(enemy);
+  }
+  return targets;
+}
+
+// Tower actions mutate the game state only after all placement and economy checks pass.
+function buildTower(state, slot, towerId, towerTypes) {
+  if (!state || state.done || state.paused) return { ok: false, reason: 'inactive' };
+  if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return { ok: false, reason: 'invalid-slot' };
+  const spec = towerTypes[towerId];
+  if (!spec) return { ok: false, reason: 'unknown-tower' };
+  if (state.towers.some(t => t.slot === slot) || state.barracks?.some(b => b.slot === slot)) return { ok: false, reason: 'occupied' };
+  if (state.coins < spec.cost) return { ok: false, reason: 'insufficient-coins', cost: spec.cost };
+  const tower = { slot, type: towerId, cool: 0, level: 0, angle: 0, facing: 1 };
+  state.coins -= spec.cost;
+  state.towers.push(tower);
+  return { ok: true, tower };
+}
+
+function upgradeTower(state, tower, towerTypes) {
+  if (!state || state.done || state.paused || !tower || !state.towers.includes(tower)) return { ok: false, reason: 'inactive' };
+  const next = towerTypes[tower.type]?.levels[tower.level + 1];
+  if (!next) return { ok: false, reason: 'max-level' };
+  if (state.coins < next.upgradeCost) return { ok: false, reason: 'insufficient-coins', cost: next.upgradeCost };
+  state.coins -= next.upgradeCost;
+  tower.level++;
+  return { ok: true, tower };
+}
+
+function removeTower(state, tower) {
+  if (!state || state.done || state.paused || !tower || !state.towers.includes(tower)) return { ok: false, reason: 'inactive' };
+  state.towers = state.towers.filter(item => item !== tower);
+  return { ok: true };
+}
+
+// Orchestrates wave state; scheduling and countdown functions remain independent of the UI.
+function beginDefenseWave(state) {
+  if (!state || state.phase !== 'build' || state.done || state.paused) return false;
+  const wave = state.levelConfig.waves[state.wave];
+  const schedule = createWaveSchedule(wave, state.levelConfig);
+  if (state.routeGate) {
+    state.routeGate.route = wave.gateRoute;
+    state.routeGate.used = false;
+  }
+  state.countdown = null;
+  state.wave++;
+  state.phase = 'wave';
+  state.waveReward = schedule.reward;
+  state.waveStartLives = state.lives;
+  state.queue = schedule.queue;
+  state.clock = schedule.initialDelay ?? 0;
+  return true;
+}
+
+// Call after removing defeated enemies. An empty queue alone does not end a wave.
+function settleDefenseWave(state) {
+  if (!state || state.done || state.paused || state.phase !== 'wave' || state.queue.length || state.enemies.length) return null;
+  const baseReward = state.waveReward;
+  const bonus = state.lives === state.waveStartLives ? (state.levelConfig.cleanWaveBonus ?? 0) : 0;
+  const reward = baseReward + bonus;
+  state.coins += reward;
+  if (state.wave === state.l.waves) {
+    state.shots.length = 0;
+    state.phase = 'settling';
+    // The caller immediately runs the existing victory transition and its presentation.
+    return { kind: 'victory', reward, baseReward, bonus };
+  }
+  state.phase = 'build';
+  state.countdown = waveCountdown(state.levelConfig, state.wave);
+  return { kind: 'between-waves', reward, baseReward, bonus };
+}
+
+// Swept contact follows each segment when a moving enemy turns within a step.
+function projectileHitTime(shot, nx, ny, targetPosition, dt, path) {
+  const span = Math.min(dt, shot.life);
+  const fraction = dt > 0 ? span / dt : 0;
+  const target = shot.target;
+  const previous = target.previousDistance ?? target.d;
+  const parts = target.a && !shot.justFired
+    ? pathSegmentsFor(path, previous, previous + (target.d - previous) * fraction)
+    : [{ from: targetPosition, to: targetPosition, start: 0, end: 1 }];
+  const start = target.previousDistance ?? 0;
+  const total = target.a && !shot.justFired ? (target.d - start) * fraction : 0;
+  const radius = target.a ? 18 : 22;
+  if (!parts.length) return sweptCircleTime({ x: shot.x, y: shot.y }, { x: nx, y: ny }, targetPosition, targetPosition, radius);
+  for (const part of parts) {
+    const u0 = total > 0 ? (part.start - start) / total : 0;
+    const u1 = total > 0 ? (part.end - start) / total : 1;
+    if (u1 < u0) continue;
+    const a = { x: shot.x + (nx - shot.x) * u0, y: shot.y + (ny - shot.y) * u0 };
+    const b = { x: shot.x + (nx - shot.x) * u1, y: shot.y + (ny - shot.y) * u1 };
+    const t = sweptCircleTime(a, b, part.from, part.to, radius);
+    if (Number.isFinite(t)) return u0 + (u1 - u0) * t;
+  }
+  return Infinity;
+}
+
+// Returns the impact for rule settlement; invalid or expired shots never hit later.
+function advanceProjectile(shot, dt, targetPosition, path) {
+  if (shot.done) return { kind: 'inactive' };
+  if (!targetPosition || !shot.target || shot.target.remove || shot.target.removed) {
+    shot.done = true;
+    return { kind: 'invalid-target' };
+  }
+  const dx = targetPosition.x - shot.x, dy = targetPosition.y - shot.y;
+  const dist = Math.hypot(dx, dy);
+  const travel = Math.min(shot.speed * Math.min(dt, shot.life), dist);
+  const nx = dist ? shot.x + dx / dist * travel : shot.x;
+  const ny = dist ? shot.y + dy / dist * travel : shot.y;
+  const hitTime = projectileHitTime(shot, nx, ny, targetPosition, dt, path);
+  shot.justFired = false;
+  if (Number.isFinite(hitTime)) {
+    const impact = { x: shot.x + (nx - shot.x) * hitTime, y: shot.y + (ny - shot.y) * hitTime };
+    shot.x = impact.x;
+    shot.y = impact.y;
+    shot.done = true;
+    return { kind: 'hit', impact };
+  }
+  shot.x = nx;
+  shot.y = ny;
+  shot.life -= dt;
+  if (shot.life <= 0) {
+    shot.done = true;
+    return { kind: 'expired' };
+  }
+  return { kind: 'moving' };
+}
+
+// Enemy contact is settled once before presenting damage or a defeat screen.
+function resolveGoalContact(state, enemy) {
+  if (!state || state.done || !enemy || enemy.remove || enemy.removed) return null;
+  enemy.remove = true;
+  if (state.focus === enemy) state.focus = null;
+  state.lives = livesAfterEnemyContact(state.lives, enemy.a);
+  return { kind: state.lives <= 0 ? 'defeat' : 'goal-hit', lives: state.lives };
+}
+
+// Presentation chooses text and effects; the core owns the terminal state.
+function finishDefenseGame(state, win) {
+  if (!state || state.done) return null;
+  state.done = true;
+  state.phase = 'done';
+  return { kind: win ? 'victory' : 'defeat' };
+}
+
+// Distance and speeds use the current map's logical coordinates and seconds.
+function positionAlongPath(path, distance) {
+  const { lengths } = defensePathGeometry(path);
+  for (let i = 1; i < path.length; i++) {
+    const length = lengths[i - 1];
+    if (distance <= length) {
+      const a = path[i - 1], b = path[i];
+      return { x: a[0] + (b[0] - a[0]) * distance / length, y: a[1] + (b[1] - a[1]) * distance / length };
+    }
+    distance -= length;
+  }
+  return null;
+}
+
+function spawnDefenseEnemy(state, spec, route) {
+  const modifier = state.levelConfig.enemyModifiers?.[spec.sprite];
+  if (modifier) spec = { ...spec, ...modifier };
+  const gateControlled = Boolean(state.routeGate && route === undefined);
+  if (gateControlled) route = state.routeGate.route;
+  const hp = spec.hp * state.levelConfig.hpMultiplier;
+  const path = route === undefined ? state.l.path : state.l.paths?.[route];
+  if (!path) throw new Error(`未知敌人路线：${route}`);
+  const enemy = { a: spec, hp, max: hp, d: 0, slow: 0, facing: enemyInitialFacing(path), ...(route === undefined ? {} : { route }) };
+  if (gateControlled) enemy.gateControlled = true;
+  state.enemies.push(enemy);
+  return enemy;
+}
+
+// Both routes share the exact approach up to the fork, so a waiting enemy can
+// change route without changing its travel distance or ground position.
+function createDefenseRouteGate(level) {
+  if (!level.routeGate) return null;
+  const { forkIndex } = level.routeGate;
+  const routes = Object.keys(level.paths);
+  const approach = level.paths[routes[0]];
+  const { lengths } = defensePathGeometry(approach);
+  let forkDistance = 0;
+  for (let i = 0; i < forkIndex; i++) forkDistance += lengths[i];
+  return { routes, forkDistance, route: routes[0], used: false };
+}
+
+function enemyBeforeDefenseFork(enemy, gate) {
+  return enemy.gateControlled && !enemy.remove && enemy.d < gate.forkDistance;
+}
+
+function defenseGateAvailable(state) {
+  const gate = state.routeGate;
+  return !!gate && state.phase === 'wave' && !state.done && !state.paused && !gate.used &&
+    (state.queue.some(spawn => spawn.route === undefined) ||
+     state.enemies.some(enemy => enemyBeforeDefenseFork(enemy, gate)));
+}
+
+function switchDefenseRouteGate(state) {
+  if (!defenseGateAvailable(state)) return false;
+  const gate = state.routeGate;
+  gate.route = gate.routes.find(route => route !== gate.route);
+  gate.used = true;
+  for (const enemy of state.enemies) {
+    if (enemyBeforeDefenseFork(enemy, gate)) enemy.route = gate.route;
+  }
+  return true;
+}
+
+// Advances enemies in order; contact causes immediate defeat before later enemies act.
+function advanceDefenseEnemies(state, dt, tileSize) {
+  const contacts = [];
+  for (const enemy of state.enemies) {
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    const before = enemy.d;
+    enemy.previous = positionAlongPath(path, before);
+    enemy.previousDistance = before;
+    const factor = Math.min(enemy.slow > 0 ? (enemy.slowFactor ?? 1) : 1, enemy.nearbySlow > 0 ? enemy.nearbySlowFactor : 1);
+    enemy.walkTime = (enemy.walkTime || 0) + dt * factor;
+    if (!enemy.blockedBy) enemy.d += enemy.a.speed * dt * factor;
+    enemy.slow -= dt;
+    if (enemy.nearbySlow > 0) enemy.nearbySlow -= dt;
+    if (enemy.slow <= 0) enemy.slowFactor = 1;
+    enemy.hurt = Math.max(0, (enemy.hurt || 0) - dt);
+    const travelled = pathSegmentsFor(path, before, enemy.d);
+    enemy.facing = enemyFacingAfterTravel(travelled, enemy.facing);
+    const goal = state.levelConfig.goalContact;
+    const goalCenter = goal ? [goal.x, goal.y] : path.at(-1);
+    const goalRadius = goal?.radius ?? 28;
+    // Explicit contact points already describe their own extent; legacy homes
+    // still use the tile footprint plus the historical expansion radius.
+    if (!enemy.blockedBy && travelled.some(segment => segmentHitsHome(segment.from, segment.to, goalCenter, goal ? 0 : tileSize, goalRadius))) {
+      const contact = resolveGoalContact(state, enemy);
+      if (contact) {
+        contacts.push(enemy.route === undefined ? contact : {
+          ...contact, route: enemy.route,
+          ...(state.routeGate && !enemy.gateControlled ? { fixedRaid: true } : {})
+        });
+        if (contact.kind === 'defeat') break;
+      }
+    }
+  }
+  return contacts;
+}
+
+// Target eligibility and positions are provided by the map adapter.
+function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
+  const fired = [];
+  const firstScore = enemy => {
+    if (!state.l.paths) return enemy.d;
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    return enemy.d - defensePathGeometry(path).total;
+  };
+  for (const tower of state.towers) {
+    tower.cool -= dt * (state.towerAttackRate ?? 1);
+    tower.flash = Math.max(0, (tower.flash || 0) - dt);
+    const [x, y] = state.l.slots[tower.slot];
+    const spec = towerTypes[tower.type].levels[tower.level];
+    const target = selectCombatTarget(state.focus, state.enemies, candidate => canAttack(tower, candidate), spec.targetMode, firstScore, spec.attribute);
+    if (!target) continue;
+    const aim = positionOf(target);
+    tower.angle = Math.atan2(aim.y - (y - 7), aim.x - x);
+    if (Math.abs(aim.x - x) > 1) tower.facing = aim.x < x ? -1 : 1;
+    const direct = spec.attack === 'pierce' || spec.attack === 'cone';
+    if (tower.cool > (direct ? 1e-9 : 0)) continue;
+    tower.cool = spec.interval;
+    tower.flash = 0.12;
+    if (direct) tower.angle = Math.atan2(aim.y - y, aim.x - x);
+    const shot = {
+      x: direct ? x : x + Math.cos(tower.angle) * 27,
+      y: direct ? y : y - 7 + Math.sin(tower.angle) * 27,
+      target, type: tower.type, sourceSlot: tower.slot, damage: spec.damage, life: spec.projectileLifetime,
+      speed: spec.projectileSpeed, color: spec.color, attack: spec.attack,
+      splashRadius: spec.splashRadius, slowDuration: spec.slowDuration,
+      slowFactor: spec.slowFactor, slowEffect: spec.slowEffect ? { ...spec.slowEffect } : undefined,
+      attribute: spec.attribute, armorPierce: spec.armorPierce, nearbySlow: spec.nearbySlow,
+      level: tower.level, justFired: true
+    };
+    if (direct) Object.assign(shot, { direct, angle: tower.angle, range: spec.range, pierce: spec.pierce, coneDegrees: spec.coneDegrees });
+    else state.shots.push(shot);
+    fired.push({ tower, shot });
+  }
+  return fired;
+}
+
+// Barracks are part of the shared rule state; presentation only consumes the state.
+function buildBarracks(state, slot, spec) {
+  if (!state || state.done || state.paused) return {ok:false,reason:'inactive'};
+  if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return {ok:false,reason:'invalid-slot'};
+  if (state.towers.some(t => t.slot === slot) || state.barracks.some(b => b.slot === slot)) return {ok:false,reason:'occupied'};
+  if (state.coins < spec.cost) return {ok:false,reason:'insufficient-coins',cost:spec.cost};
+  const [x,y]=state.l.slots[slot];
+  const barracks={slot,level:0,rally:{x,y},soldiers:[],pending:[],spec:{...spec}};
+  for(let i=0;i<spec.count;i++) barracks.soldiers.push({index:i,x,y,hp:spec.hp,max:spec.hp,cool:0,target:null});
+  state.coins-=spec.cost;
+  state.barracks.push(barracks);
+  const nearest=nearestBarracksRoad(state,{x,y});
+  if(nearest && nearest.distance<=spec.rallyRange) barracks.rally=nearest.point;
+  return {ok:true,barracks};
+}
+
+function nearestBarracksRoad(state,point) {
+  let closest=null, distance=Infinity;
+  for(const path of state.l.paths ? Object.values(state.l.paths) : [state.l.path]) for(let i=1;i<path.length;i++) {
+    const [ax,ay]=path[i-1], [bx,by]=path[i], dx=bx-ax, dy=by-ay, len=dx*dx+dy*dy;
+    if(!len) continue;
+    const t=Math.max(0,Math.min(1,((point.x-ax)*dx+(point.y-ay)*dy)/len));
+    const p={x:ax+t*dx,y:ay+t*dy}, d=Math.hypot(point.x-p.x,point.y-p.y);
+    if(d<distance){distance=d;closest=p;}
+  }
+  return closest ? {point:closest,distance} : null;
+}
+
+function setBarracksRally(state,barracks,point,spec) {
+  if (!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  const [x,y]=state.l.slots[barracks.slot];
+  if (Math.hypot(point.x-x,point.y-y)>spec.rallyRange) return {ok:false,reason:'out-of-range'};
+  const nearest=nearestBarracksRoad(state,point);
+  if(!nearest || nearest.distance>20 || Math.hypot(nearest.point.x-x,nearest.point.y-y)>spec.rallyRange) return {ok:false,reason:'not-on-reachable-road'};
+  const closest=nearest.point;
+  const contact=state.levelConfig.goalContact, goal=contact?[contact.x,contact.y]:state.l.path.at(-1), safeDistance=(state.levelConfig.goalRallyExclusion ?? 0);
+  if(safeDistance && Math.hypot(closest.x-goal[0],closest.y-goal[1])<safeDistance) return {ok:false,reason:'too-close-to-goal'};
+  barracks.rally=closest;
+  return {ok:true,point:closest};
+}
+
+function removeBarracks(state,barracks) {
+  if(!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  for(const soldier of barracks.soldiers) if(soldier.target?.blockedBy===soldier) soldier.target.blockedBy=null;
+  state.barracks=state.barracks.filter(b=>b!==barracks);
+  return {ok:true};
+}
+
+function upgradeBarracks(state,barracks,next) {
+  if(!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  if(!next) return {ok:false,reason:'max-level'};
+  if(state.coins<next.upgradeCost) return {ok:false,reason:'insufficient-coins',cost:next.upgradeCost};
+  state.coins-=next.upgradeCost;
+  const fasterRespawn=next.respawnTime<barracks.spec.respawnTime;
+  if(fasterRespawn)for(const recruit of barracks.pending) recruit.remaining*=next.respawnTime/barracks.spec.respawnTime;
+  barracks.spec={...barracks.spec,...next};
+  barracks.level++;
+  for(const soldier of barracks.soldiers) soldier.max=barracks.spec.hp;
+  return {ok:true,barracks};
+}
+
+function advanceBarracks(state,dt,positionOf,emit) {
+  for(const barracks of state.barracks) {
+    const spec=barracks.spec;
+    for(let i=barracks.pending.length-1;i>=0;i--){
+      barracks.pending[i].remaining-=dt;
+      if(barracks.pending[i].remaining<=0){const [x,y]=state.l.slots[barracks.slot];barracks.soldiers.push({index:barracks.pending[i].index,x,y,hp:spec.hp,max:spec.hp,cool:0,target:null});barracks.pending.splice(i,1);}
+    }
+    for(const soldier of barracks.soldiers){
+      let enemy=soldier.target;
+      if(enemy && (enemy.remove || enemy.blockedBy!==soldier)){soldier.target=null;enemy=null;}
+      soldier.cool=Math.max(0,soldier.cool-dt);
+      if(!enemy){
+        const offset=(soldier.index-(spec.count-1)/2)*14;
+        const dx=barracks.rally.x-soldier.x,dy=barracks.rally.y+offset-soldier.y,dist=Math.hypot(dx,dy),move=Math.min(dist,spec.speed*dt);
+        soldier.moving=move>0;
+        if(dist>0){soldier.x+=dx/dist*move;soldier.y+=dy/dist*move;soldier.walkTime=(soldier.walkTime||0)+dt;if(Math.abs(dx)>1) soldier.facing=dx<0?-1:1;}
+        if(dist>spec.blockRange) continue;
+        enemy=state.enemies.filter(e=>!e.remove&&!e.blockedBy).map(e=>({e,p:positionOf(e)})).filter(v=>v.p && Math.hypot(v.p.x-soldier.x,v.p.y-soldier.y)<=spec.blockRange).sort((a,b)=>Math.hypot(a.p.x-soldier.x,a.p.y-soldier.y)-Math.hypot(b.p.x-soldier.x,b.p.y-soldier.y))[0]?.e;
+        if(enemy){soldier.target=enemy;enemy.blockedBy=soldier;enemy.meleeCool=0;}
+      }
+      if(!enemy) continue;
+      soldier.moving=false;
+      const enemyPosition=positionOf(enemy);
+      if(enemyPosition && Math.abs(enemyPosition.x-soldier.x)>1) {
+        soldier.facing=enemyPosition.x<soldier.x?-1:1;
+        enemy.facing=-soldier.facing;
+      }
+      enemy.meleeCool-=dt;
+      const enemyAttacks=enemy.meleeCool<=0;
+      if(soldier.cool<=0){soldier.cool=spec.attackInterval;const hit=resolveCombatHit(state,enemy,{damage:spec.damage,attack:'single'},0);emit({kind:'soldier-hit',soldier,target:enemy,hit});}
+      if(enemyAttacks){enemy.meleeCool=enemy.a.attackInterval??1;soldier.hp-=enemy.a.damage??5;emit({kind:'soldier-hurt',soldier,enemy});}
+      if(soldier.hp<=0){enemy.blockedBy=null;soldier.target=null;soldier.dead=true;barracks.pending.push({index:soldier.index,remaining:spec.respawnTime});emit({kind:'soldier-defeated',soldier});}
+      if(enemy.remove){enemy.blockedBy=null;soldier.target=null;}
+    }
+    barracks.soldiers=barracks.soldiers.filter(s=>!s.dead);
+  }
+}
+
+// Creates an independent runtime state from a validated, already-adapted level.
+function createDefenseState(index, base, levelConfig) {
+  const level = { ...base, cells: base.cells.map(row => row.slice()), slots: base.slots.map(slot => slot.slice()) };
+  return {
+    i: index, l: level, obstacles: base.obstacles.map(o => ({ ...o, max: o.hp, removed: false, hurt: 0 })),
+    focus: null, levelConfig, coins: levelConfig.initialCoins, lives: levelConfig.initialLives,
+    wave: 0, phase: 'build', towers: [], barracks: [], enemies: [], shots: [], deaths: [], queue: [], clock: 0,
+    speed: 1, done: false, homeHurt: 0, bursts: [], paused: false,
+    countdown: waveCountdown(levelConfig, 0),
+    ...(levelConfig.routeGate ? { routeGate: createDefenseRouteGate(levelConfig) } : {})
+  };
+}
+
+// A substep emits ordered events as rules change state. The caller handles only presentation.
+function stepDefenseGame(state, dt, rules, emit) {
+  if (!state || state.done) return;
+  emit({ kind: 'step-start', dt });
+  if (state.phase === 'wave') {
+    advanceWaveSchedule(state, dt, (id, route) => spawnDefenseEnemy(state, rules.enemies[id], route));
+    for (const contact of advanceDefenseEnemies(state, dt, rules.tileSize)) {
+      emit({ kind: 'goal-contact', contact });
+      if (contact.kind === 'defeat') {
+        finishDefenseGame(state, false);
+        state.shots.length = 0;
+        emit({ kind: 'finished', win: false });
+        return;
+      }
+    }
+  }
+  const positions = new Map();
+  const positionOf = target => {
+    if (!target.a) return { x: target.x * rules.tileSize + rules.tileSize / 2, y: target.y * rules.tileSize + rules.tileSize / 2 };
+    const path = target.route === undefined ? state.l.path : state.l.paths[target.route];
+    const cached = positions.get(target);
+    if (cached?.path === path && cached.distance === target.d) return cached.point;
+    const point = positionAlongPath(path, target.d);
+    positions.set(target, { path, distance: target.d, point });
+    return point;
+  };
+  if (state.barracks.length) advanceBarracks(state, dt, positionOf, emit);
+  const valid = target => Boolean(target && !target.remove && !target.removed && (!target.a || positionOf(target)));
+  const canAttack = (tower, target) => {
+    const spec = rules.towers[tower.type].levels[tower.level];
+    if (!valid(target) || (!target.a && !spec.canAttackObstacles)) return false;
+    const p = positionOf(target), [x, y] = state.l.slots[tower.slot];
+    return Math.hypot(p.x - x, p.y - y) <= spec.range;
+  };
+  for (const event of advanceTowerFire(state, dt, rules.towers, canAttack, positionOf)) {
+    emit({ kind: 'fired', ...event });
+    const { shot } = event;
+    if (!shot.direct) continue;
+    const targets = selectDirectTowerTargets(shot, state.enemies, positionOf, valid);
+    const secondary = shot.pierce ? { ...shot, damage: shot.damage * shot.pierce.secondaryDamage } : shot;
+    let defeated = 0, firstDefeat;
+    for (const [index, target] of targets.entries()) {
+      const impact = positionOf(target), strike = index === 0 ? shot : secondary;
+      const hit = resolveCombatHit(state, target, strike, rules.tileSize);
+      emit({ kind: 'direct-hit', shot: strike, impact, target, hit });
+      emit({ kind: 'hit', towerType: shot.type, target, hit });
+      if (hit?.kind === 'enemy-defeated') {
+        firstDefeat ??= impact;
+        defeated++;
+      }
+    }
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, sourceSlot: shot.sourceSlot, count: defeated, impact: firstDefeat });
+  }
+  for (const shot of state.shots) {
+    const path = shot.target?.route === undefined ? state.l.path : state.l.paths[shot.target.route];
+    const result = advanceProjectile(shot, dt, valid(shot.target) ? positionOf(shot.target) : null, path);
+    if (result.kind !== 'hit') continue;
+    emit({ kind: 'impact', shot, impact: result.impact });
+    const targets = shot.attack === 'splash'
+      ? selectSplashTargets(shot.target, state.enemies, result.impact, shot.splashRadius, positionOf, valid)
+      : [shot.target];
+    let defeated = 0;
+    for (const target of targets) {
+      if (!valid(target)) continue;
+      const hit = resolveCombatHit(state, target, shot, rules.tileSize);
+      emit({ kind: 'hit', towerType: shot.type, target, hit });
+      if (hit?.kind === 'enemy-defeated') defeated++;
+    }
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, sourceSlot: shot.sourceSlot, count: defeated, impact: result.impact });
+    if (shot.nearbySlow) spreadCombatSlow(shot.target, state.enemies, result.impact, shot.nearbySlow, positionOf, valid);
+  }
+  state.shots = state.shots.filter(shot => !shot.done);
+  state.enemies = state.enemies.filter(enemy => !enemy.remove);
+  const wave = settleDefenseWave(state);
+  if (wave?.kind === 'victory') {
+    finishDefenseGame(state, true);
+    emit({ ...wave, kind: 'finished', win: true });
+  } else if (wave) emit({ ...wave, kind: 'wave-ended' });
+  emit({ kind: 'step-end', dt });
+}
+
+// Legacy countdowns use real time; games may opt into speed-scaled countdowns.
+function advanceDefenseGame(state, elapsed, rules, emit = () => {}) {
+  if (!state || state.done || state.paused) return;
+  const countdownElapsed = state.levelConfig.countdown?.scaleWithSpeed ? elapsed * state.speed : elapsed;
+  if (advanceWaveCountdown(state, countdownElapsed) && beginDefenseWave(state)) emit({ kind: 'wave-started' });
+  let remaining = Math.min(elapsed, 0.05) * (rules.speed ?? state.speed);
+  while (remaining > 1e-9 && !state.done) {
+    const dt = Math.min(1 / 60, remaining);
+    stepDefenseGame(state, dt, rules, emit);
+    remaining -= dt;
+  }
+}
+
+    const content={"barracks":{"name":"兵营","cost":75,"count":3,"hp":120,"damage":14,"attackInterval":0.8,"respawnTime":6,"rallyRange":160,"blockRange":27,"speed":95,"upgrades":[{"upgradeCost":60,"hp":160,"damage":19},{"upgradeCost":85,"hp":185,"damage":22,"respawnTime":4}]},"towers":{"archer":{"name":"箭塔","cost":60,"levels":[{"range":145,"damage":15,"interval":0.55,"projectileSpeed":280,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"},{"upgradeCost":50,"range":160,"damage":25,"interval":0.48,"projectileSpeed":320,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"},{"upgradeCost":80,"range":170,"damage":33,"interval":0.42,"projectileSpeed":340,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"}]},"cannon":{"name":"火炮塔","cost":90,"levels":[{"range":130,"damage":24,"interval":1.15,"projectileSpeed":230,"projectileLifetime":3,"attack":"splash","splashRadius":45,"color":"#f6b069","attribute":"blast"},{"upgradeCost":70,"range":145,"damage":38,"interval":1,"projectileSpeed":250,"projectileLifetime":3,"attack":"splash","splashRadius":55,"color":"#f6b069","attribute":"blast"},{"upgradeCost":110,"range":152,"damage":52,"interval":1,"projectileSpeed":250,"projectileLifetime":3,"attack":"splash","splashRadius":65,"color":"#f6b069","attribute":"blast"}]},"mage":{"name":"法师塔","cost":75,"levels":[{"range":135,"damage":10,"interval":0.8,"projectileSpeed":220,"projectileLifetime":3,"attack":"slow","slowDuration":1.8,"slowFactor":0.55,"color":"#80e8ff","attribute":"frost"},{"upgradeCost":60,"range":150,"damage":18,"interval":0.7,"projectileSpeed":260,"projectileLifetime":3,"attack":"slow","slowDuration":2.3,"slowFactor":0.45,"color":"#80e8ff","attribute":"frost"},{"upgradeCost":90,"range":155,"damage":23,"interval":0.7,"projectileSpeed":260,"projectileLifetime":3,"attack":"slow","slowDuration":2.3,"slowFactor":0.45,"color":"#80e8ff","attribute":"frost","nearbySlow":{"radius":46,"targets":2,"duration":1.25,"factor":0.8}}]},"ballista":{"name":"弩炮塔","cost":100,"levels":[{"range":168,"damage":34,"interval":1.38,"attack":"pierce","attribute":"piercing","color":"#ffd889","armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":13,"targets":2,"secondaryDamage":0.45}},{"range":180,"damage":48,"interval":1.32,"attack":"pierce","attribute":"piercing","color":"#ffd889","upgradeCost":80,"armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":14,"targets":2,"secondaryDamage":0.45}},{"range":188,"damage":62,"interval":1.26,"attack":"pierce","attribute":"piercing","color":"#ffd889","upgradeCost":115,"armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":16,"targets":3,"secondaryDamage":0.45}}]},"flame":{"name":"喷火塔","cost":95,"levels":[{"range":108,"damage":8,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","coneDegrees":50},{"range":113,"damage":10,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","upgradeCost":75,"coneDegrees":56},{"range":118,"damage":13,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","upgradeCost":105,"coneDegrees":75}]}},"enemies":{"goblin":{"name":"哥布林","hp":55,"speed":45,"reward":12,"sprite":"goblin","damage":8,"attackInterval":1},"raider":{"name":"掠夺者","hp":95,"speed":56,"reward":17,"sprite":"raider","damage":8,"attackInterval":1},"brute":{"name":"重甲兽人","hp":190,"speed":32,"reward":25,"sprite":"brute","damage":8,"attackInterval":1}}};
+    return (function createFordsBudget(engine, content, base, opposed) {
+  const dt = 1 / 60;
+  const splitTimes = [1, null, 11.75, 10.8, 11.35];
+  const rules = { tileSize: 60, towers: content.towers, enemies: content.enemies };
+  const opening = [[[3,'barracks'],[4,'flame']],[[0,'barracks'],[1,'ballista']]];
+  const items = {
+    north: { label:'北桥弩炮升二级', slot:1, type:'upgrade', cost:content.towers.ballista.levels[1].upgradeCost },
+    south: { label:'南桥喷火升二级', slot:4, type:'upgrade', cost:content.towers.flame.levels[1].upgradeCost },
+    bow: { label:'城堡北侧补弩炮', slot:6, type:'ballista', cost:content.towers.ballista.cost },
+    gun: { label:'南岸补火炮', slot:5, type:'cannon', cost:content.towers.cannon.cost },
+    arrow: { label:'城堡北侧补箭塔', slot:6, type:'archer', cost:content.towers.archer.cost }
+  };
+  const paths = {
+    north: {label:'北桥优先', buypath:[['north'],['bow']], splits:[true,true]},
+    south: {label:'南桥优先', buypath:[['south'],['gun']], splits:[false,true]},
+    both: {label:'两桥都升', buypath:[['south','north'],['bow']], splits:[true,true]},
+    defer: {label:'打到够钱再升第二座', buypath:[['south'],['bow']], splits:[true,true], timed:{4:'north'}},
+    saveForBow: {label:'第四波升南桥，留钱补弩炮', buypath:[['south'],['bow']], splits:[true,true]},
+    deferBoth: {label:'两波都等击杀后补强', buypath:[['south'],[]], splits:[true,true], timed:{4:'north',5:'bow'}},
+    deferArrow: {label:'两桥已升，末波改买箭塔', buypath:[['south'],['arrow']], splits:[true,true], timed:{4:'north'}},
+    repair: {label:'漏怪后补北侧箭塔', buypath:[[],['arrow']], splits:[false,false]},
+    noRepair: {label:'漏怪后继续留钱', buypath:[[],[]], splits:[false,false]},
+    mergeMiss: {label:'合流火炮但第三波错过拨闸', third:'cannon', thirdSplit:false, buypath:[[],[]], splits:[false,false]},
+    merge: {label:'合流火炮保留原路', third:'cannon', buypath:[[],[]], splits:[false,false]},
+    skipThird: {label:'第三波留钱补南', third:null, buypath:[['south'],['gun']], splits:[false,true]}
+  };
+
+  function purchase(game, slot, type) {
+    if (type==='upgrade') return engine.upgradeTower(game,game.towers.find(tower=>tower.slot===slot),content.towers);
+    if (type==='barracks') return engine.buildBarracks(game,slot,content.barracks);
+    return engine.buildTower(game,slot,type,content.towers);
+  }
+
+  function replay({ rate=base.killRewardMultiplier, from=2, third='archer', buypath=[[],[]], splits=[false,false], timed={}, thirdSplit=true }={}) {
+    const waves=[...base.waves.slice(0,3),...opposed];
+    const level={...base,waves};
+    const game=engine.createDefenseState(3,{...level,slots:level.slots,cells:[],obstacles:[],waves:waves.length},level);
+    const results=[];
+    for(let index=0;index<waves.length&&!game.done;index++){
+      const wave=index+1;
+      const rateThisWave=wave>=from?rate:base.killRewardMultiplier;
+      level.killRewardMultiplier=rateThisWave;
+      const row={wave,rate:rateThisWave,start:game.coins,livesBefore:game.lives,spent:0,planned:[],kills:0,bounty:0,
+        supply:0,clean:0,leaks:{north:0,south:0},coins:game.coins,turnAt:null};
+      const lateActions=buypath[index-3]??[];
+      const requested=index<2?opening[index].map(([slot,type])=>({slot,type,label:content.towers[type]?.name??'兵营'})):
+        index===2?(third?[{slot:2,type:third,label:'合流'+content.towers[third].name}]:[]):lateActions.map(key=>({...items[key],key}));
+      // An unaffordable set is rejected before any gold is spent. Individual actions are replayable separately.
+      const price=requested.reduce((sum,item)=>sum+(item.cost??content.towers[item.type]?.cost??content.barracks.cost),0);
+      if(price>game.coins){
+        row.blocked={cost:price,short:price-game.coins,actions:requested.map(item=>item.label)};
+        results.push(row);
+        return {rows:results,won:false,blocked:true,lives:game.lives};
+      }
+      for(const {slot,type,label,key} of requested){
+        const before=game.coins;
+        const result=purchase(game,slot,type);
+        if(!result.ok)throw Error(`第 ${wave} 波 ${label} 无法购买：${result.reason}`);
+        row.planned.push({label,key,cost:before-game.coins,t:0});
+      }
+      row.spent=row.start-game.coins;
+      row.reserve=game.coins;
+
+      while(game.countdown>dt+1e-7)engine.advanceDefenseGame(game,dt,rules);
+      if(!engine.beginDefenseWave(game))throw Error('无法开始回放');
+      const turnAt=index===2&&!thirdSplit?null:index<3?splitTimes[index]:splits[index-3]?splitTimes[index]:null;
+      const later=timed[wave];
+      row.requestedLater=later??null;
+      for(let tick=0;game.phase==='wave'&&!game.done;tick++){
+        if(tick>9600)throw Error('回放超时');
+        const t=tick*dt;
+        if(turnAt!==null&&row.turnAt===null&&t+1e-8>=turnAt&&engine.switchDefenseRouteGate(game))row.turnAt=t;
+        if(later&&row.later===undefined&&game.coins>=items[later].cost){
+          const item=items[later],before=game.coins;
+          if(!purchase(game,item.slot,item.type).ok)throw Error('战中补强失败');
+          row.later={label:item.label,t,cost:before-game.coins};
+        }
+        engine.stepDefenseGame(game,dt,rules,event=>{
+          if(event.kind==='goal-contact')row.leaks[event.contact.route]++;
+          if((event.kind==='hit'||event.kind==='soldier-hit')&&event.hit?.kind==='enemy-defeated'){
+            row.bounty+=event.hit.reward;
+            row.kills++;
+          }
+          if(event.kind==='wave-ended'||event.kind==='finished'){
+            row.supply=event.baseReward??0;
+            row.clean=event.bonus??0;
+          }
+        });
+        row.duration=(tick+1)*dt;
+      }
+      row.coins=game.coins;
+      row.lives=game.lives;
+      results.push(row);
+    }
+    return {rows:results,won:game.done&&game.lives>0,lives:game.lives};
+  }
+
+  return { replay, paths, items };
+})({buildBarracks,buildTower,upgradeTower,createDefenseState,advanceDefenseGame,beginDefenseWave,switchDefenseRouteGate,stepDefenseGame},content,{"name":"双渡口","tacticalUpgrades":true,"theme":"valley","cameraStart":[475,255],"routeGate":{"forkIndex":3,"mergeIndex":8,"x":385,"y":261,"bridges":{"north":[490,150],"south":[506,353]}},"path":[[-20,253],[115,253],[220,253],[300,253],[379,150],[571,150],[665,127],[757,132],[826,235],[1020,235]],"paths":{"north":[[-20,253],[115,253],[220,253],[300,253],[379,150],[571,150],[665,127],[757,132],[826,235],[1020,235]],"south":[[-20,253],[115,253],[220,253],[300,253],[377,353],[571,353],[663,353],[753,310],[826,235],[1020,235]]},"slots":[[375,85],[608,81],[660,246],[282,409],[601,294],[672,462],[914,140],[887,388]],"initialCoins":210,"initialLives":10,"hpMultiplier":1.14,"enemyModifiers":{"brute":{"damageReductionByAttribute":{"piercing":0.25}},"goblin":{"hp":30}},"goalRallyExclusion":130,"goalContact":{"x":930,"y":235,"radius":12},"killRewardMultiplier":0.68,"cleanWaveBonus":6,"countdown":{"enabled":true,"firstWaveSeconds":8,"betweenWavesSeconds":5,"scaleWithSpeed":false},"battleArt":{"backdrop":{"asset":"twin-fords","left":-100,"top":-165,"width":1200,"height":840},"units":"highland-unit-poses","impacts":"highland-hit-poses","upgrades":"highland-upgrade-parts"},"waves":[{"gateRoute":"north","reward":52,"spawns":[{"enemy":"goblin","at":0},{"enemy":"goblin","at":0.79},{"enemy":"goblin","at":1.58},{"enemy":"goblin","at":2.26},{"enemy":"goblin","at":3.08},{"enemy":"goblin","at":3.87},{"enemy":"raider","at":5.37},{"enemy":"goblin","at":5.95},{"enemy":"brute","at":7.04}]},{"gateRoute":"south","reward":55,"spawns":[{"enemy":"raider","at":0},{"enemy":"goblin","at":0.88},{"enemy":"goblin","at":1.23},{"enemy":"goblin","at":1.94},{"enemy":"brute","at":3.52},{"enemy":"goblin","at":3.77},{"enemy":"raider","at":4.05},{"enemy":"goblin","at":4.58},{"enemy":"goblin","at":6.24},{"enemy":"brute","at":7.48},{"enemy":"raider","at":7.92}]},{"gateRoute":"north","reward":59,"timing":{"front":"brute","rear":"goblin"},"spawns":[{"enemy":"brute","at":0},{"enemy":"brute","at":0.62},{"enemy":"raider","route":"south","at":4.03},{"enemy":"raider","route":"south","at":5.34},{"enemy":"goblin","at":5.75},{"enemy":"goblin","at":5.96},{"enemy":"goblin","at":6.17},{"enemy":"goblin","at":6.38},{"enemy":"goblin","at":6.59},{"enemy":"goblin","at":6.8},{"enemy":"goblin","at":7.01},{"enemy":"raider","at":8},{"enemy":"raider","at":8.73}]},{"gateRoute":"south","reward":63,"spawns":[{"enemy":"raider","at":0},{"enemy":"goblin","at":0.4},{"enemy":"goblin","at":0.85},{"enemy":"goblin","at":1.05},{"enemy":"goblin","at":2.03},{"enemy":"raider","route":"north","at":2.55},{"enemy":"brute","at":3.1},{"enemy":"goblin","at":4.03},{"enemy":"goblin","at":4.64},{"enemy":"raider","route":"north","at":5.11},{"enemy":"raider","at":5.61},{"enemy":"goblin","at":6.26},{"enemy":"goblin","at":6.91},{"enemy":"brute","at":7.44},{"enemy":"raider","at":8.13}]},{"gateRoute":"north","reward":69,"spawns":[{"enemy":"raider","at":0},{"enemy":"goblin","at":0.7},{"enemy":"goblin","at":0.85},{"enemy":"goblin","at":1.29},{"enemy":"goblin","at":1.75},{"enemy":"brute","at":2.16},{"enemy":"raider","at":2.87},{"enemy":"raider","route":"south","at":3.26},{"enemy":"goblin","at":3.69},{"enemy":"raider","route":"south","at":4.26},{"enemy":"goblin","at":4.65},{"enemy":"brute","route":"south","at":5.11},{"enemy":"goblin","at":5.5},{"enemy":"raider","route":"south","at":5.61},{"enemy":"raider","at":6.5},{"enemy":"goblin","at":7.07},{"enemy":"brute","at":7.74},{"enemy":"goblin","at":8.18},{"enemy":"brute","at":8.68}]}],"id":"double-fords"},[{"gateRoute":"south","reward":63,"spawns":[{"enemy":"brute","at":0},{"enemy":"raider","at":0.2},{"enemy":"brute","at":0.8},{"enemy":"raider","at":1.05},{"enemy":"raider","at":2.6,"route":"north"},{"enemy":"raider","at":2.8},{"enemy":"raider","at":3.45,"route":"north"},{"enemy":"goblin","at":5.75},{"enemy":"goblin","at":6.11},{"enemy":"goblin","at":6.47},{"enemy":"goblin","at":6.83},{"enemy":"goblin","at":8.05},{"enemy":"goblin","at":8.41},{"enemy":"goblin","at":8.77},{"enemy":"goblin","at":9.13}],"timing":{"front":"brute","rear":"goblin"}},{"gateRoute":"north","reward":69,"spawns":[{"enemy":"brute","at":0},{"enemy":"raider","at":0.45},{"enemy":"brute","at":0.68},{"enemy":"raider","at":1.2},{"enemy":"brute","at":1.36},{"enemy":"brute","at":1.85,"route":"south"},{"enemy":"raider","at":2.05},{"enemy":"raider","at":2.65,"route":"south"},{"enemy":"raider","at":3.35,"route":"south"},{"enemy":"raider","at":4.05,"route":"south"},{"enemy":"goblin","at":7.85},{"enemy":"goblin","at":8.02},{"enemy":"goblin","at":8.19},{"enemy":"goblin","at":8.36},{"enemy":"goblin","at":8.53},{"enemy":"goblin","at":9.48},{"enemy":"goblin","at":9.65},{"enemy":"goblin","at":9.82},{"enemy":"goblin","at":9.99}],"timing":{"front":"brute","rear":"goblin"}}]);
+  })();
+const $=selector=>document.querySelector(selector);
+const variants={
+  current:{label:'现行赏金',rate:.68},
+  moderate:{label:'温和收紧',rate:.25},
+  reserve:{label:'收紧样本',rate:.206}
+};
+const choices={
+  third:{archer:'合流箭塔 · 60 金',cannon:'合流火炮 · 90 金',save:'留钱'},
+  fourth:{both:'开波前两桥都升 · 155 金',north:'先升北桥弩炮 · 80 金',south:'先升南桥喷火 · 75 金',
+    timed:'先升南桥，战中凑够再升北桥',save:'暂不投入'},
+  fifth:{bow:'开波前补北侧弩炮 · 100 金',gun:'南岸补火炮 · 90 金',arrow:'城堡北侧补箭塔 · 60 金',
+    timed:'战中凑够再补弩炮 · 100 金',save:'暂不投入'}
+};
+const initial={economy:'current',third:'archer',split3:true,fourth:'both',split4:true,fifth:'bow',split5:true,guide:'upgrades'};
+const state={...initial};
+const guides={
+  upgrades:{
+    label:'两桥开波前都升',
+    text:'用同样的塔和拨闸，对照 155 金的两次升级在第四波开打前能否一起支付。',
+    steps:[
+      ['现行 · 两桥预升',{}],
+      ['温和收紧 · 两桥预升',{economy:'moderate'}],
+      ['收紧样本 · 两桥预升',{economy:'reserve'}]
+    ]
+  },
+  reserve:{
+    label:'第四波花还是留',
+    text:'先升南桥后，比较把 80 金留到末波、战中升北桥、再等末波击杀来补弩炮。',
+    steps:[
+      ['只升南桥，末波提前补弩炮',{economy:'reserve',fourth:'south'}],
+      ['战中升北桥，末波尝试提前补弩炮',{economy:'reserve',fourth:'timed'}],
+      ['末波也等击杀凑够再补',{economy:'reserve',fourth:'timed',fifth:'timed'}],
+      ['末波改补箭塔',{economy:'reserve',fourth:'timed',fifth:'arrow'}]
+    ]
+  },
+  recover:{
+    label:'第四波漏怪',
+    text:'第四波暂缓投入并留主力原路。比较收到 63 金固定补给后，北侧补一座箭塔会少漏多少。',
+    steps:[
+      ['末波继续留钱',{economy:'reserve',fourth:'save',split4:false,fifth:'save',split5:false}],
+      ['末波花 60 金补箭塔',{economy:'reserve',fourth:'save',split4:false,fifth:'arrow',split5:false}]
+    ]
+  }
+};
+const fourBuilds={both:['south','north'],north:['north'],south:['south'],timed:['south'],save:[]};
+const fiveBuilds={bow:['bow'],gun:['gun'],arrow:['arrow'],timed:[],save:[]};
+
+for(const [key,entries] of Object.entries(choices)){
+  const select=$('#'+key);
+  for(const [value,label] of Object.entries(entries))select.add(new Option(label,value));
+  select.addEventListener('change',()=>{state[key]=select.value;paint();});
+}
+for(const field of ['split3','split4','split5']){
+  const check=$('#'+field);
+  check.addEventListener('change',()=>{state[field]=check.checked;paint();});
+}
+
+function button(text, action, attrs={}) {
+  const element=document.createElement('button');
+  element.type='button';
+  element.textContent=text;
+  for(const [key,value] of Object.entries(attrs))element.setAttribute(key,value);
+  element.onclick=action;
+  return element;
+}
+function chooseExample(guide,patch){
+  Object.assign(state,initial,{guide},patch);
+  paint();
+}
+function renderGuides(){
+  $('#guides').replaceChildren(...Object.entries(guides).map(([key,guide])=>button(guide.label,
+    ()=>chooseExample(key,guide.steps[0][1]),{role:'tab','aria-selected':state.guide===key})));
+  const guide=guides[state.guide];
+  $('#guide-copy').textContent=guide.text;
+  $('#guide-steps').replaceChildren(...guide.steps.map(([label,patch])=>button(label,()=>chooseExample(state.guide,patch))));
+}
+function renderTable(rows) {
+  const tbody=$('#ledger');
+  tbody.replaceChildren();
+  const show=value=>value??'—';
+  for(const row of rows){
+    const tr=tbody.insertRow();
+    const blocked=row.blocked;
+    const total=row.spent+(row.later?.cost??0);
+    const values=[`第 ${row.wave} 波`,row.start,blocked?'尚差 '+blocked.short:total,blocked?'—':row.bounty,
+      blocked?'—':row.supply,blocked?'—':row.clean,blocked?'—':row.coins,
+      blocked?'—':`${row.leaks.north} / ${row.leaks.south}`,show(row.lives)];
+    values.forEach(value=>{tr.insertCell().textContent=value;});
+    if(blocked)tr.cells[2].classList.add('negative');
+  }
+}
+function renderWave(row,number) {
+  const card=document.createElement('article');
+  const title=document.createElement('h3');
+  title.textContent=`第 ${number} 波`;
+  card.append(title);
+  const add=text=>{
+    const line=document.createElement('p');line.textContent=text;card.append(line);
+  };
+  if(!row) add('等待前序选择完成');
+  else if(row.blocked){
+    add(`余额 ${row.start} 金 · 所选投入 ${row.blocked.cost} 金 · 还差 ${row.blocked.short} 金`);
+    add(row.blocked.actions.join('、'));
+  }else{
+    const buy=row.planned.length?row.planned.map(item=>item.label).join('、'):'开波前暂无投入';
+    add(`${buy} · 波前余 ${row.reserve} 金`);
+    if(row.later)add(`${row.later.t.toFixed(2)} 秒 ${row.later.label} · 花 ${row.later.cost} 金`);
+    if(row.requestedLater&&!row.later)add('整波余额未攒够所选战中投入');
+    const gate=row.turnAt===null?'保留原路':`${row.turnAt.toFixed(2)} 秒拨闸`;
+    add(`${gate} · 北漏 ${row.leaks.north} / 南漏 ${row.leaks.south} · ${row.duration.toFixed(2)} 秒结束`);
+  }
+  return card;
+}
+
+function paint(){
+  const variant=variants[state.economy];
+  $('#economies').replaceChildren(...Object.entries(variants).map(([key,mode])=>button(mode.label,()=>{
+    state.economy=key;paint();
+  },{'aria-pressed':state.economy===key})));
+  const amounts=[12,17,25].map(reward=>Math.round(reward*variant.rate));
+  $('#rewards').textContent=`第 2 波起每只轻兵 ${amounts[0]} 金、掠夺者 ${amounts[1]} 金、重甲 ${amounts[2]} 金。第 1 波按现行赏金结算。`;
+  for(const key of Object.keys(choices))$('#'+key).value=state[key];
+  for(const key of ['split3','split4','split5'])$('#'+key).checked=state[key];
+
+  const timed={...(state.fourth==='timed'?{4:'north'}:{}),...(state.fifth==='timed'?{5:'bow'}:{})};
+  const result=MODEL.replay({rate:variant.rate,third:state.third==='save'?null:state.third,thirdSplit:state.split3,
+    buypath:[fourBuilds[state.fourth],fiveBuilds[state.fifth]],splits:[state.split4,state.split5],timed});
+  const stop=result.rows.at(-1);
+  const status=$('#result');
+  status.className='result'+(result.blocked?' blocked':result.won?'':' lost');
+  status.textContent=result.blocked?`第 ${stop.wave} 波开波前差 ${stop.blocked.short} 金`:
+    result.won?`通关 · 城堡余 ${result.lives} 命`:`第 ${stop.wave} 波城堡失守`;
+  const fourth=result.rows.find(row=>row.wave===4);
+  const fifth=result.rows.find(row=>row.wave===5);
+  $('#waves').replaceChildren(renderWave(fourth,4),renderWave(fifth,5));
+  renderTable(result.rows);
+  renderGuides();
+}
+paint();
+
+</script>
+</body>
+</html>

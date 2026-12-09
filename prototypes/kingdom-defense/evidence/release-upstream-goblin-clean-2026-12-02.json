@@ -1,0 +1,216 @@
+{
+  "format": "kingdom-release-upstream/v1",
+  "scope": "直接重建重甲与谷地素材，不验证来源许可或其他素材",
+  "scripts": [
+    {
+      "path": "tools/prepare-assets.py",
+      "sha256": "193cea0de96693b836515015f34cc400b618dde43ab7ab3943d4a2c5dac6d19d"
+    },
+    {
+      "path": "tools/prepare-motion.py",
+      "sha256": "277c885b842782896bb623b5fe3848ea22ff64740249c0ac4097a45eb0455016"
+    },
+    {
+      "path": "tools/prepare-combat-motion.py",
+      "sha256": "c3e502d0813d0311a8788ddec77c6c38788c455c08da5bbcd7761527b8fa0384"
+    },
+    {
+      "path": "tools/prepare-unit-views.py",
+      "sha256": "3fbbd9587b3f03a26588c137857a4d225e3ad571cbe92f3d4b16ebcca5dfb994"
+    }
+  ],
+  "sources": [
+    {
+      "target": "brute",
+      "image": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/brute.png",
+      "imageSha256": "a81204381ba59de28b6f8c9a2ffd2db1acfe3e342f974152a381fa68f296f404",
+      "prompt": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/brute.prompt.txt",
+      "promptSha256": "c859eb7d284b67d4e53accbbd8655a60a9197573e3f36b4c8d149e8c53a5740c",
+      "ledger": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/ledger.json",
+      "ledgerSha256": "9a7dc7c70ec9d05f57b8197c45e439585d7b0f52e5f7aa5cad18e1805c300313"
+    },
+    {
+      "target": "ground-valley",
+      "image": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/ground-valley.png",
+      "imageSha256": "536d6fd9e29e224616dfde43f02d483b45cde79eaa7deddf480adc7bce7d247c",
+      "prompt": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/ground-valley.prompt.txt",
+      "promptSha256": "7e5a52d17e92be914d1e995f66dfd93a862404c13951e4ddce16e53f60274743",
+      "ledger": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/ledger.json",
+      "ledgerSha256": "9a7dc7c70ec9d05f57b8197c45e439585d7b0f52e5f7aa5cad18e1805c300313"
+    },
+    {
+      "target": "brute-walk",
+      "image": "art/generated/kingdom-motion/pack/v1/authoring/generated/brute-walk.walk.png",
+      "imageSha256": "a4d4a17bc5fc29686381cb39027383de3a826d752b81d7155f9a0a350d92635d",
+      "prompt": "art/generated/kingdom-motion/pack/v1/authoring/generated/brute-walk.walk.prompt.txt",
+      "promptSha256": "d67c9107e9579473530797fc1563992c59e4f659a19d1afbcb215604efdd526f",
+      "ledger": "art/generated/kingdom-motion/pack/v1/ledger.json",
+      "ledgerSha256": "5e35be3940f68f27f802cb952dad0b0c04d1d6672cef54e040516d75cc0c9f20"
+    },
+    {
+      "target": "goblin-attack",
+      "image": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-attack.attack.png",
+      "imageSha256": "b88253b972d77ecfa8ad64fd3f4845f6267a0b3abc9f225581fee6d0de88b89d",
+      "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-attack.attack.prompt.txt",
+      "promptSha256": "b977c20b4ee2a4f8afbec2d4792b3f81384463c3cd3f26e86775e6e89a7c1c6e",
+      "ledger": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/ledger.json",
+      "ledgerSha256": "b145bf826fba0a555172bd9ba02c5afefe763fe3af9824ed6b01e497e83853ef"
+    },
+    {
+      "target": "brute-attack",
+      "image": "art/generated/kingdom-combat-motion-remaining/pack/v1/authoring/generated/brute-attack.attack.png",
+      "imageSha256": "ba4817e2bc65f8e3f77e4d288e51b09499e8c6bd1fb69f4820ee0604adff4e7e",
+      "prompt": "art/generated/kingdom-combat-motion-remaining/pack/v1/authoring/generated/brute-attack.attack.prompt.txt",
+      "promptSha256": "f5d45ded1a7280c55a8fec72ecc227989011e714ef264edaf8256aa36914f825",
+      "ledger": "art/generated/kingdom-combat-motion-remaining/pack/v1/ledger.json",
+      "ledgerSha256": "f73f93fe16764efabf2b277d0e34bd1227cc51e19b96fb9ccecfb53e68f84d89"
+    },
+    {
+      "target": "brute-hit",
+      "image": "art/generated/kingdom-combat-motion-remaining/pack/v1/authoring/generated/brute-hit.hit.png",
+      "imageSha256": "32988500b4664ffd52079b6eb27ecd4c097f02d325dc536f39ab8a67b9d42a9d",
+      "prompt": "art/generated/kingdom-combat-motion-remaining/pack/v1/authoring/generated/brute-hit.hit.prompt.txt",
+      "promptSha256": "841bbbea8652cb0cfe20b298a1725b2261df53126c0bf011ee68d37b77ddf297",
+      "ledger": "art/generated/kingdom-combat-motion-remaining/pack/v1/ledger.json",
+      "ledgerSha256": "f73f93fe16764efabf2b277d0e34bd1227cc51e19b96fb9ccecfb53e68f84d89"
+    },
+    {
+      "target": "brute-death",
+      "image": "art/generated/kingdom-combat-motion-remaining/pack/v1/authoring/generated/brute-death.death.png",
+      "imageSha256": "bdb61786c6c2ef34daf47c2e3173bf7f9144ab21e04c417cd80a0a81e8f50b61",
+      "prompt": "art/generated/kingdom-combat-motion-remaining/pack/v1/authoring/generated/brute-death.death.prompt.txt",
+      "promptSha256": "d1e4253f16011c6b0f318a8ba97fb40a41f9456402fce938bb1952577387303c",
+      "ledger": "art/generated/kingdom-combat-motion-remaining/pack/v1/ledger.json",
+      "ledgerSha256": "f73f93fe16764efabf2b277d0e34bd1227cc51e19b96fb9ccecfb53e68f84d89"
+    }
+  ],
+  "outputs": [
+    {
+      "asset": "assets/brute.png",
+      "sha256": "df942a492bb1d68476dba24a39ed43865a436d56850cce7f496af8418df33299",
+      "rebuiltSha256": "df942a492bb1d68476dba24a39ed43865a436d56850cce7f496af8418df33299",
+      "match": true
+    },
+    {
+      "asset": "assets/ground-valley.png",
+      "sha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783",
+      "rebuiltSha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783",
+      "match": true
+    },
+    {
+      "asset": "assets/portrait-brute.png",
+      "sha256": "40492d4ba505ebd2b48d87ddbd87c6c33a035037110f796356185c8fec688df7",
+      "rebuiltSha256": "40492d4ba505ebd2b48d87ddbd87c6c33a035037110f796356185c8fec688df7",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-idle.png",
+      "sha256": "b4c552f28b30dda0b8340c27adc80f5becd69a5234bf7a283f21d0c387d67b2b",
+      "rebuiltSha256": "b4c552f28b30dda0b8340c27adc80f5becd69a5234bf7a283f21d0c387d67b2b",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/goblin-attack-4.png",
+      "sha256": "5f30dd850d1c3d322e329644e780db219ae4d46f0c4a9c5d6062fa2157668539",
+      "rebuiltSha256": "5f30dd850d1c3d322e329644e780db219ae4d46f0c4a9c5d6062fa2157668539",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-walk-1.png",
+      "sha256": "73617f4e91ea5a4c9dea7d445ce67f25e502a7fb4d7d7832d291fe7ea661a5dc",
+      "rebuiltSha256": "73617f4e91ea5a4c9dea7d445ce67f25e502a7fb4d7d7832d291fe7ea661a5dc",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-walk-2.png",
+      "sha256": "c3c577edd52858a9d748806523536e16454f3f4a8a98605e10df5339e3332692",
+      "rebuiltSha256": "c3c577edd52858a9d748806523536e16454f3f4a8a98605e10df5339e3332692",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-walk-3.png",
+      "sha256": "0b4f369a0881ce5b8d1b9fd49191bfa9013bc43a2078139e5ac935515508ef4d",
+      "rebuiltSha256": "0b4f369a0881ce5b8d1b9fd49191bfa9013bc43a2078139e5ac935515508ef4d",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-walk-4.png",
+      "sha256": "15b306d4055319a0dec11167f9461cc26d67c1f03cce7cd237b9acf83e0dde31",
+      "rebuiltSha256": "15b306d4055319a0dec11167f9461cc26d67c1f03cce7cd237b9acf83e0dde31",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-attack-1.png",
+      "sha256": "52e6ba808c24b6212ce0bb09bca932ea9dc29a31984ba9f1effa8a79664470b4",
+      "rebuiltSha256": "52e6ba808c24b6212ce0bb09bca932ea9dc29a31984ba9f1effa8a79664470b4",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-attack-2.png",
+      "sha256": "c7b66562ba471c26543beed750501ef6514d395527c972cc2a79c55cfa4d71b5",
+      "rebuiltSha256": "c7b66562ba471c26543beed750501ef6514d395527c972cc2a79c55cfa4d71b5",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-attack-3.png",
+      "sha256": "0e3978b8e2e689a99cbd77c77d1f0c781523b2f4bdfdff9f15bf07af4d4ba5d0",
+      "rebuiltSha256": "0e3978b8e2e689a99cbd77c77d1f0c781523b2f4bdfdff9f15bf07af4d4ba5d0",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-attack-4.png",
+      "sha256": "155783e18f684e92fd41990fc4cb6ab67f5b21f1ff94d8c5e559a28dc554c404",
+      "rebuiltSha256": "155783e18f684e92fd41990fc4cb6ab67f5b21f1ff94d8c5e559a28dc554c404",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-hit-1.png",
+      "sha256": "68b60f29b3b2847bfdd8019837bec7003907de625e7b704d0201d56cba986721",
+      "rebuiltSha256": "68b60f29b3b2847bfdd8019837bec7003907de625e7b704d0201d56cba986721",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-hit-2.png",
+      "sha256": "c6908f9be32fde09216a5613dfd9d91f7f60d7dc152c725d9406204588031121",
+      "rebuiltSha256": "c6908f9be32fde09216a5613dfd9d91f7f60d7dc152c725d9406204588031121",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-hit-3.png",
+      "sha256": "52fee15f546aea004a367a9fd5f77ddec29341c0a5f3ddef45e81ae865435681",
+      "rebuiltSha256": "52fee15f546aea004a367a9fd5f77ddec29341c0a5f3ddef45e81ae865435681",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-hit-4.png",
+      "sha256": "fe598e0914f8342b97a5a265ef9656b81c18d00da1b92e74c0871835ed9abfd5",
+      "rebuiltSha256": "fe598e0914f8342b97a5a265ef9656b81c18d00da1b92e74c0871835ed9abfd5",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-death-1.png",
+      "sha256": "60a7a0bd9f25cf9a9d712e914a6299cf2cbc7c5a926a82c85edc1b21748ebaa5",
+      "rebuiltSha256": "60a7a0bd9f25cf9a9d712e914a6299cf2cbc7c5a926a82c85edc1b21748ebaa5",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-death-2.png",
+      "sha256": "e2a5860ef656968e883336a610a80278c1f9c3424d64f44bc915468fb47e0469",
+      "rebuiltSha256": "e2a5860ef656968e883336a610a80278c1f9c3424d64f44bc915468fb47e0469",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-death-3.png",
+      "sha256": "727b766aacc0827c6d6048942289d448f3d3aa6b6f26fd8c81aff9640aad3d36",
+      "rebuiltSha256": "727b766aacc0827c6d6048942289d448f3d3aa6b6f26fd8c81aff9640aad3d36",
+      "match": true
+    },
+    {
+      "asset": "assets/animation/brute-death-4.png",
+      "sha256": "f63b99ef1d069ea7898432054e8df2bb7c1866613cb849014b04e6254422e54d",
+      "rebuiltSha256": "f63b99ef1d069ea7898432054e8df2bb7c1866613cb849014b04e6254422e54d",
+      "match": true
+    }
+  ],
+  "license": "待逐项核实"
+}

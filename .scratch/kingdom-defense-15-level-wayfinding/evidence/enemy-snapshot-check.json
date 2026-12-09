@@ -1,0 +1,276 @@
+{
+  "notice": "共享引擎子步中的试验性快照：范围、穿刺、扇形；候选倍率及占位敌人，非正式实现。",
+  "testbedSha256": "a3802cf206f07ff2b008000b5a31569b30264ec5db4999553c6a34ad9b00b759",
+  "splash": [
+    {
+      "flagFirst": true,
+      "flagRemoved": true,
+      "secondFlagRemoved": true,
+      "allyHp": 93,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "cannon",
+          "base": 10,
+          "protected": true,
+          "marked": false,
+          "damage": 7,
+          "hpBefore": 100,
+          "hpAfter": 93
+        }
+      ]
+    },
+    {
+      "flagFirst": false,
+      "flagRemoved": true,
+      "secondFlagRemoved": true,
+      "allyHp": 93,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "cannon",
+          "base": 10,
+          "protected": true,
+          "marked": false,
+          "damage": 7,
+          "hpBefore": 100,
+          "hpAfter": 93
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        }
+      ]
+    }
+  ],
+  "direct": [
+    {
+      "kind": "pierce",
+      "reverse": false,
+      "first": 92.72,
+      "second": 82.32,
+      "flagRemoved": true,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "test",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": true,
+          "marked": true,
+          "damage": 7.279999999999999,
+          "hpBefore": 100,
+          "hpAfter": 92.72
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": false,
+          "marked": true,
+          "damage": 10.4,
+          "hpBefore": 92.72,
+          "hpAfter": 82.32
+        }
+      ]
+    },
+    {
+      "kind": "pierce",
+      "reverse": true,
+      "first": 92.72,
+      "second": 82.32,
+      "flagRemoved": true,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": true,
+          "marked": true,
+          "damage": 7.279999999999999,
+          "hpBefore": 100,
+          "hpAfter": 92.72
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "test",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": false,
+          "marked": true,
+          "damage": 10.4,
+          "hpBefore": 92.72,
+          "hpAfter": 82.32
+        }
+      ]
+    },
+    {
+      "kind": "cone",
+      "reverse": false,
+      "first": 92.72,
+      "second": 82.32,
+      "flagRemoved": true,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "test",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": true,
+          "marked": true,
+          "damage": 7.279999999999999,
+          "hpBefore": 100,
+          "hpAfter": 92.72
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": false,
+          "marked": true,
+          "damage": 10.4,
+          "hpBefore": 92.72,
+          "hpAfter": 82.32
+        }
+      ]
+    },
+    {
+      "kind": "cone",
+      "reverse": true,
+      "first": 92.72,
+      "second": 82.32,
+      "flagRemoved": true,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": true,
+          "marked": true,
+          "damage": 7.279999999999999,
+          "hpBefore": 100,
+          "hpAfter": 92.72
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "test",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "test",
+          "base": 8,
+          "protected": false,
+          "marked": true,
+          "damage": 10.4,
+          "hpBefore": 92.72,
+          "hpAfter": 82.32
+        }
+      ]
+    }
+  ]
+}

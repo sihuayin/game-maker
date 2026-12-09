@@ -411,6 +411,17 @@ for(const [type,label,glyph] of [['gold','+12 金币袋','coin'],['order','战�
 world.drawKingdomLootPose=renderPose;
 world.drawKingdomLootArrival=renderArrival;
 
+// A reward from a dying boss must remain visible without covering its sprite.
+const protectedBoss={x:286,y:135,w:94,h:102};
+const bossDrop={type:'gold',label:'+8 金币袋',glyph:'coin',color:'#ffe291',amount:8,x:333,y:225,elapsed:.25};
+const bossPlacements=world.kingdomLootMotionPlacements(667,375,lootLayout,[bossDrop],{x:0,y:0},1,[protectedBoss]);
+assert.ok(!overlaps(protectedBoss,world.kingdomLootMotionBounds(bossPlacements[0])),'首领死亡期间奖励展示优先避开身体');
+let bossMasks=[],bossRegions=[];
+const bossClipContext=new Proxy({beginPath(){bossRegions=[];},rect(...rect){bossRegions.push(rect);},clip(){bossMasks.push(bossRegions);}},
+ {get:(target,key)=>target[key]??(()=>{}),set:(target,key,value)=>(target[key]=value,true)});
+world.drawKingdomLootMotion(bossClipContext,667,375,lootLayout,[bossDrop],{x:0,y:0},1,bossPlacements,[protectedBoss]);
+assert.ok(bossMasks.some(mask=>mask.every(([x,y,w,h])=>!overlaps(protectedBoss,{x,y,w,h}))), '位置不足时裁剪掉覆盖首领的奖励像素');
+
 const order={type:'order',label:'战令',glyph:'rally',color:'#c8ecb6',ready:true};
 const resultReport={redirected:0,leaks:{north:4,south:1},turns:[],finalWave:{wave:3,route:'north',raidRoute:'south',leaks:{north:0,south:1}}};
 const result={type:'win',trial:true,otherBridge:'north',nextTrialVersion:'flank',reportOpen:true,report:resultReport,unusedLoot:order};
@@ -708,15 +719,26 @@ for(const [width,height] of [[320,568],[480,270],[568,320],[844,390]])for(const 
  const layout=world.kingdomHudLayout(480,240,view);
  for(const id of ['support','barricade-repair']){
   const button=layout.buttons.find(item=>item.id===id);
-  assert.ok(button?.compact&&button.w===44&&button.h===44,`${id} 在狭窄空隙使用完整触控区`);
+  assert.ok(button&&button.w>=44&&button.h>=44,`${id} 在狭窄空隙保留完整触控区`);
   assert.ok(button.x>=24&&button.x+button.w<=456&&button.y>=0&&button.y+button.h<=228);
   for(const other of [...layout.buttons.filter(item=>item!==button),...layout.options,layout.map,layout.tray,layout.closeSelection,layout.status].filter(Boolean))
    assert.equal(world.kingdomRectOverlap(button,other),0,`${id} 不遮挡其他控件`);
-  assert.equal(world.canvasHudHit([button],button.x+22,button.y+22).id,id);
+  assert.equal(world.canvasHudHit([button],button.x+button.w/2,button.y+button.h/2).id,id);
  }
  const before=labels.length;
  world.drawKingdomHud(ctx,480,240,{...view,levelIndex:7,levelCount:15},images);
- assert.ok(labels.slice(before).includes('修障')&&labels.slice(before).includes('支援'),'紧凑入口使用可辨认的短标签');
+ assert.ok(labels.slice(before).some(label=>label==='修障'||label==='修复路障')&&labels.slice(before).some(label=>label==='支援'||label==='王国支援'),'入口使用可辨认标签');
+ view.state.phase='wave';view.state.barricade.hp=30;
+ view.anchor.y=110;
+ const waveLayout=world.kingdomHudLayout(480,220,view),waveRepair=waveLayout.buttons.find(item=>item.id==='barricade-repair');
+ assert.ok(waveRepair?.compact,'窄屏战斗中仍可显示紧凑路障状态');
+ const waveStart=labels.length;
+ world.drawKingdomHud(ctx,480,220,{...view,levelIndex:7,levelCount:15},images);
+ assert.ok(labels.slice(waveStart).includes('路障')&&labels.slice(waveStart).includes('30/120'),'紧凑战斗按钮显示实时耐久');
+ view.state.barricade.engineerAlert=2;
+ const alertStart=labels.length;
+ world.drawKingdomHud(ctx,480,220,{...view,levelIndex:7,levelCount:15},images);
+ assert.ok(labels.slice(alertStart).includes('工兵')&&labels.slice(alertStart).includes('30/120'),'紧凑状态按钮同时显示工兵警示和耐久');
 }
 const bossScout={type:'scout',wave:5,bossNotice:{title:'王城统帅 · 北路',detail:'另一条路也有敌军'},armor:25,routes:[
  {id:'north',units:[{name:'工兵',threat:'破障',sprite:'raider',count:1},{name:'王城统帅',sprite:'brute',count:1}]},

@@ -1,0 +1,45 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-royal-attack-v2",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "royal-commander-attack",
+        "role": "王城统帅 attack 动画",
+        "description": "Four distinct successive combat poses of the same exact royal commander in the character reference, indigo and gold armor, teal plume and cape, holding a compact short axe. Four isolated sprites in a strict 2 by 2 grid, each sprite SMALL and CENTERED inside its own equal square cell with very wide EMPTY MARGINS on every side, weapon fully contained well inside that cell. Poses: raising axe, wind-up, strike, recovery. Keep body and equipment consistent and feet aligned. Original hand-painted fantasy tower defense style. No lines, text, symbols, logo, watermark or overlapping cells.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-royal-concept-v1/pack/v1/authoring/generated/royal-commander-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

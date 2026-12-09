@@ -1,0 +1,139 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-original-archer-west-study",
+  "version": 1,
+  "createdAt": "2026-12-03T11:09:54.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "original-archer-west"
+      ],
+      "checksum": "sha256:df8d806a7b8bdc1623e328964c3cf0f1fea3dd04225f5dd939433073f5d1b0ba"
+    }
+  ],
+  "assets": [
+    {
+      "id": "original-archer-west",
+      "kind": "animation",
+      "role": "箭塔 west 向四帧动作",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "original-archer-west.attack1"
+        },
+        {
+          "name": "original-archer-west.attack2"
+        },
+        {
+          "name": "original-archer-west.attack3"
+        },
+        {
+          "name": "original-archer-west.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "original-archer-west.attack1",
+            "original-archer-west.attack2",
+            "original-archer-west.attack3",
+            "original-archer-west.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/original-archer-west.attack.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/original-archer-west.attack.png",
+      "bytes": 2377109,
+      "checksum": "sha256:f0afc78e50ddee8c4a281cd158b9cc0503203d8e67dea63c65991e7ae48b92a4"
+    },
+    {
+      "path": "authoring/generated/original-archer-west.attack.prompt.txt",
+      "bytes": 3460,
+      "checksum": "sha256:b78c9ca0158d8dbf9388adfc2e0e78ab3d12db5c43b94f6126803bdf0bb98019"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 126,
+      "checksum": "sha256:7d4aa834c3dc1c5652c2fde83e096e16cc9b6f9d14ffbca9886ad7f207fb66d4"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1887,
+      "checksum": "sha256:f251a6a51e75ef0f5ee099f99763411c9c41610b95d0e3283aca8aa5ae648b0f"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 19139,
+      "checksum": "sha256:df8d806a7b8bdc1623e328964c3cf0f1fea3dd04225f5dd939433073f5d1b0ba"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 647,
+      "checksum": "sha256:3ef8ab73951f8cf7232dca19dc3b60596763dfb4e6f2b86f6cba55940771a40d"
+    }
+  ]
+}

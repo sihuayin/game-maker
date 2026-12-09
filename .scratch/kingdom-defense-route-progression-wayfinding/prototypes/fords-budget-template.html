@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双渡口金币取舍 · 回放原型</title>
+<style>
+:root{color-scheme:light;--forest:#19352d;--green:#35634c;--ink:#24332b;--muted:#52635a;--paper:#faf8f0;--edge:#d8dace;--wash:#ecede4}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#19352d 0 11rem,#eeeee4 11rem);color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:27px 24px 56px}
+header{color:#fff8e7;margin:0 0 22px}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 4px}
+p{margin:0}
+header p{color:#e2ebdd}
+section{padding:18px 22px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;margin-top:13px}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 7px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:680;margin-bottom:6px}
+fieldset:first-child{grid-column:1/-1}
+.fields p{margin-top:4px;color:var(--muted);font-size:13px}
+button,select{font:inherit;min-height:39px;color:var(--ink);background:#fffdf6;border:1px solid #afbba9;border-radius:7px}
+button{padding:6px 12px;cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:#fff8ea}
+button:hover:not([aria-pressed=true],[aria-selected=true]){background:#e7eddf}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+select{padding:6px 10px;max-width:100%;min-width:145px}
+label.check{display:inline-flex;align-items:center;gap:6px;margin-left:8px;min-height:36px}
+input{accent-color:var(--green);height:16px;width:16px;margin:0}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.report-head{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.result{padding:4px 9px;background:#e6eee1;color:#24513b;border-radius:6px;font-size:13px;font-weight:670}
+.result.blocked{background:#f4e8cf;color:#6e491d}
+.result.lost{background:#f5e3d9;color:#6d3928}
+.waves{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 13px}
+article{background:#f1f2e9;border:1px solid #dce1d4;border-radius:9px;padding:10px 12px}
+article p{color:var(--muted);font-size:13px}
+article p+p{margin-top:3px}
+article strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--muted)}
+tbody tr:nth-last-child(-n+2){background:#eef2e7}
+td.negative{font-weight:650;color:#864c2c}
+.table-scroll{overflow-x:auto}
+.note,#guide-copy{font-size:13px;color:var(--muted);margin:8px 0 2px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:680px){main{padding:20px 12px 32px}section{padding:14px}.fields,.waves{grid-template-columns:1fr}fieldset:first-child{grid-column:auto}h1{font-size:26px}.report-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>双渡口金币取舍</h1>
+  <p>回放原型 · 比较第四波提前升级与第五波补塔。从正式开局复算，沿用双桥夹击队形和固定补给。</p>
+</header>
+<section aria-labelledby="controls-title">
+  <h2 id="controls-title">布防与赏金</h2>
+  <div class="fields">
+    <fieldset>
+      <legend>金币方案</legend>
+      <div id="economies" class="options"></div>
+      <p id="rewards"></p>
+    </fieldset>
+    <fieldset>
+      <legend>第 3 波 · 合流处</legend>
+      <select id="third" aria-label="第 3 波合流处建塔"></select>
+      <label class="check"><input id="split3" type="checkbox">重甲过线后拨闸</label>
+    </fieldset>
+    <fieldset>
+      <legend>第 4 波 · 南桥主力</legend>
+      <select id="fourth" aria-label="第 4 波布防"></select>
+      <label class="check"><input id="split4" type="checkbox">重甲过线后拨闸</label>
+    </fieldset>
+    <fieldset>
+      <legend>第 5 波 · 北桥重甲</legend>
+      <select id="fifth" aria-label="第 5 波布防"></select>
+      <label class="check"><input id="split5" type="checkbox">重甲过线后拨闸</label>
+    </fieldset>
+  </div>
+</section>
+<section aria-labelledby="report-title">
+  <div class="report-head"><h2 id="report-title">波次账本</h2><p id="result" class="result" role="status"></p></div>
+  <div id="waves" class="waves"></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">波次</th><th scope="col">波前</th><th scope="col">支出</th><th scope="col">赏金</th><th scope="col">固定补给</th><th scope="col">零漏奖励</th><th scope="col">结余</th><th scope="col">北漏 / 南漏</th><th scope="col">余命</th></tr></thead>
+    <tbody id="ledger"></tbody>
+  </table></div>
+  <p class="note">金币账本排除随机战利品。选择「战中凑够再买」时，回放在余额第一次足够时执行对应操作。</p>
+</section>
+<section aria-labelledby="guide-title">
+  <h2 id="guide-title">对照示例</h2>
+  <div id="guides" class="options" role="tablist" aria-label="对照场景"></div>
+  <p id="guide-copy"></p>
+  <div id="guide-steps" class="steps"></div>
+</section>
+</main>
+<script>
+/* BUNDLE */
+</script>
+</body>
+</html>

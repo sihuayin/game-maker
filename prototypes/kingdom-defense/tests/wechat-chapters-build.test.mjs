@@ -23,11 +23,19 @@ try{
   }
  }
  for(const name of registry.kingdomSharedAssetNames(config))assert.equal(paths.get(name),'battle-assets',`${name} 是共享资源`);
+ for(const name of ['canyon-rock-v1','royal-wall-v1'])assert.equal(paths.get(name),'chapter-3',`${name} 随第三章加载`);
  for(const [index,level] of config.levels.entries())for(const name of [...registry.kingdomSceneAssetNames(level),...registry.kingdomLevelEnemyAssetNames(config,level),...registry.kingdomSpecialistAssets(config,index)]){
   assert.ok(['battle-assets',`chapter-${Math.floor(index/5)+1}`].includes(paths.get(name)),`${name} 必须由共享或对应章节提供`);
  }
  assert.equal(paths.get('royal-keep'),'chapter-1');
  assert.equal(paths.get('ground-valley'),'battle-assets');
+ assert.equal(paths.get('fortress-ruin-v1'),'chapter-2','新要塞物件仅随第二章加载');
+ for(const [name,pack] of [['ground-fortress','chapter-2'],['ground-canyon','chapter-3'],['ground-wall','chapter-3']])assert.equal(paths.get(name),pack,`${name} 随对应章节加载`);
+ for(const [role,pack] of [['siegeunique','chapter-2'],['royalunique','chapter-3']]){
+  assert.equal(paths.get(`portrait-${role}`),pack,`${role} 敌情头像随首领关卡章节加载`);
+  for(const frame of ['idle',...['walk','attack','hit','death'].flatMap(action=>[1,2,3,4].map(i=>`${action}-${i}`))])
+   assert.equal(paths.get(`animation/${role}-${frame}`),pack,`${role} ${frame} 随首领关卡章节加载`);
+ }
  // Exercise the actual generated WeChat package loader with synthetic chapter assets.
  const bundle=await readFile(path.join(dir,'game.js'),'utf8');
  const start=bundle.indexOf('const assetPaths=');

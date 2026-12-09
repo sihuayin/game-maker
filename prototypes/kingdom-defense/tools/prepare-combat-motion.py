@@ -40,6 +40,12 @@ for character in ('soldier', 'goblin', 'raider', 'brute'):
             edge = (alpha > 0) & (alpha < 1)
             rgb[edge] = np.clip((rgb[edge] - (1-alpha[edge, None]) * [255, 0, 255]) / alpha[edge, None], 0, 255)
             frame = Image.fromarray(np.dstack((rgb, alpha*255)).astype('uint8'), 'RGBA').resize((192, 192), Image.Resampling.LANCZOS)
+            if name in ('brute-attack', 'goblin-attack') and index == 3:
+                # A weapon fragment from the adjacent pose crosses into this
+                # cell; the actual fourth pose starts farther to the right.
+                pixels = np.array(frame)
+                pixels[:, :31, 3] = 0
+                frame = Image.fromarray(pixels, 'RGBA')
             if not frame.getchannel('A').getbbox():
                 raise ValueError(f'{name} frame {index+1} empty')
             frame.save(out / f'{name}-{index+1}.png')

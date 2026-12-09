@@ -1,0 +1,202 @@
+{
+  "status": "最低不透明像素候选导入备份；未经过精确人工标定，不代表实际接触或验收通过",
+  "sourceSize": [
+    192,
+    192
+  ],
+  "groundPixel": 176,
+  "contacts": {
+    "siegeunique-walk-1": {
+      "x": 58,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-walk-2": {
+      "x": 68,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-walk-3": {
+      "x": 65,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-walk-4": {
+      "x": 72,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-attack-1": {
+      "x": 55,
+      "y": 171,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-attack-2": {
+      "x": 46,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-attack-3": {
+      "x": 44,
+      "y": 170,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-attack-4": {
+      "x": 53,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-hit-1": {
+      "x": 55,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-hit-2": {
+      "x": 56,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-hit-3": {
+      "x": 55,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-hit-4": {
+      "x": 56,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-death-1": {
+      "x": 59,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-death-2": {
+      "x": 57,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "siegeunique-death-3": {
+      "x": 84,
+      "y": 170,
+      "part": "uncertain",
+      "confidence": "uncertain"
+    },
+    "siegeunique-death-4": {
+      "x": 79,
+      "y": 172,
+      "part": "uncertain",
+      "confidence": "uncertain"
+    },
+    "royalunique-walk-1": {
+      "x": 83,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-walk-2": {
+      "x": 83,
+      "y": 171,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-walk-3": {
+      "x": 86,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-walk-4": {
+      "x": 85,
+      "y": 171,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-attack-1": {
+      "x": 73,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-attack-2": {
+      "x": 66,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-attack-3": {
+      "x": 57,
+      "y": 171,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-attack-4": {
+      "x": 73,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-hit-1": {
+      "x": 75,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-hit-2": {
+      "x": 71,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-hit-3": {
+      "x": 73,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-hit-4": {
+      "x": 72,
+      "y": 173,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-death-1": {
+      "x": 72,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-death-2": {
+      "x": 77,
+      "y": 172,
+      "part": "boot",
+      "confidence": "uncertain"
+    },
+    "royalunique-death-3": {
+      "x": 70,
+      "y": 171,
+      "part": "uncertain",
+      "confidence": "uncertain"
+    },
+    "royalunique-death-4": {
+      "x": 103,
+      "y": 173,
+      "part": "uncertain",
+      "confidence": "uncertain"
+    }
+  }
+}

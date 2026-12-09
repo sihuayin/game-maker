@@ -167,6 +167,7 @@ const TOOLS = [
         intent: { type: "string", description: "需求文本；以 .md/.txt 结尾或含路径分隔符时**当路径**读那个文件" },
         outDir: { type: "string", description: "产物根目录，默认 ./out。回报的路径都相对于它" },
         styleId: { type: "string", description: "风格身份的 slug，默认取参考图 basename" },
+        gameplayReferencePath: { type: "string", description: "可选：已确认的参考画面玩法分析记录 JSON 路径；其图片路径相对当前工作目录" },
       },
       required: ["stylePath", "intent"],
     },
@@ -349,8 +350,15 @@ export async function handle(msg: Rpc, emit: Emit = send): Promise<void> {
             break;
           case "create_game": {
             tick(0.05, "理解层：参考图 → 这个世界 → 意图 → 设计 → 角色基因…");
+            let gameplayReference: {mode:"required";record:unknown} | undefined;
+            if(args.gameplayReferencePath !== undefined) {
+              const file=path.resolve(String(args.gameplayReferencePath));
+              try { gameplayReference={mode:"required",record:JSON.parse(fs.readFileSync(file,"utf8"))}; }
+              catch(e) { throw new CommandError("invalid",`读不出玩法分析记录：${file}（${e instanceof Error ? e.message : String(e)}）`); }
+            }
             const understanding = await runUnderstanding({
               outRoot: String(args.outDir ?? "out"),
+              ...(gameplayReference ? {gameplayReference} : {}),
               requirement: readIntent(String(args.intent)),
               // ⚠️ **与 CLI 同一条规则**（票 02 / P0-06）：`StyleReferencePath` 要求相对路径，
               //   而 agent 给的大概率是绝对路径。这里**只做相对化、不做别的解释**；

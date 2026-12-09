@@ -1,0 +1,520 @@
+{
+  "format": "ambush-chain-playtest/1",
+  "createdAt": "2026-12-08T15:04:39.924Z",
+  "sessions": [
+    {
+      "run": 1,
+      "at": "2026-12-08T15:01:50.723Z",
+      "action": "restart",
+      "scenario": "normal",
+      "chain": true,
+      "branch": "spread",
+      "outcome": "lost",
+      "lives": 0,
+      "clock": 73.27,
+      "metrics": {
+        "kills": 31,
+        "chainKills": 10,
+        "maxChain": 5,
+        "chainDamage": 412,
+        "heavyKills": 3,
+        "leaks": {
+          "north": 0,
+          "south": 10
+        },
+        "firstKill": 6.28
+      },
+      "results": [
+        {
+          "wave": 1,
+          "kills": 11,
+          "leaks": {
+            "north": 0,
+            "south": 1
+          },
+          "lives": 9,
+          "coins": 152,
+          "seconds": 25.65
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 9,
+          "coins": 111,
+          "seconds": 16.73
+        }
+      ],
+      "towers": [
+        {
+          "slot": 1,
+          "type": "ballista",
+          "level": 2
+        },
+        {
+          "slot": 3,
+          "type": "cannon",
+          "level": 2
+        },
+        {
+          "slot": 4,
+          "type": "ice",
+          "level": 1
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "start",
+          "text": "第 1 波开始：前锋到来"
+        },
+        {
+          "at": 0.25,
+          "wave": 1,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 25.65,
+          "wave": 1,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 25.65,
+          "wave": 1,
+          "kind": "wave-end",
+          "text": "第 1 波结束：北漏 0、南漏 1，补给 +55",
+          "kills": 11,
+          "leaks": {
+            "north": 0,
+            "south": 1
+          },
+          "lives": 9,
+          "coins": 152,
+          "seconds": 25.65
+        },
+        {
+          "at": 25.65,
+          "wave": 1,
+          "kind": "choice",
+          "text": "选择余火扩散",
+          "branch": "spread"
+        },
+        {
+          "at": 25.65,
+          "wave": 1,
+          "kind": "build",
+          "text": "地基 5 建造寒霜塔，花费 50 金",
+          "slot": 4,
+          "type": "ice"
+        },
+        {
+          "at": 25.65,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 4 火炮升至 2 级，花费 42 金",
+          "slot": 3
+        },
+        {
+          "at": 25.65,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 2 级，花费 42 金",
+          "slot": 1
+        },
+        {
+          "at": 25.65,
+          "wave": 2,
+          "kind": "start",
+          "text": "第 2 波开始：重甲在前，轻兵随后"
+        },
+        {
+          "at": 34.92,
+          "wave": 2,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 42.37,
+          "wave": 2,
+          "kind": "wave-end",
+          "text": "第 2 波结束：北漏 0、南漏 0，补给 +55",
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 9,
+          "coins": 111,
+          "seconds": 16.73
+        },
+        {
+          "at": 42.37,
+          "wave": 3,
+          "kind": "start",
+          "text": "第 3 波开始：主力与北桥侧袭"
+        },
+        {
+          "at": 42.37,
+          "wave": 3,
+          "kind": "gate",
+          "text": "改走南桥：19 名主力；过线队伍和固定侧袭保持原路",
+          "count": 19,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 4,
+            "south": 0
+          }
+        },
+        {
+          "at": 72.87,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 72.92,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.07,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.07,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.12,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.17,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.22,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.27,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.27,
+          "wave": 3,
+          "kind": "leak",
+          "text": "南桥漏过一名轻兵",
+          "route": "south",
+          "type": "light"
+        },
+        {
+          "at": 73.27,
+          "wave": 3,
+          "kind": "result",
+          "text": "城堡失守，进入结算",
+          "outcome": "lost",
+          "lives": 0
+        }
+      ],
+      "answers": {
+        "memory": "",
+        "next": ""
+      }
+    },
+    {
+      "run": 2,
+      "at": "2026-12-08T15:04:39.924Z",
+      "action": "export",
+      "scenario": "normal",
+      "chain": true,
+      "branch": "breach",
+      "outcome": "won",
+      "lives": 10,
+      "clock": 50.52,
+      "metrics": {
+        "kills": 49,
+        "chainKills": 16,
+        "maxChain": 3,
+        "chainDamage": 786.0000000000001,
+        "heavyKills": 6,
+        "leaks": {
+          "north": 0,
+          "south": 0
+        },
+        "firstKill": 6.27
+      },
+      "results": [
+        {
+          "wave": 1,
+          "kills": 12,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 89,
+          "seconds": 15.23
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 98,
+          "seconds": 16.75
+        },
+        {
+          "wave": 3,
+          "kills": 23,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 155,
+          "seconds": 18.55
+        }
+      ],
+      "towers": [
+        {
+          "slot": 1,
+          "type": "ballista",
+          "level": 3
+        },
+        {
+          "slot": 3,
+          "type": "cannon",
+          "level": 2
+        },
+        {
+          "slot": 4,
+          "type": "cannon",
+          "level": 1
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "build",
+          "text": "地基 5 建造火炮，花费 65 金",
+          "slot": 4,
+          "type": "cannon"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "start",
+          "text": "第 1 波开始：前锋到来"
+        },
+        {
+          "at": 0.27,
+          "wave": 1,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 15.23,
+          "wave": 1,
+          "kind": "wave-end",
+          "text": "第 1 波结束：北漏 0、南漏 0，补给 +55",
+          "kills": 12,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 89,
+          "seconds": 15.23
+        },
+        {
+          "at": 15.23,
+          "wave": 1,
+          "kind": "choice",
+          "text": "选择穿甲弹头",
+          "branch": "breach"
+        },
+        {
+          "at": 15.23,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 4 火炮升至 2 级，花费 42 金",
+          "slot": 3
+        },
+        {
+          "at": 15.23,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 2 级，花费 42 金",
+          "slot": 1
+        },
+        {
+          "at": 15.23,
+          "wave": 2,
+          "kind": "start",
+          "text": "第 2 波开始：重甲在前，轻兵随后"
+        },
+        {
+          "at": 24.23,
+          "wave": 2,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 31.98,
+          "wave": 2,
+          "kind": "wave-end",
+          "text": "第 2 波结束：北漏 0、南漏 0，补给 +55",
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 98,
+          "seconds": 16.75
+        },
+        {
+          "at": 31.98,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 3 级，花费 64 金",
+          "slot": 1
+        },
+        {
+          "at": 31.98,
+          "wave": 3,
+          "kind": "start",
+          "text": "第 3 波开始：主力与北桥侧袭"
+        },
+        {
+          "at": 41.97,
+          "wave": 3,
+          "kind": "gate",
+          "text": "改走南桥：16 名主力；过线队伍和固定侧袭保持原路",
+          "count": 16,
+          "route": "south",
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 4,
+            "south": 0
+          }
+        },
+        {
+          "at": 50.52,
+          "wave": 3,
+          "kind": "wave-end",
+          "text": "第 3 波结束：北漏 0、南漏 0，补给 +55",
+          "kills": 23,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 155,
+          "seconds": 18.55
+        },
+        {
+          "at": 50.52,
+          "wave": 3,
+          "kind": "result",
+          "text": "守住三波，进入结算",
+          "outcome": "won",
+          "lives": 10
+        }
+      ],
+      "answers": {
+        "memory": "",
+        "next": ""
+      }
+    }
+  ]
+}

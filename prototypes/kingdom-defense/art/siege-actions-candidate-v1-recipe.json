@@ -1,0 +1,119 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-siege-actions-candidate-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "siege-warlord-attack",
+        "role": "攻城督军 attack 动画",
+        "description": "Same exact horned rust-red siege warlord with oversized spiked shoulder and two-handed iron maul as the character reference, original hand-painted fantasy tower defense art. Four distinct successive melee attack poses: raising heavy maul, wind-up, powerful strike, recovery. Strict 2 by 2 grid of four equal square cells, one complete character per cell with weapon fully visible, consistent armor, helmet, equipment and proportions in every cell, aligned ground position, no overlapping cells. No extra characters, no text, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-siege-concept-v3/pack/v1/authoring/generated/siege-warlord-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "siege-warlord-hit",
+        "role": "攻城督军 hit 动画",
+        "description": "Same exact horned rust-red siege warlord with oversized spiked shoulder and two-handed iron maul as the character reference, original hand-painted fantasy tower defense art. Four distinct successive taking damage poses: neutral stance, recoil from impact, stagger, recovery. Strict 2 by 2 grid of four equal square cells, one complete character per cell with weapon fully visible, consistent armor, helmet, equipment and proportions in every cell, aligned ground position, no overlapping cells. No extra characters, no text, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "hit",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-siege-concept-v3/pack/v1/authoring/generated/siege-warlord-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "siege-warlord-death",
+        "role": "攻城督军 death 动画",
+        "description": "Same exact horned rust-red siege warlord with oversized spiked shoulder and two-handed iron maul as the character reference, original hand-painted fantasy tower defense art. Four distinct successive defeat poses: standing, stumbling, collapsing, lying defeated on ground. Strict 2 by 2 grid of four equal square cells, one complete character per cell with weapon fully visible, consistent armor, helmet, equipment and proportions in every cell, aligned ground position, no overlapping cells. No extra characters, no text, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "death",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-siege-concept-v3/pack/v1/authoring/generated/siege-warlord-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

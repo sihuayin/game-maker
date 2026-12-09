@@ -1,0 +1,139 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-siege-walk-candidate-v1",
+  "version": 1,
+  "createdAt": "2026-12-02T12:27:25.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "siege-warlord-walk"
+      ],
+      "checksum": "sha256:3e82a0173937007306c170fd22e967f0d4a7df16dc72393f4af482691fd4a7c7"
+    }
+  ],
+  "assets": [
+    {
+      "id": "siege-warlord-walk",
+      "kind": "animation",
+      "role": "攻城督军行走动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "siege-warlord-walk.walk1"
+        },
+        {
+          "name": "siege-warlord-walk.walk2"
+        },
+        {
+          "name": "siege-warlord-walk.walk3"
+        },
+        {
+          "name": "siege-warlord-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "siege-warlord-walk.walk1",
+            "siege-warlord-walk.walk2",
+            "siege-warlord-walk.walk3",
+            "siege-warlord-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/siege-warlord-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/siege-warlord-walk.walk.png",
+      "bytes": 2709545,
+      "checksum": "sha256:2c3d98392c5f058a5df7a21d5476cb4277bf8d0f15e7c44bfd289d9f1af7caee"
+    },
+    {
+      "path": "authoring/generated/siege-warlord-walk.walk.prompt.txt",
+      "bytes": 3456,
+      "checksum": "sha256:6b82d1014f25bad65d09b676ca842acdd102d2fe3772eb9ea659bb0a7b357852"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 123,
+      "checksum": "sha256:99c3d73fa0ce837f1b71d25d267b8e39fb7648981ca68e84f6d019f9d7d0a011"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1871,
+      "checksum": "sha256:00be3d9ea9ba7ab44b1e9141b3eecb4502ec0f536384e6b2cfd69cdfc768381f"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 17977,
+      "checksum": "sha256:3e82a0173937007306c170fd22e967f0d4a7df16dc72393f4af482691fd4a7c7"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 642,
+      "checksum": "sha256:c9f7f635a5db62d65fc2586c25683fced94b2773ea2c9bfb2ef6c5df39db2551"
+    }
+  ]
+}

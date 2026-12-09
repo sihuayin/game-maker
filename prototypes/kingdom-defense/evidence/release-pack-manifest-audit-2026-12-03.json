@@ -1,0 +1,234 @@
+{
+  "status": "清单文件完整性核对，非历史输入或授权证明",
+  "groups": [
+    {
+      "ledger": "art/generated/kingdom-bridge-v2/pack/v1/ledger.json",
+      "asset_count": 1,
+      "manifest": "art/generated/kingdom-bridge-v2/pack/v1/manifest.json",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-castle-damage-v2/pack/v1/ledger.json",
+      "asset_count": 7,
+      "manifest": "art/generated/kingdom-castle-damage-v2/pack/v1/manifest.json",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-combat-motion-remaining/pack/v1/ledger.json",
+      "asset_count": 20,
+      "manifest": "art/generated/kingdom-combat-motion-remaining/pack/v1/manifest.json",
+      "checked": 15,
+      "matched": 15,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/ledger.json",
+      "asset_count": 32,
+      "manifest": null,
+      "checked": 0,
+      "matched": 0,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-fortress-ruin-candidate-v1/pack/v1/ledger.json",
+      "asset_count": 1,
+      "manifest": "art/generated/kingdom-fortress-ruin-candidate-v1/pack/v1/manifest.json",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/ledger.json",
+      "asset_count": 4,
+      "manifest": null,
+      "checked": 0,
+      "matched": 0,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-motion/pack/v1/ledger.json",
+      "asset_count": 12,
+      "manifest": "art/generated/kingdom-motion/pack/v1/manifest.json",
+      "checked": 17,
+      "matched": 17,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-new-units/pack/v1/ledger.json",
+      "asset_count": 1,
+      "manifest": "art/generated/kingdom-new-units/pack/v1/manifest.json",
+      "checked": 9,
+      "matched": 9,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-release-scene-props-v1/pack/v1/ledger.json",
+      "asset_count": 2,
+      "manifest": "art/generated/kingdom-release-scene-props-v1/pack/v1/manifest.json",
+      "checked": 9,
+      "matched": 9,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-road/failed-2026-11-22T15-07-32-667Z/ledger.json",
+      "asset_count": 1,
+      "manifest": null,
+      "checked": 0,
+      "matched": 0,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/ledger.json",
+      "asset_count": 14,
+      "manifest": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/manifest.json",
+      "checked": 13,
+      "matched": 13,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-royal-attack-v3/pack/v1/ledger.json",
+      "asset_count": 4,
+      "manifest": "art/generated/kingdom-royal-attack-v3/pack/v1/manifest.json",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-scene-details-v2/pack/v1/ledger.json",
+      "asset_count": 5,
+      "manifest": "art/generated/kingdom-scene-details-v2/pack/v1/manifest.json",
+      "checked": 15,
+      "matched": 15,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/ledger.json",
+      "asset_count": 8,
+      "manifest": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/manifest.json",
+      "checked": 11,
+      "matched": 11,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-siege-death-ground-v1/pack/v1/ledger.json",
+      "asset_count": 4,
+      "manifest": "art/generated/kingdom-siege-death-ground-v1/pack/v1/manifest.json",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/ledger.json",
+      "asset_count": 6,
+      "manifest": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/manifest.json",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-style-test/pack/v1/ledger.json",
+      "asset_count": 2,
+      "manifest": "art/generated/kingdom-style-test/pack/v1/manifest.json",
+      "checked": 9,
+      "matched": 9,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-tower-directions/pack/v1/ledger.json",
+      "asset_count": 48,
+      "manifest": "art/generated/kingdom-tower-directions/pack/v1/manifest.json",
+      "checked": 11,
+      "matched": 11,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    },
+    {
+      "ledger": "art/generated/kingdom-ui-kit-v2/pack/v1/ledger.json",
+      "asset_count": 3,
+      "manifest": "art/generated/kingdom-ui-kit-v2/pack/v1/manifest.json",
+      "checked": 11,
+      "matched": 11,
+      "missing": [],
+      "mismatched": [],
+      "no_checksum": [],
+      "limitation": "文件校验只证明当前包与声明一致，不能证明实际输入或许可"
+    }
+  ],
+  "concept_packs": [
+    {
+      "pack": "kingdom-royal-concept-v1",
+      "manifest": "art/generated/kingdom-royal-concept-v1/pack/v1/manifest.json",
+      "manifest_sha256": "036023f477ae91fbc85b45386bf231e4718a3e798ee484692d83a5b45bea4ac1",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": []
+    },
+    {
+      "pack": "kingdom-siege-concept-v3",
+      "manifest": "art/generated/kingdom-siege-concept-v3/pack/v1/manifest.json",
+      "manifest_sha256": "8dd64230ffa501464410b5960ced13ff4f3f7a905a26bf3d55fe663fca27d0c5",
+      "checked": 7,
+      "matched": 7,
+      "missing": [],
+      "mismatched": []
+    }
+  ]
+}

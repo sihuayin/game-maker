@@ -1,0 +1,93 @@
+{
+  "format": "kingdom-archer-new-pipeline/v1",
+  "scope": "new experimental candidate; not a historic reconstruction or distribution authorization",
+  "builder_sha256": "11de1faa6985c0f2ab272b6d13d0a7c50384bf09dcad9f0da232a1a3034c8388",
+  "outputs": [
+    {
+      "name": "archer-tower-east-1.png",
+      "bytes": 47367,
+      "sha256": "2a369bb9f1188e29c2db3cc04f9d9d745cab4609b4f66201603d1a36b833d71b"
+    },
+    {
+      "name": "archer-tower-east-2.png",
+      "bytes": 47504,
+      "sha256": "d2d984ecc1351646a45b78584a906556c77eee092085c799c394413a5e91196a"
+    },
+    {
+      "name": "archer-tower-east-3.png",
+      "bytes": 47527,
+      "sha256": "655f05e71c411c331a54a2bca0f6123e8785ec143a7e702a84464feb7bc291ef"
+    },
+    {
+      "name": "archer-tower-east-4.png",
+      "bytes": 47396,
+      "sha256": "98a05dd5c112142d51e39591823a1728258eac8cfd0f9f2f15721a73179f8a8f"
+    },
+    {
+      "name": "archer-tower-north-1.png",
+      "bytes": 46892,
+      "sha256": "50fe700da184daad437479d90babc3fd0c3e0e5fe07172914e199f0d571b0712"
+    },
+    {
+      "name": "archer-tower-north-2.png",
+      "bytes": 46968,
+      "sha256": "b45439e44694429d5be32dc627c6f921009330be8b5cb6a1614608cc83516701"
+    },
+    {
+      "name": "archer-tower-north-3.png",
+      "bytes": 46962,
+      "sha256": "d135d7797df1390886cdabab12fefb6219fd1c6bbbcbd8ba25710cbbb0f87a4e"
+    },
+    {
+      "name": "archer-tower-north-4.png",
+      "bytes": 46927,
+      "sha256": "5a451e8b58dedc03e0775251903d72b940e6f08ef88778ba24ace560bf15ba8f"
+    },
+    {
+      "name": "archer-tower-south-1.png",
+      "bytes": 47084,
+      "sha256": "4c7067c11856fea211745320b69f9a69bc3ad80e70f6b1b82912f7ea2dccadf5"
+    },
+    {
+      "name": "archer-tower-south-2.png",
+      "bytes": 47218,
+      "sha256": "0c593d35e0e91b86db72642f52b93392cc542b73d17f8e0c491cd0c83c30a05d"
+    },
+    {
+      "name": "archer-tower-south-3.png",
+      "bytes": 47272,
+      "sha256": "eff713a41e7d63012be42992cff3f95fca1b35a8fdb209f1daa49de9d341fc48"
+    },
+    {
+      "name": "archer-tower-south-4.png",
+      "bytes": 47116,
+      "sha256": "6c444ae550479f40ac3ed56bbe4805ebd6ea3f2609eca4d71d135fea034e8302"
+    },
+    {
+      "name": "archer-tower-west-1.png",
+      "bytes": 47142,
+      "sha256": "54d674b3934693eb95ae3eedc23f270fc8cd591d5d7b5c75492376a237f3f726"
+    },
+    {
+      "name": "archer-tower-west-2.png",
+      "bytes": 47221,
+      "sha256": "882f2293d1fa834cfe498395604747d9afcfc4ca62563d79fe1a33891017a374"
+    },
+    {
+      "name": "archer-tower-west-3.png",
+      "bytes": 47266,
+      "sha256": "d6e177861c83d56f6ff7a75f7c61711605e7d4540cae5feddb1f49c66adf9c42"
+    },
+    {
+      "name": "archer-tower-west-4.png",
+      "bytes": 47204,
+      "sha256": "e599d11862a5f2fce79d13391441cca72a2715b3080a3015f34d5812ed5cd7a7"
+    }
+  ],
+  "limitations": [
+    "Generated inputs and terms remain unverified for publication.",
+    "Global magenta key can remove foreground detail.",
+    "Top row is cleared only when alpha is 3 or less; this alone does not prove the full sprite is unclipped.",
+    "Gameplay and animation quality remain experimental."
+  ]
+}

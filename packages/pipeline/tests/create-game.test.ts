@@ -9,7 +9,7 @@ import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { CommandError, DESIGN_ATTEMPTS_FILE, PLAYER_ACTION_NAMES, RUN_LEDGER_FORMAT, VISUAL_WORLD_ATTEMPTS_FILE, exitCodeOfError, parseAssetPlan, parseDesignAttempts, parseRecipe, parseVisualWorldAttempts, QA_JUDGEMENTS, qaVerdict, type AssetRecipe, type AssetSpec, type CharacterDNAFile, type QaContext, type QAReport, type StyleSpec } from "@game-maker/contracts";
 import { buildAssetPack, decodePNG, encodePNG, framePlan, verifyPack, type DrawListGenerator } from "@game-maker/assets";
-import { createGame, parseReusedConfig, runBuild, runUnderstanding } from "../src/index.js";
+import { createGame, gameplayBasisHashes, parseReusedConfig, runBuild, runUnderstanding } from "../src/index.js";
 import { CANNED, fakeUpstream, tinyPng } from "./upstream.js";
 
 const dirs: string[] = [];
@@ -1106,4 +1106,65 @@ describe("§D-01：自定义 viewport 贯通理解（VDS / 规划提示词）与
     expect(body(compile), "编译提示词").toContain("视口是 400×240");
     expect(r.paths.qaReport, "QA 照常跑").toBeDefined();
   });
+});
+
+describe('参考玩法确认入口', () => {
+  it('要求参考玩法却缺少记录时，在任何模型调用前指出缺口', async () => {
+    const h = harness();
+    const err = await understand(h, { gameplayReference: { mode: 'required' } }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(CommandError);
+    expect((err as Error).message).toMatch(/玩法.*记录/);
+    expect(h.seen).toHaveLength(0);
+  });
+  it('已确认玩法进入意图并保留分析记录；未确认假设不当成需求', async () => {
+    const h = harness();
+    const record = {
+      format:'reference-gameplay/v1', images:[{id:'ref',path:'style.png',purpose:'gameplay',kind:'screenshot'}],
+      observations:[{id:'clue',imageId:'ref',description:'角色站在高台',evidence:'画面左侧'}],
+      hypotheses:[
+        {id:'jump',description:'玩家能够跳跃',observationIds:['clue'],uncertainty:'截图未显示操作',status:'confirmed',confirmation:'用户确认',basisHash:'sha256:'+'0'.repeat(64),intentRefs:[{kind:'mechanic',id:'m-jump'}],assetRefs:[{id:'p-body',animations:['jump']}]},
+        {id:'fly',description:'玩家可以飞行',observationIds:['clue'],uncertainty:'截图不能确认',status:'pending'}
+      ], questions:[]
+    };
+    const hashes=gameplayBasisHashes(record,'做一个废土横版寻宝游戏',h.cwd);
+    record.hypotheses[0]!.basisHash=hashes.jump!;
+    const result=await understand(h,{gameplayReference:{mode:'required',record}});
+    const sent=JSON.stringify(h.seen.find(b=>(b.tool_choice as {name:string})?.name==='emit_game_intent'));
+    expect(sent).toContain('玩家能够跳跃');
+    expect(sent).not.toContain('玩家可以飞行');
+    const saved=JSON.parse(fs.readFileSync(path.join(result.run.dir,'reference-gameplay.json'),'utf8'));
+    expect(saved.hypotheses[0].confirmation).toBe('用户确认');
+    expect(fs.existsSync(path.join(result.run.dir,saved.images[0].path))).toBe(true);
+  });
+
+  it('已确认玩法在意图中丢失时停止设计', async () => {
+    const h = harness();
+    const record={format:'reference-gameplay/v1',images:[{id:'ref',path:'style.png',purpose:'gameplay',kind:'screenshot'}],observations:[{id:'clue',imageId:'ref',description:'角色位于道路',evidence:'中央'}],hypotheses:[{id:'guard',description:'士兵阻挡敌人',observationIds:['clue'],uncertainty:'操作未显示',status:'confirmed',confirmation:'用户确认',basisHash:'sha256:'+'0'.repeat(64),intentRefs:[{kind:'mechanic',id:'m-guard'}],assetRefs:[]}],questions:[]};
+    record.hypotheses[0]!.basisHash=gameplayBasisHashes(record,'做一个废土横版寻宝游戏',h.cwd).guard!;
+    const error=await understand(h,{gameplayReference:{mode:'required',record}}).catch((e:unknown)=>e);
+    expect(error).toBeInstanceOf(CommandError);
+    expect((error as Error).message).toContain('m-guard');
+    expect(h.seen.map(b=>(b.tool_choice as {name:string})?.name)).not.toContain('emit_game_design');
+  });
+
+  it('确认依据的参考图发生变化时要求重新确认', async () => {
+    const h=harness();
+    const record={format:'reference-gameplay/v1',images:[{id:'ref',path:'style.png',purpose:'gameplay',kind:'screenshot'}],observations:[{id:'clue',imageId:'ref',description:'角色位于道路',evidence:'中央'}],hypotheses:[{id:'jump',description:'玩家跳跃',observationIds:['clue'],uncertainty:'操作未显示',status:'confirmed',confirmation:'用户确认',basisHash:'sha256:'+'0'.repeat(64),intentRefs:[{kind:'mechanic',id:'m-jump'}],assetRefs:[{id:'p-body',animations:['jump']}]}],questions:[]};
+    record.hypotheses[0]!.basisHash=gameplayBasisHashes(record,'做一个废土横版寻宝游戏',h.cwd).jump!;
+    fs.writeFileSync(path.join(h.cwd,'style.png'),tinyPng(12,12));
+    const error=await understand(h,{gameplayReference:{mode:'required',record}}).catch((e:unknown)=>e);
+    expect(error).toBeInstanceOf(CommandError);
+    expect((error as Error).message).toMatch(/重新确认/);
+    expect(h.seen).toHaveLength(0);
+  });
+
+  it('已确认玩法指定的动作资源缺失时阻止清单交付', async () => {
+    const h=harness();
+    const record={format:'reference-gameplay/v1',images:[{id:'ref',path:'style.png',purpose:'gameplay',kind:'screenshot'}],observations:[{id:'clue',imageId:'ref',description:'角色站在高台',evidence:'左侧'}],hypotheses:[{id:'jump',description:'玩家能够跳跃',observationIds:['clue'],uncertainty:'操作未显示',status:'confirmed',confirmation:'用户确认',basisHash:'sha256:'+'0'.repeat(64),intentRefs:[{kind:'mechanic',id:'m-jump'}],assetRefs:[{id:'p-body',animations:['missing-jump']}]}],questions:[]};
+    record.hypotheses[0]!.basisHash=gameplayBasisHashes(record,'做一个废土横版寻宝游戏',h.cwd).jump!;
+    const error=await understand(h,{gameplayReference:{mode:'required',record}}).catch((e:unknown)=>e);
+    expect(error).toBeInstanceOf(CommandError);
+    expect((error as Error).message).toContain('missing-jump');
+  });
+
 });

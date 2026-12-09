@@ -1,0 +1,91 @@
+{
+  "notice": "仅隔离调用候选伤害函数，几何、参数及倍率用于规则检查，不代表真实波次或实时射弹。",
+  "testbedSha256": "289a9d0e7be9674d1bba6880d56b25a8e1e9fdaf69b017353ab936e96d775ad2",
+  "parameters": {
+    "bannerRange": 100,
+    "bannerReduction": 0.3,
+    "markMultiplier": 1.3
+  },
+  "results": {
+    "boundary": 56,
+    "outside": 80,
+    "oneAlive": 56,
+    "bothDead": 80,
+    "markAndArmor": 72.8,
+    "flagNotProtected": 100
+  },
+  "events": [
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 80,
+      "protected": true,
+      "marked": false,
+      "damage": 56,
+      "hpBefore": 100,
+      "hpAfter": 44
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 80,
+      "protected": false,
+      "marked": false,
+      "damage": 80,
+      "hpBefore": 100,
+      "hpAfter": 20
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 80,
+      "protected": true,
+      "marked": false,
+      "damage": 56,
+      "hpBefore": 100,
+      "hpAfter": 44
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 80,
+      "protected": false,
+      "marked": false,
+      "damage": 80,
+      "hpBefore": 100,
+      "hpAfter": 20
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 80,
+      "protected": true,
+      "marked": true,
+      "damage": 72.8,
+      "hpBefore": 100,
+      "hpAfter": 27.200000000000003
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "banner",
+      "source": "archer",
+      "base": 100,
+      "protected": false,
+      "marked": false,
+      "damage": 100,
+      "hpBefore": 100,
+      "hpAfter": 0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-independent-archer-person-south",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "archer-person-south",
+        "role": "箭手 south 四帧",
+        "description": "Exactly four small full-body archers, each centered in its own cell of a strict 2 by 2 sprite sheet, same character and scale in all cells. FRONT VIEW, looking TOWARD the viewer: show face under green hood, bow aimed toward viewer. Four animation phases ready, draw, release, recover. Hooded green-clad medieval archer with brown bow; hand-painted fantasy game sprite, clear silhouette. Isolated on solid pure magenta background with generous space between cells. No tower, no scenery, no detached arrow, no text, no logos, no grid.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>战场机制对照原型</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 18px;background:#f5f3eb;color:#263a2b}h1{margin-bottom:0}h2{font-size:19px;margin:24px 0 8px}p{margin:8px 0}section{background:white;border:1px solid #d7ddcf;border-radius:12px;padding:16px;margin:12px 0}button{font:inherit;background:#426f4d;color:white;border:0;border-radius:8px;padding:9px 13px;margin:4px;cursor:pointer}button.secondary{background:#596b60}button:focus-visible{outline:3px solid #d5aa52}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:0}dt{color:#526354;font-size:13px}dd{margin:0;font-weight:650}#message{border-left:4px solid #bf903a;padding:8px 12px;background:#faf6e9}small{color:#59675a}ol{padding-left:24px}li{margin:7px 0}.choice{display:flex;flex-wrap:wrap}</style>
+<h1>战场机制对照原型</h1><p>一次性试验：修复路障与限次支援，哪一种更容易理解，并让战前花钱或战中择时产生有意义的选择？</p><p><small>这是独立的抽象模型，不代表实际战斗、正式数值、完整游戏或真人验收。假设所有小队不会移动，点击代表推进到下一个事件。</small></p>
+<section><h2>选择候选机制</h2><div class="choice"><button onclick="choose('barricade')">修复路障</button><button onclick="choose('signal')">召唤支援</button><button class="secondary" onclick="reset()">重新开始</button></div><p id="intro"></p></section>
+<section><h2>当前战况</h2><dl id="state"></dl><p id="message" aria-live="polite"></p></section>
+<section><h2>自由操作</h2><div id="actions"></div><p><small>所有动作均可尝试；不满足条件时会说明原因，不改变战况。</small></p></section>
+<section><h2>引导体验</h2><div id="tabs"></div><p id="scenario"></p><div id="steps"></div></section>
+<script>
+// Disposable decision model: one wave, abstract damage and deterministic timing.
+const model=(()=>{
+ const initial=kind=>({kind,phase:'准备',coins:100,lives:10,tower:false,repaired:false,blocked:false,charges:1,signal:false,queue:0,leaks:0,message:'请先选择如何准备，再开始这波。'});
+ function reduce(s,action){
+  const n={...s};const say=t=>(n.message=t,n);
+  if(action==='tower'){if(n.phase!=='准备')return say('开战后不能建塔；可等下一波准备。');if(n.tower)return say('这座塔已经建好。');if(n.coins<60)return say('金币不足，建塔需要 60 金。');n.coins-=60;n.tower=true;return say('花 60 金建塔。它会击退进入防线的敌人。');}
+  if(action==='repair'){if(n.kind!=='barricade')return say('本方案没有路障。');if(n.phase!=='准备')return say('战斗中不能修复；可等下一波。');if(n.repaired)return say('路障已经修好。');if(n.coins<40)return say('金币不足，修复需要 40 金。');n.coins-=40;n.repaired=true;return say('花 40 金修好路障；第一队到达时会被拦住。');}
+  if(action==='start'){if(n.phase!=='准备')return say('这一波已经开始。');n.phase='战斗';return say('第一队即将抵达，准备迎敌。');}
+  if(action==='arrival'){if(n.phase!=='战斗')return say('请先开战。');if(n.queue>=2)return say('两队已全部抵达，请结算本波。');n.queue++;if(n.kind==='barricade'&&n.repaired&&n.queue===1){n.blocked=true;return say('第一队被路障暂时拦住。路障本波只能拦一次。');}return say(`第 ${n.queue} 队已进入防线。`);}
+  if(action==='signal'){if(n.kind!=='signal')return say('本方案没有支援信号。');if(n.phase!=='战斗')return say('支援只能在战斗中使用。');if(!n.charges)return say('本波支援已经用过。');if(!n.queue)return say('敌人还未出现，支援会落空；请等待敌人进入。');n.charges--;n.signal=true;return say('支援覆盖当前已抵达的小队；之后到达的队伍不受影响。');}
+  if(action==='finish'){if(n.phase!=='战斗')return say('没有进行中的波次。');if(n.queue<2)return say('还有队伍未抵达。');const saved=(n.tower?1:0)+(n.blocked&&n.tower?1:0)+(n.signal?1:0);n.leaks=Math.max(0,2-saved);n.lives-=n.leaks;n.phase='波次结束';n.coins+=50;return say(`守住 ${2-n.leaks} 队，漏过 ${n.leaks} 队；获得 50 金补给。可复盘后重新开始。`);}
+  return say('未知操作。');
+ }
+ return {initial,reduce};
+})();
+let current=model.initial('barricade'),walk='';
+const actions=[['tower','建塔 · 60 金'],['repair','修复路障 · 40 金'],['start','开始本波'],['arrival','下一队抵达'],['signal','召唤支援 · 每波一次'],['finish','结算本波']];
+const cases={
+ a:{title:'路障与塔配合',kind:'barricade',steps:['tower','repair','start','arrival','arrival','finish'],description:'先投资塔和路障。观察路障拦截只有与塔配合才能消灭第一队。'},
+ b:{title:'错过修复后的补救',kind:'barricade',steps:['tower','start','repair','arrival','arrival','finish'],description:'未修复便开战，再尝试修复；观察限制、漏怪与波后补给。'},
+ c:{title:'支援择时',kind:'signal',steps:['tower','start','signal','arrival','signal','arrival','finish'],description:'尝试在敌人出现前召唤，再等首队抵达后使用；观察次数、范围及后队的区别。'}
+};
+function choose(kind){current=model.initial(kind);walk='';render()}
+function reset(){current=model.initial(current.kind);walk='';render()}
+function act(id){current=model.reduce(current,id);render()}
+function runCase(id){walk=id;current=model.initial(cases[id].kind);render()}
+function render(){
+ document.querySelector('#intro').textContent=current.kind==='barricade'?'修复路障：战前花 40 金，暂时拦住第一队；路障不造成伤害，需塔配合。':'召唤支援：战斗中每波一次，消灭当时已进入防线的一队；出现前不可使用。';
+ const pairs=[['方案',current.kind==='barricade'?'修复路障':'召唤支援'],['阶段',current.phase],['金币',current.coins],['城堡生命',current.lives],['防御塔',current.tower?'已建造':'未建造'],['路障',current.kind==='barricade'?(current.blocked?'已拦截':current.repaired?'已修复':'未修复'):'不适用'],['已抵达',`${current.queue} / 2 队`],['支援',current.kind==='signal'?(current.signal?'已使用':`剩余 ${current.charges} 次`):'不适用'],['漏怪',`${current.leaks} 队`]];
+ document.querySelector('#state').innerHTML=pairs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');document.querySelector('#message').textContent=current.message;
+ document.querySelector('#actions').innerHTML=actions.map(([id,label])=>`<button onclick="act('${id}')">${label}</button>`).join('');
+ document.querySelector('#tabs').innerHTML=Object.entries(cases).map(([id,c])=>`<button class="secondary" onclick="runCase('${id}')">${c.title}</button>`).join('');
+ document.querySelector('#scenario').textContent=walk?cases[walk].description:'选择一个情景会重置战况。可按顺序点击每个步骤，也可以自由操作。';
+ document.querySelector('#steps').innerHTML=walk?'<ol>'+cases[walk].steps.map(id=>`<li><button onclick="act('${id}')">${actions.find(a=>a[0]===id)[1]}</button></li>`).join('')+'</ol>':'';
+}render();
+</script></html>

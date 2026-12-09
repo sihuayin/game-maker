@@ -1,0 +1,45 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-siege-walk-candidate-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "siege-warlord-walk",
+        "role": "攻城督军行走动画",
+        "description": "Same exact horned rust-red siege warlord with oversized spiked shoulder and two-handed iron maul as the character reference, original hand-painted fantasy tower defense art. Four distinct successive walking poses, alternating feet, facing right, consistent armor, helmet, weapon and proportions in every frame. Strict 2 by 2 grid of four equal square cells, each cell contains one complete full body with entire weapon and padding, aligned ground position, separated clearly, no overlapping between cells. No extra characters, no text, no logo or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-siege-concept-v3/pack/v1/authoring/generated/siege-warlord-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

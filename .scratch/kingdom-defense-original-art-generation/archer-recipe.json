@@ -1,0 +1,31 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-original-archer-exploration",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "original-archer-study",
+        "role": "箭塔",
+        "description": "Original fantasy strategy game archer tower, three-quarter overhead view, complete sturdy stone watchtower with timber balcony and small archer holding a bow, textured hand-painted illustration, earthy grey stone and warm wood, clear silhouette at small game scale. Entire building and base visible, generous margins on all sides, isolated on solid bright magenta background. No text, logos, or watermark. Do not imitate any existing game or copyrighted character.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

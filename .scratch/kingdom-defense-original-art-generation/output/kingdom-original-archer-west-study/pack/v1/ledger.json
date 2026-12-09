@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-original-archer-west-study",
+  "packVersion": 1,
+  "createdAt": "2026-12-03T11:09:54.000Z",
+  "run": {
+    "wallClockMs": 44991,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "original-archer-west",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 43474,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1189,
+        "outputTokens": 1650,
+        "totalTokens": 2839
+      }
+    }
+  ]
+}

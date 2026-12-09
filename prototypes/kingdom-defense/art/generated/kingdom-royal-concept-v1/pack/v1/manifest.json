@@ -1,0 +1,117 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-royal-concept-v1",
+  "version": 1,
+  "createdAt": "2026-12-02T12:45:17.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "frames": 1,
+      "assets": [
+        "royal-commander-concept"
+      ],
+      "checksum": "sha256:1bd1e67ef9d348e8c4a6035443b90265de7c352f39a837c26e5e9bc23c890bdb"
+    }
+  ],
+  "assets": [
+    {
+      "id": "royal-commander-concept",
+      "kind": "sprite",
+      "role": "王城统帅",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "royal-commander-concept"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/royal-commander-concept.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/royal-commander-concept.png",
+      "bytes": 1995277,
+      "checksum": "sha256:cc07da661cb87e01985c02d659bf98b1650fd75acaf3527994383555d3ea5ccf"
+    },
+    {
+      "path": "authoring/generated/royal-commander-concept.prompt.txt",
+      "bytes": 2128,
+      "checksum": "sha256:f9c7ee86a7550797d8c19d89a95c435780206d1fb906e8317d8beae0878cb7e8"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 116,
+      "checksum": "sha256:0d0222ada3d5f90e9da322e615fab74bf16133af6275d30e898dc21ed5f43d9d"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 622,
+      "checksum": "sha256:600311ecc088bdf2f3a64545304d708667b17fb9be48dd51c730e124ddaed555"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 8090,
+      "checksum": "sha256:1bd1e67ef9d348e8c4a6035443b90265de7c352f39a837c26e5e9bc23c890bdb"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 640,
+      "checksum": "sha256:6ef5d8c95d63a21edf78b30c47658d706552ff9596a79c8109ec2a334b7fce1a"
+    }
+  ]
+}

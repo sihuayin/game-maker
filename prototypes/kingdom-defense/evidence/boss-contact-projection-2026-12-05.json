@@ -1,0 +1,1031 @@
+{
+  "status": "approximate annotations projected through production renderer; not physical contact or visual acceptance",
+  "conditions": "1280×720, camera.scale=1, camera.fit=false; world units; entity at (100,200)",
+  "formula": "x = facing × (sourceX/192 − 0.5) × size; y = 3 + (sourceY − 176)/192 × size",
+  "rows": [
+    {
+      "frame": "royalunique-attack-1",
+      "sha256": "1487f5c665465020c95d0ccc34402454970d9457d5703c209c90af1fe5c7d6b0",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        73,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        11.591,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-attack-1",
+      "sha256": "1487f5c665465020c95d0ccc34402454970d9457d5703c209c90af1fe5c7d6b0",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        73,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -11.591,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-attack-2",
+      "sha256": "a0f21e1bf88daa856869442fe65e160bf520c296cb7c4ab92b4ec0a4537d95af",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        66,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        15.119,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-attack-2",
+      "sha256": "a0f21e1bf88daa856869442fe65e160bf520c296cb7c4ab92b4ec0a4537d95af",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        66,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -15.119,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-attack-3",
+      "sha256": "8d896e85086036745fd465fee337876b43ada6a7ad08beef9b5020e1c0ad391e",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        57,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        19.654,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-attack-3",
+      "sha256": "8d896e85086036745fd465fee337876b43ada6a7ad08beef9b5020e1c0ad391e",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        57,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -19.654,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-attack-4",
+      "sha256": "d09a8c4995dbd6d557e42ab23e3e47bc116663fc2e60ed772c829400b2d457b3",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        73,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        11.591,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-attack-4",
+      "sha256": "d09a8c4995dbd6d557e42ab23e3e47bc116663fc2e60ed772c829400b2d457b3",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        73,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -11.591,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-death-1",
+      "sha256": "fb7fb8186ae5d005225b5f8e06cf19108a5873f788b679fc5b9615baa702645b",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        72,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        12.095,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-death-1",
+      "sha256": "fb7fb8186ae5d005225b5f8e06cf19108a5873f788b679fc5b9615baa702645b",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        72,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -12.095,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-death-2",
+      "sha256": "c31b64222716fe3f7a93c7630708f7da66770a1f9528e125049809490e884a78",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        77,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        9.575,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-death-2",
+      "sha256": "c31b64222716fe3f7a93c7630708f7da66770a1f9528e125049809490e884a78",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        77,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -9.575,
+        0.984
+      ]
+    },
+    {
+      "frame": "royalunique-death-3",
+      "sha256": "8a05f1c1bfc173ff822ae2983979c68905e89a1dae6b6be46c6e9102d3954318",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        44,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        26.206,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-death-3",
+      "sha256": "8a05f1c1bfc173ff822ae2983979c68905e89a1dae6b6be46c6e9102d3954318",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        44,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -26.206,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-death-4",
+      "sha256": "dff67c456c6bbede45242416067a7d895830f129b7828fa36300b29e16f56b1f",
+      "facing": -1,
+      "part": "body",
+      "confidence": "approximate",
+      "source": [
+        99,
+        169
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -1.512,
+        -0.528
+      ]
+    },
+    {
+      "frame": "royalunique-death-4",
+      "sha256": "dff67c456c6bbede45242416067a7d895830f129b7828fa36300b29e16f56b1f",
+      "facing": 1,
+      "part": "body",
+      "confidence": "approximate",
+      "source": [
+        99,
+        169
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        1.512,
+        -0.528
+      ]
+    },
+    {
+      "frame": "royalunique-hit-1",
+      "sha256": "0cdd7570970723e395ba993c9ccfbeefc67f310b56c73a6411ba0e9440ddcf29",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        75,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        10.583,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-1",
+      "sha256": "0cdd7570970723e395ba993c9ccfbeefc67f310b56c73a6411ba0e9440ddcf29",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        75,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -10.583,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-2",
+      "sha256": "aa282e88706e5d0b7fd9729a9068485aa51cb772d7f73ec6f68132f3ec06fad6",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        71,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        12.599,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-2",
+      "sha256": "aa282e88706e5d0b7fd9729a9068485aa51cb772d7f73ec6f68132f3ec06fad6",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        71,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -12.599,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-3",
+      "sha256": "8704fddbbcbbc674de2a0d982420f582973c6b2547a8dfd2c692b2ae8a5da9d4",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        73,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        11.591,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-3",
+      "sha256": "8704fddbbcbbc674de2a0d982420f582973c6b2547a8dfd2c692b2ae8a5da9d4",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        73,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -11.591,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-4",
+      "sha256": "85edfccb0022fb69be47d05f7eba58a08454be622d61516c3074e513108f33d2",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        72,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        12.095,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-hit-4",
+      "sha256": "85edfccb0022fb69be47d05f7eba58a08454be622d61516c3074e513108f33d2",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        72,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -12.095,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-walk-1",
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        83,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        6.551,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-walk-1",
+      "sha256": "b1e15278d228fa9bf26246ef04fd905cd79fa53237d763fecb2ac1451adcff97",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        83,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -6.551,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-walk-2",
+      "sha256": "35208aad0226f8199da32408baf2c5931c76cd6bb3aa7ebd0d156ca57b7adc5b",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        83,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        6.551,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-walk-2",
+      "sha256": "35208aad0226f8199da32408baf2c5931c76cd6bb3aa7ebd0d156ca57b7adc5b",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        83,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -6.551,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-walk-3",
+      "sha256": "06500b1092738ac88585a8e43e8bbf6dbfcffe0890267069d5e4e3d6ae2cc050",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        86,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        5.04,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-walk-3",
+      "sha256": "06500b1092738ac88585a8e43e8bbf6dbfcffe0890267069d5e4e3d6ae2cc050",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        86,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -5.04,
+        1.488
+      ]
+    },
+    {
+      "frame": "royalunique-walk-4",
+      "sha256": "cefaf0c0c006a2143d83d0126a999aead3dc664643281d118a17d2efa1d193cb",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        85,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        5.544,
+        0.48
+      ]
+    },
+    {
+      "frame": "royalunique-walk-4",
+      "sha256": "cefaf0c0c006a2143d83d0126a999aead3dc664643281d118a17d2efa1d193cb",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        85,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -5.544,
+        0.48
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-1",
+      "sha256": "24d655bd71ad73acb561f67f892b351d9069a3ed108cc06568e1b7cc5489c7b2",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        55,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        20.662,
+        0.48
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-1",
+      "sha256": "24d655bd71ad73acb561f67f892b351d9069a3ed108cc06568e1b7cc5489c7b2",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        55,
+        171
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -20.662,
+        0.48
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-2",
+      "sha256": "3d3efaf5913ea95e59fd0b0b6bedee9d11e385329b7bf1d61daf549fb1c7137a",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        46,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        25.198,
+        1.488
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-2",
+      "sha256": "3d3efaf5913ea95e59fd0b0b6bedee9d11e385329b7bf1d61daf549fb1c7137a",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        46,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -25.198,
+        1.488
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-3",
+      "sha256": "92398c98e70d57c40c2fc37d49f0f7712a055d008cdb2c0184962b998862ad9a",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        44,
+        170
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        26.206,
+        -0.024
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-3",
+      "sha256": "92398c98e70d57c40c2fc37d49f0f7712a055d008cdb2c0184962b998862ad9a",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        44,
+        170
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -26.206,
+        -0.024
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-4",
+      "sha256": "0cda943209ba98e7a8aed1f42da998ebbbc633f7cf922aa17c2a68c36cae6d93",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        53,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        21.67,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-attack-4",
+      "sha256": "0cda943209ba98e7a8aed1f42da998ebbbc633f7cf922aa17c2a68c36cae6d93",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        53,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -21.67,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-death-1",
+      "sha256": "b99e2eecf8071fdf36cafc19f9aff6758e16fc3ac4fc5de57729a229476afe15",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        59,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        18.646,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-death-1",
+      "sha256": "b99e2eecf8071fdf36cafc19f9aff6758e16fc3ac4fc5de57729a229476afe15",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        59,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -18.646,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-death-2",
+      "sha256": "ec5cbff6536b10069673c1851a259a91dff833c1c53bb1bf5370382a66a39494",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        57,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        19.654,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-death-2",
+      "sha256": "ec5cbff6536b10069673c1851a259a91dff833c1c53bb1bf5370382a66a39494",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        57,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -19.654,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-death-3",
+      "sha256": "9f083642bdcd4ac489938673f231f6cfc2a883ea3e0dc724356fe01a6b1ed0e7",
+      "facing": -1,
+      "part": "body",
+      "confidence": "approximate",
+      "source": [
+        42,
+        165
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        27.214,
+        -2.544
+      ]
+    },
+    {
+      "frame": "siegeunique-death-3",
+      "sha256": "9f083642bdcd4ac489938673f231f6cfc2a883ea3e0dc724356fe01a6b1ed0e7",
+      "facing": 1,
+      "part": "body",
+      "confidence": "approximate",
+      "source": [
+        42,
+        165
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -27.214,
+        -2.544
+      ]
+    },
+    {
+      "frame": "siegeunique-death-4",
+      "sha256": "42a4f8c9930ce1455d5f6871d6af5302904661b20cd0b7d55e2340a81f49b098",
+      "facing": -1,
+      "part": "body",
+      "confidence": "approximate",
+      "source": [
+        79,
+        169
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        8.567,
+        -0.528
+      ]
+    },
+    {
+      "frame": "siegeunique-death-4",
+      "sha256": "42a4f8c9930ce1455d5f6871d6af5302904661b20cd0b7d55e2340a81f49b098",
+      "facing": 1,
+      "part": "body",
+      "confidence": "approximate",
+      "source": [
+        79,
+        169
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -8.567,
+        -0.528
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-1",
+      "sha256": "63d50c310744757d2411b4c8690b5d372649bca520d15b773461fb2172d143b9",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        55,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        20.662,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-1",
+      "sha256": "63d50c310744757d2411b4c8690b5d372649bca520d15b773461fb2172d143b9",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        55,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -20.662,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-2",
+      "sha256": "ea2f8942b7aafb3105118c0eb35896fd757e874a33ee00fe6268a24c02bd29a3",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        56,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        20.158,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-2",
+      "sha256": "ea2f8942b7aafb3105118c0eb35896fd757e874a33ee00fe6268a24c02bd29a3",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        56,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -20.158,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-3",
+      "sha256": "09d854c7e1d924fc643fb62cf96f1f16b9097de76077a09aaf5e42ad5251eafb",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        55,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        20.662,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-3",
+      "sha256": "09d854c7e1d924fc643fb62cf96f1f16b9097de76077a09aaf5e42ad5251eafb",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        55,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -20.662,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-4",
+      "sha256": "3f877e9ab7ef9aa23f1630660f5e7ac88b8f64af6cce84e60bd2c3babc88f3d2",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        56,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        20.158,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-hit-4",
+      "sha256": "3f877e9ab7ef9aa23f1630660f5e7ac88b8f64af6cce84e60bd2c3babc88f3d2",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        56,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -20.158,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-1",
+      "sha256": "f4c65aeb0aad937f40efd7e0774b695ec537455363f1684e81dbab64ff362a0b",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        58,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        19.15,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-1",
+      "sha256": "f4c65aeb0aad937f40efd7e0774b695ec537455363f1684e81dbab64ff362a0b",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        58,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -19.15,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-2",
+      "sha256": "9ebaf0de60b7e639f467d7ff98bafbf9be7495c967555b476795a779921f6824",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        68,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        14.111,
+        1.488
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-2",
+      "sha256": "9ebaf0de60b7e639f467d7ff98bafbf9be7495c967555b476795a779921f6824",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        68,
+        173
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -14.111,
+        1.488
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-3",
+      "sha256": "48759ae3c688302af4c84592b1c3939fe30ed22fa2023bd6dfa7d6c927a89918",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        65,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        15.623,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-3",
+      "sha256": "48759ae3c688302af4c84592b1c3939fe30ed22fa2023bd6dfa7d6c927a89918",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        65,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -15.623,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-4",
+      "sha256": "237efa7615269bef6c0d402d59bc6191234f71e240c1f82bfc63c55d05945404",
+      "facing": -1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        72,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        12.095,
+        0.984
+      ]
+    },
+    {
+      "frame": "siegeunique-walk-4",
+      "sha256": "237efa7615269bef6c0d402d59bc6191234f71e240c1f82bfc63c55d05945404",
+      "facing": 1,
+      "part": "boot",
+      "confidence": "approximate",
+      "source": [
+        72,
+        172
+      ],
+      "spriteSizeWorld": 96.75999999999999,
+      "estimatedPointRelativeToEntity": [
+        -12.095,
+        0.984
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#243827">
+  <title>王国边境 · 复玩结算对照原型</title>
+  <base href="../../../prototypes/kingdom-defense/">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<canvas id="game" tabindex="0" role="application" aria-label="复玩结算原型。底部箭头切换现版和精简版，右侧按钮切换战报案例。">你的浏览器不支持游戏画布。</canvas>
+<script>
+const localStorage = (() => {
+  const data = new Map([
+    ['kingdom-defense-progress-v1', JSON.stringify({version:2,level:3,unlocked:3,cleared:[0,1,2]})],
+    ['kingdom-defense-tutorial-v1', 'done']
+  ]);
+  return {getItem:key=>data.get(key)??null, setItem:(key,value)=>data.set(key,String(value))};
+})();
+const startReplayPrototype = (() => {
+  const fetchGame = window.fetch.bind(window);
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  window.fetch = (...args) => ready.then(() => fetchGame(...args));
+  return () => { window.fetch = fetchGame; release(); };
+})();
+</script>
+<script src="../homestead/wave-schedule.js"></script>
+<script src="../homestead/collision-geometry.js?v=3"></script>
+<script src="../homestead/enemy-animation.js"></script>
+<script src="../homestead/home-damage.js"></script>
+<script src="../homestead/core/combat-rules.js?v=6"></script>
+<script src="../homestead/core/tower-actions.js"></script>
+<script src="../homestead/core/wave-rules.js?v=3"></script>
+<script src="../homestead/core/projectile-rules.js"></script>
+<script src="../homestead/core/outcome-rules.js"></script>
+<script src="../homestead/core/enemy-rules.js?v=11"></script>
+<script src="../homestead/core/tower-fire.js?v=5"></script>
+<script src="../homestead/core/barracks-rules.js?v=2"></script>
+<script src="../homestead/core/game-runtime.js?v=8"></script>
+<script src="../homestead/canvas-hud.js"></script>
+<script src="touch-controls.js?v=6"></script>
+<script src="scene-details.js?v=9"></script>
+<script src="kingdom-ui-skin.js?v=12"></script>
+<script src="kingdom-hud.js?v=46"></script>
+<script src="kingdom-loot-motion.js?v=3"></script>
+<script src="kingdom-assets.js?v=4"></script>
+<script src="game.js?v=62"></script>
+<script src="../../.scratch/kingdom-defense-solo-ads-wayfinding/prototypes/replay-summary.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "format": "kingdom-archer-reextract/v1",
+  "scope": "new transform; not historical reconstruction or distribution authorization",
+  "python": "3.13.3",
+  "pillow": "12.2.0",
+  "tool": {
+    "path": "prototypes/kingdom-defense/tools/extract-archer-study.py",
+    "sha256": "d0fb2a864552bd4a7935ac2c2a296356f4945ad57d9e9582de34cf2229f2c7fc"
+  },
+  "inputs": [
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-exploration/pack/v1/authoring/generated/original-archer-study.png",
+      "bytes": 2157645,
+      "sha256": "3ef873d346275366d00fc3b1356b861b5262a63e22556f87247cd215be5063d6",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-east-study/pack/v1/authoring/generated/original-archer-east.attack.png",
+      "bytes": 2573332,
+      "sha256": "b9f9701a89309eee58df0fdda1567238ef612c04c4d89d474839993ce346dbf0",
+      "roles": [
+        "raw_generated_output"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "archer-east-1.png",
+      "bytes": 47403,
+      "sha256": "5368d42b069ca4fa5019f4b978792afe02044b48fbe54934b5d4186a8c347408"
+    },
+    {
+      "name": "archer-east-2.png",
+      "bytes": 47358,
+      "sha256": "1d1d8e90cfa8260177fc4134568d8d84332b743f04b33389e7b872351f9ae31e"
+    },
+    {
+      "name": "archer-east-3.png",
+      "bytes": 47112,
+      "sha256": "f7a2407d27cf62f1c7ee3df199e9c891580300c537b312dbfe4f97405a1a0534"
+    },
+    {
+      "name": "archer-east-4.png",
+      "bytes": 47250,
+      "sha256": "290f5dfe4946379495a7633faa83f5b663448dbd33360b9845582a87508ba8e1"
+    },
+    {
+      "name": "archer-static-new.png",
+      "bytes": 45773,
+      "sha256": "3147ba011a86294e8dc9fe1a22df4dde86b6acd80a2eea3af30305cbbb35e459"
+    }
+  ],
+  "limitations": [
+    "Global magenta key can erase magenta foreground details.",
+    "These PNGs differ from historical processed files and were not used as historic generation inputs.",
+    "Raw generated inputs and service terms are not established as licensed for distribution."
+  ]
+}

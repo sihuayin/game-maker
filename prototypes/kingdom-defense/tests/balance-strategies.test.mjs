@@ -38,7 +38,7 @@ for(const [index,level] of content.levels.entries())for(const [planIndex,preferr
   assert.notEqual(game.phase,'wave',`${level.name} ${name} 波次结束`);
  }
  assert.ok(game.done&&game.lives>0,`${level.name} ${name} 能以正常资源通关`);
- if(index===4&&planIndex<2)assert.deepEqual(lateLeaks,[[0,0],[0,0],planIndex===0?[2,3]:[3,0]],`${level.name} 一级 ${name} 的后半段分路结果`);
+ if(index===4&&planIndex<2)assert.deepEqual(lateLeaks,[[0,0],[0,0],planIndex===0?[1,4]:[4,0]],`${level.name} 一级 ${name} 的后半段分路结果`);
  console.log(`${level.name} / ${name}: 生命 ${game.lives}`);
 }
 

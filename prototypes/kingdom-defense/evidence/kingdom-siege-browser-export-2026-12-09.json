@@ -1,0 +1,929 @@
+{
+  "format": "kingdom-siege-presentation/1",
+  "createdAt": "2026-12-09T04:58:37.029Z",
+  "sessions": [
+    {
+      "version": "kingdom-siege-presentation/1",
+      "session": 1,
+      "reason": "export",
+      "startedAt": "2026-12-09T04:55:25.191Z",
+      "at": "2026-12-09T04:58:37.029Z",
+      "mode": "campaign",
+      "firstPlay": true,
+      "scenario": "首次体验四波",
+      "barrel": "fan",
+      "core": "split",
+      "evolved": true,
+      "investment": "helper",
+      "materials": 0,
+      "priority": "pods",
+      "phase": "won",
+      "lives": 9,
+      "clock": 47.4,
+      "rangeStopReason": null,
+      "machine": {
+        "name": "铁脊攻城塔",
+        "hp": 0,
+        "dead": true,
+        "parts": [
+          {
+            "id": "m37-hull",
+            "kind": "hull",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": null
+          },
+          {
+            "id": "m37-shield",
+            "kind": "shield",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 34.42
+          },
+          {
+            "id": "m37-pod0",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 2,
+            "spawnIn": 0.22,
+            "destroyedAt": 33.84
+          },
+          {
+            "id": "m37-pod1",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 8,
+            "spawnIn": 1.36,
+            "destroyedAt": 43.1
+          },
+          {
+            "id": "m37-pod2",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 4,
+            "spawnIn": 1.12,
+            "destroyedAt": 37.74
+          }
+        ]
+      },
+      "stats": {
+        "kills": 74,
+        "leaks": 0,
+        "damage": 8044,
+        "shots": 66,
+        "projectiles": 504,
+        "hits": 542,
+        "returnHits": 0,
+        "fragmentHits": 264,
+        "pierceExtraHits": 0,
+        "maxShotKills": 5,
+        "helperKills": 14,
+        "helperDamage": 1142,
+        "castleHits": 5,
+        "partsBroken": 11,
+        "podsBroken": 9,
+        "machinesKilled": 4,
+        "summoned": 18,
+        "shieldDamage": 710,
+        "hullDamage": 2410,
+        "podDamage": 1144,
+        "multiPartShots": 22,
+        "backHullHits": 25,
+        "fragmentPartHits": 119
+      },
+      "results": [
+        {
+          "wave": 1,
+          "name": "守城弩炮",
+          "barrel": null,
+          "core": null,
+          "evolved": false,
+          "investment": null,
+          "priority": "pods",
+          "lives": 14,
+          "seconds": 5.92,
+          "stats": {
+            "kills": 1,
+            "leaks": 0,
+            "damage": 190,
+            "shots": 10,
+            "projectiles": 10,
+            "hits": 10,
+            "returnHits": 0,
+            "fragmentHits": 0,
+            "pierceExtraHits": 0,
+            "maxShotKills": 1,
+            "helperKills": 0,
+            "helperDamage": 0,
+            "castleHits": 0,
+            "partsBroken": 1,
+            "podsBroken": 1,
+            "machinesKilled": 1,
+            "summoned": 1,
+            "shieldDamage": 0,
+            "hullDamage": 120,
+            "podDamage": 40,
+            "multiPartShots": 0,
+            "backHullHits": 0,
+            "fragmentPartHits": 0
+          },
+          "machine": {
+            "name": "号角辎重车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m1-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m1-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 1,
+                "spawnIn": 1.66,
+                "destroyedAt": 2.94
+              }
+            ]
+          }
+        },
+        {
+          "wave": 2,
+          "name": "三联守城弩",
+          "barrel": "fan",
+          "core": null,
+          "evolved": false,
+          "investment": null,
+          "priority": "pods",
+          "lives": 13,
+          "seconds": 15.26,
+          "stats": {
+            "kills": 10,
+            "leaks": 0,
+            "damage": 994,
+            "shots": 21,
+            "projectiles": 63,
+            "hits": 59,
+            "returnHits": 0,
+            "fragmentHits": 0,
+            "pierceExtraHits": 0,
+            "maxShotKills": 2,
+            "helperKills": 0,
+            "helperDamage": 0,
+            "castleHits": 1,
+            "partsBroken": 3,
+            "podsBroken": 2,
+            "machinesKilled": 1,
+            "summoned": 0,
+            "shieldDamage": 210,
+            "hullDamage": 340,
+            "podDamage": 144,
+            "multiPartShots": 2,
+            "backHullHits": 0,
+            "fragmentPartHits": 0
+          },
+          "machine": {
+            "name": "木盾攻城车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m3-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m3-shield",
+                "kind": "shield",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 10.84
+              },
+              {
+                "id": "m3-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 0.1,
+                "destroyedAt": 7.22
+              },
+              {
+                "id": "m3-pod1",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 0.14,
+                "destroyedAt": 7.98
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "name": "三联裂箭弩",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": false,
+          "investment": "helper",
+          "priority": "pods",
+          "lives": 12,
+          "seconds": 8.28,
+          "stats": {
+            "kills": 22,
+            "leaks": 0,
+            "damage": 1650,
+            "shots": 11,
+            "projectiles": 93,
+            "hits": 115,
+            "returnHits": 0,
+            "fragmentHits": 57,
+            "pierceExtraHits": 0,
+            "maxShotKills": 4,
+            "helperKills": 10,
+            "helperDamage": 423,
+            "castleHits": 1,
+            "partsBroken": 3,
+            "podsBroken": 3,
+            "machinesKilled": 1,
+            "summoned": 3,
+            "shieldDamage": 0,
+            "hullDamage": 550,
+            "podDamage": 330,
+            "multiPartShots": 7,
+            "backHullHits": 7,
+            "fragmentPartHits": 26
+          },
+          "machine": {
+            "name": "三号角军车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m14-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m14-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 1,
+                "spawnIn": 1.54,
+                "destroyedAt": 24.04
+              },
+              {
+                "id": "m14-pod1",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 2,
+                "spawnIn": 0.64,
+                "destroyedAt": 28.74
+              },
+              {
+                "id": "m14-pod2",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 0.14,
+                "destroyedAt": 24.04
+              }
+            ]
+          }
+        },
+        {
+          "wave": 4,
+          "name": "五联裂箭弩阵",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "pods",
+          "lives": 9,
+          "seconds": 17.94,
+          "stats": {
+            "kills": 41,
+            "leaks": 0,
+            "damage": 5210,
+            "shots": 24,
+            "projectiles": 338,
+            "hits": 358,
+            "returnHits": 0,
+            "fragmentHits": 207,
+            "pierceExtraHits": 0,
+            "maxShotKills": 5,
+            "helperKills": 4,
+            "helperDamage": 719,
+            "castleHits": 3,
+            "partsBroken": 4,
+            "podsBroken": 3,
+            "machinesKilled": 1,
+            "summoned": 14,
+            "shieldDamage": 500,
+            "hullDamage": 1400,
+            "podDamage": 630,
+            "multiPartShots": 13,
+            "backHullHits": 18,
+            "fragmentPartHits": 93
+          },
+          "machine": {
+            "name": "铁脊攻城塔",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m37-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m37-shield",
+                "kind": "shield",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 34.42
+              },
+              {
+                "id": "m37-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 2,
+                "spawnIn": 0.22,
+                "destroyedAt": 33.84
+              },
+              {
+                "id": "m37-pod1",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 8,
+                "spawnIn": 1.36,
+                "destroyedAt": 43.1
+              },
+              {
+                "id": "m37-pod2",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 4,
+                "spawnIn": 1.12,
+                "destroyedAt": 37.74
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "begin",
+          "text": "从一座弩炮开始，四波都有可拆攻城车"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "wave-start",
+          "text": "号角台正在运转：1座号角台独立呼援",
+          "barrel": null,
+          "core": null,
+          "evolved": false,
+          "investment": null,
+          "priority": "hull"
+        },
+        {
+          "at": 0.28,
+          "wave": 1,
+          "kind": "priority",
+          "text": "优先瞄准：号角台",
+          "id": "pods"
+        },
+        {
+          "at": 0.6,
+          "wave": 1,
+          "kind": "summon",
+          "text": "号角台1投送增援",
+          "id": "m1-pod0",
+          "spawned": 1
+        },
+        {
+          "at": 2.94,
+          "wave": 1,
+          "kind": "first-pod-stopped",
+          "text": "首次号角台停工，后续呼援停止",
+          "spawned": 1
+        },
+        {
+          "at": 2.94,
+          "wave": 1,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod0",
+          "position": {
+            "x": 555,
+            "y": 154
+          },
+          "summoned": 1
+        },
+        {
+          "at": 5.92,
+          "wave": 1,
+          "kind": "machine-defeated",
+          "text": "号角辎重车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 5.92,
+          "wave": 1,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石0"
+        },
+        {
+          "at": 5.92,
+          "wave": 1,
+          "kind": "equip",
+          "text": "装上三联弩架",
+          "id": "fan"
+        },
+        {
+          "at": 5.92,
+          "wave": 2,
+          "kind": "wave-start",
+          "text": "木盾挡在车架前：2座号角台独立呼援",
+          "barrel": "fan",
+          "core": null,
+          "evolved": false,
+          "investment": null,
+          "priority": "pods"
+        },
+        {
+          "at": 7.22,
+          "wave": 2,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m3-pod0",
+          "position": {
+            "x": 505,
+            "y": 154
+          },
+          "summoned": 1
+        },
+        {
+          "at": 7.98,
+          "wave": 2,
+          "kind": "part-destroyed",
+          "text": "号角台2击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m3-pod1",
+          "position": {
+            "x": 505,
+            "y": 346
+          },
+          "summoned": 1
+        },
+        {
+          "at": 10.84,
+          "wave": 2,
+          "kind": "part-destroyed",
+          "text": "木盾击碎：正面箭路已打开",
+          "part": "shield",
+          "id": "m3-shield",
+          "position": {
+            "x": 622,
+            "y": 250
+          },
+          "summoned": 1
+        },
+        {
+          "at": 13.94,
+          "wave": 2,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 20.78,
+          "wave": 2,
+          "kind": "machine-defeated",
+          "text": "木盾攻城车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 21.18,
+          "wave": 2,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石1"
+        },
+        {
+          "at": 21.18,
+          "wave": 2,
+          "kind": "equip",
+          "text": "装上裂箭符文",
+          "id": "split"
+        },
+        {
+          "at": 21.18,
+          "wave": 2,
+          "kind": "investment",
+          "text": "花100工料：部署支援连弩",
+          "id": "helper"
+        },
+        {
+          "at": 21.18,
+          "wave": 2,
+          "kind": "auto-helper",
+          "text": "连弩随符文自动部署，负责清理步兵"
+        },
+        {
+          "at": 21.18,
+          "wave": 3,
+          "kind": "wave-start",
+          "text": "三座号角台，各自呼援：3座号角台独立呼援",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": false,
+          "investment": "helper",
+          "priority": "pods"
+        },
+        {
+          "at": 22.58,
+          "wave": 3,
+          "kind": "summon",
+          "text": "号角台1投送增援",
+          "id": "m14-pod0",
+          "spawned": 1
+        },
+        {
+          "at": 23.38,
+          "wave": 3,
+          "kind": "summon",
+          "text": "号角台2投送增援",
+          "id": "m14-pod1",
+          "spawned": 1
+        },
+        {
+          "at": 24.04,
+          "wave": 3,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m14-pod0",
+          "position": {
+            "x": 485,
+            "y": 154
+          },
+          "summoned": 3
+        },
+        {
+          "at": 24.04,
+          "wave": 3,
+          "kind": "part-destroyed",
+          "text": "号角台3击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m14-pod2",
+          "position": {
+            "x": 485,
+            "y": 346
+          },
+          "summoned": 3
+        },
+        {
+          "at": 26.38,
+          "wave": 3,
+          "kind": "summon",
+          "text": "号角台2投送增援",
+          "id": "m14-pod1",
+          "spawned": 2
+        },
+        {
+          "at": 27.7,
+          "wave": 3,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 28.74,
+          "wave": 3,
+          "kind": "part-destroyed",
+          "text": "号角台2击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m14-pod1",
+          "position": {
+            "x": 440,
+            "y": 250
+          },
+          "summoned": 4
+        },
+        {
+          "at": 29.24,
+          "wave": 3,
+          "kind": "machine-defeated",
+          "text": "三号角军车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 29.46,
+          "wave": 3,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石1"
+        },
+        {
+          "at": 29.46,
+          "wave": 3,
+          "kind": "evolve",
+          "text": "组合进化：五联裂箭弩阵"
+        },
+        {
+          "at": 29.46,
+          "wave": 4,
+          "kind": "wave-start",
+          "text": "终局 · 铁脊攻城塔：3座号角台独立呼援",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "pods"
+        },
+        {
+          "at": 30.86,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台1投送增援",
+          "id": "m37-pod0",
+          "spawned": 2
+        },
+        {
+          "at": 31.66,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台2投送增援",
+          "id": "m37-pod1",
+          "spawned": 2
+        },
+        {
+          "at": 32.46,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台3投送增援",
+          "id": "m37-pod2",
+          "spawned": 2
+        },
+        {
+          "at": 33.84,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m37-pod0",
+          "position": {
+            "x": 485,
+            "y": 154
+          },
+          "summoned": 10
+        },
+        {
+          "at": 33.98,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 34.42,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "木盾击碎：正面箭路已打开",
+          "part": "shield",
+          "id": "m37-shield",
+          "position": {
+            "x": 602,
+            "y": 250
+          },
+          "summoned": 10
+        },
+        {
+          "at": 34.86,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台2投送增援",
+          "id": "m37-pod1",
+          "spawned": 4
+        },
+        {
+          "at": 35.66,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台3投送增援",
+          "id": "m37-pod2",
+          "spawned": 4
+        },
+        {
+          "at": 37.74,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台3击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m37-pod2",
+          "position": {
+            "x": 485,
+            "y": 346
+          },
+          "summoned": 14
+        },
+        {
+          "at": 38.06,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台2投送增援",
+          "id": "m37-pod1",
+          "spawned": 6
+        },
+        {
+          "at": 38.5,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 41.26,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台2投送增援",
+          "id": "m37-pod1",
+          "spawned": 8
+        },
+        {
+          "at": 43.02,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 43.1,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台2击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m37-pod1",
+          "position": {
+            "x": 440,
+            "y": 250
+          },
+          "summoned": 18
+        },
+        {
+          "at": 47.4,
+          "wave": 4,
+          "kind": "machine-defeated",
+          "text": "铁脊攻城塔解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 47.4,
+          "wave": 4,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石3"
+        }
+      ],
+      "actions": [
+        {
+          "id": "begin",
+          "at": "2026-12-09T04:55:25.258Z",
+          "clock": 0,
+          "phase": "intro",
+          "wave": 0
+        },
+        {
+          "id": "target:pods",
+          "at": "2026-12-09T04:55:25.542Z",
+          "clock": 0.28,
+          "phase": "wave",
+          "wave": 1
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T04:55:25.827Z",
+          "clock": 0.56,
+          "phase": "wave",
+          "wave": 1
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T04:55:50.080Z",
+          "clock": 0.56,
+          "phase": "wave",
+          "wave": 1
+        },
+        {
+          "id": "show-preview:pierce,fan",
+          "at": "2026-12-09T04:55:55.436Z",
+          "clock": 5.92,
+          "phase": "choose-barrel",
+          "wave": 1
+        },
+        {
+          "id": "equip:fan",
+          "at": "2026-12-09T04:56:07.241Z",
+          "clock": 5.92,
+          "phase": "choose-barrel",
+          "wave": 1
+        },
+        {
+          "id": "show-preview:return,split",
+          "at": "2026-12-09T04:56:22.503Z",
+          "clock": 21.18,
+          "phase": "choose-core",
+          "wave": 2
+        },
+        {
+          "id": "equip:split",
+          "at": "2026-12-09T04:57:12.311Z",
+          "clock": 21.18,
+          "phase": "choose-core",
+          "wave": 2
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T04:57:12.594Z",
+          "clock": 21.46,
+          "phase": "wave",
+          "wave": 3
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T04:57:13.161Z",
+          "clock": 21.46,
+          "phase": "wave",
+          "wave": 3
+        },
+        {
+          "id": "evolve",
+          "at": "2026-12-09T04:57:53.826Z",
+          "clock": 29.46,
+          "phase": "choose-evolution",
+          "wave": 3
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T04:57:54.111Z",
+          "clock": 29.74,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T04:57:54.695Z",
+          "clock": 29.74,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "export",
+          "at": "2026-12-09T04:58:37.029Z",
+          "clock": 47.4,
+          "phase": "won",
+          "wave": 4
+        }
+      ],
+      "answers": {
+        "choice": "",
+        "next": ""
+      }
+    }
+  ],
+  "comparisons": []
+}

@@ -23,6 +23,25 @@ const ONE_TIER = [
 ];
 
 describe("提示词骨架", () => {
+  it("把动态元素的必要动作传给资源规划，同时保持现有设计契约", () => {
+    const p = prompt();
+    expect(p).toContain("玩家、敌人、NPC 与交互物");
+    expect(p).toContain("移动、攻击、受击、交互");
+    expect(p).toContain("写入上述已有的能力、行为或交互描述");
+    expect(p).toContain("整张静态图平移不能代替行走帧");
+    expect(p).toContain("不要新增契约之外的字段");
+  });
+
+  it("仅按用户意图从已有画面线索推导玩法，区分观察与推测", () => {
+    const p = prompt();
+    expect(p).toContain("当用户要求借鉴参考图的玩法");
+    expect(p).toContain("区分观察与推测");
+    expect(p).toContain("不能说成原游戏事实");
+    expect(p).toContain("素材目录或只作画风参考的图片不得被当成玩法截图");
+    expect(p).toContain("本步骤收到的是上面的视觉描述，不是图片本身");
+    expect(p).toContain("用户明确要求优先");
+  });
+
   it("⚠️ **契约的每一个键都在骨架里被点名**（① 档欠条要的「逐个点名」）", () => {
     const p = prompt();
     expect(KEYS.filter((k) => !p.includes(`\`${k}\``))).toEqual([]);

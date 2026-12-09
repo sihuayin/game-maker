@@ -17,7 +17,7 @@ if destination.exists():
 destination.mkdir()
 for name in ('assets', 'config', 'maps', 'core'):
     shutil.copytree(source / name, destination / name)
-for name in ('playable-slice-prototype.html', 'tiled-slice.js', 'config-validator.js',
+for name in ('playable-slice-prototype.html', 'canvas-hud.js', 'tiled-slice.js', 'config-validator.js',
              'wave-schedule.js', 'map-scale.js', 'home-damage.js', 'collision-geometry.js', 'enemy-animation.js', 'tower-info.js'):
     shutil.copy2(source / name, destination / name)
 

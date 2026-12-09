@@ -19,3 +19,4 @@ export * from "./playtest-baseline.js";
 export * from "./evidence-integrity.js";
 export * from "./evidence-manifest.js";
 export * from "./mechanic-coverage.js";
+export { analyzeGameplay, AnalyzeGameplayError, gameplayBasisHashes } from "@game-maker/vision";

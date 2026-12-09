@@ -612,34 +612,33 @@ export function createOpenAIGenerator(opts: OpenAIOptions): ImageGenerator {
       try {
         const ac = new AbortController();
         const timer = setTimeout(() => ac.abort(), opts.timeoutMs ?? 300_000);
-        let res: Response;
         try {
-          res = await doFetch(endpoint, {
+          const res = await doFetch(endpoint, {
             method: "POST",
             headers: { ...payload.headers, authorization: `Bearer ${opts.apiKey}` },
             body: payload.body,
             signal: ac.signal,
           });
+          if (!res.ok) throw new Error(`上游返回 HTTP ${res.status}：${(await res.text()).slice(0, 200)}`);
+          const body = (await res.json()) as { usage?: { input_tokens?: number; output_tokens?: number; total_tokens?: number } };
+          const image = imageFromOpenAI(body);
+          return {
+            image,
+            call: {
+              protocol: "openai", ms: Date.now() - t0, attempts: i,
+              requestedSize: inputs.length > 0 ? `${requestedSize} · edits ${inputs.length} 图` : requestedSize,
+              // `gpt-image` 系会把用量带回来 —— 那是**上游给的事实**，不是我们的折算，该记（票 19 Q7 的例外）
+              ...(opts.model ? { requestedModel: opts.model } : {}),
+              ...(body.usage
+                ? { usage: {
+                    ...(body.usage.input_tokens !== undefined ? { inputTokens: body.usage.input_tokens } : {}),
+                    ...(body.usage.output_tokens !== undefined ? { outputTokens: body.usage.output_tokens } : {}),
+                    ...(body.usage.total_tokens !== undefined ? { totalTokens: body.usage.total_tokens } : {}),
+                  } }
+                : {}),
+            },
+          };
         } finally { clearTimeout(timer); }
-        if (!res.ok) throw new Error(`上游返回 HTTP ${res.status}：${(await res.text()).slice(0, 200)}`);
-        const body = (await res.json()) as { usage?: { input_tokens?: number; output_tokens?: number; total_tokens?: number } };
-        const image = imageFromOpenAI(body);
-        return {
-          image,
-          call: {
-            protocol: "openai", ms: Date.now() - t0, attempts: i,
-            requestedSize: inputs.length > 0 ? `${requestedSize} · edits ${inputs.length} 图` : requestedSize,
-            // `gpt-image` 系会把用量带回来 —— 那是**上游给的事实**，不是我们的折算，该记（票 19 Q7 的例外）
-            ...(opts.model ? { requestedModel: opts.model } : {}),
-            ...(body.usage
-              ? { usage: {
-                  ...(body.usage.input_tokens !== undefined ? { inputTokens: body.usage.input_tokens } : {}),
-                  ...(body.usage.output_tokens !== undefined ? { outputTokens: body.usage.output_tokens } : {}),
-                  ...(body.usage.total_tokens !== undefined ? { totalTokens: body.usage.total_tokens } : {}),
-                } }
-              : {}),
-          },
-        };
       } catch (e) {
         lastErr = e;
         const msg = (e as Error).message ?? "";

@@ -1,0 +1,721 @@
+{
+  "status": "只核对本地账本、配方和目标，不证明运营商身份、实际输入或授权",
+  "groups": [
+    {
+      "ledger": "art/generated/kingdom-bridge-v2/pack/v1/ledger.json",
+      "sha256": "d909b8289717e7df19f96e26c33b05e057e34c76e785524eb58a4933f6153709",
+      "pack_id": "kingdom-bridge-v2",
+      "created_at": "2026-11-23T08:08:32.000Z",
+      "asset_count": 1,
+      "targets": [
+        "bridge-crossing"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/bridge-crossing-v2-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "bridge-crossing",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-castle-damage-v2/pack/v1/ledger.json",
+      "sha256": "0bd24326aa5f44f35aaa8b961772698707888d03dff0e8d333c261014dc12bed",
+      "pack_id": "kingdom-castle-damage-v2",
+      "created_at": "2026-11-23T08:41:42.000Z",
+      "asset_count": 7,
+      "targets": [
+        "castle-damage"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/castle-damage-v2-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "castle-damage",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-combat-motion-remaining/pack/v1/ledger.json",
+      "sha256": "f73f93fe16764efabf2b277d0e34bd1227cc51e19b96fb9ccecfb53e68f84d89",
+      "pack_id": "kingdom-combat-motion-remaining",
+      "created_at": "2026-11-23T07:01:25.000Z",
+      "asset_count": 20,
+      "targets": [
+        "brute-attack",
+        "brute-death",
+        "brute-hit",
+        "raider-attack",
+        "raider-death"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/kingdom-combat-motion-remaining-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "raider-attack",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "raider-death",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "brute-attack",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "brute-hit",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "brute-death",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/ledger.json",
+      "sha256": "b145bf826fba0a555172bd9ba02c5afefe763fe3af9824ed6b01e497e83853ef",
+      "pack_id": "kingdom-combat-motion",
+      "created_at": "2026-11-23T06:55:01.000Z",
+      "asset_count": 32,
+      "targets": [
+        "goblin-attack",
+        "goblin-death",
+        "goblin-hit",
+        "raider-hit",
+        "soldier-attack",
+        "soldier-death",
+        "soldier-hit",
+        "soldier-walk"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/kingdom-combat-motion-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "soldier-walk",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "soldier-attack",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "soldier-hit",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "soldier-death",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "goblin-attack",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "goblin-hit",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "goblin-death",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "raider-hit",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-fortress-ruin-candidate-v1/pack/v1/ledger.json",
+      "sha256": "047b10cfc6f6994f3a2ac58eddb0be2c8f56d6361ea471d597c384ac9f43b4d5",
+      "pack_id": "kingdom-fortress-ruin-candidate-v1",
+      "created_at": "2026-12-02T11:45:03.000Z",
+      "asset_count": 1,
+      "targets": [
+        "fortress-ruin"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/fortress-ruin-candidate-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "fortress-ruin",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/ledger.json",
+      "sha256": "9a7dc7c70ec9d05f57b8197c45e439585d7b0f52e5f7aa5cad18e1805c300313",
+      "pack_id": "kingdom-main",
+      "created_at": "2026-11-22T15:11:45.000Z",
+      "asset_count": 4,
+      "targets": [
+        "cannon-tower",
+        "ground-highlands",
+        "ground-valley",
+        "mage-tower"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/main-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "cannon-tower",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "mage-tower",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "ground-valley",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "ground-highlands",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-motion/pack/v1/ledger.json",
+      "sha256": "5e35be3940f68f27f802cb952dad0b0c04d1d6672cef54e040516d75cc0c9f20",
+      "pack_id": "kingdom-motion",
+      "created_at": "2026-11-22T15:38:46.000Z",
+      "asset_count": 12,
+      "targets": [
+        "brute-walk",
+        "goblin-walk",
+        "raider-walk"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/motion-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "goblin-walk",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "raider-walk",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "brute-walk",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-new-units/pack/v1/ledger.json",
+      "sha256": "9537e1cb6718c7400397aa3a217aa49981d78068854c418fc6bbc7e6c118c613",
+      "pack_id": "kingdom-new-units",
+      "created_at": "2026-11-23T06:48:09.000Z",
+      "asset_count": 1,
+      "targets": [
+        "barracks"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/kingdom-new-units-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "barracks",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-release-scene-props-v1/pack/v1/ledger.json",
+      "sha256": "51a1b474b9d12fd4abd45cab2fb4ff9ddbfadb449a8b1b58892446add9131e93",
+      "pack_id": "kingdom-release-scene-props-v1",
+      "created_at": "2026-12-02T13:42:06.000Z",
+      "asset_count": 2,
+      "targets": [
+        "canyon-rock-v1",
+        "royal-wall-v1"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/release-scene-props-v1-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "canyon-rock-v1",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "royal-wall-v1",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-road/failed-2026-11-22T15-07-32-667Z/ledger.json",
+      "sha256": "cc388ff20f16faa8fae9acb95be69f81111f8430fcf674d6373b75c19d69a63d",
+      "pack_id": "kingdom-road",
+      "created_at": "2026-11-22T15:07:32.000Z",
+      "asset_count": 1,
+      "targets": [
+        "road-texture"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/road-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "road-texture",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/ledger.json",
+      "sha256": "1cb97e5727538326e41a940cde2c4921dc6ca7587d08c0daa7b638b210b152e6",
+      "pack_id": "kingdom-royal-actions-candidate-v1",
+      "created_at": "2026-12-02T13:35:53.000Z",
+      "asset_count": 14,
+      "targets": [
+        "royal-commander-death",
+        "royal-commander-hit",
+        "royal-commander-walk"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/royal-actions-candidate-v1-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "royal-commander-walk",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "royal-commander-hit",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "royal-commander-death",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-royal-attack-v3/pack/v1/ledger.json",
+      "sha256": "04538579c0ad5da004d1cdfd735c31405e50810c40c8cde8aa6b47bd26e58f5a",
+      "pack_id": "kingdom-royal-attack-v3",
+      "created_at": "2026-12-02T14:24:33.000Z",
+      "asset_count": 4,
+      "targets": [
+        "royal-commander-attack"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/royal-attack-v3-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "royal-commander-attack",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-scene-details-v2/pack/v1/ledger.json",
+      "sha256": "d9e42b396c2d16398024de472aafc6eb5c30d21b562089f8a5aa7da19ebaa1a5",
+      "pack_id": "kingdom-scene-details-v2",
+      "created_at": "2026-11-23T08:07:59.000Z",
+      "asset_count": 5,
+      "targets": [
+        "bush-cluster",
+        "cottage",
+        "haystacks",
+        "rock-cluster",
+        "water-pond"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/scene-details-v2-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "cottage",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "bush-cluster",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "rock-cluster",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "water-pond",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "haystacks",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/ledger.json",
+      "sha256": "4525aadf4ee4b6dd905ca2f288b9407b1f521268ace6acfc84e427f34cc0ea66",
+      "pack_id": "kingdom-siege-actions-candidate-v1",
+      "created_at": "2026-12-02T12:32:01.000Z",
+      "asset_count": 8,
+      "targets": [
+        "siege-warlord-attack",
+        "siege-warlord-hit"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/siege-actions-candidate-v1-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "siege-warlord-attack",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "siege-warlord-hit",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-siege-death-ground-v1/pack/v1/ledger.json",
+      "sha256": "eb2137a32fc32cad21b16ae632ab3487a0e836e49c4ed67dc109401170760de5",
+      "pack_id": "kingdom-siege-death-ground-v1",
+      "created_at": "2026-12-03T04:37:21.000Z",
+      "asset_count": 4,
+      "targets": [
+        "siege-warlord-death"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/siege-death-ground-v1-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "siege-warlord-death",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/ledger.json",
+      "sha256": "c9f7f635a5db62d65fc2586c25683fced94b2773ea2c9bfb2ef6c5df39db2551",
+      "pack_id": "kingdom-siege-walk-candidate-v1",
+      "created_at": "2026-12-02T12:27:25.000Z",
+      "asset_count": 6,
+      "targets": [
+        "siege-warlord-walk"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/siege-walk-candidate-v1-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "siege-warlord-walk",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-style-test/pack/v1/ledger.json",
+      "sha256": "4d87b293c5e705533bccecb8f849d108658a1cd07c2268eac5c5da14495278e6",
+      "pack_id": "kingdom-style-test",
+      "created_at": "2026-11-22T15:05:04.000Z",
+      "asset_count": 2,
+      "targets": [
+        "archer-tower",
+        "tree"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/style-test-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "archer-tower",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "tree",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-tower-directions/pack/v1/ledger.json",
+      "sha256": "0dd897d485d2efdec6d17217c7a480cd0ddebfca60945b843b21d9759bc3100f",
+      "pack_id": "kingdom-tower-directions",
+      "created_at": "2026-11-23T07:05:03.000Z",
+      "asset_count": 48,
+      "targets": [
+        "archer-tower-aim",
+        "cannon-tower-aim",
+        "mage-tower-aim"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/kingdom-tower-directions-recipe.json"
+      ],
+      "declared_references": [
+        "style-reference.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "archer-tower-aim",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "cannon-tower-aim",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "mage-tower-aim",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    },
+    {
+      "ledger": "art/generated/kingdom-ui-kit-v2/pack/v1/ledger.json",
+      "sha256": "a679a80079de8dbf33729e2fc36affb4ebdaeea89a1241dd6b143a4e4944dd23",
+      "pack_id": "kingdom-ui-kit-v2",
+      "created_at": "2026-11-23T08:14:13.000Z",
+      "asset_count": 3,
+      "targets": [
+        "ui-frame",
+        "ui-parchment",
+        "ui-plaque"
+      ],
+      "missing_targets": [],
+      "recipe_files": [
+        "art/ui-kit-v2-recipe.json"
+      ],
+      "declared_references": [
+        "battle-reference-v2.png"
+      ],
+      "call_metadata": [
+        {
+          "target": "ui-frame",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "ui-plaque",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        },
+        {
+          "target": "ui-parchment",
+          "step": "image",
+          "upstream_label": "openai",
+          "requested_model": "gpt-image-2.5"
+        }
+      ],
+      "status": "目标记录匹配",
+      "license": "未核实"
+    }
+  ]
+}

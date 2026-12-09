@@ -1,0 +1,293 @@
+{
+  "appid": "wxb1a75a571407fa42",
+  "projectname": "kingdom-defense",
+  "description": "面向兴趣的游戏微信小游戏体验工程",
+  "compileType": "game",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "postcss": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-0-hit-1.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-0-hit-2.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-0-hit-3.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-1-hit-1.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-1-hit-2.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-1-hit-3.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-2-hit-1.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-2-hit-2.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-2-hit-3.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-3-hit-1.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-3-hit-2.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/animation/castle-damage-3-hit-3.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/brute.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/castle.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/goblin.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/raider.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/soldier.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/bridge-crossing.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/ford-bridge.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/ford-signal.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/ground-highlands.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/highland-hit-poses.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/highland-pass.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/highland-unit-poses.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/highland-upgrade-parts.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/royal-keep.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/stone-gate.png"
+      },
+      {
+        "type": "file",
+        "value": "resources/assets/twin-fords.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-attack-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-attack-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-attack-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-attack-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-death-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-death-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-death-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-death-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-hit-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-hit-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-hit-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-hit-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-idle.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-walk-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-walk-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-walk-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/animation/siegevisual-walk-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-2/assets/portrait-siegevisual.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-attack-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-attack-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-attack-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-attack-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-death-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-death-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-death-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-death-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-hit-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-hit-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-hit-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-hit-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-idle.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-walk-1.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-walk-2.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-walk-3.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/animation/royalvisual-walk-4.png"
+      },
+      {
+        "type": "file",
+        "value": "chapter-3/assets/portrait-royalvisual.png"
+      }
+    ],
+    "include": []
+  },
+  "isGameTourist": false,
+  "editorSetting": {},
+  "kingdomProtectedIgnoreFolders": []
+}
