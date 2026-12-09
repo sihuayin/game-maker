@@ -14,7 +14,14 @@ function syncCitadelControls(controls, summary) {
     if (control.detail) button.setAttribute('aria-description', control.detail);
     if (control.id.startsWith('lane:') || control.id.startsWith('weapon:')) button.setAttribute('aria-pressed', String(control.selected));
     button.style.cssText = `left:${control.x}px;top:${control.y}px;width:${control.w}px;height:${control.h}px`;
-    button.addEventListener('click', () => citadelApplication.dispatch(control.id));
+    // The canvas needs the exact point for minimap taps and drags. Keep the
+    // semantic button focusable so keyboard activation still returns home.
+    if(control.id==='minimap')button.style.pointerEvents='none';
+    let press,moved=false;
+    button.addEventListener('pointerdown',event=>{press={x:event.clientX,y:event.clientY};moved=false;});
+    button.addEventListener('pointermove',event=>{if(press&&Math.hypot(event.clientX-press.x,event.clientY-press.y)>8)moved=true;});
+    button.addEventListener('pointercancel',()=>{press=null;moved=true;});
+    button.addEventListener('click',event=>{if(event.detail===0||!moved)citadelApplication.dispatch(control.id);press=null;});
     if (focusedId === control.id) queueMicrotask(() => button.focus({preventScroll: true}));
     return button;
   }));

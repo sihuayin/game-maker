@@ -16,11 +16,17 @@
 
 验证：`citadel-growth.test.mjs`、`citadel-vehicles.test.mjs`、`citadel-battery.test.mjs`、`citadel-campaign-loop.test.mjs`、`citadel-rewarded.test.mjs` 、`citadel-fifteen-levels.test.mjs`、`citadel-shared-assets.test.mjs` 与 `citadel-wechat.test.mjs`，位于 `prototypes/kingdom-defense/tests/`。详情见[永久城防改造说明](../永久城防改造说明.md)。
 
+### 与第一模式一致的操作布局
+
+当前界面共用 `kingdomHudLayout`：左上状态与关卡，右上全图／音效／倍速／暂停，左下小地图，右下工坊／道路与主要操作。默认放大并可拖动，取消纵向压缩；点小地图定位，点全图观察所有路线，再点放大回到原视野。
+
+战前点城堡或工坊打开小型强化卡片，军械配装再进入详细管理；战斗点道路打开调度面板。拖动不误选道路，也不执行起手按钮。生成包触摸测试覆盖镜头、点城堡、全图、小地图、手势取消和实际2倍速。详见[布局与镜头验证](../evidence/citadel-camera-layout-2026-12-09.md)。
+
 ### 资源共用与体积
 
 第二模式只引用第一模式已有11张图片和9段音频，两个构建使用同一套 `resources/assets/` 和 `resources/audio/` 路径且内容哈希一致。载具、部件和弩头由现有画布绘制。扩展第6—15关没有新增图片或声音；城堡替换为第一模式已有素材，节省82,336字节。
 
-第二模式独立干净构建为1,362,694原始字节（约1.30 MiB），排除工程配置。当前分别生成体验包，未来合并入口复用同一资源包。完整关卡、成长和测量见[15关与资源共用说明](../第二模式15关与资源共用说明.md)。
+第二模式独立干净构建为1,461,739原始字节（约1.39 MiB），排除工程配置。当前分别生成体验包，未来合并入口复用同一资源包。完整关卡、成长和测量见[15关与资源共用说明](../第二模式15关与资源共用说明.md)。
 
 ### 独立试玩与本机记录
 

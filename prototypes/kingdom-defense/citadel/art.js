@@ -30,14 +30,14 @@ const CitadelArt = (() => {
       if(flash>0){c.fillStyle=`rgba(255,224,142,${flash})`;c.beginPath();c.arc(x+m.x*scale/.68+Math.cos(a)*35,y+m.y*scale/.68+Math.sin(a)*35,6*flash,0,Math.PI*2);c.fill();}
     });
   }
-  function home(c,s,scale=1) {
+  function home(c,s,scale=1,planning=false) {
     c.save();c.translate(s.home.x,s.home.y);
     c.fillStyle='#38503c44';c.beginPath();c.ellipse(0,31,65,25,0,0,Math.PI*2);c.fill();
     sprite(c,'castle',0,20,108,122);
     // The rotating weapon sits on the home keep's upper stone platform.
     c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,s.heads.length>1?59:40,s.heads.length>1?40:22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
     if(s.phase==='wave'&&s.cooldown>0){const reload=CitadelConfig.interval(s.loadout.speed,s.heads.length);c.strokeStyle='#ecd8a4';c.lineWidth=4;c.beginPath();c.ellipse(0,-6,62,43,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-s.cooldown/reload));c.stroke();}
-    weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock);
+    weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock+(planning?1:0));
     if(s.loadout.item!=='none') {
       const color=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':KINGDOM_UI.gold;
       drawKingdomGlyph(c,{frost:'frost',breaker:'pierce',bomb:'blast'}[s.loadout.item],-43,59,19,color);
@@ -81,15 +81,15 @@ const CitadelArt = (() => {
     if(m.fire&&m.length-m.d<=m.stop+1e-7){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
   }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
-  function battle(c,s,rect,{reduced=false}={}) {
-    const v=viewport(rect),level=CitadelConfig.levels[s.level];
-    projection=v.squash;c.save();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
-    c.beginPath();c.rect(0,0,1040,600);c.clip();
-    c.fillStyle=level.color;c.fillRect(0,0,1040,600);
-    if(assets.ground?.width){if(!groundPatterns.has(c))groundPatterns.set(c,c.createPattern(assets.ground,'repeat'));c.fillStyle=groundPatterns.get(c)??'#3b5934';c.fillRect(0,0,1040,600);}
-    c.globalAlpha=.06;c.fillStyle=level.color;c.fillRect(0,0,1040,600);c.globalAlpha=1;
+  function battle(c,s,rect,{reduced=false,view,planning=false}={}) {
+    const v=view??viewport(rect),level=CitadelConfig.levels[s.level];
+    projection=v.squash;c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
+    const left=(rect.x-v.x)/v.k,top=(rect.y-v.y)/(v.k*v.squash),w=rect.w/v.k,h=rect.h/(v.k*v.squash);
+    c.fillStyle=level.color;c.fillRect(left,top,w,h);
+    if(assets.ground?.width){if(!groundPatterns.has(c))groundPatterns.set(c,c.createPattern(assets.ground,'repeat'));c.fillStyle=groundPatterns.get(c)??'#3b5934';c.fillRect(left,top,w,h);}
+    c.globalAlpha=.06;c.fillStyle=level.color;c.fillRect(left,top,w,h);c.globalAlpha=1;
     if(assets.tree?.width)for(const t of scenery(level))sprite(c,'tree',t.x,t.y-t.h/(2*projection),t.size,t.h);
-    const covering=new Set(s.heads.filter(h=>h.lane&&CitadelModel.targets(s,h.lane).length).map(h=>h.lane));
+    const covering=new Set(planning?[]:s.heads.filter(h=>h.lane&&CitadelModel.targets(s,h.lane).length).map(h=>h.lane));
     for(const lane of s.lanes) {
       const r=CitadelConfig.route(s.home,lane);
       c.lineCap='round';c.beginPath();c.moveTo(r.start.x,r.start.y);c.lineTo(r.end.x,r.end.y);
@@ -97,28 +97,29 @@ const CitadelArt = (() => {
       for(let i=1;i<15;i++){const t=i/15,px=r.start.x+(r.end.x-r.start.x)*t,py=r.start.y+(r.end.y-r.start.y)*t;c.fillStyle=i%2?'#b18c5366':'#ead19766';c.beginPath();c.ellipse(px+(i%3-1)*9,py+(i%5-2)*4,3,1.5,0,0,Math.PI*2);c.fill();}
       const t=.12,x=r.start.x+(r.end.x-r.start.x)*t,y=r.start.y+(r.end.y-r.start.y)*t;
       box(c,x,y,52,28,KINGDOM_UI.wood,KINGDOM_UI.bronze);label(c,CitadelConfig.directions[lane].name,x,y,14,covering.has(lane)?KINGDOM_UI.gold:KINGDOM_UI.cream);
-      const threat=CitadelModel.threats(s).find(t=>t.lane===lane);
+      const threat=planning?null:CitadelModel.threats(s).find(t=>t.lane===lane);
       if(threat?.distance<150){const t=.65,px=r.start.x+(r.end.x-r.start.x)*t,py=r.start.y+(r.end.y-r.start.y)*t;label(c,threat.distance<100?'城门告急':'敌军逼近',px,py-35,16,threat.distance<100?'#ffe1a3':'#f9e7b5');}
     }
     c.fillStyle='#efdba510';c.strokeStyle='#f4e2b0a6';c.lineWidth=2;c.setLineDash([8,9]);
     c.beginPath();c.arc(s.home.x,s.home.y,CitadelConfig.attackRange,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
-    label(c,'固定射程',s.home.x+CitadelConfig.attackRange*.6,s.home.y-CitadelConfig.attackRange*.65,14,'#f9edcb');
-    for(const m of s.machines)machine(c,m);
-    for(const e of s.enemies) {
+    if(!view)label(c,'固定射程',s.home.x+CitadelConfig.attackRange*.6,s.home.y-CitadelConfig.attackRange*.65,14,'#f9edcb');
+    for(const m of planning?[]:s.machines)machine(c,m);
+    for(const e of planning?[]:s.enemies) {
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
       const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;
-      sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y-12,e.heavy?43:35,e.heavy?48:40);
-      if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-20,e.y-9);c.lineTo(e.x-32,e.y-9);c.moveTo(e.x-18,e.y-3);c.lineTo(e.x-27,e.y-3);c.stroke();label(c,'快',e.x,e.y-39,12,'#ffe5ad');}
-      if(e.hp<e.maxHp||e.heavy){c.fillStyle='#2f4737';c.fillRect(e.x-15,e.y-40,30,4);c.fillStyle='#dbe1a5';c.fillRect(e.x-15,e.y-40,30*e.hp/e.maxHp,4);}
+      const ew=e.heavy?54:44,eh=e.heavy?64:52,top=e.y+8-eh/projection;
+      sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y+8-eh/(2*projection),ew,eh);
+      if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-24,e.y-16);c.lineTo(e.x-36,e.y-16);c.moveTo(e.x-22,e.y-10);c.lineTo(e.x-31,e.y-10);c.stroke();label(c,'快',e.x+ew*.65,top+10,12,'#ffe5ad');}
+      if(e.hp<e.maxHp||e.heavy){c.fillStyle='#2f4737';c.fillRect(e.x-18,top-9,36,4);c.fillStyle='#dbe1a5';c.fillRect(e.x-18,top-9,36*e.hp/e.maxHp,4);}
       if(e.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(e.x,e.y+4,18,8,0,0,Math.PI*2);c.stroke();}
       if(e.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=2;c.beginPath();c.arc(e.x+12,e.y-30,8,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(e.x+15,e.y-37);c.lineTo(e.x+19,e.y-43);c.stroke();}
     }
-    home(c,s);
-    for(const b of s.bullets) {
+    home(c,s,1,planning);
+    for(const b of planning?[]:s.bullets) {
       c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));c.strokeStyle=b.phase==='back'?'#a9e8df':b.kind==='fragment'?'#eebd76':'#ecdaa3';c.lineWidth=b.kind==='fragment'?2:3;
       c.beginPath();c.moveTo(-17,0);c.lineTo(4,0);c.moveTo(1,-4);c.lineTo(6,0);c.lineTo(1,4);c.stroke();c.restore();
     }
-    for(const f of s.effects) {
+    for(const f of planning?[]:s.effects) {
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
       const color={frost:'#9dddda',mark:'#efbf6b',explosion:'#ffd18a',break:'#edca79','machine-break':'#f9d183',leak:'#eb8a6b',bombard:'#ea9866',hit:'#f8e8b6',death:'#e1d494',guard:'#d6dfa6',summon:'#dbc894'}[f.kind];
       c.strokeStyle=color;c.fillStyle=color;c.lineWidth=3;
@@ -129,8 +130,8 @@ const CitadelArt = (() => {
       if(f.kind==='machine-break')label(c,'攻城车解体',f.x,f.y-45-t*22,22);
       c.globalAlpha=1;
     }
-    if(s.phase==='approach'){label(c,`第${s.wave}波 · ${level.waves[s.wave-1].title}`,520,540,24);label(c,level.waves[s.wave-1].brief,520,575,17);}
-    if(s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
+    if(!view&&s.phase==='approach'){label(c,`第${s.wave}波 · ${level.waves[s.wave-1].title}`,520,540,24);label(c,level.waves[s.wave-1].brief,520,575,17);}
+    if(!view&&s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
     c.restore();projection=1;return v;
   }
   return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home};
