@@ -31,7 +31,7 @@ const CitadelConfig = (() => {
   const chapters = ['边境立足','边境反攻','王城决战'];
   const maxRank = 12;
   // First five IDs and geometries stay stable for existing in-flight saves.
-  // All fifteen encounters reuse the same ten images and vector siege parts.
+  // All fifteen encounters reuse the same kingdom images and vector siege parts.
   const plans = [
     ['river-keep','河畔老家',780,330,['west','north'],'intro',10,32,130],
     ['crossroad','十字哨堡',520,310,['west','north','east'],'cross',20,46,320],
@@ -80,7 +80,7 @@ const CitadelConfig = (() => {
     return {id,name,home:{x,y},lanes:[...lanes],chapter,kind,color:theme.color,detail:theme.brief,waves};
   });
   const assets = {
-    ground:'ground-valley.png',castle:'castle-damage-0.png',
+    ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
   };
   const power = rank => 28 + Math.min(rank,6)*12 + Math.max(0,rank-6)*18;

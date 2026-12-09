@@ -4,7 +4,7 @@
   "levels": 15,
   "addedMediaForTenMoreLevels": 0,
   "castleBytesSaved": 82336,
-  "sharedMediaBytes": 1018753,
+  "sharedMediaBytes": 1214711,
   "packages": [
     {
       "mode": "classic",
@@ -39,14 +39,14 @@
     {
       "mode": "citadel",
       "name": "main",
-      "bytes": 136030,
+      "bytes": 147944,
       "files": 2
     },
     {
       "mode": "citadel",
       "name": "battle-assets",
-      "bytes": 1018792,
-      "files": 20
+      "bytes": 1214750,
+      "files": 21
     }
   ],
   "shared": [
@@ -104,6 +104,11 @@
       "file": "resources/assets/ground-valley.png",
       "bytes": 102642,
       "sha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783"
+    },
+    {
+      "file": "resources/assets/tree.png",
+      "bytes": 195958,
+      "sha256": "42f80e9411e2b03d80e21ac7e41482d4cdecab70e9b303ccf5c2bf7b57a686d5"
     },
     {
       "file": "resources/assets/animation/brute-walk-1.png",

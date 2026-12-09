@@ -7,7 +7,7 @@ import {sharedModeAssetNames} from './shared-mode-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = process.env.KINGDOM_WECHAT_OUTPUT ? path.resolve(process.env.KINGDOM_WECHAT_OUTPUT) : path.join(root, 'dist-wechat');
-const names = ['citadel/config.js', 'citadel/model.js', 'citadel/progress.js', 'citadel/playtest.js', 'siege/art.js', 'citadel/art.js', 'audio-cues.js', 'citadel/app.js'];
+const names = ['citadel/config.js', 'citadel/model.js', 'citadel/progress.js', 'citadel/playtest.js', 'kingdom-ui-skin.js', 'siege/art.js', 'citadel/art.js', 'audio-cues.js', 'citadel/app.js'];
 const sources = await Promise.all(names.map(name => readFile(path.join(root, name), 'utf8')));
 const scope = vm.createContext({});
 vm.runInContext(sources[0] + ';this.campaign=CitadelConfig;', scope);

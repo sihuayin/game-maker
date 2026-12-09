@@ -17,7 +17,7 @@ try{
     builds[mode]={output,files:await files(output)};
   }
   const scope=vm.createContext({});vm.runInContext(await readFile(new URL('citadel/config.js',root),'utf8')+';this.c=CitadelConfig;',scope);
-  const images=Object.values(scope.c.assets);assert.equal(images.length,10);
+  const images=Object.values(scope.c.assets);assert.equal(images.length,11);
   const shared=[];
   for(const file of builds.citadel.files.filter(f=>/\.(png|wav)$/.test(f))){
     const a=await readFile(path.join(builds.citadel.output,file)),b=await readFile(path.join(builds.classic.output,file));
@@ -25,7 +25,7 @@ try{
     assert.equal(builds.classic.files.filter(f=>f.endsWith(file.slice('resources/'.length))).length,1,`${file} is packaged once in classic`);
     shared.push({file,bytes:a.length,sha256:hash(a)});
   }
-  assert.equal(shared.filter(f=>f.file.endsWith('.png')).length,10);
+  assert.equal(shared.filter(f=>f.file.endsWith('.png')).length,11);
   assert.equal(shared.filter(f=>f.file.endsWith('.wav')).length,9);
   assert.ok(!builds.citadel.files.some(f=>f.endsWith('/castle.png')));
   const oldCastle=await readFile(new URL('assets/castle.png',root)),sharedCastle=await readFile(new URL('assets/castle-damage-0.png',root));
@@ -40,5 +40,5 @@ try{
     }
   }
   await writeFile(new URL('evidence/citadel-shared-assets-2026-12-09.json',root),JSON.stringify({date:'2026-12-09',method:'two separate clean local builds; uncompressed bytes excluding project config, not a combined entry or WeChat upload',levels:scope.c.levels.length,addedMediaForTenMoreLevels:0,castleBytesSaved:oldCastle.length-sharedCastle.length,sharedMediaBytes:shared.reduce((n,f)=>n+f.bytes,0),packages,shared},null,2)+'\n');
-  console.log('Both builds use identical common paths and hashes for 10 images and 9 sounds; fifteen levels add no media.');
+  console.log('Both builds use identical common paths and hashes for 11 images and 9 sounds; fifteen levels add no media.');
 }finally{await rm(dir,{recursive:true,force:true});}
