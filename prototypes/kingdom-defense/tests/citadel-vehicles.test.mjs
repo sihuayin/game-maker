@@ -13,7 +13,7 @@ function tick(s,seconds){for(let i=0;i<Math.round(seconds/.02);i++)M.advance(s,.
 const part=(m,kind)=>m.parts.find(p=>p.kind===kind);
 
 // Range is independent of map, rank, projectile pattern and device projection.
-for(let level=0;level<5;level++)for(const weapon of ['base','pierce','fan']) {
+for(let level=0;level<C.levels.length;level++)for(const weapon of ['base','pierce','fan']) {
   const s=battle('none',level);s.loadout={attack:6,speed:6,weapon,core:'return',item:'none'};
   const e=infantry(s,C.attackRange+1,s.lanes[0]);e.speed=0;s.cooldown=0;
   tick(s,1);assert.equal(s.stats.shots,0);assert.equal(M.targets(s).length,0);
@@ -46,7 +46,7 @@ const edge=battle();const entering=vehicle(edge,'ram',310);assert.equal(M.target
 assert.equal(M.withinRange(edge,entering),false);assert.equal(M.withinRange(edge,part(entering,'shield')),true);
 
 // Shared queue contains actual moving vehicles; local part offsets move with them.
-for(let level=0;level<5;level++) {
+for(let level=0;level<C.levels.length;level++) {
   const s=M.create(level,P.empty(),'queue');M.begin(s,P.empty());
   assert.equal(s.queue.filter(q=>q.kind==='vehicle').length,C.levels[level].waves[0].vehicles.length);
   s.transition=0;M.advance(s,.02);tick(s,3.1);assert.ok(s.machines.length>0);
@@ -100,5 +100,5 @@ assert.ok(migrated.active.machines.length);assert.ok(migrated.active.queue.some(
 const saved=store.save(migrated.active);assert.equal(saved.materials,legacy.materials);assert.equal(memory.get(P.key+'-backup'),raw);assert.equal(JSON.parse(memory.get(P.key)).active.version,5);
 tick(saved.active,1);assert.ok(saved.active.machines[0].d>migrated.active.machines[0].d,'old stationary vehicle joins movement');
 
-await writeFile(new URL('../evidence/citadel-vehicles-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic combat assertions; synthetic states for interaction coverage, legacy fixture from commit 3fd50f3',attackRange:C.attackRange,checks:['fixed range on five maps and three weapon forms','outgoing/return/fragments clipped to range','shield entry acquisition and physical interception','pinned out-of-range fallback','shared wave schedule','vehicle and parts move together','whole-vehicle slow ratio 0.6','moving horn reinforcement and destruction','whole-vehicle mark, component break, death blast and outside-range splash','castle impact without death blast','catapult deployment and cancelled shots','identical resumed simulation','v1 snapshot migration, profile preservation and raw backup']},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-vehicles-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic combat assertions; synthetic states for interaction coverage, legacy fixture from commit 3fd50f3',attackRange:C.attackRange,checks:['fixed range on fifteen maps and three weapon forms','outgoing/return/fragments clipped to range','shield entry acquisition and physical interception','pinned out-of-range fallback','shared wave schedule','vehicle and parts move together','whole-vehicle slow ratio 0.6','moving horn reinforcement and destruction','whole-vehicle mark, component break, death blast and outside-range splash','castle impact without death blast','catapult deployment and cancelled shots','identical resumed simulation','v1 snapshot migration, profile preservation and raw backup']},null,2)+'\n');
 console.log('Citadel vehicles: fixed range, moving components, shields, slow, marks, reinforcement, castle impact, catapult, resume and v1 migration passed.');

@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
 import {buildKingdomAudio} from './audio-assets.mjs';
+import {sharedModeAssetNames} from './shared-mode-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = process.env.KINGDOM_WECHAT_OUTPUT ? path.resolve(process.env.KINGDOM_WECHAT_OUTPUT) : path.join(root, 'dist-wechat');
@@ -20,7 +21,7 @@ if(process.env.KINGDOM_CITADEL_AD_CONFIG){
     config.adsEnabled=true;config.wechatRewardedAdUnitId=adConfig.rewardedVideoAdUnitId;
   }
 }
-const assets = [...new Set(Object.values(scope.campaign.assets))];
+const assets = [...sharedModeAssetNames(scope.campaign)].map(name=>name+'.png');
 await mkdir(output, {recursive: true});
 for (const asset of assets) {
   const destination = path.join(output, 'resources/assets', asset);
@@ -58,4 +59,4 @@ await writeFile(projectPath, JSON.stringify({
   setting: {...previous.setting, es6: true, minified: false},
   packOptions: {ignore: stale.map(value => ({type: 'file', value})), include: []},
 }, null, 2) + '\n');
-console.log(`微信永久城防体验工程：${output}（5关，网页与微信共用规则，广告${config.adsEnabled?'已显式配置':'关闭'}）`);
+console.log(`微信第二模式体验工程：${output}（${scope.campaign.levels.length}关，复用王国素材，广告${config.adsEnabled?'已显式配置':'关闭'}）`);

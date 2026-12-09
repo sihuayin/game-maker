@@ -7,132 +7,132 @@
       "build": "damage",
       "item": "none",
       "spent": 235,
-      "lives": 17,
-      "seconds": 48.42,
-      "vehicleImpacts": 3,
-      "crossfires": 0
-    },
-    {
-      "build": "damage",
-      "item": "frost",
-      "spent": 235,
-      "lives": 21,
-      "seconds": 51.72,
-      "vehicleImpacts": 2,
-      "crossfires": 0
-    },
-    {
-      "build": "damage",
-      "item": "bomb",
-      "spent": 235,
-      "lives": 26,
-      "seconds": 45.16,
-      "vehicleImpacts": 1,
-      "crossfires": 0
-    },
-    {
-      "build": "damage",
-      "item": "breaker",
-      "spent": 235,
-      "lives": 26,
-      "seconds": 46,
-      "vehicleImpacts": 1,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "none",
-      "spent": 235,
-      "lives": 5,
-      "seconds": 52.52,
-      "vehicleImpacts": 4,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "frost",
-      "spent": 235,
-      "lives": 20,
-      "seconds": 57.14,
-      "vehicleImpacts": 2,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "bomb",
-      "spent": 235,
-      "lives": 22,
-      "seconds": 48.74,
-      "vehicleImpacts": 2,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "breaker",
-      "spent": 235,
-      "lives": 20,
-      "seconds": 49.14,
-      "vehicleImpacts": 2,
-      "crossfires": 0
-    },
-    {
-      "build": "coverage",
-      "item": "none",
-      "spent": 255,
-      "lives": 26,
-      "seconds": 44.56,
-      "vehicleImpacts": 1,
-      "crossfires": 35
-    },
-    {
-      "build": "coverage",
-      "item": "frost",
-      "spent": 255,
-      "lives": 26,
-      "seconds": 45.98,
-      "vehicleImpacts": 1,
-      "crossfires": 35
-    },
-    {
-      "build": "coverage",
-      "item": "bomb",
-      "spent": 255,
       "lives": 26,
       "seconds": 43.52,
       "vehicleImpacts": 1,
-      "crossfires": 22
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "frost",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 45.18,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 40.26,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 37.96,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "none",
+      "spent": 235,
+      "lives": 21,
+      "seconds": 45.58,
+      "vehicleImpacts": 2,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "frost",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 49.34,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 41.4,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 41.88,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "coverage",
+      "item": "none",
+      "spent": 255,
+      "lives": 26,
+      "seconds": 39.14,
+      "vehicleImpacts": 1,
+      "crossfires": 25
+    },
+    {
+      "build": "coverage",
+      "item": "frost",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 40.66,
+      "vehicleImpacts": 0,
+      "crossfires": 24
+    },
+    {
+      "build": "coverage",
+      "item": "bomb",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 37.64,
+      "vehicleImpacts": 0,
+      "crossfires": 11
     },
     {
       "build": "coverage",
       "item": "breaker",
       "spent": 255,
-      "lives": 26,
-      "seconds": 42.5,
-      "vehicleImpacts": 1,
-      "crossfires": 28
+      "lives": 30,
+      "seconds": 37.2,
+      "vehicleImpacts": 0,
+      "crossfires": 14
     }
   ],
   "finale": [
     {
       "item": "none",
       "result": "won",
-      "lives": 7,
-      "vehicleImpacts": 1,
-      "stoneHits": 9
+      "lives": 10,
+      "vehicleImpacts": 0,
+      "stoneHits": 10
     },
     {
       "item": "frost",
       "result": "won",
-      "lives": 14,
+      "lives": 12,
       "vehicleImpacts": 0,
-      "stoneHits": 8
+      "stoneHits": 9
     },
     {
       "item": "bomb",
       "result": "won",
-      "lives": 9,
-      "vehicleImpacts": 1,
-      "stoneHits": 8
+      "lives": 8,
+      "vehicleImpacts": 0,
+      "stoneHits": 11
     },
     {
       "item": "breaker",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "method": "deterministic real combat model; isolated scheduling scenarios plus five-map campaign with earned permanent head purchases; not human difficulty data",
+  "method": "deterministic real combat model; isolated scheduling scenarios plus fifteen-map campaign with earned permanent head purchases; not human difficulty data",
   "checks": [
     "nearest-first fair rotation while targets survive",
     "two heads cover missed third road next volley",
@@ -34,8 +34,8 @@
       "speed": 3,
       "lives": 30,
       "materials": 195,
-      "crossfires": 5,
-      "salvos": 33
+      "crossfires": 3,
+      "salvos": 32
     },
     {
       "level": 3,
@@ -45,7 +45,7 @@
       "lives": 30,
       "materials": 320,
       "crossfires": 4,
-      "salvos": 40
+      "salvos": 35
     },
     {
       "level": 4,
@@ -53,19 +53,119 @@
       "attack": 5,
       "speed": 4,
       "lives": 30,
-      "materials": 295,
-      "crossfires": 12,
-      "salvos": 67
+      "materials": 290,
+      "crossfires": 8,
+      "salvos": 76
     },
     {
       "level": 5,
       "heads": 3,
       "attack": 6,
       "speed": 5,
-      "lives": 24,
-      "materials": 335,
-      "crossfires": 43,
-      "salvos": 81
+      "lives": 30,
+      "materials": 325,
+      "crossfires": 13,
+      "salvos": 69
+    },
+    {
+      "level": 6,
+      "heads": 3,
+      "attack": 7,
+      "speed": 6,
+      "lives": 30,
+      "materials": 345,
+      "crossfires": 10,
+      "salvos": 145
+    },
+    {
+      "level": 7,
+      "heads": 3,
+      "attack": 8,
+      "speed": 7,
+      "lives": 30,
+      "materials": 280,
+      "crossfires": 10,
+      "salvos": 160
+    },
+    {
+      "level": 8,
+      "heads": 3,
+      "attack": 8,
+      "speed": 8,
+      "lives": 30,
+      "materials": 445,
+      "crossfires": 12,
+      "salvos": 199
+    },
+    {
+      "level": 9,
+      "heads": 4,
+      "attack": 8,
+      "speed": 8,
+      "lives": 30,
+      "materials": 470,
+      "crossfires": 15,
+      "salvos": 268
+    },
+    {
+      "level": 10,
+      "heads": 4,
+      "attack": 9,
+      "speed": 9,
+      "lives": 30,
+      "materials": 285,
+      "crossfires": 24,
+      "salvos": 230
+    },
+    {
+      "level": 11,
+      "heads": 4,
+      "attack": 10,
+      "speed": 9,
+      "lives": 30,
+      "materials": 350,
+      "crossfires": 15,
+      "salvos": 309
+    },
+    {
+      "level": 12,
+      "heads": 4,
+      "attack": 10,
+      "speed": 10,
+      "lives": 30,
+      "materials": 430,
+      "crossfires": 18,
+      "salvos": 289
+    },
+    {
+      "level": 13,
+      "heads": 4,
+      "attack": 11,
+      "speed": 10,
+      "lives": 30,
+      "materials": 490,
+      "crossfires": 19,
+      "salvos": 350
+    },
+    {
+      "level": 14,
+      "heads": 4,
+      "attack": 11,
+      "speed": 11,
+      "lives": 28,
+      "materials": 510,
+      "crossfires": 40,
+      "salvos": 229
+    },
+    {
+      "level": 15,
+      "heads": 4,
+      "attack": 12,
+      "speed": 11,
+      "lives": 16,
+      "materials": 530,
+      "crossfires": 56,
+      "salvos": 267
     }
   ]
 }

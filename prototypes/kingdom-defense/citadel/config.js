@@ -28,53 +28,64 @@ const CitadelConfig = (() => {
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
     {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
   const troops={foot:{name:'步兵',speed:34,armor:0},runner:{name:'疾跑兵',speed:67,armor:0},heavy:{name:'重甲兵',speed:25,armor:14}};
-  const wave = (lanes, count, hp, cart, gap = .7) => ({lanes, count, hp, cart, gap});
-  const levels = [
-    {id: 'river-keep', name: '河畔老家', home: {x: 780, y: 330}, color: '#819776', lanes: ['west', 'north'],
-      detail: '先守西路，再迎北路援兵。缴获用来永久升级城防。',
-      waves: [wave(['west'], 10, 32, {lane:'west', hp:130, shield:0, horn:0}), wave(['west','north'], 16, 38, {lane:'north', hp:210, shield:65, horn:45}), wave(['west','north'], 22, 46, {lane:'west', hp:340, shield:110, horn:60})]},
-    {id: 'crossroad', name: '十字哨堡', home: {x: 520, y: 310}, color: '#7b9071', lanes: ['west','north','east'],
-      detail: '城堡位于中央，弩台旋转迎击三面来敌。',
-      waves: [wave(['west','east'], 20, 46, {lane:'west',hp:320,shield:100,horn:65}), wave(['north','east'], 25, 54, {lane:'east',hp:440,shield:170,horn:75}), wave(['west','north','east'], 30, 60, {lane:'north',hp:580,shield:220,horn:85})]},
-    {id: 'horn-height', name: '高地号角', home: {x: 360, y: 360}, color: '#92967b', lanes: ['north','east','south'],
-      detail: '号角车持续招兵；断援、减速或殉爆都能改变兵群压力。',
-      waves: [wave(['north','east'], 24, 62, {lane:'east',hp:480,shield:140,horn:85,spawn:3.8}), wave(['east','south'], 30, 70, {lane:'south',hp:620,shield:220,horn:100,spawn:3.4}), wave(['north','east','south'], 36, 78, {lane:'north',hp:800,shield:270,horn:110,spawn:3})]},
-    {id: 'supply-ring', name: '辎重包围', home: {x: 530, y: 300}, color: '#84966e', lanes: ['west','north','east','south'],
-      detail: '四路密集护兵，成型弩阵与死亡爆炸一起清场。',
-      waves: [wave(['west','east'], 36, 58, {lane:'west',hp:650,shield:180,horn:80},.48), wave(['north','south'], 42, 64, {lane:'south',hp:760,shield:220,horn:90},.45), wave(['west','north','east','south'], 48, 70, {lane:'east',hp:900,shield:260,horn:100},.42)]},
-    {id: 'kingdom-ring', name: '王城合围', home: {x: 535, y: 300}, color: '#7e8d76', lanes: ['west','north','east','south'],
-      detail: '重甲与投石车从四面接近。带着之前养成的兵器守住王城。',
-      waves: [wave(['west','north','east'], 34, 88, {lane:'north',hp:900,shield:320,horn:110,fire:9}), wave(['east','south','west'], 42, 100, {lane:'west',hp:1100,shield:380,horn:125,fire:8}), wave(['west','north','east','south'], 50, 112, {lane:'east',hp:1450,shield:480,horn:140,fire:7})]},
+  const chapters = ['边境立足','边境反攻','王城决战'];
+  const maxRank = 12;
+  // First five IDs and geometries stay stable for existing in-flight saves.
+  // All fifteen encounters reuse the same ten images and vector siege parts.
+  const plans = [
+    ['river-keep','河畔老家',780,330,['west','north'],'intro',10,32,130],
+    ['crossroad','十字哨堡',520,310,['west','north','east'],'cross',20,46,320],
+    ['horn-height','高地号角',360,360,['north','east','south'],'horn',24,62,480],
+    ['supply-ring','辎重包围',530,300,['west','north','east','south'],'swarm',32,70,650],
+    ['kingdom-ring','王城合围',535,300,['west','north','east','south'],'siege',30,88,900],
+    ['wind-pass','疾风隘口',750,320,['west','north','south'],'rush',32,112,1150],
+    ['iron-road','铁盾长道',350,340,['north','east','south'],'armor',30,128,1450],
+    ['twin-horns','双号辎重',520,320,['west','north','east'],'horn',38,138,1700],
+    ['four-beacons','四面烽火',530,300,['west','north','east','south'],'swarm',48,140,1950],
+    ['siege-ridge','投石高地',380,330,['north','east','south'],'siege',40,158,2400],
+    ['shadow-march','疾影夹击',760,320,['west','north','south'],'rush',44,178,2750],
+    ['iron-convoy','重甲车阵',530,300,['west','north','east','south'],'armor',40,204,3250],
+    ['horn-blockade','断援围城',360,340,['north','east','south'],'horn',50,218,3700],
+    ['royal-approach','王城前哨',530,300,['west','north','east','south'],'siege',48,238,4200],
+    ['last-citadel','最后堡垒',535,300,['west','north','east','south'],'finale',56,270,6400],
   ];
-  // Vehicles share the arrival queue with infantry. They enter on the road;
-  // only the first tutorial courier starts partway along its approach.
-  levels.forEach((level,index)=>level.waves.forEach((w,waveIndex)=>{
-    w.cart.type=w.cart.fire?'siege':w.cart.horn?'supply':'ram';
-    w.vehicles=[{at:3,...w.cart}];
-    if(index>=1||waveIndex===2){
-      const lane=w.lanes.find(lane=>lane!==w.cart.lane)??w.cart.lane;
-      w.vehicles.push({at:9,type:'ram',lane,hp:Math.round(w.cart.hp*.42),shield:Math.round(w.cart.shield*.45),horn:0});
-    }
-    if(index>=3&&waveIndex===2)w.vehicles.push({at:15,type:'supply',lane:w.lanes.at(-1),hp:Math.round(w.cart.hp*.35),shield:0,horn:65,spawn:5});
-    w.title=['试探接敌','侧翼突袭','攻城总攻'][waveIndex];
-    w.brief=['多路步兵接近，弩头先分守。','快兵夹在盾车后，近敌需要及时处理。','运兵车持续增援，先断援或集中拆车。'][waveIndex];
-    w.runnerEvery=index===0?0:waveIndex===0?7:4;
-    w.heavyEvery=index<2?9:6;
-    w.pressure=index===0?1:1+index*.14+waveIndex*.05;
-    w.gap=index===0?w.gap:Math.max(.42,w.gap-.08);
-    w.vehicles.forEach(v=>{v.hp=Math.round(v.hp*w.pressure);v.shield=Math.round(v.shield*w.pressure);});
-  }));
-  levels[1].waves.forEach((w,i)=>{w.title=['双路分守','盾车与快兵','三路攻城'][i];w.brief=['西、东同时接敌，先看弩头如何分守。','北路盾车压阵，东路快兵穿插。','三面运兵车与步兵合围，断援可减少后续压力。'][i];w.count+=i*4;w.runnerEvery=i===0?7:3;w.vehicles.forEach(v=>v.hp=Math.round(v.hp*(1+i*.08)));});
-  levels[2].waves.forEach((w,i)=>{w.title=['号角先遣','追击辎重','断援之战'][i];w.brief='号角尚在就会持续出兵；寒霜留车、铁矢拆舱都可应对。';w.vehicles.filter(v=>v.horn).forEach(v=>v.spawn=2.8-i*.3);});
-  levels[3].waves.forEach((w,i)=>{w.title=['西东兵潮','南北夹击','四路合围'][i];w.brief='密集步兵与快兵混编，殉爆清群或散射控场。';w.runnerEvery=5;});
-  levels[4].waves.forEach((w,i)=>{w.title=['投石阵地','重甲护送','王城决战'][i];w.brief='重甲护送投石车：铁矢拆车、寒霜拖延，或先废投石架。';w.count+=8+i*4;w.hp=Math.round(w.hp*1.2);w.vehicles.forEach(v=>{v.armor=18;v.hp=Math.round(v.hp*(1.25+i*.2));if(v.fire){v.fire=3.8-i*.6;v.stop=235;v.cannonHp=Math.round(v.hp*.6);}});});
+  const themes={
+    intro:{color:'#819776',titles:['初次接敌','木盾来袭','守住老家'],brief:'城防自动开火，波间回收工料可永久强化。'},
+    cross:{color:'#7b9071',titles:['双路分守','盾车与快兵','三路攻城'],brief:'快兵与盾车分路推进，弩头不足时轮转补防。'},
+    horn:{color:'#92967b',titles:['号角先遣','辎重增援','断援之战'],brief:'号角尚在就会持续出兵；断援、控场与拆车都可应对。'},
+    swarm:{color:'#84966e',titles:['兵潮试探','侧翼夹击','四路合围'],brief:'密集步兵与快兵混编，殉爆清群或散射控场。'},
+    siege:{color:'#7e8d76',titles:['投石阵地','重甲护送','攻城总攻'],brief:'投石车架设后轰城，可优先废炮或集中拆车。'},
+    rush:{color:'#8c9b74',titles:['疾跑斥候','错峰突袭','追击之战'],brief:'疾跑兵从侧路插入，攻速、分守和寒霜都能争取时间。'},
+    armor:{color:'#89937d',titles:['盾车先行','铁甲护卫','重车冲城'],brief:'重甲逐次抵扣箭伤，重箭、贯穿与铁矢适合拆甲。'},
+    finale:{color:'#788a72',titles:['四面压境','断援废炮','最后一战'],brief:'双路投石同时压境，号角持续出兵；可先废炮、断援或拆车。'},
+  };
+  const levels=plans.map(([id,name,x,y,lanes,kind,count,hp,vehicleHp],index)=>{
+    const chapter=Math.floor(index/5),theme=themes[kind],isFinal=kind==='finale';
+    const waves=Array.from({length:3},(_,w)=>{
+      const active=kind==='intro'?(w===0?['west']:lanes):lanes.slice(0,w===2?lanes.length:Math.min(lanes.length,2+(kind==='siege'||isFinal?1:0)));
+      const mainLane=active[(w+index)%active.length],hasHorn=['cross','horn','swarm','siege','finale'].includes(kind)&&!(kind==='cross'&&w===0);
+      const fire=isFinal?2.8-w*.45:kind==='siege'?(chapter===2?Math.max(2.5,3.6-w*.5):Math.max(3.2,6-chapter*1.05-w*.55)):0;
+      const hull=Math.round(vehicleHp*(1+w*.24)),shield=kind==='intro'?(w===0?0:65+w*20):Math.round(hull*(kind==='armor'?.5:.27));
+      const vehicles=[{kind:'vehicle',at:3,type:fire?'siege':hasHorn?'supply':'ram',lane:mainLane,hp:hull,shield,horn:hasHorn?Math.round(45+index*8+w*10):0,
+        spawn:Math.max(2,4.8-chapter*.7-(kind==='horn'?.9:0)-w*.25),fire,stop:fire?(chapter===2?260:235):0,armor:kind==='armor'||chapter===2?18+chapter*3:0,cannonHp:fire?Math.round(hull*(chapter===2?.62:.48)):0}];
+      if(index>=1||w===2)vehicles.push({at:9,type:'ram',lane:active.find(l=>l!==mainLane)??mainLane,hp:Math.round(hull*.45),shield:Math.round(shield*.5),horn:0,armor:kind==='armor'?20:0});
+      if((kind==='horn'&&index>=7)||(chapter>=1&&w===2))vehicles.push({at:14,type:'supply',lane:active.at(-1),hp:Math.round(hull*.48),shield:0,horn:65+index*4,spawn:3.5});
+      // Opposing batteries create a choice between silencing stone fire and
+      // destroying the horn-bearing hull. Existing parts need no new art.
+      if(isFinal)vehicles.push({at:3,type:'siege',lane:active.find(l=>l!==mainLane),hp:Math.round(hull*.9),shield,horn:0,fire,stop:260,armor:24,cannonHp:Math.round(hull*.56)});
+      return {lanes:[...active],count:kind==='intro'?[10,16,22][w]:count+w*(kind==='swarm'?10:6),hp:kind==='intro'?[32,38,46][w]:Math.round(hp*(1+w*.12)),
+        gap:kind==='swarm'?.42:kind==='rush'?.5:.65,pressure:1,runnerEvery:kind==='intro'?0:kind==='rush'?2:kind==='cross'&&w>0?3:5,
+        heavyEvery:kind==='armor'?3:index<2?9:6,vehicles,title:theme.titles[w],brief:theme.brief,cart:vehicles[0]};
+    });
+    return {id,name,home:{x,y},lanes:[...lanes],chapter,kind,color:theme.color,detail:theme.brief,waves};
+  });
   const assets = {
-    ground:'ground-valley.png',castle:'castle.png',
+    ground:'ground-valley.png',castle:'castle-damage-0.png',
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
   };
-  const power = rank => 28 + rank * 12;
-  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, rank)*(1+(heads-1)*.12)).toFixed(3);
-  const cost = rank => 40 + rank * 25;
+  const power = rank => 28 + Math.min(rank,6)*12 + Math.max(0,rank-6)*18;
+  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, Math.min(rank,6))*Math.pow(.95,Math.max(0,rank-6))*(1+(heads-1)*.12)).toFixed(3);
+  const cost = rank => rank<6?40+rank*25:190+(rank-6)*45;
   const headCost = count => 110 + (count-1)*120;
   function mounts(count=1) {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
@@ -84,5 +95,5 @@ const CitadelConfig = (() => {
     const start = directions[id];
     return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
 })();

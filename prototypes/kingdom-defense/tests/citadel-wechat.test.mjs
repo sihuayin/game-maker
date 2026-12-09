@@ -42,14 +42,14 @@ try {
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
   const clears=[],seenVehicles=new Map(),vehicleTypes=new Set();let movingVehicles=false,n=0;
-  while(n++<22000) {
+  while(n++<90000) {
     const p=game.value(),s=p.active;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
     for(const m of s.machines){const id=`${s.runId}:${m.id}`;vehicleTypes.add(m.type);if(seenVehicles.has(id)&&m.d>seenVehicles.get(id))movingVehicles=true;seenVehicles.set(id,m.d);}
     if(s.phase==='won') {
       clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos});
-      if(s.level===4)break;
+      if(s.level===14)break;
       game.tap(`工坊 · 前往第${s.level+2}关`);
       assert.equal(game.value().attack,p.attack,'next level carries attack');assert.equal(game.value().core,p.core,'next level carries arrow type');
       assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
@@ -64,14 +64,18 @@ try {
     }
     game.step();
   }
-  assert.equal(clears.length,5,'all five native maps cleared');
+  assert.equal(clears.length,15,'all fifteen native maps cleared');
   assert.ok(clears.at(-1).heads>=3);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
   assert.ok(game.value().arsenal.totals.waves>=15);assert.ok(game.value().unlocks.includes('breaker'),'challenge or drops unlock iron equipment through actual native play');
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
-  game.tap('选择关卡');game.tap('2 十字哨堡');assert.equal(game.value().active.level,1);
+  game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'),'map opens on the current chapter');
+  game.tap('2 边境反攻');assert.ok(game.labels().includes('6 疾风隘口'));assert.ok(game.labels().includes('10 投石高地'));
+  game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,14);
+  game=await launch();game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'),'chapter persists through selected level on reload');
+  game.tap('1 边境立足');game.tap('2 十字哨堡');assert.equal(game.value().active.level,1);
   game.tap('军械与挑战');assert.ok(game.labels().some(t=>t.includes('破盾工匠')));game.tap('返回工坊');
   while(game.value().item!=='breaker')game.tap('切换道具');assert.equal(game.value().active.loadout.item,'breaker');
   assert.equal(game.value().heads,clears.at(-1).heads);game.tap('迎击第1波');game.tap('东路');game.tap('暂停');
@@ -81,7 +85,9 @@ try {
   assert.ok(game.labels().includes('继续战斗'));
   storage.delete(key);
   for(const [w,h]of [[568,320],[667,375],[390,844]]){
-    game=await launch(w,h);game.tap('迎击第1波');game.tap('西路');game.tap('暂停');game.tap('返回地图');game.tap('5 王城合围');assert.equal(game.value().active.level,0);assert.equal(game.errors.length,0);storage.delete(key);
+    game=await launch(w,h);game.tap('迎击第1波');game.tap('西路');game.tap('暂停');game.tap('返回地图');game.tap('5 王城合围');assert.equal(game.value().active.level,0);
+    game.tap('2 边境反攻');game.tap('6 疾风隘口');assert.equal(game.value().active.level,0);
+    game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,0);assert.equal(game.errors.length,0);storage.delete(key);
   }
   game=await launch(667,375,true);assert.ok(game.labels().includes('资源加载失败，点击重试'));game.setPackageFail(false);game.tapAt(200,100);await new Promise(resolve=>setImmediate(resolve));assert.ok(game.labels().includes('迎击第1波'));
   storage.set(key,fullSave);
@@ -95,5 +101,5 @@ try {
   game.tap('试玩记录');game.tap('重新从零试玩');assert.ok(game.labels().includes('确认重开试玩'));game.tap('返回记录');assert.equal(game.value().attack,1);
   game.tap('重新从零试玩');game.tap('确认重开试玩');assert.equal(game.value().attack,0);assert.equal(game.value().materials,40);assert.equal(storage.get(key),fullSave);
   await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
-  console.log('Citadel native bundle: five maps, persistent upgrade purchases, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
+  console.log('Citadel native bundle: fifteen maps, persistent upgrade purchases, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

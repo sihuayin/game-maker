@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import {buildKingdomAudio} from './audio-assets.mjs';
+import {readSharedModeAssets} from './shared-mode-assets.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=process.env.KINGDOM_WECHAT_OUTPUT?path.resolve(process.env.KINGDOM_WECHAT_OUTPUT):path.join(root,'dist-wechat');
 const shared=path.resolve(root,'../homestead');
@@ -16,6 +17,7 @@ delete content.wechatRewardedAdUnitId;
 const manifest=vm.createContext({});
 vm.runInContext(await readFile(path.join(root,'kingdom-assets.js'),'utf8'),manifest);
 const sharedAssets=new Set(manifest.kingdomSharedAssetNames(content));
+for(const name of await readSharedModeAssets(root))sharedAssets.add(name);
 const chapters=Array.from({length:3},()=>new Set());
 content.levels.forEach((level,index)=>{
  for(const asset of [...manifest.kingdomSceneAssetNames(level),...manifest.kingdomLevelEnemyAssetNames(content,level),...manifest.kingdomSpecialistAssets(content,index)])chapters[Math.floor(index/5)].add(asset);

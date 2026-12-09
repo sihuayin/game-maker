@@ -2,13 +2,14 @@
 
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
-  const empty=()=>({version:1,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
+  const empty=()=>({version:1,campaignVersion:2,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
     unlocked:0,cleared:[],bestLives:{},unlocks:['base','none'],muted:false,active:null,
     arsenal:{rng:0x4d595df4,totals:{waves:0,shields:0,kills:0},claimed:[],journal:[]},bonusClaims:[]});
-  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];return p;}
+  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];if((p.campaignVersion??1)<2){if(p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);p.campaignVersion=2;}return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
-    if(!Number.isInteger(p.unlocked)||p.unlocked<0||p.unlocked>4||!Array.isArray(p.cleared)||p.cleared.some(n=>!Number.isInteger(n)||n<0||n>p.unlocked)||new Set(p.cleared).size!==p.cleared.length)return false;
+    if(p.campaignVersion!==undefined&&![1,2].includes(p.campaignVersion))return false;
+    if(!Number.isInteger(p.unlocked)||p.unlocked<0||p.unlocked>=CitadelConfig.levels.length||!Array.isArray(p.cleared)||p.cleared.some(n=>!Number.isInteger(n)||n<0||n>p.unlocked)||new Set(p.cleared).size!==p.cleared.length)return false;
     const allowed=['base','none','pierce','fan','return','split','frost','bomb','breaker'];
     if(!Array.isArray(p.unlocks)||p.unlocks.some(id=>!allowed.includes(id))||!p.unlocks.includes(p.weapon)||!p.unlocks.includes(p.core)||!p.unlocks.includes(p.item)||typeof p.muted!=='boolean')return false;
     if(!p.bestLives||typeof p.bestLives!=='object'||Array.isArray(p.bestLives)||Object.entries(p.bestLives).some(([n,hp])=>!p.cleared.includes(Number(n))||!Number.isInteger(hp)||hp<1||hp>30))return false;
@@ -61,7 +62,7 @@ const CitadelProgress = (() => {
           p.cleared.push(s.level);p.cleared.sort((a,b)=>a-b);p.materials+=100;s.lastReward+=100;
           for(const id of ['return','split','bomb'])if(!p.unlocks.includes(id))p.unlocks.push(id);
         }
-        p.unlocked=Math.max(p.unlocked,Math.min(4,s.level+1));
+        p.unlocked=Math.max(p.unlocked,Math.min(CitadelConfig.levels.length-1,s.level+1));
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
       }
     }
@@ -95,7 +96,7 @@ const CitadelProgress = (() => {
     function upgrade(state,kind) {
       if(kind==='heads')return edit(state,p=>{const count=p.heads,cost=CitadelConfig.headCost(count);if(count>=4||p.materials<cost)return false;p.materials-=cost;p.heads++;return true;});
       if(!['attack','speed'].includes(kind))return {ok:false,profile:copy(profile)};
-      return edit(state,p=>{const rank=p[kind],cost=CitadelConfig.cost(rank);if(rank>=6||p.materials<cost)return false;p.materials-=cost;p[kind]++;return true;});
+      return edit(state,p=>{const rank=p[kind],cost=CitadelConfig.cost(rank);if(rank>=CitadelConfig.maxRank||p.materials<cost)return false;p.materials-=cost;p[kind]++;return true;});
     }
     function equip(state,slot,id) {
       const catalogs={weapon:CitadelConfig.weapons,core:CitadelConfig.cores,item:CitadelConfig.items};

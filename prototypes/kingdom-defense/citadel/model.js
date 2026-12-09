@@ -257,7 +257,7 @@ const CitadelModel = (() => {
     }
     s.enemies=s.enemies.filter(e=>!e.dead);
     if(!s.queue.length&&!s.enemies.length&&!s.machines.some(m=>!m.dead)&&!s.blasts.length) {
-      s.pending={id:`${s.runId}:${s.wave}`,wave:s.wave,materials:55+s.stats.machines*5};
+      s.pending={id:`${s.runId}:${s.wave}`,wave:s.wave,materials:55+CitadelConfig.levels[s.level].chapter*10+s.stats.machines*5};
       s.phase='recovery';s.transition=1.4;log(s,'wave-won',{wave:s.wave});
     }
   }
@@ -289,7 +289,7 @@ const CitadelModel = (() => {
     if(s.rewardStats&&(['kills','shields'].some(k=>!Number.isSafeInteger(s.rewardStats[k])||s.rewardStats[k]<0)))return false;
     return true;
   }
-  function validLoadout(p) {return !!p&&Number.isInteger(p.attack)&&p.attack>=0&&p.attack<=6&&Number.isInteger(p.speed)&&p.speed>=0&&p.speed<=6&&(p.heads===undefined||Number.isInteger(p.heads)&&p.heads>=1&&p.heads<=4)&&!!CitadelConfig.weapons[p.weapon]&&!!CitadelConfig.cores[p.core]&&!!CitadelConfig.items[p.item];}
+  function validLoadout(p) {return !!p&&Number.isInteger(p.attack)&&p.attack>=0&&p.attack<=CitadelConfig.maxRank&&Number.isInteger(p.speed)&&p.speed>=0&&p.speed<=CitadelConfig.maxRank&&(p.heads===undefined||Number.isInteger(p.heads)&&p.heads>=1&&p.heads<=4)&&!!CitadelConfig.weapons[p.weapon]&&!!CitadelConfig.cores[p.core]&&!!CitadelConfig.items[p.item];}
   function migrate(value) {
     const s=copy(value);
     if(s.version===1){s.version=2;s.stats.vehicleLeaks=0;

@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-09",
+  "branch": "codex/kingdom-assembly-chapter-one",
+  "method": "source model checks, generated bundle with simulated wx touch, separate clean build hashes and actual WeChat developer-tools UI; not phone or human validation",
+  "campaign": {
+    "levels": 15,
+    "chapters": 3,
+    "wavesPerLevel": 3,
+    "freshModelCampaigns": 24,
+    "modelFinalHealthRange": [
+      18,
+      28
+    ],
+    "fixedFinalComparison": {
+      "heads": 3,
+      "attack": 8,
+      "speed": 8,
+      "weapon": "pierce",
+      "core": "return",
+      "seed": 2,
+      "health": {
+        "none": 10,
+        "frost": 12,
+        "bomb": 8,
+        "breaker": 26
+      }
+    }
+  },
+  "developerTools": {
+    "skillVersion": "0.3.16",
+    "refresh": "success",
+    "existingSaveBefore": {
+      "heads": 3,
+      "attack": 3,
+      "speed": 2,
+      "materials": 500,
+      "cleared": [
+        0,
+        1,
+        2
+      ],
+      "unlocked": 3,
+      "level": 2,
+      "wave": 3,
+      "phase": "won"
+    },
+    "afterMapSave": {
+      "campaignVersion": 2,
+      "heads": 3,
+      "attack": 3,
+      "speed": 2,
+      "materials": 500,
+      "cleared": [
+        0,
+        1,
+        2
+      ],
+      "unlocked": 3,
+      "level": 2,
+      "wave": 3,
+      "phase": "won"
+    },
+    "observed": [
+      "current workshop shows retained upgrades",
+      "three chapter tabs rendered",
+      "third chapter shows locked levels 11 through 15",
+      "tapping locked level 15 preserves the existing battle and currency"
+    ],
+    "errorConsoleFilter": "grep -i error returned no matches",
+    "screenshots": [
+      "citadel-fifteen-workshop-2026-12-09.jpg",
+      "citadel-fifteen-chapters-2026-12-09.jpg",
+      "citadel-fifteen-final-chapter-2026-12-09.jpg"
+    ]
+  },
+  "checksPassed": [
+    "citadel-fifteen-levels",
+    "citadel-growth",
+    "citadel-battery",
+    "citadel-vehicles",
+    "citadel-campaign-loop",
+    "citadel-experience",
+    "citadel-wechat",
+    "citadel-rewarded",
+    "citadel-shared-assets",
+    "wechat-chapters-build",
+    "wechat-chapter-transition",
+    "wechat-ignore-build",
+    "wechat-size-report",
+    "wechat-no-ads-build",
+    "wechat-bundle"
+  ],
+  "delivery": {
+    "publishedModeGameplayChanged": false,
+    "combinedModeSelectorImplemented": false,
+    "defaultDevelopmentBuild": "citadel",
+    "defaultAdsEnabled": false,
+    "productionUploaded": false,
+    "newFifteenLevelPhoneQrGenerated": false
+  },
+  "pending": [
+    "phone performance and touch feel",
+    "new-player understanding and real difficulty",
+    "real rewarded ads and revenue"
+  ]
+}

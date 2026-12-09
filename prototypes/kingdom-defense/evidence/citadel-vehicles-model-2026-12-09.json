@@ -3,7 +3,7 @@
   "method": "deterministic combat assertions; synthetic states for interaction coverage, legacy fixture from commit 3fd50f3",
   "attackRange": 280,
   "checks": [
-    "fixed range on five maps and three weapon forms",
+    "fixed range on fifteen maps and three weapon forms",
     "outgoing/return/fragments clipped to range",
     "shield entry acquisition and physical interception",
     "pinned out-of-range fallback",

@@ -51,7 +51,7 @@ const badJob=clone(resumed);badJob.volley={jobs:[{head:0,lane:'west'},{head:0,la
 const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};let store=P.create(storage,()=>1765267200000),p=store.load(),s;
 p=store.launch(0);s=p.active;assert.equal(store.upgrade(s,'heads').ok,false,'initial 40 materials cannot buy a 60-material second head');
 const reports=[];
-for(let level=0;level<5;level++){
+for(let level=0;level<C.levels.length;level++){
   p=store.launch(level);s=p.active;
   for(let steps=0;!['won','lost'].includes(s.phase)&&steps<20000;steps++){
     if(s.phase==='workshop'){
@@ -82,5 +82,5 @@ assert.equal(upgraded.active.rewardStats.kills,legacy.active.stats.kills,'migrat
 for(const key of ['materials','attack','speed','weapon','core','item','unlocked','cleared','unlocks'])assert.deepEqual(clone(upgraded[key]),clone(legacy[key]));
 assert.deepEqual(clone(upgraded.active.machines),clone(legacy.active.machines));oldStore.save(upgraded.active);assert.equal(oldMemory.get(P.key+'-backup'),raw);
 
-await writeFile(new URL('../evidence/citadel-battery-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic real combat model; isolated scheduling scenarios plus five-map campaign with earned permanent head purchases; not human difficulty data',checks:['nearest-first fair rotation while targets survive','two heads cover missed third road next volley','four independently aimed heads damage four roads','surplus heads join closest-road salvo','separate origins and per-head bomb marks','emergency preemption while turning','nearer infantry before distant vehicle focus','out-of-range fallback','reallocate after target death','identical mid-rotation snapshot resume','reject malformed mounts and duplicate jobs','earned upgrades, head cap and defeat/reload persistence','v2 save migration and raw backup'],campaign:reports},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-battery-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic real combat model; isolated scheduling scenarios plus fifteen-map campaign with earned permanent head purchases; not human difficulty data',checks:['nearest-first fair rotation while targets survive','two heads cover missed third road next volley','four independently aimed heads damage four roads','surplus heads join closest-road salvo','separate origins and per-head bomb marks','emergency preemption while turning','nearer infantry before distant vehicle focus','out-of-range fallback','reallocate after target death','identical mid-rotation snapshot resume','reject malformed mounts and duplicate jobs','earned upgrades, head cap and defeat/reload persistence','v2 save migration and raw backup'],campaign:reports},null,2)+'\n');
 console.log('Citadel battery: rotation, independent multi-road fire, surplus salvos, nearest targets, physical projectiles, earned head growth, save/resume and v2 migration passed.');

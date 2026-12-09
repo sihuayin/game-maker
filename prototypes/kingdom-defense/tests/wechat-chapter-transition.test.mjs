@@ -12,6 +12,7 @@ try{
  await mkdir(project);await symlink(path.resolve(source,'../homestead'),path.join(fixture,'homestead'));
  for(const file of await readdir(source))if(file.endsWith('.js'))await symlink(path.join(source,file),path.join(project,file));
  await cp(path.join(source,'wechat'),path.join(project,'wechat'),{recursive:true});
+ await mkdir(path.join(project,'citadel'));await copyFile(path.join(source,'citadel/config.js'),path.join(project,'citadel/config.js'));
  await cp(path.join(source,'assets'),path.join(project,'assets'),{recursive:true});
  const config=JSON.parse(await readFile(path.join(source,'config/game.json'),'utf8'));
  for(const [index,theme] of [[5,'fixture-second'],[10,'fixture-third']]){

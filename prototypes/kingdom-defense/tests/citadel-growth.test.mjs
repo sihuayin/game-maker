@@ -19,13 +19,15 @@ assert.ok(store.upgrade(s,'attack').ok);p=store.value();s=p.active;
 assert.equal(p.attack,1);assert.equal(p.materials,0);
 assert.equal(store.upgrade(s,'speed').ok,false,'cannot overspend');
 const reports=[];
-for(let level=0;level<5;level++) {
+for(let level=0;level<C.levels.length;level++) {
   p=store.launch(level);s=p.active;
   let steps=0;
   while(!['won','lost'].includes(s.phase)&&steps++<16000) {
     if(s.phase==='workshop') {
       for(let i=0;i<2;i++){const edit=store.upgrade(s,p.attack<=p.speed?'attack':'speed');if(edit.ok){p=edit.profile;s=p.active;}}
-      for(const [slot,id]of [['core','split'],['item','bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
+      // A single-head investment path switches to vehicle-focused arrows for
+      // the final siege maps rather than retaining its crowd-clearing setup.
+      for(const [slot,id]of [['core',level>=13?'return':'split'],['item',level>=13?'breaker':'bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
       assert.ok(M.begin(s,p));
       assert.deepEqual(clone(s.loadout),clone(M.loadout(p)),'each wave uses the same permanent weapon');
       const money=p.materials;assert.equal(store.upgrade(s,'attack').ok,false,'upgrade unavailable during combat');assert.equal(store.value().materials,money);
@@ -44,7 +46,7 @@ for(let level=0;level<5;level++) {
   assert.equal(p.attack,rank);assert.equal(p.speed,speed);assert.equal(p.weapon,weapon);assert.equal(p.core,core);assert.equal(p.item,item);
   reports.push({level:level+1,lives:s.lives,seconds:+s.clock.toFixed(2),attack:p.attack,speed:p.speed,materials:p.materials,stats:clone(s.stats)});
 }
-assert.deepEqual(clone(p.cleared),[0,1,2,3,4]);
+assert.deepEqual(clone(p.cleared),Array.from({length:C.levels.length},(_,i)=>i));
 assert.equal(memory.get('kingdom-defense-siege-progress-v1'),'old-save');
 const permanent=clone(M.loadout(p));p=store.launch(0);assert.deepEqual(clone(p.active.loadout),permanent,'replaying does not reset growth');
 
@@ -97,4 +99,4 @@ assert.ok(recovery.recover());assert.equal(memory.get(P.key+'-before-recovery'),
 memory.set(P.key,oldPrimary);
 
 await writeFile(new URL('../evidence/citadel-growth-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic model; real earned currency upgrades plus isolated mechanic assertions, not human win rate',campaign:reports,mechanics:{frostRatio:slowedDistance/normalDistance,deathExplosions:bomb.stats.explosions,blastDamage:bomb.stats.blastDamage}},null,2)+'\n');
-console.log('Citadel: earned permanent growth across all five maps, reward idempotency, defeat/reload, physical rotation, real slow, expiry and death-explosion cascade passed.');
+console.log('Citadel: earned permanent growth across all fifteen maps, reward idempotency, defeat/reload, physical rotation, real slow, expiry and death-explosion cascade passed.');
