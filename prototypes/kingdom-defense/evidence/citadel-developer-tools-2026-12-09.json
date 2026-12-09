@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "method": "Actual WeChat Developer Tools touch actions; first clear then carry growth to central home; runtime read restricted to own game save, no injected victory or loadout",
+  "current": {
+    "attack": 3,
+    "speed": 2,
+    "materials": 95,
+    "weapon": "pierce",
+    "core": "return",
+    "item": "bomb",
+    "unlocked": 1,
+    "cleared": [
+      0
+    ],
+    "level": 1,
+    "home": {
+      "x": 520,
+      "y": 310
+    },
+    "phase": "workshop",
+    "wave": 1,
+    "lives": 30,
+    "stats": {
+      "kills": 20,
+      "leaks": 0,
+      "castleHits": 0,
+      "shots": 12,
+      "parts": 2,
+      "machines": 1,
+      "guardKills": 0,
+      "slowed": 0,
+      "marked": 10,
+      "explosions": 10,
+      "blastDamage": 46,
+      "turns": 0,
+      "damage": 1450.3999999999999
+    }
+  }
+}

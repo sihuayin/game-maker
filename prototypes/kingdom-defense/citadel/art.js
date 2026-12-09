@@ -1,0 +1,91 @@
+'use strict';
+
+const CitadelArt = (() => {
+  let assets={},projection=1;
+  function label(c,t,x,y,size=16,color='#f7edcb') {c.font=`600 ${size/projection}px "PingFang SC",sans-serif`;c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y);}
+  function sprite(c,name,x,y,w,h) {const im=assets[name];if(im?.width)c.drawImage(im,x-w/2,y-h/2/projection,w,h/projection);}
+  function box(c,x,y,w,h,fill,stroke='#344838') {c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,4);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
+  function weapon(c,loadout,x,y,scale=1,angle=-Math.PI) {
+    c.save();c.translate(x,y);c.scale(1,1/projection);
+    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:CitadelConfig.evolved(loadout)},0,0,scale,Math.atan2(Math.sin(angle)*projection,Math.cos(angle)),0);c.restore();
+  }
+  function home(c,s,scale=1) {
+    c.save();c.translate(s.home.x,s.home.y);
+    c.fillStyle='#38503c44';c.beginPath();c.ellipse(0,31,65,25,0,0,Math.PI*2);c.fill();
+    sprite(c,'castle',0,20,108,122);
+    // The rotating weapon sits on the home keep's upper stone platform.
+    c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,40,22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
+    weapon(c,s.loadout,0,-8,.68*scale,s.angle);
+    if(s.loadout.item!=='none') {
+      c.strokeStyle=s.loadout.item==='frost'?'#9edbd9':'#e7ad60';c.lineWidth=3;c.beginPath();c.arc(0,-8,45,0,Math.PI*2);c.stroke();
+    }
+    c.fillStyle='#2b4335';c.fillRect(-36,83,72,6);c.fillStyle='#c7dfa5';c.fillRect(-36,83,72*s.lives/s.maxLives,6);
+    label(c,'我的城堡',0,105,15);c.restore();
+  }
+  function machine(c,m) {
+    c.save();c.translate(m.x,m.y);c.rotate(m.theta);
+    for(const y of [-26,26])for(const x of [-22,22]){c.fillStyle='#5f4b30';c.beginPath();c.arc(x,y,11,0,Math.PI*2);c.fill();c.strokeStyle='#d1ae6c';c.lineWidth=2;c.stroke();}
+    c.restore();
+    for(const p of m.parts) {
+      c.save();c.translate(p.x,p.y);c.rotate(p.angle);
+      if(p.dead||m.dead){c.globalAlpha=.5;c.rotate(.3);box(c,0,0,p.w*.65,p.h*.5,'#766e4e');c.restore();continue;}
+      const fills={hull:'#956e3f',shield:'#b39460',horn:'#8d713e',cannon:'#8a875f'};
+      box(c,0,0,p.w,p.h,fills[p.kind]);
+      c.strokeStyle='#d2b173';c.lineWidth=3;c.beginPath();
+      if(p.kind==='shield'){for(const y of [-p.h*.34,0,p.h*.34]){c.moveTo(-p.w/2,y);c.lineTo(p.w/2,y);}}
+      else if(p.kind==='horn'){c.moveTo(-10,-8);c.quadraticCurveTo(12,-3,8,11);c.moveTo(4,10);c.lineTo(14,10);}
+      else if(p.kind==='cannon'){c.moveTo(-12,12);c.lineTo(12,-12);c.moveTo(6,-16);c.lineTo(18,-8);}
+      else{for(const y of [-16,0,16]){c.moveTo(-26,y);c.lineTo(26,y);}}
+      c.stroke();c.restore();
+      c.fillStyle='#334b3a';c.fillRect(p.x-19,p.y-p.h/2-10,38,4);c.fillStyle='#e8c276';c.fillRect(p.x-19,p.y-p.h/2-10,38*p.hp/p.maxHp,4);
+      if(p.kind==='horn'||p.kind==='cannon')label(c,p.name,p.x,p.y+32,12);
+    }
+    if(!m.dead&&m.fire){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
+  }
+  function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
+  function battle(c,s,rect,{reduced=false}={}) {
+    const v=viewport(rect),level=CitadelConfig.levels[s.level];
+    projection=v.squash;c.save();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
+    c.fillStyle=level.color;c.fillRect(0,0,1040,600);
+    if(assets.ground?.width){c.globalAlpha=.19;c.fillStyle=c.createPattern(assets.ground,'repeat');c.fillRect(0,0,1040,600);c.globalAlpha=1;}
+    for(let i=0;i<32;i++){const x=(i*179+37)%1040,y=(i*113+17)%600;c.fillStyle=i%2?'#a1b18a44':'#516c5140';c.beginPath();c.ellipse(x,y,22,7,0,0,Math.PI*2);c.fill();}
+    const current=CitadelModel.threatLane(s);
+    for(const lane of s.lanes) {
+      const r=CitadelConfig.route(s.home,lane);
+      c.lineCap='round';c.strokeStyle='#5f7054';c.lineWidth=42;c.beginPath();c.moveTo(r.start.x,r.start.y);c.lineTo(r.end.x,r.end.y);c.stroke();
+      c.strokeStyle='#c5bd92';c.lineWidth=31;c.stroke();
+      if(lane===current){c.strokeStyle='#f4e2a388';c.lineWidth=3;c.setLineDash([9,12]);c.stroke();c.setLineDash([]);}
+      const t=.12,x=r.start.x+(r.end.x-r.start.x)*t,y=r.start.y+(r.end.y-r.start.y)*t;
+      box(c,x,y,52,28,lane===current?'#415c45':'#64745a');label(c,CitadelConfig.directions[lane].name,x,y,14);
+    }
+    for(const m of s.machines)machine(c,m);
+    for(const e of s.enemies) {
+      c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
+      const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;
+      sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y-12,e.heavy?43:35,e.heavy?48:40);
+      if(e.hp<e.maxHp||e.heavy){c.fillStyle='#2f4737';c.fillRect(e.x-15,e.y-40,30,4);c.fillStyle='#dbe1a5';c.fillRect(e.x-15,e.y-40,30*e.hp/e.maxHp,4);}
+      if(e.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(e.x,e.y+4,18,8,0,0,Math.PI*2);c.stroke();}
+      if(e.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=2;c.beginPath();c.arc(e.x+12,e.y-30,8,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(e.x+15,e.y-37);c.lineTo(e.x+19,e.y-43);c.stroke();}
+    }
+    home(c,s);
+    for(const b of s.bullets) {
+      c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));c.strokeStyle=b.phase==='back'?'#a9e8df':b.kind==='fragment'?'#eebd76':'#ecdaa3';c.lineWidth=b.kind==='fragment'?2:3;
+      c.beginPath();c.moveTo(-17,0);c.lineTo(4,0);c.moveTo(1,-4);c.lineTo(6,0);c.lineTo(1,4);c.stroke();c.restore();
+    }
+    for(const f of s.effects) {
+      const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
+      const color={frost:'#9dddda',mark:'#efbf6b',explosion:'#ffd18a',break:'#edca79','machine-break':'#f9d183',leak:'#eb8a6b',bombard:'#ea9866',hit:'#f8e8b6',death:'#e1d494',guard:'#d6dfa6',summon:'#dbc894'}[f.kind];
+      c.strokeStyle=color;c.fillStyle=color;c.lineWidth=3;
+      const radius=f.kind==='explosion'?f.radius*(.2+t*.8):f.kind==='machine-break'?25+t*65:7+t*18;
+      c.beginPath();c.arc(f.x,f.y,radius,0,Math.PI*2);c.stroke();
+      if(f.kind==='explosion'){c.globalAlpha=(1-t)*.3;c.fill();c.globalAlpha=1-t;label(c,'殉爆！',f.x,f.y-34-t*18,22);}
+      if(f.kind==='break')label(c,f.name==='号角'?'断援！':`${f.name}击毁`,f.x,f.y-33-t*20,18);
+      if(f.kind==='machine-break')label(c,'攻城车解体',f.x,f.y-45-t*22,22);
+      c.globalAlpha=1;
+    }
+    if(s.phase==='approach'){label(c,`第${s.wave}波 · ${CitadelConfig.levels[s.level].waves[s.wave-1].lanes.map(id=>CitadelConfig.directions[id].name).join('、')}来敌`,520,560,22);}
+    if(s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
+    c.restore();projection=1;return v;
+  }
+  return {setAssets(value){assets=value;},battle,weapon,viewport,home};
+})();

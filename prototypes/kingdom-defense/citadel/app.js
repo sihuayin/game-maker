@@ -1,0 +1,205 @@
+'use strict';
+
+const CitadelApp = (() => {
+  function start({document,window,Image:ImageCtor,localStorage,requestAnimationFrame:requestFrame,
+    assetPath=file=>`assets/${file}`,onControls=()=>{},now=()=>Date.now()}) {
+    const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),store=CitadelProgress.create(localStorage,now);
+    let profile,game,screen='loading',ready=false,paused=false,error='',retry,assetAttempt=0;
+    let width=0,height=0,insets={},controls=[],pointer,lastTime=null,framePending=false,generation=0,accumulator=0;
+    let lastSave=0,lastShotSound=-1,soundOn=true,webAudio,confirmIndex=null,signature='',mapRect;
+    const level=()=>CitadelConfig.levels[game?.level??0];
+    const active=()=>screen==='battle'&&!paused&&!error&&!document.hidden&&CitadelModel.live.includes(game?.phase);
+    function adopt(p){profile=p;game=p.active;}
+    function protect(fn){try{fn();error='';retry=null;return true;}catch(e){error=e.message;paused=true;retry=fn;return false;}}
+    function save(){return protect(()=>adopt(store.save(game,!soundOn)));}
+    function read(){return protect(()=>{adopt(store.load());soundOn=!profile.muted;if(!game)adopt(store.launch(0));screen=game.phase==='workshop'?'workshop':'battle';paused=CitadelModel.live.includes(game.phase);});}
+    function launch(index){protect(()=>{adopt(store.launch(index));screen='workshop';paused=false;confirmIndex=null;lastTime=null;lastSave=0;lastShotSound=-1;accumulator=0;});}
+    function sound(kind){
+      if(!soundOn||document.hidden)return;
+      if(window.kingdomAudio){window.kingdomAudio.sound(kind);return;}
+      try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;webAudio??=new Audio();webAudio.resume?.();
+        const [a,b,type,d]=KINGDOM_SOUND_PROFILES[kind]??KINGDOM_SOUND_PROFILES.hit,t=webAudio.currentTime,o=webAudio.createOscillator(),g=webAudio.createGain();
+        o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(webAudio.destination);o.start();o.stop(t+d);
+      }catch{/* Muted or unavailable sound never blocks a local battle. */}
+    }
+    function music(){window.kingdomAudio?.music(soundOn&&active());}
+    function edit(fn){let result;protect(()=>{result=fn();if(result.ok)adopt(result.profile);});if(result?.ok)sound('build');}
+    function cycle(slot,catalog){const ids=Object.keys(catalog).filter(id=>profile.unlocks.includes(id));const id=ids[(ids.indexOf(profile[slot])+1)%ids.length];edit(()=>store.equip(game,slot,id));}
+    function dispatch(id){
+      if(!ready&&id!=='assets-retry')return;window.kingdomAudio?.unlock();
+      if(error&&!['save-retry','backup'].includes(id))return;
+      if(id==='assets-retry'){loadAssets();return;}
+      if(id==='save-retry'){const fn=retry;if(fn)protect(fn);if(game&&screen==='loading')screen='workshop';}
+      else if(id==='backup'){if(protect(()=>{store.recover();adopt(store.load());soundOn=!profile.muted;})){screen=game.phase==='workshop'?'workshop':'battle';paused=true;}}
+      else if(id==='begin'&&screen==='workshop'){
+        if(['won','lost'].includes(game.phase))launch(game.level);
+        if(CitadelModel.begin(game,profile)){screen='battle';paused=false;lastTime=null;accumulator=0;save();sound('wave');}
+      }
+      else if(id==='upgrade:attack'&&screen==='workshop')edit(()=>store.upgrade(game,'attack'));
+      else if(id==='upgrade:speed'&&screen==='workshop')edit(()=>store.upgrade(game,'speed'));
+      else if(id.startsWith('weapon:')&&screen==='workshop')edit(()=>store.equip(game,'weapon',id.slice(7)));
+      else if(id==='core'&&screen==='workshop')cycle('core',CitadelConfig.cores);
+      else if(id==='item'&&screen==='workshop')cycle('item',CitadelConfig.items);
+      else if(id==='workshop'&&['won','lost'].includes(game.phase)){screen='workshop';paused=false;}
+      else if(id==='next'&&game.phase==='won'&&game.level<4)launch(game.level+1);
+      else if(id==='levels'){if(save()){screen='levels';paused=true;}}
+      else if(id==='menu-back'){screen=game.phase==='workshop'?'workshop':'battle';}
+      else if(id.startsWith('level:')&&screen==='levels'){
+        const index=Number(id.slice(6));if(Number.isInteger(index)&&index>=0&&index<=profile.unlocked){
+          if(CitadelModel.live.includes(game.phase)||game.phase==='workshop'&&game.wave>0){confirmIndex=index;screen='confirm';}else launch(index);
+        }
+      }
+      else if(id==='confirm'){launch(confirmIndex);}
+      else if(id==='cancel'){screen='levels';confirmIndex=null;}
+      else if(id==='pause'&&CitadelModel.live.includes(game.phase)){paused=!paused;accumulator=0;lastTime=null;save();}
+      else if(id==='resume'){paused=false;lastTime=null;accumulator=0;}
+      else if(id==='sound'){soundOn=!soundOn;save();if(soundOn)sound('build');}
+      else if(id.startsWith('lane:')&&screen==='battle'&&!paused){if(CitadelModel.selectLane(game,id.slice(5)))save();}
+      else if(id==='focus'&&screen==='battle'&&!paused){CitadelModel.focus(game,{hull:'horn',horn:'cannon',cannon:'hull'}[game.focus]);save();}
+      draw();schedule();
+    }
+    function step(dt){
+      const phase=game.phase,shots=game.stats.shots,parts=game.stats.parts,explosions=game.stats.explosions;
+      CitadelModel.advance(game,dt);
+      if(game.stats.shots>shots&&game.clock-lastShotSound>.1){lastShotSound=game.clock;sound('shoot-archer');}
+      if(game.stats.parts>parts||game.stats.explosions>explosions)sound('hit');
+      if(game.phase!==phase){save();if(game.phase==='workshop'){screen='workshop';paused=false;}if(['won','lost'].includes(game.phase))sound(game.phase==='won'?'win':'lose');}
+      if(game.clock-lastSave>=5){lastSave=game.clock;save();}
+    }
+    function schedule(){music();if(framePending||!active())return;framePending=true;const token=generation;
+      requestFrame(time=>{if(token!==generation)return;framePending=false;const dt=lastTime===null?0:Math.min(.08,Math.max(0,(time-lastTime)/1000));lastTime=time;accumulator+=dt;
+        while(accumulator>=.02&&active()){step(.02);accumulator-=.02;}if(!active())accumulator=0;draw();schedule();});
+    }
+    function rect(x,y,w,h,fill='#eee7cd',stroke='#b39c66',r=7){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+    function text(t,x,y,size=14,color='#344b3b',align='left',bold=false){ctx.font=`${bold?700:500} ${size}px "PingFang SC",sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y);}
+    function fit(t,x,y,w,size=13,color='#62745b'){ctx.font=`500 ${size}px "PingFang SC",sans-serif`;let s=String(t);while(s.length>1&&ctx.measureText(s).width>w)s=s.slice(0,-2)+'…';text(s,x,y,size,color);}
+    function button(id,label,x,y,w,h=46,{primary=false,selected=false,disabled=false,detail}={}){
+      rect(x,y,w,h,disabled?'#d5d8c5':primary?'#354f40':selected?'#e7c578':'#f2ecd7',disabled?'#b0b69d':'#b39b65');
+      text(label,x+w/2,y+h*(detail?.36:.5),14,disabled?'#85907a':primary?'#fff0ca':'#354b3b','center',true);
+      if(detail)text(detail,x+w/2,y+h*.73,11,primary?'#d2d8b8':'#65725c','center');
+      controls.push({id,label,x,y,w,h,disabled,selected,detail});
+    }
+    function panel(w=760,h=360){const top=Math.max(insets.top,insets.capsule?.bottom?insets.capsule.bottom+5:0),pw=Math.min(w,width-insets.left-insets.right-26),ph=Math.min(h,height-top-insets.bottom-20);
+      const x=insets.left+(width-insets.left-insets.right-pw)/2,y=top+(height-top-insets.bottom-ph)/2;
+      ctx.fillStyle='#1c3429c8';ctx.fillRect(0,0,width,height);rect(x,y,pw,ph,'#e5e3ca','#c9b579',11);return{x,y,w:pw,h:ph};}
+    function header(){
+      const x=insets.left+10,y=insets.top+4,right=Math.min(width-insets.right-10,insets.capsule?.left?insets.capsule.left-8:width);
+      rect(x-4,y,width-insets.left-insets.right-12,45,'#2e4839ed',null,5);
+      fit(`第${game.level+1}关 · ${level().name}`,x+5,y+14,right-x-155,15,'#f8edc7');
+      text(`第${game.wave}/3波 · 城防 ${game.lives}/${game.maxLives}`,x+5,y+32,11,'#cfdbb5');
+      [['levels','关卡'],['sound',soundOn?'音效':'静音'],['pause','暂停']].forEach(([id,label],i)=>button(id,label,right-(3-i)*49,y,44,44,{disabled:id==='pause'&&!CitadelModel.live.includes(game.phase)}));
+    }
+    function footer(){
+      const x=insets.left+10,right=width-insets.right-10,y=height-insets.bottom-81;
+      rect(x-4,y-4,right-x+8,79,'#d9dec5f5',null);
+      const item=CitadelConfig.items[game.loadout.item].name,core=CitadelConfig.cores[game.loadout.core].name;
+      fit(`${CitadelConfig.evolved(game.loadout)?'进化·':''}${CitadelConfig.weapons[game.loadout.weapon].name} · ${core} · ${item}`,x+2,y+9,right-x-4,12);
+      const ids=['auto',...game.lanes],gap=5,n=ids.length+1,w=(right-x-gap*(n-1))/n;
+      ids.forEach((id,i)=>{
+        const count=id==='auto'?game.enemies.length:game.enemies.filter(e=>e.lane===id).length;
+        button(`lane:${id}`,id==='auto'?'自动':CitadelConfig.directions[id].name,x+i*(w+gap),y+26,w,44,{selected:game.priority===id,detail:count?`${count}名敌兵`:id==='auto'?'自主转向':'暂无敌兵'});
+      });
+      const labels={hull:'拆车架',horn:'断援军',cannon:'废投石'};
+      button('focus',labels[game.focus],x+(n-1)*(w+gap),y+26,w,44,{detail:'点按切换'});
+    }
+    function workshop(){
+      const p=panel(800,332),compact=p.h<300,left=Math.max(124,p.w*.26),rx=p.x+left+18,rw=p.w-left-36,cw=(rw-10)/2;
+      text('城防工坊',p.x+20,p.y+25,22,'#344b3b','left',true);
+      text(`工料 ${profile.materials}`,p.x+p.w-20,p.y+25,16,'#82662f','right',true);
+      const msg=game.wave>0&&game.phase==='workshop'?`第${game.wave}波守住 · 回收${game.lastReward}工料`:`${level().name} · ${level().lanes.length}路来敌 · 过关与重试不重置武器`;
+      fit(msg,p.x+20,p.y+49,p.w-40,12);
+      const vx=p.x+left*.53;
+      CitadelArt.weapon(ctx,profile,vx+14,p.y+(compact?108:116),Math.min(.95,left/175),-Math.PI);
+      text(CitadelConfig.evolved(profile)?'进化弩阵':'老家的城防弩',vx,p.y+(compact?152:164),compact?12:14,'#344b3b','center',true);
+      text(`箭力 ${CitadelConfig.power(profile.attack)}`,vx,p.y+(compact?177:187),13,'#677255','center');
+      text(`${(1/CitadelConfig.interval(profile.speed)).toFixed(2)} 轮/秒`,vx,p.y+(compact?197:208),13,'#677255','center');
+      for(const [i,kind]of ['attack','speed'].entries()){
+        const rank=profile[kind],isAttack=kind==='attack',cost=CitadelConfig.cost(rank);
+        button(`upgrade:${kind}`,isAttack?'提升攻击':'提升攻速',rx+i*(cw+10),p.y+(compact?55:59),cw,compact?44:50,{disabled:rank>=6||profile.materials<cost,
+          detail:rank>=6?`Lv.${rank+1} · 已满级`:isAttack?`${CitadelConfig.power(rank)}→${CitadelConfig.power(rank+1)} · ${cost}工料`:`射速+11% · ${cost}工料`});
+      }
+      if(profile.unlocks.includes('pierce')) {
+        for(const [i,id]of ['pierce','fan'].entries())button(`weapon:${id}`,CitadelConfig.weapons[id].name,rx+i*(cw+10),p.y+(compact?105:118),cw,44,{selected:profile.weapon===id});
+      }else{
+        button('weapon:base','守城单弩',rx,p.y+(compact?105:118),rw,44,{selected:true,detail:'首次缴获后解锁贯穿与散射'});
+      }
+      button('core','切换箭型',rx,p.y+(compact?155:172),cw,44,{disabled:!profile.unlocks.includes('return'),detail:{none:'普通箭',return:'回旋 · 往返命中',split:'裂箭 · 分出副箭'}[profile.core]});
+      button('item','切换道具',rx+cw+10,p.y+(compact?155:172),cw,44,{disabled:!profile.unlocks.includes('frost'),detail:{none:'未装备',frost:'寒霜 · 减速40%',bomb:'殉爆 · 死亡波及'}[profile.item]});
+      if(p.h>=326)fit(profile.item==='bomb'?'6秒内击杀挂弹敌兵，会炸伤周围敌军。':profile.item==='frost'?'寒霜命中步兵：减速40%，持续2秒。':'首波缴获后，工匠会为弩台添上新装。',rx,p.y+249,rw,12);
+      const by=p.y+p.h-(compact?50:56);
+      button('levels','选择关卡',p.x+20,by,Math.min(140,left+5),44);
+      const label=game.phase==='won'||game.phase==='lost'?'重守本关':`迎击第${game.wave+1}波`;
+      button('begin',label,p.x+p.w-192,by,172,44,{primary:true});
+    }
+    function results(){
+      const p=panel(620,290),won=game.phase==='won';
+      text(won?'守住了，城防继续成长！':'城堡失守，兵器成长保留',p.x+22,p.y+35,p.w<500?20:24,'#344b3b','left',true);
+      text(`攻击 Lv.${profile.attack+1} · 攻速 Lv.${profile.speed+1} · 工料 ${profile.materials}`,p.x+22,p.y+76,14);
+      text(`击败 ${game.stats.kills}名 · 拆车 ${game.stats.machines}台 · 死亡爆炸 ${game.stats.explosions}次`,p.x+22,p.y+109,14);
+      fit(won&&game.level===0?'获得回旋箭、裂箭与殉爆印记，工坊里可以换装。':`城防 ${game.lives}/30 · 漏兵 ${game.stats.leaks} · 受投石 ${game.stats.castleHits}`,p.x+22,p.y+140,p.w-44,12);
+      const w=(p.w-54)/2,y=p.y+p.h-108;
+      button(won&&game.level<4?'next':'workshop',won&&game.level<4?`工坊 · 前往第${game.level+2}关`:'继续强化',p.x+20,y,w,48,{primary:true});
+      button(won&&game.level<4?'workshop':'levels',won&&game.level<4?'查看永久城防':'选择关卡',p.x+34+w,y,w,48);
+      text('已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,12,'#69755b','center');
+    }
+    function levels(){
+      ctx.fillStyle='#2e4839f5';ctx.fillRect(0,0,width,height);
+      text('我的城堡 · 出征地图',insets.left+20,insets.top+29,20,'#f7edc8','left',true);
+      const right=Math.min(width-insets.right-20,insets.capsule?.left?insets.capsule.left-8:width);
+      button('menu-back','返回',right-80,insets.top+7,80,44);
+      const avail=width-insets.left-insets.right-36,cols=avail>=510?3:2,w=Math.min(235,(avail-(cols-1)*12)/cols),h=height<360?66:82;
+      const x=insets.left+(width-insets.left-insets.right-cols*w-(cols-1)*12)/2,y=insets.top+67;
+      CitadelConfig.levels.forEach((l,i)=>button(`level:${i}`,`${i+1} ${l.name}`,x+i%cols*(w+12),y+Math.floor(i/cols)*(h+12),w,h,{disabled:i>profile.unlocked,
+        detail:profile.cleared.includes(i)?`已守住 · 城防${profile.bestLives[i]}/30`:i>profile.unlocked?'通关前关解锁':`${l.lanes.length}路 · 城堡${i===0?'偏右':i===2?'偏左':'居中'}`}));
+    }
+    function pausePanel(){const p=panel(460,224);text('已暂停，城防进度已保存',p.x+20,p.y+35,21,'#344b3b','left',true);
+      button('resume','继续战斗',p.x+20,p.y+79,p.w-40,46,{primary:true});button('levels','返回地图',p.x+20,p.y+140,p.w-40,44);}
+    function confirmPanel(){const p=panel(490,218);text('重新出征？',p.x+20,p.y+35,23,'#344b3b','left',true);text('从第一波重新出战，永久城防与工料保留。',p.x+20,p.y+80,p.w<450?12:13);
+      button('confirm','重新出征',p.x+20,p.y+139,(p.w-52)/2,46,{primary:true});button('cancel','返回',p.x+32+(p.w-52)/2,p.y+139,(p.w-52)/2,46);}
+    function errorPanel(){const p=panel(520,226);text('城防进度暂时无法保存',p.x+20,p.y+33,21,'#344b3b','left',true);fit(error,p.x+20,p.y+81,p.w-40,13,'#9a5d43');
+      button('save-retry',game?'重试保存':'重新读取',p.x+20,p.y+145,(p.w-52)/2,46,{primary:true});button('backup','恢复上次备份',p.x+32+(p.w-52)/2,p.y+145,(p.w-52)/2,46);}
+    function draw(){
+      const r=canvas.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1);width=r.width;height=r.height;
+      insets={left:0,right:0,top:0,bottom:0,...window.kingdomInsets?.()};
+      if(canvas.width!==Math.round(width*d)||canvas.height!==Math.round(height*d)){canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);}
+      ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,width,height);ctx.fillStyle='#7e9472';ctx.fillRect(0,0,width,height);controls=[];
+      if(!ready){text(screen==='asset-error'?'资源准备失败':'正在准备城防…',width/2,height/2-20,18,'#fff0c9','center');if(screen==='asset-error')button('assets-retry','重新加载',width/2-76,height/2+16,152,46,{primary:true});}
+      else if(screen==='levels')levels();
+      else if(game){
+        mapRect={x:insets.left+4,y:insets.top+51,w:width-insets.left-insets.right-8,h:Math.max(80,height-insets.top-insets.bottom-141)};
+        CitadelArt.battle(ctx,game,mapRect,{reduced:!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches});header();footer();
+        if(!error){
+          if(screen==='confirm'){controls=[];confirmPanel();}
+          else if(screen==='workshop'){controls=[];workshop();}
+          else if(['won','lost'].includes(game.phase)){controls=[];results();}
+          else if(paused){controls=[];pausePanel();}
+        }
+      }
+      if(error){controls=[];errorPanel();}
+      const summary=error||(game?`第${game.level+1}关 ${level().name}，城防${game.lives}/30，攻击${profile.attack+1}级，攻速${profile.speed+1}级，${screen==='workshop'?`城防工坊，工料${profile.materials}，${CitadelConfig.weapons[profile.weapon].name}，${CitadelConfig.cores[profile.core].name}，${CitadelConfig.items[profile.item].name}`:game.phase==='won'?'守城成功':game.phase==='lost'?'城堡失守':paused?'已暂停':`第${game.wave}/3波`}`:'正在准备');
+      canvas.setAttribute?.('aria-label',summary);
+      const next=JSON.stringify([controls,summary]);if(next!==signature){signature=next;onControls(controls.map(c=>({...c})),summary);}
+      music();
+    }
+    function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+    canvas.addEventListener('pointerdown',e=>{const p=point(e);pointer={...p,id:e.pointerId,control:[...controls].reverse().find(c=>!c.disabled&&p.x>=c.x&&p.x<=c.x+c.w&&p.y>=c.y&&p.y<=c.y+c.h)?.id};canvas.setPointerCapture?.(e.pointerId);});
+    canvas.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;const p=point(e),old=pointer;pointer=null;if(Math.hypot(p.x-old.x,p.y-old.y)>18)return;
+      const c=controls.find(c=>c.id===old.control&&!c.disabled&&p.x>=c.x&&p.x<=c.x+c.w&&p.y>=c.y&&p.y<=c.y+c.h);if(c)dispatch(c.id);
+      else if(!old.control&&active()&&mapRect){const v=CitadelArt.viewport(mapRect),x=(p.x-v.x)/v.k,y=(p.y-v.y)/(v.k*v.squash);
+        if(x<0||x>1040||y<0||y>600)return;
+        const lane=game.lanes.map(id=>{const r=CitadelConfig.route(game.home,id),dx=r.end.x-r.start.x,dy=r.end.y-r.start.y,t=Math.max(0,Math.min(1,((x-r.start.x)*dx+(y-r.start.y)*dy)/(dx*dx+dy*dy)));return{id,d:Math.hypot(x-r.start.x-t*dx,y-r.start.y-t*dy)};}).sort((a,b)=>a.d-b.d)[0];
+        if(lane&&lane.d<60)dispatch('lane:'+lane.id);
+      }
+    });
+    canvas.addEventListener('pointercancel',()=>{pointer=null;});window.addEventListener('resize',()=>{pointer=null;draw();});
+    document.addEventListener('visibilitychange',()=>{generation++;framePending=false;lastTime=null;accumulator=0;pointer=null;
+      if(document.hidden){if(CitadelModel.live.includes(game?.phase))paused=true;if(ready&&game&&!error)save();window.kingdomAudio?.close();webAudio?.suspend?.();}
+      else{draw();schedule();}});
+    async function loadAssets(){const attempt=++assetAttempt;ready=false;screen='loading';draw();try{
+      const loaded=await Promise.all(Object.entries(CitadelConfig.assets).map(([name,file])=>new Promise((resolve,reject)=>{const image=new ImageCtor();image.onload=()=>resolve([name,image]);image.onerror=reject;image.src=assetPath(file);})));if(attempt!==assetAttempt)return;
+      CitadelArt.setAssets(Object.fromEntries(loaded));ready=true;read();draw();schedule();
+    }catch{if(attempt===assetAttempt){screen='asset-error';draw();}}}
+    loadAssets();return{dispatch,draw};
+  }
+  return {start};
+})();

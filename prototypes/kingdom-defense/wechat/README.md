@@ -1,5 +1,19 @@
 # 微信小游戏体验工程
 
+## 当前入口：永久城防与多路来敌
+
+2026-12-09 最新改造已将默认网页和微信构建切换为《王国边境 · 我的城防》。城防攻击、攻速、攻击方式、箭型与自动道具永久保存，过关和重试不重置。五张地图包含偏右、中央、偏左城堡与两至四路敌军；战中点道路切换方向，弩台实际旋转。支持寒霜减速和敌兵死亡爆炸，继续保留敌车木盾、号角、车架及投石架的独立拆解。
+
+构建命令仍为 `node prototypes/kingdom-defense/wechat/build.mjs`，默认 `citadel`，仍关闭广告。新存档键为 `kingdom-defense-citadel-v1`，旧版进度保持独立。永久升级、波次结算与战斗快照一起保存，阶段切换、关键操作、切后台及每5秒检查点写盘，后台时间不推进战斗。
+
+上一版每关重装的五关对照入口为 `siege.html`，构建时用 `KINGDOM_GAME_MODE=siege`；更早的15关塔防仍为 `classic.html` / `KINGDOM_GAME_MODE=classic`。三种模式共用平台适配与王国素材，新版源文件位于 `citadel/`。
+
+验证：`node prototypes/kingdom-defense/tests/citadel-growth.test.mjs` 与 `node prototypes/kingdom-defense/tests/citadel-wechat.test.mjs`。详情见[永久城防改造说明](../永久城防改造说明.md)。
+
+以下保留前两版的历史交付说明；旧版入口与默认构建描述以本段为准。
+
+---
+
 ## 2026-12-09 第一章改造入口
 
 当前默认构建为《王国边境 · 绿谷守城》五关版：`node prototypes/kingdom-defense/wechat/build.mjs`。网页默认入口也已切到同一套玩法。规则、关卡、装配、存档和画布UI来自 `siege/`，微信没有另写一套战斗；网页额外提供与画布按钮对应的键盘和读屏操作。
