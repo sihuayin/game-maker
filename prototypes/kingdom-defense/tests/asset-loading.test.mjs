@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const root=new URL('../',import.meta.url);
 const config=JSON.parse(await readFile(new URL('config/game.json',root),'utf8'));
-const page=await readFile(new URL('index.html',root),'utf8');
+const page=await readFile(new URL('classic.html',root),'utf8');
 const events={},documentEvents={},windowEvents={},requests=[],errors=[];
 const ctx=new Proxy({createPattern:()=>({})},{get:(target,key)=>target[key]??(()=>{})});
 const canvas={getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:360,height:640}),addEventListener:(name,fn)=>{events[name]=fn;}};
@@ -49,7 +49,7 @@ assert.ok(hold.image,'冷启动图片请求已开始');hold.image.onerror();awai
 assert.equal(run('overlay.type'),'error');assert.equal(run('Object.keys(images).length'),0,'冷启动失败释放已完成的图片');
 hold=null;tap('load-retry');await settle();
 assert.equal(run('game.i'),0);
-assert.equal(run('overlay.type'),'welcome');
+assert.equal(run('overlay.type'),'tutorial');
 assert.ok(requests.includes('assets/ground-valley.png')&&requests.includes('assets/bridge-crossing.png'));
 assert.ok(!requests.includes('assets/ground-highlands.png'),'进入首关只请求本关地形');
 assert.ok(!requests.some(name=>name.includes('/highland-')),'首关不加载第二关样板素材');
@@ -59,7 +59,7 @@ const startupCount=requests.length;
 assert.equal(peakInFlight,6,'首关素材请求最多六张同时进行');
 const fullManifest=run('[...new Set([...kingdomSharedAssetNames(content),...content.levels.flatMap(kingdomSceneAssetNames),...content.levels.flatMap(level=>kingdomLevelEnemyAssetNames(content,level)),...kingdomSpecialistAssets(content,4)])]');
 await Promise.all(fullManifest.map(name=>access(new URL(`assets/${name}.png`,root))));
-tap('welcome-campaign');tap('tutorial-skip');
+tap('tutorial-skip');
 
 hold={};
 chooseLevel(1);

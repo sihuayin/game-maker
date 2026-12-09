@@ -1,0 +1,21 @@
+{
+  "format": "kingdom-siege-developer-tools/1",
+  "date": "2026-12-09",
+  "method": "Actual WeChat Developer Tools canvas touches, first clear then recompile and restore; own-game storage read only; not a phone or human playtest.",
+  "developerTools": "2.02.2611301",
+  "firstClear": {
+    "level": 1,
+    "unlocked": 2,
+    "cleared": [
+      1
+    ],
+    "phase": "won",
+    "lives": 13,
+    "build": "fan-split",
+    "evolved": true,
+    "loot": 3,
+    "machines": 4,
+    "kills": 47
+  },
+  "errorFilter": ""
+}

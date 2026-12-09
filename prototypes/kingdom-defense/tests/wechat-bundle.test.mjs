@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
-import {readFile,access,readdir} from 'node:fs/promises';
+import {readFile,access,readdir,mkdtemp} from 'node:fs/promises';
+import {rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import vm from 'node:vm';
-const output=new URL('../dist-wechat/',import.meta.url),bundle=await readFile(new URL('game.js',output),'utf8');
+const classicOutput=await mkdtemp(path.join(tmpdir(),'kingdom-classic-bundle-'));
+process.on('exit',()=>rmSync(classicOutput,{recursive:true,force:true}));
+execFileSync(process.execPath,[new URL('../wechat/build-classic.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:classicOutput},stdio:'pipe'});
+const output=pathToFileURL(classicOutput+'/'),bundle=await readFile(new URL('game.js',output),'utf8');
 const manifest=JSON.parse(await readFile(new URL('game.json',output),'utf8'));
 assert.equal(manifest.deviceOrientation,'landscape','小游戏包请求固定横屏');
 const project=JSON.parse(await readFile(new URL('project.config.json',output),'utf8'));

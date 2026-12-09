@@ -9,7 +9,7 @@ try{
  const reportFile=path.join(dir,'report.json');
  execFileSync(process.execPath,[fileURLToPath(new URL('../wechat/measure.mjs',import.meta.url)),reportFile],{stdio:'pipe'});
  const report=JSON.parse(await readFile(reportFile,'utf8'));
- assert.deepEqual(report.packages.map(pack=>pack.name),['main','battle-assets','chapter-1','chapter-2','chapter-3']);
+ assert.deepEqual(report.packages.map(pack=>pack.name),['main','battle-assets']);
  assert.ok(report.packages.every(pack=>Number.isSafeInteger(pack.bytes)&&pack.bytes>0));
  assert.equal(report.totalBytes,report.packages.reduce((sum,pack)=>sum+pack.bytes,0));
  assert.match(report.buildHash,/^[a-f0-9]{64}$/);

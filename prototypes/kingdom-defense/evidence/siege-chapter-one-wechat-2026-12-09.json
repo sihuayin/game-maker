@@ -1,0 +1,32 @@
+{
+  "format": "kingdom-siege-wechat/1",
+  "date": "2026-12-09",
+  "method": "Generated native bundle in wx API harness; touch-driven five-level campaign, local asset existence, lifecycle, cold resume, package retry and save failure. Not a physical-device or WeChat Developer Tools result.",
+  "cleared": [
+    {
+      "level": 1,
+      "lives": 12,
+      "seconds": 42.88
+    },
+    {
+      "level": 2,
+      "lives": 9,
+      "seconds": 58.14
+    },
+    {
+      "level": 3,
+      "lives": 9,
+      "seconds": 59.42
+    },
+    {
+      "level": 4,
+      "lives": 8,
+      "seconds": 53.24
+    },
+    {
+      "level": 5,
+      "lives": 3,
+      "seconds": 72.44
+    }
+  ]
+}

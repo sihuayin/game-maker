@@ -1,5 +1,30 @@
 # 微信小游戏体验工程
 
+## 2026-12-09 第一章改造入口
+
+当前默认构建为《王国边境 · 绿谷守城》五关版：`node prototypes/kingdom-defense/wechat/build.mjs`。网页默认入口也已切到同一套玩法。规则、关卡、装配、存档和画布UI来自 `siege/`，微信没有另写一套战斗；网页额外提供与画布按钮对应的键盘和读屏操作。
+
+第一批包含绿谷第一战、盾车坡道、号角营地、辎重车队、绿谷合围。每关四队接敌，两次二选一装配，第三次回收自动进化；城墙弓手与支援连弩自动清理步兵。第四关在两种手工配置中选择其一，重开可能不同；存档恢复与当前战斗保持相同配置。
+
+新版存档键为 `kingdom-defense-siege-progress-v1`，记录解锁、通关、最佳城防、胜利装配和当前战斗完整快照。每次阶段切换、关键操作、切后台和战斗每5秒保存；强制结束进程可能回到最近检查点。回前台或冷启动恢复战斗时先暂停，点击继续才推进。写入失败暂停并允许重试；损坏存档不自动清空，提供明确恢复上次备份的操作。旧塔防进度使用原键，保留且不映射成新玩法通关。
+
+默认包仍关闭广告；永久攻城装备、挑战掉落与15关完整战役不在第一批实现范围。新包在 `resources/` 中包含本章10张共享图片和本地声音。旧构建遗留文件不会删除，会从当前项目打包中排除。
+
+旧15关对照网页：`classic.html`。需要生成旧版微信包时执行 `KINGDOM_GAME_MODE=classic KINGDOM_WECHAT_OUTPUT=/tmp/kingdom-classic node prototypes/kingdom-defense/wechat/build.mjs`，建议使用独立输出目录。
+
+验证命令：
+
+- `node prototypes/kingdom-defense/tests/siege-campaign.test.mjs`：五关×四装配×三种目标策略，共60条模型对照，以及存档、解锁和备份。
+- `node prototypes/kingdom-defense/tests/siege-wechat.test.mjs`：实际生成包在模拟wx环境中用触摸操作连续完成五关，检查素材、前后台、冷启动、锁关、资源重试和写盘失败恢复。
+- `node prototypes/kingdom-defense/tests/wechat-no-ads-build.test.mjs`：广告位环境变量不启用第一批广告。
+- `node prototypes/kingdom-defense/tests/wechat-size-report.test.mjs`：干净构建原始文件体积与可重复性。
+
+模型与wx接口测试不等于真人试玩、手机性能或真机验收。本机开发者工具的实际检查另见第一批交付记录。
+
+以下文档保留旧15关版本的实现背景；其中关卡、入口和分包描述只适用于 `classic` 构建。
+
+---
+
 从仓库根目录执行 `node prototypes/kingdom-defense/wechat/build.mjs`，生成 `prototypes/kingdom-defense/dist-wechat/`。该目录包含小游戏入口、配置和素材分包；核心塔防规则、关卡、画布界面均从现有游戏构建，不另外维护一份玩法实现。
 
 在微信开发者工具中导入生成目录，使用测试号进行体验；正式发布需自行配置小游戏账号的 AppID，并核对平台及主管部门的最新要求。生成目录是体验工程，不代表可以发布。

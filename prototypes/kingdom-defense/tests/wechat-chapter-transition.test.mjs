@@ -19,7 +19,7 @@ try{
   await copyFile(path.join(source,'assets/ground-valley.png'),path.join(project,'assets',`ground-${theme}.png`));
  }
  await mkdir(path.join(project,'config'));await writeFile(path.join(project,'config/game.json'),JSON.stringify(config));
- execFileSync(process.execPath,[path.join(project,'wechat/build.mjs')],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:output},stdio:'pipe'});
+ execFileSync(process.execPath,[path.join(project,'wechat/build-classic.mjs')],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:output},stdio:'pipe'});
  let bundle=await readFile(path.join(output,'game.js'),'utf8');
  const marker='\n}\nfunction load(){';assert.ok(bundle.includes(marker));
  bundle=bundle.replace(marker,"\nglobalThis.harness={open:openKingdomLevel,action:performHud,state:()=>({level:game?.i,overlay:overlay?.type,paused:game?.paused})};"+marker);

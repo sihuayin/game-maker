@@ -9,7 +9,7 @@ try{
  await writeFile(path.join(dir,'resources/assets/obsolete.png'),'old');
  await writeFile(path.join(dir,'resources/assets/private.txt'),'private');
  await writeFile(path.join(dir,'project.config.json'),JSON.stringify({appid:'saved-id',packOptions:{ignore:[{type:'folder',value:'./resources/assets/'},{type:'folder',value:'chapter-1/'},{type:'folder',value:'chapter-2'},{type:'file',value:'resources/game.js'},{type:'file',value:'game.js'},{type:'file',value:'game.json'},{type:'file',value:'chapter-1/assets/royal-keep.png'},{type:'folder',value:'private-notes'},{type:'file',value:'./resources/assets/obsolete.png'}]}}));
- execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
+ execFileSync(process.execPath,[new URL('../wechat/build-classic.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
  const config=JSON.parse(await readFile(path.join(dir,'project.config.json'),'utf8'));
  assert.equal(config.appid,'saved-id');
  assert.ok(!config.packOptions.ignore.some(item=>item.value==='./resources/assets/'),'不能忽略包含运行素材的目录');
@@ -20,10 +20,10 @@ try{
  assert.ok(config.packOptions.ignore.some(item=>item.value==='resources/assets/private.txt'),'原本忽略目录中的其他文件保持排除');
  assert.ok(config.packOptions.ignore.some(item=>item.value==='private-notes'),'保留无关忽略规则');
  await writeFile(path.join(dir,'resources/assets/private-2.txt'),'later');
- execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
+ execFileSync(process.execPath,[new URL('../wechat/build-classic.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
  const rebuilt=JSON.parse(await readFile(path.join(dir,'project.config.json'),'utf8'));
  assert.ok(rebuilt.packOptions.ignore.some(item=>item.value==='resources/assets/private-2.txt'),'后续构建继续遵守原目录排除意图');
- execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
+ execFileSync(process.execPath,[new URL('../wechat/build-classic.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
  const third=JSON.parse(await readFile(path.join(dir,'project.config.json'),'utf8'));
  assert.equal(third.packOptions.ignore.filter(item=>item.value.replace(/^\.\//,'')==='resources/assets/obsolete.png').length,1,'路径前缀不同的旧素材规则不重复');
  assert.equal(third.packOptions.ignore.filter(item=>item.value==='resources/assets/private.txt').length,1,'重复构建不累积忽略项');

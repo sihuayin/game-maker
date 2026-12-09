@@ -13,6 +13,6 @@ assert.ok(original.levels[7].waves.every(w=>w.spawns.every(s=>s.enemy!=='enginee
 vm.runInContext("localStorage.setItem('kingdom-defense-progress-v1','changed')",world);
 assert.equal(nativeStore.get('kingdom-defense-progress-v1'),'original','实验进度与正式存档隔离');
 const page=await readFile(new URL('engineer-experiment.html',base),'utf8');
-const main=await readFile(new URL('index.html',base),'utf8');
+const main=await readFile(new URL('classic.html',base),'utf8');
 assert.equal(page.replace('<title>第八关工兵实验 · 临时存档</title>',`<title>${original.title}</title>`).replace('<script src="engineer-experiment.js"></script>\n',''),main,'实验入口与正式资源引用保持同步');
 console.log('可操作工兵实验的波次、存档隔离与入口资源通过');

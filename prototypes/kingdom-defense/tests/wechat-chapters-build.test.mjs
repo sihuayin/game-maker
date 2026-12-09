@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
 const dir=await mkdtemp(path.join(tmpdir(),'kingdom-chapters-'));
 try{
- execFileSync(process.execPath,[new URL('wechat/build.mjs',root).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
+ execFileSync(process.execPath,[new URL('wechat/build-classic.mjs',root).pathname],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:dir}});
  const manifest=JSON.parse(await readFile(path.join(dir,'game.json'),'utf8'));
  assert.deepEqual(manifest.subpackages.map(p=>p.name),['battle-assets','chapter-1','chapter-2','chapter-3']);
  const config=JSON.parse(await readFile(new URL('config/game.json',root),'utf8'));

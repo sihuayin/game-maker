@@ -1,0 +1,607 @@
+{
+  "format": "kingdom-siege-chapter-one/1",
+  "date": "2026-12-09",
+  "method": "Deterministic model stepping; no inference of human comprehension, win rate or retention.",
+  "runs": [
+    {
+      "level": 1,
+      "build": "pierce-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 12,
+      "seconds": 42.88,
+      "leaks": 0,
+      "bombardments": 2
+    },
+    {
+      "level": 1,
+      "build": "pierce-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 12,
+      "seconds": 57.62,
+      "leaks": 0,
+      "bombardments": 2
+    },
+    {
+      "level": 1,
+      "build": "pierce-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 12,
+      "seconds": 55.82,
+      "leaks": 0,
+      "bombardments": 2
+    },
+    {
+      "level": 1,
+      "build": "pierce-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 11,
+      "seconds": 57.28,
+      "leaks": 0,
+      "bombardments": 3
+    },
+    {
+      "level": 1,
+      "build": "pierce-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 66.62,
+      "leaks": 0,
+      "bombardments": 4
+    },
+    {
+      "level": 1,
+      "build": "pierce-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 11,
+      "seconds": 63.02,
+      "leaks": 0,
+      "bombardments": 3
+    },
+    {
+      "level": 1,
+      "build": "fan-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 36.32,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 1,
+      "build": "fan-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 44.42,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 1,
+      "build": "fan-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 42.12,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 1,
+      "build": "fan-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 37.84,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 1,
+      "build": "fan-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 43.64,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 1,
+      "build": "fan-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 42.88,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 2,
+      "build": "pierce-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 9,
+      "seconds": 58.14,
+      "leaks": 3,
+      "bombardments": 2
+    },
+    {
+      "level": 2,
+      "build": "pierce-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 9,
+      "seconds": 78,
+      "leaks": 1,
+      "bombardments": 4
+    },
+    {
+      "level": 2,
+      "build": "pierce-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 73.5,
+      "leaks": 0,
+      "bombardments": 4
+    },
+    {
+      "level": 2,
+      "build": "pierce-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 6,
+      "seconds": 76.14,
+      "leaks": 3,
+      "bombardments": 5
+    },
+    {
+      "level": 2,
+      "build": "pierce-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 7,
+      "seconds": 90.6,
+      "leaks": 1,
+      "bombardments": 6
+    },
+    {
+      "level": 2,
+      "build": "pierce-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 9,
+      "seconds": 87,
+      "leaks": 0,
+      "bombardments": 5
+    },
+    {
+      "level": 2,
+      "build": "fan-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 58.58,
+      "leaks": 3,
+      "bombardments": 3
+    },
+    {
+      "level": 2,
+      "build": "fan-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 4,
+      "seconds": 65,
+      "leaks": 7,
+      "bombardments": 3
+    },
+    {
+      "level": 2,
+      "build": "fan-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 61.96,
+      "leaks": 3,
+      "bombardments": 3
+    },
+    {
+      "level": 2,
+      "build": "fan-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 57.02,
+      "leaks": 3,
+      "bombardments": 3
+    },
+    {
+      "level": 2,
+      "build": "fan-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 4,
+      "seconds": 64.2,
+      "leaks": 7,
+      "bombardments": 3
+    },
+    {
+      "level": 2,
+      "build": "fan-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 63.44,
+      "leaks": 3,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "pierce-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 9,
+      "seconds": 59.42,
+      "leaks": 3,
+      "bombardments": 2
+    },
+    {
+      "level": 3,
+      "build": "pierce-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 11,
+      "seconds": 77.74,
+      "leaks": 1,
+      "bombardments": 2
+    },
+    {
+      "level": 3,
+      "build": "pierce-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 12,
+      "seconds": 70.54,
+      "leaks": 0,
+      "bombardments": 2
+    },
+    {
+      "level": 3,
+      "build": "pierce-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 78.86,
+      "leaks": 3,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "pierce-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 96.28,
+      "leaks": 1,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "pierce-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 11,
+      "seconds": 89.98,
+      "leaks": 0,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "fan-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 6,
+      "seconds": 73.76,
+      "leaks": 5,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "fan-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 4,
+      "seconds": 74.98,
+      "leaks": 7,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "fan-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 9,
+      "seconds": 84.1,
+      "leaks": 2,
+      "bombardments": 3
+    },
+    {
+      "level": 3,
+      "build": "fan-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 7,
+      "seconds": 61.6,
+      "leaks": 5,
+      "bombardments": 2
+    },
+    {
+      "level": 3,
+      "build": "fan-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 5,
+      "seconds": 69.66,
+      "leaks": 7,
+      "bombardments": 2
+    },
+    {
+      "level": 3,
+      "build": "fan-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 68.14,
+      "leaks": 2,
+      "bombardments": 2
+    },
+    {
+      "level": 4,
+      "build": "pierce-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 53.24,
+      "leaks": 6,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "pierce-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 11,
+      "seconds": 73.34,
+      "leaks": 3,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "pierce-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 14,
+      "seconds": 69.74,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "pierce-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 8,
+      "seconds": 62.06,
+      "leaks": 6,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "pierce-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 11,
+      "seconds": 83.06,
+      "leaks": 3,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "pierce-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 14,
+      "seconds": 79.46,
+      "leaks": 0,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "fan-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 48.08,
+      "leaks": 4,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "fan-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 6,
+      "seconds": 59.92,
+      "leaks": 8,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "fan-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 57.66,
+      "leaks": 1,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "fan-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 50.36,
+      "leaks": 4,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "fan-split",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 6,
+      "seconds": 58.4,
+      "leaks": 8,
+      "bombardments": 1
+    },
+    {
+      "level": 4,
+      "build": "fan-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 13,
+      "seconds": 58.4,
+      "leaks": 1,
+      "bombardments": 1
+    },
+    {
+      "level": 5,
+      "build": "pierce-return",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 3,
+      "seconds": 72.44,
+      "leaks": 6,
+      "bombardments": 5
+    },
+    {
+      "level": 5,
+      "build": "pierce-return",
+      "policy": "pods",
+      "phase": "won",
+      "lives": 3,
+      "seconds": 92.98,
+      "leaks": 6,
+      "bombardments": 5
+    },
+    {
+      "level": 5,
+      "build": "pierce-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 9,
+      "seconds": 85.5,
+      "leaks": 0,
+      "bombardments": 5
+    },
+    {
+      "level": 5,
+      "build": "pierce-split",
+      "policy": "hull",
+      "phase": "lost",
+      "lives": 0,
+      "seconds": 94.32,
+      "leaks": 6,
+      "bombardments": 8
+    },
+    {
+      "level": 5,
+      "build": "pierce-split",
+      "policy": "pods",
+      "phase": "lost",
+      "lives": 0,
+      "seconds": 108.52,
+      "leaks": 6,
+      "bombardments": 8
+    },
+    {
+      "level": 5,
+      "build": "pierce-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 5,
+      "seconds": 110.52,
+      "leaks": 0,
+      "bombardments": 9
+    },
+    {
+      "level": 5,
+      "build": "fan-return",
+      "policy": "hull",
+      "phase": "lost",
+      "lives": 0,
+      "seconds": 80.54,
+      "leaks": 9,
+      "bombardments": 5
+    },
+    {
+      "level": 5,
+      "build": "fan-return",
+      "policy": "pods",
+      "phase": "lost",
+      "lives": 0,
+      "seconds": 63.32,
+      "leaks": 11,
+      "bombardments": 3
+    },
+    {
+      "level": 5,
+      "build": "fan-return",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 2,
+      "seconds": 89.98,
+      "leaks": 6,
+      "bombardments": 6
+    },
+    {
+      "level": 5,
+      "build": "fan-split",
+      "policy": "hull",
+      "phase": "won",
+      "lives": 2,
+      "seconds": 80.64,
+      "leaks": 7,
+      "bombardments": 5
+    },
+    {
+      "level": 5,
+      "build": "fan-split",
+      "policy": "pods",
+      "phase": "lost",
+      "lives": 0,
+      "seconds": 69.44,
+      "leaks": 11,
+      "bombardments": 3
+    },
+    {
+      "level": 5,
+      "build": "fan-split",
+      "policy": "opening",
+      "phase": "won",
+      "lives": 3,
+      "seconds": 86.92,
+      "leaks": 6,
+      "bombardments": 5
+    }
+  ]
+}

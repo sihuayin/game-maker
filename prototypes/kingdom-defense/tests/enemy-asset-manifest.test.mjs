@@ -32,7 +32,7 @@ try{
  await cp(path.join(source,'assets'),path.join(project,'assets'),{recursive:true});
  await mkdir(path.join(project,'config'));await writeFile(path.join(project,'config/game.json'),JSON.stringify(config));
  for(const asset of bossAssets){const destination=path.join(project,'assets',`${asset}.png`);await mkdir(path.dirname(destination),{recursive:true});await copyFile(path.join(source,'assets/portrait-brute.png'),destination);}
- execFileSync(process.execPath,[path.join(project,'wechat/build.mjs')],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:output}});
+ execFileSync(process.execPath,[path.join(project,'wechat/build-classic.mjs')],{env:{...process.env,KINGDOM_WECHAT_OUTPUT:output}});
  const {subpackages}=JSON.parse(await readFile(path.join(output,'game.json'),'utf8'));
  for(const asset of bossAssets){
   const present=[];
