@@ -37,6 +37,7 @@ const CitadelApp = (() => {
       }
       else if(id==='upgrade:attack'&&screen==='workshop')edit(()=>store.upgrade(game,'attack'));
       else if(id==='upgrade:speed'&&screen==='workshop')edit(()=>store.upgrade(game,'speed'));
+      else if(id==='upgrade:heads'&&screen==='workshop')edit(()=>store.upgrade(game,'heads'));
       else if(id.startsWith('weapon:')&&screen==='workshop')edit(()=>store.equip(game,'weapon',id.slice(7)));
       else if(id==='core'&&screen==='workshop')cycle('core',CitadelConfig.cores);
       else if(id==='item'&&screen==='workshop')cycle('item',CitadelConfig.items);
@@ -72,11 +73,11 @@ const CitadelApp = (() => {
     }
     function rect(x,y,w,h,fill='#eee7cd',stroke='#b39c66',r=7){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
     function text(t,x,y,size=14,color='#344b3b',align='left',bold=false){ctx.font=`${bold?700:500} ${size}px "PingFang SC",sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y);}
-    function fit(t,x,y,w,size=13,color='#62745b'){ctx.font=`500 ${size}px "PingFang SC",sans-serif`;let s=String(t);while(s.length>1&&ctx.measureText(s).width>w)s=s.slice(0,-2)+'…';text(s,x,y,size,color);}
+    function fit(t,x,y,w,size=13,color='#62745b',align='left'){ctx.font=`500 ${size}px "PingFang SC",sans-serif`;let s=String(t);while(s.length>1&&ctx.measureText(s).width>w)s=s.slice(0,-2)+'…';text(s,x,y,size,color,align);}
     function button(id,label,x,y,w,h=46,{primary=false,selected=false,disabled=false,detail}={}){
       rect(x,y,w,h,disabled?'#d5d8c5':primary?'#354f40':selected?'#e7c578':'#f2ecd7',disabled?'#b0b69d':'#b39b65');
       text(label,x+w/2,y+h*(detail?.36:.5),14,disabled?'#85907a':primary?'#fff0ca':'#354b3b','center',true);
-      if(detail)text(detail,x+w/2,y+h*.73,11,primary?'#d2d8b8':'#65725c','center');
+      if(detail)fit(detail,x+w/2,y+h*.73,w-8,11,primary?'#d2d8b8':'#65725c','center');
       controls.push({id,label,x,y,w,h,disabled,selected,detail});
     }
     function panel(w=760,h=360){const top=Math.max(insets.top,insets.capsule?.bottom?insets.capsule.bottom+5:0),pw=Math.min(w,width-insets.left-insets.right-26),ph=Math.min(h,height-top-insets.bottom-20);
@@ -93,12 +94,14 @@ const CitadelApp = (() => {
       const x=insets.left+10,right=width-insets.right-10,y=height-insets.bottom-81;
       rect(x-4,y-4,right-x+8,79,'#d9dec5f5',null);
       const item=CitadelConfig.items[game.loadout.item].name,core=CitadelConfig.cores[game.loadout.core].name;
-      fit(`${CitadelConfig.evolved(game.loadout)?'进化·':''}${CitadelConfig.weapons[game.loadout.weapon].name} · ${core} · ${item}`,x+2,y+9,right-x-4,12);
+      const roads=CitadelModel.threats(game).length,heads=game.heads.length,mode=!roads?'待敌':heads<roads?'轮转补防':heads>roads?'余弩齐射':'多路分守';
+      fit(`${heads}座弩头 · ${mode} · ${CitadelConfig.weapons[game.loadout.weapon].name} · ${core} · ${item}`,x+2,y+9,right-x-4,12);
       const ids=['auto',...game.lanes],gap=5,n=ids.length+1,w=(right-x-gap*(n-1))/n;
       ids.forEach((id,i)=>{
         const units=[...game.enemies,...game.machines.filter(m=>!m.dead)].filter(e=>id==='auto'||e.lane===id),cars=units.filter(e=>e.type).length;
         const inRange=units.some(e=>e.parts?e.parts.some(p=>!p.dead&&CitadelModel.withinRange(game,p)):CitadelModel.withinRange(game,e));
-        const count=units.length-cars,detail=units.length?`${count}兵${cars?`·${cars}车`:''}${inRange?'':'·接近'}`:id==='auto'?'自主转向':'暂无敌军';
+        const assigned=id==='auto'?heads:game.heads.filter(h=>h.lane===id).length;
+        const count=units.length-cars,detail=units.length?`${count}兵${cars?`·${cars}车`:''}${inRange?(assigned?`·${assigned}弩`:'·待轮转'):'·接近'}`:id==='auto'?'最近优先':'暂无敌军';
         button(`lane:${id}`,id==='auto'?'自动':CitadelConfig.directions[id].name,x+i*(w+gap),y+26,w,44,{selected:game.priority===id,detail});
       });
       const labels={hull:'拆车架',horn:'断援军',cannon:'废投石'};
@@ -111,15 +114,17 @@ const CitadelApp = (() => {
       const msg=game.wave>0&&game.phase==='workshop'?`第${game.wave}波守住 · 回收${game.lastReward}工料`:`${level().name} · ${level().lanes.length}路来敌 · 过关与重试不重置武器`;
       fit(msg,p.x+20,p.y+49,p.w-40,12);
       const vx=p.x+left*.53;
-      CitadelArt.weapon(ctx,profile,vx+14,p.y+(compact?108:116),Math.min(.95,left/175),-Math.PI);
-      text(CitadelConfig.evolved(profile)?'进化弩阵':'老家的城防弩',vx,p.y+(compact?152:164),compact?12:14,'#344b3b','center',true);
+      CitadelArt.weapon(ctx,profile,vx+14,p.y+(compact?108:116)-(profile.heads>=3?12:0),Math.min(.95,left/175),-Math.PI);
+      text(`${profile.heads}座${CitadelConfig.evolved(profile)?'进化弩头':'城防弩头'}`,vx,p.y+(compact?152:164),compact?12:14,'#344b3b','center',true);
       text(`箭力 ${CitadelConfig.power(profile.attack)}`,vx,p.y+(compact?177:187),13,'#677255','center');
       text(`${(1/CitadelConfig.interval(profile.speed)).toFixed(2)} 轮/秒`,vx,p.y+(compact?197:208),13,'#677255','center');
+      const uw=(rw-12)/3;
       for(const [i,kind]of ['attack','speed'].entries()){
         const rank=profile[kind],isAttack=kind==='attack',cost=CitadelConfig.cost(rank);
-        button(`upgrade:${kind}`,isAttack?'提升攻击':'提升攻速',rx+i*(cw+10),p.y+(compact?55:59),cw,compact?44:50,{disabled:rank>=6||profile.materials<cost,
+        button(`upgrade:${kind}`,isAttack?'提升攻击':'提升攻速',rx+i*(uw+6),p.y+(compact?55:59),uw,compact?44:50,{disabled:rank>=6||profile.materials<cost,
           detail:rank>=6?`Lv.${rank+1} · 已满级`:isAttack?`${CitadelConfig.power(rank)}→${CitadelConfig.power(rank+1)} · ${cost}工料`:`射速+11% · ${cost}工料`});
       }
+      button('upgrade:heads','扩建弩头',rx+2*(uw+6),p.y+(compact?55:59),uw,compact?44:50,{disabled:profile.heads>=4||profile.materials<CitadelConfig.headCost(profile.heads),detail:profile.heads>=4?'4座 · 已满编':`${profile.heads}→${profile.heads+1}座 · ${CitadelConfig.headCost(profile.heads)}工料`});
       if(profile.unlocks.includes('pierce')) {
         for(const [i,id]of ['pierce','fan'].entries())button(`weapon:${id}`,CitadelConfig.weapons[id].name,rx+i*(cw+10),p.y+(compact?105:118),cw,44,{selected:profile.weapon===id});
       }else{
@@ -136,7 +141,7 @@ const CitadelApp = (() => {
     function results(){
       const p=panel(620,290),won=game.phase==='won';
       text(won?'守住了，城防继续成长！':'城堡失守，兵器成长保留',p.x+22,p.y+35,p.w<500?20:24,'#344b3b','left',true);
-      text(`攻击 Lv.${profile.attack+1} · 攻速 Lv.${profile.speed+1} · 工料 ${profile.materials}`,p.x+22,p.y+76,14);
+      text(`${profile.heads}座弩头 · 攻击 Lv.${profile.attack+1} · 攻速 Lv.${profile.speed+1} · 工料 ${profile.materials}`,p.x+22,p.y+76,14);
       text(`击败 ${game.stats.kills}名 · 拆车 ${game.stats.machines}台 · 死亡爆炸 ${game.stats.explosions}次`,p.x+22,p.y+109,14);
       fit(won&&game.level===0?'获得回旋箭、裂箭与殉爆印记，工坊里可以换装。':`城防 ${game.lives}/30 · 漏兵 ${game.stats.leaks} · 受投石 ${game.stats.castleHits}`,p.x+22,p.y+140,p.w-44,12);
       const w=(p.w-54)/2,y=p.y+p.h-108;
@@ -178,7 +183,7 @@ const CitadelApp = (() => {
         }
       }
       if(error){controls=[];errorPanel();}
-      const summary=error||(game?`第${game.level+1}关 ${level().name}，城防${game.lives}/30，攻击${profile.attack+1}级，攻速${profile.speed+1}级，${screen==='workshop'?`城防工坊，工料${profile.materials}，${CitadelConfig.weapons[profile.weapon].name}，${CitadelConfig.cores[profile.core].name}，${CitadelConfig.items[profile.item].name}`:game.phase==='won'?'守城成功':game.phase==='lost'?'城堡失守':paused?'已暂停':`第${game.wave}/3波`}`:'正在准备');
+      const summary=error||(game?`第${game.level+1}关 ${level().name}，城防${game.lives}/30，${profile.heads}座弩头，攻击${profile.attack+1}级，攻速${profile.speed+1}级，${screen==='workshop'?`城防工坊，工料${profile.materials}，${CitadelConfig.weapons[profile.weapon].name}，${CitadelConfig.cores[profile.core].name}，${CitadelConfig.items[profile.item].name}`:game.phase==='won'?'守城成功':game.phase==='lost'?'城堡失守':paused?'已暂停':`第${game.wave}/3波`}`:'正在准备');
       canvas.setAttribute?.('aria-label',summary);
       const next=JSON.stringify([controls,summary]);if(next!==signature){signature=next;onControls(controls.map(c=>({...c})),summary);}
       music();

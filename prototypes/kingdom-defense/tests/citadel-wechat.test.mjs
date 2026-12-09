@@ -43,16 +43,18 @@ try {
   const clears=[],seenVehicles=new Map(),vehicleTypes=new Set();let movingVehicles=false,n=0;
   while(n++<22000) {
     const p=game.value(),s=p.active;
-    assert.equal(s.version,2);
+    assert.equal(s.version,3);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
     for(const m of s.machines){const id=`${s.runId}:${m.id}`;vehicleTypes.add(m.type);if(seenVehicles.has(id)&&m.d>seenVehicles.get(id))movingVehicles=true;seenVehicles.set(id,m.d);}
     if(s.phase==='won') {
-      clears.push({level:s.level+1,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks});
+      clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos});
       if(s.level===4)break;
       game.tap(`工坊 · 前往第${s.level+2}关`);
       assert.equal(game.value().attack,p.attack,'next level carries attack');assert.equal(game.value().core,p.core,'next level carries arrow type');
+      assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
     } else if(s.phase==='lost')throw new Error(`native reference path lost at ${s.level+1}`);
     if(game.labels().some(t=>/^迎击第\d波$/.test(t))) {
+      game.tap('扩建弩头');
       for(let i=0;i<2;i++){const current=game.value();game.tap(current.attack<=current.speed?'提升攻击':'提升攻速');}
       let current=game.value();
       if(current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
@@ -62,12 +64,13 @@ try {
     game.step();
   }
   assert.equal(clears.length,5,'all five native maps cleared');
+  assert.equal(clears.at(-1).heads,4);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
   game.tap('选择关卡');game.tap('2 十字哨堡');assert.equal(game.value().active.level,1);
-  assert.equal(game.value().attack,6);game.tap('迎击第1波');game.tap('东路');game.tap('暂停');
+  assert.equal(game.value().heads,4);game.tap('迎击第1波');game.tap('东路');game.tap('暂停');
   assert.equal(game.value().active.priority,'east');
   const saved=game.value().active;game=await launch();assert.deepEqual(game.value().active,saved);assert.ok(game.labels().includes('继续战斗'));
   game.tap('继续战斗');refuse=true;game.tap('暂停');assert.ok(game.labels().includes('重试保存'));refuse=false;game.tap('重试保存');

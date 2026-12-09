@@ -2,7 +2,7 @@
 
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
-  const empty=()=>({version:1,revision:0,serial:0,materials:40,attack:0,speed:0,weapon:'base',core:'none',item:'none',
+  const empty=()=>({version:1,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
     unlocked:0,cleared:[],bestLives:{},unlocks:['base','none'],muted:false,active:null});
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
@@ -19,6 +19,7 @@ const CitadelProgress = (() => {
       if(raw==null||raw===''){profile=empty();return copy(profile);}
       let p;try{p=JSON.parse(raw);}catch{throw new Error('城防存档损坏，原记录已保留');}
       if(!valid(p))throw new Error('城防存档不完整，原记录已保留');
+      p.heads??=1;
       if(p.active)p.active=CitadelModel.restore(p.active);
       profile=p;return copy(profile);
     }
@@ -50,7 +51,7 @@ const CitadelProgress = (() => {
     }
     function save(state,muted=profile?.muted??false) {
       if(!profile)load();const p=copy(profile);
-      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);settle(p,s);if(['workshop','won','lost'].includes(s.phase))s.loadout=CitadelModel.loadout(p);p.active=s;}
+      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
     }
     function launch(index) {
@@ -62,10 +63,11 @@ const CitadelProgress = (() => {
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
-      p.active=CitadelModel.restore(state);p.active.loadout=CitadelModel.loadout(p);
+      p.active=CitadelModel.restore(state);CitadelModel.equip(p.active,p);
       return {ok:true,profile:write(p)};
     }
     function upgrade(state,kind) {
+      if(kind==='heads')return edit(state,p=>{const count=p.heads,cost=CitadelConfig.headCost(count);if(count>=4||p.materials<cost)return false;p.materials-=cost;p.heads++;return true;});
       if(!['attack','speed'].includes(kind))return {ok:false,profile:copy(profile)};
       return edit(state,p=>{const rank=p[kind],cost=CitadelConfig.cost(rank);if(rank>=6||p.materials<cost)return false;p.materials-=cost;p[kind]++;return true;});
     }

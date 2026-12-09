@@ -59,10 +59,14 @@ const CitadelConfig = (() => {
   const power = rank => 28 + rank * 9;
   const interval = rank => +(.86 * Math.pow(.9, rank)).toFixed(3);
   const cost = rank => 40 + rank * 25;
+  const headCost = count => 60 + (count-1)*65;
+  function mounts(count=1) {
+    return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
+  }
   const evolved = profile => profile.attack >= 3 && profile.speed >= 2;
   function route(home, id) {
     const start = directions[id];
     return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
   }
-  return {version:2,title:'王国边境 · 我的城防',attackRange,vehicles,directions,weapons,cores,items,levels,assets,power,interval,cost,evolved,route};
+  return {version:3,title:'王国边境 · 我的城防',attackRange,vehicles,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
 })();

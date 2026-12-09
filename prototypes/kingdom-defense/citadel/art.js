@@ -5,17 +5,24 @@ const CitadelArt = (() => {
   function label(c,t,x,y,size=16,color='#f7edcb') {c.font=`600 ${size/projection}px "PingFang SC",sans-serif`;c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y);}
   function sprite(c,name,x,y,w,h) {const im=assets[name];if(im?.width)c.drawImage(im,x-w/2,y-h/2/projection,w,h/projection);}
   function box(c,x,y,w,h,fill,stroke='#344838') {c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,4);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
-  function weapon(c,loadout,x,y,scale=1,angle=-Math.PI) {
+  function singleWeapon(c,loadout,x,y,scale,angle,recoil=0) {
     c.save();c.translate(x,y);c.scale(1,1/projection);
-    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:CitadelConfig.evolved(loadout)},0,0,scale,Math.atan2(Math.sin(angle)*projection,Math.cos(angle)),0);c.restore();
+    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:CitadelConfig.evolved(loadout)},0,0,scale,Math.atan2(Math.sin(angle)*projection,Math.cos(angle)),recoil);c.restore();
+  }
+  function weapon(c,loadout,x,y,scale=1,angle=-Math.PI,heads=null,clock=0) {
+    const count=loadout.heads??1,mounts=CitadelConfig.mounts(count),factor=count===1?1:count===2?.65:.52;
+    mounts.forEach((m,i)=>{const a=heads?.[i].angle??angle+(count===1?0:(i-(count-1)/2)*.34),flash=heads?Math.max(0,1-(clock-heads[i].firedAt)/.16):0;
+      singleWeapon(c,loadout,x+m.x*scale/.68,y+m.y*scale/.68,scale*factor,a,flash*.2);
+      if(flash>0){c.fillStyle=`rgba(255,224,142,${flash})`;c.beginPath();c.arc(x+m.x*scale/.68+Math.cos(a)*35,y+m.y*scale/.68+Math.sin(a)*35,6*flash,0,Math.PI*2);c.fill();}
+    });
   }
   function home(c,s,scale=1) {
     c.save();c.translate(s.home.x,s.home.y);
     c.fillStyle='#38503c44';c.beginPath();c.ellipse(0,31,65,25,0,0,Math.PI*2);c.fill();
     sprite(c,'castle',0,20,108,122);
     // The rotating weapon sits on the home keep's upper stone platform.
-    c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,40,22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
-    weapon(c,s.loadout,0,-8,.68*scale,s.angle);
+    c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,s.heads.length>1?59:40,s.heads.length>1?40:22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
+    weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock);
     if(s.loadout.item!=='none') {
       c.strokeStyle=s.loadout.item==='frost'?'#9edbd9':'#e7ad60';c.lineWidth=3;c.beginPath();c.arc(0,-8,45,0,Math.PI*2);c.stroke();
     }
@@ -58,14 +65,14 @@ const CitadelArt = (() => {
     c.fillStyle=level.color;c.fillRect(0,0,1040,600);
     if(assets.ground?.width){c.globalAlpha=.19;c.fillStyle=c.createPattern(assets.ground,'repeat');c.fillRect(0,0,1040,600);c.globalAlpha=1;}
     for(let i=0;i<32;i++){const x=(i*179+37)%1040,y=(i*113+17)%600;c.fillStyle=i%2?'#a1b18a44':'#516c5140';c.beginPath();c.ellipse(x,y,22,7,0,0,Math.PI*2);c.fill();}
-    const current=CitadelModel.threatLane(s);
+    const covering=new Set(s.heads.filter(h=>h.lane&&CitadelModel.targets(s,h.lane).length).map(h=>h.lane));
     for(const lane of s.lanes) {
       const r=CitadelConfig.route(s.home,lane);
       c.lineCap='round';c.strokeStyle='#5f7054';c.lineWidth=42;c.beginPath();c.moveTo(r.start.x,r.start.y);c.lineTo(r.end.x,r.end.y);c.stroke();
       c.strokeStyle='#c5bd92';c.lineWidth=31;c.stroke();
-      if(lane===current){c.strokeStyle='#f4e2a388';c.lineWidth=3;c.setLineDash([9,12]);c.stroke();c.setLineDash([]);}
+      if(covering.has(lane)){c.strokeStyle='#f4e2a388';c.lineWidth=3;c.setLineDash([9,12]);c.stroke();c.setLineDash([]);}
       const t=.12,x=r.start.x+(r.end.x-r.start.x)*t,y=r.start.y+(r.end.y-r.start.y)*t;
-      box(c,x,y,52,28,lane===current?'#415c45':'#64745a');label(c,CitadelConfig.directions[lane].name,x,y,14);
+      box(c,x,y,52,28,covering.has(lane)?'#415c45':'#64745a');label(c,CitadelConfig.directions[lane].name,x,y,14);
     }
     c.fillStyle='#efdba510';c.strokeStyle='#f4e2b0a6';c.lineWidth=2;c.setLineDash([8,9]);
     c.beginPath();c.arc(s.home.x,s.home.y,CitadelConfig.attackRange,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
