@@ -3,6 +3,8 @@
   "method": "actual generated native bundle driven with touch through simulated wx APIs; not a physical device",
   "attackRange": 280,
   "movingVehicles": true,
+  "turningVehicles": true,
+  "curvedRoadTouch": true,
   "vehicleTypes": [
     "ram",
     "supply",
@@ -27,26 +29,26 @@
       "heads": 2,
       "attack": 3,
       "speed": 3,
-      "materials": 180,
+      "materials": 195,
       "lives": 30,
       "explosions": 37,
       "vehicles": 6,
       "vehicleLeaks": 0,
-      "crossfires": 3,
-      "salvos": 34
+      "crossfires": 4,
+      "salvos": 35
     },
     {
       "level": 3,
       "heads": 3,
       "attack": 4,
       "speed": 4,
-      "materials": 45,
+      "materials": 60,
       "lives": 30,
       "explosions": 38,
       "vehicles": 6,
       "vehicleLeaks": 0,
-      "crossfires": 4,
-      "salvos": 63
+      "crossfires": 2,
+      "salvos": 68
     },
     {
       "level": 4,
@@ -55,10 +57,10 @@
       "speed": 5,
       "materials": 105,
       "lives": 30,
-      "explosions": 51,
+      "explosions": 50,
       "vehicles": 6,
       "vehicleLeaks": 0,
-      "crossfires": 8,
+      "crossfires": 7,
       "salvos": 76
     },
     {
@@ -66,143 +68,143 @@
       "heads": 3,
       "attack": 6,
       "speed": 6,
-      "materials": 100,
+      "materials": 115,
       "lives": 30,
-      "explosions": 51,
+      "explosions": 44,
       "vehicles": 6,
       "vehicleLeaks": 0,
-      "crossfires": 11,
-      "salvos": 67
+      "crossfires": 13,
+      "salvos": 77
     },
     {
       "level": 6,
       "heads": 4,
       "attack": 6,
       "speed": 6,
-      "materials": 125,
+      "materials": 155,
       "lives": 30,
-      "explosions": 56,
+      "explosions": 54,
       "vehicles": 7,
       "vehicleLeaks": 0,
       "crossfires": 7,
-      "salvos": 154
+      "salvos": 155
     },
     {
       "level": 7,
       "heads": 4,
       "attack": 7,
       "speed": 7,
-      "materials": 120,
+      "materials": 150,
       "lives": 30,
-      "explosions": 58,
+      "explosions": 51,
       "vehicles": 7,
       "vehicleLeaks": 0,
       "crossfires": 7,
-      "salvos": 168
+      "salvos": 175
     },
     {
       "level": 8,
       "heads": 4,
       "attack": 8,
       "speed": 8,
-      "materials": 50,
+      "materials": 95,
       "lives": 30,
-      "explosions": 76,
+      "explosions": 68,
       "vehicles": 9,
       "vehicleLeaks": 0,
-      "crossfires": 5,
-      "salvos": 231
+      "crossfires": 8,
+      "salvos": 236
     },
     {
       "level": 9,
       "heads": 4,
       "attack": 9,
       "speed": 8,
-      "materials": 130,
+      "materials": 190,
       "lives": 30,
-      "explosions": 89,
+      "explosions": 97,
       "vehicles": 7,
       "vehicleLeaks": 0,
-      "crossfires": 15,
-      "salvos": 268
+      "crossfires": 12,
+      "salvos": 272
     },
     {
       "level": 10,
       "heads": 4,
       "attack": 9,
       "speed": 9,
-      "materials": 225,
+      "materials": 285,
       "lives": 30,
-      "explosions": 76,
+      "explosions": 75,
       "vehicles": 7,
       "vehicleLeaks": 0,
-      "crossfires": 20,
-      "salvos": 216
+      "crossfires": 18,
+      "salvos": 243
     },
     {
       "level": 11,
       "heads": 4,
       "attack": 10,
-      "speed": 9,
-      "materials": 305,
+      "speed": 10,
+      "materials": 55,
       "lives": 30,
-      "explosions": 83,
+      "explosions": 73,
       "vehicles": 7,
       "vehicleLeaks": 0,
-      "crossfires": 8,
-      "salvos": 328
+      "crossfires": 14,
+      "salvos": 304
     },
     {
       "level": 12,
       "heads": 4,
       "attack": 11,
       "speed": 10,
-      "materials": 0,
+      "materials": 90,
       "lives": 30,
-      "explosions": 83,
+      "explosions": 82,
       "vehicles": 7,
       "vehicleLeaks": 0,
-      "crossfires": 16,
-      "salvos": 306
+      "crossfires": 18,
+      "salvos": 309
     },
     {
       "level": 13,
       "heads": 4,
       "attack": 11,
       "speed": 11,
-      "materials": 60,
+      "materials": 165,
       "lives": 30,
-      "explosions": 90,
+      "explosions": 89,
       "vehicles": 9,
       "vehicleLeaks": 0,
-      "crossfires": 19,
-      "salvos": 350
+      "crossfires": 15,
+      "salvos": 384
     },
     {
       "level": 14,
       "heads": 4,
       "attack": 12,
       "speed": 11,
-      "materials": 35,
+      "materials": 155,
       "lives": 30,
-      "explosions": 86,
+      "explosions": 94,
       "vehicles": 7,
       "vehicleLeaks": 0,
-      "crossfires": 36,
-      "salvos": 249
+      "crossfires": 31,
+      "salvos": 263
     },
     {
       "level": 15,
       "heads": 4,
       "attack": 12,
       "speed": 12,
-      "materials": 55,
+      "materials": 175,
       "lives": 16,
-      "explosions": 92,
+      "explosions": 89,
       "vehicles": 10,
       "vehicleLeaks": 0,
-      "crossfires": 53,
-      "salvos": 266
+      "crossfires": 47,
+      "salvos": 269
     }
   ]
 }

@@ -5,18 +5,18 @@ const CitadelArt = (() => {
   const sceneryCache=new Map();
   function label(c,t,x,y,size=16,color=KINGDOM_UI.cream) {drawKingdomText(c,t,x,y,size/projection,color);}
   function sprite(c,name,x,y,w,h) {const im=assets[name];if(im?.width)c.drawImage(im,x-w/2,y-h/2/projection,w,h/projection);}
-  function roadDistance(level,x,y){return Math.min(...level.lanes.map(id=>{const r=CitadelConfig.route(level.home,id),dx=r.end.x-r.start.x,dy=r.end.y-r.start.y,t=Math.max(0,Math.min(1,((x-r.start.x)*dx+(y-r.start.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-r.start.x-t*dx,y-r.start.y-t*dy);}));}
-  function scenery(level){
-    if(sceneryCache.has(level.id))return sceneryCache.get(level.id);
+  function roadDistance(level,x,y,version){return Math.min(...level.lanes.map(id=>CitadelConfig.routeDistance(CitadelConfig.route(level.home,id,version),{x,y}).distance));}
+  function scenery(level,version){
+    const key=level.id+':'+version;if(sceneryCache.has(key))return sceneryCache.get(key);
     const trees=[];
     // Decorative placement uses fixed arithmetic, separate from combat RNG.
     // Leave the entire canopy clear of roads and the rotating home weapon.
     for(let i=0;i<95;i++){
       const x=20+(i*179+37)%1000,y=55+(i*113+17)%525,size=48+i%5*6,h=size*1.18,cy=y-h/1.4,r=Math.hypot(size/2,h/1.4);
-      if(roadDistance(level,x,cy)<r+38||Math.hypot(x-level.home.x,cy-level.home.y)<r+105||trees.some(t=>Math.hypot(t.x-x,t.y-y)<38))continue;
+      if(roadDistance(level,x,cy,version)<r+38||Math.hypot(x-level.home.x,cy-level.home.y)<r+105||trees.some(t=>Math.hypot(t.x-x,t.y-y)<38))continue;
       trees.push({x,y,size,h});
     }
-    trees.sort((a,b)=>a.y-b.y);sceneryCache.set(level.id,trees);return trees;
+    trees.sort((a,b)=>a.y-b.y);sceneryCache.set(key,trees);return trees;
   }
   function box(c,x,y,w,h,fill,stroke='#344838') {c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,4);c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
   function singleWeapon(c,loadout,x,y,scale,angle,recoil=0) {
@@ -45,7 +45,7 @@ const CitadelArt = (() => {
     c.fillStyle='#2b4335';c.fillRect(-36,83,72,6);c.fillStyle='#c7dfa5';c.fillRect(-36,83,72*s.lives/s.maxLives,6);
     label(c,'我的城堡',0,105,15);c.restore();
   }
-  function machine(c,m) {
+  function machine(c,m,home) {
     if(m.leaked)return;
     c.save();c.translate(m.x,m.y);c.rotate(m.theta);
     if(m.dead)c.globalAlpha=.45;
@@ -78,7 +78,7 @@ const CitadelArt = (() => {
     label(c,m.name,m.x,m.y-82,13);
     if(m.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(m.x,m.y,63,46,m.theta,0,Math.PI*2);c.stroke();}
     if(m.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=3;c.beginPath();c.arc(m.x+20,m.y-42,11,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(m.x+24,m.y-52);c.lineTo(m.x+30,m.y-60);c.stroke();}
-    if(m.fire&&m.length-m.d<=m.stop+1e-7){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
+    if(m.fire&&Math.hypot(m.x-home.x,m.y-home.y)<=m.stop+1e-7){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
   }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
   function battle(c,s,rect,{reduced=false,view,planning=false}={}) {
@@ -88,22 +88,22 @@ const CitadelArt = (() => {
     c.fillStyle=level.color;c.fillRect(left,top,w,h);
     if(assets.ground?.width){if(!groundPatterns.has(c))groundPatterns.set(c,c.createPattern(assets.ground,'repeat'));c.fillStyle=groundPatterns.get(c)??'#3b5934';c.fillRect(left,top,w,h);}
     c.globalAlpha=.06;c.fillStyle=level.color;c.fillRect(left,top,w,h);c.globalAlpha=1;
-    if(assets.tree?.width)for(const t of scenery(level))sprite(c,'tree',t.x,t.y-t.h/(2*projection),t.size,t.h);
+    if(assets.tree?.width)for(const t of scenery(level,s.routeVersion??1))sprite(c,'tree',t.x,t.y-t.h/(2*projection),t.size,t.h);
     const covering=new Set(planning?[]:s.heads.filter(h=>h.lane&&CitadelModel.targets(s,h.lane).length).map(h=>h.lane));
     for(const lane of s.lanes) {
-      const r=CitadelConfig.route(s.home,lane);
-      c.lineCap='round';c.beginPath();c.moveTo(r.start.x,r.start.y);c.lineTo(r.end.x,r.end.y);
+      const r=CitadelModel.route(s,lane);
+      c.lineCap='round';c.lineJoin='round';c.beginPath();r.points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
       for(const [w,color]of [[66,'#728644'],[58,'#987443'],[50,'#cfac68']]){c.strokeStyle=color;c.lineWidth=w;c.stroke();}
-      for(let i=1;i<15;i++){const t=i/15,px=r.start.x+(r.end.x-r.start.x)*t,py=r.start.y+(r.end.y-r.start.y)*t;c.fillStyle=i%2?'#b18c5366':'#ead19766';c.beginPath();c.ellipse(px+(i%3-1)*9,py+(i%5-2)*4,3,1.5,0,0,Math.PI*2);c.fill();}
-      const t=.12,x=r.start.x+(r.end.x-r.start.x)*t,y=r.start.y+(r.end.y-r.start.y)*t;
+      for(let i=1;i<15;i++){const at=CitadelConfig.sampleRoute(r,r.length*i/15),px=at.x,py=at.y;c.fillStyle=i%2?'#b18c5366':'#ead19766';c.beginPath();c.ellipse(px+(i%3-1)*9,py+(i%5-2)*4,3,1.5,0,0,Math.PI*2);c.fill();}
+      const sign=CitadelConfig.sampleRoute(r,CitadelConfig.entryDistance(r,240)),x=sign.x,y=sign.y;
       box(c,x,y,52,28,KINGDOM_UI.wood,KINGDOM_UI.bronze);label(c,CitadelConfig.directions[lane].name,x,y,14,covering.has(lane)?KINGDOM_UI.gold:KINGDOM_UI.cream);
       const threat=planning?null:CitadelModel.threats(s).find(t=>t.lane===lane);
-      if(threat?.distance<150){const t=.65,px=r.start.x+(r.end.x-r.start.x)*t,py=r.start.y+(r.end.y-r.start.y)*t;label(c,threat.distance<100?'城门告急':'敌军逼近',px,py-35,16,threat.distance<100?'#ffe1a3':'#f9e7b5');}
+      if(threat?.distance<150){const at=CitadelConfig.sampleRoute(r,r.length-120),px=at.x,py=at.y;label(c,threat.distance<100?'城门告急':'敌军逼近',px,py-35,16,threat.distance<100?'#ffe1a3':'#f9e7b5');}
     }
     c.fillStyle='#efdba510';c.strokeStyle='#f4e2b0a6';c.lineWidth=2;c.setLineDash([8,9]);
     c.beginPath();c.arc(s.home.x,s.home.y,CitadelConfig.attackRange,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
     if(!view)label(c,'固定射程',s.home.x+CitadelConfig.attackRange*.6,s.home.y-CitadelConfig.attackRange*.65,14,'#f9edcb');
-    for(const m of planning?[]:s.machines)machine(c,m);
+    for(const m of planning?[]:s.machines)machine(c,m,s.home);
     for(const e of planning?[]:s.enemies) {
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
       const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;

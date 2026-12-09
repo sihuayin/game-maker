@@ -10,6 +10,8 @@ const key='kingdom-defense-citadel-v1',storage=new Map([['kingdom-defense-siege-
 try {
   execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_GAME_MODE:'citadel',KINGDOM_WECHAT_OUTPUT:dir},stdio:'pipe'});
   const bundle=await readFile(path.join(dir,'game.js'),'utf8');
+  const routeScope=vm.createContext({});vm.runInContext(await readFile(new URL('../citadel/config.js',import.meta.url),'utf8')+';this.config=CitadelConfig;',routeScope);
+  const C=routeScope.config;
   let refuse=false;
   async function launch(width=667,height=375,packageFail=false,isolated=false) {
     const selectedKey=isolated?key+'-playtest':key;
@@ -48,6 +50,11 @@ try {
   assert.equal(game.value().attack,1);assert.equal(game.value().materials,0,'initial growth is automatic');
   game=await launch();assert.equal(game.value().attack,1);assert.ok(game.labels().includes('迎击第1波'));
   game.tap('迎击第1波');for(let i=0;i<80;i++)game.step();
+  const battle=game.value().active,curve=C.route(battle.home,'west'),oldRoad=C.route(battle.home,'west',1);
+  const bend=C.sampleRoute(curve,curve.length-280),bendView=game.view();
+  assert.ok(C.routeDistance(oldRoad,bend).distance>35,'test touch lies visibly off the old straight road');
+  game.tapAt(bendView.offset[0]+bend.x*bendView.scale[0],bendView.offset[1]+bend.y*bendView.scale[1]);
+  assert.equal(game.value().active.priority,'west','native battlefield touch selects the curved centerline');
   const beforeView=game.view(),beforeDrag=storage.get(key);assert.ok(beforeView.scale[0]>=.9,'default view preserves legible units');
   game.drag(300,180,90,30);const afterView=game.view();assert.ok(afterView.offset[0]>beforeView.offset[0]+80);assert.ok(afterView.offset[1]>beforeView.offset[1]+20);
   assert.equal(storage.get(key),beforeDrag,'dragging does not choose a road or alter battle state');
@@ -60,12 +67,18 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set();let movingVehicles=false,n=0;
+  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set();let movingVehicles=false,turningVehicles=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
-    for(const m of s.machines){const id=`${s.runId}:${m.id}`;vehicleTypes.add(m.type);if(seenVehicles.has(id)&&m.d>seenVehicles.get(id))movingVehicles=true;seenVehicles.set(id,m.d);}
+    assert.equal(s.routeVersion,2);
+    for(const m of s.machines){
+      const id=`${s.runId}:${m.id}`,previous=seenVehicles.get(id);vehicleTypes.add(m.type);
+      if(previous&&m.d>previous.d){movingVehicles=true;if(Math.abs(m.theta-previous.theta)>.01)turningVehicles=true;}
+      for(const part of m.parts)assert.equal(part.angle,m.theta,'native vehicle collisions follow its turning parts');
+      seenVehicles.set(id,{d:m.d,theta:m.theta});
+    }
     if(s.phase==='won') {
       clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos});
       if(s.level===14)break;
@@ -85,6 +98,7 @@ try {
   assert.ok(clears.at(-1).heads>=3);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
   assert.ok(game.value().arsenal.totals.waves>=15);assert.ok(game.value().unlocks.includes('breaker'),'challenge or drops unlock iron equipment through actual native play');
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);
+  assert.ok(turningVehicles,'actual generated bundle turns moving vehicles along curves');
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
@@ -125,6 +139,6 @@ try {
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
-  await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
+  await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
   console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

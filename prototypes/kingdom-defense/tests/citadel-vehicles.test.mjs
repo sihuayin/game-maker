@@ -6,12 +6,14 @@ const scope=vm.createContext({});
 for(const file of ['config','model','progress'])vm.runInContext(await readFile(new URL(`../citadel/${file}.js`,import.meta.url),'utf8'),scope);
 const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope);
 const clone=x=>JSON.parse(JSON.stringify(x));
-function battle(item='none',level=1){const s=M.create(level,{...P.empty(),item},'vehicles');s.phase='wave';s.wave=1;s.cooldown=999;s.guardCooldown=999;s.queue=[{at:999,lane:s.lanes[0],hp:10}];return s;}
-function infantry(s,distance,lane='west',hp=1000){M.spawn(s,{lane,d:C.route(s.home,lane).length-distance,hp});return s.enemies.at(-1);}
-function vehicle(s,type='supply',distance=250,extra={}){return M.makeMachine(s,{type,lane:'west',d:C.route(s.home,'west').length-distance,hp:500,shield:150,horn:type==='supply'?75:0,fire:type==='siege'?.5:0,...extra});}
+function battle(item='none',level=1){const s=M.create(level,{...P.empty(),item},'vehicles');s.routeVersion=1;s.phase='wave';s.wave=1;s.cooldown=999;s.guardCooldown=999;s.queue=[{at:999,lane:s.lanes[0],hp:10}];return s;}
+function infantry(s,distance,lane='west',hp=1000){M.spawn(s,{lane,d:M.route(s,lane).length-distance,hp});return s.enemies.at(-1);}
+function vehicle(s,type='supply',distance=250,extra={}){return M.makeMachine(s,{type,lane:'west',d:M.route(s,'west').length-distance,hp:500,shield:150,horn:type==='supply'?75:0,fire:type==='siege'?.5:0,...extra});}
 function tick(s,seconds){for(let i=0;i<Math.round(seconds/.02);i++)M.advance(s,.02);}
 const part=(m,kind)=>m.parts.find(p=>p.kind===kind);
 
+// These isolated interactions use straight routes for exact radial offsets.
+// Curved route traversal and turning are covered by citadel-curved-roads.test.mjs.
 // Range is independent of map, rank, projectile pattern and device projection.
 for(let level=0;level<C.levels.length;level++)for(const weapon of ['base','pierce','fan']) {
   const s=battle('none',level);s.loadout={attack:6,speed:6,weapon,core:'return',item:'none'};

@@ -107,8 +107,8 @@ const CitadelApp = (() => {
     function centerLane(id){
       let p=game.home;
       if(id!=='auto'){
-        const target=[...game.enemies,...game.machines.filter(m=>!m.dead)].filter(e=>e.lane===id).sort((a,b)=>(a.length-a.d)-(b.length-b.d))[0];
-        if(target)p=target;else{const r=CitadelConfig.route(game.home,id),t=Math.max(0,1-220/r.length);p={x:r.start.x+(r.end.x-r.start.x)*t,y:r.start.y+(r.end.y-r.start.y)*t};}
+        const target=[...game.enemies,...game.machines.filter(m=>!m.dead)].filter(e=>e.lane===id).sort((a,b)=>Math.hypot(a.x-game.home.x,a.y-game.home.y)-Math.hypot(b.x-game.home.x,b.y-game.home.y))[0];
+        if(target)p=target;else{const r=CitadelModel.route(game,id);p=CitadelConfig.sampleRoute(r,Math.max(0,r.length-220));}
       }
       CitadelView.center(camera,p,ui.frame,ui.safe);
     }
@@ -131,7 +131,7 @@ const CitadelApp = (() => {
       const map=ui.hud.map;if(!map)return;
       const scalePoint=p=>({x:p.x*1000/1040,y:p.y*550/600}),bounds=CitadelView.bounds(view,ui.frame);
       drawKingdomTacticalMap(ctx,{},map,{
-        paths:game.lanes.map(id=>{const r=CitadelConfig.route(game.home,id);return [r.start,r.end].map(p=>{const a=scalePoint(p);return [a.x,a.y];});}),
+        paths:game.lanes.map(id=>{const r=CitadelModel.route(game,id);return r.points.map(p=>{const a=scalePoint(p);return [a.x,a.y];});}),
         routeIds:game.lanes,castle:scalePoint(game.home),castleHit:false,
         camera:{left:bounds.left*1000/1040,top:bounds.top*550/600,right:bounds.right*1000/1040,bottom:bounds.bottom*550/600},
         enemies:[...game.enemies,...game.machines.filter(m=>!m.dead)].map(scalePoint),
@@ -327,7 +327,7 @@ const CitadelApp = (() => {
       const at=CitadelView.unproject(view,p);
       if(screen==='workshop'&&Math.abs(at.x-game.home.x)<70&&at.y>game.home.y-110&&at.y<game.home.y+90){openShop();draw();return;}
       if(screen!=='battle'||at.x<0||at.x>1040||at.y<0||at.y>600)return;
-      const lane=game.lanes.map(id=>{const r=CitadelConfig.route(game.home,id),dx=r.end.x-r.start.x,dy=r.end.y-r.start.y,t=Math.max(0,Math.min(1,((at.x-r.start.x)*dx+(at.y-r.start.y)*dy)/(dx*dx+dy*dy)));return{id,d:Math.hypot(at.x-r.start.x-t*dx,at.y-r.start.y-t*dy)};}).sort((a,b)=>a.d-b.d)[0];
+      const lane=game.lanes.map(id=>({id,d:CitadelConfig.routeDistance(CitadelModel.route(game,id),at).distance})).sort((a,b)=>a.d-b.d)[0];
       if(lane&&lane.d<60)dispatch('lane:'+lane.id);
     });
     canvas.addEventListener('pointercancel',e=>{if(pointer?.id===e.pointerId)pointer=null;});window.addEventListener('resize',()=>{pointer=null;draw();});

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-09",
   "method": "deterministic campaign comparisons with fixed low investment; isolated inventory, challenge and reward persistence cases; not human win rates",
-  "openingFirstVolley": 1.92,
+  "openingFirstVolley": 2.26,
   "comparisons": [
     {
       "build": "damage",
       "item": "none",
       "spent": 235,
       "lives": 26,
-      "seconds": 43.52,
+      "seconds": 47.16,
       "vehicleImpacts": 1,
       "crossfires": 0
     },
@@ -17,58 +17,13 @@
       "item": "frost",
       "spent": 235,
       "lives": 30,
-      "seconds": 45.18,
+      "seconds": 47.58,
       "vehicleImpacts": 0,
       "crossfires": 0
     },
     {
       "build": "damage",
       "item": "bomb",
-      "spent": 235,
-      "lives": 30,
-      "seconds": 40.26,
-      "vehicleImpacts": 0,
-      "crossfires": 0
-    },
-    {
-      "build": "damage",
-      "item": "breaker",
-      "spent": 235,
-      "lives": 30,
-      "seconds": 37.96,
-      "vehicleImpacts": 0,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "none",
-      "spent": 235,
-      "lives": 21,
-      "seconds": 45.58,
-      "vehicleImpacts": 2,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "frost",
-      "spent": 235,
-      "lives": 26,
-      "seconds": 49.34,
-      "vehicleImpacts": 1,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "bomb",
-      "spent": 235,
-      "lives": 26,
-      "seconds": 41.4,
-      "vehicleImpacts": 1,
-      "crossfires": 0
-    },
-    {
-      "build": "speed",
-      "item": "breaker",
       "spent": 235,
       "lives": 30,
       "seconds": 41.88,
@@ -76,12 +31,57 @@
       "crossfires": 0
     },
     {
+      "build": "damage",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 42.06,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "none",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 51.42,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "frost",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 51.78,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 43.4,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 46,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
       "build": "coverage",
       "item": "none",
       "spent": 255,
-      "lives": 26,
-      "seconds": 39.14,
-      "vehicleImpacts": 1,
+      "lives": 30,
+      "seconds": 42.58,
+      "vehicleImpacts": 0,
       "crossfires": 25
     },
     {
@@ -89,57 +89,57 @@
       "item": "frost",
       "spent": 255,
       "lives": 30,
-      "seconds": 40.66,
+      "seconds": 42.62,
       "vehicleImpacts": 0,
-      "crossfires": 24
+      "crossfires": 25
     },
     {
       "build": "coverage",
       "item": "bomb",
       "spent": 255,
       "lives": 30,
-      "seconds": 37.64,
+      "seconds": 40.52,
       "vehicleImpacts": 0,
-      "crossfires": 11
+      "crossfires": 10
     },
     {
       "build": "coverage",
       "item": "breaker",
       "spent": 255,
       "lives": 30,
-      "seconds": 37.2,
+      "seconds": 39.36,
       "vehicleImpacts": 0,
-      "crossfires": 14
+      "crossfires": 16
     }
   ],
   "finale": [
     {
       "item": "none",
       "result": "won",
-      "lives": 10,
+      "lives": 6,
       "vehicleImpacts": 0,
-      "stoneHits": 10
+      "stoneHits": 12
     },
     {
       "item": "frost",
-      "result": "won",
-      "lives": 12,
-      "vehicleImpacts": 0,
-      "stoneHits": 9
-    },
-    {
-      "item": "bomb",
       "result": "won",
       "lives": 8,
       "vehicleImpacts": 0,
       "stoneHits": 11
     },
     {
+      "item": "bomb",
+      "result": "won",
+      "lives": 4,
+      "vehicleImpacts": 0,
+      "stoneHits": 13
+    },
+    {
       "item": "breaker",
       "result": "won",
-      "lives": 26,
+      "lives": 24,
       "vehicleImpacts": 0,
-      "stoneHits": 2
+      "stoneHits": 3
     }
   ],
   "checks": [

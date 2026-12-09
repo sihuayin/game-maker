@@ -100,9 +100,53 @@ const CitadelConfig = (() => {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
   }
   const evolved = profile => profile.attack >= 3 && profile.speed >= 2;
-  function route(home, id) {
-    const start = directions[id];
-    return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
+  const routeCache=new Map(),entryCache=new WeakMap();
+  function route(home,id,version=2){
+    const key=`${home.x},${home.y}:${id}:${version}`;if(routeCache.has(key))return routeCache.get(key);
+    const start=directions[id],distance=Math.hypot(home.x-start.x,home.y-start.y),dx=(start.x-home.x)/distance,dy=(start.y-home.y)/distance;
+    const offset=(r,side)=>({x:Math.max(20,Math.min(1020,home.x+dx*r-dy*side)),y:Math.max(22,Math.min(578,home.y+dy*r+dx*side))});
+    const bend=Math.min(1,(distance-90)/400);
+    const controls=version===1?[{x:start.x,y:start.y},{...home}]:[
+      {x:start.x,y:start.y},offset(Math.min(420,distance*.9),-36*bend),offset(Math.min(260,distance*.7),80*bend),
+      offset(Math.min(160,distance*.42),-52*bend),offset(90,0),{...home},
+    ];
+    // Round corners once per route; drawing, touch selection and motion share
+    // these samples, with accumulated arc length for constant travel speed.
+    let points=controls;
+    if(version!==1)for(let pass=0;pass<4;pass++){
+      const rounded=[points[0]];
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i];
+        rounded.push({x:a.x*.75+b.x*.25,y:a.y*.75+b.y*.25},{x:a.x*.25+b.x*.75,y:a.y*.25+b.y*.75});
+      }
+      rounded.push(points.at(-1));points=rounded;
+    }
+    const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));
+    const result={id,name:start.name,start:points[0],end:points.at(-1),points,lengths,length:lengths.at(-1)};routeCache.set(key,result);return result;
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,route};
+  function sampleRoute(r,d){
+    d=Math.max(0,Math.min(r.length,d));let lo=1,hi=r.points.length-1;
+    while(lo<hi){const mid=(lo+hi)>>1;if(r.lengths[mid]<d)lo=mid+1;else hi=mid;}
+    const a=r.points[lo-1],b=r.points[lo],span=r.lengths[lo]-r.lengths[lo-1],t=span?(d-r.lengths[lo-1])/span:0;
+    return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,angle:Math.atan2(b.y-a.y,b.x-a.x)};
+  }
+  function routeDistance(r,p){
+    let nearest={distance:Infinity,d:0};
+    for(let i=1;i<r.points.length;i++){
+      const a=r.points[i-1],b=r.points[i],dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1))),distance=Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);
+      if(distance<nearest.distance)nearest={distance,d:r.lengths[i-1]+t*(r.lengths[i]-r.lengths[i-1])};
+    }return nearest;
+  }
+  function entryDistance(r,radius){
+    let cache=entryCache.get(r);if(!cache){cache=new Map();entryCache.set(r,cache);}if(cache.has(radius))return cache.get(radius);
+    let result=0;
+    if(Math.hypot(r.start.x-r.end.x,r.start.y-r.end.y)>radius){
+      for(let i=1;i<r.points.length;i++){
+        const a=r.points[i-1],b=r.points[i],x=a.x-r.end.x,y=a.y-r.end.y,dx=b.x-a.x,dy=b.y-a.y,A=dx*dx+dy*dy,B=2*(x*dx+y*dy),D=B*B-4*A*(x*x+y*y-radius*radius);
+        if(A<=1e-12||D<0)continue;const t=(-B-Math.sqrt(D))/(2*A);
+        if(t>=0&&t<=1){result=r.lengths[i-1]+t*(r.lengths[i]-r.lengths[i-1]);break;}
+      }
+    }cache.set(radius,result);return result;
+  }
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,route,sampleRoute,routeDistance,entryDistance};
 })();

@@ -34,8 +34,8 @@
       "speed": 3,
       "lives": 30,
       "materials": 195,
-      "crossfires": 3,
-      "salvos": 32
+      "crossfires": 2,
+      "salvos": 35
     },
     {
       "level": 3,
@@ -44,8 +44,8 @@
       "speed": 4,
       "lives": 30,
       "materials": 90,
-      "crossfires": 5,
-      "salvos": 60
+      "crossfires": 2,
+      "salvos": 69
     },
     {
       "level": 4,
@@ -54,7 +54,7 @@
       "speed": 5,
       "lives": 30,
       "materials": 150,
-      "crossfires": 8,
+      "crossfires": 7,
       "salvos": 76
     },
     {
@@ -64,8 +64,8 @@
       "speed": 6,
       "lives": 30,
       "materials": 160,
-      "crossfires": 13,
-      "salvos": 69
+      "crossfires": 12,
+      "salvos": 76
     },
     {
       "level": 6,
@@ -74,8 +74,8 @@
       "speed": 6,
       "lives": 30,
       "materials": 185,
-      "crossfires": 10,
-      "salvos": 154
+      "crossfires": 7,
+      "salvos": 161
     },
     {
       "level": 7,
@@ -84,8 +84,8 @@
       "speed": 7,
       "lives": 30,
       "materials": 165,
-      "crossfires": 9,
-      "salvos": 170
+      "crossfires": 5,
+      "salvos": 182
     },
     {
       "level": 8,
@@ -94,8 +94,8 @@
       "speed": 8,
       "lives": 30,
       "materials": 95,
-      "crossfires": 8,
-      "salvos": 231
+      "crossfires": 9,
+      "salvos": 233
     },
     {
       "level": 9,
@@ -104,8 +104,8 @@
       "speed": 8,
       "lives": 30,
       "materials": 190,
-      "crossfires": 15,
-      "salvos": 268
+      "crossfires": 12,
+      "salvos": 272
     },
     {
       "level": 10,
@@ -114,8 +114,8 @@
       "speed": 9,
       "lives": 30,
       "materials": 285,
-      "crossfires": 24,
-      "salvos": 230
+      "crossfires": 18,
+      "salvos": 249
     },
     {
       "level": 11,
@@ -124,8 +124,8 @@
       "speed": 10,
       "lives": 30,
       "materials": 25,
-      "crossfires": 15,
-      "salvos": 309
+      "crossfires": 12,
+      "salvos": 306
     },
     {
       "level": 12,
@@ -134,8 +134,8 @@
       "speed": 10,
       "lives": 30,
       "materials": 60,
-      "crossfires": 18,
-      "salvos": 289
+      "crossfires": 19,
+      "salvos": 302
     },
     {
       "level": 13,
@@ -144,8 +144,8 @@
       "speed": 11,
       "lives": 30,
       "materials": 120,
-      "crossfires": 19,
-      "salvos": 350
+      "crossfires": 13,
+      "salvos": 389
     },
     {
       "level": 14,
@@ -154,18 +154,18 @@
       "speed": 11,
       "lives": 28,
       "materials": 95,
-      "crossfires": 40,
-      "salvos": 229
+      "crossfires": 33,
+      "salvos": 263
     },
     {
       "level": 15,
       "heads": 4,
       "attack": 12,
       "speed": 12,
-      "lives": 16,
+      "lives": 18,
       "materials": 115,
-      "crossfires": 56,
-      "salvos": 267
+      "crossfires": 46,
+      "salvos": 276
     }
   ]
 }

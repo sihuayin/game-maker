@@ -11,7 +11,7 @@ for(const [build,upgrade]of [['damage',{attack:3,speed:1,heads:1}],['speed',{att
     comparisons.push({build,item,spent:[...Array(p.attack)].reduce((n,_,i)=>n+C.cost(i),0)+[...Array(p.speed)].reduce((n,_,i)=>n+C.cost(i),0)+(p.heads>1?C.headCost(1):0),lives:s.lives,seconds:+s.clock.toFixed(2),vehicleImpacts:s.stats.vehicleLeaks,crossfires:s.stats.crossfires});}
 }
 assert.ok(new Set(comparisons.filter(r=>r.item==='none').map(r=>r.lives)).size>1,'upgrade choices produce different outcomes at similar budgets');
-assert.ok(comparisons.find(r=>r.build==='speed'&&r.item==='frost').lives>comparisons.find(r=>r.build==='speed'&&r.item==='none').lives,'control equipment changes the outcome');
+assert.ok(comparisons.find(r=>r.build==='damage'&&r.item==='frost').lives>comparisons.find(r=>r.build==='damage'&&r.item==='none').lives,'control equipment lets a slower-loading damage build prevent a vehicle impact on winding roads');
 assert.ok(comparisons.find(r=>r.build==='coverage'&&r.item==='breaker').seconds<comparisons.find(r=>r.build==='coverage'&&r.item==='none').seconds,'iron gear changes vehicle time to kill');
 const finale=[];for(const item of ['none','frost','bomb','breaker']){const s=campaign(C.levels.length-1,{...P.empty(),heads:3,attack:8,speed:8,weapon:'pierce',core:'return',item},2);finale.push({item,result:s.phase,lives:s.lives,vehicleImpacts:s.stats.vehicleLeaks,stoneHits:s.stats.castleHits});assert.equal(s.phase,'won');}
 assert.ok(finale.find(r=>r.item==='breaker').lives>finale.find(r=>r.item==='none').lives+10,'targeted vehicle gear substantially relieves finale pressure while alternatives remain playable');

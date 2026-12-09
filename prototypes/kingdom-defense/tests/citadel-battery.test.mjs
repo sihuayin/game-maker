@@ -5,8 +5,9 @@ import vm from 'node:vm';
 const scope=vm.createContext({});
 for(const file of ['config','model','progress'])vm.runInContext(await readFile(new URL(`../citadel/${file}.js`,import.meta.url),'utf8'),scope);
 const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),clone=v=>JSON.parse(JSON.stringify(v));
-function battle(heads=1,item='none') {const s=M.create(3,{...P.empty(),heads,item},'battery');s.phase='wave';s.wave=1;s.guardCooldown=999;s.queue=[{at:999,lane:'west',hp:1}];return s;}
-function enemy(s,lane,distance=240){M.spawn(s,{lane,d:C.route(s.home,lane).length-distance,hp:10000});const e=s.enemies.at(-1);e.speed=0;return e;}
+// Fixed radial offsets isolate allocation; the campaign below uses new curves.
+function battle(heads=1,item='none') {const s=M.create(3,{...P.empty(),heads,item},'battery');s.routeVersion=1;s.phase='wave';s.wave=1;s.guardCooldown=999;s.queue=[{at:999,lane:'west',hp:1}];return s;}
+function enemy(s,lane,distance=240){M.spawn(s,{lane,d:M.route(s,lane).length-distance,hp:10000});const e=s.enemies.at(-1);e.speed=0;return e;}
 function tick(s,seconds){for(let i=0;i<Math.round(seconds/.02);i++)M.advance(s,.02);}
 const volleys=s=>s.events.filter(e=>e.kind==='battery-fired');
 function untilFired(s,n=1){for(let i=0;i<600&&volleys(s).length<n;i++)M.advance(s,.02);assert.ok(volleys(s).length>=n);}
@@ -34,7 +35,7 @@ tick(all,.6);assert.ok(single.mark>0);assert.equal(all.stats.marked,4,'each head
 
 const rescue=battle();enemy(rescue,'east',220);M.advance(rescue,.02);assert.equal(rescue.volley.jobs[0].lane,'east');
 enemy(rescue,'north',85);untilFired(rescue);assert.equal(volleys(rescue)[0].lanes[0],'north','near-gate threat interrupts a rotating plan');
-const closest=battle();M.makeMachine(closest,{lane:'west',type:'supply',d:C.route(closest.home,'west').length-230,hp:500,shield:150,horn:70});
+const closest=battle();M.makeMachine(closest,{lane:'west',type:'supply',d:M.route(closest,'west').length-230,hp:500,shield:150,horn:70});
 const pedestrian=enemy(closest,'west',180);M.focus(closest,'horn');assert.equal(M.targets(closest,'west')[0].id,pedestrian.id,'nearer infantry wins over a more distant focused vehicle');
 
 const out=battle(4);enemy(out,'west',310);tick(out,2);assert.equal(out.stats.headShots,0);assert.equal(out.volley,null);
