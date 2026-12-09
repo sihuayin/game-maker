@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-09",
+  "tool": "wechatide create_preview_qrcode",
+  "query": "playtest=1",
+  "success": true,
+  "cliExit": 0,
+  "toolReportedSize": {
+    "total": 1828115,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 1828115
+      },
+      {
+        "name": "main",
+        "size": 613365
+      },
+      {
+        "name": "/resources/",
+        "size": 1214750
+      }
+    ]
+  },
+  "qrcode": "citadel-onboarding-preview-2026-12-09.jpg",
+  "qrcodeSha256": "7448776fa780e0bbc1698a7d35730ceab61e9e4adb65fa007095ec2b09d51fc6",
+  "generatedBundleSha256": "354d86832c0f88415819ee3e47b9dc8a2653c3329b086e50671efdde21282e24",
+  "limits": "Development preview generation only; no phone session or production upload. Buffer omitted; tool stdout can truncate the QR array."
+}

@@ -131,6 +131,14 @@ const CitadelConfig = (() => {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
   }
   const evolved = profile => profile.attack >= 3 && profile.speed >= 2;
+  function growthSummary(g){
+    if(!g)return null;const a=g.from,b=g.to,lines=[];
+    if(b.heads>a.heads)lines.push(`新增第${b.heads}座弩头 · 可分守更多道路`);
+    if(!evolved(a)&&evolved(b))lines.push('弩台进化 · 贯穿双轨／散射五联');
+    if(b.attack>a.attack)lines.push(`箭力提升 ${power(a.attack)} → ${power(b.attack)}`);
+    if(b.speed>a.speed)lines.push(`装填加快 ${interval(a.speed,b.heads).toFixed(2)} → ${interval(b.speed,b.heads).toFixed(2)}秒`);
+    return lines.length?{title:lines[0],detail:lines.slice(1).join(' · ')||'自动成长已保存，下一波直接生效',major:b.heads>a.heads||!evolved(a)&&evolved(b)}:null;
+  }
   const routeCache=new Map(),entryCache=new WeakMap();
   function route(home,id,version=2){
     const key=`${home.x},${home.y}:${id}:${version}`;if(routeCache.has(key))return routeCache.get(key);
@@ -179,5 +187,5 @@ const CitadelConfig = (() => {
       }
     }cache.set(radius,result);return result;
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,assault,route,sampleRoute,routeDistance,entryDistance};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance};
 })();

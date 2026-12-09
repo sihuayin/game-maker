@@ -79,16 +79,46 @@ const CitadelArt = (() => {
         c.strokeStyle=m.spawnIn<.8?'#f4d78f':'#b5c785';c.lineWidth=m.spawnIn<.8?4:2;c.beginPath();c.arc(p.x,p.y,24,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-m.spawnIn/m.spawn));c.stroke();
       }
       c.fillStyle='#334b3a';c.fillRect(p.x-19,p.y-p.h/2-10,38,4);c.fillStyle='#e8c276';c.fillRect(p.x-19,p.y-p.h/2-10,38*p.hp/p.maxHp,4);
-      if(p.kind==='horn'||p.kind==='cannon')label(c,p.name,p.x,p.y+32,12);
     }
     if(m.dead)return;
-    label(c,m.name,m.x,m.y-82,13);
     if(m.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(m.x,m.y,63,46,m.theta,0,Math.PI*2);c.stroke();}
     if(m.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=3;c.beginPath();c.arc(m.x+20,m.y-42,11,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(m.x+24,m.y-52);c.lineTo(m.x+30,m.y-60);c.stroke();}
     if(m.fire&&Math.hypot(m.x-home.x,m.y-home.y)<=m.stop+1e-7){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
   }
+  function visibleEffects(effects,reduced=false){
+    const important=new Set(['break','machine-break','explosion','stone-shot','bombard','leak']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
+    for(const f of ordered){
+      const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
+      if(!important.has(f.kind)){if(picked.length>=max-6||(limits[f.kind]??0)>=(reduced?1:3))continue;limits[f.kind]=(limits[f.kind]??0)+1;}
+      picked.push(f);cells.add(key);if(picked.length>=max)break;
+    }return picked;
+  }
+  function labelLayout(candidates,visible,blocked=[]){
+    const boxes=[];
+    for(const entry of candidates){
+      const {x,y,w}=entry;
+      for(let i=0;i<6;i++){
+        const yy=y-i*22,r={x:x-w/2,y:yy-9,w,h:18};
+        if(r.x<visible.left||r.x+r.w>visible.right||r.y<visible.top||r.y+r.h>visible.bottom)continue;
+        if([...boxes,...blocked].some(b=>r.x<b.x+b.w&&r.x+r.w>b.x&&r.y<b.y+b.h&&r.y+r.h>b.y))continue;
+        boxes.push({...entry,...r});break;
+      }
+      if(boxes.length>=8)break;
+    }return boxes;
+  }
+  function machineLabels(c,s,visible){
+    const candidates=[];
+    const cars=s.machines.filter(m=>!m.dead).sort((a,b)=>Number(b.parts.some(p=>p.kind===s.focus&&!p.dead))-Number(a.parts.some(p=>p.kind===s.focus&&!p.dead)));
+    for(const m of cars){
+      for(const p of m.parts.filter(p=>!p.dead&&['horn','cannon'].includes(p.kind)))candidates.push({value:p.name,x:p.x,y:p.y+35,w:60,color:p.kind===s.focus?KINGDOM_UI.gold:KINGDOM_UI.cream});
+      candidates.push({value:m.name,x:m.x,y:m.y-88,w:100,color:KINGDOM_UI.cream});
+    }
+    for(const r of labelLayout(candidates,visible,[{x:s.home.x-70,y:s.home.y-110,w:140,h:230}]))label(c,r.value,r.x+r.w/2,r.y+9,12,r.color);
+  }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
-  function battle(c,s,rect,{reduced=false,view,planning=false}={}) {
+  function battle(c,s,rect,{reduced=false,view,planning=false,growthFlash=0,safe=rect}={}) {
     const v=view??viewport(rect),level=CitadelConfig.levels[s.level];
     projection=v.squash;c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
     const left=(rect.x-v.x)/v.k,top=(rect.y-v.y)/(v.k*v.squash),w=rect.w/v.k,h=rect.h/(v.k*v.squash);
@@ -110,38 +140,49 @@ const CitadelArt = (() => {
     c.fillStyle='#efdba510';c.strokeStyle='#f4e2b0a6';c.lineWidth=2;c.setLineDash([8,9]);
     c.beginPath();c.arc(s.home.x,s.home.y,CitadelConfig.attackRange,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
     if(!view)label(c,'固定射程',s.home.x+CitadelConfig.attackRange*.6,s.home.y-CitadelConfig.attackRange*.65,14,'#f9edcb');
-    for(const m of planning?[]:s.machines)machine(c,m,s.home);
-    for(const e of planning?[]:s.enemies) {
+    // Depth order matches feet/vehicle ground positions, keeping rear troops
+    // from painting over the front row. Collision and travel stay unchanged.
+    const entities=planning?[]:[...s.machines,...s.enemies].sort((a,b)=>a.y-b.y);
+    for(const e of entities) {
+      if(e.parts){machine(c,e,s.home);continue;}
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
       const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;
       const ew=e.heavy?54:44,eh=e.heavy?64:52,top=e.y+8-eh/projection;
       sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y+8-eh/(2*projection),ew,eh);
-      if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-24,e.y-16);c.lineTo(e.x-36,e.y-16);c.moveTo(e.x-22,e.y-10);c.lineTo(e.x-31,e.y-10);c.stroke();label(c,'快',e.x+ew*.65,top+10,12,'#ffe5ad');}
+      if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-24,e.y-16);c.lineTo(e.x-36,e.y-16);c.moveTo(e.x-22,e.y-10);c.lineTo(e.x-31,e.y-10);c.stroke();}
       if(e.hp<e.maxHp||e.heavy){c.fillStyle='#2f4737';c.fillRect(e.x-18,top-9,36,4);c.fillStyle='#dbe1a5';c.fillRect(e.x-18,top-9,36*e.hp/e.maxHp,4);}
       if(e.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(e.x,e.y+4,18,8,0,0,Math.PI*2);c.stroke();}
       if(e.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=2;c.beginPath();c.arc(e.x+12,e.y-30,8,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(e.x+15,e.y-37);c.lineTo(e.x+19,e.y-43);c.stroke();}
     }
     home(c,s,1,planning);
+    if(planning&&growthFlash>0){c.globalAlpha=(reduced?.2:.2+Math.sin(growthFlash*18)*.1)*growthFlash;c.strokeStyle=KINGDOM_UI.gold;c.lineWidth=5;c.beginPath();c.ellipse(s.home.x,s.home.y-6,76+(1-growthFlash)*15,56+(1-growthFlash)*10,0,0,Math.PI*2);c.stroke();c.globalAlpha=1;}
     for(const b of planning?[]:s.bullets) {
       c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));c.strokeStyle=b.phase==='back'?'#a9e8df':b.kind==='fragment'?'#eebd76':'#ecdaa3';c.lineWidth=b.kind==='fragment'?2:3;
       c.beginPath();c.moveTo(-17,0);c.lineTo(4,0);c.moveTo(1,-4);c.lineTo(6,0);c.lineTo(1,4);c.stroke();c.restore();
     }
-    for(const f of planning?[]:s.effects) {
+    const textCells=new Set();
+    for(const f of planning?[]:visibleEffects(s.effects,reduced)) {
+      const cell=`${Math.round(f.x/140)},${Math.round(f.y/90)}`,canLabel=!textCells.has(cell);
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
       const color={frost:'#9dddda',mark:'#efbf6b',explosion:'#ffd18a',break:'#edca79','machine-break':'#f9d183','stone-shot':'#c9b386',leak:'#eb8a6b',bombard:'#ea9866',hit:'#f8e8b6',death:'#e1d494',guard:'#d6dfa6',summon:'#dbc894'}[f.kind];
       c.strokeStyle=color;c.fillStyle=color;c.lineWidth=3;
       const radius=f.kind==='explosion'?f.radius*(.2+t*.8):f.kind==='machine-break'?25+t*65:7+t*18;
       c.beginPath();c.arc(f.x,f.y,radius,0,Math.PI*2);c.stroke();
-      if(f.kind==='explosion'){c.globalAlpha=(1-t)*.3;c.fill();c.globalAlpha=1-t;if((f.kills??0)>=2)label(c,`一爆${f.kills}杀`,f.x,f.y-34-t*18,22);}
+      if(f.kind==='explosion'){c.globalAlpha=(1-t)*.12;c.fill();c.globalAlpha=(1-t)*.7;if(canLabel&&(f.kills??0)>=2){label(c,`一爆${f.kills}杀`,f.x,f.y-34-t*18,20);textCells.add(cell);}}
       if(f.kind==='stone-shot'&&Number.isFinite(f.tx)){c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo((f.x+f.tx)/2,(f.y+f.ty)/2-70,f.tx,f.ty);c.stroke();}
-      if(f.kind==='summon')label(c,'援军出动',f.x,f.y-34-t*12,14);
-      if(f.kind==='break'){label(c,f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,18);c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<5;i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
-      if(f.kind==='machine-break')label(c,'攻城车解体',f.x,f.y-45-t*22,22);
+      if(f.kind==='summon'&&canLabel){label(c,'援军出动',f.x,f.y-34-t*12,14);textCells.add(cell);}
+      if(f.kind==='break'){if(canLabel){label(c,f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,16);textCells.add(cell);}c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<(reduced?2:5);i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
+      if(f.kind==='machine-break'&&canLabel){label(c,'攻城车解体',f.x,f.y-45-t*22,20);textCells.add(cell);}
       c.globalAlpha=1;
+    }
+    if(!planning)machineLabels(c,s,{left:(safe.x-v.x)/v.k,top:(safe.y-v.y)/(v.k*v.squash),right:(safe.x+safe.w-v.x)/v.k,bottom:(safe.y+safe.h-v.y)/(v.k*v.squash)});
+    if(!planning)for(const m of s.machines.filter(m=>!m.dead)){
+      const p=m.parts.find(p=>p.kind===s.focus&&!p.dead);if(!p)continue;
+      c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.strokeStyle=KINGDOM_UI.gold;c.lineWidth=2;c.setLineDash([5,5]);c.strokeRect(-p.w/2-4,-p.h/2-4,p.w+8,p.h+8);c.setLineDash([]);c.restore();
     }
     if(!view&&s.phase==='approach'){label(c,`第${s.wave}波 · ${level.waves[s.wave-1].title}`,520,540,24);label(c,level.waves[s.wave-1].brief,520,575,17);}
     if(!view&&s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
     c.restore();projection=1;return v;
   }
-  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home};
+  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,visibleEffects,labelLayout};
 })();

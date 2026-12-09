@@ -32,6 +32,10 @@ try{
   await tap('看视频 · 额外60工料');assert.equal(value().materials,cash);assert.ok(labels().includes('重试保存'));
   refuse=false;await tap('重试保存');assert.equal(worth(value()),budget+60,'reward may automatically fund growth but never lose value');assert.ok(!labels().includes('看视频 · 额外60工料'));
   assert.equal(created,1);assert.equal(loaded,3);assert.equal(shown,3);
+  const capped=vm.runInContext(`(()=>{const p=CitadelProgress.empty();p.attack=p.speed=12;p.heads=4;p.serial=2;p.active=CitadelModel.create(0,p,'capped');p.active.phase='won';p.active.wave=3;p.cleared=[0];p.bestLives={0:30};p.unlocked=1;return p;})()`,scope);
+  memory.set(key,JSON.stringify(capped));frames=[];draws=[];
+  vm.runInContext(bundle,vm.createContext({wx,console,queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)}));await new Promise(r=>setImmediate(r));
+  assert.ok(!labels().includes('看视频 · 额外60工料'),'maxed attributes have no growth-currency ad offer');assert.equal(created,1,'capped results never request an ad');
   // Default build and explicitly disabled config do not create rewarded ads.
   await writeFile(config,JSON.stringify({enabled:false}));execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env,stdio:'pipe'});
   const disabled=await readFile(path.join(output,'game.js'),'utf8');assert.match(disabled,/"adsEnabled":false/);

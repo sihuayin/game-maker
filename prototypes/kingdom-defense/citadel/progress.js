@@ -23,6 +23,8 @@ const CitadelProgress = (() => {
     function grow(p){
       let next;while((next=CitadelConfig.nextGrowth(p))&&p.materials>=next.cost){p.materials-=next.cost;p[next.kind]++;}
     }
+    const attributes=p=>({attack:p.attack,speed:p.speed,heads:p.heads});
+    function recordGrowth(s,before,p){const to=attributes(p);if(['attack','speed','heads'].some(k=>to[k]>before[k]))s.growth={from:before,to};}
     function load() {
       let raw;try{raw=storage.getItem(key);}catch{throw new Error('无法读取城防进度，请重试');}
       if(raw==null||raw===''){profile=empty();profile.arsenal.rng=(now()>>>0)||0x4d595df4;return copy(profile);}
@@ -44,6 +46,7 @@ const CitadelProgress = (() => {
       profile=copy(p);return copy(profile);
     }
     function settle(p,s) {
+      const before=attributes(p);
       if(s.pending&&!s.settlements.includes(s.pending.id)) {
         p.materials+=s.pending.materials;s.lastReward=s.pending.materials;s.settlements.push(s.pending.id);
         for(const id of ['pierce','fan','frost'])if(!p.unlocks.includes(id))p.unlocks.push(id);
@@ -71,6 +74,7 @@ const CitadelProgress = (() => {
       // Growth is part of the same atomic wave reward as currency and loot.
       // A live legacy battle keeps its saved loadout until the next workshop.
       if(['recovery','workshop','won','lost'].includes(s.phase))grow(p);
+      recordGrowth(s,before,p);
     }
     function save(state,muted=profile?.muted??false) {
       if(!profile)load();const p=copy(profile);
@@ -81,17 +85,18 @@ const CitadelProgress = (() => {
       if(!profile)load();
       if(!completed||!state||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
       if(profile.active?.runId!==state.runId||profile.active.phase!=='won'||profile.bonusClaims.includes(id))return {ok:false,profile:copy(profile)};
-      const p=copy(profile);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
+      const p=copy(profile),before=attributes(p);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);recordGrowth(p.active,before,p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
     }
     function launch(index) {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
-      const p=copy(profile);p.serial++;grow(p);
+      const p=copy(profile),before=attributes(p);p.serial++;grow(p);
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
+      recordGrowth(p.active,before,p);
       return write(p);
     }
     function resetTrial(){
       if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
-      if(!profile)load();const p=empty();p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);return write(p);
+      if(!profile)load();const p=empty(),before=attributes(p);p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);recordGrowth(p.active,before,p);return write(p);
     }
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};

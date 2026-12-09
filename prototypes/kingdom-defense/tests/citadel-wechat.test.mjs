@@ -41,6 +41,7 @@ try {
     return {tap,tapAt,drag,step,handlers,labels:()=>draws.map(d=>d.t),point:label=>draws.findLast(d=>d.t===label),view:()=>({offset:translations[0],scale:scales[0]}),value:()=>JSON.parse(storage.get(selectedKey)),errors,images,setPackageFail:v=>packageFail=v};
   }
   let game=await launch();assert.ok(game.labels().includes('迎击第1波'));
+  assert.ok(game.labels().some(t=>t.includes('箭力提升 28 → 40')),'initial growth is explained without a modal or purchase');
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
   game.tapAt(initialView.offset[0]+home.x*initialView.scale[0],initialView.offset[1]+(home.y-10)*initialView.scale[1]);
@@ -67,7 +68,7 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,n=0;
+  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     assert.equal(s.version,5);
@@ -88,6 +89,7 @@ try {
       assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
     } else if(s.phase==='lost')throw new Error(`native reference path lost at ${s.level+1}`);
     if(game.labels().some(t=>/^迎击第\d波$/.test(t))) {
+      if(game.labels().some(t=>t.includes('新增第')))sawHeadGrowth=true;
       let current=game.value();
       if(current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
       if(current.unlocks.includes('bomb')) {while(game.value().item!=='bomb')game.tap('切换道具');}
@@ -96,6 +98,7 @@ try {
     game.step();
   }
   assert.equal(clears.length,15,'all fifteen native maps cleared');
+  assert.ok(sawHeadGrowth,'earned extra heads are announced on the actual preparation screen');
   assert.ok(clears.at(-1).heads>=3);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
   assert.ok(game.value().arsenal.totals.waves>=15);assert.ok(game.value().unlocks.includes('breaker'),'challenge or drops unlock iron equipment through actual native play');
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);
@@ -143,6 +146,7 @@ try {
   game.tap('迎击第1波');for(let i=0;i<1000;i++)game.step();
   game.handlers.Hide();game.handlers.Show();assert.equal(storage.get(key),fullSave,'isolated touch play cannot mutate the main game');
   const diagnostic=JSON.parse(storage.get('kingdom-defense-playtest-report-v1'));assert.ok(diagnostic.first.firstShot>=0);assert.ok(diagnostic.performance.frame.count>0);
+  assert.ok(diagnostic.first.upgrade>=0,'fresh automatic growth is recorded');assert.ok(diagnostic.funnel.start>=1,'actual starts are counted locally');
   assert.ok(game.labels().includes('继续战斗')||game.labels().includes('迎击第2波'));
   if(game.labels().includes('继续战斗'))game.tap('继续战斗');
   game.tap(game.labels().includes('选择关卡')?'选择关卡':'关卡');game.tap('试玩记录');assert.ok(game.labels().includes('本机试玩记录'));game.tap('返回地图');
