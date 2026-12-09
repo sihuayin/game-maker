@@ -14,13 +14,17 @@
 
 上一版每关重装的五关对照入口为 `siege.html`，构建时用 `KINGDOM_GAME_MODE=siege`；更早的15关塔防仍为 `classic.html` / `KINGDOM_GAME_MODE=classic`。三种模式共用平台适配与王国素材，新版源文件位于 `citadel/`。已发布的第一模式未来仍为默认选择，模式选择页暂缓；当前构建默认值只服务开发预览。
 
-验证：`citadel-auto-growth.test.mjs`、`citadel-growth.test.mjs`、`citadel-vehicles.test.mjs`、`citadel-battery.test.mjs`、`citadel-campaign-loop.test.mjs`、`citadel-rewarded.test.mjs` 、`citadel-fifteen-levels.test.mjs`、`citadel-shared-assets.test.mjs` 与 `citadel-wechat.test.mjs`，位于 `prototypes/kingdom-defense/tests/`。详情见[永久城防改造说明](../永久城防改造说明.md)。
+验证：`citadel-assault.test.mjs`、`citadel-auto-growth.test.mjs`、`citadel-growth.test.mjs`、`citadel-vehicles.test.mjs`、`citadel-battery.test.mjs`、`citadel-campaign-loop.test.mjs`、`citadel-rewarded.test.mjs` 、`citadel-fifteen-levels.test.mjs`、`citadel-shared-assets.test.mjs` 与 `citadel-wechat.test.mjs`，位于 `prototypes/kingdom-defense/tests/`。详情见[永久城防改造说明](../永久城防改造说明.md)。
 
 ### 与第一模式一致的操作布局
 
 当前界面共用 `kingdomHudLayout`：左上状态与关卡，右上全图／音效／倍速／暂停，左下小地图，右下工坊／道路与主要操作。默认放大并可拖动，取消纵向压缩；点小地图定位，点全图观察所有路线，再点放大回到原视野。
 
 战前点城堡或工坊只读查看攻击、攻速和弩头，以及下次自动成长进度；三项无需点击购买。军械配装再进入武器、箭型和道具管理；战斗点道路打开调度面板。拖动不误选道路，也不执行起手按钮。生成包触摸测试覆盖镜头、点城堡、全图、小地图、手势取消和实际2倍速。详见[布局与镜头验证](../evidence/citadel-camera-layout-2026-12-09.md)。
+
+### 兵潮与快捷配装
+
+第3—15关分为先遣、护送、集中总攻；第6关起按保存种子变化进路与车辆护送组合，工坊提前显示敌情。第8／13关号角车成批增援；末关双投石同步总攻，拆炮减压与拆车收尾有实际取舍。快捷配装整套切换拆车／清群／留敌，只使用已获装备，免费且不改自动属性。号角蓄力、增援、炮击轨迹与真实爆炸击杀数在战场体现。详见[本轮记录](../evidence/citadel-assault-2026-12-09.md)。
 
 ### 弯曲道路
 
@@ -30,7 +34,7 @@
 
 第二模式只引用第一模式已有11张图片和9段音频，两个构建使用同一套 `resources/assets/` 和 `resources/audio/` 路径且内容哈希一致。载具、部件和弩头由现有画布绘制。扩展第6—15关没有新增图片或声音；城堡替换为第一模式已有素材，节省82,336字节。
 
-第二模式独立干净构建为1,464,983原始字节（约1.40 MiB），排除工程配置。当前分别生成体验包，未来合并入口复用同一资源包。完整关卡、成长和测量见[15关与资源共用说明](../第二模式15关与资源共用说明.md)。
+第二模式独立干净构建为1,474,015原始字节（约1.41 MiB），排除工程配置。当前分别生成体验包，未来合并入口复用同一资源包。完整关卡、成长和测量见[15关与资源共用说明](../第二模式15关与资源共用说明.md)。
 
 ### 独立试玩与本机记录
 

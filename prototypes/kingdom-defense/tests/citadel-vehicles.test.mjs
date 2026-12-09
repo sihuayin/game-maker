@@ -51,7 +51,8 @@ assert.equal(M.withinRange(edge,entering),false);assert.equal(M.withinRange(edge
 for(let level=0;level<C.levels.length;level++) {
   const s=M.create(level,P.empty(),'queue');M.begin(s,P.empty());
   assert.equal(s.queue.filter(q=>q.kind==='vehicle').length,C.levels[level].waves[0].vehicles.length);
-  s.transition=0;M.advance(s,.02);tick(s,3.1);assert.ok(s.machines.length>0);
+  const firstVehicle=Math.min(...s.queue.filter(q=>q.kind==='vehicle').map(q=>q.at));
+  s.transition=0;M.advance(s,.02);tick(s,firstVehicle+.1);assert.ok(s.machines.length>0,'announced escort arrival creates a real moving vehicle');
 }
 const move=battle('frost'),m=vehicle(move,'supply',350),normal=M.restore(clone(move));
 const oldD=m.d,oldPart=part(m,'shield').x;M.damage(move,part(m,'shield'),1,{kind:'main',shot:1});

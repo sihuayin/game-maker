@@ -5,7 +5,7 @@
 const CitadelModel = (() => {
   const copy = v => JSON.parse(JSON.stringify(v));
   const live = ['approach','wave','recovery'];
-  const stats = () => ({kills:0,runnerKills:0,shieldBreaks:0,hornBreaks:0,reinforcements:0,peakRoads:0,leaks:0,castleHits:0,shots:0,headShots:0,crossfires:0,salvos:0,parts:0,machines:0,vehicleLeaks:0,guardKills:0,slowed:0,marked:0,explosions:0,blastDamage:0,turns:0,damage:0});
+  const stats = () => ({kills:0,runnerKills:0,shieldBreaks:0,hornBreaks:0,reinforcements:0,peakRoads:0,leaks:0,castleHits:0,shots:0,headShots:0,crossfires:0,salvos:0,parts:0,machines:0,vehicleLeaks:0,guardKills:0,slowed:0,marked:0,explosions:0,blastDamage:0,turns:0,damage:0,peakEnemies:0,maxBlastKills:0});
   const makeHeads = (count,angle=-Math.PI) => Array.from({length:count},()=>({angle,aim:angle,lane:null,firedAt:-10}));
   const losses = lanes => Object.fromEntries(lanes.map(lane=>[lane,{infantry:0,vehicle:0,stone:0}]));
   function create(index, profile, runId, seed=1) {
@@ -39,18 +39,18 @@ const CitadelModel = (() => {
     return {totals,worst,advice,legacy:s.legacyDamage};
   }
   const route=(s,lane)=>CitadelConfig.route(s.home,lane,s.routeVersion??1);
-  function position(s,lane,d) {const {x,y}=CitadelConfig.sampleRoute(route(s,lane),d);return{x,y};}
+  function position(s,lane,d,flank=0) {const {x,y,angle}=CitadelConfig.sampleRoute(route(s,lane),d);return{x:x-Math.sin(angle)*flank,y:y+Math.cos(angle)*flank};}
   function spawn(s,q) {
     const r=route(s,q.lane),id='e'+s.nextId++,type=q.type??(q.heavy?'heavy':'foot'),spec=CitadelConfig.troops[type];
     s.enemies.push({id,lane:q.lane,type,armor:spec.armor,d:q.d??0,hp:q.hp,maxHp:q.hp,speed:spec.speed,heavy:type==='heavy',radius:type==='heavy'?17:12,
-      slow:0,mark:0,dead:false,...position(s,q.lane,q.d??0),length:r.length});
+      slow:0,mark:0,dead:false,flank:q.flank??0,...position(s,q.lane,q.d??0,q.flank??0),length:r.length});
   }
   function makeMachine(s,q) {
     const r=route(s,q.lane),theta=CitadelConfig.sampleRoute(r,q.d??0).angle;
     const type=q.type??(q.fire?'siege':q.horn?'supply':'ram'),spec=CitadelConfig.vehicles[type];
     const d=q.d??0,at=position(s,q.lane,d),id='m'+s.nextId++;
     const m={id,type,name:spec.name,lane:q.lane,...at,d,length:r.length,theta,speed:spec.speed,impact:spec.impact,stop:q.stop??spec.stop,slow:0,mark:0,leaked:false,
-      hp:q.hp,maxHp:q.hp,dead:false,fire:q.fire??0,fireIn:q.fire??0,spawn:q.spawn??4.4,spawnIn:2,parts:[]};
+      hp:q.hp,maxHp:q.hp,dead:false,fire:q.fire??0,fireIn:q.fire??0,spawn:q.spawn??4.4,spawnIn:q.spawnIn??2,burst:q.burst??1,parts:[]};
     function part(kind,name,a,b,w,h,hp) {m.parts.push({id:id+'-'+kind,kind,name,a,b,x:at.x+Math.cos(theta)*a-Math.sin(theta)*b,y:at.y+Math.sin(theta)*a+Math.cos(theta)*b,angle:theta,w,h,hp,maxHp:hp,dead:false});}
     part('hull','车架',0,0,62,54,q.hp);m.parts[0].armor=q.armor??0;
     if(q.shield)part('shield','木盾',48,0,12,102,q.shield);
@@ -63,17 +63,18 @@ const CitadelModel = (() => {
     if(s.phase!=='workshop'||s.wave>=3)return false;
     equip(s,p);s.routeVersion=2;s.wave++;s.waveClock=0;s.transition=1.7;s.phase='approach';
     s.enemies=[];s.machines=[];s.bullets=[];s.blasts=[];s.effects=[];s.shotMarks=[];s.cooldown=0;s.pending=null;
-    const spec=CitadelConfig.levels[s.level].waves[s.wave-1];
-    const order=[...spec.lanes];
-    if(s.level>0){const shift=(s.seed+s.wave*13)%order.length;order.push(...order.splice(0,shift));}
-    s.queue=Array.from({length:spec.count},(_,i)=>{const heavy=i%spec.heavyEvery===spec.heavyEvery-1,runner=!heavy&&spec.runnerEvery>0&&i%spec.runnerEvery===spec.runnerEvery-1;
-      return {at:Math.floor(i/order.length)*spec.gap+(Math.floor(i/(order.length*7))*2),lane:order[i%order.length],hp:Math.round(spec.hp*spec.pressure*(heavy?2.2:runner?.72:1)),type:heavy?'heavy':runner?'runner':'foot'};});
-    s.queue.push(...spec.vehicles.map(v=>({kind:'vehicle',...copy(v)})));
+    const plan=CitadelConfig.assault(s.level,s.wave,s.seed);
+    s.assault={version:plan.version,variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
     for(const q of s.queue)q.d=CitadelConfig.entryDistance(route(s,q.lane),CitadelConfig.attackRange+(q.kind==='vehicle'?75:65));
     s.queue.sort((a,b)=>a.at-b.at);
     log(s,'wave-start',{wave:s.wave,loadout:copy(s.loadout)});return true;
   }
   function activeParts(s) {return s.machines.filter(m=>!m.dead).flatMap(m=>m.parts.filter(p=>!p.dead).map(p=>({p,m})));}
+  function cue(s){
+    const groups=s.assault?.groups??[];if(!groups.length)return null;
+    const next=groups.find(g=>g.at>s.waveClock),current=[...groups].reverse().find(g=>g.at<=s.waveClock);
+    return next&&next.at-s.waveClock<=2?{...next,upcoming:true,seconds:Math.ceil(next.at-s.waveClock)}:current?{...current,upcoming:false}:null;
+  }
   function withinRange(s,t) {return Math.hypot(t.x-s.home.x,t.y-s.home.y)<=CitadelConfig.attackRange+1e-7;}
   function selectLane(s,id) {if(!['workshop',...live].includes(s.phase)||!['auto',...s.lanes].includes(id))return false;
     if(s.priority!==id){s.priority=id;s.stats.turns++;log(s,'lane-selected',{lane:id});}return true;}
@@ -171,7 +172,7 @@ const CitadelModel = (() => {
       fx(s,'death',t.x,t.y);
       if(t.mark>0) {s.blasts.push({x:t.x,y:t.y,at:s.clock+.10,power:55+CitadelConfig.power(s.loadout.attack)*.55});log(s,'marked-death',{id:t.id});}
     } else {
-      s.stats.parts++;milestone(s,'firstPart');fx(s,'break',t.x,t.y,{life:.85,remaining:.85,name:t.name});log(s,'part-destroyed',{kind:t.kind});
+      s.stats.parts++;milestone(s,'firstPart');fx(s,'break',t.x,t.y,{life:1.15,remaining:1.15,name:t.name});log(s,'part-destroyed',{kind:t.kind,machine:machine.id,lane:machine.lane});
       if(t.kind==='shield')s.stats.shieldBreaks++;if(t.kind==='horn')s.stats.hornBreaks++;
       const m=machine;
       if(t.kind==='hull') {m.dead=true;m.hp=0;s.stats.machines++;milestone(s,'firstVehicle');fx(s,'machine-break',m.x,m.y,{life:1.2,remaining:1.2});
@@ -227,6 +228,8 @@ const CitadelModel = (() => {
     if(!live.includes(s.phase)||!Number.isFinite(dt)||dt<=0||dt>.1)return;
     if(s.phase==='approach'||s.phase==='recovery') {s.transition=Math.max(0,s.transition-dt);if(s.transition===0)s.phase=s.phase==='approach'?'wave':s.wave===3?'won':'workshop';return;}
     s.clock+=dt;s.waveClock+=dt;
+    if(s.assault){let current=-1;for(let i=0;i<s.assault.groups.length;i++)if(s.assault.groups[i].at<=s.waveClock)current=i;
+      if(current!==s.assault.current){s.assault.current=current;log(s,'assault-stage',{stage:s.assault.groups[current]?.id});}}
     s.effects=s.effects.filter(e=>(e.remaining-=dt)>0);
     while(s.queue[0]&&s.queue[0].at<=s.waveClock) {const q=s.queue.shift();q.kind==='vehicle'?makeMachine(s,q):spawn(s,q);}
     for(const m of s.machines.filter(m=>!m.dead)) {
@@ -237,17 +240,18 @@ const CitadelModel = (() => {
       for(const p of m.parts){p.x=m.x+Math.cos(m.theta)*p.a-Math.sin(m.theta)*p.b;p.y=m.y+Math.sin(m.theta)*p.a+Math.cos(m.theta)*p.b;p.angle=m.theta;}
       if(!m.stop&&m.d>=stop-1e-7){m.dead=true;m.leaked=true;castleDamage(s,m.lane,'vehicle',m.impact);s.stats.vehicleLeaks++;s.stats.leaks++;log(s,'vehicle-impact',{id:m.id,damage:m.impact});continue;}
       const horn=m.parts.find(p=>p.kind==='horn');
-      if(horn&&!horn.dead&&(m.spawnIn-=dt)<=0) {m.spawnIn=m.spawn;s.stats.reinforcements++;spawn(s,{lane:m.lane,d:Math.max(0,m.d-35),hp:CitadelConfig.levels[s.level].waves[s.wave-1].hp});fx(s,'summon',horn.x,horn.y);}
-      if(m.fire&&m.d>=stop-1e-7&&(m.fireIn-=dt)<=0) {m.fireIn=m.fire;castleDamage(s,m.lane,'stone',2);s.stats.castleHits++;}
+      if(horn&&!horn.dead&&(m.spawnIn-=dt)<=0) {m.spawnIn=m.spawn;for(let i=0;i<(m.burst??1);i++){s.stats.reinforcements++;spawn(s,{lane:m.lane,d:Math.max(0,m.d-35-i*12),flank:m.burst>1?(i%2?10:-10):0,hp:CitadelConfig.levels[s.level].waves[s.wave-1].hp});}fx(s,'summon',horn.x,horn.y,{life:.85,remaining:.85});}
+      if(m.fire&&m.d>=stop-1e-7&&(m.fireIn-=dt)<=0) {m.fireIn=m.fire;castleDamage(s,m.lane,'stone',2);s.stats.castleHits++;const p=m.parts.find(p=>p.kind==='cannon');fx(s,'stone-shot',p.x,p.y,{life:.55,remaining:.55,tx:s.home.x,ty:s.home.y});}
     }
     for(const e of s.enemies.filter(e=>!e.dead)) {
       e.slow=Math.max(0,e.slow-dt);e.mark=Math.max(0,e.mark-dt);
-      e.d+=e.speed*(e.slow>0?.6:1)*dt;Object.assign(e,position(s,e.lane,e.d));
+      e.d+=e.speed*(e.slow>0?.6:1)*dt;Object.assign(e,position(s,e.lane,e.d,e.flank??0));
       if(e.length-e.d<=46){e.dead=true;castleDamage(s,e.lane,'infantry',e.heavy?3:1);s.stats.leaks++;}
     }
     if(s.lives<=0){s.lives=0;s.phase='lost';log(s,'lost');return;}
     battery(s,dt);
     s.stats.peakRoads=Math.max(s.stats.peakRoads,threats(s).length);
+    s.stats.peakEnemies=Math.max(s.stats.peakEnemies??0,s.enemies.filter(e=>!e.dead).length);
     s.guardCooldown-=dt;
     if(s.guardCooldown<=0) {
       const near=s.enemies.filter(e=>!e.dead&&e.length-e.d<135).sort((a,b)=>(a.length-a.d)-(b.length-b.d)).slice(0,2);
@@ -256,8 +260,9 @@ const CitadelModel = (() => {
     advanceBullets(s,dt);
     const due=s.blasts.filter(b=>b.at<=s.clock);s.blasts=s.blasts.filter(b=>b.at>s.clock);
     for(const blast of due) {
-      s.stats.explosions++;fx(s,'explosion',blast.x,blast.y,{life:.75,remaining:.75,radius:92});
+      s.stats.explosions++;const kills=s.stats.kills;
       for(const t of all(s).filter(t=>Math.hypot(t.x-blast.x,t.y-blast.y)<=92))damage(s,t,blast.power,{kind:'blast'});
+      const defeated=s.stats.kills-kills;s.stats.maxBlastKills=Math.max(s.stats.maxBlastKills??0,defeated);fx(s,'explosion',blast.x,blast.y,{life:.75,remaining:.75,radius:92,kills:defeated});
     }
     s.enemies=s.enemies.filter(e=>!e.dead);
     if(!s.queue.length&&!s.enemies.length&&!s.machines.some(m=>!m.dead)&&!s.blasts.length) {
@@ -274,14 +279,16 @@ const CitadelModel = (() => {
     if(JSON.stringify(s.home)!==JSON.stringify(level.home)||JSON.stringify(s.lanes)!==JSON.stringify(level.lanes)||!['auto',...s.lanes].includes(s.priority)||!['hull','horn','cannon'].includes(s.focus))return false;
     if(!validLoadout(s.loadout))return false;
     const finite=n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e8;
+    if(s.assault&&(!s.assault||s.assault.version!==1||![0,1].includes(s.assault.variant)||!Number.isInteger(s.assault.current)||!Array.isArray(s.assault.groups)||s.assault.groups.length>3||s.assault.current< -1||s.assault.current>=s.assault.groups.length||s.assault.groups.some((g,i)=>!g||!['advance','escort','surge'].includes(g.id)||typeof g.title!=='string'||g.title.length>20||!finite(g.at)||g.at<0||i&&g.at<=s.assault.groups[i-1].at||!Number.isInteger(g.count)||g.count<0||!Array.isArray(g.lanes)||!g.lanes.length||g.lanes.some(l=>!s.lanes.includes(l)))))return false;
     if(!s.losses||Object.keys(s.losses).length!==s.lanes.length||s.lanes.some(lane=>!s.losses[lane]||['infantry','vehicle','stone'].some(k=>!Number.isInteger(s.losses[lane][k])||s.losses[lane][k]<0))||!Number.isInteger(s.legacyDamage)||s.legacyDamage<0||!s.milestones||Object.entries(s.milestones).some(([k,v])=>!['firstShot','firstKill','firstPart','firstVehicle','firstDamage'].includes(k)||!finite(v)||v<0))return false;
     const laneList=a=>Array.isArray(a)&&a.length<=s.lanes.length&&new Set(a).size===a.length&&a.every(lane=>s.lanes.includes(lane));
     if(!Number.isInteger(s.loadout.heads)||!Array.isArray(s.heads)||s.heads.length!==s.loadout.heads||s.heads.some(h=>!h||!finite(h.angle)||!finite(h.aim)||!finite(h.firedAt)||h.lane!==null&&!s.lanes.includes(h.lane))||!laneList(s.served))return false;
     if(s.volley!==null&&(!s.volley||!Array.isArray(s.volley.jobs)||s.volley.jobs.length!==s.heads.length||new Set(s.volley.jobs.map(j=>j?.head)).size!==s.heads.length||s.volley.jobs.some(j=>!j||!Number.isInteger(j.head)||j.head<0||j.head>=s.heads.length||!s.lanes.includes(j.lane))||!laneList(s.volley.served)))return false;
     for(const k of ['clock','waveClock','transition','angle','aim','cooldown','guardCooldown','nextId','lastReward'])if(!finite(s[k]))return false;
     if(!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295)return false;
-    for(const k of Object.keys(stats()))if(!finite(s.stats?.[k])||s.stats[k]<0)return false;
+    for(const k of Object.keys(stats()))if((!['peakEnemies','maxBlastKills'].includes(k)||s.stats?.[k]!==undefined)&&(!finite(s.stats?.[k])||s.stats[k]<0))return false;
     for(const k of ['enemies','machines','bullets','queue','effects','blasts','shotMarks','events','settlements'])if(!Array.isArray(s[k])||s[k].length>2000)return false;
+    if(s.enemies.some(e=>e?.flank!==undefined&&(!finite(e.flank)||Math.abs(e.flank)>16))||s.machines.some(m=>m?.burst!==undefined&&(!Number.isInteger(m.burst)||m.burst<1||m.burst>3))||s.queue.some(q=>q?.flank!==undefined&&(!finite(q.flank)||Math.abs(q.flank)>16)||q?.burst!==undefined&&(!Number.isInteger(q.burst)||q.burst<1||q.burst>3)||q?.spawnIn!==undefined&&(!finite(q.spawnIn)||q.spawnIn<0)))return false;
     for(const e of s.enemies)if(!e||!CitadelConfig.troops[e.type]||!finite(e.armor)||!finite(e.x)||!finite(e.y)||!finite(e.hp)||!finite(e.maxHp)||!finite(e.d)||!finite(e.length)||!finite(e.speed)||!finite(e.radius)||!finite(e.slow)||!finite(e.mark)||!s.lanes.includes(e.lane)||typeof e.id!=='string'||typeof e.dead!=='boolean')return false;
     for(const m of s.machines)if(!m||!finite(m.x)||!finite(m.y)||!finite(m.hp)||!finite(m.maxHp)||!finite(m.fire)||!finite(m.fireIn)||!finite(m.spawn)||!finite(m.spawnIn)||!finite(m.theta)||typeof m.id!=='string'||typeof m.dead!=='boolean'||!s.lanes.includes(m.lane)||!Array.isArray(m.parts)||!m.parts.some(p=>p?.kind==='hull')||m.parts.some(p=>!p||!['hull','shield','horn','cannon'].includes(p.kind)||!finite(p.x)||!finite(p.y)||!finite(p.hp)||!finite(p.maxHp)||!finite(p.angle)||!finite(p.w)||!finite(p.h)||typeof p.dead!=='boolean'||typeof p.id!=='string'))return false;
     for(const m of s.machines)if(!CitadelConfig.vehicles[m.type]||!finite(m.d)||!finite(m.length)||!finite(m.speed)||!finite(m.stop)||!finite(m.impact)||!finite(m.slow)||!finite(m.mark)||typeof m.leaked!=='boolean'||m.parts.some(p=>!finite(p.a)||!finite(p.b)))return false;
@@ -312,5 +319,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,begin,advance,equip,selectLane,focus,targets,threatLane,threats,allocation,activeParts,withinRange,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live};
+  return {create,begin,advance,equip,selectLane,focus,targets,threatLane,threats,allocation,activeParts,withinRange,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
 })();

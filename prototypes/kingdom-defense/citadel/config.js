@@ -24,6 +24,11 @@ const CitadelConfig = (() => {
     bomb: {name: '殉爆印记', detail: '每轮首名命中敌人挂弹，6秒内击毁会炸伤周围'},
     breaker: {name:'破城铁矢',detail:'对车辆部件伤害+60%，对重甲兵忽略护甲'},
   };
+  const loadouts={
+    siege:{name:'穿盾拆车',weapon:'pierce',core:'return',item:'breaker',detail:'贯穿回旋拆车破甲；密集兵潮需注意漏兵'},
+    swarm:{name:'连爆清群',weapon:'fan',core:'split',item:'bomb',detail:'散射裂箭引发殉爆；厚盾重车需要更久'},
+    control:{name:'寒霜留敌',weapon:'pierce',core:'return',item:'frost',detail:'减速争取拆解时间；爆发清场较慢'},
+  };
   const challenges=[{id:'first-watch',name:'初守城门',field:'waves',goal:1,item:'frost'},
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
     {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
@@ -64,7 +69,7 @@ const CitadelConfig = (() => {
     const waves=Array.from({length:3},(_,w)=>{
       const active=kind==='intro'?(w===0?['west']:lanes):lanes.slice(0,w===2?lanes.length:Math.min(lanes.length,2+(kind==='siege'||isFinal?1:0)));
       const mainLane=active[(w+index)%active.length],hasHorn=['cross','horn','swarm','siege','finale'].includes(kind)&&!(kind==='cross'&&w===0);
-      const fire=isFinal?2.8-w*.45:kind==='siege'?(chapter===2?Math.max(2.5,3.6-w*.5):Math.max(3.2,6-chapter*1.05-w*.55)):0;
+      const fire=isFinal?2.2-w*.6:kind==='siege'?(chapter===2?Math.max(2.5,3.6-w*.5):Math.max(3.2,6-chapter*1.05-w*.55)):0;
       const hull=Math.round(vehicleHp*(1+w*.24)),shield=kind==='intro'?(w===0?0:65+w*20):Math.round(hull*(kind==='armor'?.5:.27));
       const vehicles=[{kind:'vehicle',at:3,type:fire?'siege':hasHorn?'supply':'ram',lane:mainLane,hp:hull,shield,horn:hasHorn?Math.round(45+index*8+w*10):0,
         spawn:Math.max(2,4.8-chapter*.7-(kind==='horn'?.9:0)-w*.25),fire,stop:fire?(chapter===2?260:235):0,armor:kind==='armor'||chapter===2?18+chapter*3:0,cannonHp:fire?Math.round(hull*(chapter===2?.62:.48)):0}];
@@ -73,12 +78,38 @@ const CitadelConfig = (() => {
       // Opposing batteries create a choice between silencing stone fire and
       // destroying the horn-bearing hull. Existing parts need no new art.
       if(isFinal)vehicles.push({at:3,type:'siege',lane:active.find(l=>l!==mainLane),hp:Math.round(hull*.9),shield,horn:0,fire,stop:260,armor:24,cannonHp:Math.round(hull*.56)});
+      for(const v of vehicles){
+        if(kind==='horn'&&index>=7&&v.type==='supply'){v.hp=Math.round(v.hp*1.6);v.burst=3;v.spawnIn=3.6;v.spawn=Math.max(2.2,v.spawn-.5);}
+        if(chapter===2){v.hp=Math.round(v.hp*(1+(index-9)*.12));if(v.fire)v.cannonHp=Math.round(v.hp*(isFinal?.27:.34));}
+      }
       return {lanes:[...active],count:kind==='intro'?[10,16,22][w]:count+w*(kind==='swarm'?10:6),hp:kind==='intro'?[32,38,46][w]:Math.round(hp*(1+w*.12)),
         gap:kind==='swarm'?.42:kind==='rush'?.5:.65,pressure:1,runnerEvery:kind==='intro'?0:kind==='rush'?2:kind==='cross'&&w>0?3:5,
         heavyEvery:kind==='armor'?3:index<2?9:6,vehicles,title:theme.titles[w],brief:theme.brief,cart:vehicles[0]};
     });
     return {id,name,home:{x,y},lanes:[...lanes],chapter,kind,color:theme.color,detail:theme.brief,waves};
   });
+  // A saved queue owns its arrivals. Only newly begun waves use this plan;
+  // restarting with the same seed reproduces the same announced formation.
+  function assault(index,wave,seed){
+    const level=levels[index],spec=level.waves[wave-1],order=[...spec.lanes];
+    if(index>0){const shift=(seed+wave*13)%order.length;order.push(...order.splice(0,shift));}
+    const variant=index>=5?(seed+wave+index)%2:0;
+    const groups=index<2?null:[
+      {id:'advance',title:'先遣接敌',at:0,count:Math.max(order.length,Math.floor(spec.count*.18)),gap:.5,lanes:order},
+      {id:'escort',title:level.kind==='horn'?'辎重增援':'兵车护送',at:4,count:Math.floor(spec.count*.32),gap:level.kind==='rush'?.25:.36,lanes:variant?[...order].reverse():order},
+      {id:'surge',title:level.kind==='swarm'?'兵潮总攻':level.kind==='finale'?'最后总攻':'侧翼总攻',at:10,count:0,gap:level.kind==='swarm'?.24:.32,lanes:variant?order:[...order].reverse()},
+    ];
+    if(groups)groups[2].count=spec.count-groups[0].count-groups[1].count;
+    const queue=Array.from({length:spec.count},(_,i)=>{
+      const heavy=i%spec.heavyEvery===spec.heavyEvery-1,runner=!heavy&&spec.runnerEvery>0&&i%spec.runnerEvery===spec.runnerEvery-1;
+      let at=Math.floor(i/order.length)*spec.gap+Math.floor(i/(order.length*7))*2,lane=order[i%order.length],stage;
+      if(groups){let j=i;const g=groups.find(g=>{if(j<g.count)return true;j-=g.count;return false;});stage=g.id;at=g.at+Math.floor(j/g.lanes.length)*g.gap;lane=g.lanes[j%g.lanes.length];}
+      return {at,lane,hp:Math.round(spec.hp*spec.pressure*(heavy?2.2:runner?.72:1)),type:heavy?'heavy':runner?'runner':'foot',...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
+    });
+    queue.push(...spec.vehicles.map((v,i)=>({...v,kind:'vehicle',lane:variant?order[(order.indexOf(v.lane)+1)%order.length]:v.lane,
+      at:level.kind==='finale'?(v.fire?10.2:4.2+i*.4):groups?(i===0||level.kind==='horn'&&v.type==='supply'?4.2+i*.7:10.2+(i-1)*.6):v.at})));
+    return {version:1,variant,groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
+  }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
@@ -148,5 +179,5 @@ const CitadelConfig = (() => {
       }
     }cache.set(radius,result);return result;
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,route,sampleRoute,routeDistance,entryDistance};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,assault,route,sampleRoute,routeDistance,entryDistance};
 })();

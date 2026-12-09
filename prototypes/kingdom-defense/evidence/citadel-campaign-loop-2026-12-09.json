@@ -115,20 +115,55 @@
   "finale": [
     {
       "item": "none",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "none",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 4,
+      "vehicleImpacts": 0,
+      "stoneHits": 13
+    },
+    {
+      "item": "frost",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "frost",
+      "focus": "cannon",
       "result": "won",
       "lives": 6,
       "vehicleImpacts": 0,
       "stoneHits": 12
     },
     {
-      "item": "frost",
+      "item": "bomb",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "bomb",
+      "focus": "cannon",
       "result": "won",
       "lives": 8,
       "vehicleImpacts": 0,
       "stoneHits": 11
     },
     {
-      "item": "bomb",
+      "item": "breaker",
+      "focus": "hull",
       "result": "won",
       "lives": 4,
       "vehicleImpacts": 0,
@@ -136,10 +171,11 @@
     },
     {
       "item": "breaker",
+      "focus": "cannon",
       "result": "won",
-      "lives": 24,
+      "lives": 16,
       "vehicleImpacts": 0,
-      "stoneHits": 3
+      "stoneHits": 7
     }
   ],
   "checks": [

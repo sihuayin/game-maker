@@ -34,6 +34,10 @@ const CitadelArt = (() => {
     c.save();c.translate(s.home.x,s.home.y);
     c.fillStyle='#38503c44';c.beginPath();c.ellipse(0,31,65,25,0,0,Math.PI*2);c.fill();
     sprite(c,'castle',0,20,108,122);
+    if(CitadelConfig.evolved(s.loadout))for(const x of [-49,49]){
+      c.strokeStyle='#5e4930';c.lineWidth=3;c.beginPath();c.moveTo(x,26);c.lineTo(x,-28);c.stroke();
+      c.fillStyle=s.loadout.weapon==='fan'?'#b89649':'#527358';c.beginPath();c.moveTo(x,-28);c.lineTo(x+Math.sign(x)*19,-21);c.lineTo(x,-12);c.closePath();c.fill();
+    }
     // The rotating weapon sits on the home keep's upper stone platform.
     c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,s.heads.length>1?59:40,s.heads.length>1?40:22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
     if(s.phase==='wave'&&s.cooldown>0){const reload=CitadelConfig.interval(s.loadout.speed,s.heads.length);c.strokeStyle='#ecd8a4';c.lineWidth=4;c.beginPath();c.ellipse(0,-6,62,43,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-s.cooldown/reload));c.stroke();}
@@ -71,6 +75,9 @@ const CitadelArt = (() => {
         c.fillStyle='#d7bb7c';for(const x of [-p.w*.34,p.w*.34])for(const y of [-p.h*.34,p.h*.34]){c.beginPath();c.arc(x,y,2.1,0,Math.PI*2);c.fill();}
       }
       c.restore();
+      if(p.kind==='horn'){
+        c.strokeStyle=m.spawnIn<.8?'#f4d78f':'#b5c785';c.lineWidth=m.spawnIn<.8?4:2;c.beginPath();c.arc(p.x,p.y,24,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-m.spawnIn/m.spawn));c.stroke();
+      }
       c.fillStyle='#334b3a';c.fillRect(p.x-19,p.y-p.h/2-10,38,4);c.fillStyle='#e8c276';c.fillRect(p.x-19,p.y-p.h/2-10,38*p.hp/p.maxHp,4);
       if(p.kind==='horn'||p.kind==='cannon')label(c,p.name,p.x,p.y+32,12);
     }
@@ -121,11 +128,13 @@ const CitadelArt = (() => {
     }
     for(const f of planning?[]:s.effects) {
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
-      const color={frost:'#9dddda',mark:'#efbf6b',explosion:'#ffd18a',break:'#edca79','machine-break':'#f9d183',leak:'#eb8a6b',bombard:'#ea9866',hit:'#f8e8b6',death:'#e1d494',guard:'#d6dfa6',summon:'#dbc894'}[f.kind];
+      const color={frost:'#9dddda',mark:'#efbf6b',explosion:'#ffd18a',break:'#edca79','machine-break':'#f9d183','stone-shot':'#c9b386',leak:'#eb8a6b',bombard:'#ea9866',hit:'#f8e8b6',death:'#e1d494',guard:'#d6dfa6',summon:'#dbc894'}[f.kind];
       c.strokeStyle=color;c.fillStyle=color;c.lineWidth=3;
       const radius=f.kind==='explosion'?f.radius*(.2+t*.8):f.kind==='machine-break'?25+t*65:7+t*18;
       c.beginPath();c.arc(f.x,f.y,radius,0,Math.PI*2);c.stroke();
-      if(f.kind==='explosion'){c.globalAlpha=(1-t)*.3;c.fill();c.globalAlpha=1-t;label(c,'殉爆！',f.x,f.y-34-t*18,22);}
+      if(f.kind==='explosion'){c.globalAlpha=(1-t)*.3;c.fill();c.globalAlpha=1-t;if((f.kills??0)>=2)label(c,`一爆${f.kills}杀`,f.x,f.y-34-t*18,22);}
+      if(f.kind==='stone-shot'&&Number.isFinite(f.tx)){c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo((f.x+f.tx)/2,(f.y+f.ty)/2-70,f.tx,f.ty);c.stroke();}
+      if(f.kind==='summon')label(c,'援军出动',f.x,f.y-34-t*12,14);
       if(f.kind==='break'){label(c,f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,18);c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<5;i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
       if(f.kind==='machine-break')label(c,'攻城车解体',f.x,f.y-45-t*22,22);
       c.globalAlpha=1;

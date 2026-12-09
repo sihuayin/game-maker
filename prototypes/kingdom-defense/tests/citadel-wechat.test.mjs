@@ -32,8 +32,8 @@ try {
     function step(ms=20){time+=ms;frames.shift()?.(time);}
     function tapAt(x,y){const e={changedTouches:[{identifier:1,clientX:x,clientY:y}]};handlers.TouchStart(e);handlers.TouchEnd(e);}
     function tap(label){
-      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
-      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='军械配装')&&['切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('军械配装');
+      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
+      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='军械配装')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('军械配装');
       if(!draws.some(d=>d.t==='优先道路')&&draws.some(d=>d.t==='道路')&&['自动','西路','北路','东路','南路'].includes(label))tap('道路');
       const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
     }
@@ -67,12 +67,13 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set();let movingVehicles=false,turningVehicles=false,n=0;
+  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
     assert.equal(s.routeVersion,2);
+    if(s.assault?.current>=0)stages.add(s.assault.groups[s.assault.current].id);
     for(const m of s.machines){
       const id=`${s.runId}:${m.id}`,previous=seenVehicles.get(id);vehicleTypes.add(m.type);
       if(previous&&m.d>previous.d){movingVehicles=true;if(Math.abs(m.theta-previous.theta)>.01)turningVehicles=true;}
@@ -80,7 +81,7 @@ try {
       seenVehicles.set(id,{d:m.d,theta:m.theta});
     }
     if(s.phase==='won') {
-      clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos});
+      clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos,peakEnemies:s.stats.peakEnemies,maxBlastKills:s.stats.maxBlastKills});
       if(s.level===14)break;
       game.tap(`工坊 · 前往第${s.level+2}关`);
       assert.equal(game.value().attack,p.attack,'next level carries attack');assert.equal(game.value().core,p.core,'next level carries arrow type');
@@ -99,6 +100,7 @@ try {
   assert.ok(game.value().arsenal.totals.waves>=15);assert.ok(game.value().unlocks.includes('breaker'),'challenge or drops unlock iron equipment through actual native play');
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);
   assert.ok(turningVehicles,'actual generated bundle turns moving vehicles along curves');
+  assert.equal(stages.size,3);assert.ok(clears.some(c=>c.maxBlastKills>=3),'native group clearing earns real multiple kills');
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
@@ -108,6 +110,10 @@ try {
   game=await launch();game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'),'chapter persists through selected level on reload');
   game.tap('1 边境立足');game.tap('2 十字哨堡');assert.equal(game.value().active.level,1);
   game.tap('军械与挑战');assert.ok(game.labels().some(t=>t.includes('破盾工匠')));game.tap('返回工坊');
+  game.tap('快捷配装');game.tap('装备连爆清群');
+  assert.equal(game.value().weapon,'fan');assert.equal(game.value().core,'split');assert.equal(game.value().item,'bomb');
+  game.tap('装备穿盾拆车');assert.equal(game.value().weapon,'pierce');assert.equal(game.value().item,'breaker');
+  game.tap('返回工坊');
   while(game.value().item!=='breaker')game.tap('切换道具');assert.equal(game.value().active.loadout.item,'breaker');
   assert.equal(game.value().heads,clears.at(-1).heads);game.tap('迎击第1波');
   for(let i=0;i<100;i++)game.step();game.tap('暂停');const normalClock=game.value().active.clock;
@@ -126,6 +132,13 @@ try {
   }
   game=await launch(667,375,true);assert.ok(game.labels().includes('资源加载失败，点击重试'));game.setPackageFail(false);game.tapAt(200,100);await new Promise(resolve=>setImmediate(resolve));assert.ok(game.labels().includes('迎击第1波'));
   storage.set(key,fullSave);
+  for(const [w,h]of [[568,320],[667,375],[390,844]]){
+    game=await launch(w,h);game.tap('继续强化');game.tap('快捷配装');
+    const label=game.labels().includes('装备连爆清群')?'装备连爆清群':'已装备';
+    const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
+    game.tap(label);game.tap('返回工坊');assert.equal(game.errors.length,0);
+  }
+  storage.set(key,fullSave);
   game=await launch(568,320,false,true);assert.equal(game.value().attack,1);assert.equal(game.value().materials,0);
   game.tap('迎击第1波');for(let i=0;i<1000;i++)game.step();
   game.handlers.Hide();game.handlers.Show();assert.equal(storage.get(key),fullSave,'isolated touch play cannot mutate the main game');
@@ -139,6 +152,6 @@ try {
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
-  await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
+  await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
   console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

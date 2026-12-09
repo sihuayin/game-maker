@@ -103,6 +103,13 @@ const CitadelProgress = (() => {
       const catalogs={weapon:CitadelConfig.weapons,core:CitadelConfig.cores,item:CitadelConfig.items};
       return edit(state,p=>{if(!catalogs[slot]?.[id]||!p.unlocks.includes(id))return false;p[slot]=id;return true;});
     }
+    function equipLoadout(state,id){
+      const preset=CitadelConfig.loadouts[id];
+      return edit(state,p=>{
+        if(!preset||['weapon','core','item'].some(slot=>!p.unlocks.includes(preset[slot])))return false;
+        for(const slot of ['weapon','core','item'])p[slot]=preset[slot];return true;
+      });
+    }
     function recover() {
       let p,raw;try{raw=storage.getItem(key+'-backup');p=JSON.parse(raw);}catch{throw new Error('没有完整的备份可恢复');}
       if(!valid(p))throw new Error('没有完整的备份可恢复');
@@ -113,7 +120,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,resetTrial,equip,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,resetTrial,equip,equipLoadout,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty};
 })();
