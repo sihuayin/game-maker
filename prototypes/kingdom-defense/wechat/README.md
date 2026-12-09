@@ -4,15 +4,27 @@
 
 2026-12-09 最新改造已将默认网页和微信构建切换为《王国边境 · 我的城防》。城防攻击、攻速、攻击方式、箭型与自动道具永久保存，过关和重试不重置。五张地图包含偏右、中央、偏左城堡与两至四路敌军；战中点道路切换方向，弩台实际旋转。支持寒霜减速和敌兵死亡爆炸，继续保留敌车木盾、号角、车架及投石架的独立拆解。
 
-当前支持一至四座可永久扩建的独立弩头：先给射程内各路分一座，不足时按近敌距离轮转补防，富余时齐射最近敌人所在道路。贴城威胁优先插队，弩头各自转向并从对应弩座发射实际弹体，继承原有武器、箭型和道具。工坊扩建分别消耗60／125／190工料，失败与换关不重置。
+当前支持一至四座可永久扩建的独立弩头：先给射程内各路分一座，不足时按近敌距离轮转补防，富余时齐射最近敌人所在道路。贴城威胁优先插队，弩头各自转向并从对应弩座发射实际弹体，继承原有武器、箭型和道具。工坊扩建分别消耗110／230／350工料；整轮装填间隔随弩头数增加，升级攻速约提高16%射速，攻击每级增加12基础箭力。已有升级保留，不回收或补扣。
 
-固定280战场坐标射程与混编移动载具继续生效。撞城盾车向城门推进，运兵辎重车移动增援，投石车进入阵地后架设投石；部件随车移动，寒霜减慢整车，殉爆在整车车架被击毁时触发。主箭、回旋和裂箭均受射程边界约束，攻击／攻速及扩建均不扩大射程。旧永久进度和配装保留，旧记录默认一座弩头，v1／v2战斗快照读取后迁移为v3，写入时备份原记录。
+固定280战场坐标射程与混编移动载具继续生效。撞城盾车向城门推进，运兵辎重车移动增援，投石车进入阵地后架设投石；部件随车移动，寒霜减慢整车，殉爆在整车车架被击毁时触发。主箭、回旋和裂箭均受射程边界约束，攻击／攻速及扩建均不扩大射程。旧永久进度和配装保留，旧记录默认一座弩头，v1／v2／v3战斗快照读取后迁移为v4，写入时备份原记录。
+
+当前五关分别突出入门、三路分守、号角断援、四路兵潮和重甲投石终局。小队分段接敌，快兵速度67，普通步兵34；波前显示敌情，近城有压力提示，破盾／断援／废炮明确反馈实际结果。军械与挑战提供寒霜、殉爆、破城铁矢三种配装：每次守住一波35%概率缴获，重复军械转15工料；累计守1波／拆4盾／击败60名敌军分别保底获得对应军械。随机种子、挑战和奖励一起保存，重载不重掷。
 
 构建命令仍为 `node prototypes/kingdom-defense/wechat/build.mjs`，默认 `citadel`，仍关闭广告。新存档键为 `kingdom-defense-citadel-v1`，旧版进度保持独立。永久升级、波次结算与战斗快照一起保存，阶段切换、关键操作、切后台及每5秒检查点写盘，后台时间不推进战斗。
 
 上一版每关重装的五关对照入口为 `siege.html`，构建时用 `KINGDOM_GAME_MODE=siege`；更早的15关塔防仍为 `classic.html` / `KINGDOM_GAME_MODE=classic`。三种模式共用平台适配与王国素材，新版源文件位于 `citadel/`。
 
-验证：`node prototypes/kingdom-defense/tests/citadel-growth.test.mjs`、`node prototypes/kingdom-defense/tests/citadel-vehicles.test.mjs`、`node prototypes/kingdom-defense/tests/citadel-battery.test.mjs` 与 `node prototypes/kingdom-defense/tests/citadel-wechat.test.mjs`。详情见[永久城防改造说明](../永久城防改造说明.md)。
+验证：`citadel-growth.test.mjs`、`citadel-vehicles.test.mjs`、`citadel-battery.test.mjs`、`citadel-campaign-loop.test.mjs`、`citadel-rewarded.test.mjs` 与 `citadel-wechat.test.mjs`，位于 `prototypes/kingdom-defense/tests/`。详情见[永久城防改造说明](../永久城防改造说明.md)。
+
+### 可选激励视频配置
+
+默认无广告。将 `wechat/citadel-ads.example.json` 复制为任务自己的本地配置，填入真实 `rewardedVideoAdUnitId`，设置 `enabled: true`。显式构建：
+
+```sh
+KINGDOM_CITADEL_AD_CONFIG=/absolute/path/to/citadel-ads.json node prototypes/kingdom-defense/wechat/build.mjs
+```
+
+只在通关后显示自选额外60工料入口，一次出征一次。正常通关奖励先到账，跳过或错误不奖励，完整观看后原子保存；写盘失败可重试，无需重看。旧 `KINGDOM_REWARDED_AD_UNIT_ID` 环境变量不启用本模式广告。没有有效配置就不创建广告对象、不显示视频按钮。浏览器不模拟观看成功，实际广告填充和收益需要真实广告位与手机验证。本批未上传或发布。
 
 以下保留前两版的历史交付说明；旧版入口与默认构建描述以本段为准。
 

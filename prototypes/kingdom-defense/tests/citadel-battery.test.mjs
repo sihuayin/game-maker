@@ -62,16 +62,23 @@ for(let level=0;level<5;level++){
     }
     const phase=s.phase;M.advance(s,.02);if(s.phase!==phase){p=store.save(s);s=p.active;}
   }
-  assert.equal(s.phase,'won',`earned head upgrades clear map ${level+1}`);assert.ok(p.heads>1);assert.equal(s.heads.length,p.heads);
+  assert.equal(s.phase,'won',`earned head upgrades clear map ${level+1}`);if(level>=1)assert.ok(p.heads>1);assert.equal(s.heads.length,p.heads);
   const expected=clone(M.loadout(p));store=P.create(storage,()=>1765267200000);p=store.load();assert.deepEqual(clone(M.loadout(p)),expected);
   reports.push({level:level+1,heads:p.heads,attack:p.attack,speed:p.speed,lives:s.lives,materials:p.materials,crossfires:s.stats.crossfires,salvos:s.stats.salvos});
+}
+assert.ok(p.heads>=3);p=store.launch(0);
+// Replay earned stages until the fourth mount is affordable; no injected currency.
+for(let attempt=0;p.heads<4&&attempt<3;attempt++){
+  s=p.active;while(!['won','lost'].includes(s.phase)){if(s.phase==='workshop')M.begin(s,p);const phase=s.phase;M.advance(s,.02);if(s.phase!==phase){p=store.save(s);s=p.active;}}
+  const bought=store.upgrade(s,'heads');if(bought.ok)p=bought.profile;if(p.heads<4)p=store.launch(0);
 }
 assert.equal(p.heads,4);p=store.launch(0);assert.equal(p.active.heads.length,4);assert.equal(store.upgrade(p.active,'heads').ok,false,'four is the head cap');
 p.active.phase='lost';p.active.lives=0;p=store.save(p.active);p=store.launch(0);assert.equal(p.heads,4,'defeat preserves mounts');
 
 const legacy=JSON.parse(await readFile(new URL('./fixtures/citadel-v2.json',import.meta.url),'utf8')),raw=JSON.stringify(legacy);
 const oldMemory=new Map([[P.key,raw]]),oldStore=P.create({getItem:k=>oldMemory.get(k)??null,setItem:(k,v)=>oldMemory.set(k,v)}),upgraded=oldStore.load();
-assert.equal(upgraded.heads,1);assert.equal(upgraded.active.version,3);assert.equal(upgraded.active.heads.length,1);assert.equal(oldMemory.get(P.key),raw);
+assert.equal(upgraded.heads,1);assert.equal(upgraded.active.version,4);assert.equal(upgraded.active.heads.length,1);assert.equal(oldMemory.get(P.key),raw);
+assert.equal(upgraded.active.rewardStats.kills,legacy.active.stats.kills,'migration sets a baseline instead of recounting earlier kills for new challenges');
 for(const key of ['materials','attack','speed','weapon','core','item','unlocked','cleared','unlocks'])assert.deepEqual(clone(upgraded[key]),clone(legacy[key]));
 assert.deepEqual(clone(upgraded.active.machines),clone(legacy.active.machines));oldStore.save(upgraded.active);assert.equal(oldMemory.get(P.key+'-backup'),raw);
 

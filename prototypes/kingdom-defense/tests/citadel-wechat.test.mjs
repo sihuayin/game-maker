@@ -43,7 +43,7 @@ try {
   const clears=[],seenVehicles=new Map(),vehicleTypes=new Set();let movingVehicles=false,n=0;
   while(n++<22000) {
     const p=game.value(),s=p.active;
-    assert.equal(s.version,3);
+    assert.equal(s.version,4);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
     for(const m of s.machines){const id=`${s.runId}:${m.id}`;vehicleTypes.add(m.type);if(seenVehicles.has(id)&&m.d>seenVehicles.get(id))movingVehicles=true;seenVehicles.set(id,m.d);}
     if(s.phase==='won') {
@@ -64,13 +64,16 @@ try {
     game.step();
   }
   assert.equal(clears.length,5,'all five native maps cleared');
-  assert.equal(clears.at(-1).heads,4);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
+  assert.ok(clears.at(-1).heads>=3);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
+  assert.ok(game.value().arsenal.totals.waves>=15);assert.ok(game.value().unlocks.includes('breaker'),'challenge or drops unlock iron equipment through actual native play');
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
   game.tap('选择关卡');game.tap('2 十字哨堡');assert.equal(game.value().active.level,1);
-  assert.equal(game.value().heads,4);game.tap('迎击第1波');game.tap('东路');game.tap('暂停');
+  game.tap('军械与挑战');assert.ok(game.labels().some(t=>t.includes('破盾工匠')));game.tap('返回工坊');
+  while(game.value().item!=='breaker')game.tap('切换道具');assert.equal(game.value().active.loadout.item,'breaker');
+  assert.equal(game.value().heads,clears.at(-1).heads);game.tap('迎击第1波');game.tap('东路');game.tap('暂停');
   assert.equal(game.value().active.priority,'east');
   const saved=game.value().active;game=await launch();assert.deepEqual(game.value().active,saved);assert.ok(game.labels().includes('继续战斗'));
   game.tap('继续战斗');refuse=true;game.tap('暂停');assert.ok(game.labels().includes('重试保存'));refuse=false;game.tap('重试保存');

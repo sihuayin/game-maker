@@ -11,6 +11,15 @@ const sources = await Promise.all(names.map(name => readFile(path.join(root, nam
 const scope = vm.createContext({});
 vm.runInContext(sources[0] + ';this.campaign=CitadelConfig;', scope);
 const config = {title: scope.campaign.title, adsEnabled: false, mode: 'citadel', chapter: 1};
+// A deliberate local release configuration is required. Legacy ad environment
+// variables never turn ads on in a development/preview build.
+if(process.env.KINGDOM_CITADEL_AD_CONFIG){
+  const adConfig=JSON.parse(await readFile(path.resolve(process.env.KINGDOM_CITADEL_AD_CONFIG),'utf8'));
+  if(adConfig.enabled===true){
+    if(!/^adunit-[a-zA-Z0-9]+$/.test(adConfig.rewardedVideoAdUnitId??''))throw new Error('有效激励视频广告位 ID 缺失');
+    config.adsEnabled=true;config.wechatRewardedAdUnitId=adConfig.rewardedVideoAdUnitId;
+  }
+}
 const assets = [...new Set(Object.values(scope.campaign.assets))];
 await mkdir(output, {recursive: true});
 for (const asset of assets) {
@@ -49,4 +58,4 @@ await writeFile(projectPath, JSON.stringify({
   setting: {...previous.setting, es6: true, minified: false},
   packOptions: {ignore: stale.map(value => ({type: 'file', value})), include: []},
 }, null, 2) + '\n');
-console.log(`微信永久城防体验工程：${output}（5关，网页与微信共用规则，广告关闭）`);
+console.log(`微信永久城防体验工程：${output}（5关，网页与微信共用规则，广告${config.adsEnabled?'已显式配置':'关闭'}）`);

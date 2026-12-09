@@ -3,23 +3,27 @@
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
   const empty=()=>({version:1,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
-    unlocked:0,cleared:[],bestLives:{},unlocks:['base','none'],muted:false,active:null});
+    unlocked:0,cleared:[],bestLives:{},unlocks:['base','none'],muted:false,active:null,
+    arsenal:{rng:0x4d595df4,totals:{waves:0,shields:0,kills:0},claimed:[],journal:[]},bonusClaims:[]});
+  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
     if(!Number.isInteger(p.unlocked)||p.unlocked<0||p.unlocked>4||!Array.isArray(p.cleared)||p.cleared.some(n=>!Number.isInteger(n)||n<0||n>p.unlocked)||new Set(p.cleared).size!==p.cleared.length)return false;
-    const allowed=['base','none','pierce','fan','return','split','frost','bomb'];
+    const allowed=['base','none','pierce','fan','return','split','frost','bomb','breaker'];
     if(!Array.isArray(p.unlocks)||p.unlocks.some(id=>!allowed.includes(id))||!p.unlocks.includes(p.weapon)||!p.unlocks.includes(p.core)||!p.unlocks.includes(p.item)||typeof p.muted!=='boolean')return false;
     if(!p.bestLives||typeof p.bestLives!=='object'||Array.isArray(p.bestLives)||Object.entries(p.bestLives).some(([n,hp])=>!p.cleared.includes(Number(n))||!Number.isInteger(hp)||hp<1||hp>30))return false;
+    if(p.arsenal){const a=p.arsenal;if(!Number.isInteger(a.rng)||a.rng<0||a.rng>4294967295||!a.totals||['waves','shields','kills'].some(k=>!Number.isSafeInteger(a.totals[k])||a.totals[k]<0)||!Array.isArray(a.claimed)||a.claimed.some(id=>!CitadelConfig.challenges.some(c=>c.id===id))||new Set(a.claimed).size!==a.claimed.length||!Array.isArray(a.journal)||a.journal.length>8||a.journal.some(t=>typeof t!=='string'||t.length>100))return false;}
+    if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     return !p.active || CitadelModel.valid(p.active)&&p.active.level<=p.unlocked;
   }
   function create(storage,now=()=>Date.now()) {
     let profile;
     function load() {
       let raw;try{raw=storage.getItem(key);}catch{throw new Error('无法读取城防进度，请重试');}
-      if(raw==null||raw===''){profile=empty();return copy(profile);}
+      if(raw==null||raw===''){profile=empty();profile.arsenal.rng=(now()>>>0)||0x4d595df4;return copy(profile);}
       let p;try{p=JSON.parse(raw);}catch{throw new Error('城防存档损坏，原记录已保留');}
       if(!valid(p))throw new Error('城防存档不完整，原记录已保留');
-      p.heads??=1;
+      normalize(p);
       if(p.active)p.active=CitadelModel.restore(p.active);
       profile=p;return copy(profile);
     }
@@ -39,6 +43,17 @@ const CitadelProgress = (() => {
         p.materials+=s.pending.materials;s.lastReward=s.pending.materials;s.settlements.push(s.pending.id);
         for(const id of ['pierce','fan','frost'])if(!p.unlocks.includes(id))p.unlocks.push(id);
         if(p.weapon==='base'){p.weapon='pierce';p.item='frost';}
+        const a=p.arsenal,previous=s.rewardStats??{kills:0,shields:0};
+        a.totals.waves++;a.totals.kills+=Math.max(0,s.stats.kills-previous.kills);a.totals.shields+=Math.max(0,s.stats.shieldBreaks-previous.shields);
+        s.rewardStats={kills:s.stats.kills,shields:s.stats.shieldBreaks};
+        // The saved RNG advances only once with an earned, idempotent wave settlement.
+        let x=a.rng;x^=x<<13;x^=x>>>17;x^=x<<5;a.rng=x>>>0;
+        if(a.rng%100<35){const ids=['frost','bomb','breaker'],id=ids[(a.rng>>>8)%ids.length];
+          if(p.unlocks.includes(id)){p.materials+=15;a.journal.unshift(`重复缴获${CitadelConfig.items[id].name} → 15工料`);}
+          else{p.unlocks.push(id);a.journal.unshift(`战利品：${CitadelConfig.items[id].name}`);}
+        }
+        for(const c of CitadelConfig.challenges)if(!a.claimed.includes(c.id)&&a.totals[c.field]>=c.goal){a.claimed.push(c.id);if(!p.unlocks.includes(c.item))p.unlocks.push(c.item);a.journal.unshift(`挑战完成：${c.name} · ${CitadelConfig.items[c.item].name}`);}
+        a.journal=a.journal.slice(0,8);
       }
       if(s.phase==='won') {
         if(!p.cleared.includes(s.level)) {
@@ -53,6 +68,12 @@ const CitadelProgress = (() => {
       if(!profile)load();const p=copy(profile);
       if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
+    }
+    function claimBonus(state,id,completed) {
+      if(!profile)load();
+      if(!completed||!state||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
+      if(profile.active?.runId!==state.runId||profile.active.phase!=='won'||profile.bonusClaims.includes(id))return {ok:false,profile:copy(profile)};
+      const p=copy(profile);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);return {ok:true,profile:write(p)};
     }
     function launch(index) {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
@@ -83,9 +104,9 @@ const CitadelProgress = (() => {
         if(original!=null&&storage.getItem(archive)==null){storage.setItem(archive,original);if(storage.getItem(archive)!==original)throw new Error('archive');}
         storage.setItem(key,raw);if(storage.getItem(key)!==raw)throw new Error('verification');
       }catch{throw new Error('备份恢复失败，原记录保留');}
-      profile=p;return copy(p);
+      profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,upgrade,equip,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,upgrade,equip,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty};
 })();

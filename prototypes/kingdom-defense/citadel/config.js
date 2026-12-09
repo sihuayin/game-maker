@@ -22,7 +22,12 @@ const CitadelConfig = (() => {
   const items = {
     none: {name: '未装备'}, frost: {name: '寒霜箭囊', detail: '命中步兵或载具：减速40%，持续2秒'},
     bomb: {name: '殉爆印记', detail: '每轮首名命中敌人挂弹，6秒内击毁会炸伤周围'},
+    breaker: {name:'破城铁矢',detail:'对车辆部件伤害+60%，对重甲兵忽略护甲'},
   };
+  const challenges=[{id:'first-watch',name:'初守城门',field:'waves',goal:1,item:'frost'},
+    {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
+    {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
+  const troops={foot:{name:'步兵',speed:34,armor:0},runner:{name:'疾跑兵',speed:67,armor:0},heavy:{name:'重甲兵',speed:25,armor:14}};
   const wave = (lanes, count, hp, cart, gap = .7) => ({lanes, count, hp, cart, gap});
   const levels = [
     {id: 'river-keep', name: '河畔老家', home: {x: 780, y: 330}, color: '#819776', lanes: ['west', 'north'],
@@ -51,15 +56,26 @@ const CitadelConfig = (() => {
       w.vehicles.push({at:9,type:'ram',lane,hp:Math.round(w.cart.hp*.42),shield:Math.round(w.cart.shield*.45),horn:0});
     }
     if(index>=3&&waveIndex===2)w.vehicles.push({at:15,type:'supply',lane:w.lanes.at(-1),hp:Math.round(w.cart.hp*.35),shield:0,horn:65,spawn:5});
+    w.title=['试探接敌','侧翼突袭','攻城总攻'][waveIndex];
+    w.brief=['多路步兵接近，弩头先分守。','快兵夹在盾车后，近敌需要及时处理。','运兵车持续增援，先断援或集中拆车。'][waveIndex];
+    w.runnerEvery=index===0?0:waveIndex===0?7:4;
+    w.heavyEvery=index<2?9:6;
+    w.pressure=index===0?1:1+index*.14+waveIndex*.05;
+    w.gap=index===0?w.gap:Math.max(.42,w.gap-.08);
+    w.vehicles.forEach(v=>{v.hp=Math.round(v.hp*w.pressure);v.shield=Math.round(v.shield*w.pressure);});
   }));
+  levels[1].waves.forEach((w,i)=>{w.title=['双路分守','盾车与快兵','三路攻城'][i];w.brief=['西、东同时接敌，先看弩头如何分守。','北路盾车压阵，东路快兵穿插。','三面运兵车与步兵合围，断援可减少后续压力。'][i];});
+  levels[2].waves.forEach((w,i)=>{w.title=['号角先遣','追击辎重','断援之战'][i];w.brief='号角尚在就会持续出兵；寒霜留车、铁矢拆舱都可应对。';w.vehicles.filter(v=>v.horn).forEach(v=>v.spawn=2.8-i*.3);});
+  levels[3].waves.forEach((w,i)=>{w.title=['西东兵潮','南北夹击','四路合围'][i];w.brief='密集步兵与快兵混编，殉爆清群或散射控场。';w.runnerEvery=5;});
+  levels[4].waves.forEach((w,i)=>{w.title=['投石阵地','重甲护送','王城决战'][i];w.brief='重甲护送投石车：铁矢拆车、寒霜拖延，或先废投石架。';w.count+=8+i*4;w.hp=Math.round(w.hp*1.2);w.vehicles.forEach(v=>{v.armor=18;v.hp=Math.round(v.hp*(1.25+i*.2));if(v.fire){v.fire=4.5-i*.6;v.stop=235;v.cannonHp=Math.round(v.hp*.42);}});});
   const assets = {
     ground:'ground-valley.png',castle:'castle.png',
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
   };
-  const power = rank => 28 + rank * 9;
-  const interval = rank => +(.86 * Math.pow(.9, rank)).toFixed(3);
+  const power = rank => 28 + rank * 12;
+  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, rank)*(1+(heads-1)*.22)).toFixed(3);
   const cost = rank => 40 + rank * 25;
-  const headCost = count => 60 + (count-1)*65;
+  const headCost = count => 110 + (count-1)*120;
   function mounts(count=1) {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
   }
@@ -68,5 +84,5 @@ const CitadelConfig = (() => {
     const start = directions[id];
     return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
   }
-  return {version:3,title:'王国边境 · 我的城防',attackRange,vehicles,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
+  return {version:4,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
 })();

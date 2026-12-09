@@ -24,7 +24,7 @@ const CitadelArt = (() => {
     c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,s.heads.length>1?59:40,s.heads.length>1?40:22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
     weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock);
     if(s.loadout.item!=='none') {
-      c.strokeStyle=s.loadout.item==='frost'?'#9edbd9':'#e7ad60';c.lineWidth=3;c.beginPath();c.arc(0,-8,45,0,Math.PI*2);c.stroke();
+      c.strokeStyle=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':'#e7ad60';c.lineWidth=3;c.beginPath();c.arc(0,-8,45,0,Math.PI*2);c.stroke();
     }
     c.fillStyle='#2b4335';c.fillRect(-36,83,72,6);c.fillStyle='#c7dfa5';c.fillRect(-36,83,72*s.lives/s.maxLives,6);
     label(c,'我的城堡',0,105,15);c.restore();
@@ -73,6 +73,8 @@ const CitadelArt = (() => {
       if(covering.has(lane)){c.strokeStyle='#f4e2a388';c.lineWidth=3;c.setLineDash([9,12]);c.stroke();c.setLineDash([]);}
       const t=.12,x=r.start.x+(r.end.x-r.start.x)*t,y=r.start.y+(r.end.y-r.start.y)*t;
       box(c,x,y,52,28,covering.has(lane)?'#415c45':'#64745a');label(c,CitadelConfig.directions[lane].name,x,y,14);
+      const threat=CitadelModel.threats(s).find(t=>t.lane===lane);
+      if(threat?.distance<150){const t=.65,px=r.start.x+(r.end.x-r.start.x)*t,py=r.start.y+(r.end.y-r.start.y)*t;label(c,threat.distance<100?'城门告急':'敌军逼近',px,py-35,16,threat.distance<100?'#ffe1a3':'#f9e7b5');}
     }
     c.fillStyle='#efdba510';c.strokeStyle='#f4e2b0a6';c.lineWidth=2;c.setLineDash([8,9]);
     c.beginPath();c.arc(s.home.x,s.home.y,CitadelConfig.attackRange,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
@@ -82,6 +84,7 @@ const CitadelArt = (() => {
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
       const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;
       sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y-12,e.heavy?43:35,e.heavy?48:40);
+      if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-20,e.y-9);c.lineTo(e.x-32,e.y-9);c.moveTo(e.x-18,e.y-3);c.lineTo(e.x-27,e.y-3);c.stroke();label(c,'快',e.x,e.y-39,12,'#ffe5ad');}
       if(e.hp<e.maxHp||e.heavy){c.fillStyle='#2f4737';c.fillRect(e.x-15,e.y-40,30,4);c.fillStyle='#dbe1a5';c.fillRect(e.x-15,e.y-40,30*e.hp/e.maxHp,4);}
       if(e.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(e.x,e.y+4,18,8,0,0,Math.PI*2);c.stroke();}
       if(e.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=2;c.beginPath();c.arc(e.x+12,e.y-30,8,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(e.x+15,e.y-37);c.lineTo(e.x+19,e.y-43);c.stroke();}
@@ -98,11 +101,11 @@ const CitadelArt = (() => {
       const radius=f.kind==='explosion'?f.radius*(.2+t*.8):f.kind==='machine-break'?25+t*65:7+t*18;
       c.beginPath();c.arc(f.x,f.y,radius,0,Math.PI*2);c.stroke();
       if(f.kind==='explosion'){c.globalAlpha=(1-t)*.3;c.fill();c.globalAlpha=1-t;label(c,'殉爆！',f.x,f.y-34-t*18,22);}
-      if(f.kind==='break')label(c,f.name==='号角'?'断援！':`${f.name}击毁`,f.x,f.y-33-t*20,18);
+      if(f.kind==='break'){label(c,f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,18);c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<5;i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
       if(f.kind==='machine-break')label(c,'攻城车解体',f.x,f.y-45-t*22,22);
       c.globalAlpha=1;
     }
-    if(s.phase==='approach'){label(c,`第${s.wave}波 · ${CitadelConfig.levels[s.level].waves[s.wave-1].lanes.map(id=>CitadelConfig.directions[id].name).join('、')}来敌`,520,560,22);}
+    if(s.phase==='approach'){label(c,`第${s.wave}波 · ${level.waves[s.wave-1].title}`,520,540,24);label(c,level.waves[s.wave-1].brief,520,575,17);}
     if(s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
     c.restore();projection=1;return v;
   }
