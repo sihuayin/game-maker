@@ -94,10 +94,10 @@ assert.deepEqual(clone(resume),clone(restored));assert.ok(M.valid(resume));
 // This fixture was captured using the previous v1 model, not constructed by the current migrator.
 const legacy=JSON.parse(await readFile(new URL('./fixtures/citadel-v1.json',import.meta.url),'utf8'));
 const raw=JSON.stringify(legacy),memory=new Map([[P.key,raw]]),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)});
-const migrated=store.load();assert.equal(migrated.active.version,4);assert.equal(memory.get(P.key),raw,'read does not overwrite old save');
+const migrated=store.load();assert.equal(migrated.active.version,5);assert.equal(memory.get(P.key),raw,'read does not overwrite old save');
 for(const field of ['attack','speed','weapon','core','item','materials','cleared','unlocked','unlocks','revision'])assert.deepEqual(clone(migrated[field]),clone(legacy[field]));
 assert.ok(migrated.active.machines.length);assert.ok(migrated.active.queue.some(q=>q.kind==='vehicle'));assert.ok(M.valid(migrated.active));
-const saved=store.save(migrated.active);assert.equal(saved.materials,legacy.materials);assert.equal(memory.get(P.key+'-backup'),raw);assert.equal(JSON.parse(memory.get(P.key)).active.version,4);
+const saved=store.save(migrated.active);assert.equal(saved.materials,legacy.materials);assert.equal(memory.get(P.key+'-backup'),raw);assert.equal(JSON.parse(memory.get(P.key)).active.version,5);
 tick(saved.active,1);assert.ok(saved.active.machines[0].d>migrated.active.machines[0].d,'old stationary vehicle joins movement');
 
 await writeFile(new URL('../evidence/citadel-vehicles-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic combat assertions; synthetic states for interaction coverage, legacy fixture from commit 3fd50f3',attackRange:C.attackRange,checks:['fixed range on five maps and three weapon forms','outgoing/return/fragments clipped to range','shield entry acquisition and physical interception','pinned out-of-range fallback','shared wave schedule','vehicle and parts move together','whole-vehicle slow ratio 0.6','moving horn reinforcement and destruction','whole-vehicle mark, component break, death blast and outside-range splash','castle impact without death blast','catapult deployment and cancelled shots','identical resumed simulation','v1 snapshot migration, profile preservation and raw backup']},null,2)+'\n');

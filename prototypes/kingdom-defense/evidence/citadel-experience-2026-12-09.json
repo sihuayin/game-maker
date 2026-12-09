@@ -1,0 +1,5687 @@
+{
+  "date": "2026-12-09",
+  "method": "24 fresh-profile deterministic model campaigns (three investment priorities × eight seeds), normal earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.",
+  "reloadPenalty": [
+    {
+      "heads": 1,
+      "baseInterval": 0.86,
+      "totalHeadsPerSecond": 1.1627906976744187
+    },
+    {
+      "heads": 2,
+      "baseInterval": 0.963,
+      "totalHeadsPerSecond": 2.0768431983385254
+    },
+    {
+      "heads": 3,
+      "baseInterval": 1.066,
+      "totalHeadsPerSecond": 2.8142589118198873
+    },
+    {
+      "heads": 4,
+      "baseInterval": 1.17,
+      "totalHeadsPerSecond": 3.418803418803419
+    }
+  ],
+  "checks": [
+    "first fire/kill/vehicle timing",
+    "five-map fresh progression",
+    "three-road pressure",
+    "investment costs and retained loadouts",
+    "damage attribution and lethal overkill",
+    "legacy damage stays unattributed",
+    "separate playtest save preserves main profile",
+    "hidden time excluded from local timings",
+    "full diagnostic storage never blocks game"
+  ],
+  "runs": [
+    {
+      "route": "attack",
+      "seed": 1,
+      "totalSimulationSeconds": 260.5,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 41.78,
+          "simulationSeconds": 51.08,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.14,
+          "simulationSeconds": 48.44,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.42,
+            "firstPart": 5.02,
+            "firstVehicle": 7.32
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.64,
+          "simulationSeconds": 48.94,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.96,
+            "firstVehicle": 6.74
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 45.12,
+          "simulationSeconds": 54.42,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.06,
+            "firstVehicle": 6.68
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 48.32,
+          "simulationSeconds": 57.62,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.46,
+            "firstVehicle": 5.14,
+            "firstDamage": 40.82
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 2,
+      "totalSimulationSeconds": 262.18,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 41.78,
+          "simulationSeconds": 51.08,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.54,
+          "simulationSeconds": 48.84,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.42,
+            "firstPart": 5.02,
+            "firstVehicle": 7.72
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.4,
+          "simulationSeconds": 50.7,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.52,
+            "firstVehicle": 6.46
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.58,
+          "simulationSeconds": 53.88,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.44,
+            "firstVehicle": 6.92
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 26,
+          "combatSeconds": 48.38,
+          "simulationSeconds": 57.68,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.24,
+            "firstVehicle": 5.32,
+            "firstDamage": 41.86
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 4
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 4
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 3,
+      "totalSimulationSeconds": 261.8,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.94,
+          "simulationSeconds": 50.24,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 40.22,
+          "simulationSeconds": 49.52,
+          "loadout": {
+            "attack": 4,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.16,
+            "firstVehicle": 8.3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.54,
+          "simulationSeconds": 48.84,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.96,
+            "firstVehicle": 6.74
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 45.12,
+          "simulationSeconds": 54.42,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.06,
+            "firstVehicle": 6.68
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 26,
+          "combatSeconds": 49.48,
+          "simulationSeconds": 58.78,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.34,
+            "firstVehicle": 5.82,
+            "firstDamage": 41.98
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 4
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 4
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 4,
+      "totalSimulationSeconds": 262.24,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 41.78,
+          "simulationSeconds": 51.08,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 40.9,
+          "simulationSeconds": 50.2,
+          "loadout": {
+            "attack": 4,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.14,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.16,
+          "simulationSeconds": 50.46,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.48,
+            "firstVehicle": 6.84
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.58,
+          "simulationSeconds": 53.88,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.44,
+            "firstVehicle": 6.92
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 47.32,
+          "simulationSeconds": 56.62,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.46,
+            "firstVehicle": 5.14,
+            "firstDamage": 40.82
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 5,
+      "totalSimulationSeconds": 261.04,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 41.78,
+          "simulationSeconds": 51.08,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 38.88,
+          "simulationSeconds": 48.18,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.42,
+            "firstPart": 5.02,
+            "firstVehicle": 7.32
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.7,
+          "simulationSeconds": 50,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.96,
+            "firstVehicle": 6.74
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.1,
+          "simulationSeconds": 53.4,
+          "loadout": {
+            "attack": 6,
+            "speed": 4,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.26,
+            "firstPart": 5.14,
+            "firstVehicle": 7.94
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 49.08,
+          "simulationSeconds": 58.38,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.1,
+            "firstVehicle": 5.7,
+            "firstDamage": 41.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 230
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 6,
+      "totalSimulationSeconds": 262.34,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.94,
+          "simulationSeconds": 50.24,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 40.9,
+          "simulationSeconds": 50.2,
+          "loadout": {
+            "attack": 4,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.14,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.06,
+          "simulationSeconds": 50.36,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.48,
+            "firstVehicle": 6.84
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.58,
+          "simulationSeconds": 53.88,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.44,
+            "firstVehicle": 6.92
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 48.36,
+          "simulationSeconds": 57.66,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.34,
+            "firstVehicle": 5.82,
+            "firstDamage": 41.98
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 7,
+      "totalSimulationSeconds": 261.38,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 41.78,
+          "simulationSeconds": 51.08,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 40.22,
+          "simulationSeconds": 49.52,
+          "loadout": {
+            "attack": 4,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.16,
+            "firstVehicle": 8.3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.1,
+          "simulationSeconds": 49.4,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.96,
+            "firstVehicle": 6.74
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.1,
+          "simulationSeconds": 53.4,
+          "loadout": {
+            "attack": 6,
+            "speed": 4,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.26,
+            "firstPart": 5.14,
+            "firstVehicle": 7.94
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "combatSeconds": 48.68,
+          "simulationSeconds": 57.98,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.14,
+            "firstVehicle": 5.28
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 230
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "attack",
+      "seed": 8,
+      "totalSimulationSeconds": 263.34,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 41.78,
+          "simulationSeconds": 51.08,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.48,
+          "simulationSeconds": 48.78,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.42,
+            "firstPart": 5.02,
+            "firstVehicle": 7.72
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.52,
+          "simulationSeconds": 50.82,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.48,
+            "firstVehicle": 6.84
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.58,
+          "simulationSeconds": 53.88,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.44,
+            "firstVehicle": 6.92
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 26,
+          "combatSeconds": 49.48,
+          "simulationSeconds": 58.78,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.24,
+            "firstVehicle": 5.32,
+            "firstDamage": 41.86
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 4
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 4
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 1,
+      "totalSimulationSeconds": 263.96,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 46.66,
+          "simulationSeconds": 55.96,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 38.6,
+          "simulationSeconds": 47.9,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.54,
+            "firstVehicle": 9.06
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.74,
+          "simulationSeconds": 49.04,
+          "loadout": {
+            "attack": 3,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.74,
+            "firstVehicle": 7.5
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.14,
+          "simulationSeconds": 53.44,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.06,
+            "firstVehicle": 6.68
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 48.32,
+          "simulationSeconds": 57.62,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.46,
+            "firstVehicle": 5.14,
+            "firstDamage": 40.82
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 2,
+      "totalSimulationSeconds": 265.38,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 46.66,
+          "simulationSeconds": 55.96,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 40.22,
+          "simulationSeconds": 49.52,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.14,
+            "firstVehicle": 8.52
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.86,
+          "simulationSeconds": 50.16,
+          "loadout": {
+            "attack": 3,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.52,
+            "firstVehicle": 6.8
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 42.76,
+          "simulationSeconds": 52.06,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.24,
+            "firstVehicle": 7.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 26,
+          "combatSeconds": 48.38,
+          "simulationSeconds": 57.68,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.24,
+            "firstVehicle": 5.32,
+            "firstDamage": 41.86
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 4
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 4
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 3,
+      "totalSimulationSeconds": 266.54,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 44.92,
+          "simulationSeconds": 54.22,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 41.6,
+          "simulationSeconds": 50.9,
+          "loadout": {
+            "attack": 2,
+            "speed": 4,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.5,
+            "firstPart": 5.48,
+            "firstVehicle": 9.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.9,
+          "simulationSeconds": 49.2,
+          "loadout": {
+            "attack": 3,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.74,
+            "firstVehicle": 7.5
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 44.14,
+          "simulationSeconds": 53.44,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.06,
+            "firstVehicle": 6.68
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 26,
+          "combatSeconds": 49.48,
+          "simulationSeconds": 58.78,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.34,
+            "firstVehicle": 5.82,
+            "firstDamage": 41.98
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 4
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 4
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 4,
+      "totalSimulationSeconds": 266.66,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 46.66,
+          "simulationSeconds": 55.96,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 41.82,
+          "simulationSeconds": 51.12,
+          "loadout": {
+            "attack": 2,
+            "speed": 4,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.5,
+            "firstPart": 5.14,
+            "firstVehicle": 8.76
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.6,
+          "simulationSeconds": 50.9,
+          "loadout": {
+            "attack": 3,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.48,
+            "firstVehicle": 7.24
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 42.76,
+          "simulationSeconds": 52.06,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.24,
+            "firstVehicle": 7.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 47.32,
+          "simulationSeconds": 56.62,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.46,
+            "firstVehicle": 5.14,
+            "firstDamage": 40.82
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 5,
+      "totalSimulationSeconds": 264.54,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 46.66,
+          "simulationSeconds": 55.96,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 38.34,
+          "simulationSeconds": 47.64,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.54,
+            "firstVehicle": 9.06
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.38,
+          "simulationSeconds": 49.68,
+          "loadout": {
+            "attack": 4,
+            "speed": 5,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.74,
+            "firstVehicle": 7.5
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 43.12,
+          "simulationSeconds": 52.42,
+          "loadout": {
+            "attack": 4,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.26,
+            "firstPart": 5.14,
+            "firstVehicle": 7.24
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 49.54,
+          "simulationSeconds": 58.84,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.24,
+            "firstVehicle": 5.54,
+            "firstDamage": 42.24
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 230
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 6,
+      "totalSimulationSeconds": 265.92,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 44.92,
+          "simulationSeconds": 54.22,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 41.62,
+          "simulationSeconds": 50.92,
+          "loadout": {
+            "attack": 2,
+            "speed": 4,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.5,
+            "firstPart": 5.14,
+            "firstVehicle": 8.76
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.76,
+          "simulationSeconds": 51.06,
+          "loadout": {
+            "attack": 3,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.48,
+            "firstVehicle": 7.24
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 42.76,
+          "simulationSeconds": 52.06,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.24,
+            "firstVehicle": 7.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 48.36,
+          "simulationSeconds": 57.66,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.34,
+            "firstVehicle": 5.82,
+            "firstDamage": 41.98
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 7,
+      "totalSimulationSeconds": 266.62,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 46.66,
+          "simulationSeconds": 55.96,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 41.88,
+          "simulationSeconds": 51.18,
+          "loadout": {
+            "attack": 2,
+            "speed": 4,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.5,
+            "firstPart": 5.48,
+            "firstVehicle": 9.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.14,
+          "simulationSeconds": 49.44,
+          "loadout": {
+            "attack": 4,
+            "speed": 5,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.74,
+            "firstVehicle": 7.5
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 43.12,
+          "simulationSeconds": 52.42,
+          "loadout": {
+            "attack": 4,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.26,
+            "firstPart": 5.14,
+            "firstVehicle": 7.24
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "combatSeconds": 48.32,
+          "simulationSeconds": 57.62,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.46,
+            "firstVehicle": 5.54
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 230
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "speed",
+      "seed": 8,
+      "totalSimulationSeconds": 266.8,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 46.66,
+          "simulationSeconds": 55.96,
+          "loadout": {
+            "attack": 1,
+            "speed": 2,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.16,
+            "firstVehicle": 8.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.98,
+          "simulationSeconds": 49.28,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 5.14,
+            "firstVehicle": 8.52
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 90
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.42,
+          "simulationSeconds": 50.72,
+          "loadout": {
+            "attack": 3,
+            "speed": 5,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.94,
+            "firstPart": 4.48,
+            "firstVehicle": 7.24
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "heads",
+              "cost": 110
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 42.76,
+          "simulationSeconds": 52.06,
+          "loadout": {
+            "attack": 5,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.24,
+            "firstVehicle": 7.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 165
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 26,
+          "combatSeconds": 49.48,
+          "simulationSeconds": 58.78,
+          "loadout": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.78,
+            "firstPart": 4.24,
+            "firstVehicle": 5.32,
+            "firstDamage": 41.86
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 4
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 4
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 1,
+      "totalSimulationSeconds": 258.98,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.4,
+          "simulationSeconds": 49.7,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 38.28,
+          "simulationSeconds": 47.58,
+          "loadout": {
+            "attack": 3,
+            "speed": 2,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.54,
+            "firstVehicle": 7.4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.64,
+          "simulationSeconds": 48.94,
+          "loadout": {
+            "attack": 4,
+            "speed": 3,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.46,
+            "firstKill": 2.86,
+            "firstPart": 5.26,
+            "firstVehicle": 6.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 45.12,
+          "simulationSeconds": 54.42,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.02,
+            "firstVehicle": 6.34
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 49.04,
+          "simulationSeconds": 58.34,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 4.74,
+            "firstVehicle": 5.8,
+            "firstDamage": 41.12
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 2,
+      "totalSimulationSeconds": 259.28,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.4,
+          "simulationSeconds": 49.7,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.5,
+          "simulationSeconds": 48.8,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 5.1,
+            "firstVehicle": 8.02
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 41.4,
+          "simulationSeconds": 50.7,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.52,
+            "firstVehicle": 6.46
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 43.52,
+          "simulationSeconds": 52.82,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.52,
+            "firstVehicle": 6.66
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 47.96,
+          "simulationSeconds": 57.26,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 3.9,
+            "firstVehicle": 5.28,
+            "firstDamage": 41.44
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 3,
+      "totalSimulationSeconds": 260.52,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.94,
+          "simulationSeconds": 50.24,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 37.94,
+          "simulationSeconds": 47.24,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.5,
+            "firstVehicle": 7.42
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.6,
+          "simulationSeconds": 48.9,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 5.02,
+            "firstVehicle": 6.62
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 45.12,
+          "simulationSeconds": 54.42,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.02,
+            "firstVehicle": 6.34
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "combatSeconds": 50.42,
+          "simulationSeconds": 59.72,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 3.8,
+            "firstVehicle": 5.16
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 4,
+      "totalSimulationSeconds": 257.62,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.4,
+          "simulationSeconds": 49.7,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.66,
+          "simulationSeconds": 48.96,
+          "loadout": {
+            "attack": 3,
+            "speed": 2,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 5.06,
+            "firstVehicle": 7.92
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.42,
+          "simulationSeconds": 49.72,
+          "loadout": {
+            "attack": 4,
+            "speed": 3,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.46,
+            "firstKill": 2.86,
+            "firstPart": 4.5,
+            "firstVehicle": 6.54
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 43.52,
+          "simulationSeconds": 52.82,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.52,
+            "firstVehicle": 6.66
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 47.12,
+          "simulationSeconds": 56.42,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 4.74,
+            "firstVehicle": 5.8,
+            "firstDamage": 41.12
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 5,
+      "totalSimulationSeconds": 258.48,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.4,
+          "simulationSeconds": 49.7,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 37.64,
+          "simulationSeconds": 46.94,
+          "loadout": {
+            "attack": 3,
+            "speed": 2,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.54,
+            "firstVehicle": 7.4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.66,
+          "simulationSeconds": 48.96,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.46,
+            "firstKill": 2.86,
+            "firstPart": 5.26,
+            "firstVehicle": 6.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 45.12,
+          "simulationSeconds": 54.42,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.02,
+            "firstVehicle": 6.74
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 49.16,
+          "simulationSeconds": 58.46,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 3.9,
+            "firstVehicle": 5.28,
+            "firstDamage": 41.44
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 6,
+      "totalSimulationSeconds": 260.68,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.94,
+          "simulationSeconds": 50.24,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 40
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 39.44,
+          "simulationSeconds": 48.74,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 5.06,
+            "firstVehicle": 7.92
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.94,
+          "simulationSeconds": 50.24,
+          "loadout": {
+            "attack": 5,
+            "speed": 3,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.52,
+            "firstVehicle": 6.46
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 43.52,
+          "simulationSeconds": 52.82,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.52,
+            "firstVehicle": 6.66
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 49.34,
+          "simulationSeconds": 58.64,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 3.8,
+            "firstVehicle": 5.16,
+            "firstDamage": 42.82
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 7,
+      "totalSimulationSeconds": 258.56,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.4,
+          "simulationSeconds": 49.7,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 38.16,
+          "simulationSeconds": 47.46,
+          "loadout": {
+            "attack": 3,
+            "speed": 2,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 4.5,
+            "firstVehicle": 7.42
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 90
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 39.66,
+          "simulationSeconds": 48.96,
+          "loadout": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.46,
+            "firstKill": 2.86,
+            "firstPart": 5.26,
+            "firstVehicle": 6.18
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 45.12,
+          "simulationSeconds": 54.42,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 1.8,
+            "firstKill": 2.22,
+            "firstPart": 5.02,
+            "firstVehicle": 6.74
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 140
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "combatSeconds": 48.72,
+          "simulationSeconds": 58.02,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 4.74,
+            "firstVehicle": 5.8
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "coverage",
+      "seed": 8,
+      "totalSimulationSeconds": 258.76,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "combatSeconds": 40.4,
+          "simulationSeconds": 49.7,
+          "loadout": {
+            "attack": 2,
+            "speed": 1,
+            "heads": 1,
+            "weapon": "pierce",
+            "core": "none",
+            "item": "frost"
+          },
+          "first": {
+            "firstShot": 1.92,
+            "firstKill": 2.4,
+            "firstPart": 8.26,
+            "firstVehicle": 8.26
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 40
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 40
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 65
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "combatSeconds": 40.04,
+          "simulationSeconds": 49.34,
+          "loadout": {
+            "attack": 3,
+            "speed": 2,
+            "heads": 2,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.48,
+            "firstKill": 2.88,
+            "firstPart": 5.1,
+            "firstVehicle": 8.02
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 110
+            },
+            {
+              "wave": 1,
+              "kind": "speed",
+              "cost": 65
+            },
+            {
+              "wave": 3,
+              "kind": "attack",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "combatSeconds": 40.44,
+          "simulationSeconds": 49.74,
+          "loadout": {
+            "attack": 4,
+            "speed": 3,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.46,
+            "firstKill": 2.86,
+            "firstPart": 4.5,
+            "firstVehicle": 6.54
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "heads",
+              "cost": 230
+            },
+            {
+              "wave": 2,
+              "kind": "attack",
+              "cost": 115
+            },
+            {
+              "wave": 3,
+              "kind": "speed",
+              "cost": 90
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "combatSeconds": 43.52,
+          "simulationSeconds": 52.82,
+          "loadout": {
+            "attack": 5,
+            "speed": 4,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 2.36,
+            "firstKill": 2.7,
+            "firstPart": 4.52,
+            "firstVehicle": 6.66
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "advice": "这次防线没有新增城防损失，可换一套配装再试。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 140
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 115
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lives": 28,
+          "combatSeconds": 47.86,
+          "simulationSeconds": 57.16,
+          "loadout": {
+            "attack": 6,
+            "speed": 5,
+            "heads": 3,
+            "weapon": "pierce",
+            "core": "return",
+            "item": "bomb"
+          },
+          "first": {
+            "firstShot": 0.3,
+            "firstKill": 0.72,
+            "firstPart": 3.9,
+            "firstVehicle": 5.28,
+            "firstDamage": 41.44
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 2
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 2
+            },
+            "advice": "投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。",
+            "legacy": 0
+          },
+          "investments": [
+            {
+              "wave": 1,
+              "kind": "attack",
+              "cost": 165
+            },
+            {
+              "wave": 2,
+              "kind": "speed",
+              "cost": 140
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

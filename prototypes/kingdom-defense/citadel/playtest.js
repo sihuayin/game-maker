@@ -1,0 +1,31 @@
+'use strict';
+
+// Optional local diagnostics. Reports never gate combat or touch the main save.
+const CitadelPlaytest = (() => {
+  const key='kingdom-defense-playtest-report-v1';
+  function create(storage,now=()=>Date.now(),fresh=false) {
+    const started=now(),data={version:1,mode:'isolated-playtest',started,first:{},actions:0,backgrounds:0,combatSeconds:0,results:[],samples:{frame:[],update:[],draw:[]}},maxSamples=300;
+    let hiddenAt=null,hiddenTime=0,problem='',elapsedBefore=0;
+    if(!fresh)try{const previous=JSON.parse(storage.getItem(key));
+      if(previous?.version===1&&previous.mode===data.mode&&previous.first&&Object.values(previous.first).every(v=>Number.isFinite(v)&&v>=0)&&Array.isArray(previous.results)&&previous.results.length<=20&&previous.results.every(r=>r&&Number.isInteger(r.level)&&Number.isInteger(r.lives))&&previous.samples&&Object.keys(data.samples).every(k=>Array.isArray(previous.samples[k])&&previous.samples[k].length<=maxSamples&&previous.samples[k].every(v=>Number.isFinite(v)&&v>=0))&&['actions','backgrounds','combatSeconds','elapsedSeconds','started'].every(k=>Number.isFinite(previous[k])&&previous[k]>=0)){
+        for(const k of ['started','first','actions','backgrounds','combatSeconds','results','samples'])data[k]=previous[k];elapsedBefore=previous.elapsedSeconds;
+      }
+    }catch{/* Diagnostics can be reset independently of game progress. */}
+    const elapsed=()=>elapsedBefore+Math.max(0,(now()-started-hiddenTime-(hiddenAt===null?0:now()-hiddenAt))/1000);
+    function event(name,extra={}){
+      const seconds=elapsed();
+      if(['ready','begin','upgrade','equip','firstShot','firstKill','firstPart','firstVehicle','firstDamage'].includes(name))data.first[name]??=+seconds.toFixed(2);
+      if(name==='action')data.actions++;
+      if(name==='hide'&&hiddenAt===null){hiddenAt=now();data.backgrounds++;}
+      if(name==='show'&&hiddenAt!==null){hiddenTime+=now()-hiddenAt;hiddenAt=null;}
+      if(name==='result'){data.results.push(extra);data.results=data.results.slice(-20);}
+      if(['result','hide','upgrade'].includes(name))flush();
+    }
+    function sample(kind,ms){if(hiddenAt!==null||!Number.isFinite(ms)||ms<0||kind==='frame'&&ms>250)return;const a=data.samples[kind];if(!a)return;a.push(+ms.toFixed(2));if(a.length>maxSamples)a.shift();}
+    function report(){const percentile=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))]:null;
+      return {...data,elapsedSeconds:+elapsed().toFixed(2),performance:Object.fromEntries(Object.entries(data.samples).map(([k,a])=>[k,{count:a.length,p50:percentile(a,.5),p95:percentile(a,.95),max:a.length?Math.max(...a):null}])),storageError:problem};}
+    function flush(){try{problem='';storage.setItem(key,JSON.stringify(report()));}catch{problem='试玩记录未能写入，游戏进度继续单独保存';}}
+    return {event,sample,report,flush,combat(dt){data.combatSeconds=+(data.combatSeconds+dt).toFixed(2);}};
+  }
+  return {create,key};
+})();

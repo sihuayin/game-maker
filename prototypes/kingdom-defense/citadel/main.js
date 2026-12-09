@@ -25,4 +25,5 @@ citadelApplication = CitadelApp.start({
   localStorage: {getItem: key => window.localStorage.getItem(key), setItem: (key, value) => window.localStorage.setItem(key, value)},
   requestAnimationFrame: fn => requestAnimationFrame(fn),
   onControls: syncCitadelControls,
+  playtest: new URLSearchParams(window.location.search).get('playtest')==='1',
 });

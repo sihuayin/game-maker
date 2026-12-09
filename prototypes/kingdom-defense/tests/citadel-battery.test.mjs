@@ -77,7 +77,7 @@ p.active.phase='lost';p.active.lives=0;p=store.save(p.active);p=store.launch(0);
 
 const legacy=JSON.parse(await readFile(new URL('./fixtures/citadel-v2.json',import.meta.url),'utf8')),raw=JSON.stringify(legacy);
 const oldMemory=new Map([[P.key,raw]]),oldStore=P.create({getItem:k=>oldMemory.get(k)??null,setItem:(k,v)=>oldMemory.set(k,v)}),upgraded=oldStore.load();
-assert.equal(upgraded.heads,1);assert.equal(upgraded.active.version,4);assert.equal(upgraded.active.heads.length,1);assert.equal(oldMemory.get(P.key),raw);
+assert.equal(upgraded.heads,1);assert.equal(upgraded.active.version,5);assert.equal(upgraded.active.heads.length,1);assert.equal(oldMemory.get(P.key),raw);
 assert.equal(upgraded.active.rewardStats.kills,legacy.active.stats.kills,'migration sets a baseline instead of recounting earlier kills for new challenges');
 for(const key of ['materials','attack','speed','weapon','core','item','unlocked','cleared','unlocks'])assert.deepEqual(clone(upgraded[key]),clone(legacy[key]));
 assert.deepEqual(clone(upgraded.active.machines),clone(legacy.active.machines));oldStore.save(upgraded.active);assert.equal(oldMemory.get(P.key+'-backup'),raw);

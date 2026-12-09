@@ -64,16 +64,16 @@ const CitadelConfig = (() => {
     w.gap=index===0?w.gap:Math.max(.42,w.gap-.08);
     w.vehicles.forEach(v=>{v.hp=Math.round(v.hp*w.pressure);v.shield=Math.round(v.shield*w.pressure);});
   }));
-  levels[1].waves.forEach((w,i)=>{w.title=['双路分守','盾车与快兵','三路攻城'][i];w.brief=['西、东同时接敌，先看弩头如何分守。','北路盾车压阵，东路快兵穿插。','三面运兵车与步兵合围，断援可减少后续压力。'][i];});
+  levels[1].waves.forEach((w,i)=>{w.title=['双路分守','盾车与快兵','三路攻城'][i];w.brief=['西、东同时接敌，先看弩头如何分守。','北路盾车压阵，东路快兵穿插。','三面运兵车与步兵合围，断援可减少后续压力。'][i];w.count+=i*4;w.runnerEvery=i===0?7:3;w.vehicles.forEach(v=>v.hp=Math.round(v.hp*(1+i*.08)));});
   levels[2].waves.forEach((w,i)=>{w.title=['号角先遣','追击辎重','断援之战'][i];w.brief='号角尚在就会持续出兵；寒霜留车、铁矢拆舱都可应对。';w.vehicles.filter(v=>v.horn).forEach(v=>v.spawn=2.8-i*.3);});
   levels[3].waves.forEach((w,i)=>{w.title=['西东兵潮','南北夹击','四路合围'][i];w.brief='密集步兵与快兵混编，殉爆清群或散射控场。';w.runnerEvery=5;});
-  levels[4].waves.forEach((w,i)=>{w.title=['投石阵地','重甲护送','王城决战'][i];w.brief='重甲护送投石车：铁矢拆车、寒霜拖延，或先废投石架。';w.count+=8+i*4;w.hp=Math.round(w.hp*1.2);w.vehicles.forEach(v=>{v.armor=18;v.hp=Math.round(v.hp*(1.25+i*.2));if(v.fire){v.fire=4.5-i*.6;v.stop=235;v.cannonHp=Math.round(v.hp*.42);}});});
+  levels[4].waves.forEach((w,i)=>{w.title=['投石阵地','重甲护送','王城决战'][i];w.brief='重甲护送投石车：铁矢拆车、寒霜拖延，或先废投石架。';w.count+=8+i*4;w.hp=Math.round(w.hp*1.2);w.vehicles.forEach(v=>{v.armor=18;v.hp=Math.round(v.hp*(1.25+i*.2));if(v.fire){v.fire=3.8-i*.6;v.stop=235;v.cannonHp=Math.round(v.hp*.6);}});});
   const assets = {
     ground:'ground-valley.png',castle:'castle.png',
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
   };
   const power = rank => 28 + rank * 12;
-  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, rank)*(1+(heads-1)*.22)).toFixed(3);
+  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, rank)*(1+(heads-1)*.12)).toFixed(3);
   const cost = rank => 40 + rank * 25;
   const headCost = count => 110 + (count-1)*120;
   function mounts(count=1) {
@@ -84,5 +84,5 @@ const CitadelConfig = (() => {
     const start = directions[id];
     return {id, name:start.name, start:{x:start.x,y:start.y}, end:{...home}, length:Math.hypot(home.x-start.x,home.y-start.y)};
   }
-  return {version:4,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,directions,weapons,cores,items,levels,assets,power,interval,cost,headCost,mounts,evolved,route};
 })();

@@ -22,6 +22,7 @@ const CitadelArt = (() => {
     sprite(c,'castle',0,20,108,122);
     // The rotating weapon sits on the home keep's upper stone platform.
     c.fillStyle='#a7a384';c.beginPath();c.ellipse(0,-6,s.heads.length>1?59:40,s.heads.length>1?40:22,0,0,Math.PI*2);c.fill();c.strokeStyle='#52604c';c.lineWidth=3;c.stroke();
+    if(s.phase==='wave'&&s.cooldown>0){const reload=CitadelConfig.interval(s.loadout.speed,s.heads.length);c.strokeStyle='#ecd8a4';c.lineWidth=4;c.beginPath();c.ellipse(0,-6,62,43,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-s.cooldown/reload));c.stroke();}
     weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock);
     if(s.loadout.item!=='none') {
       c.strokeStyle=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':'#e7ad60';c.lineWidth=3;c.beginPath();c.arc(0,-8,45,0,Math.PI*2);c.stroke();

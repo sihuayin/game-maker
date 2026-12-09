@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const context=vm.createContext({});for(const f of ['config','model','progress','playtest'])vm.runInContext(await readFile(new URL(`../citadel/${f}.js`,import.meta.url),'utf8'),context);
+const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',context),clone=v=>JSON.parse(JSON.stringify(v));
+const routes={attack:['attack','attack','speed','heads'],speed:['speed','speed','attack','heads'],coverage:['heads','attack','speed']};
+const runs=[];
+for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
+  const memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>seed);let p=store.load(),totalSeconds=0;const levels=[];
+  for(let level=0;level<5;level++){
+    p=store.launch(level);let s=p.active,cursor=0,wall=0;const investments=[];
+    for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
+      if(s.phase==='workshop'){
+        for(let i=0;i<3;i++){const kind=order[cursor++%order.length],money=p.materials,change=store.upgrade(s,kind);if(change.ok){p=change.profile;s=p.active;investments.push({wave:s.wave+1,kind,cost:money-p.materials});}}
+        for(const [slot,id]of [['core','return'],['item','bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
+        M.begin(s,p);
+      }
+      const before=s.phase;M.advance(s,.02);wall+=.02;
+      if(s.phase!==before){p=store.save(s);s=p.active;}
+    }
+    assert.equal(s.phase,'won',`${route}, seed ${seed}, map ${level+1} can progress with earned upgrades`);
+    assert.ok(s.clock<180,'short stages cannot leave long idle periods');
+    const outcome=M.debrief(s),sum=Object.values(outcome.totals).reduce((n,v)=>n+v,0);
+    assert.equal(sum,30-s.lives,'loss summary accounts for actual lost health');
+    if(level===0){assert.ok(s.milestones.firstShot<5);assert.ok(s.milestones.firstKill<8);assert.ok(s.milestones.firstVehicle<20);}
+    if(level===1)assert.equal(s.stats.peakRoads,3,'second map really pressures three roads');
+    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),investments});
+    totalSeconds+=wall;
+  }
+  runs.push({route,seed,totalSimulationSeconds:+totalSeconds.toFixed(2),levels});
+}
+assert.ok(runs.some(r=>r.levels[4].lives<30),'finale creates real damage in reference play; well-matched growth may still finish intact');
+for(let rank=0;rank<=6;rank++)for(let heads=1;heads<=4;heads++){
+  if(heads<4)assert.ok((heads+1)/C.interval(rank,heads+1)>heads/C.interval(rank,heads),'expansion increases total firing capacity');
+  if(rank<6)assert.ok(C.interval(rank+1,heads)<C.interval(rank,heads),'speed upgrades shorten actual reload');
+}
+assert.ok(C.interval(0,4)/C.interval(0,1)<=1.37,'expansion reload penalty is capped near 36 percent');
+
+// Real loss events, including a lethal hit with overkill, use health actually lost.
+const s=M.create(1,P.empty(),'loss');s.phase='wave';s.wave=1;s.lives=6;s.legacyDamage=24;s.cooldown=999;s.guardCooldown=999;s.queue=[{at:999,lane:'west',hp:1}];
+M.makeMachine(s,{type:'ram',lane:'west',d:C.route(s.home,'west').length-71,hp:999,shield:0,horn:0});
+M.spawn(s,{lane:'east',d:C.route(s.home,'east').length-47,hp:999,heavy:true});
+for(let i=0;i<20&&s.phase!=='lost';i++)M.advance(s,.02);
+assert.equal(s.phase,'lost');const loss=M.debrief(s);assert.equal(loss.totals.vehicle,5);assert.equal(loss.totals.infantry,1);assert.equal(loss.worst.lane,'west');assert.match(loss.advice,/铁矢/);
+const saved=M.restore(clone(s));assert.deepEqual(clone(M.debrief(saved)),clone(loss),'debrief survives cold restore');
+const old=clone(s);old.version=4;delete old.losses;delete old.legacyDamage;delete old.milestones;const migrated=M.restore(old);assert.equal(migrated.legacyDamage,30);assert.deepEqual(clone(M.debrief(migrated).totals),{infantry:0,vehicle:0,stone:0},'old losses are not assigned invented causes');
+
+// Diagnostics exclude hidden time and never block gameplay if storage is full.
+let now=0,full=false;const local=new Map(),storage={getItem:k=>local.get(k)??null,setItem(k,v){if(full)throw new Error('full');local.set(k,v);}};
+const d=T.create(storage,()=>now);d.event('ready');now=1000;d.event('upgrade');now=2000;d.event('hide');now=602000;d.event('show');now=603000;d.event('firstShot');now=604000;d.event('firstShot');
+assert.equal(d.report().first.firstShot,3);for(const ms of [16,17,20,1000])d.sample('frame',ms);assert.equal(d.report().performance.frame.count,3);
+full=true;assert.doesNotThrow(()=>d.flush());assert.ok(d.report().storageError);full=false;d.flush();assert.equal(d.report().storageError,'');
+const beforeClose=d.report().elapsedSeconds;now+=3600000;const cold=T.create(storage,()=>now);assert.equal(cold.report().first.firstShot,3);assert.equal(cold.report().elapsedSeconds,beforeClose,'closed-app time is excluded after restoring local diagnostics');assert.deepEqual(clone(cold.report().samples),clone(d.report().samples));
+assert.deepEqual(clone(T.create(storage,()=>now,true).report().first),{},'confirmed trial reset begins a fresh measurement');
+const primary=P.create(storage,()=>1);primary.load();const profile=primary.launch(0),mainRaw=local.get(P.key);const trial=P.create(storage,()=>1,P.key+'-playtest');assert.equal(trial.load().materials,40);const trialProfile=trial.launch(0);trial.upgrade(trialProfile.active,'attack');assert.equal(local.get(P.key),mainRaw);assert.equal(profile.attack,0);
+assert.throws(()=>primary.resetTrial(),/只能/);const previousTrial=local.get(P.key+'-playtest');const reset=trial.resetTrial();assert.equal(reset.attack,0);assert.equal(reset.materials,40);assert.equal(local.get(P.key+'-playtest-backup'),previousTrial);assert.equal(local.get(P.key),mainRaw);
+
+await writeFile(new URL('../evidence/citadel-experience-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'24 fresh-profile deterministic model campaigns (three investment priorities × eight seeds), normal earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','five-map fresh progression','three-road pressure','investment costs and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
+console.log('Citadel experience: 24 fresh campaigns, first-action timing, reload growth, real loss causes, isolation and local diagnostics passed.');

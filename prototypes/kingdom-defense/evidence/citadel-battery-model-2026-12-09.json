@@ -34,8 +34,8 @@
       "speed": 3,
       "lives": 30,
       "materials": 195,
-      "crossfires": 4,
-      "salvos": 31
+      "crossfires": 5,
+      "salvos": 33
     },
     {
       "level": 3,
@@ -44,8 +44,8 @@
       "speed": 4,
       "lives": 30,
       "materials": 320,
-      "crossfires": 5,
-      "salvos": 37
+      "crossfires": 4,
+      "salvos": 40
     },
     {
       "level": 4,
@@ -64,8 +64,8 @@
       "speed": 5,
       "lives": 24,
       "materials": 335,
-      "crossfires": 39,
-      "salvos": 71
+      "crossfires": 43,
+      "salvos": 81
     }
   ]
 }

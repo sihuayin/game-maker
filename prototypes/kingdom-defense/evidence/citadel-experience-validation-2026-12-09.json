@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09",
+  "model": {
+    "freshCampaigns": 24,
+    "investmentRoutes": ["attack", "speed", "coverage"],
+    "seedsPerRoute": 8,
+    "mapsPerCampaign": 5,
+    "firstFireCombatSeconds": 1.92,
+    "firstVehicleCombatSeconds": [8.16, 8.26],
+    "method": "Deterministic model advanced in 20 ms steps with normal earned upgrades, not human win rates or elapsed play-session measurements. Full per-wave investments and damage accounting in citadel-experience-2026-12-09.json."
+  },
+  "browser": {
+    "url": "http://127.0.0.1:4189/prototypes/kingdom-defense/index.html?playtest=1",
+    "method": "Real browser UI actions in isolated save. First map completed; confirmed trial reset, played another first wave, inspected report, reloaded and verified its values remained. No injected currency, victories or combat state.",
+    "smallViewport": "568x320",
+    "observedReport": {"firstFireSeconds": 4.2, "firstUpgradeSeconds": 0.3, "firstVehicleSeconds": 10.5, "battleSimulationSeconds": 17.4, "frameIntervalP95Ms": 17.6, "drawP95Ms": 0.3},
+    "limits": "Operator actions were automated. Timings and frame samples describe this desktop browser only and are not new-player understanding or phone-performance evidence.",
+    "consoleErrors": [],
+    "screenshot": "citadel-experience-browser-report-2026-12-09.png"
+  },
+  "wechatDeveloperTools": {
+    "checked": "Latest default bundle loaded the retained profile and displayed v5 health-loss debrief without matching error console lines.",
+    "screenshot": "citadel-experience-wechat-debrief-2026-12-09.jpg",
+    "phonePreview": {"status": "generated", "query": "playtest=1", "toolReportedBytes": 1425893, "toolReportedMainBytes": 324765, "toolReportedResourcesBytes": 1101128, "qrcode": "citadel-playtest-preview-2026-12-09.jpg"},
+    "limits": "Preview generation confirms a successful development package, not that any phone has opened it. The QR can expire and the app's developer permissions may restrict who can open it."
+  },
+  "nativeHarness": ["five maps from fresh save", "earned upgrades and arsenal", "v1-v4 migration", "isolated query selects separate save", "main save bytes unchanged", "pause/background/cold resume", "local report renders", "trial reset requires confirmation", "cancel preserves progress", "confirmed reset retains original main profile"],
+  "pending": ["physical-phone touch and thermal check", "physical-phone frame observations", "three to five first-time player sessions", "valid real ad slot and real fill/revenue validation"],
+  "release": "Default ads disabled. Development QR preview only. No production upload or publication."
+}

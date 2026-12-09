@@ -16,7 +16,8 @@ const CitadelProgress = (() => {
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     return !p.active || CitadelModel.valid(p.active)&&p.active.level<=p.unlocked;
   }
-  function create(storage,now=()=>Date.now()) {
+  function create(storage,now=()=>Date.now(),storageKey=key) {
+    const key=storageKey;
     let profile;
     function load() {
       let raw;try{raw=storage.getItem(key);}catch{throw new Error('无法读取城防进度，请重试');}
@@ -81,6 +82,10 @@ const CitadelProgress = (() => {
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
       return write(p);
     }
+    function resetTrial(){
+      if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
+      if(!profile)load();const p=empty();p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);return write(p);
+    }
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
@@ -106,7 +111,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,upgrade,equip,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,resetTrial,upgrade,equip,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty};
 })();

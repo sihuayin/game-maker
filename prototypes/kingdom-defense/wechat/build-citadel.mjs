@@ -6,7 +6,7 @@ import {buildKingdomAudio} from './audio-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = process.env.KINGDOM_WECHAT_OUTPUT ? path.resolve(process.env.KINGDOM_WECHAT_OUTPUT) : path.join(root, 'dist-wechat');
-const names = ['citadel/config.js', 'citadel/model.js', 'citadel/progress.js', 'siege/art.js', 'citadel/art.js', 'audio-cues.js', 'citadel/app.js'];
+const names = ['citadel/config.js', 'citadel/model.js', 'citadel/progress.js', 'citadel/playtest.js', 'siege/art.js', 'citadel/art.js', 'audio-cues.js', 'citadel/app.js'];
 const sources = await Promise.all(names.map(name => readFile(path.join(root, name), 'utf8')));
 const scope = vm.createContext({});
 vm.runInContext(sources[0] + ';this.campaign=CitadelConfig;', scope);
@@ -38,7 +38,7 @@ let loading=false,started=false,failed=false;
 function loadingScreen(message){const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#263d32';ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#fff0c6';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText(message,r.width/2,r.height/2);}
 function start(){
 ${sources.join('\n;\n')}
-CitadelApp.start({document,window,Image,localStorage,requestAnimationFrame:fn=>requestAnimationFrame(fn),assetPath:file=>'resources/assets/'+file});
+CitadelApp.start({document,window,Image,localStorage,requestAnimationFrame:fn=>requestAnimationFrame(fn),assetPath:file=>'resources/assets/'+file,playtest:wx.getLaunchOptionsSync?.()?.query?.playtest==='1'});
 }
 function load(){if(loading||started)return;loading=true;failed=false;loadingScreen('正在准备城防…');
 try{wx.loadSubpackage({name:'battle-assets',success(){loading=false;started=true;start();},fail(){loading=false;failed=true;loadingScreen('资源加载失败，点击重试');}});}
