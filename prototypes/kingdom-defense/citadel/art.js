@@ -113,6 +113,7 @@ const CitadelArt = (() => {
     const cars=s.machines.filter(m=>!m.dead).sort((a,b)=>Number(b.parts.some(p=>p.kind===s.focus&&!p.dead))-Number(a.parts.some(p=>p.kind===s.focus&&!p.dead)));
     for(const m of cars){
       for(const p of m.parts.filter(p=>!p.dead&&['horn','cannon'].includes(p.kind)))candidates.push({value:p.name,x:p.x,y:p.y+35,w:60,color:p.kind===s.focus?KINGDOM_UI.gold:KINGDOM_UI.cream});
+      for(const p of m.parts.filter(p=>p.dead&&['horn','cannon'].includes(p.kind)))candidates.push({value:p.kind==='horn'?'增援已停':'炮击已停',x:p.x,y:p.y+35,w:72,color:KINGDOM_UI.muted});
       candidates.push({value:m.name,x:m.x,y:m.y-88,w:100,color:KINGDOM_UI.cream});
     }
     for(const r of labelLayout(candidates,visible,[{x:s.home.x-70,y:s.home.y-110,w:140,h:230}]))label(c,r.value,r.x+r.w/2,r.y+9,12,r.color);

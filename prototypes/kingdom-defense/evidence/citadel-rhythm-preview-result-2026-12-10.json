@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "tool": "wechatide create_preview_qrcode",
+  "query": "playtest=1",
+  "success": true,
+  "cliExit": 0,
+  "toolReportedSize": {
+    "total": 1847037,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 1847037
+      },
+      {
+        "name": "main",
+        "size": 632287
+      },
+      {
+        "name": "/resources/",
+        "size": 1214750
+      }
+    ]
+  },
+  "qrcode": "citadel-rhythm-preview-2026-12-10.jpg",
+  "qrcodeSha256": "cacccedeafda65e3f2052fcd27d7ede5e0bbd199a59e31effd9a7b875b3ce464",
+  "generatedBundleSha256": "76e29996ca172a947b4873cfa78311117186571293b58aadb7963e9d9a8b487e",
+  "limits": "Development preview generation only. No physical phone test, actual ad fill or production upload. Buffer omitted."
+}

@@ -95,7 +95,7 @@ const CitadelConfig = (() => {
       }
       if(kind==='relief'){
         const escorts=vehicles.filter(v=>v.type==='ram');
-        const supplies=Array.from({length:w===0?1:2},(_,i)=>({type:'supply',lane:active[(active.indexOf(mainLane)+i)%active.length],hp:Math.round(hull*(i?6.25:8.5)),shield:Math.round(hull*.2),horn:650+w*100,spawn:1.8-w*.2,spawnIn:3.6,burst:3,stop:225,armor:18,reinforcement:{type:'runner',hp:Math.round(hp*(1+w*.12))}}));
+        const supplies=Array.from({length:w===0?1:2},(_,i)=>({type:'supply',lane:active[(active.indexOf(mainLane)+i)%active.length],hp:Math.round(hull*(i?4.2:5.8)),shield:Math.round(hull*.2),horn:650+w*100,spawn:1.8-w*.2,spawnIn:3.6,burst:3,stop:225,armor:18,reinforcement:{type:'runner',hp:Math.round(hp*(1+w*.12))}}));
         vehicles.splice(0,vehicles.length,...supplies,...escorts);
       }
       if(index===13)for(const v of vehicles)if(v.fire){v.fire=2.4-w*.6;v.cannonHp=Math.round(v.hp*.28);}
@@ -117,6 +117,20 @@ const CitadelConfig = (() => {
       {id:'escort',title:['horn','relief'].includes(level.kind)?'辎重增援':'兵车护送',at:4,count:Math.floor(spec.count*.32),gap:Math.min(level.kind==='rush'?.25:.36,4.4/Math.max(1,Math.ceil(Math.floor(spec.count*.32)/order.length)-1)),lanes:variant?[...order].reverse():order},
       {id:'surge',title:level.kind==='swarm'?'兵潮总攻':level.kind==='finale'?'最后总攻':'侧翼总攻',at:10,count:0,gap:level.kind==='swarm'?.24:.32,lanes:variant?order:[...order].reverse()},
     ];
+    // Each middle-chapter battle opens on one road, pauses, then reveals its
+    // second pressure. The last group reunites the available roads. Seeds only
+    // rotate the formation; troop budgets and the announced lanes stay exact.
+    const middle=index>=5&&index<=9;
+    if(middle){
+      const names={rush:['斥候接敌','侧翼疾跑','快兵合击'],armor:['前锋接敌','重甲护送','车阵冲城'],horn:['号角先遣','侧翼护送','双号夹击'],swarm:['兵潮试探','侧翼集结','四路兵潮'],relief:['辎重扎营','侧翼护送','断援总攻']}[level.kind];
+      const middleLanes=[order.slice(0,1),order.slice(1,Math.min(3,order.length)),[...order]];
+      groups.forEach((g,i)=>{
+        g.title=names[i];g.at=[0,6,13][i];g.lanes=middleLanes[i];
+        const span=i===0?2.4:i===1?3.4:level.kind==='swarm'?2.2:3;
+        const size=i===2?spec.count-groups[0].count-groups[1].count:g.count;
+        g.gap=Math.min(g.gap,span/Math.max(1,Math.ceil(size/g.lanes.length)-1));
+      });
+    }
     if(groups)groups[2].count=spec.count-groups[0].count-groups[1].count;
     const queue=Array.from({length:spec.count},(_,i)=>{
       const heavy=i%spec.heavyEvery===spec.heavyEvery-1,runner=!heavy&&spec.runnerEvery>0&&i%spec.runnerEvery===spec.runnerEvery-1;
@@ -124,8 +138,13 @@ const CitadelConfig = (() => {
       if(groups){let j=i;const g=groups.find(g=>{if(j<g.count)return true;j-=g.count;return false;});stage=g.id;at=g.at+Math.floor(j/g.lanes.length)*g.gap;lane=g.lanes[j%g.lanes.length];}
       return {at,lane,hp:Math.round(spec.hp*spec.pressure*(heavy?2.2:runner?.72:1)),type:heavy?'heavy':runner?'runner':'foot',...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
     });
-    queue.push(...spec.vehicles.map((v,i)=>({...v,kind:'vehicle',lane:variant?order[(order.indexOf(v.lane)+1)%order.length]:v.lane,
-      at:level.kind==='finale'?(v.fire?10.2:4.2+i*.4):groups?(i===0||level.kind==='horn'&&v.type==='supply'?4.2+i*.7:10.2+(i-1)*.6):v.at})));
+    function vehicleArrival(v,i){
+      if(middle){if(level.kind==='armor')return i===0?13.2:6.8;return i===0?3.8:v.type==='supply'?13.2:9.8;}
+      if(level.kind==='finale')return v.fire?10.2:4.2+i*.4;
+      if(groups)return i===0||level.kind==='horn'&&v.type==='supply'?4.2+i*.7:10.2+(i-1)*.6;
+      return v.at;
+    }
+    queue.push(...spec.vehicles.map((v,i)=>({...v,kind:'vehicle',lane:variant?order[(order.indexOf(v.lane)+1)%order.length]:v.lane,at:vehicleArrival(v,i)})));
     return {version:1,variant,groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
   }
   const assets = {

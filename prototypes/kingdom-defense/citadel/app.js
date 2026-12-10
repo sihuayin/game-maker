@@ -79,7 +79,7 @@ const CitadelApp = (() => {
       else if(id==='resume'){paused=false;lastTime=null;accumulator=0;}
       else if(id==='sound'){soundOn=!soundOn;save();if(soundOn)sound('build');}
       else if(id.startsWith('lane:')&&screen==='battle'&&!paused){const lane=id.slice(5);if(CitadelModel.selectLane(game,lane))save();routesOpen=false;centerLane(lane);}
-      else if(id==='focus'&&screen==='battle'&&!paused){CitadelModel.focus(game,{hull:'horn',horn:'cannon',cannon:'hull'}[game.focus]);save();}
+      else if(id==='focus'&&screen==='battle'&&!paused){if(CitadelModel.cycleFocus(game))save();}
       draw();schedule();
     }
     function step(dt){
@@ -145,13 +145,14 @@ const CitadelApp = (() => {
     function footer(){
       minimap();
       const start=ui.hud.buttons.find(b=>b.id==='start'),scout=ui.hud.buttons.find(b=>b.id==='scout'),preparing=screen==='workshop';
-      button(preparing?'begin':'focus',preparing?(['won','lost'].includes(game.phase)?'重守本关':`迎击第${game.wave+1}波`):{hull:'拆车架',horn:'断援军',cannon:'废投石'}[game.focus],start.x,start.y,start.w,start.h,{primary:true});
+      const options=CitadelModel.focusOptions(game),focus=options.includes(game.focus)?game.focus:'hull',labels={hull:'拆车架',horn:'断援军',cannon:'废投石'};
+      const vehiclePresent=game.machines.some(m=>!m.dead)||game.queue.some(q=>q.kind==='vehicle');
+      button(preparing?'begin':'focus',preparing?(['won','lost'].includes(game.phase)?'重守本关':`迎击第${game.wave+1}波`):vehiclePresent?labels[focus]:'自动迎敌',start.x,start.y,start.w,start.h,{primary:true,disabled:!preparing&&options.length===1,detail:!preparing&&options.length>1?`切换：${labels[options[(options.indexOf(focus)+1)%options.length]]}`:undefined});
       button(preparing?'shop':'routes',preparing?'工坊':'道路',scout.x,scout.y,scout.w,scout.h,{selected:preparing?shopOpen:routesOpen});
       const map=ui.hud.map,left=map?map.x+map.w+8:(insets.left??0)+12,right=scout.x-8;
       const cue=CitadelModel.cue(game),cars=game.machines.filter(m=>!m.dead),horns=cars.filter(m=>m.parts.some(p=>p.kind==='horn'&&!p.dead)).length,cannons=cars.filter(m=>m.fire>0).length;
       const stage=cue?`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title}`:'拖动战场 · 小地图定位';
-      const first=game.level<2?Object.entries(game.insights??{}).filter(([,at])=>game.clock-at<3.5).sort((a,b)=>b[1]-a[1])[0]:null;
-      const lesson=first?{shield:'木盾已破 · 后方车架暴露',horn:'号角已毁 · 这台车停止增援',cannon:'投石架已毁 · 这台车停止炮击'}[first[0]]:null;
+      const lesson=CitadelModel.dismantleNotice(game)?.text;
       if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(preparing?(notice||(game.level?forecast():'弩台自动开火 · 波后自动成长')):lesson||`${stage}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`,left+8,start.y+start.h-16,right-left-16,11,KINGDOM_UI.cream);}
       if(!preparing&&cue&&(cue.upcoming||game.waveClock-cue.at<1.4)&&game.phase==='wave')drawKingdomText(ctx,`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title} · ${cue.lanes.map(id=>CitadelConfig.directions[id].name).join('／')}`,ui.safe.x+ui.safe.w/2,ui.safe.y+18,16,KINGDOM_UI.gold,'center',ui.safe.w-20);
       if(game.phase==='approach'||game.phase==='recovery'){
@@ -251,21 +252,23 @@ const CitadelApp = (() => {
     }
     function results(){
       const p=panel(620,320),compact=p.h<290,won=game.phase==='won',outcome=CitadelModel.debrief(game),loss=outcome.totals;
+      const resultNotice=notice.startsWith('城防自动成长')?'':notice;
       text(won?'守住了，城防继续成长！':'城堡失守，兵器成长保留',p.x+22,p.y+35,p.w<500?20:24,KINGDOM_UI.ink,'left',true);
       const growth=CitadelConfig.growthSummary(game.growth);
       fit(growth?.title??`${profile.heads}座弩头 · 攻击 Lv.${profile.attack+1} · 攻速 Lv.${profile.speed+1} · 工料 ${profile.materials}`,p.x+22,p.y+(compact?63:76),p.w-44,compact?12:14);
       fit(`击败 ${game.stats.kills}名 · 拆车 ${game.stats.machines}台 · ${game.stats.hornBreaks}处断援 · ${game.stats.explosions}次殉爆${game.stats.maxBlastKills>=2?` · 一爆${game.stats.maxBlastKills}杀`:''}`,p.x+22,p.y+(compact?86:109),p.w-44,compact?12:14);
-      if(!notice||!compact)fit(`城防损失：漏兵 ${loss.infantry} · 撞城 ${loss.vehicle} · 投石 ${loss.stone}${outcome.legacy?` · 旧档历史 ${outcome.legacy}`:''}${outcome.worst?` · ${CitadelConfig.directions[outcome.worst.lane].name}最多`:''}`,p.x+22,p.y+(compact?109:140),p.w-44,compact?11:12);
+      if(!resultNotice||!compact)fit(`城防损失：漏兵 ${loss.infantry} · 撞城 ${loss.vehicle} · 投石 ${loss.stone}${outcome.legacy?` · 旧档历史 ${outcome.legacy}`:''}${outcome.worst?` · ${CitadelConfig.directions[outcome.worst.lane].name}最多`:''}`,p.x+22,p.y+(compact?109:140),p.w-44,compact?11:12);
       fit(outcome.advice,p.x+22,p.y+(compact?130:163),p.w-44,compact?11:12);
+      if(!compact&&!resultNotice)fit(`本关战斗 ${game.clock.toFixed(1)}秒 · 来援 ${game.stats.reinforcements}名 · 可换配装比较拆法`,p.x+22,p.y+185,p.w-44,12);
       const w=(p.w-54)/2,y=p.y+p.h-(compact?102:108);
       const hasNext=game.level<CitadelConfig.levels.length-1;
       button(won&&hasNext?'next':'workshop',won&&hasNext?`工坊 · 前往第${game.level+2}关`:'继续强化',p.x+20,y,w,48,{primary:true});
       button(won&&hasNext?'workshop':'levels',won&&hasNext?'查看永久城防':'选择关卡',p.x+34+w,y,w,48);
       const bonusAvailable=window.kingdomWatchRewardedVideo&&!profile.bonusClaims.includes(`${game.runId}:bonus`)&&won&&CitadelConfig.nextGrowth(profile);
-      if(!bonusAvailable)text(game.lives<30?'换套配装重守，挑战30城防；永久成长保留。':'已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,12,'#6d573f','center');
+      if(!bonusAvailable)fit(compact?`${game.clock.toFixed(1)}秒 · 来援${game.stats.reinforcements}名 · 换装重守挑战30城防`:game.lives<30?'换套配装重守，挑战30城防；永久成长保留。':'已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,p.w-44,12,'#6d573f','center');
       if(bonusAvailable){if(!bonusOffers.has(game.runId)){bonusOffers.add(game.runId);diagnostics?.count('bonus-offer');}
         button('bonus',adBusy?'等待视频结果':'看视频 · 额外60工料',p.x+20,p.y+p.h-53,p.w-40,44,{disabled:adBusy});}
-      if(notice)fit(notice,p.x+22,p.y+(compact?109:185),p.w-44,12,'#92572f');
+      if(resultNotice)fit(resultNotice,p.x+22,p.y+(compact?109:185),p.w-44,12,'#92572f');
     }
     async function watchBonus(){
       if(!window.kingdomWatchRewardedVideo||!CitadelConfig.nextGrowth(profile)||!save())return;

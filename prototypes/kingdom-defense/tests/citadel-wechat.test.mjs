@@ -82,6 +82,7 @@ try {
       seenVehicles.set(id,{d:m.d,theta:m.theta});
     }
     if(s.phase==='won') {
+      assert.ok(game.labels().some(t=>t.startsWith('本关战斗 ')),'automatic growth never hides the real duration and reinforcement recap');
       clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos,peakEnemies:s.stats.peakEnemies,maxBlastKills:s.stats.maxBlastKills});
       if(s.level===14)break;
       game.tap(`工坊 · 前往第${s.level+2}关`);
@@ -107,6 +108,20 @@ try {
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
+  // Use an earned campaign save to exercise the actual native focus button.
+  game.tap('选择关卡');game.tap('2 边境反攻');game.tap('10 断援高地');game.tap('迎击第1波');
+  assert.ok(game.labels().includes('切换：断援军'));assert.ok(!game.labels().includes('切换：废投石'));
+  game.tap('拆车架');assert.equal(game.value().active.focus,'horn');
+  assert.ok(game.labels().includes('切换：拆车架'));
+  game.tap('断援军');assert.equal(game.value().active.focus,'hull');
+  game.tap('拆车架');
+  for(let i=0;i<1400&&game.labels().includes('断援军');i++)game.step();
+  assert.ok(!game.labels().includes('断援军'),'destroyed horns leave the actual cycle when no further horn is queued');
+  assert.ok(game.labels().includes('拆车架')||game.labels().includes('自动迎敌'));
+  const afterDismantle=storage.get(key);
+  game.tap(game.labels().includes('拆车架')?'拆车架':'自动迎敌');
+  assert.equal(storage.get(key),afterDismantle,'the one-option control is disabled instead of cycling to a missing part');
+  storage.set(key,fullSave);game=await launch();
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'),'map opens on the current chapter');
   game.tap('2 边境反攻');assert.ok(game.labels().includes('6 疾风隘口'));assert.ok(game.labels().includes('10 断援高地'));
   game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,14);
@@ -156,6 +171,6 @@ try {
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
-  await writeFile(new URL('../evidence/citadel-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
+  await writeFile(new URL('../evidence/citadel-rhythm-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
   console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

@@ -80,6 +80,23 @@ const CitadelModel = (() => {
   function selectLane(s,id) {if(!['workshop',...live].includes(s.phase)||!['auto',...s.lanes].includes(id))return false;
     if(s.priority!==id){s.priority=id;s.stats.turns++;log(s,'lane-selected',{lane:id});}return true;}
   function focus(s,id) {if(!['hull','horn','cannon'].includes(id))return false;s.focus=id;return true;}
+  function focusOptions(s){
+    const kinds=new Set(s.machines.filter(m=>!m.dead).flatMap(m=>m.parts.filter(p=>!p.dead).map(p=>p.kind)));
+    for(const q of s.queue.filter(q=>q.kind==='vehicle')){if(q.horn)kinds.add('horn');if(q.fire)kinds.add('cannon');}
+    return ['hull',...['horn','cannon'].filter(kind=>kinds.has(kind))];
+  }
+  function cycleFocus(s){
+    const options=focusOptions(s),current=options.includes(s.focus)?s.focus:'hull';
+    return options.length>1&&focus(s,options[(options.indexOf(current)+1)%options.length]);
+  }
+  function dismantleNotice(s){
+    // Older snapshots used the part kind as the event name; accept both shapes
+    // without rewriting a saved battle or inventing a destroyed part.
+    const part=e=>e?.kind==='part-destroyed'?e.part:e?.kind;
+    const recent=[...s.events].reverse().find(e=>['shield','horn','cannon'].includes(part(e))&&s.lanes.includes(e.lane)&&Number.isFinite(e.at)&&s.clock>=e.at&&s.clock-e.at<3.2);
+    if(!recent)return null;
+    return {kind:part(recent),lane:recent.lane,text:`${CitadelConfig.directions[recent.lane].name} · ${{shield:'盾已破，箭路打通',horn:'号角已毁，停止增援',cannon:'投石架已毁，停止炮击'}[part(recent)]}`};
+  }
   const homeDistance=(s,t)=>Math.hypot(t.x-s.home.x,t.y-s.home.y);
   function threats(s) {
     const units=[...s.enemies.filter(e=>!e.dead&&withinRange(s,e)),...s.machines.filter(m=>!m.dead&&m.parts.some(p=>!p.dead&&withinRange(s,p)))];
@@ -173,7 +190,7 @@ const CitadelModel = (() => {
       fx(s,'death',t.x,t.y);
       if(t.mark>0) {s.blasts.push({x:t.x,y:t.y,at:s.clock+.10,power:55+CitadelConfig.power(s.loadout.attack)*.55});log(s,'marked-death',{id:t.id});}
     } else {
-      s.stats.parts++;milestone(s,'firstPart');fx(s,'break',t.x,t.y,{life:1.15,remaining:1.15,name:t.name});log(s,'part-destroyed',{kind:t.kind,machine:machine.id,lane:machine.lane});
+      s.stats.parts++;milestone(s,'firstPart');fx(s,'break',t.x,t.y,{life:1.15,remaining:1.15,name:t.name});log(s,'part-destroyed',{part:t.kind,machine:machine.id,lane:machine.lane});
       if(t.kind==='shield')s.stats.shieldBreaks++;if(t.kind==='horn')s.stats.hornBreaks++;
       if(['shield','horn','cannon'].includes(t.kind)){s.insights??={};s.insights[t.kind]??=s.clock;}
       const m=machine;
@@ -325,5 +342,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,begin,advance,equip,selectLane,focus,targets,threatLane,threats,allocation,activeParts,withinRange,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
+  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,targets,threatLane,threats,allocation,activeParts,withinRange,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
 })();
