@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "tool": "wechatide create_preview_qrcode",
+  "query": "playtest=1",
+  "success": true,
+  "cliExit": 0,
+  "toolReportedSize": {
+    "total": 1869861,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 1869861
+      },
+      {
+        "name": "main",
+        "size": 655111
+      },
+      {
+        "name": "/resources/",
+        "size": 1214750
+      }
+    ]
+  },
+  "qrcode": "citadel-replay-preview-2026-12-10.jpg",
+  "qrcodeSha256": "290ff275bfdc873b8857952acae58cdfddacb12d04cbdbd197f651278b8f91c8",
+  "generatedBundleSha256": "5809c8cd7a0b50f2f7a35b6a16ceb5df3bf029fb7456dcf40cd4f183067ae0e7",
+  "limits": "Development preview generation only; no physical-device, human survey, real ad fill or production upload. Buffer omitted."
+}

@@ -27,7 +27,7 @@ try {
       getLaunchOptionsSync:()=>({query:isolated?{playtest:'1'}:{}}),showShareMenu(){},onShareAppMessage(){},
       createInnerAudioContext:()=>({onError(){},stop(){},play(){},pause(){},destroy(){}}),setInnerAudioOption(){}};
     for(const event of ['TouchStart','TouchEnd','TouchMove','TouchCancel','Hide','Show','WindowResize'])wx['on'+event]=fn=>handlers[event]=fn;
-    const scope=vm.createContext({wx,console,queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)});
+    const scope=vm.createContext({wx,console,Date:class extends Date{static now(){return 1765296000000;}},queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)});
     vm.runInContext(bundle,scope);await new Promise(resolve=>setImmediate(resolve));
     function step(ms=20){time+=ms;frames.shift()?.(time);}
     function tapAt(x,y){const e={changedTouches:[{identifier:1,clientX:x,clientY:y}]};handlers.TouchStart(e);handlers.TouchEnd(e);}
@@ -68,7 +68,7 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     assert.equal(s.version,5);
@@ -88,12 +88,17 @@ try {
       game.tap(`工坊 · 前往第${s.level+2}关`);
       assert.equal(game.value().attack,p.attack,'next level carries attack');assert.equal(game.value().core,p.core,'next level carries arrow type');
       assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
-    } else if(s.phase==='lost')throw new Error(`native reference path lost at ${s.level+1}`);
+    } else if(s.phase==='lost'){
+      assert.equal(s.level,14,'opening and middle reference path remains viable');assert.equal(defeats.length,0,'one equipment change should resolve the final battle');
+      defeats.push({level:15,seed:s.seed,loadout:s.loadout,lives:s.lives});
+      game.tap('继续强化');game.tap('快捷配装');game.tap('装备穿盾拆车');game.tap('返回工坊');game.tap('重守本关');
+      assert.ok(game.value().attack>=p.attack&&game.value().heads===p.heads,'retry preserves permanent growth');
+    }
     if(game.labels().some(t=>/^迎击第\d波$/.test(t))) {
       if(game.labels().some(t=>t.includes('新增第')))sawHeadGrowth=true;
       let current=game.value();
-      if(current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
-      if(current.unlocks.includes('bomb')) {while(game.value().item!=='bomb')game.tap('切换道具');}
+      if(!defeats.length&&current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
+      if(!defeats.length&&current.unlocks.includes('bomb')) {while(game.value().item!=='bomb')game.tap('切换道具');}
       game.tap(game.labels().find(t=>/^迎击第\d波$/.test(t)));
     }
     game.step();
@@ -108,6 +113,19 @@ try {
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
+  assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
+  game.tap('选择关卡');game.tap('守城挑战');
+  assert.ok(game.labels().some(t=>t.includes('压制投石')));game.tap('下一项');
+  assert.ok(game.labels().some(t=>t.includes('迅速拆车')));game.tap('重守第7关');
+  assert.equal(game.value().active.objective.id,'convoy-time');
+  for(let i=0;i<12000&&game.value().active.phase!=='won';i++){
+    if(game.labels().some(t=>/^迎击第\d波$/.test(t)))game.tap(game.labels().find(t=>/^迎击第\d波$/.test(t)));
+    game.step();
+  }
+  assert.equal(game.value().active.phase,'won');assert.ok(game.value().replays['convoy-time']);
+  const replayRecord=game.value().replays['convoy-time'];game=await launch();assert.deepEqual(game.value().replays['convoy-time'],replayRecord);
+  game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));game.tap('返回地图');
+  storage.set(key,fullSave);game=await launch();
   // Use an earned campaign save to exercise the actual native focus button.
   game.tap('选择关卡');game.tap('2 边境反攻');game.tap('10 断援高地');game.tap('迎击第1波');
   assert.ok(game.labels().includes('切换：断援军'));assert.ok(!game.labels().includes('切换：废投石'));
@@ -146,7 +164,9 @@ try {
   for(const [w,h]of [[568,320],[667,375],[390,844]]){
     game=await launch(w,h);game.tap('迎击第1波');game.tap('西路');game.tap('暂停');game.tap('返回地图');game.tap('5 王城合围');assert.equal(game.value().active.level,0);
     game.tap('2 边境反攻');game.tap('6 疾风隘口');assert.equal(game.value().active.level,0);
-    game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,0);assert.equal(game.errors.length,0);storage.delete(key);
+    game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,0);
+    game.tap('守城挑战');const beforeLockedGoal=storage.get(key);game.tap('重守第7关');assert.equal(storage.get(key),beforeLockedGoal,'locked replay goals cannot launch or alter progression');
+    assert.equal(game.errors.length,0);storage.delete(key);
   }
   game=await launch(667,375,true);assert.ok(game.labels().includes('资源加载失败，点击重试'));game.setPackageFail(false);game.tapAt(200,100);await new Promise(resolve=>setImmediate(resolve));assert.ok(game.labels().includes('迎击第1波'));
   storage.set(key,fullSave);
@@ -155,6 +175,9 @@ try {
     const label=game.labels().includes('装备连爆清群')?'装备连爆清群':'已装备';
     const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
     game.tap(label);game.tap('返回工坊');assert.equal(game.errors.length,0);
+    game.tap('选择关卡');game.tap('守城挑战');
+    const forward=game.point('下一项'),start=game.point('重守第15关');assert.ok(forward.x+36<start.x-78,'objective navigation and start remain separate on small screens');
+    assert.ok(forward.y>=0&&forward.y<=h);game.tap('返回地图');
   }
   storage.set(key,fullSave);
   game=await launch(568,320,false,true);assert.equal(game.value().attack,1);assert.equal(game.value().materials,0);
@@ -164,13 +187,27 @@ try {
   assert.ok(diagnostic.first.upgrade>=0,'fresh automatic growth is recorded');assert.ok(diagnostic.funnel.start>=1,'actual starts are counted locally');
   assert.ok(game.labels().includes('继续战斗')||game.labels().includes('迎击第2波'));
   if(game.labels().includes('继续战斗'))game.tap('继续战斗');
-  game.tap(game.labels().includes('选择关卡')?'选择关卡':'关卡');game.tap('试玩记录');assert.ok(game.labels().includes('本机试玩记录'));game.tap('返回地图');
+  game.tap(game.labels().includes('选择关卡')?'选择关卡':'关卡');game.tap('试玩记录');assert.ok(game.labels().includes('本机试玩记录'));
+  // Synthetic survey choices exercise native buttons; no human survey is claimed.
+  game.tap('查看感受');assert.ok(game.labels().includes('尚未填写试玩感受'));game.tap('记录感受');
+  assert.ok(game.labels().includes('试玩感受 1/3'));game.tap('弩头与进化');game.tap('还没想好');game.tap('暂未遇到问题');
+  const survey=JSON.parse(storage.get('kingdom-defense-playtest-report-v1')).feedback;assert.equal(survey.length,1);assert.equal(survey[0].answers.replay,'unsure');
+  assert.equal(storage.get(key),fullSave,'local feedback cannot alter the ordinary game save');
+  game.tap('返回地图');
+  for(const [w,h]of [[568,320],[390,844]]){
+    game=await launch(w,h,false,true);game.tap('关卡');game.tap('试玩记录');
+    const reset=game.point('重新从零试玩'),feedback=game.point('记录感受'),back=game.point('返回地图'),bw=(Math.min(660,w-26)-56)/3;
+    assert.ok(reset.x+bw/2<feedback.x-bw/2&&feedback.x+bw/2<back.x-bw/2,'three report actions keep gaps on narrow screens');
+    game.tap('记录感受');game.tap('成群消灭');game.tap('还没想好');
+    const last=game.point('暂未遇到问题'),exit=game.point('返回记录');assert.ok(last.y+22<exit.y-22,'last feedback option does not cover its exit');
+    game.tap('返回记录');game.tap('返回地图');
+  }
   game.tap('试玩记录');game.tap('重新从零试玩');assert.ok(game.labels().includes('确认重开试玩'));game.tap('返回记录');assert.ok(game.value().attack>=1);
   game.tap('重新从零试玩');game.tap('确认重开试玩');assert.equal(game.value().attack,1);assert.equal(game.value().materials,0);assert.equal(storage.get(key),fullSave);
   storage.set(key+'-backup',fullSave);storage.set(key,'broken');game=await launch();
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
-  await writeFile(new URL('../evidence/citadel-rhythm-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
+  await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
   console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

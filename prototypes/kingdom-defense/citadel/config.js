@@ -32,6 +32,13 @@ const CitadelConfig = (() => {
   const challenges=[{id:'first-watch',name:'初守城门',field:'waves',goal:1,item:'frost'},
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
     {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
+  const replayGoals=[
+    {id:'convoy-time',level:6,name:'迅速拆车',metric:'seconds',limit:62,unit:'秒',rule:'守住三波，战斗用时不超过62秒',hint:'拆车、清兵、控制都可尝试；准备与回收时间不计入'},
+    {id:'cut-supply',level:9,name:'阻断增援',metric:'reinforcements',limit:12,unit:'名',rule:'守住三波，累计来援不超过12名',hint:'先断号角、快速拆车或范围波及，都能减少来援'},
+    {id:'silence-stones',level:14,name:'压制投石',metric:'stoneHits',limit:5,unit:'次',rule:'守住三波，投石命中城堡不超过5次',hint:'先废炮或尽快拆车；已发出的威胁仍需处理'},
+  ];
+  const replayGoal=level=>replayGoals.find(g=>g.level===level);
+  const goalValue=(s,g)=>g.metric==='seconds'?Math.round(s.clock*100)/100:g.metric==='reinforcements'?s.stats.reinforcements:s.stats.castleHits;
   const troops={foot:{name:'步兵',speed:34,armor:0},runner:{name:'疾跑兵',speed:67,armor:0},heavy:{name:'重甲兵',speed:25,armor:14}};
   const chapters = ['边境立足','边境反攻','王城决战'];
   const maxRank = 12;
@@ -224,5 +231,5 @@ const CitadelConfig = (() => {
       }
     }cache.set(radius,result);return result;
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance};
 })();

@@ -3,9 +3,9 @@
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
   const empty=()=>({version:1,campaignVersion:2,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
-    unlocked:0,cleared:[],bestLives:{},unlocks:['base','none'],muted:false,active:null,
+    unlocked:0,cleared:[],bestLives:{},replays:{},unlocks:['base','none'],muted:false,active:null,
     arsenal:{rng:0x4d595df4,totals:{waves:0,shields:0,kills:0},claimed:[],journal:[]},bonusClaims:[]});
-  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];if((p.campaignVersion??1)<2){if(p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);p.campaignVersion=2;}return p;}
+  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2){if(p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);p.campaignVersion=2;}return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
     if(p.campaignVersion!==undefined&&![1,2].includes(p.campaignVersion))return false;
@@ -13,6 +13,14 @@ const CitadelProgress = (() => {
     const allowed=['base','none','pierce','fan','return','split','frost','bomb','breaker'];
     if(!Array.isArray(p.unlocks)||p.unlocks.some(id=>!allowed.includes(id))||!p.unlocks.includes(p.weapon)||!p.unlocks.includes(p.core)||!p.unlocks.includes(p.item)||typeof p.muted!=='boolean')return false;
     if(!p.bestLives||typeof p.bestLives!=='object'||Array.isArray(p.bestLives)||Object.entries(p.bestLives).some(([n,hp])=>!p.cleared.includes(Number(n))||!Number.isInteger(hp)||hp<1||hp>30))return false;
+    if(p.replays!==undefined){
+      if(!p.replays||typeof p.replays!=='object'||Array.isArray(p.replays))return false;
+      for(const [id,r]of Object.entries(p.replays)){
+        const g=CitadelConfig.replayGoals.find(g=>g.id===id);if(!g||!p.cleared.includes(g.level)||!r||!r.best||!r.last)return false;
+        for(const record of [r.best,r.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||!CitadelModel.validLoadout(record.loadout))return false;
+        if(r.best.value>r.last.value)return false;
+      }
+    }
     if(p.arsenal){const a=p.arsenal;if(!Number.isInteger(a.rng)||a.rng<0||a.rng>4294967295||!a.totals||['waves','shields','kills'].some(k=>!Number.isSafeInteger(a.totals[k])||a.totals[k]<0)||!Array.isArray(a.claimed)||a.claimed.some(id=>!CitadelConfig.challenges.some(c=>c.id===id))||new Set(a.claimed).size!==a.claimed.length||!Array.isArray(a.journal)||a.journal.length>8||a.journal.some(t=>typeof t!=='string'||t.length>100))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     return !p.active || CitadelModel.valid(p.active)&&p.active.level<=p.unlocked;
@@ -64,6 +72,14 @@ const CitadelProgress = (() => {
         a.journal=a.journal.slice(0,8);
       }
       if(s.phase==='won') {
+        const goal=CitadelConfig.replayGoal(s.level);
+        if(s.wave===3&&s.objective&&p.cleared.includes(s.level)&&p.active?.runId===s.runId){
+          const previous=p.replays?.[goal.id];
+          if(previous?.last.runId!==s.runId){
+            const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,runId:s.runId,seed:s.seed,lives:s.lives,loadout:copy(s.loadout)};
+            p.replays??={};p.replays[goal.id]={last:record,best:previous&&previous.best.value<=record.value?previous.best:record};
+          }
+        }
         if(!p.cleared.includes(s.level)) {
           p.cleared.push(s.level);p.cleared.sort((a,b)=>a-b);p.materials+=100;s.lastReward+=100;
           for(const id of ['return','split','bomb'])if(!p.unlocks.includes(id))p.unlocks.push(id);
