@@ -15,8 +15,8 @@ try {
   let refuse=false;
   async function launch(width=667,height=375,packageFail=false,isolated=false) {
     const selectedKey=isolated?key+'-playtest':key;
-    let frames=[],draws=[],translations=[],scales=[],time=0,errors=[],images=[];const handlers={};
-    const ctx=new Proxy({clearRect(){draws=[];translations=[];scales=[];},translate(x,y){translations.push([x,y]);},scale(x,y){scales.push([x,y]);},fillText(t,x,y){draws.push({t:String(t),x,y});},measureText:t=>({width:String(t).length*7}),createPattern:()=>({}),
+    let frames=[],draws=[],translations=[],scales=[],time=0,errors=[],images=[],mapCastle=null;const handlers={};
+    const ctx=new Proxy({clearRect(){draws=[];translations=[];scales=[];mapCastle=null;},translate(x,y){translations.push([x,y]);},scale(x,y){scales.push([x,y]);},fillText(t,x,y){draws.push({t:String(t),x,y});},fillRect(x,y,w,h){if(this.fillStyle==='#a8e5df'&&w===6&&h===6)mapCastle={x:x+3,y:y+3};},measureText:t=>({width:String(t).length*7}),createPattern:()=>({}),
       roundRect(x,y,w,h){if(![x,y,w,h].every(Number.isFinite)||w<0||h<0)errors.push([x,y,w,h]);}}, {get:(t,k)=>t[k]??(()=>{})});
     const canvas={width:width*2,height:height*2,getContext:()=>ctx};
     const wx={createCanvas:()=>canvas,getWindowInfo:()=>({windowWidth:width,windowHeight:height,pixelRatio:2,safeArea:{left:0,right:width,top:0,bottom:height-4}}),
@@ -38,7 +38,7 @@ try {
       const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
     }
     function drag(x,y,dx,dy,cancel=false){const event=(a,b)=>({changedTouches:[{identifier:1,clientX:a,clientY:b}]});handlers.TouchStart(event(x,y));handlers.TouchMove(event(x+dx,y+dy));handlers[cancel?'TouchCancel':'TouchEnd'](event(x+dx,y+dy));}
-    return {tap,tapAt,drag,step,handlers,labels:()=>draws.map(d=>d.t),point:label=>draws.findLast(d=>d.t===label),view:()=>({offset:translations[0],scale:scales[0]}),value:()=>JSON.parse(storage.get(selectedKey)),errors,images,setPackageFail:v=>packageFail=v};
+    return {tap,tapAt,drag,step,handlers,labels:()=>draws.map(d=>d.t),point:label=>draws.findLast(d=>d.t===label),mapCastle:()=>mapCastle,view:()=>({offset:translations[0],scale:scales[0]}),value:()=>JSON.parse(storage.get(selectedKey)),errors,images,setPackageFail:v=>packageFail=v};
   }
   let game=await launch();assert.ok(game.labels().includes('迎击第1波'));
   assert.ok(game.labels().some(t=>t.includes('箭力提升 28 → 40')),'initial growth is explained without a modal or purchase');
@@ -136,6 +136,15 @@ try {
   assert.equal(game.value().active.phase,'won');assert.ok(game.value().replays['convoy-time']);
   const replayRecord=game.value().replays['convoy-time'];game=await launch();assert.deepEqual(game.value().replays['convoy-time'],replayRecord);
   game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));game.tap('返回地图');
+  storage.set(key,fullSave);game=await launch();
+  game.tap('选择关卡');game.tap('1 边境立足');game.tap('3 高地号角');
+  const docked=game.view(),dockedState=storage.get(key),homeAtLeft=game.value().active.home;
+  assert.ok(docked.offset[0]+homeAtLeft.x*docked.scale[0]<120,'actual native map with no west road puts its castle beside the left edge');
+  const homeDot=game.mapCastle();assert.ok(homeDot);game.drag(400,180,-90,0);assert.notDeepEqual(game.view(),docked);
+  game.tapAt(homeDot.x,homeDot.y);assert.deepEqual(game.view(),docked,'actual cropped minimap castle uses the same inverse transform as the battlefield');
+  assert.equal(storage.get(key),dockedState,'camera/minimap docking never relocates or changes saved combat');
+  game.tap('全图');const fitView=game.view();assert.ok(fitView.scale[0]<=docked.scale[0]);
+  game.tap('放大');assert.deepEqual(game.view(),docked,'full map returns to the same docked camera');
   storage.set(key,fullSave);game=await launch();
   // Use an earned campaign save to exercise the actual native focus button.
   game.tap('选择关卡');game.tap('2 边境反攻');game.tap('10 断援高地');game.tap('迎击第1波');

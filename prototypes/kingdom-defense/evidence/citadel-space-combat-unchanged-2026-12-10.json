@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "baseline": "0556e56",
+  "method": "byte-for-byte comparison of deterministic combat reports from previous release-validation and current temporary validation; UI/view assertions are recorded separately",
+  "comparisons": [
+    {
+      "report": "citadel-rhythm-experience-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "b65e71008e1903b125d3b54ceb423c43b4e42f7e60dca8d28fa571e354fd3658",
+      "currentSha256": "b65e71008e1903b125d3b54ceb423c43b4e42f7e60dca8d28fa571e354fd3658"
+    },
+    {
+      "report": "citadel-replay-objectives-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "306400ca15476ad9f0e3707dd0547ae1837c2ee45725ab9dce505211917911b6",
+      "currentSha256": "306400ca15476ad9f0e3707dd0547ae1837c2ee45725ab9dce505211917911b6"
+    },
+    {
+      "report": "citadel-rhythm-loadouts-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "74f6733935f2aff0879cd20dadccc1166aa2e486d6520bba5c4c00bb29300b77",
+      "currentSha256": "74f6733935f2aff0879cd20dadccc1166aa2e486d6520bba5c4c00bb29300b77"
+    },
+    {
+      "report": "citadel-rhythm-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "34b4d77196f9e7fa79fa686c31f9e34ca50e25c6144f77208fea80406e3f0a74",
+      "currentSha256": "34b4d77196f9e7fa79fa686c31f9e34ca50e25c6144f77208fea80406e3f0a74"
+    },
+    {
+      "report": "citadel-campaign-loop-2026-12-09.json",
+      "identical": true,
+      "baselineSha256": "15620984aa8ce838b21a0786a537ae79c2083c558525c76cb2844c0437a4d64c",
+      "currentSha256": "15620984aa8ce838b21a0786a537ae79c2083c558525c76cb2844c0437a4d64c"
+    },
+    {
+      "report": "citadel-release-playability-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "f1d44d253f2a78289dff3f09904d3008ec3d86b253707fbb53ed47bb084afb81",
+      "currentSha256": "f1d44d253f2a78289dff3f09904d3008ec3d86b253707fbb53ed47bb084afb81"
+    },
+    {
+      "report": "citadel-replay-wechat-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "09824ead6a52e4c57dcaa4fa6501f90988dc008a7457da87d293cf4e268450f9",
+      "currentSha256": "09824ead6a52e4c57dcaa4fa6501f90988dc008a7457da87d293cf4e268450f9"
+    }
+  ]
+}
