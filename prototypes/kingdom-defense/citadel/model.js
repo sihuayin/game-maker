@@ -51,6 +51,7 @@ const CitadelModel = (() => {
     const d=q.d??0,at=position(s,q.lane,d),id='m'+s.nextId++;
     const m={id,type,name:spec.name,lane:q.lane,...at,d,length:r.length,theta,speed:spec.speed,impact:spec.impact,stop:q.stop??spec.stop,slow:0,mark:0,leaked:false,
       hp:q.hp,maxHp:q.hp,dead:false,fire:q.fire??0,fireIn:q.fire??0,spawn:q.spawn??4.4,spawnIn:q.spawnIn??2,burst:q.burst??1,parts:[]};
+    if(q.reinforcement)m.reinforcement=copy(q.reinforcement);
     function part(kind,name,a,b,w,h,hp) {m.parts.push({id:id+'-'+kind,kind,name,a,b,x:at.x+Math.cos(theta)*a-Math.sin(theta)*b,y:at.y+Math.sin(theta)*a+Math.cos(theta)*b,angle:theta,w,h,hp,maxHp:hp,dead:false});}
     part('hull','车架',0,0,62,54,q.hp);m.parts[0].armor=q.armor??0;
     if(q.shield)part('shield','木盾',48,0,12,102,q.shield);
@@ -241,7 +242,7 @@ const CitadelModel = (() => {
       for(const p of m.parts){p.x=m.x+Math.cos(m.theta)*p.a-Math.sin(m.theta)*p.b;p.y=m.y+Math.sin(m.theta)*p.a+Math.cos(m.theta)*p.b;p.angle=m.theta;}
       if(!m.stop&&m.d>=stop-1e-7){m.dead=true;m.leaked=true;castleDamage(s,m.lane,'vehicle',m.impact);s.stats.vehicleLeaks++;s.stats.leaks++;log(s,'vehicle-impact',{id:m.id,damage:m.impact});continue;}
       const horn=m.parts.find(p=>p.kind==='horn');
-      if(horn&&!horn.dead&&(m.spawnIn-=dt)<=0) {m.spawnIn=m.spawn;for(let i=0;i<(m.burst??1);i++){s.stats.reinforcements++;spawn(s,{lane:m.lane,d:Math.max(0,m.d-35-i*12),flank:m.burst>1?(i%2?10:-10):0,hp:CitadelConfig.levels[s.level].waves[s.wave-1].hp});}fx(s,'summon',horn.x,horn.y,{life:.85,remaining:.85});}
+      if(horn&&!horn.dead&&(m.spawnIn-=dt)<=0) {m.spawnIn=m.spawn;for(let i=0;i<(m.burst??1);i++){s.stats.reinforcements++;spawn(s,{lane:m.lane,d:Math.max(0,m.d-35-i*12),flank:m.burst>1?(i%2?10:-10):0,hp:CitadelConfig.levels[s.level].waves[s.wave-1].hp,...m.reinforcement});}fx(s,'summon',horn.x,horn.y,{life:.85,remaining:.85});}
       if(m.fire&&m.d>=stop-1e-7&&(m.fireIn-=dt)<=0) {m.fireIn=m.fire;castleDamage(s,m.lane,'stone',2);s.stats.castleHits++;const p=m.parts.find(p=>p.kind==='cannon');fx(s,'stone-shot',p.x,p.y,{life:.55,remaining:.55,tx:s.home.x,ty:s.home.y});}
     }
     for(const e of s.enemies.filter(e=>!e.dead)) {
@@ -293,6 +294,7 @@ const CitadelModel = (() => {
     for(const k of Object.keys(stats()))if((!['peakEnemies','maxBlastKills'].includes(k)||s.stats?.[k]!==undefined)&&(!finite(s.stats?.[k])||s.stats[k]<0))return false;
     for(const k of ['enemies','machines','bullets','queue','effects','blasts','shotMarks','events','settlements'])if(!Array.isArray(s[k])||s[k].length>2000)return false;
     if(s.enemies.some(e=>e?.flank!==undefined&&(!finite(e.flank)||Math.abs(e.flank)>16))||s.machines.some(m=>m?.burst!==undefined&&(!Number.isInteger(m.burst)||m.burst<1||m.burst>3))||s.queue.some(q=>q?.flank!==undefined&&(!finite(q.flank)||Math.abs(q.flank)>16)||q?.burst!==undefined&&(!Number.isInteger(q.burst)||q.burst<1||q.burst>3)||q?.spawnIn!==undefined&&(!finite(q.spawnIn)||q.spawnIn<0)))return false;
+    if([...s.machines,...s.queue].some(q=>q?.reinforcement!==undefined&&(!q.reinforcement||typeof q.reinforcement!=='object'||Array.isArray(q.reinforcement)||!Object.keys(CitadelConfig.troops).includes(q.reinforcement.type)||!finite(q.reinforcement.hp)||q.reinforcement.hp<=0||Object.keys(q.reinforcement).some(k=>!['type','hp'].includes(k)))))return false;
     for(const e of s.enemies)if(!e||!CitadelConfig.troops[e.type]||!finite(e.armor)||!finite(e.x)||!finite(e.y)||!finite(e.hp)||!finite(e.maxHp)||!finite(e.d)||!finite(e.length)||!finite(e.speed)||!finite(e.radius)||!finite(e.slow)||!finite(e.mark)||!s.lanes.includes(e.lane)||typeof e.id!=='string'||typeof e.dead!=='boolean')return false;
     for(const m of s.machines)if(!m||!finite(m.x)||!finite(m.y)||!finite(m.hp)||!finite(m.maxHp)||!finite(m.fire)||!finite(m.fireIn)||!finite(m.spawn)||!finite(m.spawnIn)||!finite(m.theta)||typeof m.id!=='string'||typeof m.dead!=='boolean'||!s.lanes.includes(m.lane)||!Array.isArray(m.parts)||!m.parts.some(p=>p?.kind==='hull')||m.parts.some(p=>!p||!['hull','shield','horn','cannon'].includes(p.kind)||!finite(p.x)||!finite(p.y)||!finite(p.hp)||!finite(p.maxHp)||!finite(p.angle)||!finite(p.w)||!finite(p.h)||typeof p.dead!=='boolean'||typeof p.id!=='string'))return false;
     for(const m of s.machines)if(!CitadelConfig.vehicles[m.type]||!finite(m.d)||!finite(m.length)||!finite(m.speed)||!finite(m.stop)||!finite(m.impact)||!finite(m.slow)||!finite(m.mark)||typeof m.leaked!=='boolean'||m.parts.some(p=>!finite(p.a)||!finite(p.b)))return false;

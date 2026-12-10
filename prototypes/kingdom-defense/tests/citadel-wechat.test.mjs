@@ -108,7 +108,7 @@ try {
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'),'map opens on the current chapter');
-  game.tap('2 边境反攻');assert.ok(game.labels().includes('6 疾风隘口'));assert.ok(game.labels().includes('10 投石高地'));
+  game.tap('2 边境反攻');assert.ok(game.labels().includes('6 疾风隘口'));assert.ok(game.labels().includes('10 断援高地'));
   game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,14);
   game=await launch();game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'),'chapter persists through selected level on reload');
   game.tap('1 边境立足');game.tap('2 十字哨堡');assert.equal(game.value().active.level,1);
@@ -156,6 +156,6 @@ try {
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
-  await writeFile(new URL('../evidence/citadel-wechat-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
+  await writeFile(new URL('../evidence/citadel-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears},null,2)+'\n');
   console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

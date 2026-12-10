@@ -95,5 +95,5 @@ const recovery=P.create(storage);assert.throws(()=>recovery.load(),/损坏/);ass
 assert.ok(recovery.recover());assert.equal(memory.get(P.key+'-before-recovery'),'broken');
 memory.set(P.key,oldPrimary);
 
-await writeFile(new URL('../evidence/citadel-growth-model-2026-12-09.json',import.meta.url),JSON.stringify({date:'2026-12-09',method:'deterministic model; automatic growth from earned wave currency plus isolated mechanic assertions, not human win rate',campaign:reports,mechanics:{frostRatio:slowedDistance/normalDistance,deathExplosions:bomb.stats.explosions,blastDamage:bomb.stats.blastDamage}},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-growth-model-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'deterministic model; automatic growth from earned wave currency plus isolated mechanic assertions, not human win rate',campaign:reports,mechanics:{frostRatio:slowedDistance/normalDistance,deathExplosions:bomb.stats.explosions,blastDamage:bomb.stats.blastDamage}},null,2)+'\n');
 console.log('Citadel: automatic permanent growth across all fifteen maps, reward idempotency, defeat/reload, physical rotation, real slow, expiry and death-explosion cascade passed.');

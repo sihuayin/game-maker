@@ -182,11 +182,17 @@ const CitadelApp = (() => {
     function growthProgress(){const next=CitadelConfig.nextGrowth(profile);return next?`下次自动提升${next.name} · 工料 ${Math.min(profile.materials,next.cost)}/${next.cost}`:'城防属性已全部成长至满级';}
     function forecast(){
       const plan=CitadelConfig.assault(game.level,Math.min(3,game.wave+1),game.seed);
-      return plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?'增援':'盾车'}`).join('／');
+      return plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?`${q.reinforcement?.type==='runner'?'快兵':'步兵'}增援${q.burst>1?`×${q.burst}`:''}`:'盾车'}`).join('／');
     }
     function growthAttributes(x,y,w,h,dark){
       const values=[['攻击',`Lv.${profile.attack+1} · 箭力${CitadelConfig.power(profile.attack)}`],['攻速',`${(1/CitadelConfig.interval(profile.speed,profile.heads)).toFixed(2)}轮/秒`],['弩头',`${profile.heads}/4座`]];
       values.forEach(([name,value],i)=>{const left=x+i*(w+6);if(dark)drawKingdomBattlePanel(ctx,left,y,w,h);else rect(left,y,w,h,'#f4dfa9',KINGDOM_UI.bronze);
+        if(i===0&&w<110){
+          const color=dark?KINGDOM_UI.cream:KINGDOM_UI.ink;
+          text(name,left+w/2,y+12,11,dark?KINGDOM_UI.gold:KINGDOM_UI.ink,'center',true);
+          text(`Lv.${profile.attack+1}`,left+w/2,y+27,11,color,'center');
+          text(`箭力${CitadelConfig.power(profile.attack)}`,left+w/2,y+41,11,color,'center');return;
+        }
         text(name,left+w/2,y+h*.29,12,dark?KINGDOM_UI.gold:KINGDOM_UI.ink,'center',true);fit(value,left+w/2,y+h*.7,w-6,11,dark?KINGDOM_UI.cream:KINGDOM_UI.ink,'center');});
     }
     function upgradeTray(){
@@ -219,7 +225,10 @@ const CitadelApp = (() => {
       }
       button('core','切换箭型',rx,p.y+(compact?155:172),cw,44,{disabled:!profile.unlocks.includes('return'),detail:{none:'普通箭',return:'回旋 · 往返命中',split:'裂箭 · 分出副箭'}[profile.core]});
       button('item','切换道具',rx+cw+10,p.y+(compact?155:172),cw,44,{disabled:!profile.unlocks.includes('frost'),detail:{none:'未装备',frost:'寒霜 · 减速40%',bomb:'殉爆 · 死亡波及',breaker:'铁矢 · 拆车破甲'}[profile.item]});
-      if(p.h>=326)fit(growthProgress(),rx,p.y+249,rw,12);
+      if(p.h>=326){
+        fit(growthProgress(),rx,p.y+249,rw,12);
+        fit(profile.heads<4?`成长目标 · ${profile.heads+1}座弩头`:profile.attack<CitadelConfig.maxRank?'成长目标 · 更强箭力':profile.speed<CitadelConfig.maxRank?'成长目标 · 更快装填':'复玩目标 · 30城防守住',p.x+20,p.y+249,left-20,12);
+      }
       const by=p.y+p.h-(compact?50:56);
       button('levels','选择关卡',p.x+20,by,100,44);
       button('arsenal','军械与挑战',p.x+128,by,116,44);
@@ -291,7 +300,7 @@ const CitadelApp = (() => {
       const x=insets.left+(width-insets.left-insets.right-cols*w-(cols-1)*12)/2,y=insets.top+112,tabW=(avail-12)/3;
       CitadelConfig.chapters.forEach((name,i)=>button(`chapter:${i}`,`${i+1} ${name}`,insets.left+18+i*(tabW+6),insets.top+57,tabW,44,{selected:i===mapChapter}));
       CitadelConfig.levels.slice(mapChapter*5,mapChapter*5+5).forEach((l,j)=>{const i=mapChapter*5+j;button(`level:${i}`,`${i+1} ${l.name}`,x+j%cols*(w+12),y+Math.floor(j/cols)*(h+12),w,h,{disabled:i>profile.unlocked,
-        detail:profile.cleared.includes(i)?`${profile.bestLives[i]===30?'完美守城':'重守可挑战30城防'} · 最佳${profile.bestLives[i]}/30`:i>profile.unlocked?'通关前关解锁':`${l.lanes.length}路 · ${l.kind==='rush'?'快兵突袭':l.kind==='armor'?'重甲车阵':l.kind==='horn'?'号角增援':l.kind==='siege'||l.kind==='finale'?'投石攻城':'分路来敌'}`});});
+        detail:profile.cleared.includes(i)?`${profile.bestLives[i]===30?'完美守城':'重守可挑战30城防'} · 最佳${profile.bestLives[i]}/30`:i>profile.unlocked?'通关前关解锁':`${l.lanes.length}路 · ${l.kind==='rush'?'快兵突袭':l.kind==='armor'?'重甲车阵':l.kind==='breakthrough'?'破盾突围':l.kind==='relief'?'断援解围':l.kind==='horn'?'号角增援':l.kind==='siege'||l.kind==='finale'?'投石攻城':'分路来敌'}`});});
       if(diagnostics)button('playtest-report','试玩记录',x+(5%cols)*(w+12),y+Math.floor(5/cols)*(h+12),w,h,{detail:'本机计时与运行记录'});
     }
     function reportPanel(){

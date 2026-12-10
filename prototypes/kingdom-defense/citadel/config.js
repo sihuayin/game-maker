@@ -42,12 +42,12 @@ const CitadelConfig = (() => {
     ['crossroad','十字哨堡',520,310,['west','north','east'],'cross',20,46,320],
     ['horn-height','高地号角',360,360,['north','east','south'],'horn',24,62,480],
     ['supply-ring','辎重包围',530,300,['west','north','east','south'],'swarm',32,70,650],
-    ['kingdom-ring','王城合围',535,300,['west','north','east','south'],'siege',30,88,900],
+    ['kingdom-ring','王城合围',535,300,['west','north','east','south'],'breakthrough',30,88,900],
     ['wind-pass','疾风隘口',750,320,['west','north','south'],'rush',32,112,1150],
     ['iron-road','铁盾长道',350,340,['north','east','south'],'armor',30,128,1450],
     ['twin-horns','双号辎重',520,320,['west','north','east'],'horn',38,138,1700],
     ['four-beacons','四面烽火',530,300,['west','north','east','south'],'swarm',48,140,1950],
-    ['siege-ridge','投石高地',380,330,['north','east','south'],'siege',40,158,2400],
+    ['siege-ridge','断援高地',380,330,['north','east','south'],'relief',40,158,2400],
     ['shadow-march','疾影夹击',760,320,['west','north','south'],'rush',44,178,2750],
     ['iron-convoy','重甲车阵',530,300,['west','north','east','south'],'armor',40,204,3250],
     ['horn-blockade','断援围城',360,340,['north','east','south'],'horn',50,218,3700],
@@ -62,13 +62,15 @@ const CitadelConfig = (() => {
     siege:{color:'#7e8d76',titles:['投石阵地','重甲护送','攻城总攻'],brief:'投石车架设后轰城，可优先废炮或集中拆车。'},
     rush:{color:'#8c9b74',titles:['疾跑斥候','错峰突袭','追击之战'],brief:'疾跑兵从侧路插入，攻速、分守和寒霜都能争取时间。'},
     armor:{color:'#89937d',titles:['盾车先行','铁甲护卫','重车冲城'],brief:'重甲逐次抵扣箭伤，重箭、贯穿与铁矢适合拆甲。'},
+    breakthrough:{color:'#7e8d76',titles:['盾阵接敌','重盾护送','破盾突围'],brief:'厚木盾护送车队推进；盾碎后车架暴露，贯穿与铁矢更擅长突破。'},
+    relief:{color:'#92967b',titles:['辎重扎营','双路增援','断援解围'],brief:'辎重在射程内驻扎、每次补入三兵；断号角即停援，也可直接拆车。'},
     finale:{color:'#788a72',titles:['四面压境','断援废炮','最后一战'],brief:'双路投石同时压境，号角持续出兵；可先废炮、断援或拆车。'},
   };
   const levels=plans.map(([id,name,x,y,lanes,kind,count,hp,vehicleHp],index)=>{
     const chapter=Math.floor(index/5),theme=themes[kind],isFinal=kind==='finale';
     const waves=Array.from({length:3},(_,w)=>{
-      const active=kind==='intro'?(w===0?['west']:lanes):lanes.slice(0,w===2?lanes.length:Math.min(lanes.length,2+(kind==='siege'||isFinal?1:0)));
-      const mainLane=active[(w+index)%active.length],hasHorn=['cross','horn','swarm','siege','finale'].includes(kind)&&!(kind==='cross'&&w===0);
+      const active=kind==='intro'?(w===0?['west']:lanes):lanes.slice(0,w===2?lanes.length:Math.min(lanes.length,2+(['siege','relief'].includes(kind)||isFinal?1:0)));
+      const mainLane=active[(w+index)%active.length],hasHorn=['cross','horn','swarm','siege','relief','finale'].includes(kind)&&!(kind==='cross'&&w===0);
       const fire=isFinal?2.2-w*.6:kind==='siege'?(chapter===2?Math.max(2.5,3.6-w*.5):Math.max(3.2,6-chapter*1.05-w*.55)):0;
       const hull=Math.round(vehicleHp*(1+w*.24)),shield=kind==='intro'?(w===0?0:65+w*20):Math.round(hull*(kind==='armor'?.5:.27));
       const vehicles=[{kind:'vehicle',at:3,type:fire?'siege':hasHorn?'supply':'ram',lane:mainLane,hp:hull,shield,horn:hasHorn?Math.round(45+index*8+w*10):0,
@@ -82,7 +84,23 @@ const CitadelConfig = (() => {
         if(kind==='horn'&&index>=7&&v.type==='supply'){v.hp=Math.round(v.hp*1.6);v.burst=3;v.spawnIn=3.6;v.spawn=Math.max(2.2,v.spawn-.5);}
         if(chapter===2){v.hp=Math.round(v.hp*(1+(index-9)*.12));if(v.fire)v.cannonHp=Math.round(v.hp*(isFinal?.27:.34));}
       }
-      return {lanes:[...active],count:kind==='intro'?[10,16,22][w]:count+w*(kind==='swarm'?10:6),hp:kind==='intro'?[32,38,46][w]:Math.round(hp*(1+w*.12)),
+      // Chapter tests use the same parts with different threats. Supplies stay
+      // in bow range, so disabling a horn and destroying its hull are distinct
+      // solutions; neither needs a new item or a precision aiming action.
+      if(kind==='breakthrough')for(const v of vehicles){v.hp*=3;v.shield=Math.round(v.hp*.9);v.armor=12;}
+      if(kind==='armor')for(const v of vehicles){v.hp*=4;v.shield=Math.round(v.hp*.85);}
+      if(kind==='horn'&&index>=7)for(const v of vehicles)if(v.type==='supply'){
+        v.stop=225;v.horn=240+w*60;v.hp=Math.round(v.hp*(chapter===2?1.7:2));
+        if(chapter===2||w===2)v.reinforcement={type:'runner',hp:Math.round(hp*(1+w*.12))};
+      }
+      if(kind==='relief'){
+        const escorts=vehicles.filter(v=>v.type==='ram');
+        const supplies=Array.from({length:w===0?1:2},(_,i)=>({type:'supply',lane:active[(active.indexOf(mainLane)+i)%active.length],hp:Math.round(hull*(i?6.25:8.5)),shield:Math.round(hull*.2),horn:650+w*100,spawn:1.8-w*.2,spawnIn:3.6,burst:3,stop:225,armor:18,reinforcement:{type:'runner',hp:Math.round(hp*(1+w*.12))}}));
+        vehicles.splice(0,vehicles.length,...supplies,...escorts);
+      }
+      if(index===13)for(const v of vehicles)if(v.fire){v.fire=2.4-w*.6;v.cannonHp=Math.round(v.hp*.28);}
+      const troopCount=count+w*(kind==='swarm'?10:6),density=kind==='rush'?(chapter===1?1.65:1.8):kind==='swarm'&&chapter===1?1.65:1;
+      return {lanes:[...active],count:kind==='intro'?[10,16,22][w]:Math.round(troopCount*density),hp:kind==='intro'?[32,38,46][w]:Math.round(hp*(1+w*.12)),
         gap:kind==='swarm'?.42:kind==='rush'?.5:.65,pressure:1,runnerEvery:kind==='intro'?0:kind==='rush'?2:kind==='cross'&&w>0?3:5,
         heavyEvery:kind==='armor'?3:index<2?9:6,vehicles,title:theme.titles[w],brief:theme.brief,cart:vehicles[0]};
     });
@@ -95,8 +113,8 @@ const CitadelConfig = (() => {
     if(index>0){const shift=(seed+wave*13)%order.length;order.push(...order.splice(0,shift));}
     const variant=index>=5?(seed+wave+index)%2:0;
     const groups=index<2?null:[
-      {id:'advance',title:'先遣接敌',at:0,count:Math.max(order.length,Math.floor(spec.count*.18)),gap:.5,lanes:order},
-      {id:'escort',title:level.kind==='horn'?'辎重增援':'兵车护送',at:4,count:Math.floor(spec.count*.32),gap:level.kind==='rush'?.25:.36,lanes:variant?[...order].reverse():order},
+      {id:'advance',title:'先遣接敌',at:0,count:Math.max(order.length,Math.floor(spec.count*.18)),gap:Math.min(.5,2.4/Math.max(1,Math.ceil(Math.floor(spec.count*.18)/order.length)-1)),lanes:order},
+      {id:'escort',title:['horn','relief'].includes(level.kind)?'辎重增援':'兵车护送',at:4,count:Math.floor(spec.count*.32),gap:Math.min(level.kind==='rush'?.25:.36,4.4/Math.max(1,Math.ceil(Math.floor(spec.count*.32)/order.length)-1)),lanes:variant?[...order].reverse():order},
       {id:'surge',title:level.kind==='swarm'?'兵潮总攻':level.kind==='finale'?'最后总攻':'侧翼总攻',at:10,count:0,gap:level.kind==='swarm'?.24:.32,lanes:variant?order:[...order].reverse()},
     ];
     if(groups)groups[2].count=spec.count-groups[0].count-groups[1].count;

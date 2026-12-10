@@ -39,6 +39,6 @@ try{
       packages.push({mode,name:group.name,bytes,files:chosen.length});
     }
   }
-  await writeFile(new URL('evidence/citadel-shared-assets-2026-12-09.json',root),JSON.stringify({date:'2026-12-09',method:'two separate clean local builds; uncompressed bytes excluding project config, not a combined entry or WeChat upload',levels:scope.c.levels.length,addedMediaForTenMoreLevels:0,castleBytesSaved:oldCastle.length-sharedCastle.length,sharedMediaBytes:shared.reduce((n,f)=>n+f.bytes,0),packages,shared},null,2)+'\n');
+  await writeFile(new URL('evidence/citadel-shared-assets-2026-12-10.json',root),JSON.stringify({date:'2026-12-10',method:'two separate clean local builds; uncompressed bytes excluding project config, not a combined entry or WeChat upload',levels:scope.c.levels.length,addedMediaForTenMoreLevels:0,castleBytesSaved:oldCastle.length-sharedCastle.length,sharedMediaBytes:shared.reduce((n,f)=>n+f.bytes,0),packages,shared},null,2)+'\n');
   console.log('Both builds use identical common paths and hashes for 11 images and 9 sounds; fifteen levels add no media.');
 }finally{await rm(dir,{recursive:true,force:true});}

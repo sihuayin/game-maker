@@ -1,0 +1,19 @@
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+export async function model(configSource){
+  const scope=vm.createContext({});
+  for(const name of ['config','model','progress'])vm.runInContext(name==='config'&&configSource?configSource:await readFile(new URL(`../../citadel/${name}.js`,import.meta.url),'utf8'),scope);
+  return vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope);
+}
+export function simulate({C,M,P},level,gear,{rank,heads=4,seed=2,strategy='hull'}={}){
+  const p={...P.empty(),attack:rank,speed:rank,heads,...C.loadouts[gear]},s=M.create(level,p,'comparison',seed);
+  let actions=0,exposure=0;
+  for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
+    if(s.phase==='workshop')M.begin(s,p);
+    const focus=strategy==='tactical'?(s.machines.some(m=>!m.dead&&m.fire)?'cannon':s.machines.some(m=>!m.dead&&m.parts.some(p=>p.kind==='horn'&&!p.dead))?'horn':'hull'):strategy;
+    if(focus!==s.focus){M.focus(s,focus);actions++;}
+    M.advance(s,.02);if(s.phase==='wave')exposure+=s.enemies.length*.02;
+  }
+  return {level:level+1,gear,rank,heads,seed,strategy,result:s.phase,lives:s.lives,seconds:+s.clock.toFixed(2),reinforcements:s.stats.reinforcements,stoneHits:s.stats.castleHits,vehicleLeaks:s.stats.vehicleLeaks,peakEnemies:s.stats.peakEnemies,maxBlastKills:s.stats.maxBlastKills,slowed:s.stats.slowed,enemySeconds:+exposure.toFixed(2),actions};
+}
+export const comparisons=[{level:3,rank:4,heads:3},{level:6,rank:6},{level:7,rank:7},{level:9,rank:8},{level:14,rank:11}];
