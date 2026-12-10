@@ -18,12 +18,15 @@ for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
       if(s.phase!==before){const prior=p;p=store.save(s);s=p.active;if(p.attack!==prior.attack||p.speed!==prior.speed||p.heads!==prior.heads)growth.push({wave:s.wave,attack:p.attack,speed:p.speed,heads:p.heads,materials:p.materials});}
     }
     assert.equal(s.phase,'won',`${route}, seed ${seed}, map ${level+1} can progress with automatic growth`);
+    for(const u of C.armoryUpgrades)assert.equal(p.arsenal.ranks?.[u.item]??1,level>=u.level?2:1,`map ${level+1} guarantees the earned military tier without premature grants`);
     assert.ok(s.clock<180,'short stages cannot leave long idle periods');
     const outcome=M.debrief(s),sum=Object.values(outcome.totals).reduce((n,v)=>n+v,0);
     assert.equal(sum,30-s.lives,'loss summary accounts for actual lost health');
     if(level===0){assert.ok(s.milestones.firstShot<5);assert.ok(s.milestones.firstKill<8);assert.ok(s.milestones.firstVehicle<20);}
     if(level===1)assert.equal(s.stats.peakRoads,3,'second map really pressures three roads');
-    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),growth});
+    if(level===17&&order[2]==='bomb')assert.ok(s.stats.relays>0,'bomb II changes real reward-map combat');
+    if(level===19&&order[2]==='frost')assert.ok(s.stats.freezes>0,'frost II changes real chapter-end combat');
+    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0});
     totalSeconds+=wall;
   }
   runs.push({route,seed,totalSimulationSeconds:+totalSeconds.toFixed(2),levels});
@@ -55,5 +58,5 @@ assert.deepEqual(clone(T.create(storage,()=>now,true).report().first),{},'confir
 const primary=P.create(storage,()=>1);primary.load();const profile=primary.launch(0),mainRaw=local.get(P.key);const trial=P.create(storage,()=>1,P.key+'-playtest');assert.equal(trial.load().materials,40);const trialProfile=trial.launch(0);assert.equal(local.get(P.key),mainRaw);assert.equal(profile.attack,1);
 assert.throws(()=>primary.resetTrial(),/只能/);const previousTrial=local.get(P.key+'-playtest');const reset=trial.resetTrial();assert.equal(reset.attack,1);assert.equal(reset.materials,0);assert.equal(local.get(P.key+'-playtest-backup'),previousTrial);assert.equal(local.get(P.key),mainRaw);
 
-await writeFile(new URL('../evidence/citadel-rhythm-experience-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 fresh-profile deterministic model campaigns (three equipment loadouts × eight seeds), automatic attribute growth, earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','fifteen-map fresh progression','three-road pressure','automatic growth and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-rhythm-experience-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 fresh-profile deterministic model campaigns (three equipment loadouts × eight seeds), automatic attribute growth, earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','twenty-map fresh progression','earned II-tier nodes and actual relay/freeze','three-road pressure','automatic growth and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
 console.log('Citadel experience: 24 fresh campaigns, first-action timing, reload growth, real loss causes, isolation and local diagnostics passed.');

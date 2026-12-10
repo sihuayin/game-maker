@@ -32,6 +32,7 @@ try {
     function step(ms=20){time+=ms;frames.shift()?.(time);}
     function tapAt(x,y){const e={changedTouches:[{identifier:1,clientX:x,clientY:y}]};handlers.TouchStart(e);handlers.TouchEnd(e);}
     function tap(label){
+      if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='查看永久城防')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('查看永久城防');
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='军械配装')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('军械配装');
       if(!draws.some(d=>d.t==='优先道路')&&draws.some(d=>d.t==='道路')&&['自动','西路','北路','东路','南路'].includes(label))tap('道路');
@@ -123,12 +124,39 @@ try {
   const fullSave=storage.get(key);
   assert.ok(sawUpgradeFeedback,'real earned workshop growth displays its actual benefit');
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
-  assert.ok(game.labels().includes('王城守住，十五关远征完成！'),'last map has a campaign ending');
-  game.tap('远征战绩');assert.ok(game.labels().includes('十五关远征完成'));
-  assert.ok(game.labels().some(t=>t.startsWith('已守 15/15')));assert.equal(storage.get(key),fullSave,'viewing campaign completion never changes earned progress');
-  const improve=game.labels().find(t=>/^重守第\d+关$/.test(t));assert.ok(improve,'ending offers an actual imperfect map');
+  assert.ok(game.labels().includes('王城守住，守卫篇完成！'),'old guard ending is retained');
+  if(game.labels().includes('装备破城铁矢Ⅱ')){game.tap('装备破城铁矢Ⅱ');assert.equal(game.value().active.loadout.itemTier,2);}
+  game.tap('查看永久城防');game.tap('选择关卡');const beforeCampaignView=storage.get(key);game.tap('远征战绩');assert.ok(game.labels().includes('城防远征'));
+  assert.ok(game.labels().some(t=>t.startsWith('已守 15/20')));assert.equal(storage.get(key),beforeCampaignView,'viewing campaign completion never changes earned progress');
+  const improve=game.labels().find(t=>/^继续第\d+关$/.test(t));assert.ok(improve,'guard ending offers the newly opened expedition');
   game.tap(improve);assert.equal(game.value().active.level,Number(improve.match(/\d+/)[0])-1);
   assert.deepEqual(game.value().bestLives,JSON.parse(fullSave).bestLives,'replay retains earned campaign results');
+  const expeditionClears=[];
+  for(let level=15;level<20;level++){
+    assert.equal(game.value().active.level,level);
+    game.tap('快捷配装');
+    const gear=level===17?'swarm':level===19?'control':'siege',equip=`装备${C.loadouts[gear].name}`;
+    if(game.labels().includes(equip))game.tap(equip);
+    game.tap('返回工坊');
+    for(let i=0;i<12000&&!['won','lost'].includes(game.value().active.phase);i++){
+      const start=game.labels().find(t=>/^迎击第\d波$/.test(t));if(start)game.tap(start);
+      game.step();
+    }
+    const p=game.value(),s=p.active;assert.equal(s.phase,'won',`native expedition map ${level+1}`);
+    assert.equal(s.loadout.item,C.loadouts[gear].item);assert.equal(s.loadout.itemTier,2);
+    expeditionClears.push({level:level+1,lives:s.lives,seconds:+s.clock.toFixed(2),loadout:s.loadout,fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0,rewards:s.armoryReward??[]});
+    if(level===15)assert.ok(s.stats.fractures>0,'earned iron II fractures actual native cars');
+    if(level===16)assert.ok(s.armoryReward.some(r=>r.item==='bomb'),'17 grants bomb II once');
+    if(level===17)assert.ok(s.stats.relays>0,'earned bomb II relays in its reward map');
+    if(level===18)assert.ok(s.armoryReward.some(r=>r.item==='frost'),'19 grants frost II once');
+    if(level===19)assert.ok(s.stats.freezes>0,'earned frost II freezes actual native enemies');
+    if(level<19)game.tap(`工坊 · 前往第${level+2}关`);
+  }
+  assert.ok(game.labels().includes('远征反攻完成，冰弩破围！'));
+  const expeditionSave=game.value();game=await launch();const afterExpeditionBoot=game.value();delete expeditionSave.revision;delete afterExpeditionBoot.revision;assert.deepEqual(afterExpeditionBoot,expeditionSave,'twenty-map completion survives a cold boot');
+  game.tap('远征战绩');assert.ok(game.labels().includes('远征反攻完成'));assert.ok(game.labels().some(t=>t.startsWith('已守 20/20')));
+  assert.ok(game.labels().some(t=>t.includes('守卫篇完成')),'guard achievement remains visible after expedition completion');
+  game.tap('返回地图');game.tap('4 远征反攻');assert.ok(game.labels().includes('20 冰弩破围'));assert.equal(game.errors.length,0);
   storage.set(key,fullSave);game=await launch();
   game.tap('选择关卡');game.tap('守城挑战');
   assert.ok(game.labels().some(t=>t.includes('压制投石')));game.tap('下一项');
@@ -143,7 +171,7 @@ try {
   assert.ok(game.value().replays['convoy-time'].advanced,'new native replay keeps a separate advanced record');
   const replayRecord=game.value().replays['convoy-time'];game=await launch();assert.deepEqual(game.value().replays['convoy-time'],replayRecord);
   game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));assert.ok(game.labels().some(t=>t.startsWith('进阶 ≤50秒')));game.tap('返回地图');
-  game.tap('守城挑战');assert.ok(game.labels().some(t=>t.includes('50.04秒')),'displayed precision must distinguish a 50.04-second result from a 50-second limit');game.tap('返回地图');
+  game.tap('守城挑战');assert.ok(game.labels().some(t=>t.includes(replayRecord.last.value.toFixed(2)+'秒')),'displayed precision matches actual saved battle time');game.tap('返回地图');
   storage.set(key,fullSave);game=await launch();
   game.tap('选择关卡');game.tap('1 边境立足');game.tap('3 高地号角');
   const docked=game.view(),dockedState=storage.get(key),homeAtLeft=game.value().active.home;
@@ -193,7 +221,7 @@ try {
     game=await launch(w,h);game.tap('迎击第1波');game.tap('西路');game.tap('暂停');game.tap('返回地图');game.tap('5 王城合围');assert.equal(game.value().active.level,0);
     game.tap('2 边境反攻');game.tap('6 疾风隘口');assert.equal(game.value().active.level,0);
     game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,0);
-    const beforeCampaign=storage.get(key);game.tap('远征战绩');assert.ok(game.labels().some(t=>t.startsWith('已守 0/15')));
+    const beforeCampaign=storage.get(key);game.tap('远征战绩');assert.ok(game.labels().some(t=>t.startsWith('已守 0/20')));
     game.tap('继续第1关');assert.ok(game.labels().includes('重新出征？'),'campaign action confirms before replacing an active battle');
     assert.equal(storage.get(key),beforeCampaign);game.tap('返回');
     game.tap('守城挑战');const beforeLockedGoal=storage.get(key);game.tap('重守第7关');assert.equal(storage.get(key),beforeLockedGoal,'locked replay goals cannot launch or alter progression');
@@ -202,7 +230,7 @@ try {
   game=await launch(667,375,true);assert.ok(game.labels().includes('资源加载失败，点击重试'));game.setPackageFail(false);game.tapAt(200,100);await new Promise(resolve=>setImmediate(resolve));assert.ok(game.labels().includes('迎击第1波'));
   storage.set(key,fullSave);
   for(const [w,h]of [[568,320],[667,375],[390,844]]){
-    game=await launch(w,h);game.tap('换装重守');game.tap('快捷配装');
+    game=await launch(w,h);game.tap('查看永久城防');game.tap('快捷配装');
     const label=game.labels().includes('装备连爆清群')?'装备连爆清群':'已装备';
     const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
     game.tap(label);game.tap('返回工坊');
@@ -211,9 +239,9 @@ try {
     assert.ok(game.labels().some(t=>t.includes('城防已满级')||t.includes('下次自动提升')));
     assert.equal(storage.get(key),beforePreview);game.tap('返回工坊');assert.equal(game.errors.length,0);
     game.tap('选择关卡');game.tap('远征战绩');
-    const campaignBack=game.point('返回地图'),campaignNext=game.point(game.labels().find(t=>/^重守第\d+关$/.test(t)));
+    const campaignBack=game.point('返回地图'),campaignNext=game.point(game.labels().find(t=>/^(重守|继续)第\d+关$/.test(t)));
     assert.ok(campaignBack.x+56<campaignNext.x-82,'campaign buttons are separate on small screens');
-    assert.ok(game.labels().includes('十五关远征完成'));game.tap('返回地图');game.tap('守城挑战');
+    assert.ok(game.labels().includes('城防远征'));game.tap('返回地图');game.tap('守城挑战');
     const forward=game.point('下一项'),start=game.point('重守第15关');assert.ok(forward.x+36<start.x-78,'objective navigation and start remain separate on small screens');
     assert.ok(forward.y>=0&&forward.y<=h);game.tap('返回地图');
   }
@@ -253,6 +281,6 @@ try {
   assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav')),'early earned firepower uses the shared light bow cue');
   storage.set(key,fullSave);game=await launch();game.tap('选择关卡');game.tap('1 边境立足');game.tap('1 河畔老家');game.tap('迎击第1波');for(let i=0;i<500;i++)game.listenStep();
   assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-cannon.wav')),'grown firepower uses the shared heavy cue');
-  await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
-  console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
+  await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,expeditionClears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','20 maps and II-tier guarantees survive cold restore','earned iron fracture, bomb relay and frost freeze','guard ending and achievement retained','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
+  console.log('Citadel native bundle: twenty maps, earned II-tier effects, chapter endings, automatic permanent growth, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

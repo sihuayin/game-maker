@@ -40,10 +40,19 @@ const CitadelConfig = (() => {
   const replayGoal=level=>replayGoals.find(g=>g.level===level);
   const goalValue=(s,g)=>g.metric==='seconds'?Math.round(s.clock*100)/100:g.metric==='reinforcements'?s.stats.reinforcements:s.stats.castleHits;
   const troops={foot:{name:'步兵',speed:34,armor:0},runner:{name:'疾跑兵',speed:67,armor:0},heavy:{name:'重甲兵',speed:25,armor:14}};
-  const chapters = ['边境立足','边境反攻','王城决战'];
+  const chapters = ['边境立足','边境反攻','王城决战','远征反攻'];
   const maxRank = 12;
+  const expeditionRank=18;
+  const armoryUpgrades=[
+    {level:14,item:'breaker',rank:2,name:'破城铁矢Ⅱ',detail:'拆毁一个部件，整车首次裂损8%'},
+    {level:16,item:'bomb',rank:2,name:'殉爆印记Ⅱ',detail:'爆炸给附近一名步兵传递印记，最多接力一代'},
+    {level:18,item:'frost',rank:2,name:'寒霜箭囊Ⅱ',detail:'四次有效首击冻结0.6秒，解冻后4秒免冻'},
+  ];
+  const itemRank=(p,item=p.item)=>(item===p.item?p.itemTier:undefined)??p.arsenal?.ranks?.[item]??1;
+  const itemName=(p,item=p.item)=>items[item].name+(itemRank(p,item)>1?'Ⅱ':'');
+  const growthLimit=p=>p.cleared?.includes(14)?expeditionRank:maxRank;
   // First five IDs and geometries stay stable for existing in-flight saves.
-  // All fifteen encounters reuse the same kingdom images and vector siege parts.
+  // All encounters reuse the same kingdom images and vector siege parts.
   const plans = [
     ['river-keep','河畔老家',780,330,['west','north'],'intro',10,32,130],
     ['crossroad','十字哨堡',520,310,['west','north','east'],'cross',20,46,320],
@@ -60,6 +69,11 @@ const CitadelConfig = (() => {
     ['horn-blockade','断援围城',360,340,['north','east','south'],'horn',50,218,3700],
     ['royal-approach','王城前哨',530,300,['west','north','east','south'],'siege',48,238,4200],
     ['last-citadel','最后堡垒',535,300,['west','north','east','south'],'finale',56,270,6400],
+    ['shield-sortie','破盾出征',360,340,['north','east','south'],'breakthrough',52,210,4700],
+    ['horn-camp','双角营地',520,320,['west','north','east'],'horn',54,230,8000],
+    ['blast-slope','连爆长坡',530,300,['west','north','east','south'],'swarm',108,205,3600],
+    ['wind-escort','疾风护送',750,320,['west','north','south'],'rush',48,220,4800],
+    ['frost-breakout','冰弩破围',530,300,['west','north','east','south'],'siege',62,260,7800],
   ];
   const themes={
     intro:{color:'#819776',titles:['初次接敌','木盾来袭','守住老家'],brief:'城防自动开火，波后回收工料自动提升攻击、攻速与弩头。'},
@@ -108,6 +122,15 @@ const CitadelConfig = (() => {
       }
       if(isFinal)for(const v of vehicles)if(v.fire)v.hp=Math.round(v.hp*.85);
       if(index===13)for(const v of vehicles)if(v.fire){v.fire=2.4-w*.6;v.cannonHp=Math.round(v.hp*.28);}
+      if(index>=15){
+        const n=index-15,h=1+w*.16,lane=active[(index+w)%active.length],other=active.find(l=>l!==lane);
+        const ram=(lane,hp,shield)=>({type:'ram',lane,hp:Math.round(hp*h),shield:Math.round(shield*h),horn:0,armor:18});
+        const supply=(lane,hp)=>({type:'supply',lane,hp:Math.round(hp*h),shield:520,horn:850+w*150,spawn:2.4-w*.25,spawnIn:3.6,burst:3,stop:225,armor:18,reinforcement:{type:'runner',hp:Math.round(165*h)}});
+        const next=n===0?[ram(lane,4700,2600),ram(other,3000,1600)]:n===1?[supply(lane,8000),supply(other,7000),ram(active.at(-1),2100,700)]:n===2?[ram(lane,3600,700),ram(other,2200,600)]:n===3?[ram(lane,4800,1900),supply(other,6200)]:[
+          {type:'siege',lane,hp:Math.round(12500*h),shield:2100,horn:0,fire:1.7-w*.3,stop:260,armor:24,cannonHp:2200+w*250},supply(other,10000),ram(active.at(-1),2500,1000),
+        ];
+        vehicles.splice(0,vehicles.length,...next);
+      }
       const troopCount=count+w*(kind==='swarm'?10:6),density=kind==='rush'?(chapter===1?1.65:1.8):kind==='swarm'&&chapter===1?1.65:1;
       return {lanes:[...active],count:kind==='intro'?[10,16,22][w]:Math.round(troopCount*density),hp:kind==='intro'?[32,38,46][w]:Math.round(hp*(1+w*.12)),
         gap:kind==='swarm'?.42:kind==='rush'?.5:.65,pressure:1,runnerEvery:kind==='intro'?0:kind==='rush'?2:kind==='cross'&&w>0?3:5,
@@ -141,6 +164,7 @@ const CitadelConfig = (() => {
       });
     }
     if(index===11||index===14)groups[2].at=9;
+    if(index===15||index===17){groups[1].at=3.5;groups[2].at=8;}
     if(groups)groups[2].count=spec.count-groups[0].count-groups[1].count;
     if(groups&&index>=5&&['rush','armor'].includes(level.kind))groups[2].title=level.kind==='rush'?'金标疾跑突击':'金标重甲冲城';
     const queue=Array.from({length:spec.count},(_,i)=>{
@@ -149,9 +173,10 @@ const CitadelConfig = (() => {
       if(groups){let j=i;const g=groups.find(g=>{if(j<g.count)return true;j-=g.count;return false;});stage=g.id;at=g.at+Math.floor(j/g.lanes.length)*g.gap;lane=g.lanes[j%g.lanes.length];}
       // Announced final squads stress a different part of the same defence.
       // Seeds rotate roads only; they never change elite count or health.
-      const elite=index>=5&&stage==='surge'&&['rush','armor'].includes(level.kind);
+      const expeditionElite=index===18&&stage==='surge'&&i%9===0;
+      const elite=index>=5&&index<15&&stage==='surge'&&['rush','armor'].includes(level.kind)||expeditionElite;
       const type=elite?(level.kind==='rush'?'runner':'heavy'):heavy?'heavy':runner?'runner':'foot';
-      const health=elite?(level.kind==='rush'?6.5+(wave-1)*.75:2.2*(3.2+(wave-1)*.65)):(heavy?2.2:runner?.72:1);
+      const health=expeditionElite?4:elite?(level.kind==='rush'?6.5+(wave-1)*.75:2.2*(3.2+(wave-1)*.65)):(heavy?2.2:runner?.72:1);
       return {at,lane,hp:Math.round(spec.hp*spec.pressure*health),type,...(elite?{elite:true}:{}),...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
     });
     function vehicleArrival(v,i){
@@ -168,27 +193,28 @@ const CitadelConfig = (() => {
     ...Object.fromEntries(Array.from({length:4},(_,i)=>[[`light${i}`,`animation/goblin-walk-${i+1}.png`],[`heavy${i}`,`animation/brute-walk-${i+1}.png`]]).flat()),
   };
   const power = rank => 28 + Math.min(rank,6)*12 + Math.max(0,rank-6)*18;
-  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, Math.min(rank,6))*Math.pow(.95,Math.max(0,rank-6))*(1+(heads-1)*.12)).toFixed(3);
+  const interval = (rank,heads=1) => +(.86 * Math.pow(.86, Math.min(rank,6))*Math.pow(.95,Math.max(0,Math.min(rank,12)-6))*Math.pow(.975,Math.max(0,rank-12))*(1+(heads-1)*.12)).toFixed(3);
   const cost = rank => rank<6?40+rank*25:190+(rank-6)*45;
   const headCost = count => 110 + (count-1)*120;
-  const growthPlan=Array.from({length:maxRank},(_,i)=>[
+  const growthPlan=Array.from({length:expeditionRank},(_,i)=>[
     {kind:'attack',rank:i+1},{kind:'speed',rank:i+1},
     ...(i===1?[{kind:'heads',rank:2}]:i===2?[{kind:'heads',rank:3}]:i===5?[{kind:'heads',rank:4}]:[]),
   ]).flat();
   function nextGrowth(profile){
-    const step=growthPlan.find(s=>profile[s.kind]<s.rank);if(!step)return null;
+    const limit=growthLimit(profile),step=growthPlan.find(s=>s.rank<=(s.kind==='heads'?4:limit)&&profile[s.kind]<s.rank);if(!step)return null;
     const rank=profile[step.kind],price=step.kind==='heads'?headCost(rank):cost(rank);
     return {kind:step.kind,rank:rank+1,cost:price,name:{attack:'攻击',speed:'攻速',heads:'弩头'}[step.kind]};
   }
   function growthOutlook(profile){
-    const p={attack:profile.attack,speed:profile.speed,heads:profile.heads},next=nextGrowth(p),steps=[];
+    const p={attack:profile.attack,speed:profile.speed,heads:profile.heads,cleared:profile.cleared},next=nextGrowth(p),steps=[];
     if(!next)return {next:null,steps,milestone:null};
     const effect=(before,after,kind)=>kind==='attack'?`箭力 ${power(before.attack)} → ${power(after.attack)}`:kind==='speed'?`装填 ${interval(before.speed,before.heads).toFixed(2)} → ${interval(after.speed,after.heads).toFixed(2)}秒`:`弩头 ${before.heads} → ${after.heads}座 · 分守更多道路`;
     let total=0,milestone=null,step;
     while((step=nextGrowth(p))){
       const before={...p};p[step.kind]++;total+=step.cost;
       if(steps.length<3)steps.push({...step,effect:effect(before,p,step.kind)});
-      const title=p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':!nextGrowth(p)?'城防满级':null;
+      const form=p.attack>before.attack&&[15,18].includes(p.attack)?appearance(p).name:null;
+      const title=p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':form??(!nextGrowth(p)?'城防满级':null);
       if(title){milestone={title,remaining:Math.max(0,total-profile.materials),cost:total};break;}
     }
     return {next:{...next,effect:steps[0].effect,remaining:Math.max(0,next.cost-profile.materials),materials:Math.min(profile.materials,next.cost)},steps,milestone};
@@ -199,11 +225,11 @@ const CitadelConfig = (() => {
   const evolved = profile => profile.attack >= 3 && profile.speed >= 2;
   function appearance(p){
     const tier=p.attack>=10?3:p.attack>=6?2:p.attack>=3?1:0;
-    return {tier,name:['守城木弩','铁箍弩台','重装弩台','王国重弩'][tier],metal:['#987145','#a9b5a6','#bac5bb','#dfc07d'][tier],edge:['#665038','#53645d','#425950','#7e6538'][tier],
-      bolt:Math.min(1,p.attack/maxRank),gears:Math.min(3,Math.floor(p.speed/4)),sound:p.attack>=6?'shoot-cannon':'shoot-archer'};
+    return {tier,name:p.attack>=18?'王旗攻城弩':p.attack>=15?'远征重弩':['守城木弩','铁箍弩台','重装弩台','王国重弩'][tier],metal:['#987145','#a9b5a6','#bac5bb','#dfc07d'][tier],edge:['#665038','#53645d','#425950','#7e6538'][tier],
+      bolt:Math.min(1.15,p.attack/maxRank),gears:Math.min(4,Math.floor(p.speed/4)),sound:p.attack>=6?'shoot-cannon':'shoot-archer'};
   }
   function growthReward(g,p){
-    if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),tier=appearance(b).tier>appearance(a).tier;
+    if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),tier=appearance(b).tier>appearance(a).tier||b.attack>=15&&appearance(b).name!==appearance(a).name;
     if(expanded)lines.push(`弩头 ${a.heads} → ${b.heads}座`);
     if(changed)lines.push(p.weapon==='fan'?'散射 3 → 5联':p.weapon==='pierce'?'贯穿 1 → 2轨':'弩台进化');
     if(b.attack>a.attack)lines.push(`箭力 ${power(a.attack)} → ${power(b.attack)}`);
@@ -284,5 +310,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

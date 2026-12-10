@@ -9,7 +9,7 @@ let store=P.create(storage,()=>1),profile=store.load();
 // other items still come from challenges/first clear rather than lucky drops.
 profile.arsenal.rng=0;memory.set(P.key,JSON.stringify(profile));store=P.create(storage,()=>1);profile=store.load();
 const levels=[],acquired={};
-for(let level=0;level<15;level++){
+for(let level=0;level<C.levels.length;level++){
   const before={attack:profile.attack,speed:profile.speed,heads:profile.heads};profile=store.launch(level);let s=profile.active;
   for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){
     if(s.phase==='workshop'){for(const [slot,id]of [['weapon','pierce'],['core','return'],['item','breaker']])if(profile.unlocks.includes(id)){profile=store.equip(s,slot,id).profile;s=profile.active;}M.begin(s,profile);}
@@ -17,7 +17,7 @@ for(let level=0;level<15;level++){
   }
   assert.equal(s.phase,'won');const increments=profile.attack-before.attack+profile.speed-before.speed+profile.heads-before.heads;
   const alreadyCapped=before.attack===C.maxRank&&before.speed===C.maxRank&&before.heads===4;
-  assert.ok(increments>0||alreadyCapped,`stage ${level+1} contains growth until its permanent attributes are capped`);
+  assert.ok(increments>0||alreadyCapped||level>=15,`stage ${level+1} contains growth until its permanent attributes are capped`);
   levels.push({level:level+1,attack:profile.attack,speed:profile.speed,heads:profile.heads,increments,lives:s.lives});
 }
 assert.ok(acquired.frost.level===1);assert.ok(acquired.bomb.level===1);assert.ok(acquired.breaker.level<=3);

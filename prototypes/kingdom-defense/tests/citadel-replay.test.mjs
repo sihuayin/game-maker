@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const scope=vm.createContext({});
 for(const file of ['config','model','progress','playtest'])vm.runInContext(await readFile(new URL(`../citadel/${file}.js`,import.meta.url),'utf8'),scope);
 const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',scope),copy=x=>JSON.parse(JSON.stringify(x));
-assert.equal(C.levels.length,15);assert.equal(C.replayGoals.length,3);
+assert.equal(C.levels.length,20);assert.equal(C.replayGoals.length,3);
 const results=[];
 for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadouts))for(const seed of [1,2,3,4,5,6,7,8])for(const focus of ['hull',goal.level===14?'cannon':'horn']){
   const profile={...P.empty(),attack:12,speed:12,heads:4,...parts,cleared:[goal.level]},s=M.create(goal.level,profile,'compare',seed);

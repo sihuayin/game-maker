@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-10",
+  "method": "two separate clean local builds; uncompressed bytes excluding project config, not a combined entry or WeChat upload",
+  "levels": 20,
+  "addedMediaForTenMoreLevels": 0,
+  "castleBytesSaved": 82336,
+  "sharedMediaBytes": 1214711,
+  "packages": [
+    {
+      "mode": "classic",
+      "name": "main",
+      "bytes": 468300,
+      "files": 2
+    },
+    {
+      "mode": "classic",
+      "name": "battle-assets",
+      "bytes": 8446777,
+      "files": 186
+    },
+    {
+      "mode": "classic",
+      "name": "chapter-1",
+      "bytes": 1936511,
+      "files": 12
+    },
+    {
+      "mode": "classic",
+      "name": "chapter-2",
+      "bytes": 1302586,
+      "files": 21
+    },
+    {
+      "mode": "classic",
+      "name": "chapter-3",
+      "bytes": 1684199,
+      "files": 23
+    },
+    {
+      "mode": "citadel",
+      "name": "main",
+      "bytes": 322498,
+      "files": 2
+    },
+    {
+      "mode": "citadel",
+      "name": "battle-assets",
+      "bytes": 1214750,
+      "files": 21
+    }
+  ],
+  "shared": [
+    {
+      "file": "resources/audio/build.wav",
+      "bytes": 5778,
+      "sha256": "b39f09032e25626b759ae5b653d2f62ca70931008fecdbbc94cf3791032dfaca"
+    },
+    {
+      "file": "resources/audio/hit.wav",
+      "bytes": 4896,
+      "sha256": "c7797020e5507f07a71b5db6f8dfb2e71c33f8601ab98c0531515d1bac87b33a"
+    },
+    {
+      "file": "resources/audio/lose.wav",
+      "bytes": 13716,
+      "sha256": "54dd0add6b32847a1782e0e449fed297d712433b4d78db6d8ab838d1c20d8310"
+    },
+    {
+      "file": "resources/audio/music.wav",
+      "bytes": 395180,
+      "sha256": "eaab4a2d1d2bb6f4a11009b8cd47b142a545350e11c7361702806e9beb69d289"
+    },
+    {
+      "file": "resources/audio/shoot-archer.wav",
+      "bytes": 4014,
+      "sha256": "cd4a2d79cc0209b1d60506e2bee1a9f6aaafe7e50abbf42328ce239503267dc0"
+    },
+    {
+      "file": "resources/audio/shoot-cannon.wav",
+      "bytes": 9306,
+      "sha256": "66b70c4d895b9083fdedbbaed61bf35c4c41aa811a06e2d8b1ee7fdd9969343e"
+    },
+    {
+      "file": "resources/audio/shoot-mage.wav",
+      "bytes": 8424,
+      "sha256": "849730ae57217520ed0fb61fa9b3820c6725bf6797013a43b0c80efd3b9cc54e"
+    },
+    {
+      "file": "resources/audio/wave.wav",
+      "bytes": 9306,
+      "sha256": "8f198c5e8f9388650259bfaa7962f2cca555a1b0c09bf78e0c1f15cfe8c13c43"
+    },
+    {
+      "file": "resources/audio/win.wav",
+      "bytes": 13716,
+      "sha256": "c5f43fc0045be6dd4f5b12a1a291aa0efef1cca021f8ceaefcb7b5913a994c13"
+    },
+    {
+      "file": "resources/assets/castle-damage-0.png",
+      "bytes": 138280,
+      "sha256": "8aca2b2b2e44172fffbf383c6f6205f7b7c554a0550b5e93843a0b7785490351"
+    },
+    {
+      "file": "resources/assets/ground-valley.png",
+      "bytes": 102642,
+      "sha256": "c6f7cd6c3bbeb56ee6644d434a498c30e7305946039b9251a54c686502120783"
+    },
+    {
+      "file": "resources/assets/tree.png",
+      "bytes": 195958,
+      "sha256": "42f80e9411e2b03d80e21ac7e41482d4cdecab70e9b303ccf5c2bf7b57a686d5"
+    },
+    {
+      "file": "resources/assets/animation/brute-walk-1.png",
+      "bytes": 42363,
+      "sha256": "73617f4e91ea5a4c9dea7d445ce67f25e502a7fb4d7d7832d291fe7ea661a5dc"
+    },
+    {
+      "file": "resources/assets/animation/brute-walk-2.png",
+      "bytes": 40294,
+      "sha256": "c3c577edd52858a9d748806523536e16454f3f4a8a98605e10df5339e3332692"
+    },
+    {
+      "file": "resources/assets/animation/brute-walk-3.png",
+      "bytes": 40816,
+      "sha256": "0b4f369a0881ce5b8d1b9fd49191bfa9013bc43a2078139e5ac935515508ef4d"
+    },
+    {
+      "file": "resources/assets/animation/brute-walk-4.png",
+      "bytes": 40438,
+      "sha256": "15b306d4055319a0dec11167f9461cc26d67c1f03cce7cd237b9acf83e0dde31"
+    },
+    {
+      "file": "resources/assets/animation/goblin-walk-1.png",
+      "bytes": 38767,
+      "sha256": "021b59994edafbb32a39c812726960cd9bfb50ae2a6cb0e1aca55904eb3017ea"
+    },
+    {
+      "file": "resources/assets/animation/goblin-walk-2.png",
+      "bytes": 35413,
+      "sha256": "051b2b9e14cd4517da74c8b62e33114e2f34b1d6d140b4ffaf13c97deb25dbd9"
+    },
+    {
+      "file": "resources/assets/animation/goblin-walk-3.png",
+      "bytes": 36485,
+      "sha256": "622b3ee9876c1277fcdb8ab0c5cd91cdbc0ce181e406962424767a198316d508"
+    },
+    {
+      "file": "resources/assets/animation/goblin-walk-4.png",
+      "bytes": 38919,
+      "sha256": "2f090e43a4b63c2a38160c7e4ea55826770cc14960cbed9ad1f44cd0a1ec9f4c"
+    }
+  ]
+}

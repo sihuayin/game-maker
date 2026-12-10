@@ -8,7 +8,7 @@ const CitadelPlaytest = (() => {
     {id:'replay',title:'现在想换一套再守一次吗？',options:[['yes','想换一套试试'],['enough','暂时玩够了'],['unsure','还没想好']]},
     {id:'friction',title:'这次最想改善哪一点？',options:[['waiting','等待太多'],['readability','画面看不清'],['controls','操作不顺手'],['difficulty','难度不合适'],['none','暂未遇到问题']]},
   ];
-  const validFeedback=r=>r?.source==='self-report'&&Number.isInteger(r.level)&&r.level>=1&&r.level<=15&&typeof r.runId==='string'&&r.runId.length<=100&&Number.isFinite(r.at)&&r.at>=0&&r.answers&&Object.keys(r.answers).length===questions.length&&questions.every(q=>q.options.some(([id])=>id===r.answers[q.id]));
+  const validFeedback=r=>r?.source==='self-report'&&Number.isInteger(r.level)&&r.level>=1&&r.level<=CitadelConfig.levels.length&&typeof r.runId==='string'&&r.runId.length<=100&&Number.isFinite(r.at)&&r.at>=0&&r.answers&&Object.keys(r.answers).length===questions.length&&questions.every(q=>q.options.some(([id])=>id===r.answers[q.id]));
   const emptyFrameHealth=()=>({version:1,count:0,over50:0,over100:0,over250:0,maxMs:0,legacy:false});
   const validFrameHealth=h=>h?.version===1&&['count','over50','over100','over250'].every(k=>Number.isSafeInteger(h[k])&&h[k]>=0)&&h.over250<=h.over100&&h.over100<=h.over50&&h.over50<=h.count&&Number.isFinite(h.maxMs)&&h.maxMs>=0&&typeof h.legacy==='boolean';
   function create(storage,now=()=>Date.now(),fresh=false) {

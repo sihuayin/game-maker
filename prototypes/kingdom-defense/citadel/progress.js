@@ -2,7 +2,7 @@
 
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
-  const empty=()=>({version:1,campaignVersion:2,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
+  const empty=()=>({version:1,campaignVersion:3,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
     unlocked:0,cleared:[],bestLives:{},replays:{},unlocks:['base','none'],muted:false,active:null,
     arsenal:{rng:0x4d595df4,totals:{waves:0,shields:0,kills:0},claimed:[],journal:[]},bonusClaims:[]});
   function replayStatus(p,g){
@@ -18,12 +18,13 @@ const CitadelProgress = (() => {
     const next=CitadelConfig.levels.findIndex((_,i)=>!p.cleared.includes(i));
     const improve=[...p.cleared].filter(i=>(p.bestLives[i]??0)<30).sort((a,b)=>(p.bestLives[a]??0)-(p.bestLives[b]??0)||a-b)[0];
     const open=CitadelConfig.replayGoals.filter(g=>p.cleared.includes(g.level)),nextGoal=open.find(g=>!replayStatus(p,g).base)??open.find(g=>!replayStatus(p,g).advanced);
-    return {chapters,cleared,perfect,goals,advancedGoals,complete:cleared===15,next:next>=0?next:improve??null,nextGoal:nextGoal?.id??null};
+    const guardCleared=p.cleared.filter(i=>i<15).length,expeditionCleared=p.cleared.filter(i=>i>=15).length;
+    return {chapters,cleared,perfect,goals,advancedGoals,guardCleared,expeditionCleared,guardComplete:guardCleared===15,complete:cleared===CitadelConfig.levels.length,next:next>=0?next:improve??null,nextGoal:nextGoal?.id??null};
   }
-  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2){if(p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);p.campaignVersion=2;}return p;}
+  function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2&&p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);if((p.campaignVersion??1)<3&&p.cleared.includes(14))p.unlocked=Math.max(p.unlocked,15);p.campaignVersion=3;return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
-    if(p.campaignVersion!==undefined&&![1,2].includes(p.campaignVersion))return false;
+    if(p.campaignVersion!==undefined&&![1,2,3].includes(p.campaignVersion))return false;
     if(!Number.isInteger(p.unlocked)||p.unlocked<0||p.unlocked>=CitadelConfig.levels.length||!Array.isArray(p.cleared)||p.cleared.some(n=>!Number.isInteger(n)||n<0||n>p.unlocked)||new Set(p.cleared).size!==p.cleared.length)return false;
     const allowed=['base','none','pierce','fan','return','split','frost','bomb','breaker'];
     if(!Array.isArray(p.unlocks)||p.unlocks.some(id=>!allowed.includes(id))||!p.unlocks.includes(p.weapon)||!p.unlocks.includes(p.core)||!p.unlocks.includes(p.item)||typeof p.muted!=='boolean')return false;
@@ -40,6 +41,7 @@ const CitadelProgress = (() => {
       }
     }
     if(p.arsenal){const a=p.arsenal;if(!Number.isInteger(a.rng)||a.rng<0||a.rng>4294967295||!a.totals||['waves','shields','kills'].some(k=>!Number.isSafeInteger(a.totals[k])||a.totals[k]<0)||!Array.isArray(a.claimed)||a.claimed.some(id=>!CitadelConfig.challenges.some(c=>c.id===id))||new Set(a.claimed).size!==a.claimed.length||!Array.isArray(a.journal)||a.journal.length>8||a.journal.some(t=>typeof t!=='string'||t.length>100))return false;}
+    if(p.arsenal?.ranks!==undefined){const ranks=p.arsenal.ranks;if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)||Object.entries(ranks).some(([item,rank])=>!CitadelConfig.armoryUpgrades.some(u=>u.item===item&&u.rank===rank&&p.cleared.includes(u.level))||!p.unlocks.includes(item)))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     return !p.active || CitadelModel.valid(p.active)&&p.active.level<=p.unlocked;
   }
@@ -51,6 +53,13 @@ const CitadelProgress = (() => {
     }
     const attributes=p=>({attack:p.attack,speed:p.speed,heads:p.heads});
     function recordGrowth(s,before,p){const to=attributes(p);if(['attack','speed','heads'].some(k=>to[k]>before[k]))s.growth={from:before,to};}
+    function armory(p,s){
+      for(const u of CitadelConfig.armoryUpgrades)if(p.cleared.includes(u.level)&&(p.arsenal.ranks?.[u.item]??1)<u.rank){
+        p.arsenal.ranks??={};p.arsenal.ranks[u.item]=u.rank;if(!p.unlocks.includes(u.item))p.unlocks.push(u.item);
+        p.arsenal.journal.unshift(`军械进阶：${u.name}`);p.arsenal.journal=p.arsenal.journal.slice(0,8);
+        if(s){s.armoryReward??=[];s.armoryReward.push({item:u.item,rank:u.rank});}
+      }
+    }
     function load() {
       let raw;try{raw=storage.getItem(key);}catch{throw new Error('无法读取城防进度，请重试');}
       if(raw==null||raw===''){profile=empty();profile.arsenal.rng=(now()>>>0)||0x4d595df4;return copy(profile);}
@@ -111,7 +120,7 @@ const CitadelProgress = (() => {
       }
       // Growth is part of the same atomic wave reward as currency and loot.
       // A live legacy battle keeps its saved loadout until the next workshop.
-      if(['recovery','workshop','won','lost'].includes(s.phase))grow(p);
+      if(['recovery','workshop','won','lost'].includes(s.phase)){armory(p,s);grow(p);}
       recordGrowth(s,before,p);
     }
     function save(state,muted=profile?.muted??false) {
@@ -127,8 +136,9 @@ const CitadelProgress = (() => {
     }
     function launch(index) {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
-      const p=copy(profile),before=attributes(p);p.serial++;grow(p);
+      const p=copy(profile),before=attributes(p);p.serial++;const reward={};armory(p,reward);grow(p);
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
+      if(reward.armoryReward)p.active.armoryReward=reward.armoryReward;
       recordGrowth(p.active,before,p);
       return write(p);
     }

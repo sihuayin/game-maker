@@ -6,13 +6,13 @@ const api=await model(),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 // The campaign view is derived from earned records; viewing it never awards
 // progress, spends currency, replaces the current battle or fills missing scores.
 const fresh=P.empty(),original=copy(fresh);
-assert.deepEqual(copy(P.campaign(fresh)),{chapters:copy(C.chapters).map(name=>({name,cleared:0,perfect:0,complete:false})),cleared:0,perfect:0,goals:0,advancedGoals:0,complete:false,next:0,nextGoal:null});
+assert.deepEqual(copy(P.campaign(fresh)),{chapters:copy(C.chapters).map(name=>({name,cleared:0,perfect:0,complete:false})),cleared:0,perfect:0,goals:0,advancedGoals:0,guardCleared:0,expeditionCleared:0,guardComplete:false,complete:false,next:0,nextGoal:null});
 assert.deepEqual(copy(fresh),original);
 const old={...P.empty(),unlocked:5,cleared:[0,1,2,3,4],bestLives:{0:30,1:28,2:30,3:29,4:20}};delete old.replays;
 assert.equal(P.campaign(old).next,5);assert.equal(P.campaign(old).chapters[0].complete,true);assert.equal(P.campaign(old).perfect,2);
 const complete={...P.empty(),unlocked:14,cleared:Array.from({length:15},(_,i)=>i),bestLives:Object.fromEntries(Array.from({length:15},(_,i)=>[i,30]))};
-assert.equal(P.campaign(complete).complete,true);assert.equal(P.campaign(complete).goals,0);assert.equal(P.campaign(complete).next,null,'all perfect maps lead to earned replay goals');
-complete.bestLives[13]=26;complete.bestLives[14]=16;assert.equal(P.campaign(complete).next,14,'completed campaign points to the weakest existing result');
+assert.equal(P.campaign(complete).guardComplete,true);assert.equal(P.campaign(complete).goals,0);assert.equal(P.campaign(complete).next,15,'old completed guard campaign points to the new expedition');
+complete.bestLives[13]=26;complete.bestLives[14]=16;assert.equal(P.campaign(complete).next,15,'new campaign progression precedes replay suggestions');
 complete.replays={'cut-supply':{best:{value:10,limit:12}}};assert.equal(P.campaign(complete).goals,1);assert.equal(P.campaign(complete).perfect,13);
 
 let eliteWaves=0;

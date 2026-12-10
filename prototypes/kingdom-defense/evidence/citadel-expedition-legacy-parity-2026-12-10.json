@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-10",
+  "baseline": "af58137",
+  "method": "Original and updated rule sources run side by side in independent VMs; deep comparison of original 15 map definitions, 180 seeded three-wave plans and 12 full I-tier fixed-growth battle snapshots.",
+  "queues": 180,
+  "battles": [
+    {
+      "level": 1,
+      "gear": "siege",
+      "result": "won",
+      "lives": 30,
+      "seconds": 32.34
+    },
+    {
+      "level": 1,
+      "gear": "swarm",
+      "result": "won",
+      "lives": 30,
+      "seconds": 29
+    },
+    {
+      "level": 1,
+      "gear": "control",
+      "result": "won",
+      "lives": 30,
+      "seconds": 33.24
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "result": "won",
+      "lives": 30,
+      "seconds": 51.1
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.68
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "result": "won",
+      "lives": 30,
+      "seconds": 50.96
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "result": "won",
+      "lives": 30,
+      "seconds": 47.3
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "result": "won",
+      "lives": 30,
+      "seconds": 47.18
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.32
+    },
+    {
+      "level": 15,
+      "gear": "siege",
+      "result": "won",
+      "lives": 24,
+      "seconds": 47.28
+    },
+    {
+      "level": 15,
+      "gear": "swarm",
+      "result": "won",
+      "lives": 18,
+      "seconds": 51.48
+    },
+    {
+      "level": 15,
+      "gear": "control",
+      "result": "won",
+      "lives": 16,
+      "seconds": 51.6
+    }
+  ],
+  "oldPlansSha256": "836da74122a3c37030e3a424cff7d11fb24d1f4d6460562509e5ed9e440524c2"
+}
