@@ -1,0 +1,94 @@
+{
+  "method": "18 focused suites plus ammo conservation post-audit; real deterministic model, old live-model continuation, generated wx bundle simulated touch and actual browser-rendered screenshots. Not full historical release suite, physical phone or human fun test.",
+  "checks": [
+    {
+      "test": "rockets",
+      "exitCode": 0
+    },
+    {
+      "test": "battery-choice",
+      "exitCode": 0
+    },
+    {
+      "test": "cannon-lesson",
+      "exitCode": 0
+    },
+    {
+      "test": "cannon",
+      "exitCode": 0
+    },
+    {
+      "test": "auto-growth",
+      "exitCode": 0
+    },
+    {
+      "test": "growth-feedback",
+      "exitCode": 0
+    },
+    {
+      "test": "onboarding",
+      "exitCode": 0
+    },
+    {
+      "test": "view",
+      "exitCode": 0
+    },
+    {
+      "test": "visual",
+      "exitCode": 0
+    },
+    {
+      "test": "vehicles",
+      "exitCode": 0
+    },
+    {
+      "test": "rewarded",
+      "exitCode": 0
+    },
+    {
+      "test": "shared-assets",
+      "exitCode": 0
+    },
+    {
+      "test": "battery",
+      "exitCode": 0
+    },
+    {
+      "test": "experience",
+      "exitCode": 0
+    },
+    {
+      "test": "formation-campaign",
+      "exitCode": 0
+    },
+    {
+      "test": "rocket-campaign",
+      "exitCode": 0
+    },
+    {
+      "test": "wechat",
+      "exitCode": 0
+    },
+    {
+      "test": "replay",
+      "exitCode": 0
+    }
+  ],
+  "naturalCampaigns": 24,
+  "formationCampaigns": 12,
+  "rewardOnOffCampaigns": 12,
+  "maps": 20,
+  "replayComparisons": 162,
+  "sourceSha256": {
+    "citadel/app.js": "8014f5d5ac1eedfd90790e1a575d71710a7f2fb8a14864f1d9dce19f4535e3ee",
+    "citadel/art.js": "7a18c4e180f1a4b6f68b26278596804478f22654b8167ced82b0e13fd9e35eba",
+    "citadel/config.js": "019b32f0be499e9c9ce590eaa71cbf7ea578bec1e4d5ab69f163b5971e5ac130",
+    "citadel/main.js": "367ce449fd0172f1a8fe39cb2fc483fb24630dbc04874354a77aaaf4ad1f202a",
+    "citadel/model.js": "b9c96b76651d5eea1e8342897816ca6d81b20e4fe67a79a4ed248edaf8324d07",
+    "citadel/playtest.js": "1b3f7aa60625b7e55c7bdacefca34d5c7e19557562a2be7fc815dfcada938cbb",
+    "citadel/progress.js": "6b1238357102672a57672509c720a9773b62a76ba4459274f158e503547c118e",
+    "citadel/view.js": "866a6f0322299864e58ca5606c8431905fa713e7a7b491828ead9c0da754b94b",
+    "index.html": "bc77e5e26cae548b0c774a442b02af9606379897b751d3dd67c14b0610d63d3d",
+    "cannon-trial.html": "2cd8804799f0302d335715241fd7461dca12214db522a53272f967944503e837"
+  }
+}

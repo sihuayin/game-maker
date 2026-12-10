@@ -24,16 +24,17 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261210-battery2"></script>
-  <script src="citadel/model.js?v=20261210-battery2"></script>
-  <script src="citadel/progress.js?v=20261210-battery2"></script>
+  <script src="citadel/config.js?v=20261210-rockets1"></script>
+  <script src="citadel/model.js?v=20261210-rockets1"></script>
+  <script src="citadel/progress.js?v=20261210-rockets1"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261210-battery2"></script>
-  <script src="citadel/app.js?v=20261210-battery2"></script>
+  <script src="citadel/art.js?v=20261210-rockets1"></script>
+  <script src="citadel/app.js?v=20261210-rockets1"></script>
   <script>
 // Independent, earned-progress trial. All persistence stays in memory.
-const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
+const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375,rocketTrial=trialParams.get('rocket')==='1',bowTrial=trialParams.get('formation')==='bows';
+if(rocketTrial){document.title='王国边境 · 炼金火箭试玩';document.getElementById('trial-banner').textContent='火箭试玩 · 首次真实掉落后暂停 · 刷新重试';}
 if([568,667].includes(trialWidth)){
  const trialCanvas=document.getElementById('game');trialCanvas.style.width=trialWidth+'px';trialCanvas.style.height=trialHeight+'px';
  const banner=document.getElementById('trial-banner');banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';
@@ -48,11 +49,13 @@ for(let level=0;level<8&&!found;level++){
   if(s.phase==='lost')throw Error('Trial preparation failed');
   if(s.phase==='workshop'){
    for(const [slot,id] of [['weapon','pierce'],['core','return'],['item','bomb']])if(trialProfile.unlocks.includes(id)){trialProfile=trialStore.equip(s,slot,id).profile;s=trialProfile.active;}
+   if(bowTrial&&CitadelConfig.artilleryCount(trialProfile)){trialProfile=trialStore.formation(s,'bows').profile;s=trialProfile.active;}
    CitadelModel.begin(s,trialProfile);
   }
   const phase=s.phase;CitadelModel.advance(s,.02);
+  if(rocketTrial&&(s.rockets?.ammo??0)>0){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase){trialProfile=trialStore.save(s);s=trialProfile.active;
-   found=s.phase==='workshop'&&!!s.loadout.artillery&&s.growth&&CitadelConfig.artilleryCount(s.growth.to)>CitadelConfig.artilleryCount(s.growth.from);
+   found=!rocketTrial&&s.phase==='workshop'&&!!s.loadout.artillery&&s.growth&&CitadelConfig.artilleryCount(s.growth.to)>CitadelConfig.artilleryCount(s.growth.from);
   }
  }
 }

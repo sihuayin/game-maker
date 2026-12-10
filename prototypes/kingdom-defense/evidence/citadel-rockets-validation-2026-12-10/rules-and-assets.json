@@ -1,0 +1,20 @@
+{
+  "base": "1041737",
+  "method": "Exact normal enemy plans, permanent formulas/fees, cannon parameters, shared first-mode art/HUD source; temporary rewards intentionally add real damage.",
+  "normalAssaults": 480,
+  "rocket": {
+    "enabled": true,
+    "rounds": 3,
+    "chance": 25,
+    "pity": 3,
+    "power": 4.4,
+    "splash": 0.4,
+    "radius": 78,
+    "speed": 360
+  },
+  "unchanged": {
+    "siege/art.js": "b0c61694bfd19de4ff7659912ec8a8411bdd54af7f8f4184408ba2ab4a96d72e",
+    "kingdom-hud.js": "ff2199edc4f6da7c0d54d436f0b270490a31b1f7e9670be16397a3c038f9c1f0",
+    "kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84"
+  }
+}

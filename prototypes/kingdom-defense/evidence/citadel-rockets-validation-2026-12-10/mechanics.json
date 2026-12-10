@@ -1,0 +1,17 @@
+{
+  "method": "Deterministic collision/drop fixtures, real profile storage, frozen pre-feature model; no human fun or physical-phone claim",
+  "missSeed": 1,
+  "checks": [
+    "first eligible drop guarantees three rounds",
+    "single roll per vehicle and no stock overwrite",
+    "25 percent seeded probability and three-miss pity",
+    "both formations consume exactly three shots then ordinary fire",
+    "homing retarget and fixed range",
+    "shield intercepts and occludes splash; no splash across parts",
+    "atomic save rollback and duplicate checkpoint",
+    "cold restore, carry across waves/maps/formations and no retry refill",
+    "invalid ammo and projectile fields rejected",
+    "frozen old live battle remains exact",
+    "first-mode storage unaffected"
+  ]
+}

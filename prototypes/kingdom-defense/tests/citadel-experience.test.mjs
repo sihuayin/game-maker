@@ -31,7 +31,7 @@ for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
     if(level===1)assert.equal(engagedRoads.size,3,'all three real armies reach the firing area; long roads need not arrive simultaneously');
     if(level===17&&order[2]==='bomb')assert.ok(s.stats.relays>0,'bomb II changes real reward-map combat');
     if(level===19&&order[2]==='frost')assert.ok(s.stats.freezes>0,'frost II changes real chapter-end combat');
-    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),peakMarching,loadout:clone(s.loadout),waveObservations,first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0});
+    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),peakMarching,loadout:clone(s.loadout),waveObservations,first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0,rocket:{stock:clone(p.rockets??null),boxes:s.stats.rocketBoxes??0,shots:s.stats.rocketShots??0,kills:s.stats.rocketKills??0,peakKills:s.stats.maxRocketKills??0}});
     totalSeconds+=wall;
   }
   runs.push({route,seed,totalSimulationSeconds:+totalSeconds.toFixed(2),levels});

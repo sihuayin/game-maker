@@ -26,7 +26,7 @@ export function meter(C,M,s){
     if(!s.queue.length&&!s.enemies.length&&s.machines.some(m=>!m.dead))row.vehicleTail+=.1;
   },finish(s){
     for(const key of ['overlapSeconds','quietAfterContact','vehicleTail'])row[key]=round(row[key]);
-    Object.assign(row,{seconds:round(s.waveClock),lives:s.lives,stats:Object.fromEntries(['kills','shots','reinforcements','castleHits','leaks','hornBreaks','explosions','damage','fractures','relays','freezes'].map(k=>[k,(s.stats[k]??0)-(atStart[k]??0)])),maxBlastKills:s.stats.maxBlastKills});
+    Object.assign(row,{seconds:round(s.waveClock),lives:s.lives,stats:Object.fromEntries(['kills','shots','reinforcements','castleHits','leaks','hornBreaks','explosions','damage','fractures','relays','freezes','rocketShots','rocketBursts','rocketBoxes','rocketKills'].map(k=>[k,(s.stats[k]??0)-(atStart[k]??0)])),maxBlastKills:s.stats.maxBlastKills});
     return row;
   }};
 }

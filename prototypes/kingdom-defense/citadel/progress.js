@@ -27,6 +27,7 @@ const CitadelProgress = (() => {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
     if(p.campaignVersion!==undefined&&![1,2,3].includes(p.campaignVersion))return false;
     if(p.cannonLesson!==undefined&&(!['pending','done'].includes(p.cannonLesson)||!CitadelConfig.artilleryCount(p)))return false;
+    if(p.rockets!==undefined&&(!CitadelConfig.validRocketStock(p.rockets)||!CitadelConfig.artilleryCount(p)))return false;
     if(!Number.isInteger(p.unlocked)||p.unlocked<0||p.unlocked>=CitadelConfig.levels.length||!Array.isArray(p.cleared)||p.cleared.some(n=>!Number.isInteger(n)||n<0||n>p.unlocked)||new Set(p.cleared).size!==p.cleared.length)return false;
     const allowed=['base','none','pierce','fan','return','split','frost','bomb','breaker'];
     if(!Array.isArray(p.unlocks)||p.unlocks.some(id=>!allowed.includes(id))||!p.unlocks.includes(p.weapon)||!p.unlocks.includes(p.core)||!p.unlocks.includes(p.item)||typeof p.muted!=='boolean')return false;
@@ -54,6 +55,7 @@ const CitadelProgress = (() => {
       const cannon=CitadelConfig.artilleryCount(p);
       let next;while((next=CitadelConfig.nextGrowth(p))&&p.materials>=next.cost){p.materials-=next.cost;p[next.kind]++;}
       if(!cannon&&CitadelConfig.artilleryCount(p)&&p.cannonLesson===undefined)p.cannonLesson='pending';
+      if(CitadelConfig.rocket.enabled&&CitadelConfig.artilleryCount(p))p.rockets??=CitadelConfig.rocketStock(p.arsenal.rng^0x6d2b79f5);
     }
     const attributes=p=>({attack:p.attack,speed:p.speed,heads:p.heads});
     function recordGrowth(s,before,p){const to=attributes(p);if(['attack','speed','heads'].some(k=>to[k]>before[k]))s.growth={from:before,to};}
@@ -86,6 +88,7 @@ const CitadelProgress = (() => {
     }
     function settle(p,s) {
       const before=attributes(p);
+      if(s.rockets)p.rockets=copy(s.rockets);
       if(s.cannonLesson&&p.cannonLesson==='pending')p.cannonLesson='done';
       if(s.pending&&!s.settlements.includes(s.pending.id)) {
         p.materials+=s.pending.materials;s.lastReward=s.pending.materials;s.settlements.push(s.pending.id);

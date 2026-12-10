@@ -76,12 +76,16 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
     if(s.loadout.artillery===1&&(s.stats.cannonShots??0)>0&&(s.stats.cannonBursts??0)>0)sawCannon=true;
+    if((s.rockets?.ammo??0)>0&&game.labels().some(t=>t.includes('火箭弹')))sawRocketAmmo=true;
+    if(s.bullets.some(b=>b.rocket))sawRocketFlight=true;
+    if((s.stats.rocketBursts??0)>0)sawRocketImpact=true;
+    if(s.rockets){assert.ok(s.rockets.ammo>=0&&s.rockets.ammo<=3);assert.deepEqual(p.rockets,s.rockets,'saved ammo and drop stream match the real active battle');}
     if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → '))){
       sawUpgradeFeedback=true;
       if(!s.armoryReward?.length)for(const level of C.growthReward(s.growth,p)?.levels??[])assert.ok(game.labels().includes(level),`earned level delta stays complete: ${level}`);
@@ -135,6 +139,7 @@ try {
   const fullSave=storage.get(key);
   assert.ok(sawUpgradeFeedback,'real earned workshop growth displays its actual benefit');
   assert.ok(sawCannon,'earned cannon fires and explodes in the actual native bundle');
+  assert.ok(sawRocketAmmo&&sawRocketFlight&&sawRocketImpact,'real native drops display ammo, launch homing rounds and apply impacts');
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
   assert.ok(game.labels().includes('王城守住，守卫篇完成！'),'old guard ending is retained');
   if(game.labels().includes('装备破城铁矢Ⅱ')){game.tap('装备破城铁矢Ⅱ');assert.equal(game.value().active.loadout.itemTier,2);}
