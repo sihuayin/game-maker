@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-09",
+  "method": "deterministic campaign comparisons with fixed low investment; isolated inventory, challenge and reward persistence cases; not human win rates",
+  "openingFirstVolley": 14.36,
+  "comparisons": [
+    {
+      "build": "damage",
+      "item": "none",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 64.1,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "frost",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 64.24,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 57.32,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 58.82,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "none",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 73.36,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "frost",
+      "spent": 235,
+      "lives": 21,
+      "seconds": 73.04,
+      "vehicleImpacts": 2,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 66.26,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 67.98,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "coverage",
+      "item": "none",
+      "spent": 255,
+      "lives": 26,
+      "seconds": 61.38,
+      "vehicleImpacts": 1,
+      "crossfires": 31
+    },
+    {
+      "build": "coverage",
+      "item": "frost",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 61.46,
+      "vehicleImpacts": 0,
+      "crossfires": 30
+    },
+    {
+      "build": "coverage",
+      "item": "bomb",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 54.96,
+      "vehicleImpacts": 0,
+      "crossfires": 11
+    },
+    {
+      "build": "coverage",
+      "item": "breaker",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 57.64,
+      "vehicleImpacts": 0,
+      "crossfires": 20
+    }
+  ],
+  "controlTrial": [
+    {
+      "item": "none",
+      "lives": 21,
+      "result": "won",
+      "seconds": 82.8
+    },
+    {
+      "item": "frost",
+      "lives": 30,
+      "result": "won",
+      "seconds": 82.82
+    }
+  ],
+  "finale": [
+    {
+      "item": "none",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "none",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 20,
+      "vehicleImpacts": 0,
+      "stoneHits": 5
+    },
+    {
+      "item": "frost",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "frost",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 22,
+      "vehicleImpacts": 0,
+      "stoneHits": 4
+    },
+    {
+      "item": "bomb",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "bomb",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 20,
+      "vehicleImpacts": 0,
+      "stoneHits": 5
+    },
+    {
+      "item": "breaker",
+      "focus": "hull",
+      "result": "won",
+      "lives": 12,
+      "vehicleImpacts": 0,
+      "stoneHits": 9
+    },
+    {
+      "item": "breaker",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 22,
+      "vehicleImpacts": 0,
+      "stoneHits": 4
+    }
+  ],
+  "checks": [
+    "three simultaneous roads",
+    "same-growth frost reduces real running-squad losses",
+    "fast troops actually move faster",
+    "seeded road variation preserves HP budget and exact resume",
+    "armor and iron damage modifiers",
+    "challenge guaranteed acquisition",
+    "wave drops and RNG cannot reroll by saving",
+    "failed writes preserve inventory and rewards",
+    "cumulative objective counts use wave deltas",
+    "optional video reward completion, retry and duplicate rejection"
+  ]
+}

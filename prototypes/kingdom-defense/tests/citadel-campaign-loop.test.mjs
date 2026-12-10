@@ -25,7 +25,7 @@ assert.ok(finale.find(r=>r.item==='breaker'&&r.focus==='hull').lives>0,'earned i
 // Same saved seed and arrivals, different new run seeds can vary road order without hidden HP multipliers.
 const p={...P.empty(),heads:2};const a=M.create(1,p,'seed',1),b=M.create(1,p,'seed',2);M.begin(a,p);M.begin(b,p);assert.notDeepEqual(clone(a.queue),clone(b.queue));assert.deepEqual([...a.queue].map(q=>q.hp).sort(),[...b.queue].map(q=>q.hp).sort());
 const replay=M.restore(clone(a));for(let i=0;i<400;i++){M.advance(a,.02);M.advance(replay,.02);}assert.deepEqual(clone(a),clone(replay));
-const opening=campaign(0,{...P.empty(),attack:1});assert.ok(opening.events.find(e=>e.kind==='battery-fired').at<5,'first engagement starts promptly');
+const opening=campaign(0,{...P.empty(),attack:1});assert.ok(opening.events.find(e=>e.kind==='battery-fired').at>=10&&opening.events.find(e=>e.kind==='battery-fired').at<20,'the first army really marches along its distant approach');
 const race=M.create(1,P.empty(),'race');M.spawn(race,{lane:'west',hp:20,type:'runner'});M.spawn(race,{lane:'west',hp:20,type:'foot'});assert.ok(race.enemies[0].speed>race.enemies[1].speed);
 // Real impact modifiers, not only descriptive equipment text.
 function hit(item,heavy=false){const s=M.create(1,{...P.empty(),item},'hit');let t;if(heavy){M.spawn(s,{lane:'west',hp:100,heavy:true});t=s.enemies[0];}else t=M.makeMachine(s,{lane:'west',type:'ram',hp:100,shield:0,horn:0}).parts[0];M.damage(s,t,30,{kind:'main',shot:1});return 100-t.hp;}

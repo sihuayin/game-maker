@@ -104,7 +104,13 @@ const CitadelProgress = (() => {
           const previous=p.replays?.[goal.id];
           if(previous?.last.runId!==s.runId){
             const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,runId:s.runId,seed:s.seed,lives:s.lives,loadout:copy(s.loadout)};
-            const ranked=(prior,entry)=>({last:entry,best:prior&&prior.best.value<=entry.value?prior.best:entry});
+            // A saved short-road failure must not outrank a newly achieved
+            // long-road target merely because its raw time was lower.
+            const ranked=(prior,entry)=>{
+              const best=prior?.best,achieved=r=>r.value<=r.limit;
+              const keep=best&&(achieved(best)!==achieved(entry)?achieved(best):best.value<=entry.value);
+              return {last:entry,best:keep?best:entry};
+            };
             const updated=ranked(previous,record);
             if(previous?.advanced)updated.advanced=previous.advanced;
             if(s.objective.advancedLimit!==undefined)updated.advanced=ranked(previous?.advanced,{...record,limit:s.objective.advancedLimit});

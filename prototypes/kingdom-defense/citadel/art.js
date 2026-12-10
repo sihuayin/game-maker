@@ -23,7 +23,7 @@ const CitadelArt = (() => {
   function trace(c,points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));}
   function entryFlag(c,r,active){
     const p=r.start,side=Math.cos(CitadelConfig.sampleRoute(r,0).angle)>=0?1:-1;
-    c.save();c.translate(p.x-side*30,p.y);c.scale(1,1/projection);c.translate(0,42);
+    c.save();c.translate(Math.max(38,Math.min(1002,p.x-side*30)),p.y);c.scale(1,1/projection);c.translate(0,42);
     c.fillStyle='#263a294d';c.beginPath();c.ellipse(0,0,13,5,0,0,Math.PI*2);c.fill();
     c.strokeStyle='#493d29';c.lineWidth=5;c.beginPath();c.moveTo(0,0);c.lineTo(0,-42);c.stroke();
     c.strokeStyle='#cfb378';c.lineWidth=2;c.beginPath();c.moveTo(-1,0);c.lineTo(-1,-42);c.stroke();
@@ -214,6 +214,18 @@ const CitadelArt = (() => {
     }
     for(const r of labelLayout(candidates,visible,[{x:s.home.x-70,y:s.home.y-110,w:140,h:230}]))label(c,r.value,r.x+r.w/2,r.y+9,12,r.color);
   }
+  function marchingLabels(c,s,visible){
+    const candidates=[];
+    for(const row of CitadelModel.marching(s).lanes){
+      if(!row.count)continue;const r=CitadelModel.route(s,row.lane),inside=p=>p.x>=visible.left+55&&p.x<=visible.right-55&&p.y>=visible.top+28&&p.y<=visible.bottom-28;
+      if(inside(r.start))continue;
+      const at=r.points.find(p=>inside(p)&&Math.hypot(p.x-s.home.x,p.y-s.home.y)>150);
+      if(at)candidates.push({value:`${r.name} · 行军${row.count}`,x:at.x,y:at.y-22,w:110,color:'#f5d193'});
+    }
+    for(const r of labelLayout(candidates,visible,[{x:s.home.x-70,y:s.home.y-110,w:140,h:230}])){
+      box(c,r.x+r.w/2,r.y+9,r.w,22,'#493c29','#a98b55');label(c,r.value,r.x+r.w/2,r.y+9,12,r.color);
+    }
+  }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
   function battle(c,s,rect,{reduced=false,view,planning=false,growthFlash=0,safe=rect}={}) {
     const v=view??viewport(rect),level=CitadelConfig.levels[s.level];
@@ -295,7 +307,10 @@ const CitadelArt = (() => {
       if(f.kind==='machine-break'&&canLabel){label(c,'攻城车解体',f.x,f.y-45-t*22,20);textCells.add(cell);}
       c.globalAlpha=1;
     }
-    if(!planning)machineLabels(c,s,{left:(safe.x-v.x)/v.k,top:(safe.y-v.y)/(v.k*v.squash),right:(safe.x+safe.w-v.x)/v.k,bottom:(safe.y+safe.h-v.y)/(v.k*v.squash)});
+    if(!planning){
+      const visible={left:(safe.x-v.x)/v.k,top:(safe.y-v.y)/(v.k*v.squash),right:(safe.x+safe.w-v.x)/v.k,bottom:(safe.y+safe.h-v.y)/(v.k*v.squash)};
+      machineLabels(c,s,visible);if(s.routeVersion>=6)marchingLabels(c,s,visible);
+    }
     if(!planning)for(const m of s.machines.filter(m=>!m.dead)){
       const p=m.parts.find(p=>p.kind===s.focus&&!p.dead);if(!p)continue;
       c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.strokeStyle=KINGDOM_UI.gold;c.lineWidth=2.5;

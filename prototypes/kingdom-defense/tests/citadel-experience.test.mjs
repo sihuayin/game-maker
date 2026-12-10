@@ -8,13 +8,15 @@ const runs=[];
 for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
   const memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>seed);let p=store.load(),totalSeconds=0;const levels=[];
   for(let level=0;level<C.levels.length;level++){
-    p=store.launch(level);let s=p.active,wall=0;const growth=[];
+    p=store.launch(level);let s=p.active,wall=0,peakMarching=0;const growth=[],engagedRoads=new Set();
     for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
       if(s.phase==='workshop'){
         for(const [slot,id]of [['weapon',order[0]],['core',order[1]],['item',order[2]]])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
         M.begin(s,p);
       }
       const before=s.phase;M.advance(s,.02);wall+=.02;
+      peakMarching=Math.max(peakMarching,M.marching(s).total);
+      if(level===1)for(const threat of M.threats(s))engagedRoads.add(threat.lane);
       if(s.phase!==before){const prior=p;p=store.save(s);s=p.active;if(p.attack!==prior.attack||p.speed!==prior.speed||p.heads!==prior.heads)growth.push({wave:s.wave,attack:p.attack,speed:p.speed,heads:p.heads,materials:p.materials});}
     }
     assert.equal(s.phase,'won',`${route}, seed ${seed}, map ${level+1} can progress with automatic growth`);
@@ -22,11 +24,11 @@ for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
     assert.ok(s.clock<180,'short stages cannot leave long idle periods');
     const outcome=M.debrief(s),sum=Object.values(outcome.totals).reduce((n,v)=>n+v,0);
     assert.equal(sum,30-s.lives,'loss summary accounts for actual lost health');
-    if(level===0){assert.ok(s.milestones.firstShot<5);assert.ok(s.milestones.firstKill<8);assert.ok(s.milestones.firstVehicle<20);}
-    if(level===1)assert.equal(s.stats.peakRoads,3,'second map really pressures three roads');
+    if(level===0){assert.ok(s.milestones.firstShot>=10&&s.milestones.firstShot<20,'the first army genuinely marches in from the distant camp');assert.ok(s.milestones.firstKill<24);assert.ok(s.milestones.firstVehicle<35);}
+    if(level===1)assert.equal(engagedRoads.size,3,'all three real armies reach the firing area; long roads need not arrive simultaneously');
     if(level===17&&order[2]==='bomb')assert.ok(s.stats.relays>0,'bomb II changes real reward-map combat');
     if(level===19&&order[2]==='frost')assert.ok(s.stats.freezes>0,'frost II changes real chapter-end combat');
-    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0});
+    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),peakMarching,loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0});
     totalSeconds+=wall;
   }
   runs.push({route,seed,totalSimulationSeconds:+totalSeconds.toFixed(2),levels});

@@ -58,7 +58,7 @@ const legacy=copy(M.create(1,P.empty(),'legacy'));delete legacy.routeVersion;leg
 M.spawn(legacy,{lane:'west',d:100,hp:500});const saved=copy(legacy),restored=M.restore(saved);assert.deepEqual(copy(restored),saved);
 const enemy=restored.enemies[0],oldPosition={x:enemy.x,y:enemy.y};M.advance(restored,.02);assert.ok(Math.hypot(enemy.x-oldPosition.x,enemy.y-oldPosition.y)<1,'legacy resume never jumps onto the new road');
 restored.phase='workshop';M.equip(restored,P.empty());assert.equal(restored.routeVersion,C.routeVersion);M.begin(restored,P.empty());assert.equal(restored.routeVersion,C.routeVersion);
-const malformed=copy(s);malformed.routeVersion=6;assert.equal(M.valid(malformed),false);
+const malformed=copy(s);malformed.routeVersion=7;assert.equal(M.valid(malformed),false);
 
 // Different bends can reverse road distance versus actual proximity to home.
 const near=M.create(0,P.empty(),'near');near.routeVersion=2;

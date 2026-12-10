@@ -1,8 +1,14 @@
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-export async function model(configSource){
+export async function model(configSource,{routeVersion}={}){
   const scope=vm.createContext({});
-  for(const name of ['config','model','progress'])vm.runInContext(name==='config'&&configSource?configSource:await readFile(new URL(`../../citadel/${name}.js`,import.meta.url),'utf8'),scope);
+  for(const name of ['config','model','progress']){
+    let source=name==='config'&&configSource?configSource:await readFile(new URL(`../../citadel/${name}.js`,import.meta.url),'utf8');
+    // Historical timing comparisons retain their original road geometry.
+    // Current full roads are covered by the march and natural-campaign suites.
+    if(name==='config'&&routeVersion!==undefined)source=source.replace(/const routeVersion=\d+;/,`const routeVersion=${routeVersion};`);
+    vm.runInContext(source,scope);
+  }
   return vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope);
 }
 export function simulate({C,M,P},level,gear,{rank,heads=4,seed=2,strategy='hull'}={}){

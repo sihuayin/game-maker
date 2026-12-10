@@ -195,8 +195,9 @@ const CitadelApp = (() => {
       const map=ui.hud.map,left=map?map.x+map.w+8:(insets.left??0)+12,right=scout.x-8;
       const cue=CitadelModel.cue(game),cars=game.machines.filter(m=>!m.dead),horns=cars.filter(m=>m.parts.some(p=>p.kind==='horn'&&!p.dead)).length,cannons=cars.filter(m=>m.fire>0).length;
       const stage=cue?`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title}`:'拖动战场 · 小地图定位';
-      const lesson=CitadelModel.dismantleNotice(game)?.text;
-      if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(preparing?(notice||goalText()||(game.level?forecast():'敌军从路尽头旗帜进入 · 波后自动成长')):lesson||`${stage}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`,left+8,start.y+start.h-16,right-left-16,11,KINGDOM_UI.cream);}
+      const lesson=CitadelModel.dismantleNotice(game)?.text,march=game.routeVersion>=6?CitadelModel.marching(game):null;
+      const progress=march?.total&&!CitadelModel.threats(game).length?`远处集结 · 在途 ${march.total} · 拖动查看`:`${stage}${march?.total?` · 在途${march.total}`:''}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`;
+      if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(preparing?(notice||goalText()||(game.level?forecast():'远端旗帜出兵 · 沿长路集结')):lesson||progress,left+8,start.y+start.h-16,right-left-16,11,KINGDOM_UI.cream);}
       if(!preparing&&cue&&(cue.upcoming||game.waveClock-cue.at<1.4)&&game.phase==='wave')drawKingdomText(ctx,`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title} · ${cue.lanes.map(id=>CitadelConfig.directions[id].name).join('／')}`,ui.safe.x+ui.safe.w/2,ui.safe.y+18,16,KINGDOM_UI.gold,'center',ui.safe.w-20);
       if(game.phase==='approach'||game.phase==='recovery'){
         const message=game.phase==='approach'?`第${game.wave}波 · ${level().waves[game.wave-1].title}`:'回收战利品 · 城防成长保留';
@@ -421,7 +422,7 @@ const CitadelApp = (() => {
       text('守城挑战',p.x+20,p.y+26,21,KINGDOM_UI.ink,'left',true);button('goals-back','返回地图',p.x+p.w-126,p.y+7,106,44);
       text(`${goalPage+1}/3 · ${g.name}`,p.x+20,p.y+62,18,KINGDOM_UI.ink,'left',true);
       fit(`第${g.level+1}关 ${CitadelConfig.levels[g.level].name} · ${unlocked?'已开放重守':'首次通关后开放'}`,p.x+20,p.y+88,p.w-40,13);
-      const display=r=>`${g.metric==='seconds'?r.value.toFixed(2):r.value}${g.unit}${r.value<=r.limit?' · 已达成':''}`;
+      const display=r=>`${![g.limit,g.advancedLimit].includes(r.limit)?'旧路 ':''}${g.metric==='seconds'?r.value.toFixed(2):r.value}${g.unit}${r.value<=r.limit?' · 已达成':''}`;
       const status=CitadelProgress.replayStatus(profile,g),rh=compact?39:47;
       for(const [i,[label,limit,track,done]]of [['基础',g.limit,record,status.base],['进阶',g.advancedLimit,record?.advanced,status.advanced]].entries()){
         const y=p.y+102+i*(rh+5);rect(p.x+16,y,p.w-32,rh,'#f4dfa9',KINGDOM_UI.bronze);

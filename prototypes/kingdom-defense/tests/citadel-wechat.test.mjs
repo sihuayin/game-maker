@@ -36,7 +36,7 @@ try {
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='军械配装')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('军械配装');
       if(!draws.some(d=>d.t==='优先道路')&&draws.some(d=>d.t==='道路')&&['自动','西路','北路','东路','南路'].includes(label))tap('道路');
-      const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
+      const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}; current labels: ${draws.map(d=>d.t).join(' / ')}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
     }
     function drag(x,y,dx,dy,cancel=false){const event=(a,b)=>({changedTouches:[{identifier:1,clientX:a,clientY:b}]});handlers.TouchStart(event(x,y));handlers.TouchMove(event(x+dx,y+dy));handlers[cancel?'TouchCancel':'TouchEnd'](event(x+dx,y+dy));}
     return {tap,tapAt,drag,step,listenStep(ms=20){audioTime+=ms;step(ms);},handlers,labels:()=>draws.map(d=>d.t),point:label=>draws.findLast(d=>d.t===label),mapCastle:()=>mapCastle,view:()=>({offset:translations[0],scale:scales[0]}),value:()=>JSON.parse(storage.get(selectedKey)),errors,images,sounds,setPackageFail:v=>packageFail=v};
@@ -61,7 +61,7 @@ try {
   game.tapAt(bendView.offset[0]+bend.x*bendView.scale[0],bendView.offset[1]+bend.y*bendView.scale[1]);
   assert.equal(game.value().active.priority,'west','native battlefield touch selects the curved centerline');
   const beforeView=game.view(),beforeDrag=storage.get(key);assert.ok(beforeView.scale[0]>=.9,'default view preserves legible units');
-  game.drag(300,180,90,30);const afterView=game.view();assert.equal(afterView.offset[0],beforeView.offset[0],'the shortened opening already fits horizontally; dragging cannot expose unused land');assert.ok(afterView.offset[1]>beforeView.offset[1]+20);
+  game.drag(300,180,90,30);const afterView=game.view();assert.ok(afterView.offset[0]>beforeView.offset[0]+80,'dragging reveals the real offscreen approach');assert.ok(afterView.offset[1]>beforeView.offset[1]+20);
   assert.equal(storage.get(key),beforeDrag,'dragging does not choose a road or alter battle state');
   const pausePoint=game.point('暂停');game.drag(pausePoint.x,pausePoint.y,10,0);assert.ok(!game.labels().includes('继续战斗'),'dragged button cannot pause');
   game.tap('全图');assert.ok(game.view().scale[0]<beforeView.scale[0]);game.tap('放大');assert.deepEqual(game.view(),afterView,'return to magnification restores the same camera');
@@ -162,7 +162,7 @@ try {
   assert.ok(game.labels().some(t=>t.includes('压制投石')));game.tap('下一项');
   assert.ok(game.labels().some(t=>t.includes('迅速拆车')));game.tap('重守第7关');
   assert.equal(game.value().active.objective.id,'convoy-time');
-  assert.equal(game.value().active.objective.advancedLimit,50);
+  assert.equal(game.value().active.objective.advancedLimit,C.replayGoal(6).advancedLimit);
   for(let i=0;i<12000&&game.value().active.phase!=='won';i++){
     if(game.labels().some(t=>/^迎击第\d波$/.test(t)))game.tap(game.labels().find(t=>/^迎击第\d波$/.test(t)));
     game.step();
@@ -170,7 +170,7 @@ try {
   assert.equal(game.value().active.phase,'won');assert.ok(game.value().replays['convoy-time']);
   assert.ok(game.value().replays['convoy-time'].advanced,'new native replay keeps a separate advanced record');
   const replayRecord=game.value().replays['convoy-time'];game=await launch();assert.deepEqual(game.value().replays['convoy-time'],replayRecord);
-  game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));assert.ok(game.labels().some(t=>t.startsWith('进阶 ≤50秒')));game.tap('返回地图');
+  game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));assert.ok(game.labels().some(t=>t.startsWith(`进阶 ≤${C.replayGoal(6).advancedLimit}秒`)));game.tap('返回地图');
   game.tap('守城挑战');assert.ok(game.labels().some(t=>t.includes(replayRecord.last.value.toFixed(2)+'秒')),'displayed precision matches actual saved battle time');game.tap('返回地图');
   storage.set(key,fullSave);game=await launch();
   game.tap('选择关卡');game.tap('1 边境立足');game.tap('3 高地号角');
@@ -261,7 +261,7 @@ try {
   assert.equal(storage.get(key),fullSave,'local feedback cannot alter the ordinary game save');
   game.tap('返回地图');
   for(const [w,h]of [[568,320],[390,844]]){
-    game=await launch(w,h,false,true);game.tap('关卡');game.tap('试玩记录');
+    game=await launch(w,h,false,true);if(game.labels().includes('继续战斗'))game.tap('返回地图');else game.tap('关卡');game.tap('试玩记录');
     const reset=game.point('重新从零试玩'),feedback=game.point('记录感受'),back=game.point('返回地图'),bw=(Math.min(660,w-26)-56)/3;
     assert.ok(reset.x+bw/2<feedback.x-bw/2&&feedback.x+bw/2<back.x-bw/2,'three report actions keep gaps on narrow screens');
     game.tap('记录感受');game.tap('成群消灭');game.tap('还没想好');
@@ -277,9 +277,9 @@ try {
   // The campaign above deliberately freezes Date.now() for stable encounter
   // seeds. Advance a separate clock here so native audio's 80ms limiter can
   // play repeated cues; it must not suppress every shot after the first.
-  game=await launch(667,375,false,true);game.tap('迎击第1波');for(let i=0;i<500;i++)game.listenStep();
+  game=await launch(667,375,false,true);game.tap('迎击第1波');for(let i=0;i<1500&&!game.sounds.some(src=>src?.endsWith('/shoot-archer.wav'));i++)game.listenStep();
   assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav')),'early earned firepower uses the shared light bow cue');
-  storage.set(key,fullSave);game=await launch();game.tap('选择关卡');game.tap('1 边境立足');game.tap('1 河畔老家');game.tap('迎击第1波');for(let i=0;i<500;i++)game.listenStep();
+  storage.set(key,fullSave);game=await launch();game.tap('选择关卡');game.tap('1 边境立足');game.tap('1 河畔老家');game.tap('迎击第1波');for(let i=0;i<1500&&!game.sounds.some(src=>src?.endsWith('/shoot-cannon.wav'));i++)game.listenStep();
   assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-cannon.wav')),'grown firepower uses the shared heavy cue');
   await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,expeditionClears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','20 maps and II-tier guarantees survive cold restore','earned iron fracture, bomb relay and frost freeze','guard ending and achievement retained','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
   console.log('Citadel native bundle: twenty maps, earned II-tier effects, chapter endings, automatic permanent growth, background/reload, disk failure, locked levels and package retry passed.');

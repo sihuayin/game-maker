@@ -4,7 +4,7 @@ const CitadelConfig = (() => {
   // Combat distance is in battlefield coordinates, independent of device size
   // and all permanent attack/speed upgrades.
   const attackRange = 280;
-  const routeVersion=5;
+  const routeVersion=6;
   const vehicles = {
     supply:{name:'运兵辎重车',speed:27,impact:4,stop:0,color:'#9a7847',entryWindup:1.5},
     ram:{name:'撞城盾车',speed:30,impact:5,stop:0,color:'#86734f'},
@@ -34,7 +34,7 @@ const CitadelConfig = (() => {
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
     {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
   const replayGoals=[
-    {id:'convoy-time',level:6,name:'迅速拆车',metric:'seconds',limit:62,advancedLimit:50,unit:'秒',rule:'守住三波，战斗用时不超过62秒',hint:'拆车、清兵、控制都可尝试；准备与回收时间不计入'},
+    {id:'convoy-time',level:6,name:'迅速拆车',metric:'seconds',limit:105,advancedLimit:90,unit:'秒',rule:'守住三波，出兵至清场不超过105秒',hint:'包含远端行军；准备与回收不计入，旧路成绩保留'},
     {id:'cut-supply',level:9,name:'阻断增援',metric:'reinforcements',limit:12,advancedLimit:6,unit:'名',rule:'守住三波，累计来援不超过12名',hint:'先断号角、快速拆车或范围波及，都能减少来援'},
     {id:'silence-stones',level:14,name:'压制投石',metric:'stoneHits',limit:5,advancedLimit:3,unit:'次',rule:'守住三波，投石命中城堡不超过5次',hint:'先废炮或尽快拆车；已发出的威胁仍需处理'},
   ];
@@ -285,9 +285,9 @@ const CitadelConfig = (() => {
       rounded.push(points.at(-1));points=rounded;
     }
     let lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));
-    if(version>=5){
-      // The actual battlefield starts at the enemy camp. Keep the existing
-      // near-keep curve, removing the unused road beyond infantry arrivals.
+    if(version===5){
+      // Compatibility geometry for saved short-v5 battles only. Current roads
+      // keep the full distant approach so real armies can accumulate en route.
       const full={points,lengths,length:lengths.at(-1),start:points[0],end:points.at(-1)},d=entryDistance(full,attackRange+65);
       if(d>0){const at=sampleRoute(full,d),i=lengths.findIndex(n=>n>d+1e-7);points=[{x:at.x,y:at.y},...points.slice(i)];lengths=[0,...lengths.slice(i).map(n=>n-d)];}
     }

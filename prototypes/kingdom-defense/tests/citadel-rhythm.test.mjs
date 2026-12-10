@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {model,simulate} from './helpers/citadel-simulation.mjs';
-const api=await model(),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 
 for(let level=5;level<=9;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
   const a=C.assault(level,wave,seed),spec=C.levels[level].waves[wave-1];
@@ -64,5 +64,5 @@ for(const gear of Object.keys(C.loadouts)){
 assert.ok(same(runs,'control','horn').reinforcements<same(runs,'control','hull').reinforcements*.5);
 assert.ok(same(runs,'siege','hull').seconds<same(runs,'swarm','hull').seconds,'direct iron dismantling is a faster alternative');
 assert.ok(runs.some(r=>r.level===9&&r.gear==='swarm'&&r.maxBlastKills>=6),'the concentrated climax rewards the crowd build with real multi-kills');
-await writeFile(new URL('../evidence/citadel-rhythm-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'120 fixed-growth deterministic middle-chapter battles, compared with a00dd61 encounter configuration; plus real structure destruction, saved-focus availability, legacy feedback and exact restore assertions. Not human fun, retention, phone performance or ad revenue.',runs,checks:['single-road opening, new flank, combined climax on 15 waves × 4 seeds','three arrival groups with at least two-second separation','exact troop budgets and seeded formations','reduced vehicle-only cleanup without removing persistent horn choice','available targets include live and queued parts, exclude destroyed parts','part-event kind no longer overwritten by payload','actual stop-reinforcement feedback survives cold restore','old event shape accepted','queries leave combat and saved preferences unchanged']},null,2)+'\n');
-console.log('Citadel rhythm: 120 middle-chapter runs, actual cleanup reduction, focus availability and persistent dismantling facts passed.');
+await writeFile(new URL('../evidence/citadel-rhythm-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'Legacy short-v5 geometry explicitly retained for historical timing/balance baseline compatibility; current full-road checks live in the march and natural-campaign suites. 120 fixed-growth deterministic middle-chapter battles, compared with a00dd61 encounter configuration; plus real structure destruction, saved-focus availability, legacy feedback and exact restore assertions. Not human fun, retention, phone performance or ad revenue.',runs,checks:['single-road opening, new flank, combined climax on 15 waves × 4 seeds','three arrival groups with at least two-second separation','exact troop budgets and seeded formations','reduced vehicle-only cleanup without removing persistent horn choice','available targets include live and queued parts, exclude destroyed parts','part-event kind no longer overwritten by payload','actual stop-reinforcement feedback survives cold restore','old event shape accepted','queries leave combat and saved preferences unchanged']},null,2)+'\n');
+console.log('Citadel legacy-v5 rhythm: 120 middle-chapter runs, actual cleanup reduction, focus availability and persistent dismantling facts passed.');

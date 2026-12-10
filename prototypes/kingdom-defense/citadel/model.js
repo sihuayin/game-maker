@@ -89,6 +89,13 @@ const CitadelModel = (() => {
     return next&&next.at-s.waveClock<=2?{...next,upcoming:true,seconds:Math.ceil(next.at-s.waveClock)}:current?{...current,upcoming:false}:null;
   }
   function withinRange(s,t) {return Math.hypot(t.x-s.home.x,t.y-s.home.y)<=CitadelConfig.attackRange+1e-7;}
+  function marching(s){
+    const lanes=s.lanes.map(lane=>({lane,infantry:0,vehicles:0,count:0})),byLane=new Map(lanes.map(r=>[r.lane,r]));
+    for(const unit of [...s.enemies,...s.machines])if(!unit.dead&&!withinRange(s,unit)){
+      const row=byLane.get(unit.lane);row[unit.parts?'vehicles':'infantry']++;row.count++;
+    }
+    return {lanes,total:lanes.reduce((n,r)=>n+r.count,0)};
+  }
   function selectLane(s,id) {if(!['workshop',...live].includes(s.phase)||!['auto',...s.lanes].includes(id))return false;
     if(s.priority!==id){s.priority=id;s.stats.turns++;log(s,'lane-selected',{lane:id});}return true;}
   function focus(s,id) {if(!['hull','horn','cannon'].includes(id))return false;s.focus=id;return true;}
@@ -325,7 +332,7 @@ const CitadelModel = (() => {
   function valid(s) {
     if(s?.version>=1&&s?.version<=4){try{return valid(migrate(s));}catch{return false;}}
     if(!s||s.version!==5||!Number.isInteger(s.level)||!CitadelConfig.levels[s.level]||typeof s.runId!=='string'||s.runId.length>100||!['workshop','approach','wave','recovery','won','lost'].includes(s.phase))return false;
-    if(s.routeVersion!==undefined&&![1,2,3,4,5].includes(s.routeVersion))return false;
+    if(s.routeVersion!==undefined&&![1,2,3,4,5,6].includes(s.routeVersion))return false;
     if(!Number.isInteger(s.wave)||s.wave<0||s.wave>3||!Number.isInteger(s.lives)||s.lives<0||s.lives>30||s.maxLives!==30)return false;
     const level=CitadelConfig.levels[s.level];
     if(JSON.stringify(s.home)!==JSON.stringify(level.home)||JSON.stringify(s.lanes)!==JSON.stringify(level.lanes)||!['auto',...s.lanes].includes(s.priority)||!['hull','horn','cannon'].includes(s.focus))return false;
@@ -389,5 +396,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,targets,threatLane,threats,allocation,activeParts,withinRange,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
+  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
 })();

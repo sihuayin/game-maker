@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {model,simulate,comparisons} from './helpers/citadel-simulation.mjs';
 
-const api=await model(),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 const baseline=JSON.parse(await readFile(new URL('../evidence/citadel-loadout-baseline-2026-12-10.json',import.meta.url),'utf8'));
 assert.equal(baseline.commit,'ef45b01');assert.equal(baseline.runs.length,120);
 const runs=[];
@@ -59,5 +59,5 @@ assert.equal(fast.s.stats.reinforcements,before,'a destroyed horn really stops f
 assert.ok(fast.s.enemies.length>0,'cutting reinforcements never deletes troops already deployed');
 const legacy=supply();assert.ok(legacy.s.enemies.every(e=>e.type==='foot'&&e.maxHp===oldHp),'old convoy snapshots retain ordinary infantry');
 
-await writeFile(new URL('../evidence/citadel-rhythm-loadouts-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'120 deterministic fixed-growth comparisons: 5 maps × 3 presets × 4 seeds × 2 target policies. No between-wave growth or ads. Tactical is a reactive automated controller; actions are model focus changes, not measured player touches. Additional steady-horn case uses one persistent choice. Not human win rates or phone performance.',runs,steadyHorn,preFinal,checks:['three chapter finale identities','same-growth heavy-convoy time tradeoff and frost alternative','iron arrows shorten chapter two finale','horn targeting cuts actual runner reinforcements','persistent focus requires one model change','new convoy snapshot preserves troop specification','broken horns stop future spawns but leave existing troops','old convoy infantry unchanged','malformed live and queued specifications rejected']},null,2)+'\n');
-console.log('Citadel chapter balance: 120 comparisons, persistent horn choice, three finales, runner reinforcement effects and snapshot compatibility passed.');
+await writeFile(new URL('../evidence/citadel-rhythm-loadouts-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'Legacy short-v5 geometry explicitly retained for historical timing/balance baseline compatibility; current full-road checks live in the march and natural-campaign suites. 120 deterministic fixed-growth comparisons: 5 maps × 3 presets × 4 seeds × 2 target policies. No between-wave growth or ads. Tactical is a reactive automated controller; actions are model focus changes, not measured player touches. Additional steady-horn case uses one persistent choice. Not human win rates or phone performance.',runs,steadyHorn,preFinal,checks:['three chapter finale identities','same-growth heavy-convoy time tradeoff and frost alternative','iron arrows shorten chapter two finale','horn targeting cuts actual runner reinforcements','persistent focus requires one model change','new convoy snapshot preserves troop specification','broken horns stop future spawns but leave existing troops','old convoy infantry unchanged','malformed live and queued specifications rejected']},null,2)+'\n');
+console.log('Citadel legacy-v5 chapter balance: 120 comparisons, persistent horn choice, three finales, runner reinforcement effects and snapshot compatibility passed.');

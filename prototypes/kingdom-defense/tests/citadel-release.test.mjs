@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {model,simulate} from './helpers/citadel-simulation.mjs';
-const api=await model(),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 
 // The campaign view is derived from earned records; viewing it never awards
 // progress, spends currency, replaces the current battle or fills missing scores.
@@ -42,5 +42,5 @@ for(const level of [7,12]){
   assert.ok(sum(rows(level,'control'),'lives')>=sum(rows(level,'swarm'),'lives'),'frost is an alternative to iron gear');
   assert.ok(sum(rows(level,'siege'),'seconds')<sum(rows(level,'swarm'),'seconds'));
 }
-await writeFile(new URL('../evidence/citadel-release-playability-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'48 same-growth real-model specialist battles, 45-wave seeded budget checks, derived campaign-record and exact-resume assertions; not human enjoyment or physical-device results',eliteWaves,runs,checks:['no new rewards or invented records from campaign view','old completed chapter and missing replay history remain readable','next stage respects real completion; full campaign offers weakest-map replay','gold squads announced before arrival and only in four themed maps','randomness changes roads, not squad HP or count','live gold marker and health survive reload','all three loadouts have a viable specialist path at reference growth','iron and frost both handle heavy squads']},null,2)+'\n');
-console.log('Citadel release: campaign completion, earned next goals, 48 specialist comparisons, visible squads and exact saved battles passed.');
+await writeFile(new URL('../evidence/citadel-release-playability-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'Legacy short-v5 geometry explicitly retained for historical timing/balance baseline compatibility; current full-road checks live in the march and natural-campaign suites. 48 same-growth real-model specialist battles, 45-wave seeded budget checks, derived campaign-record and exact-resume assertions; not human enjoyment or physical-device results',eliteWaves,runs,checks:['no new rewards or invented records from campaign view','old completed chapter and missing replay history remain readable','next stage respects real completion; full campaign offers weakest-map replay','gold squads announced before arrival and only in four themed maps','randomness changes roads, not squad HP or count','live gold marker and health survive reload','all three loadouts have a viable specialist path at reference growth','iron and frost both handle heavy squads']},null,2)+'\n');
+console.log('Citadel legacy-v5 release: campaign completion, earned next goals, 48 specialist comparisons, visible squads and exact saved battles passed.');
