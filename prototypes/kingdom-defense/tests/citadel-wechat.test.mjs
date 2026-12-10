@@ -54,6 +54,8 @@ try {
   game.tap('工坊');game.tap('军械配装');const beforeGrowthView=storage.get(key);
   game.tap('城防成长');assert.ok(game.labels().some(t=>t.includes('下次自动提升攻速')));assert.ok(game.labels().some(t=>t.includes('还需')&&t.includes('第2座弩头')));
   assert.equal(storage.get(key),beforeGrowthView,'growth preview never spends materials or awards progress');game.tap('返回工坊');game.tap('返回');
+  game.tap('工坊');game.tap('军械配装');game.tap('守城阵容');
+  const lockedFormation=storage.get(key);assert.ok(game.labels().some(t=>t.includes('攻击Lv.7')));game.tap('使用弩炮阵');assert.equal(storage.get(key),lockedFormation,'locked formation cannot spend or equip');game.tap('返回工坊');game.tap('返回');
   assert.equal(game.value().attack,1);assert.equal(game.value().materials,0,'initial growth is automatic');
   game=await launch();assert.equal(game.value().attack,1);assert.ok(game.labels().includes('迎击第1波'));
   game.tap('迎击第1波');for(let i=0;i<80;i++)game.step();
@@ -251,6 +253,10 @@ try {
     const beforePreview=storage.get(key);game.tap('城防成长');
     assert.ok(game.labels().some(t=>t.includes('城防已满级')||t.includes('下次自动提升')));
     assert.equal(storage.get(key),beforePreview);game.tap('返回工坊');assert.equal(game.errors.length,0);
+    game.tap('守城阵容');const formationBefore=game.value(),free=x=>[x.attack,x.speed,x.heads,x.materials,x.weapon,x.core,x.item];
+    game.tap('使用全弩阵');assert.equal(game.value().battery,'bows',game.labels().join(' / '));assert.equal(game.value().active.loadout.artillery,undefined);assert.deepEqual(free(game.value()),free(formationBefore));
+    const bowsPoint=game.point('已使用'),cannonPoint=game.point('使用弩炮阵'),backPoint=game.point('返回工坊');assert.ok(bowsPoint.x+20<cannonPoint.x-20);assert.ok(cannonPoint.y<backPoint.y-44,'formation choices and return button are separate on short screens');
+    game.tap('使用弩炮阵');assert.equal(game.value().active.loadout.artillery,1);assert.equal(game.value().active.loadout.batteryVersion,2);assert.deepEqual(free(game.value()),free(formationBefore));game.tap('返回工坊');
     game.tap('选择关卡');game.tap('远征战绩');
     const campaignBack=game.point('返回地图'),campaignNext=game.point(game.labels().find(t=>/^(重守|继续)第\d+关$/.test(t)));
     assert.ok(campaignBack.x+56<campaignNext.x-82,'campaign buttons are separate on small screens');

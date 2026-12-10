@@ -98,24 +98,28 @@ const CitadelArt = (() => {
     c.restore();
   }
   function singleCannon(c,loadout,x,y,scale,angle,recoil=0){
-    const form=CitadelConfig.appearance(loadout),a=Math.atan2(Math.sin(angle)*projection,Math.cos(angle));
+    const form=CitadelConfig.appearance(loadout),cannon=CitadelConfig.cannonForm(loadout),a=Math.atan2(Math.sin(angle)*projection,Math.cos(angle));
     c.save();c.translate(x,y);c.scale(1,1/projection);c.scale(scale*1.28,scale*1.28);
     c.fillStyle='#6f745d';c.strokeStyle='#344838';c.lineWidth=3;c.beginPath();c.ellipse(0,12,39,26,0,0,Math.PI*2);c.fill();c.stroke();
     c.rotate(a);box(c,-8,0,66,53,'#8b683c','#443c2b');
+    if(cannon.tier>=1)for(const side of [-1,1])box(c,-10,side*34,74,12,form.metal,form.edge);
+    if(cannon.tier>=2){box(c,-38,0,14,65,form.metal,form.edge);for(const side of [-1,1])box(c,-15,side*41,38,8,'#b48f50',form.edge);}
     for(const sign of [-1,1]){box(c,-9,sign*27,64,10,form.metal,form.edge);for(const x of [-32,15]){c.fillStyle='#f2d79a';c.beginPath();c.arc(x,sign*27,3,0,Math.PI*2);c.fill();}}
     c.translate(-recoil*35,0);c.fillStyle='#4a5851';c.strokeStyle='#2b3c33';c.lineWidth=3;c.beginPath();
     c.moveTo(-34,-20);c.lineTo(14,-22);c.lineTo(77,-15);c.lineTo(77,15);c.lineTo(14,22);c.lineTo(-34,20);c.closePath();c.fill();c.stroke();
     c.fillStyle=form.tier===3?'#e0c17d':'#b4bda6';c.fillRect(-26,-22,10,44);c.fillRect(22,-20,9,40);c.fillRect(62,-18,12,36);
     c.strokeStyle='#d3ddbc';c.lineWidth=3;c.beginPath();c.moveTo(-12,-14);c.lineTo(58,-9);c.stroke();
     c.fillStyle='#1d3028';c.beginPath();c.ellipse(78,0,7,16,0,0,Math.PI*2);c.fill();c.strokeStyle=form.metal;c.lineWidth=4;c.stroke();
-    drawKingdomGlyph(c,'blast',-6,0,20,KINGDOM_UI.gold);c.restore();
+    drawKingdomGlyph(c,cannon.tier===3?'rally':'blast',-6,0,20,KINGDOM_UI.gold);
+    if(cannon.tier===3){c.strokeStyle='#e2c17c';c.lineWidth=3;c.beginPath();c.moveTo(-40,-27);c.lineTo(-40,-65);c.stroke();c.fillStyle='#527358';c.beginPath();c.moveTo(-40,-64);c.lineTo(-12,-57);c.lineTo(-40,-46);c.closePath();c.fill();c.stroke();}
+    c.restore();
   }
   function weapon(c,loadout,x,y,scale=1,angle=-Math.PI,heads=null,clock=0,{growth=null,build=1,reduced=false}={}) {
     const count=loadout.heads??1,mounts=CitadelConfig.mounts(count),factor=count===1?1:count===2?.65:.52;
     const old=growth?CitadelConfig.mounts(growth.from.heads):mounts,t=reduced?1:Math.max(0,Math.min(1,build)),ease=1-Math.pow(1-t,3);
     mounts.forEach((m,i)=>{const a=heads?.[i].angle??angle+(count===1?0:(i-(count-1)/2)*.34),flash=heads&&!reduced?Math.max(0,1-(clock-heads[i].firedAt)/.16):0;
       const previous=old[i]??m,newHead=growth&&i>=old.length,k=newHead? .55+.45*ease:growth&&!reduced?1+.06*Math.sin(ease*Math.PI):1,xx=x+(previous.x+(m.x-previous.x)*ease)*scale/.68,yy=y+(previous.y+(m.y-previous.y)*ease)*scale/.68-(newHead?(1-ease)*24:0);
-      const shown=growth&&t<.3?{...loadout,...growth.from,artillery:CitadelConfig.artilleryCount(growth.from)?1:undefined}:loadout,cannon=CitadelConfig.cannonHead(shown,i);
+      const shown=growth&&t<.3?{...loadout,...growth.from,artillery:loadout.artillery&&CitadelConfig.artilleryCount(growth.from)?1:undefined}:loadout,cannon=CitadelConfig.cannonHead(shown,i);
       c.save();if(newHead)c.globalAlpha=.25+.75*ease;
       if(cannon)singleCannon(c,shown,xx,yy,scale*factor*k,a,flash*.7);
       else singleWeapon(c,shown,xx,yy,scale*factor*k,a,flash*(.18+CitadelConfig.appearance(loadout).bolt*.16),reduced?0:clock);c.restore();
@@ -150,6 +154,13 @@ const CitadelArt = (() => {
     if(s.phase==='wave'&&s.cooldown>0){const reload=CitadelConfig.interval(s.loadout.speed,s.heads.length);c.strokeStyle='#e4c990';c.lineWidth=2.5;c.beginPath();c.ellipse(0,-6,rx+3,ry+5,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-s.cooldown/reload));c.stroke();}
     const build=planning&&growthFlash>0&&s.growth?Math.min(1,(1-growthFlash)*3):1;
     weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock+(planning?1:0),{growth:planning?s.growth:null,build,reduced});
+    if(s.loadout.artillery&&s.phase==='wave'){
+      const duration=CitadelConfig.cannonReload(s.loadout),remaining=Math.max(0,(s.cannonReadyAt??0)-s.clock),ready=remaining<=0;
+      const mount=CitadelConfig.mounts(s.heads.length)[0];
+      c.save();c.translate(mount.x,mount.y-39);c.scale(1,1/projection);
+      box(c,0,0,48,12,'#263b2e','#9c8b59');c.fillStyle=ready?'#f8d36f':'#cab885';c.fillRect(-21,-3,42*Math.max(0,1-remaining/duration),6);
+      c.restore();
+    }
     if(s.loadout.item!=='none') {
       const color=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':KINGDOM_UI.gold;
       drawKingdomGlyph(c,{frost:'frost',breaker:'pierce',bomb:'blast'}[s.loadout.item],-43,59,19,color);

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>弩炮成长与首炮试阵</title><style>body{margin:0;background:#263d32;color:#fff0bf;font:14px system-ui}header{padding:12px 18px;background:#1c2d24}h1{margin:0;font:700 22px "Songti SC",serif}p{margin:6px 0 0;color:#c7ccab;font-size:12px}canvas{display:block;width:min(100%,960px);height:auto;margin:auto}</style>
+<header><h1>首炮、重炮、远征加固、王旗</h1><p>上排：真实外观渲染器的静态等级对照。下排：独立内存新档，由正常收益解锁并推进到首炮试阵真实多杀。不读取玩家存档。</p></header><canvas id="growth" width="960" height="670"></canvas>
+<script src="../kingdom-ui-skin.js"></script><script src="../siege/art.js"></script><script src="../citadel/config.js"></script><script src="../citadel/model.js"></script><script src="../citadel/progress.js"></script><script src="../citadel/art.js"></script><script>
+(async()=>{const C=CitadelConfig,M=CitadelModel,P=CitadelProgress,A=CitadelArt,c=document.getElementById('growth').getContext('2d'),assets={};await Promise.all(Object.entries(C.assets).map(async([id,file])=>{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='../assets/'+file;});assets[id]=img;}));A.setAssets(assets);
+for(const [i,rank]of [6,10,15,18].entries()){
+ const p={...P.empty(),attack:rank,speed:rank,heads:3},s=M.create(4,p,'appearance');s.home={x:0,y:0};s.heads.forEach((h,j)=>h.angle=-.7+j*.25);c.fillStyle=i%2?'#405735':'#354c33';c.fillRect(i*240,0,240,240);
+ drawKingdomText(c,C.cannonForm(p).name,i*240+120,23,18,KINGDOM_UI.gold);drawKingdomText(c,`攻击Lv.${rank+1} · 攻速Lv.${rank+1}`,i*240+120,46,12);
+ c.save();c.translate(i*240+120,130);A.home(c,s,1,true,{reduced:true});c.restore();
+}
+const memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>2);let p=store.load(),s,found=false;
+for(let level=0;level<8&&!found;level++){
+ p=store.launch(level);s=p.active;
+ for(let n=0;n<22000&&s.phase!=='won'&&!found;n++){
+  if(s.phase==='workshop'){
+   for(const slot of ['weapon','core','item'])if(p.unlocks.includes(C.loadouts.swarm[slot])){p=store.equip(s,slot,C.loadouts.swarm[slot]).profile;s=p.active;}
+   M.begin(s,p);
+  }
+  const phase=s.phase;M.advance(s,.02);if(s.cannonLesson&&(s.stats.maxCannonKills??0)>=3&&s.effects.some(f=>f.kind==='cannon-blast'&&f.kills>=3)){found=true;break;}
+  if(s.phase!==phase){p=store.save(s);s=p.active;}
+ }
+}
+if(!found)throw Error('No natural cannon clearing');
+const blast=s.effects.find(f=>f.kind==='cannon-blast'&&f.kills>=3),mid={x:(s.home.x+blast.x)/2,y:(s.home.y+blast.y)/2};
+A.battle(c,s,{x:0,y:240,w:960,h:430},{view:{x:480-mid.x*1.15,y:455-mid.y*1.15,k:1.15,squash:1},safe:{x:0,y:280,w:960,h:390},reduced:true});
+drawKingdomBattlePanel(c,12,251,936,45);drawKingdomText(c,`第${s.level+1}关第${s.wave}波 · 首炮试阵 · 正常行军${s.waveClock.toFixed(2)}秒 · 炮击${blast.kills}杀`,30,274,16,KINGDOM_UI.gold,'left');document.body.dataset.ready='1';})();</script></html>

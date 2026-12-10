@@ -25,6 +25,9 @@ assert.equal(C.weaponPattern({attack:3,speed:2,weapon:'fan'}),'五联散射');
 assert.equal(C.weaponPattern({attack:3,speed:1,weapon:'pierce'}),'单轨贯穿');
 assert.equal(C.weaponPattern({attack:3,speed:2,weapon:'pierce'}),'双轨贯穿');
 assert.equal(C.weaponPattern({attack:18,speed:18,weapon:'base'}),'单发弩');
+assert.deepEqual([6,10,15,18].map(attack=>C.cannonForm({attack}).name),['守城炮','包铁重炮','远征重炮','王旗重炮']);
+assert.equal(C.growthReward({from:{attack:9,speed:9,heads:4},to:{attack:10,speed:9,heads:4}},{weapon:'pierce'}).title,'包铁重炮成型');
+assert.equal(C.growthReward({from:{attack:5,speed:5,heads:3},to:{attack:6,speed:5,heads:3}},{weapon:'pierce',battery:'bows'}).title,'守城炮已解锁','retaining bows must not announce an equipped cannon');
 
 // Record actual drawing operations to prove visual differences, settle the
 // assembly at the saved mounting points, and respect reduced motion.
@@ -50,6 +53,8 @@ const frame=t=>{const r=recorder();A.weapon(r.ctx,p,0,0,1,0,heads,1,{growth,buil
 assert.notDeepEqual(frame(0),frame(1),'the second head unfolds instead of instantly appearing');
 const reducedFrame=clock=>{const r=recorder();A.weapon(r.ctx,royal,0,0,1,0,[{angle:0,firedAt:clock}],clock,{growth,build:0,reduced:true});return r.operations;};
 assert.deepEqual(reducedFrame(1),reducedFrame(2),'reduced motion freezes ratchets, recoil, flash and assembly');
+const cannonFrame=attack=>{const r=recorder();A.weapon(r.ctx,M.loadout({...royal,heads:3,attack}),0,0,1,0,null,0,{reduced:true});return r.operations;};
+assert.notDeepEqual(cannonFrame(6),cannonFrame(10));assert.notDeepEqual(cannonFrame(10),cannonFrame(15));assert.notDeepEqual(cannonFrame(15),cannonFrame(18),'earned cannon stages change the actual silhouette');
 
 // All rendering operates on the saved real battle, never on damage/range rules.
 const s=M.create(3,{...P.empty(),attack:7,speed:7,heads:3,weapon:'pierce',core:'return',item:'bomb'},'growth-feedback');

@@ -50,6 +50,9 @@ const CitadelApp = (() => {
       else if(id==='equipment'&&screen==='workshop'){shopOpen=true;shopDetails=true;}
       else if(id==='loadouts'&&screen==='workshop'){screen='loadouts';}
       else if(id==='loadouts-back'&&screen==='loadouts'){screen='workshop';shopOpen=true;shopDetails=true;}
+      else if(id==='formation'&&['workshop','loadouts'].includes(screen)){screen='formation';}
+      else if(id==='formation-back'&&screen==='formation'){screen='workshop';shopOpen=true;shopDetails=true;}
+      else if(id.startsWith('formation:')&&screen==='formation'){const choice=id.slice(10);edit(()=>store.formation(game,choice));notice=`${CitadelConfig.formations[choice]?.name??'阵容'}已就位 · 免费切换，成长保留`;}
       else if(id==='growth'&&screen==='workshop'){screen='growth';}
       else if(id==='growth-back'&&screen==='growth'){screen='workshop';shopOpen=true;shopDetails=true;}
       else if(id.startsWith('loadout:')&&screen==='loadouts'){const before=profile;edit(()=>store.equipLoadout(game,id.slice(8)));if(profile!==before)diagnostics?.count('preset-switch');}
@@ -254,10 +257,10 @@ const CitadelApp = (() => {
       const plan=CitadelConfig.assault(game.level,Math.min(3,game.wave+1),game.seed);
       const elite=plan.queue.filter(q=>q.elite),squad=elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵 · `:'';
       const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${CitadelConfig.defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
-      return `${plan.queue.filter(q=>q.kind!=='vehicle').length}兵 · `+squad+defense+plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?`${q.reinforcement?.type==='runner'?'快兵':'步兵'}增援${q.burst>1?`×${q.burst}`:''}`:'盾车'}`).join('／');
+      return `${profile.cannonLesson==='pending'&&CitadelConfig.usesArtillery(profile)?'首炮试阵 · 密集先遣 · ':''}${plan.queue.filter(q=>q.kind!=='vehicle').length}兵 · `+squad+defense+plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?`${q.reinforcement?.type==='runner'?'快兵':'步兵'}增援${q.burst>1?`×${q.burst}`:''}`:'盾车'}`).join('／');
     }
     function growthAttributes(x,y,w,h,dark){
-      const values=[['攻击',`Lv.${profile.attack+1}`,`箭力${CitadelConfig.power(profile.attack)}`],['攻速',`Lv.${profile.speed+1}`,`${(1/CitadelConfig.interval(profile.speed,profile.heads)).toFixed(2)}轮/秒`],['弩头',`${profile.heads}/4座`,CitadelConfig.artilleryCount(profile)?`1炮＋${profile.heads-1}弩`:'自动扩建']];
+      const values=[['攻击',`Lv.${profile.attack+1}`,`箭力${CitadelConfig.power(profile.attack)}`],['攻速',`Lv.${profile.speed+1}`,`${(1/CitadelConfig.interval(profile.speed,profile.heads)).toFixed(2)}轮/秒`],['武器位',`${profile.heads}/4座`,CitadelConfig.usesArtillery(profile)?`1炮＋${profile.heads-1}弩`:`${profile.heads}座弩`]];
       values.forEach(([name,rank,effect],i)=>{const left=x+i*(w+6),color=dark?KINGDOM_UI.cream:KINGDOM_UI.ink;if(dark)drawKingdomBattlePanel(ctx,left,y,w,h);else rect(left,y,w,h,'#f4dfa9',KINGDOM_UI.bronze);
         text(name,left+w/2,y+h*.19,11,dark?KINGDOM_UI.gold:KINGDOM_UI.ink,'center',true);
         text(rank,left+w/2,y+h*.5,16,color,'center',true);
@@ -282,8 +285,11 @@ const CitadelApp = (() => {
       fit(msg,p.x+20,p.y+49,p.w-40,12);
       const vx=p.x+left*.53;
       const equipped=CitadelModel.loadout(profile);
-      CitadelArt.weapon(ctx,equipped,vx+14,p.y+(compact?73:92),Math.min(.8,left/175)*(profile.heads>1?.58:.8),-Math.PI);
+      CitadelArt.weapon(ctx,equipped,vx+14,p.y+(compact?82:92),Math.min(.8,left/175)*(profile.heads>1?.58:.8),-Math.PI);
       fit(`${CitadelConfig.batteryName(equipped)} · Lv.${profile.attack+1}`,p.x+20,p.y+(compact?99:123),left-20,11,KINGDOM_UI.ink);
+      controls.push({id:'formation',label:'守城阵容',detail:'点击武器预览，免费选择全弩阵或弩炮阵',x:p.x+20,y:p.y+55,w:left-20,h:compact?49:76});
+      text('守城阵容',p.x+20,p.y+62,10,KINGDOM_UI.ink,'left',true);
+      text('›',p.x+left-7,p.y+(compact?83:101),20,KINGDOM_UI.ink,'center',true);
       button('growth','城防成长',p.x+20,p.y+(compact?108:138),left-20,44,{detail:equipped.artillery?`1炮＋${profile.heads-1}弩 · 炮击清群`:`${profile.heads}座 · ${CitadelConfig.weaponPattern(profile)}`});
       button('loadouts','快捷配装',p.x+20,p.y+(compact?158:190),left-20,44,{detail:'拆车 · 清群 · 留敌'});
       const uw=(rw-12)/3;
@@ -327,6 +333,22 @@ const CitadelApp = (() => {
       }
       button('growth-back','返回工坊',p.x+p.w-140,p.y+p.h-52,120,44,{primary:true});
     }
+    function formationPanel(){
+      const p=panel(650,320),unlocked=!!CitadelConfig.artilleryCount(profile),w=(p.w-48)/2,y=p.y+64,h=p.h-124;
+      text('守城阵容',p.x+20,p.y+25,22,KINGDOM_UI.ink,'left',true);
+      fit(unlocked?'免费切换；攻击、攻速、武器位与已获装备全部保留。':'攻击Lv.7且有两座武器位时，自动解锁守城炮。',p.x+20,p.y+49,p.w-40,12);
+      for(const [i,id]of ['bows','mixed'].entries()){
+        const x=p.x+16+i*(w+16),chosen=(unlocked?(profile.battery??'mixed'):'bows')===id,loadout=CitadelModel.loadout({...profile,battery:id});
+        rect(x,y,w,h,'#f4dfa9',chosen?KINGDOM_UI.green:KINGDOM_UI.bronze);
+        text(CitadelConfig.formations[id].name,x+12,y+18,18,KINGDOM_UI.ink,'left',true);
+        CitadelArt.weapon(ctx,loadout,x+w/2-12,y+(h<150?44:52),Math.min(.5,w/500),0,null,0,{reduced:true});
+        fit(id==='bows'?`${profile.heads}座弩 · ${CitadelConfig.weaponPattern(profile)}`:unlocked?`1门${CitadelConfig.cannonForm(profile).name}＋${profile.heads-1}弩`:'尚未解锁',x+w/2,y+(h<150?68:83),w-16,12,KINGDOM_UI.ink,'center');
+        if(h>=175)fit(CitadelConfig.formations[id].detail,x+w/2,y+105,w-16,11,KINGDOM_UI.ink,'center');
+        button(`formation:${id}`,chosen?'已使用':`使用${CitadelConfig.formations[id].name}`,x+8,y+h-51,w-16,44,{selected:chosen,disabled:!unlocked});
+      }
+      button('formation-back','返回工坊',p.x+p.w-140,p.y+p.h-52,120,44,{primary:true});
+      if(unlocked)fit(`炮击${Math.round(CitadelConfig.power(profile.attack)*CitadelConfig.artillery.power)} · 装填${CitadelConfig.cannonReload(profile).toFixed(2)}秒`,p.x+20,p.y+p.h-30,p.w-172,11);
+    }
     function loadouts(){
       const p=panel(760,332),row=(p.h-112)/3;
       text('快捷配装',p.x+20,p.y+25,22,KINGDOM_UI.ink,'left',true);
@@ -341,6 +363,7 @@ const CitadelApp = (() => {
         button(`loadout:${id}`,selected?'已装备':`装备${preset.name}`,p.x+p.w-133,y+Math.max(0,(row-44)/2),105,44,{selected,disabled:!!missing.length});
       });
       button('loadouts-back','返回工坊',p.x+p.w-133,p.y+p.h-51,113,44,{primary:true});
+      button('formation','守城阵容',p.x+20,p.y+p.h-51,113,44);
     }
     function results(){
       const p=panel(620,320),compact=p.h<290,won=game.phase==='won',outcome=CitadelModel.debrief(game),loss=outcome.totals;
@@ -498,6 +521,7 @@ const CitadelApp = (() => {
       else if(screen==='levels')levels();
       else if(screen==='goals')goalsPanel();
       else if(screen==='growth')growthPanel();
+      else if(screen==='formation')formationPanel();
       else if(screen==='report')reportPanel();
       else if(screen==='campaign')campaignPanel();
       else if(screen==='feedback')feedbackPanel();
@@ -522,6 +546,7 @@ const CitadelApp = (() => {
       if(screen==='goals'){const g=CitadelConfig.replayGoals[goalPage],status=CitadelProgress.replayStatus(profile,g);summary=`守城挑战，${g.name}，基础≤${g.limit}${g.unit}${status.base?'已达成':'待挑战'}，进阶≤${g.advancedLimit}${g.unit}${status.advanced?'已达成':'待挑战'}，${profile.cleared.includes(g.level)?'可重守':'首次通关后开放'}`;}
       if(screen==='campaign'){const c=CitadelProgress.campaign(profile);summary=`${c.complete?'远征反攻完成':'城防远征'}，守卫篇${c.guardCleared}/15关${c.guardComplete?'已完成':''}，远征篇${c.expeditionCleared}/5关，完美${c.perfect}/${CitadelConfig.levels.length}关，重守基础${c.goals}/3项，进阶${c.advancedGoals}/3项`;}
       if(screen==='growth'){const o=CitadelConfig.growthOutlook(profile);summary=`城防成长，${growthProgress()}${o.milestone?`，下个里程碑${o.milestone.title}，还需${o.milestone.remaining}工料`:''}`;}
+      if(screen==='formation')summary=`守城阵容，${CitadelConfig.usesArtillery(profile)?'弩炮阵':'全弩阵'}，免费切换，永久成长保留`;
       if(screen==='feedback')summary=`自愿试玩感受，${CitadelPlaytest.questions[feedbackStep].title}，仅保存在本机`;
       if(screen==='workshop'&&game.growth)summary+=`，${CitadelConfig.growthSummary(game.growth)?.title??''}`;
       if(game?.loadout.artillery&&['workshop','battle'].includes(screen))summary+=`，1门守城炮，${game.heads.length-1}座弩，炮击范围清群`;

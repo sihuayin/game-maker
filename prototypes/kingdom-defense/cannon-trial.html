@@ -17,22 +17,27 @@
 </head>
 <body>
   <canvas id="game" role="application" aria-label="王国边境。永久升级城防，旋转弩台迎击多路敌人。">你的浏览器不支持游戏画布。</canvas>
-  <div style="position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:5px 12px;background:#263b2ef5;border:1px solid #95835a;border-radius:6px;color:#fff0bf;font:12px system-ui;pointer-events:none">弩炮试玩 · 刷新重试 · 独立进度</div>
+  <div id="trial-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:5px 12px;background:#263b2ef5;border:1px solid #95835a;border-radius:6px;color:#fff0bf;font:12px system-ui;pointer-events:none">弩炮试玩 · 刷新重试 · 独立进度</div>
   <nav id="game-controls" aria-label="守城操作"></nav>
   <p id="game-status" role="status" aria-live="polite"></p>
   <script src="audio-cues.js"></script>
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261210-cannon1"></script>
-  <script src="citadel/model.js?v=20261210-cannon1"></script>
-  <script src="citadel/progress.js?v=20261210-difficulty2"></script>
+  <script src="citadel/config.js?v=20261210-battery2"></script>
+  <script src="citadel/model.js?v=20261210-battery2"></script>
+  <script src="citadel/progress.js?v=20261210-battery2"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261210-cannon1"></script>
-  <script src="citadel/app.js?v=20261210-cannon1"></script>
+  <script src="citadel/art.js?v=20261210-battery2"></script>
+  <script src="citadel/app.js?v=20261210-battery2"></script>
   <script>
 // Independent, earned-progress trial. All persistence stays in memory.
+const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
+if([568,667].includes(trialWidth)){
+ const trialCanvas=document.getElementById('game');trialCanvas.style.width=trialWidth+'px';trialCanvas.style.height=trialHeight+'px';
+ const banner=document.getElementById('trial-banner');banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';
+}else if(innerWidth<900||innerHeight<500)document.getElementById('trial-banner').style.display='none';
 const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},trialStore=CitadelProgress.create(storage,()=>2);
 let trialProfile=trialStore.load(),found=false;
 for(let level=0;level<8&&!found;level++){

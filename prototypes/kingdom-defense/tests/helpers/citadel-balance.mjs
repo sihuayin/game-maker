@@ -30,7 +30,7 @@ export function meter(C,M,s){
     return row;
   }};
 }
-export function naturalCampaign(api,{gear='siege',seed=2,replayAfter=[],sample=true,stop=19}={}){
+export function naturalCampaign(api,{gear='siege',seed=2,replayAfter=[],sample=true,stop=19,formation}={}){
   const {C,M,P}=api,memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>seed);
   let p=store.load();const levels=[],replays=[];
   function fight(level,isReplay=false){
@@ -38,6 +38,7 @@ export function naturalCampaign(api,{gear='siege',seed=2,replayAfter=[],sample=t
     for(let n=0;n<22000&&!['won','lost'].includes(s.phase);n++){
       if(s.phase==='workshop'){
         for(const slot of ['weapon','core','item'])if(p.unlocks.includes(C.loadouts[gear][slot])){p=store.equip(s,slot,C.loadouts[gear][slot]).profile;s=p.active;}
+        if(formation&&C.artilleryCount(p)&&p.battery!==formation){p=store.formation(s,formation).profile;s=p.active;}
         M.begin(s,p);observation=sample?meter(C,M,s):null;
         if(observation){observation.row.materials=p.materials;observation.row.budget=budget(C,level,s.wave,s.seed);}
       }
@@ -45,7 +46,7 @@ export function naturalCampaign(api,{gear='siege',seed=2,replayAfter=[],sample=t
       if(previous==='wave'&&s.phase!=='wave'&&observation)waves.push(observation.finish(s));
       if(s.phase!==previous){const before=copy({attack:p.attack,speed:p.speed,heads:p.heads});p=store.save(s);s=p.active;if(['attack','speed','heads'].some(k=>p[k]>before[k]))growth.push({wave:s.wave,from:before,to:{attack:p.attack,speed:p.speed,heads:p.heads}});}
     }
-    const result={level:level+1,replay:isReplay,result:s.phase,lives:s.lives,seconds:round(s.clock),growth,waves,stats:copy(s.stats),unlocks:copy(p.unlocks),end:{attack:p.attack,speed:p.speed,heads:p.heads,materials:p.materials},seed:s.seed};
+    const result={level:level+1,replay:isReplay,result:s.phase,lives:s.lives,seconds:round(s.clock),growth,waves,stats:copy(s.stats),unlocks:copy(p.unlocks),end:{attack:p.attack,speed:p.speed,heads:p.heads,materials:p.materials},seed:s.seed,...(formation?{formation}:{}),lesson:p.cannonLesson??null};
     return result;
   }
   for(let level=0;level<=stop;level++){
