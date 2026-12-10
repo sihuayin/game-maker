@@ -8,11 +8,11 @@ for(let heads=1;heads<=4;heads++)assert.ok(C.interval(13,heads)<C.interval(12,he
 assert.equal(C.nextGrowth({...P.empty(),attack:12,speed:12,heads:4}),null);
 assert.equal(C.nextGrowth({...P.empty(),attack:12,speed:12,heads:4,cleared:[14]}).rank,13);
 assert.equal(C.itemName({...P.empty(),arsenal:{ranks:{breaker:2}}},'breaker'),'破城铁矢Ⅱ');
-for(const attack of [15,18]){
+for(const [attack,name]of [[15,'远征重炮'],[18,'王旗重炮']]){
   const to={attack,speed:attack-1,heads:4},from={...to,attack:attack-1};
-  assert.equal(C.growthReward({from,to},{weapon:'pierce'}).title,C.appearance(to).name+'成型');
+  assert.equal(C.growthReward({from,to},{weapon:'pierce'}).title,name+'成型');
   assert.ok(C.growthReward({from,to},{weapon:'pierce'}).major);
-  assert.equal(C.growthOutlook({...from,materials:0,cleared:[14]}).milestone.title,C.appearance(to).name);
+  assert.equal(C.growthOutlook({...from,materials:0,cleared:[14]}).milestone.title,name);
 }
 const fixture=(item,tier=2)=>{
   const p={...P.empty(),attack:12,speed:12,heads:4,weapon:'pierce',core:'return',item,itemTier:tier};

@@ -76,13 +76,14 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,firstRocketSave,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
     if(s.loadout.artillery===1&&(s.stats.cannonShots??0)>0&&(s.stats.cannonBursts??0)>0)sawCannon=true;
-    if((s.rockets?.ammo??0)>0&&game.labels().some(t=>t.includes('火箭弹')))sawRocketAmmo=true;
+    if((s.rockets?.ammo??0)>0&&game.labels().some(t=>/火箭.*追加齐射/.test(t)))sawRocketAmmo=true;
+    if(!firstRocketSave&&s.rockets?.ammo===3&&!(s.stats.rocketShots>0))firstRocketSave=storage.get(key);
     if(s.bullets.some(b=>b.rocket))sawRocketFlight=true;
     if((s.stats.rocketBursts??0)>0)sawRocketImpact=true;
     if(s.rockets){assert.ok(s.rockets.ammo>=0&&s.rockets.ammo<=3);assert.deepEqual(p.rockets,s.rockets,'saved ammo and drop stream match the real active battle');}
@@ -140,6 +141,27 @@ try {
   assert.ok(sawUpgradeFeedback,'real earned workshop growth displays its actual benefit');
   assert.ok(sawCannon,'earned cannon fires and explodes in the actual native bundle');
   assert.ok(sawRocketAmmo&&sawRocketFlight&&sawRocketImpact,'real native drops display ammo, launch homing rounds and apply impacts');
+  assert.ok(firstRocketSave,'real earned first box is available for small-screen checks');
+  for(const [w,h]of [[568,320],[667,375]]){
+    storage.set(key,firstRocketSave);const small=await launch(w,h),ordinals=new Set();let exhausted=false,additive=false;
+    small.tap('继续战斗');
+    for(let i=0;i<1200&&(!exhausted||ordinals.size<3);i++){
+      small.step();const active=small.value().active;
+      for(const t of small.labels())if(/^火箭追加 [123]\/3$/.test(t))ordinals.add(Number(t.match(/[123]/)[0]));
+      if(small.labels().includes('火箭已用尽 · 常规火力继续'))exhausted=true;
+      if(active.bullets.some(b=>b.rocket)&&active.bullets.some(b=>b.shell&&b.head===0))additive=true;
+    }
+    assert.deepEqual([...ordinals].sort(),[1,2,3],`${w}: each actual launch is labeled`);
+    assert.ok(exhausted,`${w}: empty ammunition shows normal fire continues`);assert.ok(additive,`${w}: ordinary shell remains beside bonus rocket`);
+    assert.equal(small.value().active.rockets.ammo,0);assert.equal(small.errors.length,0);
+    let result=false;for(let i=0;i<10000;i++){
+      const state=small.value().active;
+      if(['won','lost'].includes(state.phase)){result=true;assert.ok(small.labels().some(t=>/^火箭\d+发 · 击败/.test(t)),'results report real bonus rounds and kills');break;}
+      const start=small.labels().find(t=>/^迎击第\d波$/.test(t));if(start)small.tap(start);small.step();
+    }
+    assert.ok(result,'small-screen trial reaches actual results');
+  }
+  storage.set(key,fullSave);game=await launch();
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
   assert.ok(game.labels().includes('王城守住，守卫篇完成！'),'old guard ending is retained');
   if(game.labels().includes('装备破城铁矢Ⅱ')){game.tap('装备破城铁矢Ⅱ');assert.equal(game.value().active.loadout.itemTier,2);}

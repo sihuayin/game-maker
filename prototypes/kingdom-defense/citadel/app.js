@@ -201,7 +201,7 @@ const CitadelApp = (() => {
       const stage=cue?`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title}`:'拖动战场 · 小地图定位';
       const lesson=CitadelModel.dismantleNotice(game)?.text,march=game.routeVersion>=6?CitadelModel.marching(game):null;
       const progress=march?.total&&!CitadelModel.threats(game).length?`远处集结 · 在途 ${march.total} · 拖动查看`:`${stage}${march?.total?` · 在途${march.total}`:''}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`;
-      const rocketAmmo=game.rockets?.ammo??0,ammoMessage=rocketAmmo>0?`火箭弹 ${rocketAmmo}/3 · 自动发射${right-left>=300?' · 余弹跨关保留':''}`:'';
+      const rocketAmmo=game.rockets?.ammo??0,ammoMessage=rocketAmmo>0?`火箭 ${rocketAmmo}/3 · ${game.rockets.version===2?'追加齐射':'自动发射'}${right-left>=300?' · 余弹跨关保留':''}`:game.effects.some(f=>f.kind==='rocket-empty')?'火箭已用尽 · 常规火力继续':'';
       if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(ammoMessage||(preparing?(notice||goalText()||(game.level?forecast():'远端旗帜出兵 · 沿长路集结')):lesson||progress),left+8,start.y+start.h-16,right-left-16,11,ammoMessage?KINGDOM_UI.gold:KINGDOM_UI.cream);}
       if(!preparing&&cue&&(cue.upcoming||game.waveClock-cue.at<1.4)&&game.phase==='wave')drawKingdomText(ctx,`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title} · ${cue.lanes.map(id=>CitadelConfig.directions[id].name).join('／')}`,ui.safe.x+ui.safe.w/2,ui.safe.y+18,16,KINGDOM_UI.gold,'center',ui.safe.w-20);
       if(game.phase==='approach'||game.phase==='recovery'){
@@ -398,7 +398,7 @@ const CitadelApp = (() => {
       const equipReward=won&&upgrade&&profile.item!==earned.item;
       const bonusAvailable=!equipReward&&window.kingdomWatchRewardedVideo&&!profile.bonusClaims.includes(`${game.runId}:bonus`)&&won&&CitadelConfig.nextGrowth(profile);
       if(equipReward)button('reward-equip',`装备${upgrade.name}`,p.x+20,p.y+p.h-53,p.w-40,44);
-      else if(!bonusAvailable)fit(compact?`${game.clock.toFixed(1)}秒 · 来援${game.stats.reinforcements}名 · 换装重守挑战30城防`:game.lives<30?'换套配装重守，挑战30城防；永久成长保留。':'已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,p.w-44,12,'#6d573f','center');
+      else if(!bonusAvailable)fit((game.stats.rocketShots??0)>0?`火箭${game.stats.rocketShots}发 · 击败${game.stats.rocketKills??0}名 · 最佳${game.stats.maxRocketKills??0}杀 · 余弹${game.rockets?.ammo??0}发保留`:compact?`${game.clock.toFixed(1)}秒 · 来援${game.stats.reinforcements}名 · 换装重守挑战30城防`:game.lives<30?'换套配装重守，挑战30城防；永久成长保留。':'已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,p.w-44,12,'#6d573f','center');
       if(bonusAvailable){if(!bonusOffers.has(game.runId)){bonusOffers.add(game.runId);diagnostics?.count('bonus-offer');}
         button('bonus',adBusy?'等待视频结果':'看视频 · 额外60工料',p.x+20,p.y+p.h-53,p.w-40,44,{disabled:adBusy});}
       if(resultNotice)fit(resultNotice,p.x+22,p.y+(compact?109:185),p.w-44,12,'#92572f');
@@ -552,7 +552,7 @@ const CitadelApp = (() => {
       if(screen==='feedback')summary=`自愿试玩感受，${CitadelPlaytest.questions[feedbackStep].title}，仅保存在本机`;
       if(screen==='workshop'&&game.growth)summary+=`，${CitadelConfig.growthSummary(game.growth)?.title??''}`;
       if(game?.loadout.artillery&&['workshop','battle'].includes(screen))summary+=`，1门守城炮，${game.heads.length-1}座弩，炮击范围清群`;
-      if((game?.rockets?.ammo??0)>0)summary+=`，炼金火箭弹${game.rockets.ammo}发，自动发射，剩余跨关保留`;
+      if((game?.rockets?.ammo??0)>0)summary+=`，炼金火箭弹${game.rockets.ammo}发，${game.rockets.version===2?'普通攻击追加火箭':'自动发射'}，剩余跨关保留`;
       if(playtest)summary='试玩档，'+summary;
       canvas.setAttribute?.('aria-label',summary);
       const next=JSON.stringify([controls,summary]);if(next!==signature){signature=next;onControls(controls.map(c=>({...c})),summary);}

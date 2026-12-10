@@ -1,0 +1,285 @@
+{
+  "method": "24 fresh earned campaigns and 6 paired on/off routes (12 campaigns), same current source; model results, not human win rates.",
+  "freshCampaigns": 24,
+  "boxTotals": {
+    "min": 19,
+    "max": 20
+  },
+  "perMap": [
+    {
+      "level": 1,
+      "cap": 1,
+      "boxMin": 0,
+      "boxMax": 0,
+      "shotsMin": 0,
+      "shotsMax": 0,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 2,
+      "cap": 1,
+      "boxMin": 0,
+      "boxMax": 0,
+      "shotsMin": 0,
+      "shotsMax": 0,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 3,
+      "cap": 1,
+      "boxMin": 0,
+      "boxMax": 0,
+      "shotsMin": 0,
+      "shotsMax": 0,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 4,
+      "cap": 1,
+      "boxMin": 0,
+      "boxMax": 0,
+      "shotsMin": 0,
+      "shotsMax": 0,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 5,
+      "cap": 2,
+      "boxMin": 1,
+      "boxMax": 2,
+      "shotsMin": 3,
+      "shotsMax": 6,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 6,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 5,
+      "livesMin": 27,
+      "livesMax": 30
+    },
+    {
+      "level": 7,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 25,
+      "livesMax": 30
+    },
+    {
+      "level": 8,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 9,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 10,
+      "cap": 2,
+      "boxMin": 2,
+      "boxMax": 2,
+      "shotsMin": 6,
+      "shotsMax": 6,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 11,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 12,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 20,
+      "livesMax": 30
+    },
+    {
+      "level": 13,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 14,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 20,
+      "livesMax": 30
+    },
+    {
+      "level": 15,
+      "cap": 2,
+      "boxMin": 2,
+      "boxMax": 2,
+      "shotsMin": 6,
+      "shotsMax": 6,
+      "livesMin": 16,
+      "livesMax": 28
+    },
+    {
+      "level": 16,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 17,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 18,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 19,
+      "cap": 1,
+      "boxMin": 1,
+      "boxMax": 1,
+      "shotsMin": 3,
+      "shotsMax": 3,
+      "livesMin": 30,
+      "livesMax": 30
+    },
+    {
+      "level": 20,
+      "cap": 2,
+      "boxMin": 1,
+      "boxMax": 2,
+      "shotsMin": 3,
+      "shotsMax": 6,
+      "livesMin": 18,
+      "livesMax": 30
+    }
+  ],
+  "pairs": [
+    {
+      "gear": "siege",
+      "formation": "bows",
+      "boxes": 19,
+      "shots": 57,
+      "higherLives": [],
+      "lowerLives": [],
+      "secondsBefore": 1545.9,
+      "secondsAfter": 1546.62
+    },
+    {
+      "gear": "siege",
+      "formation": "mixed",
+      "boxes": 19,
+      "shots": 57,
+      "higherLives": [],
+      "lowerLives": [],
+      "secondsBefore": 1544.22,
+      "secondsAfter": 1543.96
+    },
+    {
+      "gear": "swarm",
+      "formation": "bows",
+      "boxes": 19,
+      "shots": 57,
+      "higherLives": [],
+      "lowerLives": [
+        {
+          "level": 15,
+          "without": 24,
+          "with": 22
+        }
+      ],
+      "secondsBefore": 1555.54,
+      "secondsAfter": 1552.54
+    },
+    {
+      "gear": "swarm",
+      "formation": "mixed",
+      "boxes": 19,
+      "shots": 57,
+      "higherLives": [
+        15
+      ],
+      "lowerLives": [],
+      "secondsBefore": 1565.52,
+      "secondsAfter": 1564.02
+    },
+    {
+      "gear": "control",
+      "formation": "bows",
+      "boxes": 19,
+      "shots": 57,
+      "higherLives": [
+        15
+      ],
+      "lowerLives": [],
+      "secondsBefore": 1560,
+      "secondsAfter": 1561
+    },
+    {
+      "gear": "control",
+      "formation": "mixed",
+      "boxes": 19,
+      "shots": 57,
+      "higherLives": [
+        15
+      ],
+      "lowerLives": [],
+      "secondsBefore": 1565.08,
+      "secondsAfter": 1565.02
+    }
+  ],
+  "ammoConservation": true
+}

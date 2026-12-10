@@ -232,7 +232,7 @@ const CitadelArt = (() => {
     if(m.fire&&parked){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['break','machine-break','explosion','cannon-blast','rocket-blast','rocket-crate','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const important=new Set(['break','machine-break','explosion','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
     const weight=f=>['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
@@ -360,8 +360,13 @@ const CitadelArt = (() => {
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
       if(f.kind==='rocket-crate'){
         const p=reduced?1:1-Math.pow(1-t,2),x=f.x+(f.tx-f.x)*p,y=f.y+(f.ty-f.y)*p-(reduced?0:Math.sin(t*Math.PI)*35);
-        c.save();c.translate(x,y);c.scale(1,1/projection);box(c,0,0,29,23,'#8a633b','#e0c17d');c.strokeStyle='#d6b373';c.lineWidth=2;c.strokeRect(-10,-8,20,16);rocket(c,0,0,-.6,.45);c.restore();label(c,'炼金火箭弹＋3',f.tx,f.ty-65,16,KINGDOM_UI.gold);continue;
+        c.save();c.translate(x,y);c.scale(1,1/projection);box(c,0,0,29,23,'#8a633b','#e0c17d');c.strokeStyle='#d6b373';c.lineWidth=2;c.strokeRect(-10,-8,20,16);rocket(c,0,0,-.6,.45);c.restore();label(c,'炼金火箭弹 · 装填×3',f.tx,f.ty-65,16,KINGDOM_UI.gold);continue;
       }
+      if(f.kind==='rocket-launch'){
+        c.save();c.translate(f.x,f.y);c.scale(1,1/projection);c.strokeStyle='#ffd899';c.lineWidth=3;c.beginPath();c.arc(0,0,reduced?18:12+t*18,0,Math.PI*2);c.stroke();c.restore();
+        if(canLabel){label(c,`火箭追加 ${f.ordinal}/3`,s.home.x,s.home.y-90,15,KINGDOM_UI.gold);textCells.add(cell);}continue;
+      }
+      if(f.kind==='rocket-empty')continue;
       const color={frost:'#9dddda',freeze:'#d2fbf1',fracture:'#f3d196',relay:'#f6ba68',mark:'#efbf6b',explosion:'#ffd18a','cannon-blast':'#ffce83','rocket-blast':'#f6b56d',break:'#edca79','machine-break':'#f9d183','stone-shot':'#c9b386',leak:'#eb8a6b',bombard:'#ea9866',hit:'#f8e8b6',death:'#e1d494',guard:'#d6dfa6',summon:'#dbc894'}[f.kind];
       c.strokeStyle=color;c.fillStyle=color;c.lineWidth=3;
       const radius=['explosion','cannon-blast','rocket-blast'].includes(f.kind)?f.radius*(.2+t*.8):f.kind==='machine-break'?25+t*65:7+t*18;

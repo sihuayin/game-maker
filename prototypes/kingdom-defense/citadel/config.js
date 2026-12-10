@@ -7,9 +7,11 @@ const CitadelConfig = (() => {
   const routeVersion=6;
   const encounterVersion=2;
   const artillery={enabled:true,attack:6,minHeads:2,radius:64,power:3.6,splash:.34,reload:1.8,speed:310};
-  const rocket={enabled:true,rounds:3,chance:25,pity:3,power:4.4,splash:.4,radius:78,speed:360};
-  const rocketStock=seed=>({version:1,ammo:0,rng:(seed>>>0)||0x6d2b79f5,misses:0,boxes:0});
-  function validRocketStock(r){return !!r&&r.version===1&&Number.isInteger(r.ammo)&&r.ammo>=0&&r.ammo<=rocket.rounds&&Number.isInteger(r.rng)&&r.rng>0&&r.rng<=4294967295&&Number.isInteger(r.misses)&&r.misses>=0&&r.misses<=rocket.pity&&Number.isSafeInteger(r.boxes)&&r.boxes>=0&&Object.keys(r).every(k=>['version','ammo','rng','misses','boxes'].includes(k));}
+  const rocket={enabled:true,rounds:3,chance:25,pity:3,power:4.4,splash:.4,radius:78,speed:360,rest:24};
+  const rocketStock=seed=>({version:2,ammo:0,rng:(seed>>>0)||0x6d2b79f5,misses:0,boxes:0,rest:0});
+  const rocketLimit=level=>(level+1)%5===0?2:1;
+  const upgradeRocketStock=r=>r.version===1?{...r,version:2,rest:0}:{...r};
+  function validRocketStock(r){return !!r&&[1,2].includes(r.version)&&Number.isInteger(r.ammo)&&r.ammo>=0&&r.ammo<=rocket.rounds&&Number.isInteger(r.rng)&&r.rng>0&&r.rng<=4294967295&&Number.isInteger(r.misses)&&r.misses>=0&&r.misses<=rocket.pity&&Number.isSafeInteger(r.boxes)&&r.boxes>=0&&(r.version===1?r.rest===undefined:Number.isFinite(r.rest)&&r.rest>=0&&r.rest<=rocket.rest)&&Object.keys(r).every(k=>['version','ammo','rng','misses','boxes',...(r.version===2?['rest']:[])].includes(k));}
   const artilleryCount=p=>Number(artillery.enabled&&p.attack>=artillery.attack&&(p.heads??1)>=artillery.minHeads);
   const usesArtillery=p=>!!artilleryCount(p)&&p.battery!=='bows';
   const cannonHead=(p,head)=>p.artillery===1&&head===0;
@@ -387,5 +389,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,artillery,rocket,rocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

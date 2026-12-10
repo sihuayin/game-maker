@@ -56,6 +56,7 @@ const CitadelProgress = (() => {
       let next;while((next=CitadelConfig.nextGrowth(p))&&p.materials>=next.cost){p.materials-=next.cost;p[next.kind]++;}
       if(!cannon&&CitadelConfig.artilleryCount(p)&&p.cannonLesson===undefined)p.cannonLesson='pending';
       if(CitadelConfig.rocket.enabled&&CitadelConfig.artilleryCount(p))p.rockets??=CitadelConfig.rocketStock(p.arsenal.rng^0x6d2b79f5);
+      if(p.rockets)p.rockets=CitadelConfig.upgradeRocketStock(p.rockets);
     }
     const attributes=p=>({attack:p.attack,speed:p.speed,heads:p.heads});
     function recordGrowth(s,before,p){const to=attributes(p);if(['attack','speed','heads'].some(k=>to[k]>before[k]))s.growth={from:before,to};}
@@ -161,6 +162,7 @@ const CitadelProgress = (() => {
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
+      if(p.rockets)p.rockets=CitadelConfig.upgradeRocketStock(p.rockets);
       p.active=CitadelModel.restore(state);CitadelModel.equip(p.active,p);
       return {ok:true,profile:write(p)};
     }

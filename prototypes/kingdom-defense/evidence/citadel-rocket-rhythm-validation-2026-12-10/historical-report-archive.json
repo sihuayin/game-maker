@@ -1,0 +1,19 @@
+{
+  "method": "Archived current test outputs preserving relative evidence paths, then restored only previously tracked generated evidence files to HEAD; source edits retained.",
+  "files": [
+    "prototypes/kingdom-defense/evidence/citadel-battery-completion-2026-12-10/formation-campaigns.json",
+    "prototypes/kingdom-defense/evidence/citadel-campaign-loop-2026-12-09.json",
+    "prototypes/kingdom-defense/evidence/citadel-cannon-validation-2026-12-10/mechanics.json",
+    "prototypes/kingdom-defense/evidence/citadel-growth-feedback-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-progression-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-replay-objectives-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-replay-shared-assets-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-replay-wechat-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-rhythm-battery-model-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-rhythm-experience-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-rockets-validation-2026-12-10/mechanics.json",
+    "prototypes/kingdom-defense/evidence/citadel-rockets-validation-2026-12-10/reward-optional-campaigns.json",
+    "prototypes/kingdom-defense/evidence/citadel-space-view-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-visual-2026-12-10.json"
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>王国边境 · 炼金火箭弹</title><style>body{margin:0;background:#263d32;color:#fff0bf;font:14px system-ui}header{padding:12px 18px;background:#1c2d24}h1{margin:0;font:700 22px "Songti SC",serif}p{margin:6px 0 0;color:#c9ceb0;font-size:12px}canvas{display:block;width:min(100%,1000px);height:auto;margin:auto}</style>
+<header><h1>装填三发 → 常规攻击追加火箭 → 用尽继续守城</h1><p>独立内存新档，由真实收益与载具拆解推进；截取首次装填、第一发和第三发追加、用尽后的真实战斗。全弩也能使用；不读取玩家存档。</p></header><canvas id="frames" width="1000" height="640"></canvas>
+<script src="../../kingdom-ui-skin.js"></script><script src="../../siege/art.js"></script><script src="../../citadel/config.js"></script><script src="../../citadel/model.js"></script><script src="../../citadel/progress.js"></script><script src="../../citadel/art.js"></script><script>
+(async()=>{const C=CitadelConfig,M=CitadelModel,P=CitadelProgress,A=CitadelArt,c=document.getElementById('frames').getContext('2d'),assets={};await Promise.all(Object.entries(C.assets).map(async([id,file])=>{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='../../assets/'+file;});assets[id]=img;}));A.setAssets(assets);
+const memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>2),bow=new URLSearchParams(location.search).get('formation')==='bows';let p=store.load(),s,drop,flight,impact,empty;
+for(let level=0;level<8&&!empty;level++){
+ p=store.launch(level);s=p.active;
+ for(let n=0;n<22000&&s.phase!=='won'&&!empty;n++){
+  if(s.phase==='workshop'){
+   for(const slot of ['weapon','core','item'])if(p.unlocks.includes(C.loadouts.swarm[slot])){p=store.equip(s,slot,C.loadouts.swarm[slot]).profile;s=p.active;}
+   if(bow&&C.artilleryCount(p)){p=store.formation(s,'bows').profile;s=p.active;}
+   M.begin(s,p);
+  }
+  const phase=s.phase;M.advance(s,.02);
+  if(!drop&&(s.rockets?.ammo??0)>0)drop=JSON.parse(JSON.stringify(s));
+  if(drop&&!flight&&s.rockets.ammo===2&&s.bullets.some(b=>b.rocket&&b.travel>=10))flight=JSON.parse(JSON.stringify(s));
+  if(flight&&!impact&&s.effects.some(f=>f.kind==='rocket-launch'&&f.ordinal===3))impact=JSON.parse(JSON.stringify(s));
+  if(impact&&!empty&&!s.effects.some(f=>f.kind==='rocket-empty'))empty=JSON.parse(JSON.stringify(s));
+  if(s.phase!==phase){p=store.save(s);s=p.active;}
+ }
+}
+if(!drop||!flight||!empty)throw Error('No earned rocket frames');
+for(const [i,state]of [drop,flight,impact,empty].entries()){
+ const x=i%2*500,y=Math.floor(i/2)*320,w=500,h=320,focus=i===0?state.effects.find(f=>f.kind==='rocket-crate'):state.bullets.find(b=>b.rocket)??state.home;
+ const center={x:(state.home.x+focus.x)/2,y:(state.home.y+focus.y)/2},k=1,rect={x,y,w,h};c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+ A.battle(c,state,rect,{view:{x:x+w/2-center.x*k,y:y+h/2-center.y*k,k,squash:1},safe:rect,reduced:false});c.restore();
+ drawKingdomBattlePanel(c,x+8,y+8,w-16,48);drawKingdomText(c,['自动装填3发 · 无需点击','第1发追加 · 原炮弹照常发射','第3发追加 · 最后一发爆发','火箭用尽 · 常规火力继续'][i],x+22,y+26,17,KINGDOM_UI.gold,'left');
+ drawKingdomText(c,`第${state.level+1}关第${state.wave}波 · ${bow?'全弩阵':'弩炮阵'} · 剩余${state.rockets.ammo}/3发${i===2?' · 已发射'+state.stats.rocketShots+'发':''}`,x+22,y+45,12,KINGDOM_UI.cream,'left');
+}document.body.dataset.ready='1';})();</script></html>

@@ -27,9 +27,9 @@ const resumedRoll=M.restore(copy(random));destroy(random,car(random));destroy(re
 
 for(const battery of ['bows','mixed']){
   const s=battle(battery,{...C.rocketStock(2),ammo:3,boxes:1});enemy(s,190,100000);
-  const r=firstRocket(s);assert.equal(r.head,0);assert.equal(r.left,1);assert.ok(!r.shell&&!r.return&&!r.split,'exactly one temporary missile replaces the first head attack');assert.equal(s.rockets.ammo,2);
+  const r=firstRocket(s);assert.equal(r.head,0);assert.equal(r.left,1);assert.ok(!r.shell&&!r.return&&!r.split,'bonus missile has its own homing and blast behavior');assert.equal(s.rockets.ammo,2);
   const cold=M.restore(copy(s));for(let i=0;i<500;i++){tick(s);tick(cold);}assert.deepEqual(copy(s),copy(cold),'homing, ammunition and impact resume exactly');
-  assert.equal(s.stats.rocketShots,3);assert.equal(s.rockets.ammo,0);assert.ok(s.stats.rocketBursts<=3);assert.ok(s.stats.headShots>3,'ordinary attacks resume after the three temporary shots');
+  assert.equal(s.stats.rocketShots,3);assert.equal(s.rockets.ammo,0);assert.ok(s.stats.rocketBursts<=3);assert.ok(s.stats.headShots>3,'ordinary attacks continue throughout the three temporary shots');
   assert.ok(s.bullets.every(b=>M.withinRange(s,b)));
 }
 const homing=battle('bows',{...C.rocketStock(2),ammo:1,boxes:1}),doomed=enemy(homing,170,10000),survivor=enemy(homing,200,10000,'west',10),outside=enemy(homing,310);
@@ -72,5 +72,5 @@ const ctx=vm.createContext({});for(const name of ['config','model','progress'])v
 const old=vm.runInContext('({M:CitadelModel,P:CitadelProgress})',ctx),oldProfile={...old.P.empty(),...base};delete oldProfile.rockets;
 const legacy=old.M.create(4,oldProfile,'pre-rocket',2);old.M.begin(legacy,oldProfile);for(let i=0;i<800;i++)old.M.advance(legacy,.02);const continued=M.restore(copy(legacy));for(let i=0;i<500;i++){old.M.advance(legacy,.02);M.advance(continued,.02);}assert.deepEqual(copy(continued),copy(legacy));
 const out=new URL('../evidence/citadel-rockets-validation-2026-12-10/',import.meta.url);await mkdir(out,{recursive:true});
-await writeFile(new URL('mechanics.json',out),JSON.stringify({method:'Deterministic collision/drop fixtures, real profile storage, frozen pre-feature model; no human fun or physical-phone claim',missSeed,checks:['first eligible drop guarantees three rounds','single roll per vehicle and no stock overwrite','25 percent seeded probability and three-miss pity','both formations consume exactly three shots then ordinary fire','homing retarget and fixed range','shield intercepts and occludes splash; no splash across parts','atomic save rollback and duplicate checkpoint','cold restore, carry across waves/maps/formations and no retry refill','invalid ammo and projectile fields rejected','frozen old live battle remains exact','first-mode storage unaffected']},null,2)+'\n');
+await writeFile(new URL('mechanics.json',out),JSON.stringify({method:'Deterministic collision/drop fixtures, real profile storage, frozen pre-feature model; no human fun or physical-phone claim',missSeed,checks:['first eligible drop guarantees three rounds','single roll per vehicle and no stock overwrite','25 percent seeded probability and three-miss pity','both formations consume exactly three bonus shots alongside ordinary fire','homing retarget and fixed range','shield intercepts and occludes splash; no splash across parts','atomic save rollback and duplicate checkpoint','cold restore, carry across waves/maps/formations and no retry refill','invalid ammo and projectile fields rejected','frozen old live battle remains exact','first-mode storage unaffected']},null,2)+'\n');
 console.log('Citadel rockets: drops/pity, both formations, homing and shields, three rounds, carry, exact resume and atomic saves passed.');
