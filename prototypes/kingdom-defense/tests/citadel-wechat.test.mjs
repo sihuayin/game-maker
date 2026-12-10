@@ -10,8 +10,8 @@ const key='kingdom-defense-citadel-v1',storage=new Map([['kingdom-defense-siege-
 try {
   execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_GAME_MODE:'citadel',KINGDOM_WECHAT_OUTPUT:dir},stdio:'pipe'});
   const bundle=await readFile(path.join(dir,'game.js'),'utf8');
-  const routeScope=vm.createContext({});vm.runInContext(await readFile(new URL('../citadel/config.js',import.meta.url),'utf8')+';this.config=CitadelConfig;',routeScope);
-  const C=routeScope.config;
+  const routeScope=vm.createContext({});for(const name of ['config','model'])vm.runInContext(await readFile(new URL(`../citadel/${name}.js`,import.meta.url),'utf8'),routeScope);
+  const {C,M}=vm.runInContext('({C:CitadelConfig,M:CitadelModel})',routeScope);
   let refuse=false;
   async function launch(width=667,height=375,packageFail=false,isolated=false) {
     const selectedKey=isolated?key+'-playtest':key;
@@ -82,7 +82,7 @@ try {
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
     if(s.loadout.artillery===1&&(s.stats.cannonShots??0)>0&&(s.stats.cannonBursts??0)>0)sawCannon=true;
-    if((s.rockets?.ammo??0)>0&&game.labels().some(t=>/火箭.*追加齐射/.test(t)))sawRocketAmmo=true;
+    if((s.rockets?.ammo??0)>0&&game.labels().some(t=>/^火箭 [123]\/3$/.test(t)))sawRocketAmmo=true;
     if(!firstRocketSave&&s.rockets?.ammo===3&&!(s.stats.rocketShots>0))firstRocketSave=storage.get(key);
     if(s.bullets.some(b=>b.rocket))sawRocketFlight=true;
     if((s.stats.rocketBursts??0)>0)sawRocketImpact=true;
@@ -145,10 +145,15 @@ try {
   for(const [w,h]of [[568,320],[667,375]]){
     storage.set(key,firstRocketSave);const small=await launch(w,h),ordinals=new Set();let exhausted=false,additive=false;
     small.tap('继续战斗');
+    const actualBreak=small.value().active.events.findLast(e=>e.kind==='part-destroyed'&&['shield','horn','cannon'].includes(e.part)),resultText={shield:'盾已破，箭路打通',horn:'号角已毁，停止增援',cannon:'投石架已毁，停止炮击'}[actualBreak?.part];
+    assert.ok(resultText&&small.labels().some(t=>t.includes(resultText)),`first earned rocket box preserves actual ${actualBreak?.part} break; labels: ${small.labels().join(' / ')}`);
+    const ammoBadge=small.point('火箭 3/3'),dismantle=small.point(small.labels().find(t=>t.includes(resultText)));
+    assert.ok(ammoBadge&&dismantle&&ammoBadge.y<dismantle.y-16,'ammo badge has a separate row from the dismantle fact');
+    assert.ok(ammoBadge.x>=0&&ammoBadge.x<=w&&ammoBadge.y>=0&&ammoBadge.y<=h);
     for(let i=0;i<1200&&(!exhausted||ordinals.size<3);i++){
       small.step();const active=small.value().active;
       for(const t of small.labels())if(/^火箭追加 [123]\/3$/.test(t))ordinals.add(Number(t.match(/[123]/)[0]));
-      if(small.labels().includes('火箭已用尽 · 常规火力继续'))exhausted=true;
+      if(small.labels().includes('火箭已用尽'))exhausted=true;
       if(active.bullets.some(b=>b.rocket)&&active.bullets.some(b=>b.shell&&b.head===0))additive=true;
     }
     assert.deepEqual([...ordinals].sort(),[1,2,3],`${w}: each actual launch is labeled`);
@@ -160,6 +165,17 @@ try {
       const start=small.labels().find(t=>/^迎击第\d波$/.test(t));if(start)small.tap(start);small.step();
     }
     assert.ok(result,'small-screen trial reaches actual results');
+  }
+  // Real model fixture in the generated package: distinguish a chosen chassis
+  // from the shield that physically intercepts it, then exercise native focus.
+  const originalRocketProfile=JSON.parse(firstRocketSave);
+  for(const [w,h]of [[568,320],[667,375]]){
+    const profile=structuredClone(originalRocketProfile),state=M.create(3,profile,'native-occlusion',2);state.routeVersion=1;state.phase='wave';state.wave=1;state.queue=[{at:999,lane:'west',hp:1}];state.guardCooldown=999;state.cooldown=999;state.cannonReadyAt=999;
+    const vehicle=M.makeMachine(state,{type:'supply',lane:'west',d:M.route(state,'west').length-220,hp:50000,shield:5000,horn:5000});vehicle.speed=0;
+    for(let i=0;i<5;i++)M.advance(state,.02);profile.active=state;storage.set(key,JSON.stringify(profile));
+    const local=await launch(w,h);local.tap('继续战斗');assert.ok(local.labels().some(t=>/瞄准车架 · 木盾挡路/.test(t)),'native UI distinguishes intent from real interception');
+    local.tap('拆车架');for(let i=0;i<4;i++)local.step();assert.equal(local.value().active.focus,'horn');assert.ok(local.labels().some(t=>/号角/.test(t)));
+    local.tap('断援军');assert.equal(local.value().active.focus,'hull');assert.equal(local.errors.length,0);
   }
   storage.set(key,fullSave);game=await launch();
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');

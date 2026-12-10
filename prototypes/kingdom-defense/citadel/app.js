@@ -189,7 +189,7 @@ const CitadelApp = (() => {
       }
       controls.push({id:'minimap',label:'战场小地图',...map});
     }
-    function footer(){
+    function footer(aims=[]){
       minimap();
       const start=ui.hud.buttons.find(b=>b.id==='start'),scout=ui.hud.buttons.find(b=>b.id==='scout'),preparing=screen==='workshop';
       const options=CitadelModel.focusOptions(game),focus=options.includes(game.focus)?game.focus:'hull',labels={hull:'拆车架',horn:'断援军',cannon:'废投石'};
@@ -199,10 +199,22 @@ const CitadelApp = (() => {
       const map=ui.hud.map,left=map?map.x+map.w+8:(insets.left??0)+12,right=scout.x-8;
       const cue=CitadelModel.cue(game),cars=game.machines.filter(m=>!m.dead),horns=cars.filter(m=>m.parts.some(p=>p.kind==='horn'&&!p.dead)).length,cannons=cars.filter(m=>m.fire>0).length;
       const stage=cue?`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title}`:'拖动战场 · 小地图定位';
-      const lesson=CitadelModel.dismantleNotice(game)?.text,march=game.routeVersion>=6?CitadelModel.marching(game):null;
+      const lesson=CitadelModel.dismantleNotice(game)?.text,aim=CitadelModel.aimNotice(game,aims),march=game.routeVersion>=6?CitadelModel.marching(game):null;
       const progress=march?.total&&!CitadelModel.threats(game).length?`远处集结 · 在途 ${march.total} · 拖动查看`:`${stage}${march?.total?` · 在途${march.total}`:''}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`;
-      const rocketAmmo=game.rockets?.ammo??0,ammoMessage=rocketAmmo>0?`火箭 ${rocketAmmo}/3 · ${game.rockets.version===2?'追加齐射':'自动发射'}${right-left>=300?' · 余弹跨关保留':''}`:game.effects.some(f=>f.kind==='rocket-empty')?'火箭已用尽 · 常规火力继续':'';
-      if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(ammoMessage||(preparing?(notice||goalText()||(game.level?forecast():'远端旗帜出兵 · 沿长路集结')):lesson||progress),left+8,start.y+start.h-16,right-left-16,11,ammoMessage?KINGDOM_UI.gold:KINGDOM_UI.cream);}
+      const rocketAmmo=game.rockets?.ammo??0,ammoEmpty=game.effects.some(f=>f.kind==='rocket-empty');
+      const ammoMessage=rocketAmmo>0?`火箭 ${rocketAmmo}/3`:'火箭已用尽';
+      if(right-left>=90){
+        const near=CitadelModel.threats(game).find(t=>t.distance<100),urgent=near?`${CitadelConfig.directions[near.lane].name} · 城门告急`:cue?.upcoming?`${cue.seconds}秒后 · ${cue.title}`:'';
+        const message=preparing?(notice||goalText()||(game.level?forecast():'远端旗帜出兵 · 沿长路集结')):lesson||urgent||aim?.text||progress;
+        drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(message,left+8,start.y+start.h-16,right-left-16,11,lesson?KINGDOM_UI.gold:urgent||aim?.blocked?KINGDOM_UI.danger:KINGDOM_UI.cream);
+      }
+      // Ammo has its own compact badge. It never replaces a dismantle result,
+      // incoming threat, or the next-wave forecast in the shared message strip.
+      if(rocketAmmo>0||ammoEmpty){
+        const w=rocketAmmo>0?98:116,x=start.x+start.w-w,y=start.y-29;
+        drawKingdomBattlePanel(ctx,x,y,w,24);drawKingdomGlyph(ctx,'blast',x+13,y+12,13,KINGDOM_UI.gold);
+        fit(ammoMessage,x+25,y+12,w-29,11,KINGDOM_UI.gold);
+      }
       if(!preparing&&cue&&(cue.upcoming||game.waveClock-cue.at<1.4)&&game.phase==='wave')drawKingdomText(ctx,`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title} · ${cue.lanes.map(id=>CitadelConfig.directions[id].name).join('／')}`,ui.safe.x+ui.safe.w/2,ui.safe.y+18,16,KINGDOM_UI.gold,'center',ui.safe.w-20);
       if(game.phase==='approach'||game.phase==='recovery'){
         const message=game.phase==='approach'?`第${game.wave}波 · ${level().waves[game.wave-1].title}`:'回收战利品 · 城防成长保留';
@@ -515,7 +527,7 @@ const CitadelApp = (() => {
     function errorPanel(){const p=panel(520,226);text('城防进度暂时无法保存',p.x+20,p.y+33,21,KINGDOM_UI.ink,'left',true);fit(error,p.x+20,p.y+81,p.w-40,13,'#9a5d43');
       button('save-retry',game?'重试保存':'重新读取',p.x+20,p.y+145,(p.w-52)/2,46,{primary:true});button('backup','恢复上次备份',p.x+32+(p.w-52)/2,p.y+145,(p.w-52)/2,46);}
     function draw(){
-      const r=canvas.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1);width=r.width;height=r.height;
+      const r=canvas.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1),aims=game?CitadelModel.aiming(game):[];width=r.width;height=r.height;
       insets={left:0,right:0,top:0,bottom:0,...window.kingdomInsets?.()};
       if(canvas.width!==Math.round(width*d)||canvas.height!==Math.round(height*d)){canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);}
       ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,width,height);ctx.fillStyle='#3b5934';ctx.fillRect(0,0,width,height);controls=[];
@@ -530,7 +542,7 @@ const CitadelApp = (() => {
       else if(screen==='trial-reset')resetTrialPanel();
       else if(game){
         ui=CitadelView.layout(width,height,insets,game,camera.fit);mapRect=ui.frame;view=CitadelView.viewport(ui.frame,ui.safe,camera);
-        CitadelArt.battle(ctx,game,mapRect,{view,safe:ui.safe,planning:['workshop','arsenal','loadouts'].includes(screen),growthFlash:celebration/3,reduced:!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches});header();footer();
+        CitadelArt.battle(ctx,game,mapRect,{view,safe:ui.safe,aims,planning:['workshop','arsenal','loadouts'].includes(screen),growthFlash:celebration/3,reduced:!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches});header();footer(aims);
         if(routesOpen&&screen==='battle'&&!paused&&!error)roadPanel();
         if(!error){
           if(screen==='confirm'){controls=[];confirmPanel();}
@@ -553,6 +565,7 @@ const CitadelApp = (() => {
       if(screen==='workshop'&&game.growth)summary+=`，${CitadelConfig.growthSummary(game.growth)?.title??''}`;
       if(game?.loadout.artillery&&['workshop','battle'].includes(screen))summary+=`，1门守城炮，${game.heads.length-1}座弩，炮击范围清群`;
       if((game?.rockets?.ammo??0)>0)summary+=`，炼金火箭弹${game.rockets.ammo}发，${game.rockets.version===2?'普通攻击追加火箭':'自动发射'}，剩余跨关保留`;
+      if(screen==='battle'&&!paused){const result=CitadelModel.dismantleNotice(game),aim=CitadelModel.aimNotice(game,aims);if(result||aim)summary+=`，${result?.text??aim.text}`;}
       if(playtest)summary='试玩档，'+summary;
       canvas.setAttribute?.('aria-label',summary);
       const next=JSON.stringify([controls,summary]);if(next!==signature){signature=next;onControls(controls.map(c=>({...c})),summary);}

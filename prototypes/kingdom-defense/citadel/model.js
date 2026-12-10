@@ -127,7 +127,8 @@ const CitadelModel = (() => {
     // Older snapshots used the part kind as the event name; accept both shapes
     // without rewriting a saved battle or inventing a destroyed part.
     const part=e=>e?.kind==='part-destroyed'?e.part:e?.kind;
-    const recent=[...s.events].reverse().find(e=>['shield','horn','cannon'].includes(part(e))&&s.lanes.includes(e.lane)&&Number.isFinite(e.at)&&s.clock>=e.at&&s.clock-e.at<3.2);
+    // Events round to hundredths; accept that rounding on the first frame.
+    const recent=[...s.events].reverse().find(e=>['shield','horn','cannon'].includes(part(e))&&s.lanes.includes(e.lane)&&Number.isFinite(e.at)&&s.clock+.006>=e.at&&s.clock-e.at<3.2);
     if(!recent)return null;
     return {kind:part(recent),lane:recent.lane,text:`${CitadelConfig.directions[recent.lane].name} · ${{shield:'盾已破，箭路打通',horn:'号角已毁，停止增援',cannon:'投石架已毁，停止炮击'}[part(recent)]}`};
   }
@@ -216,12 +217,42 @@ const CitadelModel = (() => {
     return true;
   }
   function delta(a,b) {return Math.atan2(Math.sin(b-a),Math.cos(b-a));}
-  function cannonBattery(s,dt){
-    const h=s.heads[0],lane=threatLane(s),list=targets(s,lane),first=list[0];if(!first)return;
-    let target=first;
+  function cannonTarget(s,lane){
+    const list=targets(s,lane),first=list[0];if(!first)return null;
     if(!first.kind&&homeDistance(s,first)>=120&&first.hp<CitadelConfig.power(s.loadout.attack)*.6){
-      target=list.find(t=>!t.kind&&t.hp>first.hp&&homeDistance(s,t)<=homeDistance(s,first)+48)??first;
+      return list.find(t=>!t.kind&&t.hp>first.hp&&homeDistance(s,t)<=homeDistance(s,first)+48)??first;
     }
+    return first;
+  }
+  // Read the head's current aim, never its requested focus alone. A target
+  // which has died/moved since the last update is omitted until reacquired.
+  // The lead ray uses the same rotated rectangles and first rail as fire().
+  function aiming(s){
+    if(s.phase!=='wave')return [];
+    const mounts=CitadelConfig.mounts(s.heads.length),units=all(s),p=s.loadout;
+    return s.heads.flatMap((h,head)=>{
+      if(!h.lane)return [];
+      const cannon=CitadelConfig.cannonHead(p,head),target=cannon&&p.batteryVersion===2?cannonTarget(s,h.lane):(p.batteryVersion===2?bowTargets(s,h.lane):targets(s,h.lane))[0];
+      if(!target)return [];
+      const origin={x:s.home.x+mounts[head].x,y:s.home.y+mounts[head].y},a=Math.atan2(target.y-origin.y,target.x-origin.x);
+      if(Math.abs(delta(h.aim,a))>.015)return [];
+      const missile=head===0&&s.rockets?.version===1&&s.rockets.ammo>0,pierce=!cannon&&!missile&&p.weapon==='pierce',rail=pierce&&CitadelConfig.evolved(p)?-7:0;
+      const from={x:origin.x-Math.sin(a)*rail,y:origin.y+Math.cos(a)*rail},to={x:target.x-Math.sin(a)*rail,y:target.y+Math.cos(a)*rail};
+      const end=segment(from.x,from.y,to.x,to.y,target)??1;
+      const hits=units.filter(t=>t.id!==target.id&&withinRange(s,t)).map(t=>({t,hit:segment(from.x,from.y,to.x,to.y,t)})).filter(x=>x.hit!==null&&x.hit<end).sort((a,b)=>a.hit-b.hit);
+      const capacity=pierce?(CitadelConfig.evolved(p)?6:4):1,shield=hits.slice(0,capacity).find(x=>x.t.kind==='shield');
+      return [{head,lane:h.lane,target,from,turning:Math.abs(delta(h.angle,h.aim))>.14,shield:shield?.t??null,through:!!shield&&pierce&&hits.indexOf(shield)<capacity-1,
+        intercept:shield?{x:from.x+(to.x-from.x)*shield.hit,y:from.y+(to.y-from.y)*shield.hit}:null}];
+    });
+  }
+  function aimNotice(s,aims=aiming(s)){
+    const a=aims.find(a=>a.shield&&!a.through)??aims.find(a=>a.target.kind===s.focus)??aims.find(a=>a.target.kind);
+    if(!a)return null;
+    const lane=CitadelConfig.directions[a.lane].name,name=a.target.name??CitadelConfig.troops[a.target.type].name;
+    return {head:a.head,target:a.target.id,blocked:!!a.shield&&!a.through,text:`${lane} · ${a.turning?'转向':'瞄准'}${name}${a.shield?(a.through?' · 贯穿木盾':s.loadout.weapon==='fan'&&!CitadelConfig.cannonHead(s.loadout,a.head)?' · 主箭受盾':' · 木盾挡路'):''}`};
+  }
+  function cannonBattery(s,dt){
+    const h=s.heads[0],lane=threatLane(s),target=cannonTarget(s,lane);if(!target)return;
     const mount=CitadelConfig.mounts(s.heads.length)[0];h.lane=lane;h.aim=Math.atan2(target.y-s.home.y-mount.y,target.x-s.home.x-mount.x);
     h.angle+=Math.sign(delta(h.angle,h.aim))*Math.min(Math.abs(delta(h.angle,h.aim)),dt*5.2);
     if(s.clock>=(s.cannonReadyAt??0)&&Math.abs(delta(h.angle,h.aim))<=.14){fire(s,0,lane,target);s.stats.shots++;log(s,'battery-fired',{lanes:[lane],cannon:true});}
@@ -498,5 +529,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
+  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
 })();
