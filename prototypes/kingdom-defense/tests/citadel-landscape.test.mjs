@@ -34,7 +34,7 @@ const oldRoad=M.route(legacy,'north');M.spawn(legacy,{lane:'north',d:oldRoad.len
 const raw=copy(legacy),restored=M.restore(raw);assert.deepEqual(copy(restored),raw);
 for(let i=0;i<50;i++){M.advance(legacy,.02);M.advance(restored,.02);}assert.deepEqual(copy(legacy),copy(restored));
 assert.equal(restored.routeVersion,2);assert.equal(restored.machines[0].stopD,undefined,'old deployment is not rewritten while fighting');
-restored.phase='workshop';M.equip(restored,P.empty());M.begin(restored,P.empty());assert.equal(restored.routeVersion,3);assert.deepEqual(copy(M.route(restored,'north').start),copy(C.route(restored.home,'north',3).start));
+restored.phase='workshop';M.equip(restored,P.empty());M.begin(restored,P.empty());assert.equal(restored.routeVersion,C.routeVersion);assert.deepEqual(copy(M.route(restored,'north').start),copy(C.route(restored.home,'north').start));
 
 // Sideways batteries must expose their actual parts before bombardment starts.
 const deployments=[];

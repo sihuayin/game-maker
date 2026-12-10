@@ -3,7 +3,7 @@
 // Presentation coordinates only; combat continues in the fixed 1040 × 600 world.
 const CitadelView = (() => {
   const world={w:1040,h:600},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  function create(home,lanes,routeVersion=3){
+  function create(home,lanes,routeVersion=CitadelConfig.routeVersion){
     lanes??=CitadelConfig.levels.find(l=>l.home.x===home.x&&l.home.y===home.y)?.lanes??Object.keys(CitadelConfig.directions);
     const roads=lanes.flatMap(id=>CitadelConfig.route(home,id,routeVersion).points);
     const left=Math.max(0,Math.min(home.x-90,...roads.map(p=>p.x-75)));

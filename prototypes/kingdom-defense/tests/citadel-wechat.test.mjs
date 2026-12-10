@@ -56,7 +56,7 @@ try {
   game=await launch();assert.equal(game.value().attack,1);assert.ok(game.labels().includes('迎击第1波'));
   game.tap('迎击第1波');for(let i=0;i<80;i++)game.step();
   const battle=game.value().active,curve=C.route(battle.home,'west'),oldRoad=C.route(battle.home,'west',1);
-  const bend=C.sampleRoute(curve,curve.length-280),bendView=game.view();
+  const bend=curve.points.filter(p=>Math.hypot(p.x-home.x,p.y-home.y)>110&&Math.hypot(p.x-home.x,p.y-home.y)<330).sort((a,b)=>C.routeDistance(oldRoad,b).distance-C.routeDistance(oldRoad,a).distance)[0],bendView=game.view();
   assert.ok(C.routeDistance(oldRoad,bend).distance>35,'test touch lies visibly off the old straight road');
   game.tapAt(bendView.offset[0]+bend.x*bendView.scale[0],bendView.offset[1]+bend.y*bendView.scale[1]);
   assert.equal(game.value().active.priority,'west','native battlefield touch selects the curved centerline');
@@ -78,7 +78,7 @@ try {
     if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → ')))sawUpgradeFeedback=true;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
-    assert.equal(s.routeVersion,3);
+    assert.equal(s.routeVersion,C.routeVersion);
     if(s.assault?.current>=0)stages.add(s.assault.groups[s.assault.current].id);
     for(const m of s.machines){
       const id=`${s.runId}:${m.id}`,previous=seenVehicles.get(id);vehicleTypes.add(m.type);

@@ -12,7 +12,7 @@ const CitadelModel = (() => {
     const level=CitadelConfig.levels[index];
     if (!level) throw new Error('关卡不存在');
     const goal=CitadelConfig.replayGoal(index),replay=goal&&profile.cleared?.includes(index)?{objective:{id:goal.id,limit:goal.limit,advancedLimit:goal.advancedLimit}}:{};
-    return {version:5,routeVersion:3,level:index,runId,seed:seed>>>0,...replay,home:{...level.home},lanes:[...level.lanes],losses:losses(level.lanes),legacyDamage:0,milestones:{},
+    return {version:5,routeVersion:CitadelConfig.routeVersion,level:index,runId,seed:seed>>>0,...replay,home:{...level.home},lanes:[...level.lanes],losses:losses(level.lanes),legacyDamage:0,milestones:{},
       phase:'workshop',wave:0,lives:30,maxLives:30,clock:0,waveClock:0,transition:0,
       loadout:loadout(profile),heads:makeHeads(profile.heads??1),served:[],volley:null,priority:'auto',focus:'hull',angle:-Math.PI,aim:-Math.PI,cooldown:0,guardCooldown:0,
       enemies:[],machines:[],bullets:[],queue:[],effects:[],blasts:[],shotMarks:[],events:[],
@@ -20,7 +20,7 @@ const CitadelModel = (() => {
   }
   function loadout(p) {const tier=CitadelConfig.itemRank(p);return {attack:p.attack,speed:p.speed,heads:p.heads??1,weapon:p.weapon,core:p.core,item:p.item,...(tier>1?{itemTier:tier}:{})};}
   function equip(s,p) {
-    if(s.phase==='workshop')s.routeVersion=3;
+    if(s.phase==='workshop')s.routeVersion=CitadelConfig.routeVersion;
     s.loadout=loadout(p);const previous=s.heads??[];
     s.heads=makeHeads(s.loadout.heads,s.angle).map((h,i)=>previous[i]??h);s.volley=null;s.served=[];
   }
@@ -73,7 +73,7 @@ const CitadelModel = (() => {
   }
   function begin(s,p) {
     if(s.phase!=='workshop'||s.wave>=3)return false;
-    equip(s,p);s.routeVersion=3;s.wave++;s.waveClock=0;s.transition=1.7;s.phase='approach';
+    equip(s,p);s.wave++;s.waveClock=0;s.transition=1.7;s.phase='approach';
     s.enemies=[];s.machines=[];s.bullets=[];s.blasts=[];s.effects=[];s.shotMarks=[];s.cooldown=0;s.pending=null;delete s.growth;delete s.armoryReward;delete s.frostShots;
     const plan=CitadelConfig.assault(s.level,s.wave,s.seed);
     s.assault={version:plan.version,variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
@@ -323,7 +323,7 @@ const CitadelModel = (() => {
   function valid(s) {
     if(s?.version>=1&&s?.version<=4){try{return valid(migrate(s));}catch{return false;}}
     if(!s||s.version!==5||!Number.isInteger(s.level)||!CitadelConfig.levels[s.level]||typeof s.runId!=='string'||s.runId.length>100||!['workshop','approach','wave','recovery','won','lost'].includes(s.phase))return false;
-    if(s.routeVersion!==undefined&&![1,2,3].includes(s.routeVersion))return false;
+    if(s.routeVersion!==undefined&&![1,2,3,4].includes(s.routeVersion))return false;
     if(!Number.isInteger(s.wave)||s.wave<0||s.wave>3||!Number.isInteger(s.lives)||s.lives<0||s.lives>30||s.maxLives!==30)return false;
     const level=CitadelConfig.levels[s.level];
     if(JSON.stringify(s.home)!==JSON.stringify(level.home)||JSON.stringify(s.lanes)!==JSON.stringify(level.lanes)||!['auto',...s.lanes].includes(s.priority)||!['hull','horn','cannon'].includes(s.focus))return false;
