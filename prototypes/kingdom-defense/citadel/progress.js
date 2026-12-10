@@ -5,15 +5,20 @@ const CitadelProgress = (() => {
   const empty=()=>({version:1,campaignVersion:2,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
     unlocked:0,cleared:[],bestLives:{},replays:{},unlocks:['base','none'],muted:false,active:null,
     arsenal:{rng:0x4d595df4,totals:{waves:0,shields:0,kills:0},claimed:[],journal:[]},bonusClaims:[]});
+  function replayStatus(p,g){
+    const r=p.replays?.[g.id],achieved=record=>!!record&&record.value<=record.limit;
+    return {base:achieved(r?.best),advanced:achieved(r?.advanced?.best)};
+  }
   function campaign(p){
     const chapters=CitadelConfig.chapters.map((name,i)=>{
       const ids=Array.from({length:5},(_,j)=>i*5+j),cleared=ids.filter(id=>p.cleared.includes(id)).length,perfect=ids.filter(id=>p.bestLives[id]===30).length;
       return {name,cleared,perfect,complete:cleared===5};
     });
-    const cleared=p.cleared.length,perfect=chapters.reduce((n,c)=>n+c.perfect,0),goals=CitadelConfig.replayGoals.filter(g=>{const r=p.replays?.[g.id]?.best;return r&&r.value<=r.limit;}).length;
+    const cleared=p.cleared.length,perfect=chapters.reduce((n,c)=>n+c.perfect,0),goals=CitadelConfig.replayGoals.filter(g=>replayStatus(p,g).base).length,advancedGoals=CitadelConfig.replayGoals.filter(g=>replayStatus(p,g).advanced).length;
     const next=CitadelConfig.levels.findIndex((_,i)=>!p.cleared.includes(i));
     const improve=[...p.cleared].filter(i=>(p.bestLives[i]??0)<30).sort((a,b)=>(p.bestLives[a]??0)-(p.bestLives[b]??0)||a-b)[0];
-    return {chapters,cleared,perfect,goals,complete:cleared===15,next:next>=0?next:improve??null};
+    const open=CitadelConfig.replayGoals.filter(g=>p.cleared.includes(g.level)),nextGoal=open.find(g=>!replayStatus(p,g).base)??open.find(g=>!replayStatus(p,g).advanced);
+    return {chapters,cleared,perfect,goals,advancedGoals,complete:cleared===15,next:next>=0?next:improve??null,nextGoal:nextGoal?.id??null};
   }
   function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2){if(p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);p.campaignVersion=2;}return p;}
   function valid(p) {
@@ -27,8 +32,11 @@ const CitadelProgress = (() => {
       if(!p.replays||typeof p.replays!=='object'||Array.isArray(p.replays))return false;
       for(const [id,r]of Object.entries(p.replays)){
         const g=CitadelConfig.replayGoals.find(g=>g.id===id);if(!g||!p.cleared.includes(g.level)||!r||!r.best||!r.last)return false;
-        for(const record of [r.best,r.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||!CitadelModel.validLoadout(record.loadout))return false;
-        if(r.best.value>r.last.value)return false;
+        if(r.advanced!==undefined&&(!r.advanced||!r.advanced.best||!r.advanced.last))return false;
+        for(const track of [r,...(r.advanced?[r.advanced]:[])]){
+          for(const record of [track.best,track.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||!CitadelModel.validLoadout(record.loadout))return false;
+          if(track.best.value>track.last.value)return false;
+        }
       }
     }
     if(p.arsenal){const a=p.arsenal;if(!Number.isInteger(a.rng)||a.rng<0||a.rng>4294967295||!a.totals||['waves','shields','kills'].some(k=>!Number.isSafeInteger(a.totals[k])||a.totals[k]<0)||!Array.isArray(a.claimed)||a.claimed.some(id=>!CitadelConfig.challenges.some(c=>c.id===id))||new Set(a.claimed).size!==a.claimed.length||!Array.isArray(a.journal)||a.journal.length>8||a.journal.some(t=>typeof t!=='string'||t.length>100))return false;}
@@ -87,7 +95,11 @@ const CitadelProgress = (() => {
           const previous=p.replays?.[goal.id];
           if(previous?.last.runId!==s.runId){
             const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,runId:s.runId,seed:s.seed,lives:s.lives,loadout:copy(s.loadout)};
-            p.replays??={};p.replays[goal.id]={last:record,best:previous&&previous.best.value<=record.value?previous.best:record};
+            const ranked=(prior,entry)=>({last:entry,best:prior&&prior.best.value<=entry.value?prior.best:entry});
+            const updated=ranked(previous,record);
+            if(previous?.advanced)updated.advanced=previous.advanced;
+            if(s.objective.advancedLimit!==undefined)updated.advanced=ranked(previous?.advanced,{...record,limit:s.objective.advancedLimit});
+            p.replays??={};p.replays[goal.id]=updated;
           }
         }
         if(!p.cleared.includes(s.level)) {
@@ -153,5 +165,5 @@ const CitadelProgress = (() => {
     }
     return {load,save,launch,resetTrial,equip,equipLoadout,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,campaign};
+  return {key,create,valid,empty,campaign,replayStatus};
 })();

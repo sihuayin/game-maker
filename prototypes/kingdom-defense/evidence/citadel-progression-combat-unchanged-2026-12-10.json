@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "baseline": "a2af48f",
+  "method": "byte equality of five unchanged combat/growth reports against preceding tempo validation; tempo comparison JSON equality; replay objectives and native save shape intentionally add advanced goals",
+  "reports": [
+    {
+      "report": "citadel-rhythm-experience-2026-12-10.json",
+      "sha256": "f19cfb8b417d62f6d6171f6bf9261c3be9c33823b52b4fa0911cdd3fec4acd3c",
+      "byteIdentical": true
+    },
+    {
+      "report": "citadel-rhythm-growth-cadence-2026-12-10.json",
+      "sha256": "b0e685f2ab7ca7b41d13692cc6af0867cfd2f2af284212aaf7ba116ba7484ffd",
+      "byteIdentical": true
+    },
+    {
+      "report": "citadel-rhythm-loadouts-2026-12-10.json",
+      "sha256": "7e1fd3e8f0272938e0f8be654c2d13954d575f2dd1e9a579cf97fd84079cc720",
+      "byteIdentical": true
+    },
+    {
+      "report": "citadel-rhythm-2026-12-10.json",
+      "sha256": "d1ba222d65480330143b0ad232c9f632a3d658fdf1f1cdd4401614f3136e95d1",
+      "byteIdentical": true
+    },
+    {
+      "report": "citadel-release-playability-2026-12-10.json",
+      "sha256": "c838184f97d00002e47e6a96d613e219eb868239e83621a4ffecba2a043dbc9a",
+      "byteIdentical": true
+    }
+  ],
+  "tempoComparisonUnchanged": true
+}

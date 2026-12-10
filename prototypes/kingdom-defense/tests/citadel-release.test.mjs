@@ -6,7 +6,7 @@ const api=await model(),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 // The campaign view is derived from earned records; viewing it never awards
 // progress, spends currency, replaces the current battle or fills missing scores.
 const fresh=P.empty(),original=copy(fresh);
-assert.deepEqual(copy(P.campaign(fresh)),{chapters:copy(C.chapters).map(name=>({name,cleared:0,perfect:0,complete:false})),cleared:0,perfect:0,goals:0,complete:false,next:0});
+assert.deepEqual(copy(P.campaign(fresh)),{chapters:copy(C.chapters).map(name=>({name,cleared:0,perfect:0,complete:false})),cleared:0,perfect:0,goals:0,advancedGoals:0,complete:false,next:0,nextGoal:null});
 assert.deepEqual(copy(fresh),original);
 const old={...P.empty(),unlocked:5,cleared:[0,1,2,3,4],bestLives:{0:30,1:28,2:30,3:29,4:20}};delete old.replays;
 assert.equal(P.campaign(old).next,5);assert.equal(P.campaign(old).chapters[0].complete,true);assert.equal(P.campaign(old).perfect,2);

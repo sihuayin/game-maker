@@ -48,6 +48,9 @@ try {
   assert.ok(!game.labels().some(t=>['提升攻击','提升攻速','扩建弩头'].includes(t)),'growth cards are read-only');
   const beforeAttributeTap=storage.get(key);game.tap('攻击');assert.equal(storage.get(key),beforeAttributeTap,'tapping an attribute cannot spend or upgrade');
   assert.ok(game.labels().includes('城防工坊'),'tapping the magnified castle shows automatic attributes');game.tap('收起');assert.ok(game.labels().includes('工坊'));
+  game.tap('工坊');game.tap('军械配装');const beforeGrowthView=storage.get(key);
+  game.tap('城防成长');assert.ok(game.labels().some(t=>t.includes('下次自动提升攻速')));assert.ok(game.labels().some(t=>t.includes('还需')&&t.includes('第2座弩头')));
+  assert.equal(storage.get(key),beforeGrowthView,'growth preview never spends materials or awards progress');game.tap('返回工坊');game.tap('返回');
   assert.equal(game.value().attack,1);assert.equal(game.value().materials,0,'initial growth is automatic');
   game=await launch();assert.equal(game.value().attack,1);assert.ok(game.labels().includes('迎击第1波'));
   game.tap('迎击第1波');for(let i=0;i<80;i++)game.step();
@@ -129,13 +132,16 @@ try {
   assert.ok(game.labels().some(t=>t.includes('压制投石')));game.tap('下一项');
   assert.ok(game.labels().some(t=>t.includes('迅速拆车')));game.tap('重守第7关');
   assert.equal(game.value().active.objective.id,'convoy-time');
+  assert.equal(game.value().active.objective.advancedLimit,50);
   for(let i=0;i<12000&&game.value().active.phase!=='won';i++){
     if(game.labels().some(t=>/^迎击第\d波$/.test(t)))game.tap(game.labels().find(t=>/^迎击第\d波$/.test(t)));
     game.step();
   }
   assert.equal(game.value().active.phase,'won');assert.ok(game.value().replays['convoy-time']);
+  assert.ok(game.value().replays['convoy-time'].advanced,'new native replay keeps a separate advanced record');
   const replayRecord=game.value().replays['convoy-time'];game=await launch();assert.deepEqual(game.value().replays['convoy-time'],replayRecord);
-  game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));game.tap('返回地图');
+  game.tap('查看永久城防');game.tap('选择关卡');game.tap('守城挑战');assert.ok(game.labels().some(t=>t.startsWith('最佳 ')));assert.ok(game.labels().some(t=>t.startsWith('进阶 ≤50秒')));game.tap('返回地图');
+  game.tap('守城挑战');assert.ok(game.labels().some(t=>t.includes('50.04秒')),'displayed precision must distinguish a 50.04-second result from a 50-second limit');game.tap('返回地图');
   storage.set(key,fullSave);game=await launch();
   game.tap('选择关卡');game.tap('1 边境立足');game.tap('3 高地号角');
   const docked=game.view(),dockedState=storage.get(key),homeAtLeft=game.value().active.home;
@@ -197,7 +203,11 @@ try {
     game=await launch(w,h);game.tap('换装重守');game.tap('快捷配装');
     const label=game.labels().includes('装备连爆清群')?'装备连爆清群':'已装备';
     const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
-    game.tap(label);game.tap('返回工坊');assert.equal(game.errors.length,0);
+    game.tap(label);game.tap('返回工坊');
+    const growth=game.point('城防成长'),loadouts=game.point('快捷配装');assert.ok(growth.y<loadouts.y-40,'growth and loadout controls remain separate on short screens');
+    const beforePreview=storage.get(key);game.tap('城防成长');
+    assert.ok(game.labels().some(t=>t.includes('城防已满级')||t.includes('下次自动提升')));
+    assert.equal(storage.get(key),beforePreview);game.tap('返回工坊');assert.equal(game.errors.length,0);
     game.tap('选择关卡');game.tap('远征战绩');
     const campaignBack=game.point('返回地图'),campaignNext=game.point(game.labels().find(t=>/^重守第\d+关$/.test(t)));
     assert.ok(campaignBack.x+56<campaignNext.x-82,'campaign buttons are separate on small screens');

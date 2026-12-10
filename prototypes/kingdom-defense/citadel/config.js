@@ -33,9 +33,9 @@ const CitadelConfig = (() => {
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
     {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
   const replayGoals=[
-    {id:'convoy-time',level:6,name:'迅速拆车',metric:'seconds',limit:62,unit:'秒',rule:'守住三波，战斗用时不超过62秒',hint:'拆车、清兵、控制都可尝试；准备与回收时间不计入'},
-    {id:'cut-supply',level:9,name:'阻断增援',metric:'reinforcements',limit:12,unit:'名',rule:'守住三波，累计来援不超过12名',hint:'先断号角、快速拆车或范围波及，都能减少来援'},
-    {id:'silence-stones',level:14,name:'压制投石',metric:'stoneHits',limit:5,unit:'次',rule:'守住三波，投石命中城堡不超过5次',hint:'先废炮或尽快拆车；已发出的威胁仍需处理'},
+    {id:'convoy-time',level:6,name:'迅速拆车',metric:'seconds',limit:62,advancedLimit:50,unit:'秒',rule:'守住三波，战斗用时不超过62秒',hint:'拆车、清兵、控制都可尝试；准备与回收时间不计入'},
+    {id:'cut-supply',level:9,name:'阻断增援',metric:'reinforcements',limit:12,advancedLimit:6,unit:'名',rule:'守住三波，累计来援不超过12名',hint:'先断号角、快速拆车或范围波及，都能减少来援'},
+    {id:'silence-stones',level:14,name:'压制投石',metric:'stoneHits',limit:5,advancedLimit:3,unit:'次',rule:'守住三波，投石命中城堡不超过5次',hint:'先废炮或尽快拆车；已发出的威胁仍需处理'},
   ];
   const replayGoal=level=>replayGoals.find(g=>g.level===level);
   const goalValue=(s,g)=>g.metric==='seconds'?Math.round(s.clock*100)/100:g.metric==='reinforcements'?s.stats.reinforcements:s.stats.castleHits;
@@ -180,6 +180,19 @@ const CitadelConfig = (() => {
     const rank=profile[step.kind],price=step.kind==='heads'?headCost(rank):cost(rank);
     return {kind:step.kind,rank:rank+1,cost:price,name:{attack:'攻击',speed:'攻速',heads:'弩头'}[step.kind]};
   }
+  function growthOutlook(profile){
+    const p={attack:profile.attack,speed:profile.speed,heads:profile.heads},next=nextGrowth(p),steps=[];
+    if(!next)return {next:null,steps,milestone:null};
+    const effect=(before,after,kind)=>kind==='attack'?`箭力 ${power(before.attack)} → ${power(after.attack)}`:kind==='speed'?`装填 ${interval(before.speed,before.heads).toFixed(2)} → ${interval(after.speed,after.heads).toFixed(2)}秒`:`弩头 ${before.heads} → ${after.heads}座 · 分守更多道路`;
+    let total=0,milestone=null,step;
+    while((step=nextGrowth(p))){
+      const before={...p};p[step.kind]++;total+=step.cost;
+      if(steps.length<3)steps.push({...step,effect:effect(before,p,step.kind)});
+      const title=p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':!nextGrowth(p)?'城防满级':null;
+      if(title){milestone={title,remaining:Math.max(0,total-profile.materials),cost:total};break;}
+    }
+    return {next:{...next,effect:steps[0].effect,remaining:Math.max(0,next.cost-profile.materials),materials:Math.min(profile.materials,next.cost)},steps,milestone};
+  }
   function mounts(count=1) {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
   }
@@ -256,5 +269,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

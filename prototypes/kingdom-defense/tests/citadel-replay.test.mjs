@@ -6,14 +6,19 @@ for(const file of ['config','model','progress','playtest'])vm.runInContext(await
 const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',scope),copy=x=>JSON.parse(JSON.stringify(x));
 assert.equal(C.levels.length,15);assert.equal(C.replayGoals.length,3);
 const results=[];
-for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadouts))for(const seed of [1,2,3,4])for(const focus of ['hull',goal.level===14?'cannon':'horn']){
+for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadouts))for(const seed of [1,2,3,4,5,6,7,8])for(const focus of ['hull',goal.level===14?'cannon':'horn']){
   const profile={...P.empty(),attack:12,speed:12,heads:4,...parts,cleared:[goal.level]},s=M.create(goal.level,profile,'compare',seed);
-  assert.deepEqual(copy(s.objective),{id:goal.id,limit:goal.limit});
+  assert.deepEqual(copy(s.objective),{id:goal.id,limit:goal.limit,advancedLimit:goal.advancedLimit});
   for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}M.advance(s,.02);}
   assert.equal(s.phase,'won');assert.ok(M.valid(s));
-  results.push({goal:goal.id,gear,seed,focus,value:C.goalValue(s,goal),limit:s.objective.limit,achieved:C.goalValue(s,goal)<=s.objective.limit,lives:s.lives});
+  results.push({goal:goal.id,gear,seed,focus,value:C.goalValue(s,goal),limit:s.objective.limit,advancedLimit:s.objective.advancedLimit,achieved:C.goalValue(s,goal)<=s.objective.limit,advancedAchieved:C.goalValue(s,goal)<=s.objective.advancedLimit,lives:s.lives});
 }
-for(const goal of C.replayGoals)assert.ok(new Set(results.filter(r=>r.goal===goal.id&&r.achieved).map(r=>r.gear)).size>=2,'a challenge is not locked to one prescribed loadout');
+for(const goal of C.replayGoals){
+  const rows=results.filter(r=>r.goal===goal.id);
+  assert.ok(new Set(rows.filter(r=>r.achieved).map(r=>r.gear)).size>=2,'a challenge is not locked to one prescribed loadout');
+  assert.ok(new Set(rows.filter(r=>r.advancedAchieved).map(r=>r.gear)).size>=2,'advanced goals also have more than one equipment solution');
+  assert.ok(rows.some(r=>r.achieved&&!r.advancedAchieved),'advanced goals distinguish some ordinary successes at capped growth');
+}
 const armed={...P.empty(),attack:8,speed:8,heads:4,...C.loadouts.control,cleared:[9]},a=M.create(9,armed,'invariant',2),b=copy(a);delete b.objective;
 for(let i=0;i<1200;i++){
   if(a.phase==='workshop'){M.begin(a,armed);M.begin(b,armed);}
@@ -22,7 +27,7 @@ for(let i=0;i<1200;i++){
 const compared=copy(a);delete compared.objective;assert.deepEqual(compared,copy(b),'optional objectives do not change the combat model');
 assert.equal(M.create(9,{...armed,cleared:[]},'first').objective,undefined,'first clear remains ordinary campaign play');
 const resumed=M.restore(copy(a));for(let i=0;i<250;i++){M.advance(a,.02);M.advance(resumed,.02);}assert.deepEqual(copy(a),copy(resumed));
-for(const value of [null,[],{id:'silence-stones',limit:12},{id:'cut-supply',limit:NaN},{id:'cut-supply',limit:-1},{id:'cut-supply',limit:12,extra:1}]){const bad=copy(a);bad.objective=value;assert.equal(M.valid(bad),false);}
+for(const value of [null,[],{id:'silence-stones',limit:12},{id:'cut-supply',limit:NaN},{id:'cut-supply',limit:-1},{id:'cut-supply',limit:12,extra:1},...[-1,NaN,12,13,'6'].map(advancedLimit=>({id:'cut-supply',limit:12,advancedLimit}))]){const bad=copy(a);bad.objective=value;assert.equal(M.valid(bad),false);}
 
 // A synthetic cleared profile isolates persistence/error cases; battle metric
 // results above come from the real unchanged model, not these won fixtures.
@@ -54,5 +59,5 @@ full=true;assert.equal(cold.feedback(10,'synthetic-survey',answers),false);asser
 for(let n=0;n<23;n++)cold.feedback(7,'synthetic-'+n,answers);assert.equal(cold.report().feedback.length,20);
 cold.count('replay-start');cold.count('focus-change');cold.count('preset-switch');assert.equal(cold.report().funnel['replay-start'],1);
 assert.equal(T.create(storage,()=>3000,true).report().feedback.length,0);
-await writeFile(new URL('../evidence/citadel-replay-objectives-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'72 real-model capped-growth challenge comparisons: 3 goals × 3 loadouts × 4 seeds × 2 target policies. Separate synthetic profiles, storage errors and survey choices test persistence; no human survey, real phone or ad-revenue result.',results,checks:['two or more loadouts can achieve each optional goal','objective is available only after the map was cleared','objective leaves combat identical','snapshot owns target and resumes exactly','old progress loads without writes or invented records','best and latest won records retain actual battle loadout','failed saves roll back and repeated wins are idempotent','defeats cannot set records','voluntary local-only survey is validated, bounded and cold-restored','survey storage errors do not stop game progress']},null,2)+'\n');
-console.log('Citadel replay: 72 challenge comparisons, unchanged combat, earned access, records, save rollback and voluntary feedback passed.');
+await writeFile(new URL('../evidence/citadel-replay-objectives-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'144 real-model capped-growth challenge comparisons: 3 goals × 3 loadouts × 8 seeds × 2 target policies. Basic and advanced limits share unchanged combat. Separate synthetic profiles, storage errors and survey choices test persistence; no human survey, real phone or ad-revenue result.',results,checks:['two or more loadouts can achieve each basic and advanced goal','advanced goals distinguish some ordinary successes at capped growth','objective is available only after the map was cleared','objective leaves combat identical','snapshot owns target and resumes exactly','old progress loads without writes or invented records','best and latest won records retain actual battle loadout','failed saves roll back and repeated wins are idempotent','defeats cannot set records','voluntary local-only survey is validated, bounded and cold-restored','survey storage errors do not stop game progress']},null,2)+'\n');
+console.log('Citadel replay: 144 basic/advanced challenge comparisons, unchanged combat, earned access, records, save rollback and voluntary feedback passed.');
