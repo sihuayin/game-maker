@@ -1,0 +1,9 @@
+evalmachine.<anonymous>:500
+    if(s.machines?.some(m=>m.rocketRolled!==undefined&&(typeof m.rocketRolled!=='boolean'||!s.rockets)))return false;
+                   ^
+
+TypeError: s.machines?.some is not a function
+    at Object.valid (evalmachine.<anonymous>:500:20)
+    at file:///private/var/folders/mh/325x9glj5mgbdhsnm0wnp7lw0000gn/T/kingdom-citadel-release-Zgi1Hw/kingdom-defense/tests/citadel-assault.test.mjs:34:103
+
+Node.js v22.23.2

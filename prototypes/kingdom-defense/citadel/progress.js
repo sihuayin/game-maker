@@ -177,6 +177,16 @@ const CitadelProgress = (() => {
       recordGrowth(p.active,before,p);
       return write(p);
     }
+    function retry(state){
+      if(!profile)load();state??=profile.active;
+      if(!CitadelModel.valid(state)||state.phase!=='lost'||profile.active?.phase!=='lost'||profile.active.runId!==state.runId)throw new Error('只能重试当前失守关卡');
+      const p=copy(profile),s=CitadelModel.restore(p.active);settle(p,s);p.serial++;
+      p.active=CitadelModel.create(s.level,p,`citadel-${p.serial}`,s.seed);
+      // A retry retains the encounter and its recorded challenge limits. Earned
+      // growth and spent ammunition come from the latest failed checkpoint.
+      delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
+      return write(p);
+    }
     function resetTrial(){
       if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
       if(!profile)load();const p=empty(),before=attributes(p);p.showcases={};p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);recordGrowth(p.active,before,p);return write(p);
@@ -212,7 +222,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,resetTrial,equip,equipLoadout,formation,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,retry,resetTrial,equip,equipLoadout,formation,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,campaign,replayStatus,highlight};
 })();

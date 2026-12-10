@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {model,simulate} from './helpers/citadel-simulation.mjs';
-const api=await model(undefined,{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+// Keep this original bow-only/short-road comparison on its original weapons.
+// Current full-road bows AND mixed batteries are checked by scene-choice,
+// formation-campaign and the earned twenty-map campaign suites.
+const source=await readFile(new URL('../citadel/config.js',import.meta.url),'utf8');
+const api=await model(source.replace('const artillery={enabled:true','const artillery={enabled:false'),{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+assert.equal(C.artillery.enabled,false);
 
 // The campaign view is derived from earned records; viewing it never awards
 // progress, spends currency, replaces the current battle or fills missing scores.

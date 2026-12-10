@@ -16,6 +16,18 @@
 
 验证：`citadel-assault.test.mjs`、`citadel-auto-growth.test.mjs`、`citadel-growth.test.mjs`、`citadel-vehicles.test.mjs`、`citadel-battery.test.mjs`、`citadel-campaign-loop.test.mjs`、`citadel-rewarded.test.mjs` 、`citadel-fifteen-levels.test.mjs`、`citadel-shared-assets.test.mjs` 与 `citadel-wechat.test.mjs`，位于 `prototypes/kingdom-defense/tests/`。详情见[永久城防改造说明](../永久城防改造说明.md)。
 
+### 行军快进与原编队重守
+
+当前远端无交战时自动快进2倍，接敌前恢复所选速度；弹体、爆炸和拆解反馈按正常所选速度播放，旗帜出生、长路和积兵保留。失败可免费调整配装，重试保留编队种子、成长、奖励随机与实际余弹，从第1波重开；选关另开仍是新编队。挑战计时使用原模拟秒数。
+
+完整45项验收（包含炮、阵容、火箭、反馈、成长与重试）在一次临时副本运行，避免覆盖历史报告和玩家存档：
+
+```sh
+node prototypes/kingdom-defense/wechat/validate-citadel.mjs /tmp/citadel-release-checks
+```
+
+报告目录需不存在。需能读取本仓库历史Git对象，以完成旧快照与固定基线接续检查。真机与真实广告仍延后。[本轮实施与验证](../evidence/citadel-retry-pace-2026-12-10.md)。
+
 ### 最新：16—20关远征成长
 
 当前进一步采用编队v2与章节防护分档，重甲14→34、加固车架递进，金标总攻约半队精锐；按完整长路校准合击时差，仍从远端正常行军。预告显示兵数与防护类别，旧编队和未来增援保持原样到安全换波。详细数据与最新包体见[难度与成长验收](../evidence/citadel-difficulty-2026-12-10.md)及[20关调参表](../第二模式20关难度与成长调参表.md)。

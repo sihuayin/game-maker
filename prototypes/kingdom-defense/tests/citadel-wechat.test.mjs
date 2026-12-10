@@ -282,8 +282,10 @@ try {
   while(game.value().item!=='breaker')game.tap('切换道具');assert.equal(game.value().active.loadout.item,'breaker');
   assert.equal(game.value().heads,clears.at(-1).heads);game.tap('迎击第1波');
   for(let i=0;i<100;i++)game.step();game.tap('暂停');const normalClock=game.value().active.clock;
+  const expected=M.restore(game.value().active);let budget=.96;
+  while(budget+1e-9>=.02/M.marchRate(expected)){budget-=.02/M.marchRate(expected);M.advance(expected,.02);}
   game.tap('继续战斗');game.tap('1×');for(let i=0;i<25;i++)game.step();game.tap('暂停');
-  const accelerated=game.value().active.clock-normalClock;assert.ok(accelerated>.93&&accelerated<1.01,'two-times control doubles actual simulation progress');
+  const accelerated=game.value().active.clock-normalClock;assert.ok(Math.abs(game.value().active.clock-expected.clock)<.021&&accelerated>.93,'two-times control doubles presentation time budget, including safe march boundaries');
   game.tap('继续战斗');game.tap('2×');game.tap('东路');game.tap('暂停');
   assert.equal(game.value().active.priority,'east');
   const saved=game.value().active;game=await launch();assert.deepEqual(game.value().active,saved);assert.ok(game.labels().includes('继续战斗'));
@@ -361,6 +363,29 @@ try {
   assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav')),'early earned firepower uses the shared light bow cue');
   storage.set(key,fullSave);game=await launch();game.tap('选择关卡');game.tap('1 边境立足');game.tap('1 河畔老家');game.tap('迎击第1波');for(let i=0;i<1500&&!game.sounds.some(src=>src?.endsWith('/shoot-cannon.wav'));i++)game.listenStep();
   assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-cannon.wav')),'grown firepower uses the shared heavy cue');
+  // Real generated canvas/touch/save flows for both defeat exits. The fixture
+  // provides an already earned profile; no human loss or phone is claimed.
+  const retryNative=[];
+  for(const [w,h]of [[568,320],[667,375]])for(const adjust of [false,true]){
+    const failed=JSON.parse(fullSave);failed.active=M.create(14,failed,`native-failed-${w}-${adjust}`,9876);failed.active.phase='lost';failed.active.lives=0;
+    failed.active.losses=Object.fromEntries(failed.active.lanes.map((lane,i)=>[lane,{infantry:i?0:3,vehicle:i?0:5,stone:i?0:22}]));
+    if(failed.rockets)failed.active.rockets=failed.rockets={...failed.rockets,ammo:1,rest:12};
+    storage.set(key,JSON.stringify(failed));let native=await launch(w,h);const lost=native.value();
+    assert.ok(native.labels().some(t=>t.includes('投石损失22点')));assert.ok(native.labels().includes('免费 · 成长保留'));
+    const a=native.point('调整配装'),b=native.point('重新守城'),c=native.point('选择关卡');assert.ok(a.x<b.x&&b.x<c.x&&a.y===b.y&&Math.abs(b.y-c.y)<8,'failure actions retain the shared row; only detailed labels sit above their captions');
+    if(adjust){native.tap('调整配装');native.tap('快捷配装');native.tap(native.labels().includes('装备寒霜留敌')?'装备寒霜留敌':'已装备');native.tap('返回工坊');native=await launch(w,h);native.tap('调整配装');refuse=true;native.tap('重守本关');assert.ok(native.labels().includes('重试保存'));assert.equal(native.value().active.phase,'lost');refuse=false;native.tap('重试保存');native.tap('迎击第1波');}
+    else{
+      refuse=true;native.tap('重新守城');assert.ok(native.labels().includes('重试保存'));assert.equal(native.value().active.phase,'lost');refuse=false;native.tap('重试保存');
+    }
+    const retried=native.value();assert.equal(retried.active.seed,9876);assert.notEqual(retried.active.runId,lost.active.runId);assert.equal(retried.active.lives,30);assert.deepEqual(retried.rockets,lost.rockets);assert.deepEqual(retried.arsenal,lost.arsenal);
+    if(!adjust)native.tap('迎击第1波');native.handlers.Hide();const hidden=JSON.stringify(native.value().active);native.step(60000);assert.equal(JSON.stringify(native.value().active),hidden);native.handlers.Show();native.tap('继续战斗');
+    for(let i=0;i<100;i++)native.step();native.tap('暂停');const resumed=native.value();native=await launch(w,h);assert.deepEqual(native.value().active,resumed.active);assert.equal(native.errors.length,0);
+    retryNative.push({width:w,adjust,seed:retried.active.seed,ammo:retried.rockets?.ammo??0});
+  }
+  storage.delete(key);game=await launch(568,320);game.tap('迎击第1波');let firstShotWall=null,sawFastMarch=false;
+  for(let i=0;i<700;i++){game.listenStep();sawFastMarch||=game.labels().some(t=>t.includes('行军快进'));if(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav'))){firstShotWall=(i+1)*.02;break;}}
+  assert.ok(sawFastMarch);assert.ok(firstShotWall>7&&firstShotWall<11,`first actual bow shot arrives after safe march: ${firstShotWall}`);
+  const paceReport=new URL('../evidence/citadel-retry-pace-validation-2026-12-10/',import.meta.url);await (await import('node:fs/promises')).mkdir(paceReport,{recursive:true});await writeFile(new URL('native-flow.json',paceReport),JSON.stringify({method:'Generated wx bundle with synthetic saved losses, touch/storage/visibility stubs and actual frame loop. No physical device or human testimony.',retryNative,firstShotWall,sawFastMarch},null,2)+'\n');
   await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,expeditionClears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','20 maps and II-tier guarantees survive cold restore','earned iron fracture, bomb relay and frost freeze','guard ending and achievement retained','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
   console.log('Citadel native bundle: twenty maps, earned II-tier effects, chapter endings, automatic permanent growth, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

@@ -49,9 +49,11 @@ const CitadelModel = (() => {
   function debrief(s){
     const totals={infantry:0,vehicle:0,stone:0};let worst=null;
     for(const [lane,damage]of Object.entries(s.losses)){let sum=0;for(const k of Object.keys(totals)){totals[k]+=damage[k];sum+=damage[k];}if(sum>(worst?.damage??0))worst={lane,damage:sum};}
-    const dominant=Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0];
-    const advice=totals[dominant]>0?{infantry:'步兵漏入较多：可用散射清群、分路设防或用寒霜留敌。',vehicle:'撞城损失较多：可用铁矢拆车、贯穿重箭或集火车架。',stone:'投石损失较多：可切换“废投石”，或用铁矢优先拆炮架。'}[dominant]:'这次防线没有新增城防损失，可换一套配装再试。';
-    return {totals,worst,advice,legacy:s.legacyDamage};
+    const maximum=Math.max(...Object.values(totals)),sources=Object.keys(totals).filter(k=>maximum>0&&totals[k]===maximum);
+    const dominant=sources.length===1?sources[0]:null;
+    const advice=dominant?{infantry:'可免费换散射或寒霜，减少漏兵。',vehicle:'可免费换铁矢与贯穿，优先集火车架。',stone:'可优先“废投石”，也可免费换铁矢拆炮架。'}[dominant]:sources.length?'损伤来源并列，可免费换装再试。':s.legacyDamage?'旧档损伤未分类，可免费换装再试。':'这次没有新增城防损失，可免费换装再试。';
+    const cause=sources.length?`${sources.map(k=>({infantry:'漏兵',vehicle:'撞城',stone:'投石'})[k]).join('／')}${sources.length>1?'各':''}损失${maximum}点${s.legacyDamage?`，已分类中最多；另${s.legacyDamage}点未分类`:sources.length>1?'，并列最多':'，占本局最多'}`:s.legacyDamage?'旧档损伤未分类':'本局没有新增城防损失';
+    return {totals,worst,dominant,sources,cause,advice,legacy:s.legacyDamage};
   }
   const route=(s,lane)=>CitadelConfig.route(s.home,lane,s.routeVersion??1);
   function position(s,lane,d,flank=0) {const {x,y,angle}=CitadelConfig.sampleRoute(route(s,lane),d);return{x:x-Math.sin(angle)*flank,y:y+Math.cos(angle)*flank};}
@@ -122,6 +124,15 @@ const CitadelModel = (() => {
       const row=byLane.get(unit.lane);row[unit.parts?'vehicles':'infantry']++;row.count++;
     }
     return {lanes,total:lanes.reduce((n,r)=>n+r.count,0)};
+  }
+  // Presentation may spend less wall time marching; every simulated tick,
+  // spawn, cooldown and combat rule still advances by the original 20 ms.
+  function marchRate(s){
+    if(!s||s.phase!=='wave'||(s.routeVersion??1)<6||s.bullets.length||s.blasts.length||s.effects.some(e=>e.remaining>0)||dismantleNotice(s))return 1;
+    const distance=t=>Math.hypot(t.x-s.home.x,t.y-s.home.y);
+    if(s.enemies.some(e=>!e.dead&&distance(e)<=CitadelConfig.attackRange+e.speed+8))return 1;
+    if(s.machines.some(m=>!m.dead&&distance(m)<=CitadelConfig.attackRange+m.speed+8+Math.max(...m.parts.map(p=>Math.hypot(p.a,p.b)+Math.hypot(p.w,p.h)/2))))return 1;
+    return s.queue.length||s.enemies.some(e=>!e.dead)||s.machines.some(m=>!m.dead)?2:1;
   }
   function selectLane(s,id) {if(!['workshop',...live].includes(s.phase)||!['auto',...s.lanes].includes(id))return false;
     if(s.priority!==id){s.priority=id;s.stats.turns++;log(s,'lane-selected',{lane:id});}return true;}
@@ -463,6 +474,8 @@ const CitadelModel = (() => {
   function valid(s) {
     if(s?.version>=1&&s?.version<=4){try{return valid(migrate(s));}catch{return false;}}
     if(!s||s.version!==5||!Number.isInteger(s.level)||!CitadelConfig.levels[s.level]||typeof s.runId!=='string'||s.runId.length>100||!['workshop','approach','wave','recovery','won','lost'].includes(s.phase))return false;
+    for(const k of ['enemies','machines','bullets','queue','effects','blasts','shotMarks','events','settlements'])if(!Array.isArray(s[k])||s[k].length>2000)return false;
+    if(s.machines.some(m=>!m||!Array.isArray(m.parts)||m.parts.some(p=>!p||typeof p!=='object')))return false;
     if(s.routeVersion!==undefined&&![1,2,3,4,5,6].includes(s.routeVersion))return false;
     if(!Number.isInteger(s.wave)||s.wave<0||s.wave>3||!Number.isInteger(s.lives)||s.lives<0||s.lives>30||s.maxLives!==30)return false;
     const level=CitadelConfig.levels[s.level];
@@ -502,7 +515,6 @@ const CitadelModel = (() => {
     for(const k of ['clock','waveClock','transition','angle','aim','cooldown','guardCooldown','nextId','lastReward'])if(!finite(s[k]))return false;
     if(!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295)return false;
     for(const k of Object.keys(stats()))if((!['peakEnemies','maxBlastKills'].includes(k)||s.stats?.[k]!==undefined)&&(!finite(s.stats?.[k])||s.stats[k]<0))return false;
-    for(const k of ['enemies','machines','bullets','queue','effects','blasts','shotMarks','events','settlements'])if(!Array.isArray(s[k])||s[k].length>2000)return false;
     if(s.enemies.some(e=>e?.flank!==undefined&&(!finite(e.flank)||Math.abs(e.flank)>16))||s.machines.some(m=>m?.burst!==undefined&&(!Number.isInteger(m.burst)||m.burst<1||m.burst>3))||s.queue.some(q=>q?.flank!==undefined&&(!finite(q.flank)||Math.abs(q.flank)>16)||q?.burst!==undefined&&(!Number.isInteger(q.burst)||q.burst<1||q.burst>3)||q?.spawnIn!==undefined&&(!finite(q.spawnIn)||q.spawnIn<0)))return false;
     if([...s.enemies,...s.queue].some(q=>q?.elite!==undefined&&typeof q.elite!=='boolean'))return false;
     if(s.machines.some(m=>m?.stopD!==undefined&&(!finite(m.stopD)||m.stopD<0||m.stopD>m.length)))return false;
@@ -544,5 +556,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
+  return {create,begin,advance,equip,selectLane,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
 })();

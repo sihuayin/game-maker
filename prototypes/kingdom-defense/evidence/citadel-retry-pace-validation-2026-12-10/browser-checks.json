@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "method": "Actual in-app browser on isolated earned-profile failure preview. Visual inspection of screenshot pixels; accessibility controls used for free equipment and retry. Not physical phone or human playtest.",
+  "screenshots": [
+    "failure-568.png",
+    "failure-667.png"
+  ],
+  "checks": [
+    "568x320/667x375 loss cause, free adjust, same-encounter button captions and advice visible without overlap",
+    "568 loss → adjust → control preset → workshop → retry produced 30 castle HP and wave 1",
+    "667 direct retry reached full-health wave 0 workshop",
+    "default responsive failure preview left open for user"
+  ],
+  "playerStorage": "in-memory only; main save never accessed"
+}

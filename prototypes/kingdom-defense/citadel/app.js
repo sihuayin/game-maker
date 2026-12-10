@@ -16,7 +16,7 @@ const CitadelApp = (() => {
     function protect(fn){try{fn();error='';retry=null;return true;}catch(e){error=e.message;paused=true;retry=fn;return false;}}
     function save(){return protect(()=>{const before=profile;adopt(store.save(game,!soundOn));if(before&&(profile.attack>before.attack||profile.speed>before.speed||profile.heads>before.heads)){diagnostics?.event('upgrade');notice=`城防自动成长 · 箭力${CitadelConfig.power(profile.attack)} · ${profile.heads}座弩头`;if(game.phase!=='recovery')sound(CitadelConfig.growthReward(game.growth,profile)?.sound??'build');}});}
     function read(){return protect(()=>{adopt(store.load());soundOn=!profile.muted;if(!game)adopt(store.launch(0));else if(['workshop','won','lost'].includes(game.phase))adopt(store.save(game));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);screen=game.phase==='workshop'?'workshop':'battle';paused=CitadelModel.live.includes(game.phase);});}
-    function launch(index){protect(()=>{adopt(store.launch(index));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);screen='workshop';shopOpen=false;routesOpen=false;paused=false;notice='';confirmIndex=null;lastTime=null;lastSave=0;lastShotSound=-1;lastImpactSound=-1;accumulator=0;});}
+    function launch(index,sameEncounter=false){return protect(()=>{adopt(sameEncounter?store.retry(game):store.launch(index));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);screen='workshop';shopOpen=false;routesOpen=false;paused=false;notice=sameEncounter?'原编队重守 · 成长与剩余弹药保留':'';confirmIndex=null;lastTime=null;lastSave=0;lastShotSound=-1;lastImpactSound=-1;accumulator=0;});}
     function chooseLevel(index){
       if(!Number.isInteger(index)||index<0||index>profile.unlocked)return;
       if(CitadelModel.live.includes(game.phase)||game.phase==='workshop'&&game.wave>0){confirmIndex=index;screen='confirm';}else launch(index);
@@ -42,7 +42,7 @@ const CitadelApp = (() => {
       else if(id==='backup'){if(protect(()=>{store.recover();adopt(store.load());if(!game)adopt(store.launch(0));else if(['workshop','won','lost'].includes(game.phase))adopt(store.save(game));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);shopOpen=false;shopDetails=false;routesOpen=false;soundOn=!profile.muted;})){screen=game.phase==='workshop'?'workshop':'battle';paused=true;}}
       else if(id==='begin'&&screen==='workshop'){
         diagnostics?.count('start');if(game.phase==='lost')diagnostics?.count('retry');
-        if(['won','lost'].includes(game.phase))launch(game.level);
+        if(['won','lost'].includes(game.phase)&&!launch(game.level,game.phase==='lost')){draw();return;}
         if(game.wave===0&&profile.cleared.includes(game.level))diagnostics?.count('replay-start');
         if(CitadelModel.begin(game,profile)){notice='';shopOpen=false;routesOpen=false;diagnostics?.event('begin');screen='battle';paused=false;lastTime=null;accumulator=0;save();sound('wave');}
       }
@@ -89,7 +89,7 @@ const CitadelApp = (() => {
         const reward=game.armoryReward?.[0];if(reward)edit(()=>store.equip(game,'item',reward.item));
       }
       else if(id==='workshop'&&['won','lost'].includes(game.phase)){screen='workshop';shopOpen=true;shopDetails=true;paused=false;}
-      else if(id==='retry'&&game.phase==='lost'){launch(game.level);}
+      else if(id==='retry'&&game.phase==='lost'){launch(game.level,true);}
       else if(id==='next'&&game.phase==='won'&&game.level<CitadelConfig.levels.length-1)launch(game.level+1);
       else if(id==='levels'){if(save()){mapChapter=level().chapter;screen='levels';paused=true;}}
       else if(id.startsWith('chapter:')&&screen==='levels'){const chapter=Number(id.slice(8));if(Number.isInteger(chapter)&&chapter>=0&&chapter<CitadelConfig.chapters.length)mapChapter=chapter;}
@@ -135,7 +135,7 @@ const CitadelApp = (() => {
     }
     function schedule(){music();const animate=celebration>0&&(screen==='workshop'||screen==='battle'&&game?.phase==='won')&&!document.hidden&&!error;if(framePending||!active()&&!animate)return;framePending=true;const token=generation;
       requestFrame(time=>{if(token!==generation)return;framePending=false;if(lastTime!==null&&active())diagnostics?.sample('frame',time-lastTime);const dt=lastTime===null?0:Math.min(.08,Math.max(0,(time-lastTime)/1000));lastTime=time;if(active())accumulator+=dt*speed;celebration=Math.max(0,celebration-dt);
-        const started=diagnostics?measure():0;while(accumulator>=.02&&active()){step(.02);accumulator-=.02;}diagnostics?.sample('update',measure()-started);if(!active())accumulator=0;const drawing=diagnostics?measure():0;draw();diagnostics?.sample('draw',measure()-drawing);schedule();});
+        const started=diagnostics?measure():0;while(active()){const cost=.02/CitadelModel.marchRate(game);if(accumulator+1e-9<cost)break;accumulator=Math.max(0,accumulator-cost);step(.02);}diagnostics?.sample('update',measure()-started);if(!active())accumulator=0;const drawing=diagnostics?measure():0;draw();diagnostics?.sample('draw',measure()-drawing);schedule();});
     }
     function rect(x,y,w,h,fill=KINGDOM_UI.paper,stroke=KINGDOM_UI.bronze,r=7){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
     function text(t,x,y,size=14,color=KINGDOM_UI.ink,align='left',bold=false){ctx.font=bold&&size>=20?`700 ${size}px "Songti SC",STSong,"PingFang SC",serif`:`${bold?700:500} ${size}px "PingFang SC","Microsoft YaHei",system-ui,sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y);}
@@ -200,7 +200,7 @@ const CitadelApp = (() => {
       const cue=CitadelModel.cue(game),cars=game.machines.filter(m=>!m.dead),horns=cars.filter(m=>m.parts.some(p=>p.kind==='horn'&&!p.dead)).length,cannons=cars.filter(m=>m.fire>0).length;
       const stage=cue?`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title}`:'拖动战场 · 小地图定位';
       const lesson=CitadelModel.dismantleNotice(game)?.text,aim=CitadelModel.aimNotice(game,aims),march=game.routeVersion>=6?CitadelModel.marching(game):null;
-      const progress=march?.total&&!CitadelModel.threats(game).length?`远处集结 · 在途 ${march.total} · 拖动查看`:`${stage}${march?.total?` · 在途${march.total}`:''}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`;
+      const progress=march?.total&&!CitadelModel.threats(game).length?`${CitadelModel.marchRate(game)>1?'行军快进':'远处集结'} · 在途 ${march.total} · 拖动查看`:`${stage}${march?.total?` · 在途${march.total}`:''}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`;
       const rocketAmmo=game.rockets?.ammo??0,ammoEmpty=game.effects.some(f=>f.kind==='rocket-empty');
       const ammoMessage=rocketAmmo>0?`火箭 ${rocketAmmo}/3`:'火箭已用尽';
       if(right-left>=90){
@@ -399,7 +399,7 @@ const CitadelApp = (() => {
       if(achievement){
         const y=p.y+(compact?130:163);drawKingdomBattlePanel(ctx,p.x+18,y-12,p.w-36,24,false,true);drawKingdomGlyph(ctx,'rally',p.x+32,y,15,KINGDOM_UI.gold);
         fit(`${achievement.title} · ${achievement.detail}`,p.x+47,y,p.w-64,compact?11:12,KINGDOM_UI.gold);
-      }else fit(goalResult,p.x+22,p.y+(compact?130:163),p.w-44,compact?11:12);
+      }else fit(won?goalResult:outcome.cause,p.x+22,p.y+(compact?130:163),p.w-44,compact?11:12);
       if(!compact&&!resultNotice)fit(`本关战斗 ${game.clock.toFixed(1)}秒 · 来援 ${game.stats.reinforcements}名 · ${(game.stats.rocketShots??0)>0?`火箭${game.stats.rocketShots}发 · 一发最多${game.stats.maxRocketKills??0}杀`:(game.stats.cannonShots??0)>0?`炮击${game.stats.cannonShots}发 · 一炮最多${game.stats.maxCannonKills??0}杀`:final?`完美守城 ${campaign.perfect}/${CitadelConfig.levels.length}`:game.level>=15?`裂损${game.stats.fractures??0} · 接力${game.stats.relays??0} · 冻结${game.stats.freezes??0}`:'可换配装比较拆法'}`,p.x+22,p.y+185,p.w-44,12);
       const w=(p.w-54)/2,y=p.y+p.h-(compact?102:108);
       const hasNext=game.level<CitadelConfig.levels.length-1;
@@ -408,14 +408,14 @@ const CitadelApp = (() => {
         button('workshop','查看永久城防',p.x+34+w,y,w,48);
       }else{
         const bw=(p.w-56)/3;
-        button(final?'campaign':'workshop',final?'远征战绩':'调整配装',p.x+20,y,bw,48,{primary:true,detail:final?(campaign.next!==null?`挑战第${campaign.next+1}关30城防`:campaign.nextGoal?'继续重守挑战':'全目标已达成'):undefined});
-        button(won?'workshop':'retry',won?'换装重守':'重新守城',p.x+28+bw,y,bw,48);
+        button(final?'campaign':'workshop',final?'远征战绩':'调整配装',p.x+20,y,bw,48,{primary:true,detail:final?(campaign.next!==null?`挑战第${campaign.next+1}关30城防`:campaign.nextGoal?'继续重守挑战':'全目标已达成'):!won?'免费 · 成长保留':undefined});
+        button(won?'workshop':'retry',won?'换装重守':'重新守城',p.x+28+bw,y,bw,48,{detail:!won?'原编队 · 从第1波开始':undefined});
         button('levels','选择关卡',p.x+36+bw*2,y,bw,48);
       }
       const equipReward=won&&upgrade&&profile.item!==earned.item;
       const bonusAvailable=!equipReward&&window.kingdomWatchRewardedVideo&&!profile.bonusClaims.includes(`${game.runId}:bonus`)&&won&&CitadelConfig.nextGrowth(profile);
       if(equipReward)button('reward-equip',`装备${upgrade.name}`,p.x+20,p.y+p.h-53,p.w-40,44);
-      else if(!bonusAvailable)fit((game.stats.rocketShots??0)>0?`火箭${game.stats.rocketShots}发 · 击败${game.stats.rocketKills??0}名 · 最佳${game.stats.maxRocketKills??0}杀 · 余弹${game.rockets?.ammo??0}发保留`:compact?`${game.clock.toFixed(1)}秒 · 来援${game.stats.reinforcements}名 · 换装重守挑战30城防`:game.lives<30?'换套配装重守，挑战30城防；永久成长保留。':'已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,p.w-44,12,'#6d573f','center');
+      else if(!bonusAvailable)fit(!won?outcome.advice:(game.stats.rocketShots??0)>0?`火箭${game.stats.rocketShots}发 · 击败${game.stats.rocketKills??0}名 · 最佳${game.stats.maxRocketKills??0}杀 · 余弹${game.rockets?.ammo??0}发保留`:compact?`${game.clock.toFixed(1)}秒 · 来援${game.stats.reinforcements}名 · 换装重守挑战30城防`:game.lives<30?'换套配装重守，挑战30城防；永久成长保留。':'已获得的攻击、攻速、箭型与道具会保留。',p.x+p.w/2,p.y+p.h-30,p.w-44,12,'#6d573f','center');
       if(bonusAvailable){if(!bonusOffers.has(game.runId)){bonusOffers.add(game.runId);diagnostics?.count('bonus-offer');}
         button('bonus',adBusy?'等待视频结果':'看视频 · 额外60工料',p.x+20,p.y+p.h-53,p.w-40,44,{disabled:adBusy});}
       if(resultNotice)fit(resultNotice,p.x+22,p.y+(compact?109:185),p.w-44,12,'#92572f');

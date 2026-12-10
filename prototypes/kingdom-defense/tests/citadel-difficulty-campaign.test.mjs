@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import vm from 'node:vm';
 import {model} from './helpers/citadel-simulation.mjs';
 import {naturalCampaign} from './helpers/citadel-balance.mjs';
 
@@ -32,12 +34,17 @@ for(const gear of Object.keys(C.loadouts)){
   assert.equal(run.replays.length,4);scenarios.push({kind:'earned-replays',...run});
 }
 
-const paired=[];
+const paired=[],retained=[];
+const scope=vm.createContext({});for(const file of ['config','model','progress'])vm.runInContext(execFileSync('git',['show',`c4df2cb9:prototypes/kingdom-defense/citadel/${file}.js`],{encoding:'utf8'}),scope);
+const prior=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope);
 const baseline=JSON.parse(await readFile(new URL('../evidence/citadel-difficulty-baseline-2026-12-10.json',import.meta.url),'utf8'));
 for(const gear of Object.keys(C.loadouts)){
   const after=naturalCampaign(api,{gear,seed:2}),before=baseline.campaigns.find(r=>r.gear===gear&&r.seed===2);
   assert.ok(after.levels.every(l=>l.result==='won'));assert.ok(before);
   paired.push({gear,before,after});
+  const unchanged=naturalCampaign(prior,{gear,seed:2});
+  assert.deepEqual(JSON.parse(JSON.stringify(after)),JSON.parse(JSON.stringify(unchanged)),'presentation pacing preserves the prior release entire earned battle, growth, losses, entry strength, roads and budget');
+  retained.push({gear,reference:'c4df2cb9',levels:after.levels.length,exact:true});
 }
 const mean=(rows,value)=>rows.reduce((n,row)=>n+value(row),0)/rows.length;
 const sumWaves=(level,key)=>level.waves.reduce((n,w)=>n+w[key],0);
@@ -53,7 +60,10 @@ assert.ok(normal.runs.some(r=>r.levels[19].freezes>0),'the final earned frost ab
 const comparisons=Array.from({length:20},(_,index)=>({level:index+1,before:{seconds:+mean(paired,r=>r.before.levels[index].seconds).toFixed(2),overlap:+mean(paired,r=>sumWaves(r.before.levels[index],'overlapSeconds')).toFixed(2),quiet:+mean(paired,r=>sumWaves(r.before.levels[index],'quietAfterContact')).toFixed(2)},after:{seconds:+mean(paired,r=>r.after.levels[index].seconds).toFixed(2),overlap:+mean(paired,r=>sumWaves(r.after.levels[index],'overlapSeconds')).toFixed(2),quiet:+mean(paired,r=>sumWaves(r.after.levels[index],'quietAfterContact')).toFixed(2)}}));
 assert.ok(comparisons[5].after.seconds<comparisons[5].before.seconds+6,'refining a running squad does not buy difficulty through a long extra wait');
 assert.ok(comparisons[10].after.seconds<comparisons[10].before.seconds+6);
-assert.ok(comparisons[9].after.overlap>comparisons[9].before.overlap,'the supply finale improves actual road overlap at equal earned progression');
+// This older pre-cannon baseline is descriptive. Faster earned artillery and
+// bonus rockets can remove a road sooner, so increasing overlap relative to
+// weaker weapons no longer isolates encounter quality. The current four-road
+// checks above and exact prior-release campaigns enforce the actual promise.
 
-await writeFile(new URL('../evidence/citadel-difficulty-campaign-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 current natural campaigns read from this pass; 6 low-loot and 3 earned-replay twenty-map campaigns; 3 before/after same-seed earned campaigns. Normal-speed full roads, no ad/granted growth. Pressure sampled every 100ms. Not human win rates or phone results.',summary,comparisons,scenarios,paired},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-difficulty-campaign-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 current natural campaigns read from this pass; 6 low-loot and 3 earned-replay twenty-map campaigns; 3 descriptive pre-cannon comparisons and 3 exact prior-release c4df2cb9 comparisons. Normal-speed simulation on full roads, no ad/granted growth. Pressure sampled every 100ms. Not human win rates or phone results.',summary,comparisons,scenarios,paired,retained},null,2)+'\n');
 console.log('Citadel difficulty campaigns: 24 normal, 6 low-loot, 3 earned-replay and 3 paired twenty-map runs; actual entry growth, four-road contact and II-tier payoff passed.');

@@ -3,7 +3,11 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {model} from './helpers/citadel-simulation.mjs';
 import {timeline} from './helpers/citadel-tempo.mjs';
-const api=await model(undefined,{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+// Historical pacing baselines predate artillery. Keep their bow-only combat;
+// current full-road mixed/bow results are tested separately at earned growth.
+const source=await readFile(new URL('../citadel/config.js',import.meta.url),'utf8');
+const api=await model(source.replace('const artillery={enabled:true','const artillery={enabled:false'),{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+assert.equal(C.artillery.enabled,false);
 const baseline=JSON.parse(await readFile(new URL('../evidence/citadel-tempo-baseline-2026-12-10.json',import.meta.url),'utf8'));
 assert.equal(baseline.commit,'017f2ed');assert.equal(baseline.runs.length,120);assert.equal(baseline.formations.length,60);
 const clean=rows=>rows.map(({at,...q})=>q).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
