@@ -71,18 +71,26 @@ const CitadelArt = (() => {
   function singleWeapon(c,loadout,x,y,scale,angle,recoil=0,clock=0) {
     c.save();c.translate(x,y);c.scale(1,1/projection);
     const a=Math.atan2(Math.sin(angle)*projection,Math.cos(angle)),form=CitadelConfig.appearance(loadout);
-    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:CitadelConfig.evolved(loadout)},0,0,scale,a,recoil);
-    c.scale(scale,scale);c.rotate(a);c.translate(-recoil*30,0);
-    // Reinforcement follows earned arrow strength. It never changes collision.
+    // Strength adds visible mass; rail count still follows the real weapon.
+    const size=scale*(1+Math.min(3,loadout.attack)*.025+Math.max(0,Math.min(18,loadout.attack)-3)*.005);
+    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:loadout.weapon!=='base'&&CitadelConfig.evolved(loadout)},0,0,size,a,recoil);
+    c.scale(size,size);c.rotate(a);c.translate(-recoil*30,0);
+    // Broad cheek plates change the silhouette, even at battlefield scale.
+    // They are stock armour, never additional barrels or collision geometry.
     if(form.tier){
-      for(const y of [-22,22]){box(c,-5,y,61+form.tier*5,5+form.tier,form.metal,form.edge);}
+      for(const sign of [-1,1]){
+        c.fillStyle=form.metal;c.strokeStyle=form.edge;c.lineWidth=2.5;c.beginPath();
+        c.moveTo(-38,sign*15);c.lineTo(-43-form.tier*2,sign*(25+form.tier*4));
+        c.lineTo(13,sign*(26+form.tier*3));c.lineTo(32,sign*19);c.lineTo(14,sign*14);c.closePath();c.fill();c.stroke();
+        c.strokeStyle=form.tier===3?'#fff0bf':'#e4e5c6';c.lineWidth=2;c.beginPath();c.moveTo(-32,sign*(24+form.tier*2));c.lineTo(12,sign*(24+form.tier*2));c.stroke();
+        for(const x of [-29,8]){c.fillStyle=form.edge;c.beginPath();c.arc(x,sign*(23+form.tier*2),2.5,0,Math.PI*2);c.fill();}
+      }
       for(let i=0;i<form.tier;i++){box(c,22+i*18,0,7,19,form.metal,form.edge);}
-      if(form.tier>=2){c.fillStyle=form.metal;c.strokeStyle=form.edge;c.lineWidth=2;c.beginPath();c.moveTo(-36,-16);c.lineTo(-17,-8);c.lineTo(-17,8);c.lineTo(-36,16);c.closePath();c.fill();c.stroke();}
-      if(form.tier===3){drawKingdomGlyph(c,'wave',-29,0,14,'#fff0bf');}
+      if(form.tier>=2){box(c,-25,0,26,32,form.metal,form.edge);drawKingdomGlyph(c,form.tier===3?'rally':'wave',-25,0,19,'#fff0bf');}
     }
     // Ratchet rotation uses actual reload cadence; reduced motion freezes it.
     for(let i=0;i<form.gears;i++){
-      c.save();c.translate(-19+i*15,30);c.rotate(clock/Math.max(.01,CitadelConfig.interval(loadout.speed,loadout.heads))*Math.PI*(i%2?-1:1));
+      c.save();c.translate(-22+i*15,form.tier?40:30);c.rotate(clock/Math.max(.01,CitadelConfig.interval(loadout.speed,loadout.heads))*Math.PI*(i%2?-1:1));
       c.fillStyle=form.metal;c.strokeStyle=form.edge;c.lineWidth=2;c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill();c.stroke();
       c.beginPath();c.moveTo(-9,0);c.lineTo(9,0);c.moveTo(0,-9);c.lineTo(0,9);c.stroke();c.restore();
     }
@@ -93,7 +101,7 @@ const CitadelArt = (() => {
     const count=loadout.heads??1,mounts=CitadelConfig.mounts(count),factor=count===1?1:count===2?.65:.52;
     const old=growth?CitadelConfig.mounts(growth.from.heads):mounts,t=reduced?1:Math.max(0,Math.min(1,build)),ease=1-Math.pow(1-t,3);
     mounts.forEach((m,i)=>{const a=heads?.[i].angle??angle+(count===1?0:(i-(count-1)/2)*.34),flash=heads&&!reduced?Math.max(0,1-(clock-heads[i].firedAt)/.16):0;
-      const previous=old[i]??m,newHead=growth&&i>=old.length,k=newHead? .55+.45*ease:1,xx=x+(previous.x+(m.x-previous.x)*ease)*scale/.68,yy=y+(previous.y+(m.y-previous.y)*ease)*scale/.68-(newHead?(1-ease)*24:0);
+      const previous=old[i]??m,newHead=growth&&i>=old.length,k=newHead? .55+.45*ease:growth&&!reduced?1+.06*Math.sin(ease*Math.PI):1,xx=x+(previous.x+(m.x-previous.x)*ease)*scale/.68,yy=y+(previous.y+(m.y-previous.y)*ease)*scale/.68-(newHead?(1-ease)*24:0);
       const shown=growth&&t<.3?{...loadout,...growth.from}:loadout;
       c.save();if(newHead)c.globalAlpha=.25+.75*ease;
       singleWeapon(c,shown,xx,yy,scale*factor*k,a,flash*(.18+CitadelConfig.appearance(loadout).bolt*.16),reduced?0:clock);c.restore();
@@ -133,7 +141,7 @@ const CitadelArt = (() => {
       if(CitadelConfig.itemRank(s.loadout)>1){c.fillStyle=KINGDOM_UI.gold;for(const x of [-48,-41])c.fillRect(x,73,4,4);}
     }
     c.fillStyle='#233b2d';c.fillRect(-38,82,76,8);c.fillStyle=s.lives<=10?'#dc9a73':'#c7d79b';c.fillRect(-36,84,72*s.lives/s.maxLives,4);
-    label(c,'我的城堡',0,103,14);c.restore();
+    label(c,`${form.name} · Lv.${s.loadout.attack+1}`,0,103,13);c.restore();
   }
   function machine(c,m,home,focus='hull') {
     if(m.leaked)return;

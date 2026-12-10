@@ -207,14 +207,31 @@ const CitadelApp = (() => {
     }
     function growthCard(){
       const reward=game.armoryReward?.[0],upgrade=reward&&CitadelConfig.armoryUpgrades.find(u=>u.item===reward.item),g=upgrade?{title:`军械进阶 · ${upgrade.name}`,lines:[upgrade.detail],major:true}:CitadelConfig.growthReward(game.growth,profile);if(!g)return;
-      const w=Math.min(g.major?352:330,ui.safe.w),h=g.major?88:68,anchor=CitadelView.project(view,{x:game.home.x,y:game.home.y-100}),castle=CitadelView.project(view,game.home);
+      const anchor=CitadelView.project(view,{x:game.home.x,y:game.home.y-100}),castle=CitadelView.project(view,game.home),rows=g.levels?.length||1;
+      const sideRoom=Math.max(castle.x-75*view.k-ui.safe.x-8,ui.safe.x+ui.safe.w-castle.x-75*view.k-8);
+      const w=Math.min(g.major?352:330,ui.safe.w,sideRoom>=220?sideRoom:ui.safe.w),compare=!upgrade&&g.major&&ui.safe.h>=150+(rows-1)*17&&w>=240;
+      const h=Math.min((compare?150:108)+(rows-1)*17,ui.safe.h);
       const entrances=game.routeVersion>=5?game.lanes.map(lane=>{const p=CitadelView.project(view,CitadelModel.route(game,lane).start);return{x:p.x-65*view.k,y:p.y-5*view.k,w:105*view.k,h:80*view.k};}):[];
       const {x,y}=kingdomBuildTray(w,h,anchor,ui.safe,[{x:castle.x-75*view.k,y:castle.y-110*view.k,w:150*view.k,h:220*view.k},...entrances],[],[]);
       drawKingdomBattlePanel(ctx,x,y,w,h,false,true);
       drawKingdomGlyph(ctx,g.major?'rally':'chevron',x+23,y+20,20,KINGDOM_UI.gold);
       drawKingdomText(ctx,g.title,x+42,y+19,16,KINGDOM_UI.gold,'left',w-54);
-      fit(g.lines.join(' · '),x+12,y+43,w-24,11,KINGDOM_UI.cream);
-      if(g.major)fit(upgrade?'免费配装中装备 · 已永久保存':profile.heads>game.growth.from.heads?'弩头已展开 · 下一波自动分守':'新弩臂已就位 · 下一波直接开火',x+12,y+67,w-24,11,KINGDOM_UI.muted);
+      const levels=g.levels?.length?g.levels:[!upgrade?g.lines[0]:'永久获得 · 免费装备'];
+      levels.forEach((line,i)=>fit(line,x+12,y+43+i*17,w-24,14,KINGDOM_UI.cream));
+      const dy=(rows-1)*17;
+      if(compare){
+        const before={...profile,...game.growth.from},after={...profile,...game.growth.to};
+        const preview=w>=320?.4:.32,lx=x+w*.23,rx=x+w*.73;
+        CitadelArt.weapon(ctx,before,lx,y+78+dy,preview,0,null,0,{reduced:true});
+        CitadelArt.weapon(ctx,after,rx,y+78+dy,preview,0,null,0,{reduced:true});
+        text('→',x+w/2,y+78+dy,25,KINGDOM_UI.gold,'center',true);
+        fit(CitadelConfig.appearance(before).name,lx,y+105+dy,w*.45,10,KINGDOM_UI.muted,'center');
+        fit(CitadelConfig.appearance(after).name,rx,y+105+dy,w*.45,10,KINGDOM_UI.gold,'center');
+      }
+      const details=upgrade?g.lines:g.lines.filter(line=>g.levels.length||line!==levels[0]);
+      const by=(compare?124:68)+dy;
+      details.slice(0,2).forEach((line,i)=>fit(line+(i===1&&details.length>2?` · ${details.slice(2).join(' · ')}`:''),x+12,y+by+i*17,w-24,12,KINGDOM_UI.cream));
+      if(details.length<2)fit(upgrade?'已永久保存 · 工坊免费配装':'已永久保存 · 下一波直接生效',x+12,y+(compare?by+17:91+dy),w-24,11,KINGDOM_UI.muted);
     }
     function roadPanel(){
       const start=ui.hud.buttons.find(b=>b.id==='start'),ids=['auto',...game.lanes],cols=ids.length>4?3:2,rows=Math.ceil(ids.length/cols),w=Math.min(360,width-insets.left-insets.right-24),h=50+rows*53;
@@ -240,15 +257,11 @@ const CitadelApp = (() => {
       return `${plan.queue.filter(q=>q.kind!=='vehicle').length}兵 · `+squad+defense+plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?`${q.reinforcement?.type==='runner'?'快兵':'步兵'}增援${q.burst>1?`×${q.burst}`:''}`:'盾车'}`).join('／');
     }
     function growthAttributes(x,y,w,h,dark){
-      const values=[['攻击',`Lv.${profile.attack+1} · 箭力${CitadelConfig.power(profile.attack)}`],['攻速',`${(1/CitadelConfig.interval(profile.speed,profile.heads)).toFixed(2)}轮/秒`],['弩头',`${profile.heads}/4座`]];
-      values.forEach(([name,value],i)=>{const left=x+i*(w+6);if(dark)drawKingdomBattlePanel(ctx,left,y,w,h);else rect(left,y,w,h,'#f4dfa9',KINGDOM_UI.bronze);
-        if(i===0&&w<110){
-          const color=dark?KINGDOM_UI.cream:KINGDOM_UI.ink;
-          text(name,left+w/2,y+12,11,dark?KINGDOM_UI.gold:KINGDOM_UI.ink,'center',true);
-          text(`Lv.${profile.attack+1}`,left+w/2,y+27,11,color,'center');
-          text(`箭力${CitadelConfig.power(profile.attack)}`,left+w/2,y+41,11,color,'center');return;
-        }
-        text(name,left+w/2,y+h*.29,12,dark?KINGDOM_UI.gold:KINGDOM_UI.ink,'center',true);fit(value,left+w/2,y+h*.7,w-6,11,dark?KINGDOM_UI.cream:KINGDOM_UI.ink,'center');});
+      const values=[['攻击',`Lv.${profile.attack+1}`,`箭力${CitadelConfig.power(profile.attack)}`],['攻速',`Lv.${profile.speed+1}`,`${(1/CitadelConfig.interval(profile.speed,profile.heads)).toFixed(2)}轮/秒`],['弩头',`${profile.heads}/4座`,'自动扩建']];
+      values.forEach(([name,rank,effect],i)=>{const left=x+i*(w+6),color=dark?KINGDOM_UI.cream:KINGDOM_UI.ink;if(dark)drawKingdomBattlePanel(ctx,left,y,w,h);else rect(left,y,w,h,'#f4dfa9',KINGDOM_UI.bronze);
+        text(name,left+w/2,y+h*.19,11,dark?KINGDOM_UI.gold:KINGDOM_UI.ink,'center',true);
+        text(rank,left+w/2,y+h*.5,16,color,'center',true);
+        fit(effect,left+w/2,y+h*.83,w-6,11,color,'center');});
     }
     function upgradeTray(){
       const anchor=CitadelView.project(view,{x:game.home.x,y:game.home.y-30}),home=CitadelView.project(view,game.home),w=Math.min(ui.safe.w,ui.safe.w<740?260:330),h=Math.min(158,ui.safe.h);
@@ -268,8 +281,9 @@ const CitadelApp = (() => {
       const next=level().waves[Math.min(2,game.wave)],msg=game.phase==='won'||game.phase==='lost'?`已获得城防成长保留 · ${level().name}`:`第${game.wave+1}波 · ${next.title} · ${forecast()}`;
       fit(msg,p.x+20,p.y+49,p.w-40,12);
       const vx=p.x+left*.53;
-      CitadelArt.weapon(ctx,profile,vx+14,p.y+(compact?80:96),Math.min(.8,left/175)*(profile.heads>1?.58:.8),-Math.PI);
-      button('growth','城防成长',p.x+20,p.y+(compact?108:138),left-20,44,{detail:`${profile.heads}座${CitadelConfig.evolved(profile)?'进化弩头':'城防弩头'}`});
+      CitadelArt.weapon(ctx,profile,vx+14,p.y+(compact?73:92),Math.min(.8,left/175)*(profile.heads>1?.58:.8),-Math.PI);
+      fit(`${CitadelConfig.appearance(profile).name} · Lv.${profile.attack+1}`,p.x+20,p.y+(compact?99:123),left-20,11,KINGDOM_UI.ink);
+      button('growth','城防成长',p.x+20,p.y+(compact?108:138),left-20,44,{detail:`${profile.heads}座 · ${CitadelConfig.weaponPattern(profile)}`});
       button('loadouts','快捷配装',p.x+20,p.y+(compact?158:190),left-20,44,{detail:'拆车 · 清群 · 留敌'});
       const uw=(rw-12)/3;
       growthAttributes(rx,p.y+(compact?55:59),uw,compact?44:50,false);
@@ -336,7 +350,8 @@ const CitadelApp = (() => {
       const formPreview=growth?.major&&!compact;
       if(formPreview)CitadelArt.weapon(ctx,profile,p.x+p.w-74,p.y+69,.34,-Math.PI,null,0,{growth:game.growth,build:Math.min(1,(1-celebration/3)*3),reduced:!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches});
       const earned=game.armoryReward?.[0],upgrade=earned&&CitadelConfig.armoryUpgrades.find(u=>u.item===earned.item);
-      fit(upgrade?`永久获得${upgrade.name} · ${upgrade.detail}`:growth?`${growth.title} · ${growth.lines.join(' · ')}`:`${profile.heads}座弩头 · 攻击 Lv.${profile.attack+1} · 攻速 Lv.${profile.speed+1} · 工料 ${profile.materials}`,p.x+22,p.y+(compact?63:76),p.w-(formPreview?154:44),compact?12:14);
+      fit(upgrade?`永久获得${upgrade.name} · ${upgrade.detail}`:growth?(growth.levels.join(' · ')||growth.title):`${profile.heads}座弩头 · 攻击 Lv.${profile.attack+1} · 攻速 Lv.${profile.speed+1} · 工料 ${profile.materials}`,p.x+22,p.y+(compact?63:70),p.w-(formPreview?154:44),compact?12:14);
+      if(growth&&!upgrade&&!compact)fit(growth.lines.join(' · '),p.x+22,p.y+90,p.w-44,12);
       fit(`击败 ${game.stats.kills}名 · 拆车 ${game.stats.machines}台 · ${game.stats.hornBreaks}处断援 · ${game.stats.explosions}次殉爆${game.stats.maxBlastKills>=2?` · 一爆${game.stats.maxBlastKills}杀`:''}`,p.x+22,p.y+(compact?86:109),p.w-44,compact?12:14);
       if(!resultNotice||!compact)fit(`城防损失：漏兵 ${loss.infantry} · 撞城 ${loss.vehicle} · 投石 ${loss.stone}${outcome.legacy?` · 旧档历史 ${outcome.legacy}`:''}${outcome.worst?` · ${CitadelConfig.directions[outcome.worst.lane].name}最多`:''}`,p.x+22,p.y+(compact?109:140),p.w-44,compact?11:12);
       const value=game.objective?CitadelConfig.goalValue(game,goal):0;

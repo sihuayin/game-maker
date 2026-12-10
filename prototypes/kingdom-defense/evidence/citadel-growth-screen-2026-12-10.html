@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>城防成长 · 短横屏核对</title>
+<style>body{margin:0;background:#1c2d24;color:#fff0bf;font:14px system-ui}#game{display:block;width:667px;height:375px;touch-action:none}#controls{position:absolute;inset:0;pointer-events:none}#controls button{position:absolute;margin:0;padding:0;border:0;background:transparent;color:transparent;pointer-events:auto;font-size:14px}#controls button:focus-visible{outline:2px solid #fff0bf}aside{padding:16px;position:relative}a{color:#f8d36f;margin-right:16px}#status{max-width:750px;font-size:12px}</style>
+<canvas id="game" role="application"></canvas><nav id="controls" aria-label="守城操作"></nav>
+<aside><b>短横屏界面核对 · 独立内存场景</b><p>使用真实模型收益推进至指定升级，加载原游戏界面。不读取、写入玩家存档。</p><p><a href="?w=568&case=attack">568 · 攻击升级</a><a href="?w=568&case=dual">568 · 弩头扩建</a><a href="?w=667&case=evolution">667 · 弩台进化</a><a href="?w=667&case=speed">667 · 攻速升级</a></p><p id="status"></p></aside>
+<script src="../audio-cues.js"></script><script src="../kingdom-ui-skin.js"></script><script src="../kingdom-hud.js"></script><script src="../siege/art.js"></script><script src="../citadel/config.js"></script><script src="../citadel/model.js"></script><script src="../citadel/progress.js"></script><script src="../citadel/playtest.js"></script><script src="../citadel/view.js"></script><script src="../citadel/art.js"></script><script src="../citadel/app.js"></script>
+<script>
+const params=new URLSearchParams(location.search),size=params.get('w')==='568'?[568,320]:[667,375],canvas=document.getElementById('game');canvas.style.width=size[0]+'px';canvas.style.height=size[1]+'px';
+const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},store=CitadelProgress.create(storage,()=>2),kind=params.get('case')||'evolution';let profile=store.load();profile=store.launch(0);
+if(kind!=='attack'){
+let found=false;
+for(let n=0;n<30000&&!found;n++){
+let s=profile.active;
+if(s.phase==='won'){profile=store.launch(s.level+1);continue;}
+if(s.phase==='workshop'){
+if(profile.unlocks.includes('pierce'))profile=store.equip(s,'weapon','pierce').profile;
+s=profile.active;CitadelModel.begin(s,profile);
+}
+const phase=s.phase;CitadelModel.advance(s,.02);
+if(s.phase!==phase){profile=store.save(s);const g=profile.active.growth;
+found=profile.active.phase==='workshop'&&g&&(kind==='dual'?g.to.heads>g.from.heads:kind==='speed'?g.to.speed>g.from.speed:!CitadelConfig.evolved(g.from)&&CitadelConfig.evolved(g.to));}
+}
+if(!found)throw Error('No earned growth fixture');
+}
+let application;application=CitadelApp.start({document,window,Image,localStorage:storage,assetPath:f=>'../assets/'+f,requestAnimationFrame:fn=>requestAnimationFrame(fn),onControls(controls,summary){document.getElementById('controls').replaceChildren(...controls.map(c=>{const b=document.createElement('button');b.textContent=c.label;b.disabled=c.disabled;b.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`;b.onclick=()=>application.dispatch(c.id);return b;}));document.getElementById('status').textContent=summary;}});
+</script></html>

@@ -43,6 +43,8 @@ try {
   }
   let game=await launch();assert.ok(game.labels().includes('迎击第1波'));
   assert.ok(game.labels().some(t=>t.includes('箭力 28 → 40')),'initial growth is explained without a modal or purchase');
+  assert.ok(game.labels().includes('攻击 Lv.1 → Lv.2'),'the first automatic upgrade states both actual levels');
+  assert.ok(game.labels().includes('守城木弩 · Lv.2'),'earned weapon form and attack level stay visible on the castle');
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
   game.tapAt(initialView.offset[0]+home.x*initialView.scale[0],initialView.offset[1]+(home.y-10)*initialView.scale[1]);
@@ -77,7 +79,10 @@ try {
     const p=game.value(),s=p.active;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
-    if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → ')))sawUpgradeFeedback=true;
+    if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → '))){
+      sawUpgradeFeedback=true;
+      if(!s.armoryReward?.length)for(const level of C.growthReward(s.growth,p)?.levels??[])assert.ok(game.labels().includes(level),`earned level delta stays complete: ${level}`);
+    }
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
     assert.equal(s.routeVersion,C.routeVersion);
@@ -237,6 +242,9 @@ try {
     const label=game.labels().includes('装备连爆清群')?'装备连爆清群':'已装备';
     const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
     game.tap(label);game.tap('返回工坊');
+    const current=game.value();
+    assert.ok(game.labels().includes(`${C.appearance(current).name} · Lv.${current.attack+1}`),'full workshop names the earned weapon form and level on short screens');
+    assert.ok(game.labels().includes(`Lv.${current.speed+1}`),'reload speed also has a visible earned level');
     const growth=game.point('城防成长'),loadouts=game.point('快捷配装');assert.ok(growth.y<loadouts.y-40,'growth and loadout controls remain separate on short screens');
     const beforePreview=storage.get(key);game.tap('城防成长');
     assert.ok(game.labels().some(t=>t.includes('城防已满级')||t.includes('下次自动提升')));

@@ -261,7 +261,10 @@ const CitadelConfig = (() => {
   function appearance(p){
     const tier=p.attack>=10?3:p.attack>=6?2:p.attack>=3?1:0;
     return {tier,name:p.attack>=18?'王旗攻城弩':p.attack>=15?'远征重弩':['守城木弩','铁箍弩台','重装弩台','王国重弩'][tier],metal:['#987145','#a9b5a6','#bac5bb','#dfc07d'][tier],edge:['#665038','#53645d','#425950','#7e6538'][tier],
-      bolt:Math.min(1.15,p.attack/maxRank),gears:Math.min(4,Math.floor(p.speed/4)),sound:p.attack>=6?'shoot-cannon':'shoot-archer'};
+      bolt:Math.min(1.15,p.attack/maxRank),gears:Math.min(4,Math.ceil(p.speed/5)),sound:p.attack>=6?'shoot-cannon':'shoot-archer'};
+  }
+  function weaponPattern(p){
+    return p.weapon==='fan'?(evolved(p)?'五联散射':'三联散射'):p.weapon==='pierce'?(evolved(p)?'双轨贯穿':'单轨贯穿'):'单发弩';
   }
   function growthReward(g,p){
     if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),tier=appearance(b).tier>appearance(a).tier||b.attack>=15&&appearance(b).name!==appearance(a).name;
@@ -271,7 +274,10 @@ const CitadelConfig = (() => {
     if(b.speed>a.speed)lines.push(`装填 ${interval(a.speed,b.heads).toFixed(2)} → ${interval(b.speed,b.heads).toFixed(2)}秒`);
     if(!lines.length)return null;
     const title=expanded?['','','双弩就位','三弩成阵','四弩齐备'][b.heads]:changed?'弩台进化':tier?appearance(b).name+'成型':b.attack>a.attack?'重箭强化':'装填提速';
-    return {title,lines,major:expanded||changed||tier,sound:expanded||changed||tier?'win':'build'};
+    const levels=[];
+    if(b.attack>a.attack)levels.push(`攻击 Lv.${a.attack+1} → Lv.${b.attack+1}`);
+    if(b.speed>a.speed)levels.push(`攻速 Lv.${a.speed+1} → Lv.${b.speed+1}`);
+    return {title,lines,levels,major:expanded||changed||tier,sound:expanded||changed||tier?'win':'build'};
   }
   function growthSummary(g){
     if(!g)return null;const a=g.from,b=g.to,lines=[];
@@ -358,5 +364,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

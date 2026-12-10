@@ -16,6 +16,15 @@ assert.ok(C.growthReward(evolution,{weapon:'fan'}).lines.includes('散射 3 → 
 assert.equal(C.growthReward({from:growth.to,to:growth.to},{weapon:'pierce'}),null);
 assert.equal(C.growthReward({from:{attack:6,speed:6,heads:4},to:{attack:7,speed:6,heads:4}},{weapon:'pierce'}).sound,'build');
 assert.deepEqual([0,3,6,10,12].map(attack=>C.appearance({attack,speed:0}).tier),[0,1,2,3,3]);
+assert.deepEqual(copy(C.growthReward(evolution,{weapon:'pierce'}).levels),['攻击 Lv.3 → Lv.4']);
+const reload={from:{attack:3,speed:1,heads:2},to:{attack:3,speed:2,heads:2}};
+assert.deepEqual(copy(C.growthReward(reload,{weapon:'fan'}).levels),['攻速 Lv.2 → Lv.3']);
+assert.deepEqual(copy(C.growthReward(growth,{weapon:'pierce'}).levels),[],'head count is not a fabricated combined level');
+assert.equal(C.weaponPattern({attack:2,speed:2,weapon:'fan'}),'三联散射');
+assert.equal(C.weaponPattern({attack:3,speed:2,weapon:'fan'}),'五联散射');
+assert.equal(C.weaponPattern({attack:3,speed:1,weapon:'pierce'}),'单轨贯穿');
+assert.equal(C.weaponPattern({attack:3,speed:2,weapon:'pierce'}),'双轨贯穿');
+assert.equal(C.weaponPattern({attack:18,speed:18,weapon:'base'}),'单发弩');
 
 // Record actual drawing operations to prove visual differences, settle the
 // assembly at the saved mounting points, and respect reduced motion.
@@ -29,6 +38,13 @@ const base={...P.empty(),attack:0,speed:0,heads:1},royal={...base,attack:12,spee
 const low=recorder(),high=recorder();A.weapon(low.ctx,base,0,0);A.weapon(high.ctx,royal,0,0);
 assert.notDeepEqual(low.operations,high.operations,'earned metal, braces and ratchets change the actual renderer');
 assert.ok(high.operations.some(o=>o[0]==='style'&&o[1]==='fillStyle'&&o[2]===C.appearance(royal).metal));
+const next=recorder();A.weapon(next.ctx,{...base,attack:1},0,0);
+assert.notDeepEqual(low.operations,next.operations,'an ordinary strength upgrade adds visible weapon mass');
+const K=vm.runInContext('KingdomSiegeArt',scope),sharedWeapon=K.weapon,shown=[];
+try{K.weapon=(c,state)=>shown.push(copy(state));A.weapon(recorder().ctx,{...royal,weapon:'base'},0,0);A.weapon(recorder().ctx,{...royal,weapon:'pierce'},0,0);}
+finally{K.weapon=sharedWeapon;}
+assert.equal(shown[0].evolved,false,'base weapon never displays a second rail without a second projectile');
+assert.equal(shown[1].evolved,true,'earned piercing evolution displays the real two rails');
 const p={...base,...growth.to,weapon:'pierce'},heads=Array.from({length:2},()=>({angle:0,firedAt:-10}));
 const frame=t=>{const r=recorder();A.weapon(r.ctx,p,0,0,1,0,heads,1,{growth,build:t});return r.operations;};
 assert.notDeepEqual(frame(0),frame(1),'the second head unfolds instead of instantly appearing');

@@ -1,0 +1,22 @@
+[
+  {
+    "test": "citadel-growth-feedback",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-onboarding",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-view",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-visual",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-progression",
+    "exitCode": 0
+  }
+]
