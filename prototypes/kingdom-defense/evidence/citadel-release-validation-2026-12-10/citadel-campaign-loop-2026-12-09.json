@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-09",
+  "method": "deterministic campaign comparisons with fixed low investment; isolated inventory, challenge and reward persistence cases; not human win rates",
+  "openingFirstVolley": 2.26,
+  "comparisons": [
+    {
+      "build": "damage",
+      "item": "none",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 47.16,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "frost",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 47.58,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 41.88,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "damage",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 30,
+      "seconds": 42.06,
+      "vehicleImpacts": 0,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "none",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 51.42,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "frost",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 51.78,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "bomb",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 43.4,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "speed",
+      "item": "breaker",
+      "spent": 235,
+      "lives": 26,
+      "seconds": 46,
+      "vehicleImpacts": 1,
+      "crossfires": 0
+    },
+    {
+      "build": "coverage",
+      "item": "none",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 42.58,
+      "vehicleImpacts": 0,
+      "crossfires": 25
+    },
+    {
+      "build": "coverage",
+      "item": "frost",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 42.62,
+      "vehicleImpacts": 0,
+      "crossfires": 25
+    },
+    {
+      "build": "coverage",
+      "item": "bomb",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 40.52,
+      "vehicleImpacts": 0,
+      "crossfires": 10
+    },
+    {
+      "build": "coverage",
+      "item": "breaker",
+      "spent": 255,
+      "lives": 30,
+      "seconds": 39.36,
+      "vehicleImpacts": 0,
+      "crossfires": 16
+    }
+  ],
+  "finale": [
+    {
+      "item": "none",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "none",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 4,
+      "vehicleImpacts": 0,
+      "stoneHits": 13
+    },
+    {
+      "item": "frost",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "frost",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 6,
+      "vehicleImpacts": 0,
+      "stoneHits": 12
+    },
+    {
+      "item": "bomb",
+      "focus": "hull",
+      "result": "lost",
+      "lives": 0,
+      "vehicleImpacts": 0,
+      "stoneHits": 15
+    },
+    {
+      "item": "bomb",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 8,
+      "vehicleImpacts": 0,
+      "stoneHits": 11
+    },
+    {
+      "item": "breaker",
+      "focus": "hull",
+      "result": "won",
+      "lives": 4,
+      "vehicleImpacts": 0,
+      "stoneHits": 13
+    },
+    {
+      "item": "breaker",
+      "focus": "cannon",
+      "result": "won",
+      "lives": 16,
+      "vehicleImpacts": 0,
+      "stoneHits": 7
+    }
+  ],
+  "checks": [
+    "three simultaneous roads",
+    "fast troops actually move faster",
+    "seeded road variation preserves HP budget and exact resume",
+    "armor and iron damage modifiers",
+    "challenge guaranteed acquisition",
+    "wave drops and RNG cannot reroll by saving",
+    "failed writes preserve inventory and rewards",
+    "cumulative objective counts use wave deltas",
+    "optional video reward completion, retry and duplicate rejection"
+  ]
+}

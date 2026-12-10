@@ -91,7 +91,11 @@ try {
     } else if(s.phase==='lost'){
       assert.equal(s.level,14,'opening and middle reference path remains viable');assert.equal(defeats.length,0,'one equipment change should resolve the final battle');
       defeats.push({level:15,seed:s.seed,loadout:s.loadout,lives:s.lives});
-      game.tap('继续强化');game.tap('快捷配装');game.tap('装备穿盾拆车');game.tap('返回工坊');game.tap('重守本关');
+      assert.ok(game.labels().includes('调整配装'),'defeat offers a free loadout adjustment');
+      game.tap('重新守城');assert.equal(game.value().active.wave,0);assert.equal(game.value().active.lives,30);
+      assert.ok(game.labels().includes('迎击第1波'),'direct retry prepares the full defence without forcing an equipment menu');
+      assert.deepEqual(game.value().unlocks,p.unlocks);assert.equal(game.value().materials,p.materials);
+      game.tap('快捷配装');game.tap('装备穿盾拆车');game.tap('返回工坊');game.tap('迎击第1波');
       assert.ok(game.value().attack>=p.attack&&game.value().heads===p.heads,'retry preserves permanent growth');
     }
     if(game.labels().some(t=>/^迎击第\d波$/.test(t))) {
@@ -114,6 +118,13 @@ try {
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
+  assert.ok(game.labels().includes('王城守住，十五关远征完成！'),'last map has a campaign ending');
+  game.tap('远征战绩');assert.ok(game.labels().includes('十五关远征完成'));
+  assert.ok(game.labels().some(t=>t.startsWith('已守 15/15')));assert.equal(storage.get(key),fullSave,'viewing campaign completion never changes earned progress');
+  const improve=game.labels().find(t=>/^重守第\d+关$/.test(t));assert.ok(improve,'ending offers an actual imperfect map');
+  game.tap(improve);assert.equal(game.value().active.level,Number(improve.match(/\d+/)[0])-1);
+  assert.deepEqual(game.value().bestLives,JSON.parse(fullSave).bestLives,'replay retains earned campaign results');
+  storage.set(key,fullSave);game=await launch();
   game.tap('选择关卡');game.tap('守城挑战');
   assert.ok(game.labels().some(t=>t.includes('压制投石')));game.tap('下一项');
   assert.ok(game.labels().some(t=>t.includes('迅速拆车')));game.tap('重守第7关');
@@ -165,17 +176,23 @@ try {
     game=await launch(w,h);game.tap('迎击第1波');game.tap('西路');game.tap('暂停');game.tap('返回地图');game.tap('5 王城合围');assert.equal(game.value().active.level,0);
     game.tap('2 边境反攻');game.tap('6 疾风隘口');assert.equal(game.value().active.level,0);
     game.tap('3 王城决战');game.tap('15 最后堡垒');assert.equal(game.value().active.level,0);
+    const beforeCampaign=storage.get(key);game.tap('远征战绩');assert.ok(game.labels().some(t=>t.startsWith('已守 0/15')));
+    game.tap('继续第1关');assert.ok(game.labels().includes('重新出征？'),'campaign action confirms before replacing an active battle');
+    assert.equal(storage.get(key),beforeCampaign);game.tap('返回');
     game.tap('守城挑战');const beforeLockedGoal=storage.get(key);game.tap('重守第7关');assert.equal(storage.get(key),beforeLockedGoal,'locked replay goals cannot launch or alter progression');
     assert.equal(game.errors.length,0);storage.delete(key);
   }
   game=await launch(667,375,true);assert.ok(game.labels().includes('资源加载失败，点击重试'));game.setPackageFail(false);game.tapAt(200,100);await new Promise(resolve=>setImmediate(resolve));assert.ok(game.labels().includes('迎击第1波'));
   storage.set(key,fullSave);
   for(const [w,h]of [[568,320],[667,375],[390,844]]){
-    game=await launch(w,h);game.tap('继续强化');game.tap('快捷配装');
+    game=await launch(w,h);game.tap('换装重守');game.tap('快捷配装');
     const label=game.labels().includes('装备连爆清群')?'装备连爆清群':'已装备';
     const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
     game.tap(label);game.tap('返回工坊');assert.equal(game.errors.length,0);
-    game.tap('选择关卡');game.tap('守城挑战');
+    game.tap('选择关卡');game.tap('远征战绩');
+    const campaignBack=game.point('返回地图'),campaignNext=game.point(game.labels().find(t=>/^重守第\d+关$/.test(t)));
+    assert.ok(campaignBack.x+56<campaignNext.x-82,'campaign buttons are separate on small screens');
+    assert.ok(game.labels().includes('十五关远征完成'));game.tap('返回地图');game.tap('守城挑战');
     const forward=game.point('下一项'),start=game.point('重守第15关');assert.ok(forward.x+36<start.x-78,'objective navigation and start remain separate on small screens');
     assert.ok(forward.y>=0&&forward.y<=h);game.tap('返回地图');
   }

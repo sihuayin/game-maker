@@ -151,7 +151,8 @@ const CitadelArt = (() => {
       const ew=e.heavy?54:44,eh=e.heavy?64:52,top=e.y+8-eh/projection;
       sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y+8-eh/(2*projection),ew,eh);
       if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-24,e.y-16);c.lineTo(e.x-36,e.y-16);c.moveTo(e.x-22,e.y-10);c.lineTo(e.x-31,e.y-10);c.stroke();}
-      if(e.hp<e.maxHp||e.heavy){c.fillStyle='#2f4737';c.fillRect(e.x-18,top-9,36,4);c.fillStyle='#dbe1a5';c.fillRect(e.x-18,top-9,36*e.hp/e.maxHp,4);}
+      if(e.hp<e.maxHp||e.heavy||e.elite){c.fillStyle='#2f4737';c.fillRect(e.x-18,top-9,36,4);c.fillStyle=e.elite?KINGDOM_UI.gold:'#dbe1a5';c.fillRect(e.x-18,top-9,36*e.hp/e.maxHp,4);}
+      if(e.elite){c.fillStyle=KINGDOM_UI.gold;c.beginPath();c.moveTo(e.x,top-20);c.lineTo(e.x+4,top-16);c.lineTo(e.x,top-12);c.lineTo(e.x-4,top-16);c.closePath();c.fill();}
       if(e.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(e.x,e.y+4,18,8,0,0,Math.PI*2);c.stroke();}
       if(e.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=2;c.beginPath();c.arc(e.x+12,e.y-30,8,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(e.x+15,e.y-37);c.lineTo(e.x+19,e.y-43);c.stroke();}
     }

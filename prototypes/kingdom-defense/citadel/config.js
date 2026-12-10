@@ -67,8 +67,8 @@ const CitadelConfig = (() => {
     horn:{color:'#92967b',titles:['号角先遣','辎重增援','断援之战'],brief:'号角尚在就会持续出兵；断援、控场与拆车都可应对。'},
     swarm:{color:'#84966e',titles:['兵潮试探','侧翼夹击','四路合围'],brief:'密集步兵与快兵混编，殉爆清群或散射控场。'},
     siege:{color:'#7e8d76',titles:['投石阵地','重甲护送','攻城总攻'],brief:'投石车架设后轰城，可优先废炮或集中拆车。'},
-    rush:{color:'#8c9b74',titles:['疾跑斥候','错峰突袭','追击之战'],brief:'疾跑兵从侧路插入，攻速、分守和寒霜都能争取时间。'},
-    armor:{color:'#89937d',titles:['盾车先行','铁甲护卫','重车冲城'],brief:'重甲逐次抵扣箭伤，重箭、贯穿与铁矢适合拆甲。'},
+    rush:{color:'#8c9b74',titles:['疾跑斥候','错峰突袭','追击之战'],brief:'总攻出现耐打的金标疾跑队；寒霜留敌、集中火力或连爆都可应对。'},
+    armor:{color:'#89937d',titles:['盾车先行','铁甲护卫','重车冲城'],brief:'总攻出现耐打的金标重甲队；重箭、贯穿和铁矢适合拆甲。'},
     breakthrough:{color:'#7e8d76',titles:['盾阵接敌','重盾护送','破盾突围'],brief:'厚木盾护送车队推进；盾碎后车架暴露，贯穿与铁矢更擅长突破。'},
     relief:{color:'#92967b',titles:['辎重扎营','双路增援','断援解围'],brief:'辎重在射程内驻扎、每次补入三兵；断号角即停援，也可直接拆车。'},
     finale:{color:'#788a72',titles:['四面压境','断援废炮','最后一战'],brief:'双路投石同时压境，号角持续出兵；可先废炮、断援或拆车。'},
@@ -139,11 +139,17 @@ const CitadelConfig = (() => {
       });
     }
     if(groups)groups[2].count=spec.count-groups[0].count-groups[1].count;
+    if(groups&&index>=5&&['rush','armor'].includes(level.kind))groups[2].title=level.kind==='rush'?'金标疾跑突击':'金标重甲冲城';
     const queue=Array.from({length:spec.count},(_,i)=>{
       const heavy=i%spec.heavyEvery===spec.heavyEvery-1,runner=!heavy&&spec.runnerEvery>0&&i%spec.runnerEvery===spec.runnerEvery-1;
       let at=Math.floor(i/order.length)*spec.gap+Math.floor(i/(order.length*7))*2,lane=order[i%order.length],stage;
       if(groups){let j=i;const g=groups.find(g=>{if(j<g.count)return true;j-=g.count;return false;});stage=g.id;at=g.at+Math.floor(j/g.lanes.length)*g.gap;lane=g.lanes[j%g.lanes.length];}
-      return {at,lane,hp:Math.round(spec.hp*spec.pressure*(heavy?2.2:runner?.72:1)),type:heavy?'heavy':runner?'runner':'foot',...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
+      // Announced final squads stress a different part of the same defence.
+      // Seeds rotate roads only; they never change elite count or health.
+      const elite=index>=5&&stage==='surge'&&['rush','armor'].includes(level.kind);
+      const type=elite?(level.kind==='rush'?'runner':'heavy'):heavy?'heavy':runner?'runner':'foot';
+      const health=elite?(level.kind==='rush'?6.5+(wave-1)*.75:2.2*(3.2+(wave-1)*.65)):(heavy?2.2:runner?.72:1);
+      return {at,lane,hp:Math.round(spec.hp*spec.pressure*health),type,...(elite?{elite:true}:{}),...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
     });
     function vehicleArrival(v,i){
       if(middle){if(level.kind==='armor')return i===0?13.2:6.8;return i===0?3.8:v.type==='supply'?13.2:9.8;}

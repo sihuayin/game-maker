@@ -5,6 +5,16 @@ const CitadelProgress = (() => {
   const empty=()=>({version:1,campaignVersion:2,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
     unlocked:0,cleared:[],bestLives:{},replays:{},unlocks:['base','none'],muted:false,active:null,
     arsenal:{rng:0x4d595df4,totals:{waves:0,shields:0,kills:0},claimed:[],journal:[]},bonusClaims:[]});
+  function campaign(p){
+    const chapters=CitadelConfig.chapters.map((name,i)=>{
+      const ids=Array.from({length:5},(_,j)=>i*5+j),cleared=ids.filter(id=>p.cleared.includes(id)).length,perfect=ids.filter(id=>p.bestLives[id]===30).length;
+      return {name,cleared,perfect,complete:cleared===5};
+    });
+    const cleared=p.cleared.length,perfect=chapters.reduce((n,c)=>n+c.perfect,0),goals=CitadelConfig.replayGoals.filter(g=>{const r=p.replays?.[g.id]?.best;return r&&r.value<=r.limit;}).length;
+    const next=CitadelConfig.levels.findIndex((_,i)=>!p.cleared.includes(i));
+    const improve=[...p.cleared].filter(i=>(p.bestLives[i]??0)<30).sort((a,b)=>(p.bestLives[a]??0)-(p.bestLives[b]??0)||a-b)[0];
+    return {chapters,cleared,perfect,goals,complete:cleared===15,next:next>=0?next:improve??null};
+  }
   function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2){if(p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);p.campaignVersion=2;}return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
@@ -143,5 +153,5 @@ const CitadelProgress = (() => {
     }
     return {load,save,launch,resetTrial,equip,equipLoadout,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty};
+  return {key,create,valid,empty,campaign};
 })();
