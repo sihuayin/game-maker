@@ -47,7 +47,8 @@ const old=clone(s);old.version=4;delete old.losses;delete old.legacyDamage;delet
 // Diagnostics exclude hidden time and never block gameplay if storage is full.
 let now=0,full=false;const local=new Map(),storage={getItem:k=>local.get(k)??null,setItem(k,v){if(full)throw new Error('full');local.set(k,v);}};
 const d=T.create(storage,()=>now);d.event('ready');now=1000;d.event('upgrade');now=2000;d.event('hide');now=602000;d.event('show');now=603000;d.event('firstShot');now=604000;d.event('firstShot');
-assert.equal(d.report().first.firstShot,3);for(const ms of [16,17,20,1000])d.sample('frame',ms);assert.equal(d.report().performance.frame.count,3);
+assert.equal(d.report().first.firstShot,3);for(const ms of [16,17,20,1000])d.sample('frame',ms);assert.equal(d.report().performance.frame.count,4);
+assert.equal(d.report().frameHealth.over250,1,'long foreground pauses must remain visible in the report');
 full=true;assert.doesNotThrow(()=>d.flush());assert.ok(d.report().storageError);full=false;d.flush();assert.equal(d.report().storageError,'');
 const beforeClose=d.report().elapsedSeconds;now+=3600000;const cold=T.create(storage,()=>now);assert.equal(cold.report().first.firstShot,3);assert.equal(cold.report().elapsedSeconds,beforeClose,'closed-app time is excluded after restoring local diagnostics');assert.deepEqual(clone(cold.report().samples),clone(d.report().samples));
 assert.deepEqual(clone(T.create(storage,()=>now,true).report().first),{},'confirmed trial reset begins a fresh measurement');

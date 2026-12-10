@@ -364,7 +364,9 @@ const CitadelApp = (() => {
         `再守意愿：${choice('replay')} · 改善：${choice('friction')}`,
         notice||r.storageError||'感受由体验者自愿填写，仅保存在本机',
       ]:[`首次开火 ${t(f.firstShot)} · 首次消灭 ${t(f.firstKill)}`,`首次升级 ${t(f.upgrade)} · 首次拆车 ${t(f.firstVehicle)}`,`有效战斗 ${r.combatSeconds.toFixed(1)}秒 · 切后台 ${r.backgrounds}次`,
-        `帧间隔 P95 ${r.performance.frame.p95??'—'}ms · 绘制 P95 ${r.performance.draw.p95??'—'}ms`,r.results.length?`本次完成 ${r.results.length}场 · 最近城防 ${r.results.at(-1).lives}/30`:'本次尚未完成关卡',r.storageError||`开波 ${r.funnel.start??0} · 重试 ${r.funnel.retry??0} · 视频自选 ${r.funnel['bonus-request']??0} · 记录仅存本机`];
+        `帧间隔 P95 ${r.performance.frame.p95??'—'}ms · 绘制 P95 ${r.performance.draw.p95??'—'}ms`,
+        `前台停顿>250ms ${r.frameHealth?.over250??0}次 · 最大 ${r.frameHealth?.maxMs??0}ms`,
+        r.storageError||(r.frameHealth?.legacy?'停顿从新版起累计，旧版缺失样本不补记':r.results.length?`完成 ${r.results.length}场 · 重守 ${r.funnel['replay-start']??0}次 · 记录仅存本机`:'尚未完成关卡 · 记录仅存本机')];
       lines.forEach((line,i)=>fit(line,p.x+20,p.y+62+i*(p.h<290?23:29),p.w-40,i>=4?11:13));
       const bw=(p.w-56)/3;
       button('trial-reset','重新从零试玩',p.x+20,p.y+p.h-52,bw,44);
@@ -414,7 +416,7 @@ const CitadelApp = (() => {
       }
       if(error){controls=[];errorPanel();}
       let summary=error||(game?`第${game.level+1}关 ${level().name}，城防${game.lives}/30，${profile.heads}座弩头，攻击${profile.attack+1}级，攻速${profile.speed+1}级，${screen==='arsenal'?`军械与挑战，${CitadelConfig.challenges.map(c=>`${c.name} ${Math.min(c.goal,profile.arsenal.totals[c.field])}/${c.goal}`).join('，')}`:screen==='workshop'?`${shopOpen?'城防工坊':'战前准备'}，${camera.fit?'全图':'放大视野，可拖动'}，工料${profile.materials}，${CitadelConfig.weapons[profile.weapon].name}，${CitadelConfig.cores[profile.core].name}，${CitadelConfig.items[profile.item].name}`:game.phase==='won'?'守城成功':game.phase==='lost'?'城堡失守':paused?'已暂停':`第${game.wave}/3波`}`:'正在准备');
-      if(screen==='report'&&diagnostics){const r=diagnostics.report(),first=k=>r.first[k]===undefined?'尚未发生':`${r.first[k].toFixed(1)}秒`;summary=`本机试玩记录，首次开火${first('firstShot')}，首次升级${first('upgrade')}，首次拆车${first('firstVehicle')}，战斗${r.combatSeconds.toFixed(1)}秒，帧间隔P95 ${r.performance.frame.p95??'无样本'}毫秒，绘制P95 ${r.performance.draw.p95??'无样本'}毫秒`;}
+      if(screen==='report'&&diagnostics){const r=diagnostics.report(),first=k=>r.first[k]===undefined?'尚未发生':`${r.first[k].toFixed(1)}秒`;summary=`本机试玩记录，首次开火${first('firstShot')}，首次升级${first('upgrade')}，首次拆车${first('firstVehicle')}，战斗${r.combatSeconds.toFixed(1)}秒，帧间隔P95 ${r.performance.frame.p95??'无样本'}毫秒，绘制P95 ${r.performance.draw.p95??'无样本'}毫秒，前台停顿超过250毫秒${r.frameHealth.over250}次，最大${r.frameHealth.maxMs}毫秒${r.frameHealth.legacy?'，停顿从新版起累计，旧版缺失样本不补记':''}`;}
       if(screen==='loadouts')summary=`快捷配装，当前${CitadelConfig.weapons[profile.weapon].name}、${CitadelConfig.cores[profile.core].name}、${CitadelConfig.items[profile.item].name}；攻击、攻速和弩头自动成长。`;
       if(screen==='goals'){const g=CitadelConfig.replayGoals[goalPage];summary=`守城挑战，${g.name}，${g.rule}，${profile.cleared.includes(g.level)?'可重守':'首次通关后开放'}`;}
       if(screen==='feedback')summary=`自愿试玩感受，${CitadelPlaytest.questions[feedbackStep].title}，仅保存在本机`;
