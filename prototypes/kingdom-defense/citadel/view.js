@@ -3,14 +3,16 @@
 // Presentation coordinates only; combat continues in the fixed 1040 × 600 world.
 const CitadelView = (() => {
   const world={w:1040,h:600},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  function create(home,lanes){
+  function create(home,lanes,routeVersion=3){
     lanes??=CitadelConfig.levels.find(l=>l.home.x===home.x&&l.home.y===home.y)?.lanes??Object.keys(CitadelConfig.directions);
-    const roads=lanes.flatMap(id=>CitadelConfig.route(home,id).points);
-    const left=lanes.includes('west')?0:Math.max(0,Math.min(home.x-90,...roads.map(p=>p.x-75)));
-    const right=lanes.includes('east')?world.w:Math.min(world.w,Math.max(home.x+90,...roads.map(p=>p.x+75)));
-    const top=lanes.includes('north')?0:Math.max(0,Math.min(home.y-105,...roads.map(p=>p.y-85)));
-    const bottom=lanes.includes('south')?world.h:Math.min(world.h,Math.max(home.y+120,...roads.map(p=>p.y+75)));
-    return {fit:false,x:home.x,y:home.y-30,home:{...home},initial:true,
+    const roads=lanes.flatMap(id=>CitadelConfig.route(home,id,routeVersion).points);
+    const left=Math.max(0,Math.min(home.x-90,...roads.map(p=>p.x-75)));
+    const right=Math.min(world.w,Math.max(home.x+90,...roads.map(p=>p.x+75)));
+    const top=Math.max(0,Math.min(home.y-105,...roads.map(p=>p.y-85)));
+    const bottom=Math.min(world.h,Math.max(home.y+120,...roads.map(p=>p.y+75)));
+    const combatRoads=roads.filter(p=>Math.hypot(p.x-home.x,p.y-home.y)<=355);
+    return {fit:false,x:home.x,y:home.y-(routeVersion<3?30:5),home:{...home},homeOffset:routeVersion<3?30:5,compact:routeVersion>=3,initial:true,
+      focusY:routeVersion>=3?{min:Math.min(home.y,...combatRoads.map(p=>p.y)),max:Math.max(home.y,...combatRoads.map(p=>p.y))}:null,
       dock:{x:!lanes.includes('west')&&lanes.includes('east')?'left':!lanes.includes('east')&&lanes.includes('west')?'right':null,
         y:!lanes.includes('north')&&lanes.includes('south')?'top':!lanes.includes('south')&&lanes.includes('north')?'bottom':null},
       arena:{left,top,right,bottom,w:right-left,h:bottom-top}};
@@ -36,11 +38,12 @@ const CitadelView = (() => {
     if(camera.initial){
       if(camera.dock.x)x=camera.dock.x==='left'?safe.x-a.left*k:safe.x+safe.w-a.right*k;
       if(camera.dock.y)y=camera.dock.y==='top'?safe.y-a.top*k:safe.y+safe.h-a.bottom*k;
+      if(camera.focusY&&(camera.focusY.max-camera.focusY.min)*k<=safe.h)y=clamp(y,safe.y-camera.focusY.min*k,safe.y+safe.h-camera.focusY.max*k);
       camera.initial=false;
     }
     // Keep occupied sides scrollable. Grass can extend behind the HUD; empty
     // sides no longer force the castle back to the centre of the screen.
-    const horizontal=camera.dock?.x?safe:frame,vertical=camera.dock?.y?safe:frame;
+    const horizontal=camera.dock?.x?safe:frame,vertical=camera.compact||camera.dock?.y?safe:frame;
     x=a.w*k>=horizontal.w?clamp(x,horizontal.x+horizontal.w-a.right*k,horizontal.x-a.left*k):
       camera.dock?.x==='left'?horizontal.x-a.left*k:camera.dock?.x==='right'?horizontal.x+horizontal.w-a.right*k:horizontal.x+(horizontal.w-a.w*k)/2-a.left*k;
     y=a.h*k>=vertical.h?clamp(y,vertical.y+vertical.h-a.bottom*k,vertical.y-a.top*k):
@@ -51,7 +54,7 @@ const CitadelView = (() => {
   const project=(v,p)=>({x:v.x+p.x*v.k,y:v.y+p.y*v.k});
   const unproject=(v,p)=>({x:(p.x-v.x)/v.k,y:(p.y-v.y)/v.k});
   function pan(camera,dx,dy,frame,safe){if(camera.fit)return;const v=viewport(frame,safe,camera);camera.x-=dx/v.k;camera.y-=dy/v.k;viewport(frame,safe,camera);}
-  function center(camera,p,frame,safe){camera.fit=false;camera.initial=!!camera.home&&Math.hypot(p.x-camera.home.x,p.y-camera.home.y)<1e-7;camera.x=camera.initial?camera.home.x:p.x;camera.y=camera.initial?camera.home.y-30:p.y;return viewport(frame,safe,camera);}
+  function center(camera,p,frame,safe){camera.fit=false;camera.initial=!!camera.home&&Math.hypot(p.x-camera.home.x,p.y-camera.home.y)<1e-7;camera.x=camera.initial?camera.home.x:p.x;camera.y=camera.initial?camera.home.y-(camera.homeOffset??0):p.y;return viewport(frame,safe,camera);}
   function bounds(v,rect){const a=unproject(v,rect),b=unproject(v,{x:rect.x+rect.w,y:rect.y+rect.h});return {left:a.x,top:a.y,right:b.x,bottom:b.y};}
   return {world,create,layout,viewport,project,unproject,pan,center,bounds};
 })();

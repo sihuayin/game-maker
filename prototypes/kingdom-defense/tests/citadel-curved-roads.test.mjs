@@ -6,7 +6,7 @@ const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgres
 const roads=[];
 for(const level of C.levels)for(const lane of level.lanes){
   const r=C.route(level.home,lane),old=C.route(level.home,lane,1);
-  assert.ok(r.length>old.length*1.03,'curves add real walking room');assert.deepEqual(copy(r.start),copy(old.start));assert.deepEqual(copy(r.end),copy(level.home));
+  assert.ok(r.length>old.length*1.03,'curves add real walking room');if(['west','east'].includes(lane))assert.deepEqual(copy(r.start),copy(old.start));assert.deepEqual(copy(r.end),copy(level.home));
   let cumulative=0;
   for(let i=1;i<r.points.length;i++){
     const a=r.points[i-1],b=r.points[i];assert.ok(b.x>=20&&b.x<=1020&&b.y>=22&&b.y<=578,'roads stay within the battlefield');
@@ -34,11 +34,11 @@ const resumed=M.restore(copy(s));for(let i=0;i<100;i++){M.advance(s,.02);M.advan
 const legacy=copy(M.create(1,P.empty(),'legacy'));delete legacy.routeVersion;legacy.phase='wave';legacy.wave=1;legacy.cooldown=legacy.guardCooldown=999;legacy.queue=[{at:999,lane:'west',hp:1}];
 M.spawn(legacy,{lane:'west',d:100,hp:500});const saved=copy(legacy),restored=M.restore(saved);assert.deepEqual(copy(restored),saved);
 const enemy=restored.enemies[0],oldPosition={x:enemy.x,y:enemy.y};M.advance(restored,.02);assert.ok(Math.hypot(enemy.x-oldPosition.x,enemy.y-oldPosition.y)<1,'legacy resume never jumps onto the new road');
-restored.phase='workshop';M.equip(restored,P.empty());assert.equal(restored.routeVersion,2);M.begin(restored,P.empty());assert.equal(restored.routeVersion,2);
-const malformed=copy(s);malformed.routeVersion=3;assert.equal(M.valid(malformed),false);
+restored.phase='workshop';M.equip(restored,P.empty());assert.equal(restored.routeVersion,3);M.begin(restored,P.empty());assert.equal(restored.routeVersion,3);
+const malformed=copy(s);malformed.routeVersion=4;assert.equal(M.valid(malformed),false);
 
 // Different bends can reverse road distance versus actual proximity to home.
-const near=M.create(0,P.empty(),'near');
+const near=M.create(0,P.empty(),'near');near.routeVersion=2;
 for(const [lane,remaining]of [['west',200],['north',198]])M.spawn(near,{lane,d:M.route(near,lane).length-remaining,hp:500});
 assert.ok(near.enemies[0].length-near.enemies[0].d>near.enemies[1].length-near.enemies[1].d);
 assert.ok(Math.hypot(near.enemies[0].x-near.home.x,near.enemies[0].y-near.home.y)<Math.hypot(near.enemies[1].x-near.home.x,near.enemies[1].y-near.home.y));

@@ -12,7 +12,7 @@ const CitadelModel = (() => {
     const level=CitadelConfig.levels[index];
     if (!level) throw new Error('关卡不存在');
     const goal=CitadelConfig.replayGoal(index),replay=goal&&profile.cleared?.includes(index)?{objective:{id:goal.id,limit:goal.limit}}:{};
-    return {version:5,routeVersion:2,level:index,runId,seed:seed>>>0,...replay,home:{...level.home},lanes:[...level.lanes],losses:losses(level.lanes),legacyDamage:0,milestones:{},
+    return {version:5,routeVersion:3,level:index,runId,seed:seed>>>0,...replay,home:{...level.home},lanes:[...level.lanes],losses:losses(level.lanes),legacyDamage:0,milestones:{},
       phase:'workshop',wave:0,lives:30,maxLives:30,clock:0,waveClock:0,transition:0,
       loadout:loadout(profile),heads:makeHeads(profile.heads??1),served:[],volley:null,priority:'auto',focus:'hull',angle:-Math.PI,aim:-Math.PI,cooldown:0,guardCooldown:0,
       enemies:[],machines:[],bullets:[],queue:[],effects:[],blasts:[],shotMarks:[],events:[],
@@ -20,7 +20,7 @@ const CitadelModel = (() => {
   }
   function loadout(p) {return {attack:p.attack,speed:p.speed,heads:p.heads??1,weapon:p.weapon,core:p.core,item:p.item};}
   function equip(s,p) {
-    if(s.phase==='workshop')s.routeVersion=2;
+    if(s.phase==='workshop')s.routeVersion=3;
     s.loadout=loadout(p);const previous=s.heads??[];
     s.heads=makeHeads(s.loadout.heads,s.angle).map((h,i)=>previous[i]??h);s.volley=null;s.served=[];
   }
@@ -56,18 +56,28 @@ const CitadelModel = (() => {
     function part(kind,name,a,b,w,h,hp) {m.parts.push({id:id+'-'+kind,kind,name,a,b,x:at.x+Math.cos(theta)*a-Math.sin(theta)*b,y:at.y+Math.sin(theta)*a+Math.cos(theta)*b,angle:theta,w,h,hp,maxHp:hp,dead:false});}
     part('hull','车架',0,0,62,54,q.hp);m.parts[0].armor=q.armor??0;
     if(q.shield)part('shield','木盾',48,0,12,102,q.shield);
-    if(q.horn)part('horn','号角',-8,66,32,32,q.horn);
+    const inward=s.routeVersion>=3?Math.sign(-(s.home.x-at.x)*Math.sin(theta)+(s.home.y-at.y)*Math.cos(theta))||1:1;
+    if(q.horn)part('horn','号角',-8,q.fire?66:inward*66,32,32,q.horn);
     if(q.fire)part('cannon','投石架',-10,-66,38,38,q.cannonHp??Math.round(q.hp*.22));
+    if(m.stop&&s.routeVersion>=3){
+      // A sideways approach can put a horn/cannon outside range even when
+      // the chassis has arrived. Deploy only where every live part is targetable.
+      const reachable=d=>{const at=CitadelConfig.sampleRoute(r,d),c=Math.cos(at.angle),v=Math.sin(at.angle);return m.parts.every(p=>Math.hypot(at.x+c*p.a-v*p.b-s.home.x,at.y+v*p.a+c*p.b-s.home.y)<=CitadelConfig.attackRange-4);};
+      const start=CitadelConfig.entryDistance(r,m.stop);let d=start;
+      while(d<r.length-70&&!reachable(d))d=Math.min(r.length-70,d+2);
+      if(d>start){let lo=Math.max(start,d-2),hi=d;for(let i=0;i<20;i++){const mid=(lo+hi)/2;if(reachable(mid))hi=mid;else lo=mid;}d=hi;}
+      m.stopD=d;
+    }
     s.machines.push(m);log(s,'machine-arrived',{lane:q.lane,id});
     return m;
   }
   function begin(s,p) {
     if(s.phase!=='workshop'||s.wave>=3)return false;
-    equip(s,p);s.routeVersion=2;s.wave++;s.waveClock=0;s.transition=1.7;s.phase='approach';
+    equip(s,p);s.routeVersion=3;s.wave++;s.waveClock=0;s.transition=1.7;s.phase='approach';
     s.enemies=[];s.machines=[];s.bullets=[];s.blasts=[];s.effects=[];s.shotMarks=[];s.cooldown=0;s.pending=null;delete s.growth;
     const plan=CitadelConfig.assault(s.level,s.wave,s.seed);
     s.assault={version:plan.version,variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
-    for(const q of s.queue)q.d=CitadelConfig.entryDistance(route(s,q.lane),CitadelConfig.attackRange+(q.kind==='vehicle'?75:65));
+    for(const q of s.queue)q.d=q.kind==='vehicle'?CitadelConfig.vehicleEntry(s.home,q.lane,CitadelConfig.attackRange+75,s.routeVersion):CitadelConfig.entryDistance(route(s,q.lane),CitadelConfig.attackRange+65);
     s.queue.sort((a,b)=>a.at-b.at);
     log(s,'wave-start',{wave:s.wave,loadout:copy(s.loadout)});return true;
   }
@@ -254,7 +264,7 @@ const CitadelModel = (() => {
     while(s.queue[0]&&s.queue[0].at<=s.waveClock) {const q=s.queue.shift();q.kind==='vehicle'?makeMachine(s,q):spawn(s,q);}
     for(const m of s.machines.filter(m=>!m.dead)) {
       m.slow=Math.max(0,m.slow-dt);m.mark=Math.max(0,m.mark-dt);
-      const r=route(s,m.lane),stop=CitadelConfig.entryDistance(r,m.stop||70);m.d=Math.min(stop,m.d+m.speed*(m.slow>0?.6:1)*dt);
+      const r=route(s,m.lane),stop=m.stopD??CitadelConfig.entryDistance(r,m.stop||70);m.d=Math.min(stop,m.d+m.speed*(m.slow>0?.6:1)*dt);
       Object.assign(m,position(s,m.lane,m.d));
       m.theta=CitadelConfig.sampleRoute(r,m.d).angle;
       for(const p of m.parts){p.x=m.x+Math.cos(m.theta)*p.a-Math.sin(m.theta)*p.b;p.y=m.y+Math.sin(m.theta)*p.a+Math.cos(m.theta)*p.b;p.angle=m.theta;}
@@ -293,7 +303,7 @@ const CitadelModel = (() => {
   function valid(s) {
     if(s?.version>=1&&s?.version<=4){try{return valid(migrate(s));}catch{return false;}}
     if(!s||s.version!==5||!Number.isInteger(s.level)||!CitadelConfig.levels[s.level]||typeof s.runId!=='string'||s.runId.length>100||!['workshop','approach','wave','recovery','won','lost'].includes(s.phase))return false;
-    if(s.routeVersion!==undefined&&![1,2].includes(s.routeVersion))return false;
+    if(s.routeVersion!==undefined&&![1,2,3].includes(s.routeVersion))return false;
     if(!Number.isInteger(s.wave)||s.wave<0||s.wave>3||!Number.isInteger(s.lives)||s.lives<0||s.lives>30||s.maxLives!==30)return false;
     const level=CitadelConfig.levels[s.level];
     if(JSON.stringify(s.home)!==JSON.stringify(level.home)||JSON.stringify(s.lanes)!==JSON.stringify(level.lanes)||!['auto',...s.lanes].includes(s.priority)||!['hull','horn','cannon'].includes(s.focus))return false;
@@ -314,6 +324,7 @@ const CitadelModel = (() => {
     for(const k of ['enemies','machines','bullets','queue','effects','blasts','shotMarks','events','settlements'])if(!Array.isArray(s[k])||s[k].length>2000)return false;
     if(s.enemies.some(e=>e?.flank!==undefined&&(!finite(e.flank)||Math.abs(e.flank)>16))||s.machines.some(m=>m?.burst!==undefined&&(!Number.isInteger(m.burst)||m.burst<1||m.burst>3))||s.queue.some(q=>q?.flank!==undefined&&(!finite(q.flank)||Math.abs(q.flank)>16)||q?.burst!==undefined&&(!Number.isInteger(q.burst)||q.burst<1||q.burst>3)||q?.spawnIn!==undefined&&(!finite(q.spawnIn)||q.spawnIn<0)))return false;
     if([...s.enemies,...s.queue].some(q=>q?.elite!==undefined&&typeof q.elite!=='boolean'))return false;
+    if(s.machines.some(m=>m?.stopD!==undefined&&(!finite(m.stopD)||m.stopD<0||m.stopD>m.length)))return false;
     if([...s.machines,...s.queue].some(q=>q?.reinforcement!==undefined&&(!q.reinforcement||typeof q.reinforcement!=='object'||Array.isArray(q.reinforcement)||!Object.keys(CitadelConfig.troops).includes(q.reinforcement.type)||!finite(q.reinforcement.hp)||q.reinforcement.hp<=0||Object.keys(q.reinforcement).some(k=>!['type','hp'].includes(k)))))return false;
     for(const e of s.enemies)if(!e||!CitadelConfig.troops[e.type]||!finite(e.armor)||!finite(e.x)||!finite(e.y)||!finite(e.hp)||!finite(e.maxHp)||!finite(e.d)||!finite(e.length)||!finite(e.speed)||!finite(e.radius)||!finite(e.slow)||!finite(e.mark)||!s.lanes.includes(e.lane)||typeof e.id!=='string'||typeof e.dead!=='boolean')return false;
     for(const m of s.machines)if(!m||!finite(m.x)||!finite(m.y)||!finite(m.hp)||!finite(m.maxHp)||!finite(m.fire)||!finite(m.fireIn)||!finite(m.spawn)||!finite(m.spawnIn)||!finite(m.theta)||typeof m.id!=='string'||typeof m.dead!=='boolean'||!s.lanes.includes(m.lane)||!Array.isArray(m.parts)||!m.parts.some(p=>p?.kind==='hull')||m.parts.some(p=>!p||!['hull','shield','horn','cannon'].includes(p.kind)||!finite(p.x)||!finite(p.y)||!finite(p.hp)||!finite(p.maxHp)||!finite(p.angle)||!finite(p.w)||!finite(p.h)||typeof p.dead!=='boolean'||typeof p.id!=='string'))return false;

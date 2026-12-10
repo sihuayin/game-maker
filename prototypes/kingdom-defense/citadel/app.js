@@ -12,11 +12,11 @@ const CitadelApp = (() => {
     let camera,ui,view,shopOpen=false,shopDetails=false,routesOpen=false,speed=1,celebration=0,goalPage=0,goalsReturn='levels',reportDetails=false,feedbackStep=0,feedbackAnswers={};const bonusOffers=new Set();
     const level=()=>CitadelConfig.levels[game?.level??0];
     const active=()=>screen==='battle'&&!paused&&!error&&!document.hidden&&CitadelModel.live.includes(game?.phase);
-    function adopt(p){const prior=game?.growth;profile=p;game=p.active;if(game?.growth&&JSON.stringify(prior)!==JSON.stringify(game.growth)){celebration=3;diagnostics?.event('upgrade');}}
+    function adopt(p){const prior=game?.growth,routeVersion=game?.routeVersion;profile=p;game=p.active;if(camera&&game&&routeVersion!==game.routeVersion)camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);if(game?.growth&&JSON.stringify(prior)!==JSON.stringify(game.growth)){celebration=3;diagnostics?.event('upgrade');}}
     function protect(fn){try{fn();error='';retry=null;return true;}catch(e){error=e.message;paused=true;retry=fn;return false;}}
     function save(){return protect(()=>{const before=profile;adopt(store.save(game,!soundOn));if(before&&(profile.attack>before.attack||profile.speed>before.speed||profile.heads>before.heads)){diagnostics?.event('upgrade');notice=`城防自动成长 · 箭力${CitadelConfig.power(profile.attack)} · ${profile.heads}座弩头`;sound('build');}});}
-    function read(){return protect(()=>{adopt(store.load());soundOn=!profile.muted;if(!game)adopt(store.launch(0));else if(['workshop','won','lost'].includes(game.phase))adopt(store.save(game));camera=CitadelView.create(game.home,game.lanes);screen=game.phase==='workshop'?'workshop':'battle';paused=CitadelModel.live.includes(game.phase);});}
-    function launch(index){protect(()=>{adopt(store.launch(index));camera=CitadelView.create(game.home,game.lanes);screen='workshop';shopOpen=false;routesOpen=false;paused=false;notice='';confirmIndex=null;lastTime=null;lastSave=0;lastShotSound=-1;lastImpactSound=-1;accumulator=0;});}
+    function read(){return protect(()=>{adopt(store.load());soundOn=!profile.muted;if(!game)adopt(store.launch(0));else if(['workshop','won','lost'].includes(game.phase))adopt(store.save(game));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);screen=game.phase==='workshop'?'workshop':'battle';paused=CitadelModel.live.includes(game.phase);});}
+    function launch(index){protect(()=>{adopt(store.launch(index));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);screen='workshop';shopOpen=false;routesOpen=false;paused=false;notice='';confirmIndex=null;lastTime=null;lastSave=0;lastShotSound=-1;lastImpactSound=-1;accumulator=0;});}
     function chooseLevel(index){
       if(!Number.isInteger(index)||index<0||index>profile.unlocked)return;
       if(CitadelModel.live.includes(game.phase)||game.phase==='workshop'&&game.wave>0){confirmIndex=index;screen='confirm';}else launch(index);
@@ -39,7 +39,7 @@ const CitadelApp = (() => {
       diagnostics?.event('action');
       if(id==='assets-retry'){loadAssets();return;}
       if(id==='save-retry'){const fn=retry;if(fn)protect(fn);if(game&&screen==='loading')screen='workshop';}
-      else if(id==='backup'){if(protect(()=>{store.recover();adopt(store.load());if(!game)adopt(store.launch(0));else if(['workshop','won','lost'].includes(game.phase))adopt(store.save(game));camera=CitadelView.create(game.home,game.lanes);shopOpen=false;shopDetails=false;routesOpen=false;soundOn=!profile.muted;})){screen=game.phase==='workshop'?'workshop':'battle';paused=true;}}
+      else if(id==='backup'){if(protect(()=>{store.recover();adopt(store.load());if(!game)adopt(store.launch(0));else if(['workshop','won','lost'].includes(game.phase))adopt(store.save(game));camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);shopOpen=false;shopDetails=false;routesOpen=false;soundOn=!profile.muted;})){screen=game.phase==='workshop'?'workshop':'battle';paused=true;}}
       else if(id==='begin'&&screen==='workshop'){
         diagnostics?.count('start');if(game.phase==='lost')diagnostics?.count('retry');
         if(['won','lost'].includes(game.phase))launch(game.level);
@@ -101,7 +101,7 @@ const CitadelApp = (() => {
       }
       else if(id==='trial-reset'&&playtest){screen='trial-reset';}
       else if(id==='trial-reset-cancel'){screen='report';}
-      else if(id==='trial-reset-confirm'&&playtest){if(protect(()=>adopt(store.resetTrial()))){camera=CitadelView.create(game.home,game.lanes);shopOpen=false;routesOpen=false;diagnostics=CitadelPlaytest.create(localStorage,now,true);diagnostics.event('ready');if(game.growth)diagnostics.event('upgrade');diagnostics.flush();screen='workshop';paused=false;notice='新试玩已准备，正式存档保留';lastTime=null;lastSave=0;lastShotSound=-1;accumulator=0;}}
+      else if(id==='trial-reset-confirm'&&playtest){if(protect(()=>adopt(store.resetTrial()))){camera=CitadelView.create(game.home,game.lanes,game.routeVersion??1);shopOpen=false;routesOpen=false;diagnostics=CitadelPlaytest.create(localStorage,now,true);diagnostics.event('ready');if(game.growth)diagnostics.event('upgrade');diagnostics.flush();screen='workshop';paused=false;notice='新试玩已准备，正式存档保留';lastTime=null;lastSave=0;lastShotSound=-1;accumulator=0;}}
       else if(id.startsWith('level:')&&screen==='levels'){
         chooseLevel(Number(id.slice(6)));
       }

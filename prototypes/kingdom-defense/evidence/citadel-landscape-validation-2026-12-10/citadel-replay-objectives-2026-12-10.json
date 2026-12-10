@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-10",
+  "method": "72 real-model capped-growth challenge comparisons: 3 goals × 3 loadouts × 4 seeds × 2 target policies. Separate synthetic profiles, storage errors and survey choices test persistence; no human survey, real phone or ad-revenue result.",
+  "results": [
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 1,
+      "focus": "hull",
+      "value": 57.02,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 1,
+      "focus": "horn",
+      "value": 57.02,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 2,
+      "focus": "hull",
+      "value": 58.6,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 2,
+      "focus": "horn",
+      "value": 58.6,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 3,
+      "focus": "hull",
+      "value": 56.84,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 3,
+      "focus": "horn",
+      "value": 56.84,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 4,
+      "focus": "hull",
+      "value": 58.12,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "siege",
+      "seed": 4,
+      "focus": "horn",
+      "value": 57.56,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 1,
+      "focus": "hull",
+      "value": 56.86,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 1,
+      "focus": "horn",
+      "value": 56.86,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 2,
+      "focus": "hull",
+      "value": 56.76,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 2,
+      "focus": "horn",
+      "value": 56.76,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 3,
+      "focus": "hull",
+      "value": 57.08,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 3,
+      "focus": "horn",
+      "value": 57.08,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 4,
+      "focus": "hull",
+      "value": 56.78,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "swarm",
+      "seed": 4,
+      "focus": "horn",
+      "value": 56.78,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 1,
+      "focus": "hull",
+      "value": 57.04,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 1,
+      "focus": "horn",
+      "value": 57.04,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 2,
+      "focus": "hull",
+      "value": 58.46,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 2,
+      "focus": "horn",
+      "value": 58.46,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 3,
+      "focus": "hull",
+      "value": 57.22,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 3,
+      "focus": "horn",
+      "value": 57.22,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 4,
+      "focus": "hull",
+      "value": 58.64,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "convoy-time",
+      "gear": "control",
+      "seed": 4,
+      "focus": "horn",
+      "value": 58.5,
+      "limit": 62,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 1,
+      "focus": "hull",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 1,
+      "focus": "horn",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 2,
+      "focus": "hull",
+      "value": 6,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 2,
+      "focus": "horn",
+      "value": 3,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 3,
+      "focus": "hull",
+      "value": 12,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 3,
+      "focus": "horn",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 4,
+      "focus": "hull",
+      "value": 3,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "siege",
+      "seed": 4,
+      "focus": "horn",
+      "value": 0,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 1,
+      "focus": "hull",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 1,
+      "focus": "horn",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 2,
+      "focus": "hull",
+      "value": 0,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 2,
+      "focus": "horn",
+      "value": 0,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 3,
+      "focus": "hull",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 3,
+      "focus": "horn",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 4,
+      "focus": "hull",
+      "value": 0,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "swarm",
+      "seed": 4,
+      "focus": "horn",
+      "value": 0,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 1,
+      "focus": "hull",
+      "value": 12,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 1,
+      "focus": "horn",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 2,
+      "focus": "hull",
+      "value": 12,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 2,
+      "focus": "horn",
+      "value": 6,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 3,
+      "focus": "hull",
+      "value": 21,
+      "limit": 12,
+      "achieved": false,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 3,
+      "focus": "horn",
+      "value": 18,
+      "limit": 12,
+      "achieved": false,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 4,
+      "focus": "hull",
+      "value": 9,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "cut-supply",
+      "gear": "control",
+      "seed": 4,
+      "focus": "horn",
+      "value": 6,
+      "limit": 12,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 1,
+      "focus": "hull",
+      "value": 2,
+      "limit": 5,
+      "achieved": true,
+      "lives": 26
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 1,
+      "focus": "cannon",
+      "value": 2,
+      "limit": 5,
+      "achieved": true,
+      "lives": 26
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 2,
+      "focus": "hull",
+      "value": 2,
+      "limit": 5,
+      "achieved": true,
+      "lives": 26
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 2,
+      "focus": "cannon",
+      "value": 1,
+      "limit": 5,
+      "achieved": true,
+      "lives": 28
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 3,
+      "focus": "hull",
+      "value": 2,
+      "limit": 5,
+      "achieved": true,
+      "lives": 26
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 3,
+      "focus": "cannon",
+      "value": 0,
+      "limit": 5,
+      "achieved": true,
+      "lives": 30
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 4,
+      "focus": "hull",
+      "value": 2,
+      "limit": 5,
+      "achieved": true,
+      "lives": 26
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "siege",
+      "seed": 4,
+      "focus": "cannon",
+      "value": 1,
+      "limit": 5,
+      "achieved": true,
+      "lives": 28
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 1,
+      "focus": "hull",
+      "value": 6,
+      "limit": 5,
+      "achieved": false,
+      "lives": 18
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 1,
+      "focus": "cannon",
+      "value": 5,
+      "limit": 5,
+      "achieved": true,
+      "lives": 20
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 2,
+      "focus": "hull",
+      "value": 6,
+      "limit": 5,
+      "achieved": false,
+      "lives": 18
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 2,
+      "focus": "cannon",
+      "value": 6,
+      "limit": 5,
+      "achieved": false,
+      "lives": 18
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 3,
+      "focus": "hull",
+      "value": 4,
+      "limit": 5,
+      "achieved": true,
+      "lives": 22
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 3,
+      "focus": "cannon",
+      "value": 5,
+      "limit": 5,
+      "achieved": true,
+      "lives": 20
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 4,
+      "focus": "hull",
+      "value": 6,
+      "limit": 5,
+      "achieved": false,
+      "lives": 18
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "swarm",
+      "seed": 4,
+      "focus": "cannon",
+      "value": 7,
+      "limit": 5,
+      "achieved": false,
+      "lives": 16
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 1,
+      "focus": "hull",
+      "value": 4,
+      "limit": 5,
+      "achieved": true,
+      "lives": 22
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 1,
+      "focus": "cannon",
+      "value": 4,
+      "limit": 5,
+      "achieved": true,
+      "lives": 22
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 2,
+      "focus": "hull",
+      "value": 8,
+      "limit": 5,
+      "achieved": false,
+      "lives": 14
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 2,
+      "focus": "cannon",
+      "value": 4,
+      "limit": 5,
+      "achieved": true,
+      "lives": 22
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 3,
+      "focus": "hull",
+      "value": 5,
+      "limit": 5,
+      "achieved": true,
+      "lives": 20
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 3,
+      "focus": "cannon",
+      "value": 3,
+      "limit": 5,
+      "achieved": true,
+      "lives": 24
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 4,
+      "focus": "hull",
+      "value": 6,
+      "limit": 5,
+      "achieved": false,
+      "lives": 18
+    },
+    {
+      "goal": "silence-stones",
+      "gear": "control",
+      "seed": 4,
+      "focus": "cannon",
+      "value": 3,
+      "limit": 5,
+      "achieved": true,
+      "lives": 24
+    }
+  ],
+  "checks": [
+    "two or more loadouts can achieve each optional goal",
+    "objective is available only after the map was cleared",
+    "objective leaves combat identical",
+    "snapshot owns target and resumes exactly",
+    "old progress loads without writes or invented records",
+    "best and latest won records retain actual battle loadout",
+    "failed saves roll back and repeated wins are idempotent",
+    "defeats cannot set records",
+    "voluntary local-only survey is validated, bounded and cold-restored",
+    "survey storage errors do not stop game progress"
+  ]
+}

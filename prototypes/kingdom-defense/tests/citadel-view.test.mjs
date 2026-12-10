@@ -20,7 +20,7 @@ for(const [width,height]of [[568,320],[667,375],[896,414],[1280,720],[390,844]])
   assert.ok(ui.hud.buttons.find(b=>b.id==='levels').x<tools.find(b=>b.id==='pause').x);
   for(const b of ui.hud.buttons)assert.ok(b.x>=0&&b.y>=0&&b.x+b.w<=width+1&&b.y+b.h<=height+1,'controls remain inside the screen');
   const start={...camera};V.pan(camera,1e5,1e5,ui.frame,ui.safe);let edge=V.viewport(ui.frame,ui.safe,camera);
-  const a=camera.arena,horizontal=camera.dock.x?ui.safe:ui.frame,vertical=camera.dock.y?ui.safe:ui.frame;
+  const a=camera.arena,horizontal=camera.dock.x?ui.safe:ui.frame,vertical=camera.compact||camera.dock.y?ui.safe:ui.frame;
   assert.ok(V.bounds(edge,horizontal).left<=a.left+1e-8,'panning reaches the occupied field left edge');
   assert.ok(V.bounds(edge,vertical).top<=a.top+1e-8,'panning reaches the occupied field top edge');
   V.pan(camera,-2e5,-2e5,ui.frame,ui.safe);edge=V.viewport(ui.frame,ui.safe,camera);

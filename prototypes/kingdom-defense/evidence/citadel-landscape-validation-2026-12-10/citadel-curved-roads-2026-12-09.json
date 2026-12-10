@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-09",
+  "method": "deterministic geometry, actual infantry/vehicle motion and save replay; capacity is a synthetic equally spaced 24-unit comparison within a fixed world rectangle, not a live-wave or phone metric",
+  "capacity": [
+    {
+      "version": 1,
+      "visibleLength": 315,
+      "units": 16
+    },
+    {
+      "version": 2,
+      "visibleLength": 354,
+      "units": 18
+    }
+  ],
+  "roads": [
+    {
+      "level": "river-keep",
+      "lane": "west",
+      "straight": 755.2648542067875,
+      "curved": 808.9758186345566
+    },
+    {
+      "level": "river-keep",
+      "lane": "north",
+      "straight": 396.69131576075625,
+      "curved": 835.2144787067723
+    },
+    {
+      "level": "crossroad",
+      "lane": "west",
+      "straight": 495,
+      "curved": 554.9389167373706
+    },
+    {
+      "level": "crossroad",
+      "lane": "north",
+      "straight": 288.1735588148226,
+      "curved": 575.2144787067723
+    },
+    {
+      "level": "crossroad",
+      "lane": "east",
+      "straight": 495,
+      "curved": 554.9389167373706
+    },
+    {
+      "level": "horn-height",
+      "lane": "north",
+      "straight": 378.3437590340298,
+      "curved": 735.2144787067723
+    },
+    {
+      "level": "horn-height",
+      "lane": "east",
+      "straight": 656.9056248807739,
+      "curved": 711.8202396141612
+    },
+    {
+      "level": "horn-height",
+      "lane": "south",
+      "straight": 276.4489102890442,
+      "curved": 735.2144787067723
+    },
+    {
+      "level": "supply-ring",
+      "lane": "west",
+      "straight": 505.0990001969911,
+      "curved": 564.3702658159433
+    },
+    {
+      "level": "supply-ring",
+      "lane": "north",
+      "straight": 278,
+      "curved": 585.2144787067723
+    },
+    {
+      "level": "supply-ring",
+      "lane": "east",
+      "straight": 485.1030818290067,
+      "curved": 544.5038537012979
+    },
+    {
+      "level": "supply-ring",
+      "lane": "south",
+      "straight": 278,
+      "curved": 565.2144787067723
+    },
+    {
+      "level": "kingdom-ring",
+      "lane": "west",
+      "straight": 510.098029794274,
+      "curved": 569.0790594672447
+    },
+    {
+      "level": "kingdom-ring",
+      "lane": "north",
+      "straight": 278.044960393099,
+      "curved": 590.2144787067723
+    },
+    {
+      "level": "kingdom-ring",
+      "lane": "east",
+      "straight": 480.10415536631217,
+      "curved": 538.6069024089278
+    },
+    {
+      "level": "kingdom-ring",
+      "lane": "south",
+      "straight": 278.044960393099,
+      "curved": 560.2144787067723
+    },
+    {
+      "level": "wind-pass",
+      "lane": "west",
+      "straight": 725.0689622373861,
+      "curved": 779.0985230238292
+    },
+    {
+      "level": "wind-pass",
+      "lane": "north",
+      "straight": 370.4105830021599,
+      "curved": 805.2144787067723
+    },
+    {
+      "level": "wind-pass",
+      "lane": "south",
+      "straight": 339.0634158973805,
+      "curved": 805.2144787067723
+    },
+    {
+      "level": "iron-road",
+      "lane": "north",
+      "straight": 365.4093594860428,
+      "curved": 745.2144787067723
+    },
+    {
+      "level": "iron-road",
+      "lane": "east",
+      "straight": 665.6763477847173,
+      "curved": 720.4606258523501
+    },
+    {
+      "level": "iron-road",
+      "lane": "south",
+      "straight": 298.40241285887754,
+      "curved": 745.2144787067723
+    },
+    {
+      "level": "twin-horns",
+      "lane": "west",
+      "straight": 495.10099979701107,
+      "curved": 555.0326168171597
+    },
+    {
+      "level": "twin-horns",
+      "lane": "north",
+      "straight": 298.1677380267691,
+      "curved": 575.2144787067723
+    },
+    {
+      "level": "twin-horns",
+      "lane": "east",
+      "straight": 495.10099979701107,
+      "curved": 555.0326168171596
+    },
+    {
+      "level": "four-beacons",
+      "lane": "west",
+      "straight": 505.0990001969911,
+      "curved": 564.3702658159433
+    },
+    {
+      "level": "four-beacons",
+      "lane": "north",
+      "straight": 278,
+      "curved": 585.2144787067723
+    },
+    {
+      "level": "four-beacons",
+      "lane": "east",
+      "straight": 485.1030818290067,
+      "curved": 544.5038537012979
+    },
+    {
+      "level": "four-beacons",
+      "lane": "south",
+      "straight": 278,
+      "curved": 565.2144787067723
+    },
+    {
+      "level": "siege-ridge",
+      "lane": "north",
+      "straight": 342.58429619584143,
+      "curved": 715.2144787067723
+    },
+    {
+      "level": "siege-ridge",
+      "lane": "east",
+      "straight": 635.3148825582475,
+      "curved": 690.5776959168909
+    },
+    {
+      "level": "siege-ridge",
+      "lane": "south",
+      "straight": 289.83443549723347,
+      "curved": 715.2144787067723
+    },
+    {
+      "level": "shadow-march",
+      "lane": "west",
+      "straight": 735.0680240630796,
+      "curved": 788.988060732753
+    },
+    {
+      "level": "shadow-march",
+      "lane": "north",
+      "straight": 376.43591752116316,
+      "curved": 815.2144787067723
+    },
+    {
+      "level": "shadow-march",
+      "lane": "south",
+      "straight": 345.6356463098099,
+      "curved": 815.2144787067723
+    },
+    {
+      "level": "iron-convoy",
+      "lane": "west",
+      "straight": 505.0990001969911,
+      "curved": 564.3702658159433
+    },
+    {
+      "level": "iron-convoy",
+      "lane": "north",
+      "straight": 278,
+      "curved": 585.2144787067723
+    },
+    {
+      "level": "iron-convoy",
+      "lane": "east",
+      "straight": 485.1030818290067,
+      "curved": 544.5038537012979
+    },
+    {
+      "level": "iron-convoy",
+      "lane": "south",
+      "straight": 278,
+      "curved": 565.2144787067723
+    },
+    {
+      "level": "horn-blockade",
+      "lane": "north",
+      "straight": 360.58840802222136,
+      "curved": 735.2144787067723
+    },
+    {
+      "level": "horn-blockade",
+      "lane": "east",
+      "straight": 655.6866629724901,
+      "curved": 710.6198647994381
+    },
+    {
+      "level": "horn-blockade",
+      "lane": "south",
+      "straight": 292.4790590794493,
+      "curved": 735.2144787067723
+    },
+    {
+      "level": "royal-approach",
+      "lane": "west",
+      "straight": 505.0990001969911,
+      "curved": 564.3702658159433
+    },
+    {
+      "level": "royal-approach",
+      "lane": "north",
+      "straight": 278,
+      "curved": 585.2144787067723
+    },
+    {
+      "level": "royal-approach",
+      "lane": "east",
+      "straight": 485.1030818290067,
+      "curved": 544.5038537012979
+    },
+    {
+      "level": "royal-approach",
+      "lane": "south",
+      "straight": 278,
+      "curved": 565.2144787067723
+    },
+    {
+      "level": "last-citadel",
+      "lane": "west",
+      "straight": 510.098029794274,
+      "curved": 569.0790594672447
+    },
+    {
+      "level": "last-citadel",
+      "lane": "north",
+      "straight": 278.044960393099,
+      "curved": 590.2144787067723
+    },
+    {
+      "level": "last-citadel",
+      "lane": "east",
+      "straight": 480.10415536631217,
+      "curved": 538.6069024089278
+    },
+    {
+      "level": "last-citadel",
+      "lane": "south",
+      "straight": 278.044960393099,
+      "curved": 560.2144787067723
+    }
+  ],
+  "checks": [
+    "all fifteen maps",
+    "shared rendered/hit-test centerline",
+    "radial entry and catapult stop",
+    "car tangent, rotating parts and whole-car frost",
+    "identical turning snapshot resume",
+    "legacy live straight route retention",
+    "safe workshop route transition"
+  ]
+}

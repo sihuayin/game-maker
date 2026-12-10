@@ -49,7 +49,10 @@ const modest={...P.empty(),attack:6,speed:6,heads:3,weapon:'pierce',core:'return
 const convoy=['hull','horn'].map(focus=>({focus,...campaign(7,modest,2,focus)}));
 assert.ok(convoy[1].reinforcements<=convoy[0].reinforcements-3,'prioritizing horns removes a real reinforcement burst');
 assert.ok(convoy[1].horns>convoy[0].horns);
-const finale=['hull','cannon'].map(focus=>({focus,...campaign(14,{...P.empty(),attack:12,speed:12,heads:4,...C.loadouts.siege},2,focus)}));
+// Compare an uncapped defence: capped damage can erase a cannon before its
+// next shot under either policy and is already covered by replay comparisons.
+const finaleGrowth={attack:8,speed:8,heads:3};
+const finale=['hull','cannon'].map(focus=>({focus,growth:finaleGrowth,...campaign(14,{...P.empty(),...finaleGrowth,...C.loadouts.siege},2,focus)}));
 assert.ok(finale[1].lives>=finale[0].lives+6,'silencing stone fire saves substantial castle health at equal growth');
 assert.ok(finale[1].seconds>finale[0].seconds,'safer dismantling trades away whole-vehicle kill time');
 

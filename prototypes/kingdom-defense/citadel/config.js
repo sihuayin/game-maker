@@ -190,15 +190,24 @@ const CitadelConfig = (() => {
     return lines.length?{title:lines[0],detail:lines.slice(1).join(' · ')||'自动成长已保存，下一波直接生效',major:b.heads>a.heads||!evolved(a)&&evolved(b)}:null;
   }
   const routeCache=new Map(),entryCache=new WeakMap();
-  function route(home,id,version=2){
+  function route(home,id,version=3){
     const key=`${home.x},${home.y}:${id}:${version}`;if(routeCache.has(key))return routeCache.get(key);
     const start=directions[id],distance=Math.hypot(home.x-start.x,home.y-start.y),dx=(start.x-home.x)/distance,dy=(start.y-home.y)/distance;
     const offset=(r,side)=>({x:Math.max(20,Math.min(1020,home.x+dx*r-dy*side)),y:Math.max(22,Math.min(578,home.y+dy*r+dx*side))});
     const bend=Math.min(1,(distance-90)/400);
-    const controls=version===1?[{x:start.x,y:start.y},{...home}]:[
+    let controls=version===1?[{x:start.x,y:start.y},{...home}]:[
       {x:start.x,y:start.y},offset(Math.min(420,distance*.9),-36*bend),offset(Math.min(260,distance*.7),80*bend),
       offset(Math.min(160,distance*.42),-52*bend),offset(90,0),{...home},
     ];
+    if(version>=3&&['north','south'].includes(id)){
+      const side=home.x<=420?1:home.x>=650?-1:id==='north'?-1:1,vertical=id==='north'?-1:1;
+      const point=(x,y)=>({x:Math.max(20,Math.min(1020,x)),y:Math.max(22,Math.min(578,y))});
+      const row=home.y+vertical*100;
+      // Use the long horizontal axis before turning into the keep from above
+      // or below. The final segment retains the road's attack direction.
+      controls=[point(side>0?1015:25,row),point(home.x+side*330,row),point(home.x+side*180,row),
+        point(home.x+side*60,row),point(home.x,home.y+vertical*85),point(home.x,home.y+vertical*50),{...home}];
+    }
     // Round corners once per route; drawing, touch selection and motion share
     // these samples, with accumulated arc length for constant travel speed.
     let points=controls;
@@ -237,5 +246,12 @@ const CitadelConfig = (() => {
       }
     }cache.set(radius,result);return result;
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance};
+  function vehicleEntry(home,id,radius,version=3){
+    const r=route(home,id,version);if(version<3)return entryDistance(r,radius);
+    // Keep the previous opening distance, including short original entries.
+    // A longer visible bend must not add a long wait before enemies engage.
+    const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
+    return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
+  }
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

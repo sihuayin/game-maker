@@ -73,7 +73,7 @@ try {
     const p=game.value(),s=p.active;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
-    assert.equal(s.routeVersion,2);
+    assert.equal(s.routeVersion,3);
     if(s.assault?.current>=0)stages.add(s.assault.groups[s.assault.current].id);
     for(const m of s.machines){
       const id=`${s.runId}:${m.id}`,previous=seenVehicles.get(id);vehicleTypes.add(m.type);
