@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {model} from './helpers/citadel-simulation.mjs';
 import {timeline} from './helpers/citadel-tempo.mjs';
-const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 const baseline=JSON.parse(await readFile(new URL('../evidence/citadel-tempo-baseline-2026-12-10.json',import.meta.url),'utf8'));
 assert.equal(baseline.commit,'017f2ed');assert.equal(baseline.runs.length,120);assert.equal(baseline.formations.length,60);
 const clean=rows=>rows.map(({at,...q})=>q).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));

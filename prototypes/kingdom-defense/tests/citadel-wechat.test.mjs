@@ -72,9 +72,11 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
+    if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
+    if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
     if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → ')))sawUpgradeFeedback=true;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
@@ -114,6 +116,7 @@ try {
   }
   assert.equal(clears.length,15,'all fifteen native maps cleared');
   assert.ok(sawHeadGrowth,'earned extra heads are announced on the actual preparation screen');
+  assert.ok(sawArmorForecast&&sawArmoredTroops,'native forecast and saved real armies both expose the new armour tiers');
   assert.ok(clears.at(-1).heads>=3);assert.ok(clears.some(c=>c.crossfires>0));assert.ok(clears.some(c=>c.salvos>0));
   assert.ok(game.value().arsenal.totals.waves>=15);assert.ok(game.value().unlocks.includes('breaker'),'challenge or drops unlock iron equipment through actual native play');
   assert.ok(movingVehicles,'saved native vehicles advance along roads');assert.equal(vehicleTypes.size,3);

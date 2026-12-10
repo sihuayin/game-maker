@@ -147,6 +147,10 @@ const CitadelArt = (() => {
       if(p.dead||m.dead){c.globalAlpha=.55;c.rotate(.3);box(c,0,0,p.w*.65,p.h*.5,'#766e4e');c.strokeStyle='#463e2d';c.lineWidth=3;c.beginPath();c.moveTo(-p.w*.3,-3);c.lineTo(3,5);c.lineTo(p.w*.28,-6);c.stroke();c.restore();continue;}
       const fills={hull:CitadelConfig.vehicles[m.type].color,shield:'#b39460',horn:'#8d713e',cannon:'#8a875f'};
       box(c,0,0,p.w,p.h,fills[p.kind]);
+      if(p.kind==='hull'&&(p.armor??0)>=18){
+        c.strokeStyle=p.armor>=28?'#c2cbd0':'#899894';c.lineWidth=p.armor>=24?4:3;c.strokeRect(-p.w/2+4,-p.h/2+4,p.w-8,p.h-8);
+        for(const x of [-p.w/2+7,p.w/2-7])for(const y of [-p.h/2+7,p.h/2-7]){c.fillStyle='#e0d7b7';c.fillRect(x-2,y-2,4,4);}
+      }
       c.strokeStyle='#e3ca8e70';c.lineWidth=2;c.beginPath();c.moveTo(-p.w/2+4,-p.h/2+4);c.lineTo(p.w/2-4,-p.h/2+4);c.stroke();
       c.strokeStyle='#d2b173';c.lineWidth=3;c.beginPath();
       if(p.kind==='shield'){for(const y of [-p.h*.34,0,p.h*.34]){c.moveTo(-p.w/2,y);c.lineTo(p.w/2,y);}}
@@ -264,6 +268,14 @@ const CitadelArt = (() => {
       const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;
       const ew=e.heavy?54:44,eh=e.heavy?64:52,top=e.y+8-eh/projection;
       sprite(c,(e.heavy?'heavy':'light')+frame,e.x,e.y+8-eh/(2*projection),ew,eh);
+      if(e.heavy&&e.armor>=18){
+        c.save();c.translate(e.x,e.y-22/projection);c.scale(1,1/projection);
+        const tier=e.armor>=30?3:e.armor>=24?2:1;c.fillStyle=tier===3?'#adb6aa':tier===2?'#89978d':'#7c8a78';c.strokeStyle='#34443d';c.lineWidth=1.2;
+        for(const side of [-1,1]){c.beginPath();c.moveTo(side*8,-10);c.lineTo(side*16,-7);c.lineTo(side*15,-1);c.lineTo(side*8,-3);c.closePath();c.fill();c.stroke();}
+        if(tier>=2){c.beginPath();c.moveTo(-6,-10);c.lineTo(6,-10);c.lineTo(5,-1);c.lineTo(0,3);c.lineTo(-5,-1);c.closePath();c.fill();c.stroke();}
+        if(tier===3){c.strokeStyle='#dfc184';c.lineWidth=1.5;c.beginPath();c.moveTo(-4,-5);c.lineTo(0,-8);c.lineTo(4,-5);c.stroke();}
+        c.restore();
+      }
       if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-24,e.y-16);c.lineTo(e.x-36,e.y-16);c.moveTo(e.x-22,e.y-10);c.lineTo(e.x-31,e.y-10);c.stroke();}
       if(bars.has(e.id)){c.fillStyle='#283b2c';c.fillRect(e.x-17,top-10,34,6);c.fillStyle=e.elite?materials.gold:'#d3dba5';c.fillRect(e.x-16,top-9,32*e.hp/e.maxHp,4);}
       if(e.elite&&bars.has(e.id)){c.fillStyle=materials.gold;c.strokeStyle='#5a4b2c';c.lineWidth=1.5;c.beginPath();c.moveTo(e.x,top-20);c.lineTo(e.x+4,top-16);c.lineTo(e.x,top-12);c.lineTo(e.x-4,top-16);c.closePath();c.fill();c.stroke();}

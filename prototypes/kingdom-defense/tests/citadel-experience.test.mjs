@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {meter} from './helpers/citadel-balance.mjs';
 const context=vm.createContext({});for(const f of ['config','model','progress','playtest'])vm.runInContext(await readFile(new URL(`../citadel/${f}.js`,import.meta.url),'utf8'),context);
 const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',context),clone=v=>JSON.parse(JSON.stringify(v));
 const routes={pierce:['pierce','return','bomb'],frost:['pierce','return','frost'],fan:['fan','split','bomb']};
@@ -8,13 +9,15 @@ const runs=[];
 for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
   const memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>seed);let p=store.load(),totalSeconds=0;const levels=[];
   for(let level=0;level<C.levels.length;level++){
-    p=store.launch(level);let s=p.active,wall=0,peakMarching=0;const growth=[],engagedRoads=new Set();
+    p=store.launch(level);let s=p.active,wall=0,peakMarching=0,observation;const growth=[],waveObservations=[],engagedRoads=new Set();
     for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
       if(s.phase==='workshop'){
         for(const [slot,id]of [['weapon',order[0]],['core',order[1]],['item',order[2]]])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
         M.begin(s,p);
+        observation=meter(C,M,s);observation.row.materials=p.materials;
       }
       const before=s.phase;M.advance(s,.02);wall+=.02;
+      observation?.sample(s);if(before==='wave'&&s.phase!=='wave')waveObservations.push(observation.finish(s));
       peakMarching=Math.max(peakMarching,M.marching(s).total);
       if(level===1)for(const threat of M.threats(s))engagedRoads.add(threat.lane);
       if(s.phase!==before){const prior=p;p=store.save(s);s=p.active;if(p.attack!==prior.attack||p.speed!==prior.speed||p.heads!==prior.heads)growth.push({wave:s.wave,attack:p.attack,speed:p.speed,heads:p.heads,materials:p.materials});}
@@ -28,7 +31,7 @@ for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
     if(level===1)assert.equal(engagedRoads.size,3,'all three real armies reach the firing area; long roads need not arrive simultaneously');
     if(level===17&&order[2]==='bomb')assert.ok(s.stats.relays>0,'bomb II changes real reward-map combat');
     if(level===19&&order[2]==='frost')assert.ok(s.stats.freezes>0,'frost II changes real chapter-end combat');
-    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),peakMarching,loadout:clone(s.loadout),first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0});
+    levels.push({level:level+1,lives:s.lives,combatSeconds:+s.clock.toFixed(2),simulationSeconds:+wall.toFixed(2),peakMarching,loadout:clone(s.loadout),waveObservations,first:clone(s.milestones),losses:clone(outcome),growth,armyRanks:clone(p.arsenal.ranks??{}),fractures:s.stats.fractures??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0});
     totalSeconds+=wall;
   }
   runs.push({route,seed,totalSimulationSeconds:+totalSeconds.toFixed(2),levels});

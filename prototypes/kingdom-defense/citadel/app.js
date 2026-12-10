@@ -236,7 +236,8 @@ const CitadelApp = (() => {
     function forecast(){
       const plan=CitadelConfig.assault(game.level,Math.min(3,game.wave+1),game.seed);
       const elite=plan.queue.filter(q=>q.elite),squad=elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵 · `:'';
-      return squad+plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?`${q.reinforcement?.type==='runner'?'快兵':'步兵'}增援${q.burst>1?`×${q.burst}`:''}`:'盾车'}`).join('／');
+      const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${CitadelConfig.defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
+      return `${plan.queue.filter(q=>q.kind!=='vehicle').length}兵 · `+squad+defense+plan.queue.filter(q=>q.kind==='vehicle').map(q=>`${CitadelConfig.directions[q.lane].name}${q.fire?'投石':q.horn?`${q.reinforcement?.type==='runner'?'快兵':'步兵'}增援${q.burst>1?`×${q.burst}`:''}`:'盾车'}`).join('／');
     }
     function growthAttributes(x,y,w,h,dark){
       const values=[['攻击',`Lv.${profile.attack+1} · 箭力${CitadelConfig.power(profile.attack)}`],['攻速',`${(1/CitadelConfig.interval(profile.speed,profile.heads)).toFixed(2)}轮/秒`],['弩头',`${profile.heads}/4座`]];
@@ -422,7 +423,7 @@ const CitadelApp = (() => {
       text('守城挑战',p.x+20,p.y+26,21,KINGDOM_UI.ink,'left',true);button('goals-back','返回地图',p.x+p.w-126,p.y+7,106,44);
       text(`${goalPage+1}/3 · ${g.name}`,p.x+20,p.y+62,18,KINGDOM_UI.ink,'left',true);
       fit(`第${g.level+1}关 ${CitadelConfig.levels[g.level].name} · ${unlocked?'已开放重守':'首次通关后开放'}`,p.x+20,p.y+88,p.w-40,13);
-      const display=r=>`${![g.limit,g.advancedLimit].includes(r.limit)?'旧路 ':''}${g.metric==='seconds'?r.value.toFixed(2):r.value}${g.unit}${r.value<=r.limit?' · 已达成':''}`;
+      const display=r=>`${![g.limit,g.advancedLimit].includes(r.limit)?'旧路 ':(r.encounterVersion??1)!==CitadelConfig.encounterVersion?'旧阵 ':''}${g.metric==='seconds'?r.value.toFixed(2):r.value}${g.unit}${r.value<=r.limit?' · 已达成':''}`;
       const status=CitadelProgress.replayStatus(profile,g),rh=compact?39:47;
       for(const [i,[label,limit,track,done]]of [['基础',g.limit,record,status.base],['进阶',g.advancedLimit,record?.advanced,status.advanced]].entries()){
         const y=p.y+102+i*(rh+5);rect(p.x+16,y,p.w-32,rh,'#f4dfa9',KINGDOM_UI.bronze);

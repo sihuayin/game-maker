@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {model,simulate} from './helpers/citadel-simulation.mjs';
-const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 
 for(let level=5;level<=9;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
   const a=C.assault(level,wave,seed),spec=C.levels[level].waves[wave-1];

@@ -15,7 +15,7 @@ for(let level=0;level<15;level++)for(let wave=1;wave<=3;wave++){
   assert.ok(a.queue.every(q=>spec.lanes.includes(q.lane)));
   if(level>=2){
     assert.equal(a.groups.length,3);
-    for(let i=1;i<3;i++)assert.ok(Math.min(...a.queue.filter(q=>q.stage===a.groups[i].id).map(q=>q.at))-Math.max(...a.queue.filter(q=>q.stage===a.groups[i-1].id).map(q=>q.at))>1.5,'separate arrivals leave a real lull');
+    for(let i=1;i<3;i++)assert.ok(a.groups[i].at-a.groups[i-1].at>=3.5,'announced stages stay distinct; normal-speed departures may interleave to meet near the keep');
     assert.ok(a.queue.filter(q=>q.stage==='surge').length>=spec.count*.45,'the largest group creates the climax');
   }else assert.equal(a.groups.length,0,'opening lessons retain familiar timing');
 }

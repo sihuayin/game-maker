@@ -5,6 +5,7 @@ const CitadelConfig = (() => {
   // and all permanent attack/speed upgrades.
   const attackRange = 280;
   const routeVersion=6;
+  const encounterVersion=2;
   const vehicles = {
     supply:{name:'运兵辎重车',speed:27,impact:4,stop:0,color:'#9a7847',entryWindup:1.5},
     ram:{name:'撞城盾车',speed:30,impact:5,stop:0,color:'#86734f'},
@@ -88,7 +89,7 @@ const CitadelConfig = (() => {
     relief:{color:'#92967b',titles:['辎重扎营','双路增援','断援解围'],brief:'辎重在射程内驻扎、每次补入三兵；断号角即停援，也可直接拆车。'},
     finale:{color:'#788a72',titles:['四面压境','断援废炮','最后一战'],brief:'双路投石同时压境，号角持续出兵；可先废炮、断援或拆车。'},
   };
-  const levels=plans.map(([id,name,x,y,lanes,kind,count,hp,vehicleHp],index)=>{
+  const legacyLevels=plans.map(([id,name,x,y,lanes,kind,count,hp,vehicleHp],index)=>{
     const chapter=Math.floor(index/5),theme=themes[kind],isFinal=kind==='finale';
     const waves=Array.from({length:3},(_,w)=>{
       const active=kind==='intro'?(w===0?['west']:lanes):lanes.slice(0,w===2?lanes.length:Math.min(lanes.length,2+(['siege','relief'].includes(kind)||isFinal?1:0)));
@@ -139,6 +140,23 @@ const CitadelConfig = (() => {
     });
     return {id,name,home:{x,y},lanes:[...lanes],chapter,kind,color:theme.color,detail:theme.brief,waves};
   });
+  // Fixed chapter templates, calibrated offline against earned growth. Enemy
+  // strength never reads the player's current attack, equipment or ad use.
+  const defenses=[14,14,14,14,14,18,20,20,22,22,24,26,26,28,30,30,30,32,32,34];
+  const chassisArmor=[0,0,0,0,12,18,21,20,21,21,24,26,26,28,28,26,28,28,30,32];
+  const defenseName=armor=>armor>=30?'精钢护卫':armor>=24?'钢甲护卫':armor>=18?'铁甲护卫':'重甲兵';
+  const levels=encounterVersion===1?legacyLevels:legacyLevels.map((old,index)=>{
+    const level=JSON.parse(JSON.stringify(old));
+    for(const w of level.waves){
+      w.heavyArmor=defenses[index];
+      for(const v of w.vehicles){
+        if(v.armor>0)v.armor=chassisArmor[index];
+        if(v.horn)v.reinforcement={type:'foot',hp:w.hp,armor:0,...v.reinforcement};
+      }
+    }
+    return level;
+  });
+  const legacyReinforcement=(index,wave)=>({type:'foot',hp:legacyLevels[index].waves[wave-1].hp});
   // A saved queue owns its arrivals. Only newly begun waves use this plan;
   // restarting with the same seed reproduces the same announced formation.
   function assault(index,wave,seed){
@@ -175,10 +193,11 @@ const CitadelConfig = (() => {
       // Announced final squads stress a different part of the same defence.
       // Seeds rotate roads only; they never change elite count or health.
       const expeditionElite=index===18&&stage==='surge'&&i%9===0;
-      const elite=index>=5&&index<15&&stage==='surge'&&['rush','armor'].includes(level.kind)||expeditionElite;
-      const type=elite?(level.kind==='rush'?'runner':'heavy'):heavy?'heavy':runner?'runner':'foot';
-      const health=expeditionElite?4:elite?(level.kind==='rush'?6.5+(wave-1)*.75:2.2*(3.2+(wave-1)*.65)):(heavy?2.2:runner?.72:1);
-      return {at,lane,hp:Math.round(spec.hp*spec.pressure*health),type,...(elite?{elite:true}:{}),...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
+      const elite=index>=5&&index<15&&stage==='surge'&&['rush','armor'].includes(level.kind)&&(encounterVersion===1||i%2===0)||expeditionElite;
+      const themed=encounterVersion>=2&&index>=5&&index<15&&stage==='surge'&&['rush','armor'].includes(level.kind);
+      const type=elite||themed?(level.kind==='rush'?'runner':'heavy'):heavy?'heavy':runner?'runner':'foot';
+      const health=expeditionElite?4:elite?(level.kind==='rush'?(encounterVersion===1?6.5:5.8)+(wave-1)*.75:2.2*(3.2+(wave-1)*.65)):(type==='heavy'?2.2:type==='runner'?.72:1);
+      return {at,lane,hp:Math.round(spec.hp*spec.pressure*health),type,...(encounterVersion>=2?{armor:type==='heavy'?spec.heavyArmor:0}:{}),...(elite?{elite:true}:{}),...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
     });
     function vehicleArrival(v,i){
       if(middle){if(level.kind==='armor')return i===0?10.7:5.8;return i===0?3.8:v.type==='supply'?(compactMiddle?10.7:13.2):(compactMiddle?8:9.8);}
@@ -187,7 +206,22 @@ const CitadelConfig = (() => {
       return v.at;
     }
     queue.push(...spec.vehicles.map((v,i)=>({...v,kind:'vehicle',lane:variant?order[(order.indexOf(v.lane)+1)%order.length]:v.lane,at:vehicleArrival(v,i)})));
-    return {version:1,variant,groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
+    if(encounterVersion>=2&&index>0&&groups){
+      // Equalise the *approach* between lanes. Faster troops depart later to
+      // join the main army near the keep; every unit still starts at d=0 and
+      // walks the entire real road at its ordinary species speed.
+      const travel=lane=>entryDistance(route(level.home,lane),attackRange)/troops.foot.speed;
+      for(const group of groups){
+        const slowest=Math.max(...group.lanes.map(travel));
+        for(const q of queue.filter(q=>q.stage===group.id)){
+          q.at+=slowest-travel(q.lane);
+          if(index>=5&&group.id==='surge'&&q.type==='runner')q.at+=Math.min(2,Math.max(0,travel(q.lane)*(1-troops.foot.speed/troops.runner.speed)-3));
+          q.at=+q.at.toFixed(3);
+        }
+        group.at=Math.min(...queue.filter(q=>q.stage===group.id).map(q=>q.at));
+      }
+    }
+    return {version:encounterVersion,variant,groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',
@@ -324,5 +358,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

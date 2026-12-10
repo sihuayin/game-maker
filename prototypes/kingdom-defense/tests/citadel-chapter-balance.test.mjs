@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {model,simulate,comparisons} from './helpers/citadel-simulation.mjs';
 
-const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 const baseline=JSON.parse(await readFile(new URL('../evidence/citadel-loadout-baseline-2026-12-10.json',import.meta.url),'utf8'));
 assert.equal(baseline.commit,'ef45b01');assert.equal(baseline.runs.length,120);
 const runs=[];

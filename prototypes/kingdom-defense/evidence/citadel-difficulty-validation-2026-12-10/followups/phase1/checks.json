@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "method": "Final-source followups after first full-suite snapshot: the map-6 frost assertion now uses the measured three-head entry instead of four completed heads; difficulty growth assertion requires a strict benefit; armour-only rendering refinement and HTML cache stamp. All five affected suites rerun, and the strengthened ordinary-hit assertion checked on all 1440 real entry profiles.",
+  "production": [
+    "index.html",
+    "citadel/config.js",
+    "citadel/model.js",
+    "citadel/progress.js",
+    "citadel/art.js",
+    "citadel/app.js"
+  ],
+  "productionHash": "e138d2ea5aa94283488dfe2a7421ff5a1e2be931e69323e6851cb26553ded30a",
+  "checks": [
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed",
+      "seconds": 4.54
+    },
+    {
+      "test": "citadel-difficulty.test.mjs",
+      "status": "passed",
+      "seconds": 35.2
+    },
+    {
+      "test": "citadel-visual.test.mjs",
+      "status": "passed",
+      "seconds": 0.2
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "seconds": 0.25
+    },
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "seconds": 0.07
+    }
+  ],
+  "ordinaryHitBudget": {
+    "profiles": 1440,
+    "maxEffectiveDirectHits": 3,
+    "method": "health / actual weapon main-arrow damage at earned entry strength, not an observed whole-battle hit count"
+  },
+  "physicalDevice": false
+}

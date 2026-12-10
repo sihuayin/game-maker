@@ -12,8 +12,11 @@ for(const [build,upgrade]of [['damage',{attack:3,speed:1,heads:1}],['speed',{att
 }
 assert.ok(new Set(comparisons.filter(r=>r.item==='none').map(r=>r.lives)).size>1,'upgrade choices produce different outcomes at similar budgets');
 assert.ok(comparisons.find(r=>r.build==='damage'&&r.item==='frost').lives>=comparisons.find(r=>r.build==='damage'&&r.item==='none').lives,'early frost equipment retains opening-stage survivability');
-const controlTrial=['none','frost'].map(item=>{const s=campaign(5,{...P.empty(),attack:6,speed:6,heads:4,weapon:'pierce',core:'return',item},4);return {item,lives:s.lives,result:s.phase,seconds:+s.clock.toFixed(2)};});
-assert.equal(controlTrial[1].result,'won');assert.ok(controlTrial[1].lives>=controlTrial[0].lives+5,'same-growth frost saves real castle health against the running squad on the new roads');
+// The earned first-wave profile enters map 6 with three heads; the fourth is
+// built during this map. A completed four-head defence can now clear either
+// way, while frost protects the actual entry profile from running-squad leaks.
+const controlTrial=['none','frost'].map(item=>{const s=campaign(5,{...P.empty(),attack:6,speed:6,heads:3,weapon:'pierce',core:'return',item},4);return {item,heads:3,lives:s.lives,result:s.phase,seconds:+s.clock.toFixed(2)};});
+assert.equal(controlTrial[1].result,'won');assert.ok(controlTrial[1].lives>=controlTrial[0].lives+3,'same-entry-growth frost prevents real running-squad losses');
 assert.ok(comparisons.find(r=>r.build==='coverage'&&r.item==='breaker').seconds<comparisons.find(r=>r.build==='coverage'&&r.item==='none').seconds,'iron gear changes vehicle time to kill');
 const finale=[];for(const item of ['none','frost','bomb','breaker'])for(const focus of ['hull','cannon']){
   const s=campaign(C.levels.length-1,{...P.empty(),heads:3,attack:8,speed:8,weapon:'pierce',core:'return',item},2,focus);

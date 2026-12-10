@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {model,simulate} from './helpers/citadel-simulation.mjs';
-const api=await model(undefined,{routeVersion:5}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
+const api=await model(undefined,{routeVersion:5,encounterVersion:1}),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x));
 
 // The campaign view is derived from earned records; viewing it never awards
 // progress, spends currency, replaces the current battle or fills missing scores.

@@ -37,5 +37,13 @@ for(const type of ['ram','supply','siege']){
   state.effects=[{kind:'hit',x:500,y:200,life:.15,remaining:.1},{kind:'explosion',x:500,y:250,life:.75,remaining:.5,radius:92,kills:3}];
   const saved=copy(state);A.battle(ctx,state,at,{view});A.battle(ctx,state,at,{view,reduced:true});assert.deepEqual(copy(state),saved);assert.ok(M.valid(state));forms.push(type);
 }
-await writeFile(new URL('../evidence/citadel-visual-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'renderer-only synthetic crowd, depth, cache, vehicle and reduced-effect cases; no changes to combat or physical-device performance claims',crowd:s.enemies.length,healthBars:bars.length,urgentVisible:bars.includes(urgent.id),sampling:{first,repeat},vehicleForms:forms,checks:['bounded non-overlapping health bars preserve urgent units','all original combat units remain intact','keep/infantry depth follows ground position','cached road decoration avoids per-frame rebuilds','three vehicle silhouettes and effects leave combat state exact','reduced effects keep the same hits and damage']},null,2)+'\n');
+const armourTiers=[];
+for(const level of [6,11,19]){
+  const state=M.create(level,{...P.empty(),heads:4},'armour-render');state.phase='wave';state.wave=1;
+  const q=C.assault(level,3,2).queue.find(q=>q.type==='heavy');M.spawn(state,q);
+  const car=C.levels[level].waves[0].vehicles.find(v=>v.armor>0);if(car)M.makeMachine(state,car);
+  const before=copy(state);for(const reduced of [false,true]){A.battle(ctx,state,at,{view,reduced});assert.deepEqual(copy(state),before,'armour plates are presentation only');}
+  assert.ok(M.valid(state));armourTiers.push({level:level+1,infantry:state.enemies[0].armor,chassis:car?.armor??0});
+}
+await writeFile(new URL('../evidence/citadel-visual-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'renderer-only synthetic crowd, depth, cache, vehicle, armour-tier and reduced-effect cases; no changes to combat or physical-device performance claims',crowd:s.enemies.length,healthBars:bars.length,urgentVisible:bars.includes(urgent.id),sampling:{first,repeat},vehicleForms:forms,armourTiers,checks:['bounded non-overlapping health bars preserve urgent units','all original combat units remain intact','keep/infantry depth follows ground position','cached road decoration avoids per-frame rebuilds','three vehicle silhouettes and effects leave combat state exact','three new armour tiers render without changing saved combat','reduced effects keep the same hits and damage']},null,2)+'\n');
 console.log('Citadel visual: bounded readable health bars, keep depth, cached road wear, three vehicle forms and exact combat state passed.');

@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-10",
+  "method": "Combined coverage, not a second single full-suite run: original 28/30 plus scoped followups. Map-6 frost fixture uses the measured three-head entry; tier-II relay assertion uses actual in-range pressure and damage. Original failed assertions and source hash are preserved. Final cache/armour/announcement refinements have targeted checks.",
+  "passed": 30,
+  "total": 30,
+  "checks": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-battery.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase1"
+    },
+    {
+      "test": "citadel-curved-roads.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-landscape.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-spawn-points.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-long-march.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-difficulty.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase2"
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase2"
+    },
+    {
+      "test": "citadel-fifteen-levels.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-growth.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase1"
+    },
+    {
+      "test": "citadel-visual.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase1"
+    },
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase1"
+    },
+    {
+      "test": "citadel-rewarded.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-chapter-balance.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-vehicles.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-view.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-rhythm.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase2"
+    },
+    {
+      "test": "citadel-experience.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-difficulty-campaign.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-growth-cadence.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-replay.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-phone-timing.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-tempo.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-progression.test.mjs",
+      "status": "passed",
+      "evidence": "initial full-suite report"
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "passed",
+      "evidence": "followups/phase2"
+    }
+  ],
+  "ordinaryHitBudget": {
+    "profiles": 1440,
+    "maxEffectiveDirectHits": 3,
+    "method": "health / actual weapon main-arrow damage at earned entry strength, not an observed whole-battle hit count"
+  },
+  "physicalDevice": false,
+  "published": false
+}

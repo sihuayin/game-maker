@@ -1,12 +1,13 @@
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-export async function model(configSource,{routeVersion}={}){
+export async function model(configSource,{routeVersion,encounterVersion}={}){
   const scope=vm.createContext({});
   for(const name of ['config','model','progress']){
     let source=name==='config'&&configSource?configSource:await readFile(new URL(`../../citadel/${name}.js`,import.meta.url),'utf8');
     // Historical timing comparisons retain their original road geometry.
     // Current full roads are covered by the march and natural-campaign suites.
     if(name==='config'&&routeVersion!==undefined)source=source.replace(/const routeVersion=\d+;/,`const routeVersion=${routeVersion};`);
+    if(name==='config'&&encounterVersion!==undefined)source=source.replace(/const encounterVersion=\d+;/,`const encounterVersion=${encounterVersion};`);
     vm.runInContext(source,scope);
   }
   return vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope);

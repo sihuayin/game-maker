@@ -10,8 +10,8 @@ const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),destinati
 if(!destination)throw new Error('请指定一个不存在的报告目录：node wechat/validate-citadel.mjs /tmp/citadel-release-checks');
 const reportDir=path.resolve(destination);await mkdir(reportDir);
 const temp=await mkdtemp(path.join(tmpdir(),'kingdom-citadel-release-')),copyRoot=path.join(temp,'kingdom-defense');
-const tests=['auto-growth','battery','campaign-loop','curved-roads','landscape','spawn-points','long-march','assault','fifteen-levels','growth','onboarding','visual','growth-feedback','rewarded','chapter-balance','shared-assets','vehicles','view','rhythm','wechat','experience','growth-cadence','replay','phone-timing','release','tempo','progression','expedition'];
-const baselines=['citadel-loadout-baseline-2026-12-10.json','citadel-rhythm-baseline-2026-12-10.json','citadel-tempo-baseline-2026-12-10.json'];
+const tests=['auto-growth','battery','campaign-loop','curved-roads','landscape','spawn-points','long-march','difficulty','assault','fifteen-levels','growth','onboarding','visual','growth-feedback','rewarded','chapter-balance','shared-assets','vehicles','view','rhythm','wechat','experience','difficulty-campaign','growth-cadence','replay','phone-timing','release','tempo','progression','expedition'];
+const baselines=['citadel-loadout-baseline-2026-12-10.json','citadel-rhythm-baseline-2026-12-10.json','citadel-tempo-baseline-2026-12-10.json','citadel-difficulty-baseline-2026-12-10.json'];
 const checks=[],hash=createHash('sha256');
 try{
   await cp(root,copyRoot,{recursive:true,filter:source=>{
