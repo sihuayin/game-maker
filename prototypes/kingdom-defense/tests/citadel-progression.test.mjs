@@ -11,7 +11,7 @@ assert.equal(a.milestone.title,'第2座弩头');assert.equal(a.milestone.remaini
 const evolved=C.growthOutlook({...early,attack:2,speed:2,heads:2,materials:20});
 assert.equal(evolved.milestone.title,'弩台进化');assert.equal(evolved.milestone.remaining,70);
 const fourth=C.growthOutlook({...early,attack:3,speed:3,heads:3,materials:0});
-assert.equal(fourth.milestone.title,'第4座弩头');assert.equal(fourth.milestone.remaining,1190);
+assert.equal(fourth.milestone.title,'首门守城炮');assert.equal(fourth.milestone.remaining,675);
 const late=C.growthOutlook({...early,attack:11,speed:11,heads:4,materials:100});
 assert.equal(late.next.effect,'箭力 190 → 208');assert.equal(late.next.remaining,315);
 assert.equal(late.milestone.title,'城防满级');assert.equal(late.milestone.remaining,730);

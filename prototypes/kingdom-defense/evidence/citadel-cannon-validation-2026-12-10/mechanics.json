@@ -1,0 +1,26 @@
+{
+  "method": "Deterministic model fixtures and pre-cannon live continuation; not human fun or phone performance",
+  "checks": [
+    "one automatic cannon at attack Lv.7 with at least two mounts",
+    "real impact plus infantry splash",
+    "living shield occludes troops",
+    "no splash across machine parts",
+    "separate delayed bomb chains",
+    "bows fire and rotate during cannon loading",
+    "fixed 280 range",
+    "exact mid-shell resume and invalid-data rejection",
+    "pre-cannon live snapshots retain exact combat"
+  ],
+  "group": {
+    "kills": 2,
+    "damage": 160
+  },
+  "shield": {
+    "protectedHp": 200,
+    "exposedHp": 77.6
+  },
+  "loading": {
+    "cannonShots": 8,
+    "allHeadShots": 54
+  }
+}

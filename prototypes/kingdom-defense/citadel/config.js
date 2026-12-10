@@ -6,6 +6,10 @@ const CitadelConfig = (() => {
   const attackRange = 280;
   const routeVersion=6;
   const encounterVersion=2;
+  const artillery={enabled:true,attack:6,minHeads:2,radius:64,power:3.6,splash:.34,reload:1.8,speed:310};
+  const artilleryCount=p=>Number(artillery.enabled&&p.attack>=artillery.attack&&(p.heads??1)>=artillery.minHeads);
+  const cannonHead=(p,head)=>p.artillery===1&&head===0;
+  const batteryName=p=>p.artillery===1?'弩炮阵地':appearance(p).name;
   const vehicles = {
     supply:{name:'运兵辎重车',speed:27,impact:4,stop:0,color:'#9a7847',entryWindup:1.5},
     ram:{name:'撞城盾车',speed:30,impact:5,stop:0,color:'#86734f'},
@@ -243,13 +247,13 @@ const CitadelConfig = (() => {
   function growthOutlook(profile){
     const p={attack:profile.attack,speed:profile.speed,heads:profile.heads,cleared:profile.cleared},next=nextGrowth(p),steps=[];
     if(!next)return {next:null,steps,milestone:null};
-    const effect=(before,after,kind)=>kind==='attack'?`箭力 ${power(before.attack)} → ${power(after.attack)}`:kind==='speed'?`装填 ${interval(before.speed,before.heads).toFixed(2)} → ${interval(after.speed,after.heads).toFixed(2)}秒`:`弩头 ${before.heads} → ${after.heads}座 · 分守更多道路`;
+    const effect=(before,after,kind)=>artilleryCount(after)>artilleryCount(before)?'首门守城炮 · 命中范围轰击':kind==='attack'?`箭力 ${power(before.attack)} → ${power(after.attack)}`:kind==='speed'?`装填 ${interval(before.speed,before.heads).toFixed(2)} → ${interval(after.speed,after.heads).toFixed(2)}秒`:`弩头 ${before.heads} → ${after.heads}座 · 分守更多道路`;
     let total=0,milestone=null,step;
     while((step=nextGrowth(p))){
       const before={...p};p[step.kind]++;total+=step.cost;
       if(steps.length<3)steps.push({...step,effect:effect(before,p,step.kind)});
       const form=p.attack>before.attack&&[15,18].includes(p.attack)?appearance(p).name:null;
-      const title=p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':form??(!nextGrowth(p)?'城防满级':null);
+      const title=artilleryCount(p)>artilleryCount(before)?'首门守城炮':p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':form??(!nextGrowth(p)?'城防满级':null);
       if(title){milestone={title,remaining:Math.max(0,total-profile.materials),cost:total};break;}
     }
     return {next:{...next,effect:steps[0].effect,remaining:Math.max(0,next.cost-profile.materials),materials:Math.min(profile.materials,next.cost)},steps,milestone};
@@ -267,25 +271,27 @@ const CitadelConfig = (() => {
     return p.weapon==='fan'?(evolved(p)?'五联散射':'三联散射'):p.weapon==='pierce'?(evolved(p)?'双轨贯穿':'单轨贯穿'):'单发弩';
   }
   function growthReward(g,p){
-    if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),tier=appearance(b).tier>appearance(a).tier||b.attack>=15&&appearance(b).name!==appearance(a).name;
+    if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),cannon=artilleryCount(b)>artilleryCount(a),tier=appearance(b).tier>appearance(a).tier||b.attack>=15&&appearance(b).name!==appearance(a).name;
+    if(cannon)lines.push('首门守城炮 · 范围轰击');
     if(expanded)lines.push(`弩头 ${a.heads} → ${b.heads}座`);
     if(changed)lines.push(p.weapon==='fan'?'散射 3 → 5联':p.weapon==='pierce'?'贯穿 1 → 2轨':'弩台进化');
     if(b.attack>a.attack)lines.push(`箭力 ${power(a.attack)} → ${power(b.attack)}`);
     if(b.speed>a.speed)lines.push(`装填 ${interval(a.speed,b.heads).toFixed(2)} → ${interval(b.speed,b.heads).toFixed(2)}秒`);
     if(!lines.length)return null;
-    const title=expanded?['','','双弩就位','三弩成阵','四弩齐备'][b.heads]:changed?'弩台进化':tier?appearance(b).name+'成型':b.attack>a.attack?'重箭强化':'装填提速';
+    const title=cannon?'首炮就位':expanded?['','','双弩就位','三弩成阵','四弩齐备'][b.heads]:changed?'弩台进化':tier?appearance(b).name+'成型':b.attack>a.attack?'重箭强化':'装填提速';
     const levels=[];
     if(b.attack>a.attack)levels.push(`攻击 Lv.${a.attack+1} → Lv.${b.attack+1}`);
     if(b.speed>a.speed)levels.push(`攻速 Lv.${a.speed+1} → Lv.${b.speed+1}`);
-    return {title,lines,levels,major:expanded||changed||tier,sound:expanded||changed||tier?'win':'build'};
+    return {title,lines,levels,major:cannon||expanded||changed||tier,sound:cannon||expanded||changed||tier?'win':'build'};
   }
   function growthSummary(g){
     if(!g)return null;const a=g.from,b=g.to,lines=[];
+    if(artilleryCount(b)>artilleryCount(a))lines.push('首门守城炮就位 · 命中范围轰击');
     if(b.heads>a.heads)lines.push(`新增第${b.heads}座弩头 · 可分守更多道路`);
     if(!evolved(a)&&evolved(b))lines.push('弩台进化 · 贯穿双轨／散射五联');
     if(b.attack>a.attack)lines.push(`箭力提升 ${power(a.attack)} → ${power(b.attack)}`);
     if(b.speed>a.speed)lines.push(`装填加快 ${interval(a.speed,b.heads).toFixed(2)} → ${interval(b.speed,b.heads).toFixed(2)}秒`);
-    return lines.length?{title:lines[0],detail:lines.slice(1).join(' · ')||'自动成长已保存，下一波直接生效',major:b.heads>a.heads||!evolved(a)&&evolved(b)}:null;
+    return lines.length?{title:lines[0],detail:lines.slice(1).join(' · ')||'自动成长已保存，下一波直接生效',major:artilleryCount(b)>artilleryCount(a)||b.heads>a.heads||!evolved(a)&&evolved(b)}:null;
   }
   const routeCache=new Map(),entryCache=new WeakMap();
   function route(home,id,version=routeVersion){
@@ -364,5 +370,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,artillery,artilleryCount,cannonHead,batteryName,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

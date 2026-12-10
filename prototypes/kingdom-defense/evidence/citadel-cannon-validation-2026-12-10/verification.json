@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "test": "citadel-cannon",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-auto-growth",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-growth-feedback",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-onboarding",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-view",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-visual",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-vehicles",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-rewarded",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-shared-assets",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-battery",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-experience",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-progression",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-cannon-campaign",
+      "exitCode": 0
+    },
+    {
+      "test": "citadel-replay",
+      "exitCode": 0
+    }
+  ],
+  "wechat": {
+    "test": "citadel-wechat",
+    "exitCode": 0,
+    "scope": "Generated WeChat bundle, simulated touch, 20 maps, earned cannon fire/impact and short-screen UI"
+  },
+  "scope": "Simulations and browser inspection; physical phone and human enjoyment deferred"
+}

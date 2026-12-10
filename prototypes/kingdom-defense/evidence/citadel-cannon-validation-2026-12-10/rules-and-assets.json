@@ -1,0 +1,21 @@
+{
+  "base": "a11fc48",
+  "method": "Source equality for progression fees/formulas, encounters and shared mode resources; cannon intentionally changes attack and scheduling.",
+  "unchanged": {
+    "citadel/progress.js": "ce1a509a6467f7904e1fb99807bb426924d1431fbe31f6f4a3d5ef2d785c21b6",
+    "siege/art.js": "b0c61694bfd19de4ff7659912ec8a8411bdd54af7f8f4184408ba2ab4a96d72e",
+    "kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84",
+    "kingdom-hud.js": "ff2199edc4f6da7c0d54d436f0b270490a31b1f7e9670be16397a3c038f9c1f0"
+  },
+  "identicalAssaults": 480,
+  "artillery": {
+    "enabled": true,
+    "attack": 6,
+    "minHeads": 2,
+    "radius": 64,
+    "power": 3.6,
+    "splash": 0.34,
+    "reload": 1.8,
+    "speed": 310
+  }
+}

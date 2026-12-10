@@ -13,11 +13,19 @@ for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadou
   assert.equal(s.phase,'won');assert.ok(M.valid(s));
   results.push({goal:goal.id,gear,seed,focus,value:C.goalValue(s,goal),limit:s.objective.limit,advancedLimit:s.objective.advancedLimit,achieved:C.goalValue(s,goal)<=s.objective.limit,advancedAchieved:C.goalValue(s,goal)<=s.objective.advancedLimit,lives:s.lives});
 }
+// Permanent cannon growth can make early goals easy at the cap. Verify their
+// basic/advanced distinction at earned intermediate growth as well.
+const progressionResults=[];
+for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadouts))for(const focus of ['hull',goal.level===14?'cannon':'horn']){
+  const profile={...P.empty(),attack:9,speed:9,heads:4,...parts,cleared:[goal.level]},s=M.create(goal.level,profile,'growth-compare',2);
+  for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}M.advance(s,.02);}
+  const value=C.goalValue(s,goal);progressionResults.push({goal:goal.id,gear,focus,rank:9,result:s.phase,value,achieved:s.phase==='won'&&value<=goal.limit,advancedAchieved:s.phase==='won'&&value<=goal.advancedLimit});
+}
 for(const goal of C.replayGoals){
   const rows=results.filter(r=>r.goal===goal.id);
   assert.ok(new Set(rows.filter(r=>r.achieved).map(r=>r.gear)).size>=2,'a challenge is not locked to one prescribed loadout');
   assert.ok(new Set(rows.filter(r=>r.advancedAchieved).map(r=>r.gear)).size>=2,'advanced goals also have more than one equipment solution');
-  assert.ok(rows.some(r=>r.achieved&&!r.advancedAchieved),'advanced goals distinguish some ordinary successes at capped growth');
+  assert.ok([...rows,...progressionResults.filter(r=>r.goal===goal.id)].some(r=>r.achieved&&!r.advancedAchieved),'advanced goals distinguish ordinary successes along growth; capped cannon may exceed early goals');
 }
 const armed={...P.empty(),attack:8,speed:8,heads:4,...C.loadouts.control,cleared:[9]},a=M.create(9,armed,'invariant',2),b=copy(a);delete b.objective;
 for(let i=0;i<1200;i++){
@@ -59,5 +67,5 @@ full=true;assert.equal(cold.feedback(10,'synthetic-survey',answers),false);asser
 for(let n=0;n<23;n++)cold.feedback(7,'synthetic-'+n,answers);assert.equal(cold.report().feedback.length,20);
 cold.count('replay-start');cold.count('focus-change');cold.count('preset-switch');assert.equal(cold.report().funnel['replay-start'],1);
 assert.equal(T.create(storage,()=>3000,true).report().feedback.length,0);
-await writeFile(new URL('../evidence/citadel-replay-objectives-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'144 real-model capped-growth challenge comparisons: 3 goals × 3 loadouts × 8 seeds × 2 target policies. Basic and advanced limits share unchanged combat. Separate synthetic profiles, storage errors and survey choices test persistence; no human survey, real phone or ad-revenue result.',results,checks:['two or more loadouts can achieve each basic and advanced goal','advanced goals distinguish some ordinary successes at capped growth','objective is available only after the map was cleared','objective leaves combat identical','snapshot owns target and resumes exactly','old progress loads without writes or invented records','best and latest won records retain actual battle loadout','failed saves roll back and repeated wins are idempotent','defeats cannot set records','voluntary local-only survey is validated, bounded and cold-restored','survey storage errors do not stop game progress']},null,2)+'\n');
-console.log('Citadel replay: 144 basic/advanced challenge comparisons, unchanged combat, earned access, records, save rollback and voluntary feedback passed.');
+await writeFile(new URL('../evidence/citadel-replay-objectives-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'144 capped-growth plus 18 intermediate-growth real-model challenge comparisons. Basic and advanced limits share combat; early goals may be surpassed by permanent cannon growth. Separate synthetic profiles, storage errors and survey choices test persistence; no human survey, real phone or ad-revenue result.',results,progressionResults,checks:['two or more loadouts can achieve each basic and advanced goal','advanced goals distinguish ordinary successes along growth','objective is available only after the map was cleared','objective leaves combat identical','snapshot owns target and resumes exactly','old progress loads without writes or invented records','best and latest won records retain actual battle loadout','failed saves roll back and repeated wins are idempotent','defeats cannot set records','voluntary local-only survey is validated, bounded and cold-restored','survey storage errors do not stop game progress']},null,2)+'\n');
+console.log('Citadel replay: 162 growth/challenge comparisons, objective-invariant combat, earned access, records, save rollback and voluntary feedback passed.');

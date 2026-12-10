@@ -18,11 +18,11 @@ const CitadelModel = (() => {
       enemies:[],machines:[],bullets:[],queue:[],effects:[],blasts:[],shotMarks:[],events:[],
       nextId:1,stats:stats(),pending:null,settlements:[],lastReward:0};
   }
-  function loadout(p) {const tier=CitadelConfig.itemRank(p);return {attack:p.attack,speed:p.speed,heads:p.heads??1,weapon:p.weapon,core:p.core,item:p.item,...(tier>1?{itemTier:tier}:{})};}
+  function loadout(p) {const tier=CitadelConfig.itemRank(p);return {attack:p.attack,speed:p.speed,heads:p.heads??1,weapon:p.weapon,core:p.core,item:p.item,...(tier>1?{itemTier:tier}:{}),...(CitadelConfig.artilleryCount(p)?{artillery:1}:{})};}
   function equip(s,p) {
     if(s.phase==='workshop')s.routeVersion=CitadelConfig.routeVersion;
     s.loadout=loadout(p);const previous=s.heads??[];
-    s.heads=makeHeads(s.loadout.heads,s.angle).map((h,i)=>previous[i]??h);s.volley=null;s.served=[];
+    s.heads=makeHeads(s.loadout.heads,s.angle).map((h,i)=>previous[i]??h);s.volley=null;s.served=[];delete s.cannonReadyAt;
   }
   function log(s,kind,data={}) {s.events.push({at:+s.clock.toFixed(2),kind,...data});if(s.events.length>200)s.events.shift();}
   function fx(s,kind,x,y,extra={}) {s.effects.push({kind,x,y,life:.5,remaining:.5,...extra});}
@@ -135,16 +135,18 @@ const CitadelModel = (() => {
   }
   function allocation(s) {
     const list=threats(s);if(!list.length)return null;
+    const available=s.heads.map((_,i)=>i).filter(i=>!CitadelConfig.cannonHead(s.loadout,i)||s.clock>=(s.cannonReadyAt??0));
+    if(!available.length)return null;
     const ordered=[...list].sort((a,b)=>(a.distance<120?-1:a.lane===s.priority?0:1)-(b.distance<120?-1:b.lane===s.priority?0:1)||a.distance-b.distance);
     let served=s.served.filter(lane=>list.some(t=>t.lane===lane));const selected=[];
-    while(selected.length<Math.min(s.heads.length,list.length)) {
+    while(selected.length<Math.min(available.length,list.length)) {
       let candidates=ordered.filter(t=>!selected.includes(t.lane)&&!served.includes(t.lane));
       if(!selected.length&&list[0].distance<120)candidates=[list[0]];
       if(!candidates.length){served=[];candidates=ordered.filter(t=>!selected.includes(t.lane));}
       const lane=candidates[0].lane;selected.push(lane);if(!served.includes(lane))served.push(lane);
     }
-    const lanes=[...selected];while(lanes.length<s.heads.length)lanes.push(list[0].lane);
-    const mounts=CitadelConfig.mounts(s.heads.length),free=s.heads.map((_,i)=>i),jobs=[];
+    const lanes=[...selected];while(lanes.length<available.length)lanes.push(list[0].lane);
+    const mounts=CitadelConfig.mounts(s.heads.length),free=[...available],jobs=[];
     // Keep a head on its existing road where possible, then minimize rotation.
     for(const lane of lanes){const t=targets(s,lane)[0];free.sort((a,b)=>Number(s.heads[b].lane===lane)-Number(s.heads[a].lane===lane)||Math.abs(delta(s.heads[a].angle,Math.atan2(t.y-s.home.y-mounts[a].y,t.x-s.home.x-mounts[a].x)))-Math.abs(delta(s.heads[b].angle,Math.atan2(t.y-s.home.y-mounts[b].y,t.x-s.home.x-mounts[b].x))));jobs.push({head:free.shift(),lane});}
     return {jobs,served};
@@ -158,6 +160,12 @@ const CitadelModel = (() => {
     const list=targets(s,lane),t=list[0],mount=CitadelConfig.mounts(s.heads.length)[head],origin={x:s.home.x+mount.x,y:s.home.y+mount.y};
     const p=s.loadout,evolved=CitadelConfig.evolved(p),power=CitadelConfig.power(p.attack);
     const shot=s.nextId++;s.stats.headShots++;s.heads[head].firedAt=s.clock;milestone(s,'firstShot');
+    if(CitadelConfig.cannonHead(p,head)){
+      const spec=CitadelConfig.artillery,a=Math.atan2(t.y-origin.y,t.x-origin.x);
+      projectile(s,a,power*spec.power,{...origin,ox:origin.x,oy:origin.y,shot,head,lane,shell:true,speed:spec.speed,splash:spec.splash,radius:spec.radius,flight:Math.hypot(t.x-origin.x,t.y-origin.y)});
+      s.cannonReadyAt=s.clock+CitadelConfig.interval(p.speed,s.heads.length)*spec.reload;
+      s.stats.cannonShots=(s.stats.cannonShots??0)+1;log(s,'cannon-fired',{head,lane});return true;
+    }
     const count=p.weapon==='fan'?(evolved?5:3):p.weapon==='pierce'&&evolved?2:1;
     for(let i=0;i<count;i++) {
       const target=p.weapon==='fan'?list[i%list.length]:t;
@@ -193,6 +201,7 @@ const CitadelModel = (() => {
     if(machine?.dead)return;
     const iron=s.loadout.item==='breaker'&&['main','fragment'].includes(source.kind),actual=Math.min(t.hp,Math.max(1,power*(iron&&t.kind?1.6:1)-(['blast','fracture'].includes(source.kind)||iron?0:(t.armor??0))));t.hp-=actual;s.stats.damage+=actual;
     if(source.kind==='blast')s.stats.blastDamage+=actual;
+    if(source.shell||source.kind==='cannon-blast')s.stats.cannonDamage=(s.stats.cannonDamage??0)+actual;
     if(source.kind==='main') {
       if(s.loadout.item==='frost') {unit.slow=2;s.stats.slowed++;fx(s,'frost',unit.x,unit.y);
         if(CitadelConfig.itemRank(s.loadout)>=2&&source.phase!=='back'&&Number.isInteger(source.shot)){
@@ -215,6 +224,7 @@ const CitadelModel = (() => {
     t.hp=0;t.dead=true;
     if(infantry) {
       s.stats.kills++;milestone(s,'firstKill');if(t.type==='runner')s.stats.runnerKills++;if(source.kind==='guard')s.stats.guardKills++;
+      if(source.shell||source.kind==='cannon-blast')s.stats.cannonKills=(s.stats.cannonKills??0)+1;
       fx(s,'death',t.x,t.y);
       if(t.mark>0) {s.blasts.push({x:t.x,y:t.y,at:s.clock+.10,power:55+CitadelConfig.power(s.loadout.attack)*.55,...(CitadelConfig.itemRank(s.loadout)>=2&&s.loadout.item==='bomb'?{relay:!t.secondaryMark}:{})});log(s,'marked-death',{id:t.id});}
     } else {
@@ -246,6 +256,17 @@ const CitadelModel = (() => {
     const hit=(-b-Math.sqrt(d))/(2*a);return hit>=0&&hit<=1?hit:null;
   }
   function all(s) {return [...activeParts(s).map(x=>x.p),...s.enemies.filter(e=>!e.dead)];}
+  function cannonBurst(s,b,x,y,kills=s.stats.kills){
+    // Only the direct collision damages a vehicle part. Living shields also
+    // occlude nearby infantry; a destroyed shield opens the blast immediately.
+    const shields=activeParts(s).filter(({p})=>p.kind==='shield').map(({p})=>p);
+    for(const e of s.enemies.filter(e=>!e.dead&&withinRange(s,e)&&!b.hits.includes(e.id)&&Math.hypot(e.x-x,e.y-y)<=b.radius)){
+      if(shields.some(p=>segment(x,y,e.x,e.y,p)!==null))continue;
+      damage(s,e,b.power*b.splash,{kind:'cannon-blast'});s.stats.cannonSplashHits=(s.stats.cannonSplashHits??0)+1;
+    }
+    const defeated=s.stats.kills-kills;s.stats.cannonBursts=(s.stats.cannonBursts??0)+1;s.stats.maxCannonKills=Math.max(s.stats.maxCannonKills??0,defeated);
+    fx(s,'cannon-blast',x,y,{life:.65,remaining:.65,radius:b.radius,kills:defeated});log(s,'cannon-burst',{x,y,kills:defeated});b.dead=true;
+  }
   function advanceBullets(s,dt) {
     for(const b of [...s.bullets]) {
       if(b.dead)continue;
@@ -261,7 +282,8 @@ const CitadelModel = (() => {
       for(const {t,hit} of hits) {
         if(t.dead||b.left<=0)continue;
         const x=b.x+(nx-b.x)*hit,y=b.y+(ny-b.y)*hit;b.hits.push(t.id);b.left--;
-        damage(s,t,b.power,b);
+        const kills=s.stats.kills;damage(s,t,b.power,b);
+        if(b.shell){b.x=x-b.dx;b.y=y-b.dy;cannonBurst(s,b,b.x,b.y,kills);break;}
         if(b.split&&!b.didSplit) {
           b.didSplit=true;
           const others=all(s).filter(o=>o.id!==t.id&&withinRange(s,o)&&Math.hypot(o.x-x,o.y-y)<160).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).slice(0,2);
@@ -269,9 +291,11 @@ const CitadelModel = (() => {
         }
         if(b.left===0){b.x=x;b.y=y;break;}
       }
+      if(b.dead)continue;
       if(b.left>0){b.x=nx;b.y=ny;}b.travel+=b.speed*dt;
       if(b.left<=0||edge||b.travel>b.range||b.x<0||b.x>1040||b.y<0||b.y>600) {
-        if(b.return&&b.phase==='out'){b.phase='back';b.power*=.75;b.left=b.max;b.hits=[];b.travel=0;}else b.dead=true;
+        if(b.shell)cannonBurst(s,b,b.x,b.y);
+        else if(b.return&&b.phase==='out'){b.phase='back';b.power*=.75;b.left=b.max;b.hits=[];b.travel=0;}else b.dead=true;
       }
     }
     s.bullets=s.bullets.filter(b=>!b.dead);
@@ -340,7 +364,7 @@ const CitadelModel = (() => {
     if(s.objective!==undefined){const g=CitadelConfig.replayGoal(s.level);if(!g||!s.objective||typeof s.objective!=='object'||Array.isArray(s.objective)||s.objective.id!==g.id||!Number.isFinite(s.objective.limit)||s.objective.limit<0||s.objective.limit>1000||Object.keys(s.objective).some(k=>!['id','limit','advancedLimit'].includes(k)))return false;
       if(s.objective.advancedLimit!==undefined&&(!Number.isFinite(s.objective.advancedLimit)||s.objective.advancedLimit<0||s.objective.advancedLimit>=s.objective.limit))return false;}
     const finite=n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e8;
-    if(s.growth){for(const k of ['from','to'])if(!s.growth[k]||!['attack','speed','heads'].every(a=>Number.isInteger(s.growth[k][a]))||!validLoadout({...s.loadout,...s.growth[k]}))return false;
+    if(s.growth){for(const k of ['from','to'])if(!s.growth[k]||!['attack','speed','heads'].every(a=>Number.isInteger(s.growth[k][a]))||!validLoadout({...s.loadout,...s.growth[k],artillery:CitadelConfig.artilleryCount(s.growth[k])?1:undefined}))return false;
       if(['attack','speed','heads'].some(k=>s.growth.to[k]<s.growth.from[k]))return false;}
     if(s.armoryReward!==undefined&&(!Array.isArray(s.armoryReward)||s.armoryReward.length>3||s.armoryReward.some(r=>!r||!CitadelConfig.armoryUpgrades.some(u=>u.item===r.item&&u.rank===r.rank)||Object.keys(r).some(k=>!['item','rank'].includes(k)))))return false;
     if(s.frostShots!==undefined&&(!Array.isArray(s.frostShots)||s.frostShots.length>120||s.frostShots.some(n=>!Number.isInteger(n)||n<0)))return false;
@@ -351,13 +375,15 @@ const CitadelModel = (() => {
       if(unit.secondaryMark!==undefined&&typeof unit.secondaryMark!=='boolean'||unit.cracked!==undefined&&typeof unit.cracked!=='boolean')return false;
       if(unit.spawnArmed!==undefined&&typeof unit.spawnArmed!=='boolean')return false;
     }
-    for(const k of ['fractures','fractureDamage','relays','freezes'])if(s.stats?.[k]!==undefined&&(!finite(s.stats[k])||s.stats[k]<0))return false;
+    for(const k of ['fractures','fractureDamage','relays','freezes','cannonShots','cannonBursts','cannonDamage','cannonKills','cannonSplashHits','maxCannonKills'])if(s.stats?.[k]!==undefined&&(!finite(s.stats[k])||s.stats[k]<0))return false;
+    if(s.cannonReadyAt!==undefined&&(!finite(s.cannonReadyAt)||s.cannonReadyAt<0||s.loadout.artillery!==1))return false;
     if(s.insights&&(typeof s.insights!=='object'||Array.isArray(s.insights)||Object.entries(s.insights).some(([k,v])=>!['shield','horn','cannon'].includes(k)||!finite(v)||v<0||v>s.clock)))return false;
     if(s.assault&&(!s.assault||![1,2].includes(s.assault.version)||![0,1].includes(s.assault.variant)||!Number.isInteger(s.assault.current)||!Array.isArray(s.assault.groups)||s.assault.groups.length>3||s.assault.current< -1||s.assault.current>=s.assault.groups.length||s.assault.groups.some((g,i)=>!g||!['advance','escort','surge'].includes(g.id)||typeof g.title!=='string'||g.title.length>20||!finite(g.at)||g.at<0||i&&g.at<=s.assault.groups[i-1].at||!Number.isInteger(g.count)||g.count<0||!Array.isArray(g.lanes)||!g.lanes.length||g.lanes.some(l=>!s.lanes.includes(l)))))return false;
     if(!s.losses||Object.keys(s.losses).length!==s.lanes.length||s.lanes.some(lane=>!s.losses[lane]||['infantry','vehicle','stone'].some(k=>!Number.isInteger(s.losses[lane][k])||s.losses[lane][k]<0))||!Number.isInteger(s.legacyDamage)||s.legacyDamage<0||!s.milestones||Object.entries(s.milestones).some(([k,v])=>!['firstShot','firstKill','firstPart','firstVehicle','firstDamage'].includes(k)||!finite(v)||v<0))return false;
     const laneList=a=>Array.isArray(a)&&a.length<=s.lanes.length&&new Set(a).size===a.length&&a.every(lane=>s.lanes.includes(lane));
     if(!Number.isInteger(s.loadout.heads)||!Array.isArray(s.heads)||s.heads.length!==s.loadout.heads||s.heads.some(h=>!h||!finite(h.angle)||!finite(h.aim)||!finite(h.firedAt)||h.lane!==null&&!s.lanes.includes(h.lane))||!laneList(s.served))return false;
-    if(s.volley!==null&&(!s.volley||!Array.isArray(s.volley.jobs)||s.volley.jobs.length!==s.heads.length||new Set(s.volley.jobs.map(j=>j?.head)).size!==s.heads.length||s.volley.jobs.some(j=>!j||!Number.isInteger(j.head)||j.head<0||j.head>=s.heads.length||!s.lanes.includes(j.lane))||!laneList(s.volley.served)))return false;
+    if(s.volley!==null&&(!s.volley||!Array.isArray(s.volley.jobs)||s.volley.jobs.length<1||s.volley.jobs.length>s.heads.length||s.loadout.artillery!==1&&s.volley.jobs.length!==s.heads.length||new Set(s.volley.jobs.map(j=>j?.head)).size!==s.volley.jobs.length||s.volley.jobs.some(j=>!j||!Number.isInteger(j.head)||j.head<0||j.head>=s.heads.length||!s.lanes.includes(j.lane))||!laneList(s.volley.served)))return false;
+    if(s.volley&&s.volley.jobs.length<s.heads.length&&(s.volley.jobs.length!==s.heads.length-1||s.volley.jobs.some(j=>j.head===0)||!finite(s.cannonReadyAt)))return false;
     for(const k of ['clock','waveClock','transition','angle','aim','cooldown','guardCooldown','nextId','lastReward'])if(!finite(s[k]))return false;
     if(!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295)return false;
     for(const k of Object.keys(stats()))if((!['peakEnemies','maxBlastKills'].includes(k)||s.stats?.[k]!==undefined)&&(!finite(s.stats?.[k])||s.stats[k]<0))return false;
@@ -372,6 +398,7 @@ const CitadelModel = (() => {
     for(const m of s.machines)if(!m||!finite(m.x)||!finite(m.y)||!finite(m.hp)||!finite(m.maxHp)||!finite(m.fire)||!finite(m.fireIn)||!finite(m.spawn)||!finite(m.spawnIn)||!finite(m.theta)||typeof m.id!=='string'||typeof m.dead!=='boolean'||!s.lanes.includes(m.lane)||!Array.isArray(m.parts)||!m.parts.some(p=>p?.kind==='hull')||m.parts.some(p=>!p||!['hull','shield','horn','cannon'].includes(p.kind)||!finite(p.x)||!finite(p.y)||!finite(p.hp)||!finite(p.maxHp)||!finite(p.angle)||!finite(p.w)||!finite(p.h)||typeof p.dead!=='boolean'||typeof p.id!=='string'))return false;
     for(const m of s.machines)if(!CitadelConfig.vehicles[m.type]||!finite(m.d)||!finite(m.length)||!finite(m.speed)||!finite(m.stop)||!finite(m.impact)||!finite(m.slow)||!finite(m.mark)||typeof m.leaked!=='boolean'||m.parts.some(p=>!finite(p.a)||!finite(p.b)))return false;
     for(const b of s.bullets)if(!b||!finite(b.x)||!finite(b.y)||!finite(b.ox)||!finite(b.oy)||!finite(b.power)||!finite(b.speed)||!finite(b.dx)||!finite(b.dy)||!finite(b.left)||!finite(b.max)||!finite(b.range)||!finite(b.travel)||!Array.isArray(b.hits)||!['out','back'].includes(b.phase))return false;
+    for(const b of s.bullets)if(b.shell!==undefined&&(b.shell!==true||s.loadout.artillery!==1||b.kind!=='main'||b.head!==0||b.phase!=='out'||b.return||b.split||!finite(b.splash)||b.splash<=0||b.splash>1||!finite(b.radius)||b.radius<=0||b.radius>92||!finite(b.flight)||b.flight<=0))return false;
     for(const q of s.queue)if(!q||!finite(q.at)||!s.lanes.includes(q.lane)||!finite(q.hp)||(q.kind&&q.kind!=='vehicle')||q.type!==undefined&&!(q.kind==='vehicle'?CitadelConfig.vehicles[q.type]:CitadelConfig.troops[q.type])||q.d!==undefined&&(!finite(q.d)||q.d<0)||q.fire!==undefined&&(!finite(q.fire)||q.fire<0)||q.fireIn!==undefined&&(!finite(q.fireIn)||q.fireIn<0)||q.spawn!==undefined&&(!finite(q.spawn)||q.spawn<=0)||q.kind==='vehicle'&&(!CitadelConfig.vehicles[q.type]||!finite(q.shield)||!finite(q.horn)))return false;
     for(const f of s.effects)if(!f||!finite(f.x)||!finite(f.y)||!finite(f.life)||!finite(f.remaining)||f.life<=0)return false;
     for(const b of s.blasts)if(!b||!finite(b.x)||!finite(b.y)||!finite(b.at)||!finite(b.power)||b.relay!==undefined&&typeof b.relay!=='boolean')return false;
@@ -380,7 +407,7 @@ const CitadelModel = (() => {
     if(s.rewardStats&&(['kills','shields'].some(k=>!Number.isSafeInteger(s.rewardStats[k])||s.rewardStats[k]<0)))return false;
     return true;
   }
-  function validLoadout(p) {return !!p&&Number.isInteger(p.attack)&&p.attack>=0&&p.attack<=CitadelConfig.expeditionRank&&Number.isInteger(p.speed)&&p.speed>=0&&p.speed<=CitadelConfig.expeditionRank&&(p.heads===undefined||Number.isInteger(p.heads)&&p.heads>=1&&p.heads<=4)&&(p.itemTier===undefined||[1,2].includes(p.itemTier)&&p.item!=='none')&&!!CitadelConfig.weapons[p.weapon]&&!!CitadelConfig.cores[p.core]&&!!CitadelConfig.items[p.item];}
+  function validLoadout(p) {return !!p&&Number.isInteger(p.attack)&&p.attack>=0&&p.attack<=CitadelConfig.expeditionRank&&Number.isInteger(p.speed)&&p.speed>=0&&p.speed<=CitadelConfig.expeditionRank&&(p.heads===undefined||Number.isInteger(p.heads)&&p.heads>=1&&p.heads<=4)&&(p.artillery===undefined||p.artillery===1&&p.attack>=CitadelConfig.artillery.attack&&p.heads>=CitadelConfig.artillery.minHeads)&&(p.itemTier===undefined||[1,2].includes(p.itemTier)&&p.item!=='none')&&!!CitadelConfig.weapons[p.weapon]&&!!CitadelConfig.cores[p.core]&&!!CitadelConfig.items[p.item];}
   function migrate(value) {
     const s=copy(value);
     if(s.version===1){s.version=2;s.stats.vehicleLeaks=0;

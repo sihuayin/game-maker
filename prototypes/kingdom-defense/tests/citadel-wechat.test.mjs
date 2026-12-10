@@ -74,11 +74,12 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
+    if(s.loadout.artillery===1&&(s.stats.cannonShots??0)>0&&(s.stats.cannonBursts??0)>0)sawCannon=true;
     if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → '))){
       sawUpgradeFeedback=true;
       if(!s.armoryReward?.length)for(const level of C.growthReward(s.growth,p)?.levels??[])assert.ok(game.labels().includes(level),`earned level delta stays complete: ${level}`);
@@ -131,6 +132,7 @@ try {
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
   assert.ok(sawUpgradeFeedback,'real earned workshop growth displays its actual benefit');
+  assert.ok(sawCannon,'earned cannon fires and explodes in the actual native bundle');
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
   assert.ok(game.labels().includes('王城守住，守卫篇完成！'),'old guard ending is retained');
   if(game.labels().includes('装备破城铁矢Ⅱ')){game.tap('装备破城铁矢Ⅱ');assert.equal(game.value().active.loadout.itemTier,2);}
@@ -243,7 +245,7 @@ try {
     const left=game.point(label),right=game.point('返回工坊');assert.ok(left&&right);assert.ok(left.y<right.y-35,'preset rows never overlap the return button on short screens');
     game.tap(label);game.tap('返回工坊');
     const current=game.value();
-    assert.ok(game.labels().includes(`${C.appearance(current).name} · Lv.${current.attack+1}`),'full workshop names the earned weapon form and level on short screens');
+    assert.ok(game.labels().includes(`${C.batteryName(current.active.loadout)} · Lv.${current.attack+1}`),'full workshop names the earned weapon form and level on short screens');
     assert.ok(game.labels().includes(`Lv.${current.speed+1}`),'reload speed also has a visible earned level');
     const growth=game.point('城防成长'),loadouts=game.point('快捷配装');assert.ok(growth.y<loadouts.y-40,'growth and loadout controls remain separate on short screens');
     const beforePreview=storage.get(key);game.tap('城防成长');

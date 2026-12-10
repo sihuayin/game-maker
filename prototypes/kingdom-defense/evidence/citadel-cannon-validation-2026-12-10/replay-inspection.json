@@ -1,0 +1,164 @@
+[
+  {
+    "goal": "convoy-time",
+    "gear": "siege",
+    "focus": "hull",
+    "value": 89.52,
+    "basic": 105,
+    "advanced": 90,
+    "lives": 30
+  },
+  {
+    "goal": "convoy-time",
+    "gear": "siege",
+    "focus": "horn",
+    "value": 89.52,
+    "basic": 105,
+    "advanced": 90,
+    "lives": 30
+  },
+  {
+    "goal": "convoy-time",
+    "gear": "swarm",
+    "focus": "hull",
+    "value": 88,
+    "basic": 105,
+    "advanced": 90,
+    "lives": 30
+  },
+  {
+    "goal": "convoy-time",
+    "gear": "swarm",
+    "focus": "horn",
+    "value": 88,
+    "basic": 105,
+    "advanced": 90,
+    "lives": 30
+  },
+  {
+    "goal": "convoy-time",
+    "gear": "control",
+    "focus": "hull",
+    "value": 89.62,
+    "basic": 105,
+    "advanced": 90,
+    "lives": 30
+  },
+  {
+    "goal": "convoy-time",
+    "gear": "control",
+    "focus": "horn",
+    "value": 89.62,
+    "basic": 105,
+    "advanced": 90,
+    "lives": 30
+  },
+  {
+    "goal": "cut-supply",
+    "gear": "siege",
+    "focus": "hull",
+    "value": 6,
+    "basic": 12,
+    "advanced": 6,
+    "lives": 30
+  },
+  {
+    "goal": "cut-supply",
+    "gear": "siege",
+    "focus": "horn",
+    "value": 0,
+    "basic": 12,
+    "advanced": 6,
+    "lives": 30
+  },
+  {
+    "goal": "cut-supply",
+    "gear": "swarm",
+    "focus": "hull",
+    "value": 0,
+    "basic": 12,
+    "advanced": 6,
+    "lives": 30
+  },
+  {
+    "goal": "cut-supply",
+    "gear": "swarm",
+    "focus": "horn",
+    "value": 0,
+    "basic": 12,
+    "advanced": 6,
+    "lives": 30
+  },
+  {
+    "goal": "cut-supply",
+    "gear": "control",
+    "focus": "hull",
+    "value": 6,
+    "basic": 12,
+    "advanced": 6,
+    "lives": 30
+  },
+  {
+    "goal": "cut-supply",
+    "gear": "control",
+    "focus": "horn",
+    "value": 3,
+    "basic": 12,
+    "advanced": 6,
+    "lives": 30
+  },
+  {
+    "goal": "silence-stones",
+    "gear": "siege",
+    "focus": "hull",
+    "value": 3,
+    "basic": 5,
+    "advanced": 3,
+    "lives": 24
+  },
+  {
+    "goal": "silence-stones",
+    "gear": "siege",
+    "focus": "cannon",
+    "value": 2,
+    "basic": 5,
+    "advanced": 3,
+    "lives": 26
+  },
+  {
+    "goal": "silence-stones",
+    "gear": "swarm",
+    "focus": "hull",
+    "value": 4,
+    "basic": 5,
+    "advanced": 3,
+    "lives": 22
+  },
+  {
+    "goal": "silence-stones",
+    "gear": "swarm",
+    "focus": "cannon",
+    "value": 4,
+    "basic": 5,
+    "advanced": 3,
+    "lives": 22
+  },
+  {
+    "goal": "silence-stones",
+    "gear": "control",
+    "focus": "hull",
+    "value": 5,
+    "basic": 5,
+    "advanced": 3,
+    "lives": 20
+  },
+  {
+    "goal": "silence-stones",
+    "gear": "control",
+    "focus": "cannon",
+    "value": 1,
+    "basic": 5,
+    "advanced": 3,
+    "lives": 28
+  }
+]
