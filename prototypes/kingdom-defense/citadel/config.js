@@ -52,6 +52,38 @@ const CitadelConfig = (() => {
     swarm:{name:'连爆清群',weapon:'fan',core:'split',item:'bomb',detail:'散射裂箭引发殉爆；厚盾重车需要更久'},
     control:{name:'寒霜留敌',weapon:'pierce',core:'return',item:'frost',detail:'减速争取拆解时间；爆发清场较慢'},
   };
+  const showcases={
+    'heads-2':{kind:'heads',title:'双弩试阵',brief:'多路同时接敌',result:'双路分守已兑现'},
+    'heads-3':{kind:'heads',title:'三弩试阵',brief:'多路同时接敌',result:'多路分守已兑现'},
+    'heads-4':{kind:'heads',title:'四弩试阵',brief:'多路同时接敌',result:'多路分守已兑现'},
+    evolution:{kind:'evolution',title:'弹道试阵',brief:'进化弹道 · 下一波展开',result:'进化弹道已展开'},
+    'breaker-2':{kind:'breaker',title:'铁矢Ⅱ试阵',brief:'拆下部件 · 首次裂损车架',result:'铁矢Ⅱ · 车架裂损'},
+    'bomb-2':{kind:'bomb',title:'殉爆Ⅱ试阵',brief:'密集来敌 · 试试印记接力',result:'殉爆Ⅱ · 印记已接力'},
+    'frost-2':{kind:'frost',title:'寒霜Ⅱ试阵',brief:'连续命中 · 试试冻结敌车',result:'寒霜Ⅱ · 敌军已冻结'},
+  };
+  function showcasePlan(plan,p,home){
+    const pending=id=>p.showcases?.[id]==='pending',foot=plan.queue.filter(q=>!q.kind&&!q.elite&&q.type==='foot'),lanes=[...new Set(foot.map(q=>q.lane))];
+    const gear=`${p.item}-2`,head=`heads-${p.heads}`;
+    const id=itemRank(p)>=2&&pending(gear)?gear:pending(head)&&lanes.length>=Math.min(p.heads,3)?head:pending('evolution')&&['pierce','fan'].includes(p.weapon)?'evolution':null;
+    if(!id)return null;
+    const kind=showcases[id].kind,cars=plan.queue.filter(q=>q.kind==='vehicle');
+    if(kind==='breaker'&&!cars.some(q=>q.shield||q.horn||q.fire)||kind==='frost'&&!cars.some(q=>q.hp>power(p.attack)*4))return null;
+    if((kind==='heads'||kind==='bomb'||kind==='evolution')&&foot.length<3)return null;
+    const result=JSON.parse(JSON.stringify(plan)),group=result.queue.filter(q=>!q.kind&&!q.elite&&q.type==='foot').slice(0,kind==='heads'?Math.min(p.heads,lanes.length)*4:9);
+    let used=lanes;
+    if(kind==='heads'){
+      used=lanes.slice(0,p.heads);const travel=lane=>entryDistance(route(home,lane),attackRange)/troops.foot.speed;
+      const arrive=Math.max(...used.map(travel))+Math.min(...group.map(q=>q.at));
+      const ticks=lane=>Math.ceil(travel(lane)/.02-1e-7)*.02,contact=Math.ceil(arrive/.02)*.02;
+      group.forEach((q,i)=>{q.lane=used[i%used.length];q.at=+(contact-ticks(q.lane)+Math.floor(i/used.length)*.4).toFixed(3);});
+      for(const q of result.queue.filter(q=>!q.kind&&!q.elite&&!group.includes(q))){const t=entryDistance(route(home,q.lane),attackRange)/troops[q.type].speed;if(q.at+t<contact+.2)q.at=+(contact+.2-t).toFixed(3);}
+    }else if(kind==='bomb'||kind==='evolution'){
+      used=[group[0].lane];const at=Math.min(...group.map(q=>q.at));
+      group.forEach((q,i)=>{q.lane=used[0];q.at=+(at+Math.floor(i/3)*.12).toFixed(3);q.flank=[-12,0,12][i%3];});
+    }else used=[...new Set(cars.map(q=>q.lane))];
+    result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];}).sort((a,b)=>a.at-b.at);
+    result.queue.sort((a,b)=>a.at-b.at);result.showcase={id,lanes:used};return result;
+  }
   const challenges=[{id:'first-watch',name:'初守城门',field:'waves',goal:1,item:'frost'},
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
     {id:'crowd-control',name:'清剿卫士',field:'kills',goal:60,item:'bomb'}];
@@ -262,15 +294,15 @@ const CitadelConfig = (() => {
     return {kind:step.kind,rank:rank+1,cost:price,name:{attack:'攻击',speed:'攻速',heads:'弩头'}[step.kind]};
   }
   function growthOutlook(profile){
-    const p={attack:profile.attack,speed:profile.speed,heads:profile.heads,cleared:profile.cleared},next=nextGrowth(p),steps=[];
+    const p={attack:profile.attack,speed:profile.speed,heads:profile.heads,cleared:profile.cleared,battery:profile.battery},next=nextGrowth(p),steps=[];
     if(!next)return {next:null,steps,milestone:null};
-    const effect=(before,after,kind)=>artilleryCount(after)>artilleryCount(before)?'首门守城炮 · 命中范围轰击':kind==='attack'?`箭力 ${power(before.attack)} → ${power(after.attack)}`:kind==='speed'?`装填 ${interval(before.speed,before.heads).toFixed(2)} → ${interval(after.speed,after.heads).toFixed(2)}秒`:`弩头 ${before.heads} → ${after.heads}座 · 分守更多道路`;
+    const effect=(before,after,kind)=>artilleryCount(after)>artilleryCount(before)?(after.battery==='bows'?'可选守城炮解锁 · 当前继续全弩':'首门守城炮 · 命中范围轰击'):kind==='attack'?`箭力 ${power(before.attack)} → ${power(after.attack)}`:kind==='speed'?`装填 ${interval(before.speed,before.heads).toFixed(2)} → ${interval(after.speed,after.heads).toFixed(2)}秒`:`弩头 ${before.heads} → ${after.heads}座 · 分守更多道路`;
     let total=0,milestone=null,step;
     while((step=nextGrowth(p))){
       const before={...p};p[step.kind]++;total+=step.cost;
       if(steps.length<3)steps.push({...step,effect:effect(before,p,step.kind)});
-      const form=p.attack>before.attack&&artilleryCount(p)&&cannonForm(p).tier>cannonForm(before).tier?cannonForm(p).name:p.attack>before.attack&&[15,18].includes(p.attack)?appearance(p).name:null;
-      const title=artilleryCount(p)>artilleryCount(before)?'首门守城炮':p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':form??(!nextGrowth(p)?'城防满级':null);
+      const form=p.attack>before.attack&&usesArtillery(p)&&cannonForm(p).tier>cannonForm(before).tier?cannonForm(p).name:p.attack>before.attack&&(appearance(p).tier>appearance(before).tier||[15,18].includes(p.attack))?appearance(p).name:null;
+      const title=artilleryCount(p)>artilleryCount(before)?(p.battery==='bows'?'守城炮解锁（可选）':'首门守城炮'):p.heads>before.heads?`第${p.heads}座弩头`:!evolved(before)&&evolved(p)?'弩台进化':form??(!nextGrowth(p)?'城防满级':null);
       if(title){milestone={title,remaining:Math.max(0,total-profile.materials),cost:total};break;}
     }
     return {next:{...next,effect:steps[0].effect,remaining:Math.max(0,next.cost-profile.materials),materials:Math.min(profile.materials,next.cost)},steps,milestone};
@@ -289,8 +321,8 @@ const CitadelConfig = (() => {
   }
   function growthReward(g,p){
     if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),cannon=artilleryCount(b)>artilleryCount(a),tier=appearance(b).tier>appearance(a).tier||b.attack>=15&&appearance(b).name!==appearance(a).name;
-    if(cannon)lines.push('首门守城炮 · 范围轰击');
-    const cannonTier=!cannon&&artilleryCount(b)&&cannonForm(b).tier>cannonForm(a).tier;
+    if(cannon)lines.push(p.battery==='bows'?'可选守城炮已解锁 · 当前继续全弩':'首门守城炮 · 范围轰击');
+    const cannonTier=!cannon&&usesArtillery({...p,...b})&&cannonForm(b).tier>cannonForm(a).tier;
     if(cannonTier)lines.push(`${cannonForm(b).name} · 炮击${Math.round(power(b.attack)*artillery.power)}`);
     if(expanded)lines.push(`弩头 ${a.heads} → ${b.heads}座`);
     if(changed)lines.push(p.weapon==='fan'?'散射 3 → 5联':p.weapon==='pierce'?'贯穿 1 → 2轨':'弩台进化');
@@ -303,11 +335,11 @@ const CitadelConfig = (() => {
     if(b.speed>a.speed)levels.push(`攻速 Lv.${a.speed+1} → Lv.${b.speed+1}`);
     return {title,lines,levels,major:cannon||cannonTier||expanded||changed||tier,sound:cannon||cannonTier||expanded||changed||tier?'win':'build'};
   }
-  function growthSummary(g){
+  function growthSummary(g,p={}){
     if(!g)return null;const a=g.from,b=g.to,lines=[];
-    if(artilleryCount(b)>artilleryCount(a))lines.push('首门守城炮就位 · 命中范围轰击');
+    if(artilleryCount(b)>artilleryCount(a))lines.push(p.battery==='bows'?'可选守城炮已解锁 · 当前继续全弩':'首门守城炮就位 · 命中范围轰击');
     if(b.heads>a.heads)lines.push(`新增第${b.heads}座弩头 · 可分守更多道路`);
-    if(!evolved(a)&&evolved(b))lines.push('弩台进化 · 贯穿双轨／散射五联');
+    if(!evolved(a)&&evolved(b))lines.push(p.weapon?`弩台进化 · ${weaponPattern({...p,...b})}`:'弩台进化 · 贯穿双轨／散射五联');
     if(b.attack>a.attack)lines.push(`箭力提升 ${power(a.attack)} → ${power(b.attack)}`);
     if(b.speed>a.speed)lines.push(`装填加快 ${interval(a.speed,b.heads).toFixed(2)} → ${interval(b.speed,b.heads).toFixed(2)}秒`);
     return lines.length?{title:lines[0],detail:lines.slice(1).join(' · ')||'自动成长已保存，下一波直接生效',major:artilleryCount(b)>artilleryCount(a)||b.heads>a.heads||!evolved(a)&&evolved(b)}:null;
@@ -389,5 +421,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

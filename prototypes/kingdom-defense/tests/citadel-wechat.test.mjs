@@ -11,7 +11,8 @@ try {
   execFileSync(process.execPath,[new URL('../wechat/build.mjs',import.meta.url).pathname],{env:{...process.env,KINGDOM_GAME_MODE:'citadel',KINGDOM_WECHAT_OUTPUT:dir},stdio:'pipe'});
   const bundle=await readFile(path.join(dir,'game.js'),'utf8');
   const routeScope=vm.createContext({});for(const name of ['config','model'])vm.runInContext(await readFile(new URL(`../citadel/${name}.js`,import.meta.url),'utf8'),routeScope);
-  const {C,M}=vm.runInContext('({C:CitadelConfig,M:CitadelModel})',routeScope);
+  vm.runInContext(await readFile(new URL('../citadel/progress.js',import.meta.url),'utf8'),routeScope);
+  const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',routeScope);
   let refuse=false;
   async function launch(width=667,height=375,packageFail=false,isolated=false) {
     const selectedKey=isolated?key+'-playtest':key;
@@ -45,6 +46,20 @@ try {
   assert.ok(game.labels().some(t=>t.includes('箭力 28 → 40')),'initial growth is explained without a modal or purchase');
   assert.ok(game.labels().includes('攻击 Lv.1 → Lv.2'),'the first automatic upgrade states both actual levels');
   assert.ok(game.labels().includes('守城木弩 · Lv.2'),'earned weapon form and attack level stay visible on the castle');
+  // Generated native UI uses the selected formation and one factual result
+  // mark, including compact landscape. No synthetic history is a player claim.
+  const initialSave=storage.get(key);
+  for(const [w,h]of [[568,320],[667,375]]){
+    const profile={...P.empty(),materials:0,attack:15,speed:14,heads:4,battery:'bows',weapon:'pierce',core:'return',item:'breaker',unlocked:19,cleared:Array.from({length:20},(_,i)=>i),bestLives:Object.fromEntries(Array.from({length:20},(_,i)=>[i,30])),unlocks:['base','none','pierce','return','breaker','bomb','frost'],arsenal:{...P.empty().arsenal,ranks:{breaker:2,bomb:2,frost:2}}};
+    profile.active=M.create(15,profile,'native-growth');profile.active.growth={from:{attack:14,speed:14,heads:4},to:{attack:15,speed:14,heads:4}};
+    storage.set(key,JSON.stringify(profile));let preview=await launch(w,h);
+    assert.ok(preview.labels().includes('远征重弩成型'),preview.labels().join(' / '));assert.ok(!preview.labels().some(t=>t.includes('远征重炮')));
+    const earned={...profile,active:M.create(0,profile,'native-best')};earned.active.phase='won';earned.active.wave=3;earned.active.lives=28;earned.active.resultMark={priorLives:24,perfect:false,basic:false,advanced:false};
+    storage.set(key,JSON.stringify(earned));preview=await launch(w,h);assert.ok(preview.labels().some(t=>t.includes('城防最佳 24 → 28')));
+    const badge=preview.point(preview.labels().find(t=>t.includes('城防最佳 24 → 28'))),next=preview.point('工坊 · 前往第2关');assert.ok(badge.y+12<next.y-20,'personal progress never overlaps the next-stage button');
+    assert.ok(preview.labels().includes(C.levels[1].waves[0].title),'next button previews the real coming threat');assert.equal(preview.errors.length,0);
+  }
+  storage.set(key,initialSave);game=await launch();
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
   game.tapAt(initialView.offset[0]+home.x*initialView.scale[0],initialView.offset[1]+(home.y-10)*initialView.scale[1]);
@@ -76,9 +91,10 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,firstRocketSave,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
+    if(s.showcase&&game.labels().some(t=>/试阵|分守已兑现|进化弹道已展开/.test(t)))sawGrowthTrial=true;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
     if(s.loadout.artillery===1&&(s.stats.cannonShots??0)>0&&(s.stats.cannonBursts??0)>0)sawCannon=true;
@@ -102,6 +118,7 @@ try {
       seenVehicles.set(id,{d:m.d,theta:m.theta});
     }
     if(s.phase==='won') {
+      if(s.resultMark?.perfect)assert.ok(game.labels().some(t=>t.includes('首次完美守城')),'actual first perfect survives earned settlement and appears in results');
       assert.ok(game.labels().some(t=>t.startsWith('本关战斗 ')),'automatic growth never hides the real duration and reinforcement recap');
       clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos,peakEnemies:s.stats.peakEnemies,maxBlastKills:s.stats.maxBlastKills});
       if(s.level===14)break;
@@ -139,6 +156,7 @@ try {
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
   assert.ok(sawUpgradeFeedback,'real earned workshop growth displays its actual benefit');
+  assert.ok(sawGrowthTrial,'earned growth has a real trial cue in the generated package');
   assert.ok(sawCannon,'earned cannon fires and explodes in the actual native bundle');
   assert.ok(sawRocketAmmo&&sawRocketFlight&&sawRocketImpact,'real native drops display ammo, launch homing rounds and apply impacts');
   assert.ok(firstRocketSave,'real earned first box is available for small-screen checks');

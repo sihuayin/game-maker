@@ -22,12 +22,22 @@ const CitadelProgress = (() => {
     const guardCleared=p.cleared.filter(i=>i<15).length,expeditionCleared=p.cleared.filter(i=>i>=15).length;
     return {chapters,cleared,perfect,goals,advancedGoals,guardCleared,expeditionCleared,guardComplete:guardCleared===15,complete:cleared===CitadelConfig.levels.length,next:next>=0?next:improve??null,nextGoal:nextGoal?.id??null};
   }
+  function highlight(s){
+    const r=s?.resultMark;if(!r||s.phase!=='won')return null;
+    if(r.perfect)return {title:'首次完美守城',detail:r.priorLives?`城防最佳 ${r.priorLives} → 30`:'30城防完整守住'};
+    const g=CitadelConfig.replayGoal(s.level);
+    if(r.advanced&&g)return {title:`${g.name} · 首次进阶`,detail:`本次 ${CitadelConfig.goalValue(s,g)}${g.unit} · 达成进阶目标`};
+    if(r.basic&&g)return {title:`${g.name} · 首次达成`,detail:`本次 ${CitadelConfig.goalValue(s,g)}${g.unit} · 达成基础目标`};
+    if(r.priorLives>0&&s.lives>r.priorLives)return {title:'城防最佳提升',detail:`城防最佳 ${r.priorLives} → ${s.lives}`};
+    return null;
+  }
   function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2&&p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);if((p.campaignVersion??1)<3&&p.cleared.includes(14))p.unlocked=Math.max(p.unlocked,15);p.campaignVersion=3;return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
     if(p.campaignVersion!==undefined&&![1,2,3].includes(p.campaignVersion))return false;
     if(p.cannonLesson!==undefined&&(!['pending','done'].includes(p.cannonLesson)||!CitadelConfig.artilleryCount(p)))return false;
     if(p.rockets!==undefined&&(!CitadelConfig.validRocketStock(p.rockets)||!CitadelConfig.artilleryCount(p)))return false;
+    if(p.showcases!==undefined&&(!p.showcases||Array.isArray(p.showcases)||typeof p.showcases!=='object'||Object.entries(p.showcases).some(([id,value])=>!CitadelConfig.showcases[id]||!['pending','done'].includes(value))))return false;
     if(!Number.isInteger(p.unlocked)||p.unlocked<0||p.unlocked>=CitadelConfig.levels.length||!Array.isArray(p.cleared)||p.cleared.some(n=>!Number.isInteger(n)||n<0||n>p.unlocked)||new Set(p.cleared).size!==p.cleared.length)return false;
     const allowed=['base','none','pierce','fan','return','split','frost','bomb','breaker'];
     if(!Array.isArray(p.unlocks)||p.unlocks.some(id=>!allowed.includes(id))||!p.unlocks.includes(p.weapon)||!p.unlocks.includes(p.core)||!p.unlocks.includes(p.item)||typeof p.muted!=='boolean')return false;
@@ -60,16 +70,22 @@ const CitadelProgress = (() => {
     }
     const attributes=p=>({attack:p.attack,speed:p.speed,heads:p.heads});
     function recordGrowth(s,before,p){const to=attributes(p);if(['attack','speed','heads'].some(k=>to[k]>before[k]))s.growth={from:before,to};}
+    function unlockShowcases(p,before){
+      if(p.showcases===undefined)return;
+      for(let n=before.heads+1;n<=p.heads;n++)if(CitadelConfig.showcases[`heads-${n}`])p.showcases[`heads-${n}`]??='pending';
+      if(!CitadelConfig.evolved(before)&&CitadelConfig.evolved(p))p.showcases.evolution??='pending';
+    }
     function armory(p,s){
       for(const u of CitadelConfig.armoryUpgrades)if(p.cleared.includes(u.level)&&(p.arsenal.ranks?.[u.item]??1)<u.rank){
         p.arsenal.ranks??={};p.arsenal.ranks[u.item]=u.rank;if(!p.unlocks.includes(u.item))p.unlocks.push(u.item);
         p.arsenal.journal.unshift(`军械进阶：${u.name}`);p.arsenal.journal=p.arsenal.journal.slice(0,8);
         if(s){s.armoryReward??=[];s.armoryReward.push({item:u.item,rank:u.rank});}
+        if(p.showcases)p.showcases[`${u.item}-${u.rank}`]??='pending';
       }
     }
     function load() {
       let raw;try{raw=storage.getItem(key);}catch{throw new Error('无法读取城防进度，请重试');}
-      if(raw==null||raw===''){profile=empty();profile.arsenal.rng=(now()>>>0)||0x4d595df4;return copy(profile);}
+      if(raw==null||raw===''){profile=empty();profile.showcases={};profile.arsenal.rng=(now()>>>0)||0x4d595df4;return copy(profile);}
       let p;try{p=JSON.parse(raw);}catch{throw new Error('城防存档损坏，原记录已保留');}
       if(!valid(p))throw new Error('城防存档不完整，原记录已保留');
       normalize(p);
@@ -90,6 +106,7 @@ const CitadelProgress = (() => {
     function settle(p,s) {
       const before=attributes(p);
       if(s.rockets)p.rockets=copy(s.rockets);
+      if(s.showcase&&p.showcases?.[s.showcase.id]==='pending')p.showcases[s.showcase.id]='done';
       if(s.cannonLesson&&p.cannonLesson==='pending')p.cannonLesson='done';
       if(s.pending&&!s.settlements.includes(s.pending.id)) {
         p.materials+=s.pending.materials;s.lastReward=s.pending.materials;s.settlements.push(s.pending.id);
@@ -109,6 +126,10 @@ const CitadelProgress = (() => {
       }
       if(s.phase==='won') {
         const goal=CitadelConfig.replayGoal(s.level);
+        if(!s.resultMark&&p.active?.runId===s.runId&&p.active.phase==='won'&&p.active.resultMark)s.resultMark=copy(p.active.resultMark);
+        const firstSettlement=p.active?.runId===s.runId&&p.active.phase!=='won';
+        if(firstSettlement&&s.wave===3&&!s.resultMark){const status=goal?replayStatus(p,goal):{},value=s.objective?CitadelConfig.goalValue(s,goal):Infinity;
+          s.resultMark={priorLives:p.bestLives[s.level]??0,perfect:s.lives===30&&p.bestLives[s.level]!==30&&(!p.cleared.includes(s.level)||p.bestLives[s.level]!==undefined),basic:!!s.objective&&!status.base&&value<=s.objective.limit,advanced:!!s.objective&&!status.advanced&&s.objective.advancedLimit!==undefined&&value<=s.objective.advancedLimit};}
         if(s.wave===3&&s.objective&&p.cleared.includes(s.level)&&p.active?.runId===s.runId){
           const previous=p.replays?.[goal.id];
           if(previous?.last.runId!==s.runId){
@@ -133,7 +154,8 @@ const CitadelProgress = (() => {
       }
       // Growth is part of the same atomic wave reward as currency and loot.
       // A live legacy battle keeps its saved loadout until the next workshop.
-      if(['recovery','workshop','won','lost'].includes(s.phase)){armory(p,s);grow(p);}
+      if(['recovery','workshop','won','lost'].includes(s.phase)){p.showcases??={};armory(p,s);grow(p);}
+      unlockShowcases(p,before);
       recordGrowth(s,before,p);
     }
     function save(state,muted=profile?.muted??false) {
@@ -145,11 +167,11 @@ const CitadelProgress = (() => {
       if(!profile)load();
       if(!completed||!state||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
       if(profile.active?.runId!==state.runId||profile.active.phase!=='won'||profile.bonusClaims.includes(id))return {ok:false,profile:copy(profile)};
-      const p=copy(profile),before=attributes(p);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);recordGrowth(p.active,before,p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
+      const p=copy(profile),before=attributes(p);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);unlockShowcases(p,before);recordGrowth(p.active,before,p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
     }
     function launch(index) {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
-      const p=copy(profile),before=attributes(p);p.serial++;const reward={};armory(p,reward);grow(p);
+      const p=copy(profile),before=attributes(p);p.serial++;p.showcases??={};const reward={};armory(p,reward);grow(p);unlockShowcases(p,before);
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
       if(reward.armoryReward)p.active.armoryReward=reward.armoryReward;
       recordGrowth(p.active,before,p);
@@ -157,7 +179,7 @@ const CitadelProgress = (() => {
     }
     function resetTrial(){
       if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
-      if(!profile)load();const p=empty(),before=attributes(p);p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);recordGrowth(p.active,before,p);return write(p);
+      if(!profile)load();const p=empty(),before=attributes(p);p.showcases={};p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);recordGrowth(p.active,before,p);return write(p);
     }
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
@@ -192,5 +214,5 @@ const CitadelProgress = (() => {
     }
     return {load,save,launch,resetTrial,equip,equipLoadout,formation,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,campaign,replayStatus};
+  return {key,create,valid,empty,campaign,replayStatus,highlight};
 })();

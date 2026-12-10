@@ -1,0 +1,33 @@
+{
+  "campaigns": 12,
+  "trials": 60,
+  "allFulfilled": true,
+  "finalLives": {
+    "min": 18,
+    "max": 30
+  },
+  "moments": {
+    "heads-2": [
+      "2-1"
+    ],
+    "heads-3": [
+      "3-3"
+    ],
+    "heads-4": [
+      "7-3"
+    ],
+    "evolution": [
+      "2-2",
+      "2-3"
+    ],
+    "breaker-2": [
+      "16-1"
+    ],
+    "bomb-2": [
+      "18-1"
+    ],
+    "frost-2": [
+      "20-1"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "method": "Current generated reports archived preserving relative paths; only tracked historical JSON restored to HEAD. New source, tests and documentation retained.",
+  "files": [
+    "prototypes/kingdom-defense/evidence/citadel-growth-feedback-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-progression-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-replay-shared-assets-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-replay-wechat-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-rhythm-experience-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-rockets-validation-2026-12-10/mechanics.json",
+    "prototypes/kingdom-defense/evidence/citadel-space-view-2026-12-10.json",
+    "prototypes/kingdom-defense/evidence/citadel-visual-2026-12-10.json"
+  ]
+}

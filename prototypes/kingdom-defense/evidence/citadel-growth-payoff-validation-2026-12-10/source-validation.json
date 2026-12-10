@@ -1,0 +1,16 @@
+{
+  "base": "c7232a8245467a36cd475bc7f5bec1eeaa7e63e2",
+  "testsPassed": 19,
+  "sourceHashes": {
+    "citadel/config.js": "f392fe3cf653186b6aa9529b53d3e695ca3e9f218b07162cc9c22033f326baab",
+    "citadel/model.js": "c567d79334ef1871f29ea3be554c2ac0a27778321cb8c8fab63904303a0d5910",
+    "citadel/progress.js": "354ccae8dac2d36fc03f75f34279c6f55beee5fa6e03b44f84f8cd7248c060b3",
+    "citadel/app.js": "83a841d027c630851778f53ed73fd62230e1016f403e241015a28bbff0f71a36",
+    "growth-trial.html": "79e8678f962a9a8dd27315250f52b0677db3c9b840af0440762504031bb68ca5",
+    "tests/citadel-growth-payoff.test.mjs": "1b1de252e95a93925d8aa19ebb45ff76145641a340c77c66cd56c05de7486964",
+    "tests/citadel-growth-payoff-campaign.test.mjs": "e555e907322f542c0a7c12bb6f7e88de37edc30dff084d68d004529d0b5f5842",
+    "tests/citadel-growth-trial.test.mjs": "ccf905912613c6e3d7928fa717f215f37ae437a3c1ea04b8631040a25121f2cd",
+    "tests/citadel-wechat.test.mjs": "274595215f593634827cec5311fb767f85bab6209b33975f90132a28cb0b1bae",
+    "tests/citadel-onboarding.test.mjs": "6f4a6918ba643d3ad8353fc89cac9590c6b4b50389804942e90ec53ad393718b"
+  }
+}

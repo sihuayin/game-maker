@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-10",
+  "method": "renderer operation comparison, synthetic earned-change descriptions and real-model render immutability; not human enjoyment or physical-device performance",
+  "forms": [
+    {
+      "attack": 0,
+      "tier": 0,
+      "name": "守城木弩",
+      "metal": "#987145",
+      "edge": "#665038",
+      "bolt": 0,
+      "gears": 0,
+      "sound": "shoot-archer"
+    },
+    {
+      "attack": 3,
+      "tier": 1,
+      "name": "铁箍弩台",
+      "metal": "#a9b5a6",
+      "edge": "#53645d",
+      "bolt": 0.25,
+      "gears": 1,
+      "sound": "shoot-archer"
+    },
+    {
+      "attack": 6,
+      "tier": 2,
+      "name": "重装弩台",
+      "metal": "#bac5bb",
+      "edge": "#425950",
+      "bolt": 0.5,
+      "gears": 2,
+      "sound": "shoot-cannon"
+    },
+    {
+      "attack": 10,
+      "tier": 3,
+      "name": "王国重弩",
+      "metal": "#dfc07d",
+      "edge": "#7e6538",
+      "bolt": 0.8333333333333334,
+      "gears": 2,
+      "sound": "shoot-cannon"
+    }
+  ],
+  "checks": [
+    "small upgrades and milestones have distinct factual feedback",
+    "weapon-specific evolution descriptions",
+    "four persistent arrow-strength appearances",
+    "new-head assembly differs then settles without mutating mounts",
+    "reduced motion freezes mechanical movement, recoil and flash",
+    "actual battle, recovery and assembly drawing leave saved combat exact"
+  ]
+}
