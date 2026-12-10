@@ -197,6 +197,21 @@ const CitadelConfig = (() => {
     return [null,[[0,0]],[[-26,0],[26,0]],[[-28,12],[0,-28],[28,12]],[[-27,-23],[27,-23],[-27,23],[27,23]]][count].map(([x,y])=>({x,y}));
   }
   const evolved = profile => profile.attack >= 3 && profile.speed >= 2;
+  function appearance(p){
+    const tier=p.attack>=10?3:p.attack>=6?2:p.attack>=3?1:0;
+    return {tier,name:['守城木弩','铁箍弩台','重装弩台','王国重弩'][tier],metal:['#987145','#a9b5a6','#bac5bb','#dfc07d'][tier],edge:['#665038','#53645d','#425950','#7e6538'][tier],
+      bolt:Math.min(1,p.attack/maxRank),gears:Math.min(3,Math.floor(p.speed/4)),sound:p.attack>=6?'shoot-cannon':'shoot-archer'};
+  }
+  function growthReward(g,p){
+    if(!g)return null;const a=g.from,b=g.to,lines=[],expanded=b.heads>a.heads,changed=!evolved(a)&&evolved(b),tier=appearance(b).tier>appearance(a).tier;
+    if(expanded)lines.push(`弩头 ${a.heads} → ${b.heads}座`);
+    if(changed)lines.push(p.weapon==='fan'?'散射 3 → 5联':p.weapon==='pierce'?'贯穿 1 → 2轨':'弩台进化');
+    if(b.attack>a.attack)lines.push(`箭力 ${power(a.attack)} → ${power(b.attack)}`);
+    if(b.speed>a.speed)lines.push(`装填 ${interval(a.speed,b.heads).toFixed(2)} → ${interval(b.speed,b.heads).toFixed(2)}秒`);
+    if(!lines.length)return null;
+    const title=expanded?['','','双弩就位','三弩成阵','四弩齐备'][b.heads]:changed?'弩台进化':tier?appearance(b).name+'成型':b.attack>a.attack?'重箭强化':'装填提速';
+    return {title,lines,major:expanded||changed||tier,sound:expanded||changed||tier?'win':'build'};
+  }
   function growthSummary(g){
     if(!g)return null;const a=g.from,b=g.to,lines=[];
     if(b.heads>a.heads)lines.push(`新增第${b.heads}座弩头 · 可分守更多道路`);
@@ -269,5 +284,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

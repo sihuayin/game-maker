@@ -15,7 +15,7 @@ try {
   let refuse=false;
   async function launch(width=667,height=375,packageFail=false,isolated=false) {
     const selectedKey=isolated?key+'-playtest':key;
-    let frames=[],draws=[],translations=[],scales=[],time=0,errors=[],images=[],mapCastle=null;const handlers={};
+    let frames=[],draws=[],translations=[],scales=[],time=0,audioTime=0,errors=[],images=[],sounds=[],mapCastle=null;const handlers={};
     const ctx=new Proxy({clearRect(){draws=[];translations=[];scales=[];mapCastle=null;},translate(x,y){translations.push([x,y]);},scale(x,y){scales.push([x,y]);},fillText(t,x,y){draws.push({t:String(t),x,y});},fillRect(x,y,w,h){if(this.fillStyle==='#a8e5df'&&w===6&&h===6)mapCastle={x:x+3,y:y+3};},measureText:t=>({width:String(t).length*7}),createPattern:()=>({}),
       roundRect(x,y,w,h){if(![x,y,w,h].every(Number.isFinite)||w<0||h<0)errors.push([x,y,w,h]);}}, {get:(t,k)=>t[k]??(()=>{})});
     const canvas={width:width*2,height:height*2,getContext:()=>ctx};
@@ -25,9 +25,9 @@ try {
       loadSubpackage({success,fail}){queueMicrotask(()=>packageFail?fail():success());},
       createImage(){const i={width:128,height:128};Object.defineProperty(i,'src',{set(v){images.push(v);queueMicrotask(()=>i.onload?.());}});return i;},
       getLaunchOptionsSync:()=>({query:isolated?{playtest:'1'}:{}}),showShareMenu(){},onShareAppMessage(){},
-      createInnerAudioContext:()=>({onError(){},stop(){},play(){},pause(){},destroy(){}}),setInnerAudioOption(){}};
+      createInnerAudioContext:()=>({onError(){},stop(){},play(){sounds.push(this.src);},pause(){},destroy(){}}),setInnerAudioOption(){}};
     for(const event of ['TouchStart','TouchEnd','TouchMove','TouchCancel','Hide','Show','WindowResize'])wx['on'+event]=fn=>handlers[event]=fn;
-    const scope=vm.createContext({wx,console,Date:class extends Date{static now(){return 1765296000000;}},queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)});
+    const scope=vm.createContext({wx,console,Date:class extends Date{static now(){return 1765296000000+audioTime;}},queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)});
     vm.runInContext(bundle,scope);await new Promise(resolve=>setImmediate(resolve));
     function step(ms=20){time+=ms;frames.shift()?.(time);}
     function tapAt(x,y){const e={changedTouches:[{identifier:1,clientX:x,clientY:y}]};handlers.TouchStart(e);handlers.TouchEnd(e);}
@@ -38,10 +38,10 @@ try {
       const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
     }
     function drag(x,y,dx,dy,cancel=false){const event=(a,b)=>({changedTouches:[{identifier:1,clientX:a,clientY:b}]});handlers.TouchStart(event(x,y));handlers.TouchMove(event(x+dx,y+dy));handlers[cancel?'TouchCancel':'TouchEnd'](event(x+dx,y+dy));}
-    return {tap,tapAt,drag,step,handlers,labels:()=>draws.map(d=>d.t),point:label=>draws.findLast(d=>d.t===label),mapCastle:()=>mapCastle,view:()=>({offset:translations[0],scale:scales[0]}),value:()=>JSON.parse(storage.get(selectedKey)),errors,images,setPackageFail:v=>packageFail=v};
+    return {tap,tapAt,drag,step,listenStep(ms=20){audioTime+=ms;step(ms);},handlers,labels:()=>draws.map(d=>d.t),point:label=>draws.findLast(d=>d.t===label),mapCastle:()=>mapCastle,view:()=>({offset:translations[0],scale:scales[0]}),value:()=>JSON.parse(storage.get(selectedKey)),errors,images,sounds,setPackageFail:v=>packageFail=v};
   }
   let game=await launch();assert.ok(game.labels().includes('迎击第1波'));
-  assert.ok(game.labels().some(t=>t.includes('箭力提升 28 → 40')),'initial growth is explained without a modal or purchase');
+  assert.ok(game.labels().some(t=>t.includes('箭力 28 → 40')),'initial growth is explained without a modal or purchase');
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
   game.tapAt(initialView.offset[0]+home.x*initialView.scale[0],initialView.offset[1]+(home.y-10)*initialView.scale[1]);
@@ -71,9 +71,10 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
+    if(s.growth&&s.phase==='workshop'&&game.labels().some(t=>t.includes(' → ')))sawUpgradeFeedback=true;
     assert.equal(s.version,5);
     assert.ok(s.bullets.every(b=>Math.hypot(b.x-s.home.x,b.y-s.home.y)<=280+1e-7),'native projectiles stay inside fixed range');
     assert.equal(s.routeVersion,3);
@@ -102,7 +103,7 @@ try {
       assert.ok(game.value().attack>=p.attack&&game.value().heads===p.heads,'retry preserves permanent growth');
     }
     if(game.labels().some(t=>/^迎击第\d波$/.test(t))) {
-      if(game.labels().some(t=>t.includes('新增第')))sawHeadGrowth=true;
+      if(game.labels().some(t=>t.includes('弩头')&&t.includes(' → ')))sawHeadGrowth=true;
       let current=game.value();
       if(!defeats.length&&current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
       if(!defeats.length&&current.unlocks.includes('bomb')) {while(game.value().item!=='bomb')game.tap('切换道具');}
@@ -120,6 +121,7 @@ try {
   assert.ok(clears[1].explosions>0,'native death-bomb equipment actually triggered');
   assert.equal(storage.get('kingdom-defense-siege-progress-v1'),'keep-old');assert.equal(game.errors.length,0);
   const fullSave=storage.get(key);
+  assert.ok(sawUpgradeFeedback,'real earned workshop growth displays its actual benefit');
   assert.deepEqual(game.value().replays,{},'first-time campaign clears do not invent replay records');
   assert.ok(game.labels().includes('王城守住，十五关远征完成！'),'last map has a campaign ending');
   game.tap('远征战绩');assert.ok(game.labels().includes('十五关远征完成'));
@@ -244,6 +246,13 @@ try {
   assert.ok(game.labels().includes('恢复上次备份'));game.tap('恢复上次备份');assert.equal(game.value().active.level,14);
   assert.ok(!game.labels().includes('城防进度暂时无法保存'),'recovering a save also initializes its camera');
   game.tap('选择关卡');assert.ok(game.labels().includes('15 最后堡垒'));
+  // The campaign above deliberately freezes Date.now() for stable encounter
+  // seeds. Advance a separate clock here so native audio's 80ms limiter can
+  // play repeated cues; it must not suppress every shot after the first.
+  game=await launch(667,375,false,true);game.tap('迎击第1波');for(let i=0;i<500;i++)game.listenStep();
+  assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav')),'early earned firepower uses the shared light bow cue');
+  storage.set(key,fullSave);game=await launch();game.tap('选择关卡');game.tap('1 边境立足');game.tap('1 河畔老家');game.tap('迎击第1波');for(let i=0;i<500;i++)game.listenStep();
+  assert.ok(game.sounds.some(src=>src?.endsWith('/shoot-cannon.wav')),'grown firepower uses the shared heavy cue');
   await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
   console.log('Citadel native bundle: fifteen maps, automatic permanent growth, item explosions, lane control, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

@@ -56,24 +56,50 @@ const CitadelArt = (() => {
       chosen.push(e.id);occupied.push(r);if(chosen.length>=12)break;
     }return chosen;
   }
-  function singleWeapon(c,loadout,x,y,scale,angle,recoil=0) {
+  function singleWeapon(c,loadout,x,y,scale,angle,recoil=0,clock=0) {
     c.save();c.translate(x,y);c.scale(1,1/projection);
-    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:CitadelConfig.evolved(loadout)},0,0,scale,Math.atan2(Math.sin(angle)*projection,Math.cos(angle)),recoil);c.restore();
+    const a=Math.atan2(Math.sin(angle)*projection,Math.cos(angle)),form=CitadelConfig.appearance(loadout);
+    KingdomSiegeArt.weapon(c,{barrel:loadout.weapon==='base'?null:loadout.weapon,core:loadout.core==='none'?null:loadout.core,evolved:CitadelConfig.evolved(loadout)},0,0,scale,a,recoil);
+    c.scale(scale,scale);c.rotate(a);c.translate(-recoil*30,0);
+    // Reinforcement follows earned arrow strength. It never changes collision.
+    if(form.tier){
+      for(const y of [-22,22]){box(c,-5,y,61+form.tier*5,5+form.tier,form.metal,form.edge);}
+      for(let i=0;i<form.tier;i++){box(c,22+i*18,0,7,19,form.metal,form.edge);}
+      if(form.tier>=2){c.fillStyle=form.metal;c.strokeStyle=form.edge;c.lineWidth=2;c.beginPath();c.moveTo(-36,-16);c.lineTo(-17,-8);c.lineTo(-17,8);c.lineTo(-36,16);c.closePath();c.fill();c.stroke();}
+      if(form.tier===3){drawKingdomGlyph(c,'wave',-29,0,14,'#fff0bf');}
+    }
+    // Ratchet rotation uses actual reload cadence; reduced motion freezes it.
+    for(let i=0;i<form.gears;i++){
+      c.save();c.translate(-19+i*15,30);c.rotate(clock/Math.max(.01,CitadelConfig.interval(loadout.speed,loadout.heads))*Math.PI*(i%2?-1:1));
+      c.fillStyle=form.metal;c.strokeStyle=form.edge;c.lineWidth=2;c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill();c.stroke();
+      c.beginPath();c.moveTo(-9,0);c.lineTo(9,0);c.moveTo(0,-9);c.lineTo(0,9);c.stroke();c.restore();
+    }
+    c.restore();
   }
-  function weapon(c,loadout,x,y,scale=1,angle=-Math.PI,heads=null,clock=0) {
+  function weapon(c,loadout,x,y,scale=1,angle=-Math.PI,heads=null,clock=0,{growth=null,build=1,reduced=false}={}) {
     const count=loadout.heads??1,mounts=CitadelConfig.mounts(count),factor=count===1?1:count===2?.65:.52;
-    mounts.forEach((m,i)=>{const a=heads?.[i].angle??angle+(count===1?0:(i-(count-1)/2)*.34),flash=heads?Math.max(0,1-(clock-heads[i].firedAt)/.16):0;
-      singleWeapon(c,loadout,x+m.x*scale/.68,y+m.y*scale/.68,scale*factor,a,flash*.2);
-      if(flash>0){c.fillStyle=`rgba(255,224,142,${flash})`;c.beginPath();c.arc(x+m.x*scale/.68+Math.cos(a)*35,y+m.y*scale/.68+Math.sin(a)*35,6*flash,0,Math.PI*2);c.fill();}
+    const old=growth?CitadelConfig.mounts(growth.from.heads):mounts,t=reduced?1:Math.max(0,Math.min(1,build)),ease=1-Math.pow(1-t,3);
+    mounts.forEach((m,i)=>{const a=heads?.[i].angle??angle+(count===1?0:(i-(count-1)/2)*.34),flash=heads&&!reduced?Math.max(0,1-(clock-heads[i].firedAt)/.16):0;
+      const previous=old[i]??m,newHead=growth&&i>=old.length,k=newHead? .55+.45*ease:1,xx=x+(previous.x+(m.x-previous.x)*ease)*scale/.68,yy=y+(previous.y+(m.y-previous.y)*ease)*scale/.68-(newHead?(1-ease)*24:0);
+      const shown=growth&&t<.3?{...loadout,...growth.from}:loadout;
+      c.save();if(newHead)c.globalAlpha=.25+.75*ease;
+      singleWeapon(c,shown,xx,yy,scale*factor*k,a,flash*(.18+CitadelConfig.appearance(loadout).bolt*.16),reduced?0:clock);c.restore();
+      if(flash>0&&!reduced){const power=CitadelConfig.appearance(loadout).bolt;
+        c.save();c.translate(xx+Math.cos(a)*35,yy+Math.sin(a)*35);c.rotate(a);c.globalAlpha=flash*.65;c.fillStyle='#fff0bf';c.beginPath();c.moveTo(10+power*6,0);c.lineTo(-7,-3-power*2);c.lineTo(-3,0);c.lineTo(-7,3+power*2);c.closePath();c.fill();c.restore();}
     });
   }
-  function home(c,s,scale=1,planning=false) {
+  function home(c,s,scale=1,planning=false,{growthFlash=0,reduced=false}={}) {
     c.save();c.translate(s.home.x,s.home.y);
     c.fillStyle='#66724a45';c.beginPath();c.ellipse(0,51,72,37,0,0,Math.PI*2);c.fill();
     c.fillStyle='#a79a7152';c.beginPath();c.ellipse(0,49,65,31,0,0,Math.PI*2);c.fill();
     c.strokeStyle='#62654a55';c.lineWidth=1;for(const y of [35,48,61]){c.beginPath();c.moveTo(-45,y);c.lineTo(45,y);c.stroke();}
     c.fillStyle='#293c3059';c.beginPath();c.ellipse(3,35,61,26,0,0,Math.PI*2);c.fill();
     sprite(c,'castle',0,20,108,122);
+    const form=CitadelConfig.appearance(s.loadout);
+    if(form.tier>=2){
+      for(const x of [-42,42]){box(c,x,52,14,36,form.tier===3?'#c9b075':'#8e9c8c','#536049');}
+      box(c,0,51,29,19,form.metal,form.edge);drawKingdomGlyph(c,'wave',0,51,14,'#fff0bf');
+    }
     if(CitadelConfig.evolved(s.loadout))for(const x of [-49,49]){
       c.strokeStyle='#5e4930';c.lineWidth=3;c.beginPath();c.moveTo(x,26);c.lineTo(x,-28);c.stroke();
       c.fillStyle=s.loadout.weapon==='fan'?'#b89649':'#527358';c.beginPath();c.moveTo(x,-28);c.lineTo(x+Math.sign(x)*19,-21);c.lineTo(x,-12);c.closePath();c.fill();
@@ -86,7 +112,8 @@ const CitadelArt = (() => {
     c.strokeStyle='#d4ceb080';c.lineWidth=2;c.beginPath();c.ellipse(0,-9,rx-5,ry-5,0,Math.PI,Math.PI*2);c.stroke();
     for(let i=0;i<8;i++){const a=i*Math.PI/4,x=Math.cos(a)*(rx-3),y=-7+Math.sin(a)*(ry-3);c.save();c.translate(x,y);c.rotate(a+Math.PI/2);box(c,0,0,14,8,i<4?'#7e846b':'#b5b39a','#515c49');c.restore();}
     if(s.phase==='wave'&&s.cooldown>0){const reload=CitadelConfig.interval(s.loadout.speed,s.heads.length);c.strokeStyle='#e4c990';c.lineWidth=2.5;c.beginPath();c.ellipse(0,-6,rx+3,ry+5,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-s.cooldown/reload));c.stroke();}
-    weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock+(planning?1:0));
+    const build=planning&&growthFlash>0&&s.growth?Math.min(1,(1-growthFlash)*3):1;
+    weapon(c,s.loadout,0,-8,.68*scale,s.angle,s.heads,s.clock+(planning?1:0),{growth:planning?s.growth:null,build,reduced});
     if(s.loadout.item!=='none') {
       const color=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':KINGDOM_UI.gold;
       drawKingdomGlyph(c,{frost:'frost',breaker:'pierce',bomb:'blast'}[s.loadout.item],-43,59,19,color);
@@ -196,7 +223,7 @@ const CitadelArt = (() => {
     // from painting over the front row. Collision and travel stay unchanged.
     const bars=new Set(healthBars(s)),entities=[{home:true,y:s.home.y+20},...(planning?[]:[...s.machines,...s.enemies])].sort((a,b)=>a.y-b.y);
     for(const e of entities) {
-      if(e.home){home(c,s,1,planning);continue;}
+      if(e.home){home(c,s,1,planning,{growthFlash,reduced});continue;}
       if(e.parts){machine(c,e,s.home,s.focus);continue;}
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
       const frame=reduced?0:Math.floor(s.clock*8+Number(e.id.slice(1)))%4;
@@ -208,10 +235,23 @@ const CitadelArt = (() => {
       if(e.slow>0){c.strokeStyle='#a6e1dcb3';c.lineWidth=2;c.beginPath();c.ellipse(e.x,e.y+4,17,7,0,0,Math.PI*2);c.stroke();}
       if(e.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=2;c.beginPath();c.arc(e.x+12,e.y-30,8,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(e.x+15,e.y-37);c.lineTo(e.x+19,e.y-43);c.stroke();}
     }
-    if(planning&&growthFlash>0){c.globalAlpha=(reduced?.2:.2+Math.sin(growthFlash*18)*.1)*growthFlash;c.strokeStyle=KINGDOM_UI.gold;c.lineWidth=5;c.beginPath();c.ellipse(s.home.x,s.home.y-6,76+(1-growthFlash)*15,56+(1-growthFlash)*10,0,0,Math.PI*2);c.stroke();c.globalAlpha=1;}
+    if(s.phase==='recovery'&&s.lastReward>0){
+      const progress=Math.max(0,Math.min(1,1-s.transition/1.4));c.save();
+      for(let i=0;i<(reduced?1:6);i++){
+        const a=i*Math.PI/3,p=reduced?1:Math.max(0,Math.min(1,progress*1.5-i*.08)),d=100*(1-p);
+        const x=s.home.x+Math.cos(a)*d,y=s.home.y-12+Math.sin(a)*d*.6-Math.sin(p*Math.PI)*22;
+        c.globalAlpha=reduced?.8:Math.min(1,p*4,Math.max(0,(1-p)*7));drawKingdomGlyph(c,'coin',x,y,13,KINGDOM_UI.gold);
+      }c.restore();
+    }
+    if(planning&&growthFlash>0&&!reduced){
+      const t=1-growthFlash;c.save();c.globalAlpha=Math.sin(Math.min(1,t*2)*Math.PI)*.45;c.strokeStyle=KINGDOM_UI.gold;c.lineWidth=3;c.beginPath();c.ellipse(s.home.x,s.home.y-6,69+t*23,40+t*17,0,0,Math.PI*2);c.stroke();
+      for(let i=0;i<8;i++){const a=i*Math.PI/4,d=25+t*62;c.globalAlpha=(1-t)*.65;c.fillStyle=i%2?'#dfc07d':'#fff0bf';c.fillRect(s.home.x+Math.cos(a)*d-2,s.home.y-7+Math.sin(a)*d*.6-12*t,4,4);}
+      c.restore();
+    }
     for(const b of planning?[]:s.bullets) {
-      c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));c.strokeStyle=b.phase==='back'?'#a9e8df':b.kind==='fragment'?'#eebd76':'#e8d4a6';c.lineWidth=b.kind==='fragment'?1.8:2.3;
-      c.beginPath();c.moveTo(-15,0);c.lineTo(3,0);c.stroke();c.fillStyle=b.phase==='back'?'#c4eee2':'#f6e6bf';c.beginPath();c.moveTo(7,0);c.lineTo(0,-3.5);c.lineTo(1,0);c.lineTo(0,3.5);c.closePath();c.fill();c.restore();
+      const strength=CitadelConfig.appearance(s.loadout).bolt,small=b.kind==='fragment',size=small?1:1+strength*.35;
+      c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));c.strokeStyle=b.phase==='back'?'#a9e8df':small?'#eebd76':'#e8d4a6';c.lineWidth=small?1.8:2.3+strength;
+      c.beginPath();c.moveTo(-(small?12:15+strength*12),0);c.lineTo(3,0);c.stroke();c.fillStyle=b.phase==='back'?'#c4eee2':s.loadout.item==='breaker'?'#e1efea':'#f6e6bf';c.beginPath();c.moveTo(7*size,0);c.lineTo(0,-3.5*size);c.lineTo(size,0);c.lineTo(0,3.5*size);c.closePath();c.fill();c.restore();
     }
     const textCells=new Set();
     for(const f of planning?[]:visibleEffects(s.effects,reduced)) {

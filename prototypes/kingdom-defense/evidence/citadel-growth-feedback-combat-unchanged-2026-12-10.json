@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-10",
+  "baseline": "5e4d8c1",
+  "method": "byte equality of five deterministic growth, challenge and actual generated-bundle outcome reports with previous progression release; renderer-only changes",
+  "reports": [
+    {
+      "file": "citadel-rhythm-experience-2026-12-10.json",
+      "byteIdentical": true,
+      "sha256": "f19cfb8b417d62f6d6171f6bf9261c3be9c33823b52b4fa0911cdd3fec4acd3c"
+    },
+    {
+      "file": "citadel-rhythm-growth-cadence-2026-12-10.json",
+      "byteIdentical": true,
+      "sha256": "b0e685f2ab7ca7b41d13692cc6af0867cfd2f2af284212aaf7ba116ba7484ffd"
+    },
+    {
+      "file": "citadel-replay-objectives-2026-12-10.json",
+      "byteIdentical": true,
+      "sha256": "445d1f984cd17e562316c80da14d2b4fca30fe37a7542510dddb78116e1cb586"
+    },
+    {
+      "file": "citadel-release-playability-2026-12-10.json",
+      "byteIdentical": true,
+      "sha256": "c838184f97d00002e47e6a96d613e219eb868239e83621a4ffecba2a043dbc9a"
+    },
+    {
+      "file": "citadel-replay-wechat-2026-12-10.json",
+      "byteIdentical": true,
+      "sha256": "afd964eea70363b4a27e0eb5726a9067ed45f058ddcf1a8b170055f74eda5c88"
+    }
+  ]
+}
