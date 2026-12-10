@@ -4,6 +4,7 @@ import {mkdtemp,readFile,rm,stat,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
+import {commandController} from './helpers/citadel-command.mjs';
 
 const dir=await mkdtemp(path.join(tmpdir(),'kingdom-citadel-'));
 const key='kingdom-defense-citadel-v1',storage=new Map([['kingdom-defense-siege-progress-v1','keep-old']]);
@@ -36,7 +37,7 @@ try {
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='查看永久城防')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('查看永久城防');
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='工坊')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('工坊');
       if(!draws.some(d=>d.t===label)&&draws.some(d=>d.t==='军械配装')&&['快捷配装','切换箭型','切换道具','军械与挑战','选择关卡'].includes(label))tap('军械配装');
-      if(!draws.some(d=>d.t==='优先道路')&&draws.some(d=>d.t==='道路')&&['自动','西路','北路','东路','南路'].includes(label))tap('道路');
+      if(!draws.some(d=>d.t==='优先道路'||d.t.startsWith('集火4秒'))&&['自动','西路','北路','东路','南路'].includes(label)){if(draws.some(d=>d.t==='道路'))tap('道路');else if(draws.some(d=>d.t==='集火'))tap('集火');}
       const found=draws.findLast(d=>d.t===label);assert.ok(found,`displayed ${label}; current labels: ${draws.map(d=>d.t).join(' / ')}`);assert.ok(found.x>=0&&found.x<=width&&found.y>=0&&found.y<=height,`${label} in viewport`);tapAt(found.x,found.y);
     }
     function drag(x,y,dx,dy,cancel=false){const event=(a,b)=>({changedTouches:[{identifier:1,clientX:a,clientY:b}]});handlers.TouchStart(event(x,y));handlers.TouchMove(event(x+dx,y+dy));handlers[cancel?'TouchCancel':'TouchEnd'](event(x+dx,y+dy));}
@@ -91,9 +92,10 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set();let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M);let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
   while(n++<90000) {
     const p=game.value(),s=p.active;
+    const order=command(s);if(order&&game.labels().includes('集火')){for(let i=0;i<3&&game.value().active.focus!==order.focus;i++)game.tap({hull:'拆车架',horn:'断援军',cannon:'废投石'}[game.value().active.focus]);game.tap(C.directions[order.lane].name);}
     if(s.showcase&&game.labels().some(t=>/试阵|分守已兑现|进化弹道已展开/.test(t)))sawGrowthTrial=true;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
     if(s.enemies.some(e=>e.armor>14))sawArmoredTroops=true;
@@ -126,8 +128,8 @@ try {
       assert.equal(game.value().attack,p.attack,'next level carries attack');assert.equal(game.value().core,p.core,'next level carries arrow type');
       assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
     } else if(s.phase==='lost'){
-      assert.equal(s.level,14,'opening and middle reference path remains viable');assert.equal(defeats.length,0,'one equipment change should resolve the final battle');
-      defeats.push({level:15,seed:s.seed,loadout:s.loadout,lives:s.lives});
+      assert.ok([6,9,14].includes(s.level),'authored command encounters may defeat unattended crowd gear');assert.ok(!defeats.some(r=>r.level===s.level+1),'an earned equipment change and bounded commands resolve each pilot encounter');
+      defeats.push({level:s.level+1,seed:s.seed,loadout:s.loadout,lives:s.lives});
       assert.ok(game.labels().includes('调整配装'),'defeat offers a free loadout adjustment');
       game.tap('重新守城');assert.equal(game.value().active.wave,0);assert.equal(game.value().active.lives,30);
       assert.ok(game.labels().includes('迎击第1波'),'direct retry prepares the full defence without forcing an equipment menu');
@@ -385,7 +387,19 @@ try {
   storage.delete(key);game=await launch(568,320);game.tap('迎击第1波');let firstShotWall=null,sawFastMarch=false;
   for(let i=0;i<700;i++){game.listenStep();sawFastMarch||=game.labels().some(t=>t.includes('行军快进'));if(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav'))){firstShotWall=(i+1)*.02;break;}}
   assert.ok(sawFastMarch);assert.ok(firstShotWall>7&&firstShotWall<11,`first actual bow shot arrives after safe march: ${firstShotWall}`);
+  const commandTouch=[];
+  for(const [w,h]of [[568,320],[667,375]])for(const level of [6,9,14]){
+    const earned=JSON.parse(fullSave);earned.active=M.create(level,earned,`native-command-${w}-${level}`,2);M.begin(earned.active,earned);
+    for(let i=0;i<2500&&!M.threats(earned.active).length;i++)M.advance(earned.active,.02);
+    storage.set(key,JSON.stringify(earned));let native=await launch(w,h);native.tap('继续战斗');native.tap('集火');assert.ok(native.labels().includes('集火4秒 · 本波剩2次'));
+    const state=native.value().active,lane=M.threats(state)[0].lane,point=native.point(C.directions[lane].name);assert.ok(point.y>45&&point.y<h-45);
+    refuse=true;native.tap(C.directions[lane].name);assert.ok(native.labels().includes('重试保存'));refuse=false;native.tap('重试保存');
+    const stock=native.value().rockets,active=native.value().active;assert.equal(active.command.charges,1);assert.equal(active.command.lane,lane);assert.equal(active.command.remaining,4);
+    native.handlers.Hide();native.handlers.Show();native=await launch(w,h);assert.equal(native.value().active.command.remaining,4);native.tap('继续战斗');native.tap('集火');native.tap('恢复分守');assert.equal(native.value().active.command.remaining,0);assert.equal(native.value().active.command.charges,1);assert.deepEqual(native.value().rockets,stock);assert.equal(native.errors.length,0);
+    commandTouch.push({width:w,level:level+1,lane,charges:1,coldResume:true,failedWriteRetry:true});
+  }
   const paceReport=new URL('../evidence/citadel-retry-pace-validation-2026-12-10/',import.meta.url);await (await import('node:fs/promises')).mkdir(paceReport,{recursive:true});await writeFile(new URL('native-flow.json',paceReport),JSON.stringify({method:'Generated wx bundle with synthetic saved losses, touch/storage/visibility stubs and actual frame loop. No physical device or human testimony.',retryNative,firstShotWall,sawFastMarch},null,2)+'\n');
+  const commandReport=new URL('../evidence/citadel-command-validation-2026-12-10/',import.meta.url);await (await import('node:fs/promises')).mkdir(commandReport,{recursive:true});await writeFile(new URL('native-touch.json',commandReport),JSON.stringify({method:'Real generated wx bundle, synthetic earned-capability checkpoints, touch controls/storage failures/background/cold resume. Not a physical phone or human result.',commandTouch},null,2)+'\n');
   await writeFile(new URL('../evidence/citadel-replay-wechat-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device',attackRange:280,movingVehicles,turningVehicles,curvedRoadTouch:true,assaultStages:[...stages],loadoutTouch:true,vehicleTypes:[...vehicleTypes],clears,expeditionClears,defeats,replayRecord,checks:['earned replay access and actual three-wave retry','20 maps and II-tier guarantees survive cold restore','earned iron fracture, bomb relay and frost freeze','guard ending and achievement retained','best/latest objective survives cold restore','locked targets and small-screen controls','voluntary synthetic feedback remains local','ordinary/playtest/published saves stay separate']},null,2)+'\n');
   console.log('Citadel native bundle: twenty maps, earned II-tier effects, chapter endings, automatic permanent growth, background/reload, disk failure, locked levels and package retry passed.');
 }finally{await rm(dir,{recursive:true,force:true});}

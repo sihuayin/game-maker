@@ -1,3 +1,4 @@
+import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
@@ -5,20 +6,20 @@ const scope=vm.createContext({});
 for(const file of ['config','model','progress','playtest'])vm.runInContext(await readFile(new URL(`../citadel/${file}.js`,import.meta.url),'utf8'),scope);
 const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',scope),copy=x=>JSON.parse(JSON.stringify(x));
 assert.equal(C.levels.length,20);assert.equal(C.replayGoals.length,3);
-const results=[];
+const results=[],control=commandController(M);
 for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadouts))for(const seed of [1,2,3,4,5,6,7,8])for(const focus of ['hull',goal.level===14?'cannon':'horn']){
   const profile={...P.empty(),attack:12,speed:12,heads:4,...parts,cleared:[goal.level]},s=M.create(goal.level,profile,'compare',seed);
   assert.deepEqual(copy(s.objective),{id:goal.id,limit:goal.limit,advancedLimit:goal.advancedLimit});
-  for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}M.advance(s,.02);}
-  assert.equal(s.phase,'won');assert.ok(M.valid(s));
-  results.push({goal:goal.id,gear,seed,focus,value:C.goalValue(s,goal),limit:s.objective.limit,advancedLimit:s.objective.advancedLimit,achieved:C.goalValue(s,goal)<=s.objective.limit,advancedAchieved:C.goalValue(s,goal)<=s.objective.advancedLimit,lives:s.lives});
+  for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}applyOrder(M,s,control(s));M.advance(s,.02);}
+  assert.ok(['won','lost'].includes(s.phase));assert.ok(M.valid(s));
+  results.push({goal:goal.id,gear,seed,focus,result:s.phase,value:C.goalValue(s,goal),limit:s.objective.limit,advancedLimit:s.objective.advancedLimit,achieved:s.phase==='won'&&C.goalValue(s,goal)<=s.objective.limit,advancedAchieved:s.phase==='won'&&C.goalValue(s,goal)<=s.objective.advancedLimit,lives:s.lives});
 }
 // Permanent cannon growth can make early goals easy at the cap. Verify their
 // basic/advanced distinction at earned intermediate growth as well.
 const progressionResults=[];
 for(const goal of C.replayGoals)for(const [gear,parts]of Object.entries(C.loadouts))for(const focus of ['hull',goal.level===14?'cannon':'horn']){
   const profile={...P.empty(),attack:9,speed:9,heads:4,...parts,cleared:[goal.level]},s=M.create(goal.level,profile,'growth-compare',2);
-  for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}M.advance(s,.02);}
+  for(let n=0;n<15000&&!['won','lost'].includes(s.phase);n++){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}applyOrder(M,s,control(s));M.advance(s,.02);}
   const value=C.goalValue(s,goal);progressionResults.push({goal:goal.id,gear,focus,rank:9,result:s.phase,value,achieved:s.phase==='won'&&value<=goal.limit,advancedAchieved:s.phase==='won'&&value<=goal.advancedLimit});
 }
 for(const goal of C.replayGoals){

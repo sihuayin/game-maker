@@ -24,13 +24,13 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261210-retry-pace"></script>
-  <script src="citadel/model.js?v=20261210-retry-pace"></script>
-  <script src="citadel/progress.js?v=20261210-retry-pace"></script>
+  <script src="citadel/config.js?v=20261210-command"></script>
+  <script src="citadel/model.js?v=20261210-command"></script>
+  <script src="citadel/progress.js?v=20261210-command"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261210-retry-pace"></script>
-  <script src="citadel/app.js?v=20261210-retry-pace"></script>
+  <script src="citadel/art.js?v=20261210-command"></script>
+  <script src="citadel/app.js?v=20261210-command"></script>
   <script>
 // Independent, earned-progress trial. All persistence stays in memory.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375,rocketTrial=trialParams.get('rocket')==='1',bowTrial=trialParams.get('formation')==='bows';
@@ -52,6 +52,7 @@ for(let level=0;level<8&&!found;level++){
    if(bowTrial&&CitadelConfig.artilleryCount(trialProfile)){trialProfile=trialStore.formation(s,'bows').profile;s=trialProfile.active;}
    CitadelModel.begin(s,trialProfile);
   }
+  if(s.command&&s.command.remaining===0&&s.command.charges>0){const kind=s.level===6?'shield':s.level===9?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
   const phase=s.phase;CitadelModel.advance(s,.02);
   if(rocketTrial&&(s.rockets?.ammo??0)>0){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase){trialProfile=trialStore.save(s);s=trialProfile.active;

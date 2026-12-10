@@ -24,13 +24,13 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261210-retry-pace"></script>
-  <script src="citadel/model.js?v=20261210-retry-pace"></script>
-  <script src="citadel/progress.js?v=20261210-retry-pace"></script>
+  <script src="citadel/config.js?v=20261210-command"></script>
+  <script src="citadel/model.js?v=20261210-command"></script>
+  <script src="citadel/progress.js?v=20261210-command"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261210-retry-pace"></script>
-  <script src="citadel/app.js?v=20261210-retry-pace"></script>
+  <script src="citadel/art.js?v=20261210-command"></script>
+  <script src="citadel/app.js?v=20261210-command"></script>
   <script>
 // Independent earned-profile preview; never reads the main player save.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
@@ -46,12 +46,13 @@ for(let level=0;level<20&&!found;level++){
  for(let i=0;i<22000&&!found;i++){
   let s=trialProfile.active;if(s.phase==='won')break;if(s.phase==='lost'){if(failureTrial){found=true;break;}throw Error('Trial preparation failed');}
   if(s.phase==='workshop'){
-   const gear=failureTrial&&level===14?{weapon:'base',core:'none',item:'none'}:CitadelConfig.loadouts[trialGear];
+   const gear=level===6&&trialGear==='swarm'?CitadelConfig.loadouts.siege:failureTrial&&level===14?{weapon:'base',core:'none',item:'none'}:CitadelConfig.loadouts[trialGear];
    for(const slot of ['weapon','core','item'])if(trialProfile.unlocks.includes(gear[slot])){trialProfile=trialStore.equip(s,slot,gear[slot]).profile;s=trialProfile.active;}
    if(CitadelConfig.artilleryCount(trialProfile)){trialProfile=trialStore.formation(s,bowTrial||failureTrial&&level===14?'bows':'mixed').profile;s=trialProfile.active;}
    if(!resultTrial&&trialProfile.showcases?.[trialKind]==='pending'){found=true;break;}
    CitadelModel.begin(s,trialProfile);
   }
+  if(s.command&&s.command.remaining===0&&s.command.charges>0){const kind=s.level===6?'shield':s.level===9?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
   const phase=s.phase;CitadelModel.advance(s,.02);
   if(s.phase!==phase){trialProfile=trialStore.save(s);s=trialProfile.active;if(resultTrial&&s.phase==='won'&&CitadelProgress.highlight(s)){found=true;break;}}
  }

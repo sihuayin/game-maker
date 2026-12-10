@@ -1,0 +1,19 @@
+// Offline controller, never included in the player bundle. It reads visible
+// parts and gives at most one order per second, with the real two-order cap.
+export function commandController(M){
+ let next=0,run;
+ return s=>{
+  if(run!==s.runId){run=s.runId;next=0;}
+  if(s.phase!=='wave'||!s.command||s.clock<next||s.command.remaining>0||s.command.charges===0)return null;
+  next=s.clock+1;
+  const kind=s.level===6?'shield':s.level===9?'horn':'cannon';
+  const parts=M.activeParts(s).filter(({p,m})=>p.kind===kind&&M.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));
+  const timer=m=>s.level===6?m.rush.left:s.level===9?m.spawnIn:m.fireIn;
+  const chosen=parts.sort((a,b)=>timer(a.m)-timer(b.m))[0];
+  return chosen?{lane:chosen.m.lane,focus:kind==='shield'?'hull':kind}:null;
+ };
+}
+export function applyOrder(M,s,order){if(!order)return 0;let actions=0;if(s.focus!==order.focus){M.focus(s,order.focus);actions++;}return actions+Number(M.selectLane(s,order.lane));}
+// A deliberately poor shield match may need free preparation as well as
+// orders. Keep the preferred route on every other map, including its II trial.
+export const commandGear=(gear,level,formation)=>level===6&&gear==='swarm'||level===14&&gear==='swarm'&&formation==='bows'?'siege':gear;

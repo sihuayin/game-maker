@@ -43,8 +43,8 @@ for(const gear of Object.keys(C.loadouts)){
   assert.ok(after.levels.every(l=>l.result==='won'));assert.ok(before);
   paired.push({gear,before,after});
   const unchanged=naturalCampaign(prior,{gear,seed:2});
-  assert.deepEqual(JSON.parse(JSON.stringify(after)),JSON.parse(JSON.stringify(unchanged)),'presentation pacing preserves the prior release entire earned battle, growth, losses, entry strength, roads and budget');
-  retained.push({gear,reference:'c4df2cb9',levels:after.levels.length,exact:true});
+  for(let i=0;i<6;i++)assert.deepEqual(JSON.parse(JSON.stringify(after.levels[i])),JSON.parse(JSON.stringify(unchanged.levels[i])),'the six maps before command encounters preserve earned combat exactly');
+  retained.push({gear,reference:'c4df2cb9',levels:6,exact:true,changedPilots:[7,10,15]});
 }
 const mean=(rows,value)=>rows.reduce((n,row)=>n+value(row),0)/rows.length;
 const sumWaves=(level,key)=>level.waves.reduce((n,w)=>n+w[key],0);
@@ -65,5 +65,5 @@ assert.ok(comparisons[10].after.seconds<comparisons[10].before.seconds+6);
 // weaker weapons no longer isolates encounter quality. The current four-road
 // checks above and exact prior-release campaigns enforce the actual promise.
 
-await writeFile(new URL('../evidence/citadel-difficulty-campaign-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 current natural campaigns read from this pass; 6 low-loot and 3 earned-replay twenty-map campaigns; 3 descriptive pre-cannon comparisons and 3 exact prior-release c4df2cb9 comparisons. Normal-speed simulation on full roads, no ad/granted growth. Pressure sampled every 100ms. Not human win rates or phone results.',summary,comparisons,scenarios,paired,retained},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-difficulty-campaign-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 current natural campaigns read from this pass; 6 low-loot and 3 earned-replay twenty-map campaigns; 3 descriptive pre-cannon comparisons and 3 prior-release c4df2cb9 comparisons with exact first-six-map retention; authored command pilots use bounded orders and earned shield-gear adaptation. Normal-speed simulation on full roads, no ad/granted growth. Pressure sampled every 100ms. Not human win rates or phone results.',summary,comparisons,scenarios,paired,retained},null,2)+'\n');
 console.log('Citadel difficulty campaigns: 24 normal, 6 low-loot, 3 earned-replay and 3 paired twenty-map runs; actual entry growth, four-road contact and II-tier payoff passed.');

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "method": "Actual in-app browser, earned in-memory scenarios; screenshots visually inspected. No phone or human result claimed.",
+  "checks": [
+    "568x320 command panel has visible charges, duration, cancel and four road controls without overlap",
+    "568x320 real click: resume, select horn focus, open command, choose north; command starts at four seconds and reduced defence is in accessible summary",
+    "667x375 double-artillery panel keeps all road controls above footer",
+    "no browser console errors observed",
+    "current default horn preview left paused for user"
+  ],
+  "screenshots": [
+    "command-568.png",
+    "command-active-568.png",
+    "command-667.png"
+  ]
+}

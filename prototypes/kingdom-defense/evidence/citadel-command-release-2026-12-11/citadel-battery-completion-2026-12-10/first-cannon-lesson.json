@@ -1,0 +1,37 @@
+{
+  "method": "Earned fresh profiles, same actual enemy budget and full normal-speed roads; not human play",
+  "runs": [
+    {
+      "seed": 2,
+      "level": 5,
+      "wave": 2,
+      "count": 9,
+      "allUnits": 38,
+      "peakKills": 10
+    },
+    {
+      "seed": 549,
+      "level": 5,
+      "wave": 3,
+      "count": 9,
+      "allUnits": 44,
+      "peakKills": 9
+    },
+    {
+      "seed": 1997,
+      "level": 5,
+      "wave": 3,
+      "count": 9,
+      "allUnits": 44,
+      "peakKills": 9
+    }
+  ],
+  "checks": [
+    "natural unlock follows rewards",
+    "single-use lesson flag is saved with actual begin",
+    "same count, health, armor, elites and vehicles",
+    "every unit starts at d=0",
+    "exact cold continuation",
+    "ordinary next wave after lesson"
+  ]
+}

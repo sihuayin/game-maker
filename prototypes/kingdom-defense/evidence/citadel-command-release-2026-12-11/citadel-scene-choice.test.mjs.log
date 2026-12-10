@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: disabling artillery reduces actual stones in both formations
+    at file:///private/var/folders/mh/325x9glj5mgbdhsnm0wnp7lw0000gn/T/kingdom-citadel-release-vZiK6j/kingdom-defense/tests/citadel-scene-choice.test.mjs:21:55 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

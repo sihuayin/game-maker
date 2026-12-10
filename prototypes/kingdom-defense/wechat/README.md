@@ -16,11 +16,17 @@
 
 验证：`citadel-assault.test.mjs`、`citadel-auto-growth.test.mjs`、`citadel-growth.test.mjs`、`citadel-vehicles.test.mjs`、`citadel-battery.test.mjs`、`citadel-campaign-loop.test.mjs`、`citadel-rewarded.test.mjs` 、`citadel-fifteen-levels.test.mjs`、`citadel-shared-assets.test.mjs` 与 `citadel-wechat.test.mjs`，位于 `prototypes/kingdom-defense/tests/`。详情见[永久城防改造说明](../永久城防改造说明.md)。
 
+### 三关指挥样板
+
+第7／10／15关保留自动开火，战中点“集火”或道路可下达每波2次、每次最多4秒的火力调度；部分武器抽调后其他道路减防，可提前恢复但不退次数。新盾车蓄势、号角突击增援与双路投石要求处理窗口，免费配装和成长继续保留。进行中的旧波按原快照继续，新开始才用样板。
+
+完整验收现为47项，覆盖指令、实际威胁、72场同成长有无操作对照，以及生成包568／667触摸／保存故障／后台恢复。压力关自然流程使用有限指令和免费配装调整，不能称为无操作通关。旧挑战记录保留并标旧守。[本轮记录](../evidence/citadel-command-2026-12-11.md)。
+
 ### 行军快进与原编队重守
 
 当前远端无交战时自动快进2倍，接敌前恢复所选速度；弹体、爆炸和拆解反馈按正常所选速度播放，旗帜出生、长路和积兵保留。失败可免费调整配装，重试保留编队种子、成长、奖励随机与实际余弹，从第1波重开；选关另开仍是新编队。挑战计时使用原模拟秒数。
 
-完整45项验收（包含炮、阵容、火箭、反馈、成长与重试）在一次临时副本运行，避免覆盖历史报告和玩家存档：
+完整47项验收（包含炮、阵容、火箭、反馈、成长与重试）在一次临时副本运行，避免覆盖历史报告和玩家存档：
 
 ```sh
 node prototypes/kingdom-defense/wechat/validate-citadel.mjs /tmp/citadel-release-checks

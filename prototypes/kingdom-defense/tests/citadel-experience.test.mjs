@@ -1,9 +1,11 @@
+import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {meter} from './helpers/citadel-balance.mjs';
 const context=vm.createContext({});for(const f of ['config','model','progress','playtest'])vm.runInContext(await readFile(new URL(`../citadel/${f}.js`,import.meta.url),'utf8'),context);
 const {C,M,P,T}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,T:CitadelPlaytest})',context),clone=v=>JSON.parse(JSON.stringify(v));
+const control=commandController(M);
 const routes={pierce:['pierce','return','bomb'],frost:['pierce','return','frost'],fan:['fan','split','bomb']};
 const runs=[];
 for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
@@ -12,11 +14,11 @@ for(const [route,order]of Object.entries(routes))for(let seed=1;seed<=8;seed++){
     p=store.launch(level);let s=p.active,wall=0,peakMarching=0,observation;const growth=[],waveObservations=[],engagedRoads=new Set();
     for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
       if(s.phase==='workshop'){
-        for(const [slot,id]of [['weapon',order[0]],['core',order[1]],['item',order[2]]])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
+        const chosen=level===6&&route==='fan'?['pierce','return','breaker']:order;for(const [slot,id]of [['weapon',chosen[0]],['core',chosen[1]],['item',chosen[2]]])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
         M.begin(s,p);
         observation=meter(C,M,s);observation.row.materials=p.materials;
       }
-      const before=s.phase;M.advance(s,.02);wall+=.02;
+      applyOrder(M,s,control(s));const before=s.phase;M.advance(s,.02);wall+=.02;
       observation?.sample(s);if(before==='wave'&&s.phase!=='wave')waveObservations.push(observation.finish(s));
       peakMarching=Math.max(peakMarching,M.marching(s).total);
       if(level===1)for(const threat of M.threats(s))engagedRoads.add(threat.lane);
@@ -63,5 +65,5 @@ assert.deepEqual(clone(T.create(storage,()=>now,true).report().first),{},'confir
 const primary=P.create(storage,()=>1);primary.load();const profile=primary.launch(0),mainRaw=local.get(P.key);const trial=P.create(storage,()=>1,P.key+'-playtest');assert.equal(trial.load().materials,40);const trialProfile=trial.launch(0);assert.equal(local.get(P.key),mainRaw);assert.equal(profile.attack,1);
 assert.throws(()=>primary.resetTrial(),/只能/);const previousTrial=local.get(P.key+'-playtest');const reset=trial.resetTrial();assert.equal(reset.attack,1);assert.equal(reset.materials,0);assert.equal(local.get(P.key+'-playtest-backup'),previousTrial);assert.equal(local.get(P.key),mainRaw);
 
-await writeFile(new URL('../evidence/citadel-rhythm-experience-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'24 fresh-profile deterministic model campaigns (three equipment loadouts × eight seeds), automatic attribute growth, earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','twenty-map fresh progression','earned II-tier nodes and actual relay/freeze','three-road pressure','automatic growth and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-rhythm-experience-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'Command pilots 7/10/15 use a once-per-second visible-threat controller, maximum two four-second orders per wave, and free shield-equipment adaptation where needed. 24 fresh-profile deterministic model campaigns (three equipment loadouts × eight seeds), automatic attribute growth, earned money and guaranteed unlocks; diagnostics/storage checks are synthetic. Not human win rates or phone performance.',reloadPenalty:[1,2,3,4].map(heads=>({heads,baseInterval:C.interval(0,heads),totalHeadsPerSecond:heads/C.interval(0,heads)})),checks:['first fire/kill/vehicle timing','twenty-map fresh progression','earned II-tier nodes and actual relay/freeze','three-road pressure','automatic growth and retained loadouts','damage attribution and lethal overkill','legacy damage stays unattributed','separate playtest save preserves main profile','hidden time excluded from local timings','full diagnostic storage never blocks game'],runs},null,2)+'\n');
 console.log('Citadel experience: 24 fresh campaigns, first-action timing, reload growth, real loss causes, isolation and local diagnostics passed.');

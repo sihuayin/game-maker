@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {commandController,applyOrder} from './citadel-command.mjs';
 export async function model(configSource,{routeVersion,encounterVersion}={}){
   const scope=vm.createContext({});
   for(const name of ['config','model','progress']){
@@ -14,12 +15,12 @@ export async function model(configSource,{routeVersion,encounterVersion}={}){
 }
 export function simulate({C,M,P},level,gear,{rank,heads=4,seed=2,strategy='hull'}={}){
   const p={...P.empty(),attack:rank,speed:rank,heads,...C.loadouts[gear]},s=M.create(level,p,'comparison',seed);
-  let actions=0,exposure=0,vehicleOnlySeconds=0;const waves=[];
+  let actions=0,exposure=0,vehicleOnlySeconds=0;const waves=[],control=commandController(M);
   for(let n=0;n<20000&&!['won','lost'].includes(s.phase);n++){
     if(s.phase==='workshop')M.begin(s,p);
     const focus=strategy==='tactical'?(s.machines.some(m=>!m.dead&&m.fire)?'cannon':s.machines.some(m=>!m.dead&&m.parts.some(p=>p.kind==='horn'&&!p.dead))?'horn':'hull'):strategy;
     if(focus!==s.focus){M.focus(s,focus);actions++;}
-    const before=s.phase;M.advance(s,.02);if(s.phase==='wave'){
+    if(strategy==='tactical')actions+=applyOrder(M,s,control(s));const before=s.phase;M.advance(s,.02);if(s.phase==='wave'){
       exposure+=s.enemies.length*.02;
       if(!s.queue.length&&!s.enemies.length&&s.machines.some(m=>!m.dead))vehicleOnlySeconds+=.02;
     }

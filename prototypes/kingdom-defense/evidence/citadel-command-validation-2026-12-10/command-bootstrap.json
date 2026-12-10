@@ -1,0 +1,71 @@
+{
+  "method": "Actual battle-trial bootstrap with real model and earned in-memory progression; browser DOM stub. Does not claim visible rendering, user saves, or human testing.",
+  "rows": [
+    {
+      "scene": "horn",
+      "found": true,
+      "level": 10,
+      "wave": 1,
+      "formation": "bows",
+      "attack": 9,
+      "lives": 30,
+      "valid": true,
+      "size": 2
+    },
+    {
+      "scene": "horn",
+      "found": true,
+      "level": 10,
+      "wave": 1,
+      "formation": "mixed",
+      "attack": 9,
+      "lives": 30,
+      "valid": true,
+      "size": 2
+    },
+    {
+      "scene": "shield",
+      "found": true,
+      "level": 7,
+      "wave": 1,
+      "formation": "bows",
+      "attack": 6,
+      "lives": 30,
+      "valid": true,
+      "size": 2
+    },
+    {
+      "scene": "shield",
+      "found": true,
+      "level": 7,
+      "wave": 1,
+      "formation": "mixed",
+      "attack": 6,
+      "lives": 30,
+      "valid": true,
+      "size": 2
+    },
+    {
+      "scene": "siege",
+      "found": true,
+      "level": 15,
+      "wave": 1,
+      "formation": "bows",
+      "attack": 12,
+      "lives": 30,
+      "valid": true,
+      "size": 2
+    },
+    {
+      "scene": "siege",
+      "found": true,
+      "level": 15,
+      "wave": 1,
+      "formation": "mixed",
+      "attack": 12,
+      "lives": 30,
+      "valid": true,
+      "size": 2
+    }
+  ]
+}

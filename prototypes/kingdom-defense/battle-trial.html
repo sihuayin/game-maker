@@ -24,13 +24,13 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261210-retry-pace"></script>
-  <script src="citadel/model.js?v=20261210-retry-pace"></script>
-  <script src="citadel/progress.js?v=20261210-retry-pace"></script>
+  <script src="citadel/config.js?v=20261210-command"></script>
+  <script src="citadel/model.js?v=20261210-command"></script>
+  <script src="citadel/progress.js?v=20261210-command"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261210-retry-pace"></script>
-  <script src="citadel/app.js?v=20261210-retry-pace"></script>
+  <script src="citadel/art.js?v=20261210-command"></script>
+  <script src="citadel/app.js?v=20261210-command"></script>
   <script>
 // Independent trial: earn previous maps in memory, then pause an actual
 // current encounter. The app and battle rules are the player build's originals.
@@ -59,9 +59,10 @@ for(let level=0;level<=scene.level&&!found;level++){
    if(CitadelConfig.artilleryCount(trialProfile)){trialProfile=trialStore.formation(s,bowTrial?'bows':'mixed').profile;s=trialProfile.active;}
    CitadelModel.begin(s,trialProfile);
   }
+  if(s.command&&s.command.remaining===0&&s.command.charges>0){const kind=s.level===6?'shield':s.level===9?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
   const phase=s.phase;CitadelModel.advance(s,.02);
   const near=s.enemies.filter(e=>CitadelModel.withinRange(s,e)),aims=level===scene.level?CitadelModel.aiming(s):[];
-  const ready=sceneId==='crowd'?near.length>=5:sceneId==='shield'?aims.some(a=>a.target.kind==='hull'&&a.shield&&!a.turning):s.wave===3&&s.machines.filter(m=>!m.dead).length>=2&&s.machines.some(m=>m.fire&&m.parts.some(p=>!p.dead&&CitadelModel.withinRange(s,p)));
+  const ready=sceneId==='crowd'?near.length>=5:sceneId==='shield'?s.machines.some(m=>!m.dead&&m.parts.some(p=>p.kind==='shield'&&!p.dead&&CitadelModel.withinRange(s,p))):s.wave===3&&s.machines.filter(m=>!m.dead).length>=2&&s.machines.some(m=>m.fire&&m.parts.some(p=>!p.dead&&CitadelModel.withinRange(s,p)));
   if(level===scene.level&&ready){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase)trialProfile=trialStore.save(s);
  }

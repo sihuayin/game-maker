@@ -6,6 +6,8 @@ const CitadelConfig = (() => {
   const attackRange = 280;
   const routeVersion=6;
   const encounterVersion=2;
+  const commandLevels=[6,9,14];
+  const commandSpec=index=>commandLevels.includes(index)?{version:1,seconds:4,charges:2}:null;
   const artillery={enabled:true,attack:6,minHeads:2,radius:64,power:3.6,splash:.34,reload:1.8,speed:310};
   const rocket={enabled:true,rounds:3,chance:25,pity:3,power:4.4,splash:.4,radius:78,speed:360,rest:24};
   const rocketStock=seed=>({version:2,ammo:0,rng:(seed>>>0)||0x6d2b79f5,misses:0,boxes:0,rest:0});
@@ -274,7 +276,18 @@ const CitadelConfig = (() => {
         group.at=Math.min(...queue.filter(q=>q.stage===group.id).map(q=>q.at));
       }
     }
-    return {version:encounterVersion,variant,groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
+    return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
+  }
+  // Three fixed command encounters. Pressure is authored in the enemy plan;
+  // it never reads a player's equipment, upgrades or advertising history.
+  function encounter(index,wave,seed){
+    const plan=assault(index,wave,seed);if(!plan.command)return plan;
+    for(const q of plan.queue.filter(q=>q.kind==='vehicle')){
+      if(index===6&&q.type==='ram'){q.impact=16;q.shield=6000+(wave-1)*500;q.rush={windup:4,speed:110};}
+      if(index===9&&q.horn){q.hp=Math.round(q.hp*2);q.horn=2100+(wave-1)*250;q.stop=120;q.reinforcement={type:'runner',hp:4200+(wave-1)*300,armor:0,elite:true};q.burst=3;q.spawn=1.8;q.spawnIn=2.4;}
+      if(index===14&&q.fire){q.hp=Math.round(q.hp*1.8);q.stoneDamage=5;q.fire=1.8;q.fireIn=1.8;q.cannonHp=1800+(wave-1)*200;}
+    }
+    return plan;
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',
@@ -421,5 +434,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

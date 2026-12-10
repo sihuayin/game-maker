@@ -10,7 +10,11 @@ const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),destinati
 if(!destination)throw new Error('请指定一个不存在的报告目录：node wechat/validate-citadel.mjs /tmp/citadel-release-checks');
 const reportDir=path.resolve(destination);await mkdir(reportDir);
 const temp=await mkdtemp(path.join(tmpdir(),'kingdom-citadel-release-')),copyRoot=path.join(temp,'kingdom-defense');
-const tests=['auto-growth','battery','campaign-loop','curved-roads','landscape','spawn-points','long-march','difficulty','assault','fifteen-levels','growth','onboarding','visual','growth-feedback','rewarded','chapter-balance','shared-assets','vehicles','view','rhythm','wechat','experience','difficulty-campaign','growth-cadence','replay','phone-timing','release','tempo','progression','expedition','cannon','cannon-campaign','battery-choice','formation-campaign','cannon-lesson','rockets','rocket-campaign','rocket-rhythm','scene-choice','battle-feedback','battle-trial','growth-payoff','growth-payoff-campaign','growth-trial','retry-pace'];
+const allTests=['auto-growth','battery','campaign-loop','curved-roads','landscape','spawn-points','long-march','difficulty','assault','fifteen-levels','growth','onboarding','visual','growth-feedback','rewarded','chapter-balance','shared-assets','vehicles','view','rhythm','wechat','experience','difficulty-campaign','growth-cadence','replay','phone-timing','release','tempo','progression','expedition','cannon','cannon-campaign','battery-choice','formation-campaign','cannon-lesson','rockets','rocket-campaign','rocket-rhythm','scene-choice','battle-feedback','battle-trial','growth-payoff','growth-payoff-campaign','growth-trial','retry-pace','command','command-trial'];
+const requested=process.argv[3]?.split(','),needs={'difficulty-campaign':['experience'],'growth-cadence':['experience'],progression:['experience'],'cannon-campaign':['cannon']};
+if(requested?.some(test=>!allTests.includes(test)))throw new Error('未知检查名称');
+const selected=new Set(requested??allTests);for(const test of selected)for(const dependency of needs[test]??[])selected.add(dependency);
+const tests=allTests.filter(test=>selected.has(test));
 const baselines=['citadel-loadout-baseline-2026-12-10.json','citadel-rhythm-baseline-2026-12-10.json','citadel-tempo-baseline-2026-12-10.json','citadel-difficulty-baseline-2026-12-10.json'];
 const checks=[],hash=createHash('sha256');
 try{
@@ -26,7 +30,7 @@ try{
   for(const name of baselines)await cp(path.join(root,'evidence',name),path.join(copyRoot,'evidence',name));
   const sourceFiles=(await readdir(copyRoot,{recursive:true,withFileTypes:true})).filter(e=>e.isFile()).map(e=>path.relative(copyRoot,path.join(e.parentPath,e.name))).filter(p=>!p.startsWith('assets/')&&!p.startsWith('evidence/')).sort();
   for(const name of sourceFiles){hash.update(name+'\0');hash.update(await readFile(path.join(copyRoot,name)));}
-  const sourceHash=hash.digest('hex'),dependencies={'difficulty-campaign':['experience'],'growth-cadence':['experience'],progression:['experience'],'cannon-campaign':['cannon']};
+  const sourceHash=hash.digest('hex'),dependencies=needs;
   const summary=()=>({date:new Date().toISOString(),method:'Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.',sourceHash,passed:checks.filter(c=>c.status==='passed').length,total:tests.length,checks:[...checks].sort((a,b)=>tests.indexOf(a.test.slice(8,-9))-tests.indexOf(b.test.slice(8,-9)))});
   async function check(test){
     const file=`citadel-${test}.test.mjs`,start=Date.now();

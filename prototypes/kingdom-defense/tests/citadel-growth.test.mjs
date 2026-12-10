@@ -1,3 +1,4 @@
+import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
@@ -16,7 +17,7 @@ failWrite=true;assert.throws(()=>store.launch(0),/保存失败/);failWrite=false
 assert.equal(store.value().attack,0);assert.equal(store.value().materials,40);
 p=store.launch(0);let s=p.active;
 assert.equal(p.attack,1);assert.equal(p.materials,0);assert.equal(store.upgrade,undefined,'permanent attributes have no purchase action');
-const reports=[];
+const reports=[],control=commandController(M);
 for(let level=0;level<C.levels.length;level++) {
   p=store.launch(level);s=p.active;
   let steps=0;
@@ -24,12 +25,12 @@ for(let level=0;level<C.levels.length;level++) {
     if(s.phase==='workshop') {
       // A single-head investment path switches to vehicle-focused arrows for
       // the final siege maps rather than retaining its crowd-clearing setup.
-      for(const [slot,id]of [['core',level>=13?'return':'split'],['item',level>=13?'breaker':'bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
+      for(const [slot,id]of [['core',level===6||level>=13?'return':'split'],['item',level===6||level>=13?'breaker':'bomb']])if(p.unlocks.includes(id)){p=store.equip(s,slot,id).profile;s=p.active;}
       assert.ok(M.begin(s,p));
       assert.deepEqual(clone(s.loadout),clone(M.loadout(p)),'each wave uses the same permanent weapon');
       assert.equal(store.upgrade,undefined,'combat does not expose manual upgrades');
     }
-    const phase=s.phase;M.advance(s,.02);
+    applyOrder(M,s,control(s));const phase=s.phase;M.advance(s,.02);
     if(s.phase!==phase) {
       p=store.save(s);s=p.active;
       const materials=p.materials;const again=store.save(s);assert.equal(again.materials,materials,'repeated checkpoint never duplicates rewards');p=again;s=p.active;

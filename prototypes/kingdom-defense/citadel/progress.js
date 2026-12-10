@@ -48,7 +48,7 @@ const CitadelProgress = (() => {
         const g=CitadelConfig.replayGoals.find(g=>g.id===id);if(!g||!p.cleared.includes(g.level)||!r||!r.best||!r.last)return false;
         if(r.advanced!==undefined&&(!r.advanced||!r.advanced.best||!r.advanced.last))return false;
         for(const track of [r,...(r.advanced?[r.advanced]:[])]){
-          for(const record of [track.best,track.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||record.encounterVersion!==undefined&&![1,2].includes(record.encounterVersion)||!CitadelModel.validLoadout(record.loadout))return false;
+          for(const record of [track.best,track.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||record.encounterVersion!==undefined&&![1,2].includes(record.encounterVersion)||record.commandVersion!==undefined&&record.commandVersion!==1||!CitadelModel.validLoadout(record.loadout))return false;
           if(betterRecord(track.last,track.best))return false;
         }
       }
@@ -133,7 +133,7 @@ const CitadelProgress = (() => {
         if(s.wave===3&&s.objective&&p.cleared.includes(s.level)&&p.active?.runId===s.runId){
           const previous=p.replays?.[goal.id];
           if(previous?.last.runId!==s.runId){
-            const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,encounterVersion:s.assault?.version??1,runId:s.runId,seed:s.seed,lives:s.lives,loadout:copy(s.loadout)};
+            const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,encounterVersion:s.assault?.version??1,...(s.assault?.commandVersion?{commandVersion:s.assault.commandVersion}:{}),runId:s.runId,seed:s.seed,lives:s.lives,loadout:copy(s.loadout)};
             // A saved short-road failure must not outrank a newly achieved
             // long-road target merely because its raw time was lower.
             const ranked=(prior,entry)=>{

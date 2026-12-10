@@ -1,3 +1,4 @@
+import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
@@ -33,9 +34,9 @@ const oldResumed=M.restore(copy(oldConvoy));M.advance(oldResumed,.02);assert.equ
 const broken=copy(state);broken.assault.groups[1].at=-1;assert.equal(M.valid(broken),false);
 for(const field of ['enemies','machines','queue']){const bad=copy(state);bad[field]={};assert.equal(M.valid(bad),false);}
 
-function campaign(level,profile,seed=2,focus='hull'){
-  const s=M.create(level,profile,'compare',seed);let steps=0;
-  while(!['won','lost'].includes(s.phase)&&steps++<15000){if(s.phase==='workshop'){M.begin(s,profile);M.focus(s,focus);}M.advance(s,.02);}
+function campaign(level,profile,seed=2,focus='tactical'){
+  const s=M.create(level,profile,'compare',seed),control=commandController(M);let steps=0;
+  while(!['won','lost'].includes(s.phase)&&steps++<15000){if(s.phase==='workshop'){M.begin(s,profile);if(focus!=='tactical')M.focus(s,focus);}if(focus==='tactical')applyOrder(M,s,control(s));M.advance(s,.02);}
   assert.ok(M.valid(s));return {level:level+1,result:s.phase,lives:s.lives,seconds:+s.clock.toFixed(2),reinforcements:s.stats.reinforcements,horns:s.stats.hornBreaks,stoneHits:s.stats.castleHits,peakEnemies:s.stats.peakEnemies,maxBlastKills:s.stats.maxBlastKills};
 }
 const representatives=[];

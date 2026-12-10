@@ -1,3 +1,4 @@
+import {commandController,applyOrder,commandGear} from './helpers/citadel-command.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {model} from './helpers/citadel-simulation.mjs';
@@ -52,18 +53,18 @@ s.losses.west.infantry=2;s.legacyDamage=28;assert.match(M.debrief(s).cause,/å·²å
 
 // Compare deterministic simulation with presentation's wall-time cost across
 // six earned campaigns. There are no grants, adjusted speeds or skipped ticks.
-const campaigns=[];
+const campaigns=[],control=commandController(M);
 for(const gear of ['siege','swarm','control'])for(const formation of ['mixed','bows']){
  const memory=new Map(),progress=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>2);let profile=progress.load();const levels=[];
  for(let level=0;level<20;level++){
   profile=progress.launch(level);let game=profile.active,normal=0,wall=0,firstWall=null,firstSim=null,contactBuffer=null,beforeContact=0,accelerated=0;
   for(let i=0;i<22000&&!['won','lost'].includes(game.phase);i++){
    if(game.phase==='workshop'){
-    for(const slot of ['weapon','core','item'])if(profile.unlocks.includes(C.loadouts[gear][slot])){profile=progress.equip(game,slot,C.loadouts[gear][slot]).profile;game=profile.active;}
+    const chosen=commandGear(gear,level,formation);for(const slot of ['weapon','core','item'])if(profile.unlocks.includes(C.loadouts[chosen][slot])){profile=progress.equip(game,slot,C.loadouts[chosen][slot]).profile;game=profile.active;}
     if(C.artilleryCount(profile)){profile=progress.formation(game,formation).profile;game=profile.active;}
     M.begin(game,profile);beforeContact=0;
    }
-   const rate=M.marchRate(game),phase=game.phase,shots=game.stats.shots,lives=game.lives;
+   applyOrder(M,game,control(game));const rate=M.marchRate(game),phase=game.phase,shots=game.stats.shots,lives=game.lives;
    if(rate>1){accelerated++;beforeContact=0;}else beforeContact+=.02;
    normal+=.02;wall+=.02/rate;
    const baseline=level===0?M.restore(copy(game)):null;M.advance(game,.02);if(baseline){M.advance(baseline,.02);assert.deepEqual(copy(game),copy(baseline),'presentation pacing cannot change a single simulation tick');}
@@ -77,5 +78,5 @@ for(const gear of ['siege','swarm','control'])for(const formation of ['mixed','b
  }
  campaigns.push({gear,formation,levels});
 }
-const out=new URL('../evidence/citadel-retry-pace-validation-2026-12-10/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics-campaigns.json',out),JSON.stringify({method:'Actual model/storage tests and six earned campaigns. Pacing measured as fixed simulation ticks divided by the presentation rate, excluding player workshop time. Not human fun, real phone or actual wall-clock latency.',checks:['one-second conservative pre-contact boundary, rotating vehicle extents','no fast march with bullets, blasts, feedback, transitions or legacy roads','same-seed retry, unique reward run, no loot/ammo rollback','cold retry, free gear/formation change, write rollback','main actual loss and explicit ties/unclassified legacy'],campaigns},null,2)+'\n');
+const out=new URL('../evidence/citadel-retry-pace-validation-2026-12-10/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics-campaigns.json',out),JSON.stringify({method:'Command pilots 7/10/15 use a once-per-second visible-threat controller, maximum two four-second orders per wave, and free shield-equipment adaptation where needed. Actual model/storage tests and six earned campaigns. Pacing measured as fixed simulation ticks divided by the presentation rate, excluding player workshop time. Not human fun, real phone or actual wall-clock latency.',checks:['one-second conservative pre-contact boundary, rotating vehicle extents','no fast march with bullets, blasts, feedback, transitions or legacy roads','same-seed retry, unique reward run, no loot/ammo rollback','cold retry, free gear/formation change, write rollback','main actual loss and explicit ties/unclassified legacy'],campaigns},null,2)+'\n');
 console.log('Citadel retry/pace: contact safety, unchanged simulation, seed/ammo/save continuity, factual losses and six earned campaigns passed.');

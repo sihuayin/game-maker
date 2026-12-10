@@ -227,6 +227,8 @@ const CitadelArt = (() => {
     if(m.slow>0){c.strokeStyle='#a6e1dc';c.lineWidth=3;c.beginPath();c.ellipse(m.x,m.y,63,46,m.theta,0,Math.PI*2);c.stroke();}
     if((m.frozen??0)>0){c.strokeStyle='#d2fbf1';c.lineWidth=4;c.beginPath();c.moveTo(m.x-42,m.y-39);c.lineTo(m.x+40,m.y+39);c.moveTo(m.x+42,m.y-39);c.lineTo(m.x-40,m.y+39);c.stroke();}
     if(m.cracked){c.strokeStyle='#4a3d27';c.lineWidth=3;c.beginPath();c.moveTo(m.x-16,m.y-18);c.lineTo(m.x+3,m.y-3);c.lineTo(m.x-5,m.y+6);c.lineTo(m.x+16,m.y+20);c.stroke();}
+    if(m.rush?.phase==='windup'){c.strokeStyle='#e9b065';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,42,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.rush.left/m.rush.windup));c.stroke();label(c,`蓄势${Math.ceil(m.rush.left)}秒`,m.x,m.y-68,13,'#ffe1a3');}
+    if(m.rush?.phase==='charge')label(c,'冲城',m.x,m.y-68,13,'#ffe1a3');
     if(m.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=3;c.beginPath();c.arc(m.x+20,m.y-42,11,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(m.x+24,m.y-52);c.lineTo(m.x+30,m.y-60);c.stroke();}
     const parked=m.stopD!==undefined?m.d>=m.stopD-1e-7:Math.hypot(m.x-home.x,m.y-home.y)<=m.stop+1e-7;
     if(m.fire&&parked){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}

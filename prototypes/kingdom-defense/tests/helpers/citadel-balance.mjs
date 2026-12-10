@@ -1,9 +1,10 @@
 // Offline observations of the real model. None of these controllers or
 // measurements run in the player build or scale enemies to player strength.
 export const copy=value=>JSON.parse(JSON.stringify(value));
+import {commandController,applyOrder,commandGear} from './citadel-command.mjs';
 const round=value=>+value.toFixed(2);
 export function budget(C,level,wave,seed=2){
-  const plan=C.assault(level,wave,seed),troops=plan.queue.filter(q=>q.kind!=='vehicle'),cars=plan.queue.filter(q=>q.kind==='vehicle');
+  const plan=(C.encounter??C.assault)(level,wave,seed),troops=plan.queue.filter(q=>q.kind!=='vehicle'),cars=plan.queue.filter(q=>q.kind==='vehicle');
   return {level:level+1,wave,version:plan.version,roads:[...C.levels[level].waves[wave-1].lanes],troops:troops.length,
     types:Object.fromEntries(Object.keys(C.troops).map(type=>[type,troops.filter(q=>q.type===type).length])),elites:troops.filter(q=>q.elite).length,
     troopHp:troops.reduce((n,q)=>n+q.hp,0),heavyArmor:[...new Set(troops.filter(q=>q.type==='heavy').map(q=>q.armor??C.troops.heavy.armor))],
@@ -34,15 +35,15 @@ export function naturalCampaign(api,{gear='siege',seed=2,replayAfter=[],sample=t
   const {C,M,P}=api,memory=new Map(),store=P.create({getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},()=>seed);
   let p=store.load();const levels=[],replays=[];
   function fight(level,isReplay=false){
-    p=store.launch(level);let s=p.active,observation;const waves=[],growth=[];
+    p=store.launch(level);let s=p.active,observation;const waves=[],growth=[],control=commandController(M);
     for(let n=0;n<22000&&!['won','lost'].includes(s.phase);n++){
       if(s.phase==='workshop'){
-        for(const slot of ['weapon','core','item'])if(p.unlocks.includes(C.loadouts[gear][slot])){p=store.equip(s,slot,C.loadouts[gear][slot]).profile;s=p.active;}
+        const choice=commandGear(gear,level,formation);for(const slot of ['weapon','core','item'])if(p.unlocks.includes(C.loadouts[choice][slot])){p=store.equip(s,slot,C.loadouts[choice][slot]).profile;s=p.active;}
         if(formation&&C.artilleryCount(p)&&p.battery!==formation){p=store.formation(s,formation).profile;s=p.active;}
         M.begin(s,p);observation=sample?meter(C,M,s):null;
         if(observation){observation.row.materials=p.materials;observation.row.budget=budget(C,level,s.wave,s.seed);}
       }
-      const previous=s.phase;M.advance(s,.02);observation?.sample(s);
+      applyOrder(M,s,control(s));const previous=s.phase;M.advance(s,.02);observation?.sample(s);
       if(previous==='wave'&&s.phase!=='wave'&&observation)waves.push(observation.finish(s));
       if(s.phase!==previous){const before=copy({attack:p.attack,speed:p.speed,heads:p.heads});p=store.save(s);s=p.active;if(['attack','speed','heads'].some(k=>p[k]>before[k]))growth.push({wave:s.wave,from:before,to:{attack:p.attack,speed:p.speed,heads:p.heads}});}
     }
@@ -53,5 +54,5 @@ export function naturalCampaign(api,{gear='siege',seed=2,replayAfter=[],sample=t
     const result=fight(level);levels.push(result);if(result.result!=='won')break;
     if(replayAfter.includes(level))for(let i=0;i<2;i++)replays.push(fight(level,true));
   }
-  return {gear,seed,routeVersion:C.routeVersion,encounterVersion:C.encounterVersion??1,levels,replays};
+  return {gear,seed,controller:'once-per-second visible threat orders; maximum two per wave; free shield gear adjustment',routeVersion:C.routeVersion,encounterVersion:C.encounterVersion??1,levels,replays};
 }
