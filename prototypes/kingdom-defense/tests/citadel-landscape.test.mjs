@@ -6,7 +6,7 @@ for(const file of ['kingdom-hud.js','citadel/config.js','citadel/model.js','cita
 const {C,M,P,V}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress,V:CitadelView})',scope),copy=x=>JSON.parse(JSON.stringify(x));
 const capacity=[];
 for(const [index,level]of C.levels.entries())for(const lane of level.lanes.filter(id=>['north','south'].includes(id))){
-  const r=C.route(level.home,lane),tip=C.sampleRoute(r,r.length-.1);
+  const r=C.route(level.home,lane,3),tip=C.sampleRoute(r,r.length-.1);
   assert.ok(r.start.x===25||r.start.x===1015,'vertical roads enter from the long side of the battlefield');
   assert.ok(Math.abs(tip.x-level.home.x)<1e-7);assert.ok(lane==='north'?tip.y<level.home.y:tip.y>level.home.y,'the final segment still enters from the named side');
   for(const radius of [355]){

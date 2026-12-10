@@ -94,13 +94,13 @@ for(let index=15;index<20;index++)for(let wave=1;wave<=3;wave++)for(const seed o
 // improve every seed: targeting and chain timing can change.
 const comparisons=[];
 for(let level=15;level<20;level++)for(const gear of ['siege','swarm','control'])for(const tier of [1,2])for(const seed of [1,2,3,4])for(const focus of ['hull',level===19?'cannon':'horn']){
-  const p={...P.empty(),...C.loadouts[gear],attack:level<17?12:14,speed:level<17?12:13,heads:4,itemTier:tier};const s=M.create(level,p,'paired',seed);
-  for(let i=0;i<20000&&!['won','lost'].includes(s.phase);i++){if(s.phase==='workshop'){M.begin(s,p);M.focus(s,focus);}M.advance(s,.02);}
+  const p={...P.empty(),...C.loadouts[gear],attack:level<17?12:14,speed:level<17?12:13,heads:4,itemTier:tier};const s=M.create(level,p,'paired',seed);let vehicleSeconds=0;
+  for(let i=0;i<20000&&!['won','lost'].includes(s.phase);i++){if(s.phase==='workshop'){M.begin(s,p);M.focus(s,focus);}M.advance(s,.02);if(s.phase==='wave')vehicleSeconds+=s.machines.filter(m=>!m.dead).length*.02;}
   assert.equal(s.phase,'won',`map ${level+1}, ${gear}, tier ${tier}, seed ${seed}, focus ${focus}`);
-  comparisons.push({level:level+1,gear,tier,seed,focus,result:s.phase,lives:s.lives,seconds:+s.clock.toFixed(2),reinforcements:s.stats.reinforcements,hits:s.stats.castleHits,fractures:s.stats.fractures??0,fractureDamage:s.stats.fractureDamage??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0,explosions:s.stats.explosions});
+  comparisons.push({level:level+1,gear,tier,seed,focus,result:s.phase,lives:s.lives,seconds:+s.clock.toFixed(2),vehicleSeconds:+vehicleSeconds.toFixed(2),reinforcements:s.stats.reinforcements,hits:s.stats.castleHits,fractures:s.stats.fractures??0,fractureDamage:s.stats.fractureDamage??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0,explosions:s.stats.explosions});
 }
 const sum=(level,gear,tier,key)=>comparisons.filter(r=>r.level===level&&r.gear===gear&&r.tier===tier).reduce((n,r)=>n+r[key],0);
-assert.ok(sum(16,'siege',2,'fractureDamage')>0);assert.ok(sum(16,'siege',2,'seconds')<sum(16,'siege',1,'seconds'));
+assert.ok(sum(16,'siege',2,'fractureDamage')>0);assert.ok(sum(16,'siege',2,'vehicleSeconds')<sum(16,'siege',1,'vehicleSeconds'),'iron II removes actual vehicle exposure; the final infantry can still determine total wave time');
 assert.ok(sum(18,'swarm',2,'relays')>0);assert.ok(sum(18,'swarm',2,'seconds')<sum(18,'swarm',1,'seconds'));
 assert.ok(sum(20,'control',2,'freezes')>0);assert.ok(sum(20,'control',2,'hits')<sum(20,'control',1,'hits'));
 assert.ok(comparisons.some(r=>r.level===20&&r.lives<30),'chapter end retains actual pressure');

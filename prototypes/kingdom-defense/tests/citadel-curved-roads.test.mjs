@@ -5,7 +5,7 @@ const scope=vm.createContext({});for(const f of ['config','model','progress'])vm
 const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),copy=v=>JSON.parse(JSON.stringify(v));
 const roads=[];
 for(const level of C.levels)for(const lane of level.lanes){
-  const r=C.route(level.home,lane),old=C.route(level.home,lane,1);
+  const r=C.route(level.home,lane,4),old=C.route(level.home,lane,1);
   assert.ok(r.length>old.length*1.03,'curves add real walking room');if(['west','east'].includes(lane)&&!(level===C.levels[0]&&lane==='west'))assert.deepEqual(copy(r.start),copy(old.start));assert.deepEqual(copy(r.end),copy(level.home));
   let cumulative=0;
   for(let i=1;i<r.points.length;i++){
@@ -25,7 +25,7 @@ for(const level of C.levels)for(const lane of level.lanes){
 // The opening must read as two separate approaches. Test the whole road width,
 // rather than only checking that their centre lines never mathematically cross.
 const opening=C.levels[0],clearances=[];
-for(const version of [3,C.routeVersion]){
+for(const version of [3,4,C.routeVersion]){
   const west=C.route(opening.home,'west',version),north=C.route(opening.home,'north',version);let gap=Infinity;
   for(let d=0;d<west.length;d++){
     const p=C.sampleRoute(west,d);if(Math.hypot(p.x-opening.home.x,p.y-opening.home.y)>110)gap=Math.min(gap,C.routeDistance(north,p).distance);
@@ -34,7 +34,8 @@ for(const version of [3,C.routeVersion]){
 }
 assert.ok(clearances[0].grassGap<0,'fixture reproduces the previous overlapping road surfaces');
 assert.ok(clearances[1].grassGap>=24,'a visible grass strip separates the two approaches outside the keep');
-for(const level of C.levels)for(const lane of level.lanes)if(level!==opening||lane!=='west')assert.deepEqual(copy(C.route(level.home,lane)),copy(C.route(level.home,lane,3)),'other roads retain their exact geometry');
+assert.ok(clearances[2].grassGap>=24,'shortening unused road does not reintroduce surface overlap');
+for(const level of C.levels)for(const lane of level.lanes)if(level!==opening||lane!=='west')assert.deepEqual(copy(C.route(level.home,lane,4)),copy(C.route(level.home,lane,3)),'v4 retained the other roads for old saves');
 const oldOpening=M.create(0,P.empty(),'opening-v3',2);oldOpening.routeVersion=3;oldOpening.phase='wave';oldOpening.wave=1;oldOpening.cooldown=oldOpening.guardCooldown=999;oldOpening.queue=[{at:999,lane:'west',hp:1}];
 const oldWest=M.route(oldOpening,'west'),oldD=C.entryDistance(oldWest,240);
 M.spawn(oldOpening,{lane:'west',d:oldD,hp:900});M.makeMachine(oldOpening,{type:'ram',lane:'west',d:oldD-40,hp:900,shield:200,horn:0});
@@ -57,7 +58,7 @@ const legacy=copy(M.create(1,P.empty(),'legacy'));delete legacy.routeVersion;leg
 M.spawn(legacy,{lane:'west',d:100,hp:500});const saved=copy(legacy),restored=M.restore(saved);assert.deepEqual(copy(restored),saved);
 const enemy=restored.enemies[0],oldPosition={x:enemy.x,y:enemy.y};M.advance(restored,.02);assert.ok(Math.hypot(enemy.x-oldPosition.x,enemy.y-oldPosition.y)<1,'legacy resume never jumps onto the new road');
 restored.phase='workshop';M.equip(restored,P.empty());assert.equal(restored.routeVersion,C.routeVersion);M.begin(restored,P.empty());assert.equal(restored.routeVersion,C.routeVersion);
-const malformed=copy(s);malformed.routeVersion=5;assert.equal(M.valid(malformed),false);
+const malformed=copy(s);malformed.routeVersion=6;assert.equal(M.valid(malformed),false);
 
 // Different bends can reverse road distance versus actual proximity to home.
 const near=M.create(0,P.empty(),'near');near.routeVersion=2;

@@ -177,6 +177,12 @@ const CitadelApp = (() => {
         camera:{left:(bounds.left-a.left)*1000/a.w,top:(bounds.top-a.top)*550/a.h,right:(bounds.right-a.left)*1000/a.w,bottom:(bounds.bottom-a.top)*550/a.h},
         enemies:[...game.enemies,...game.machines.filter(m=>!m.dead)].map(scalePoint),
       },true);
+      if(game.routeVersion>=5){
+        const plot=kingdomMapPlot(map);
+        for(const lane of game.lanes){const at=scalePoint(CitadelModel.route(game,lane).start),x=plot.x+at.x*plot.w/1000,y=plot.y+at.y*plot.h/550;
+          ctx.strokeStyle='#e6c385';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x,y-6);ctx.stroke();
+          ctx.fillStyle='#d58060';ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+5,y-4);ctx.lineTo(x,y-2);ctx.closePath();ctx.fill();}
+      }
       controls.push({id:'minimap',label:'战场小地图',...map});
     }
     function footer(){
@@ -190,7 +196,7 @@ const CitadelApp = (() => {
       const cue=CitadelModel.cue(game),cars=game.machines.filter(m=>!m.dead),horns=cars.filter(m=>m.parts.some(p=>p.kind==='horn'&&!p.dead)).length,cannons=cars.filter(m=>m.fire>0).length;
       const stage=cue?`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title}`:'拖动战场 · 小地图定位';
       const lesson=CitadelModel.dismantleNotice(game)?.text;
-      if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(preparing?(notice||goalText()||(game.level?forecast():'弩台自动开火 · 波后自动成长')):lesson||`${stage}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`,left+8,start.y+start.h-16,right-left-16,11,KINGDOM_UI.cream);}
+      if(right-left>=90){drawKingdomBattlePanel(ctx,left,start.y+start.h-30,right-left,28);fit(preparing?(notice||goalText()||(game.level?forecast():'敌军从路尽头旗帜进入 · 波后自动成长')):lesson||`${stage}${horns?` · ${horns}处增援`:''}${cannons?` · ${cannons}架投石`:''}`,left+8,start.y+start.h-16,right-left-16,11,KINGDOM_UI.cream);}
       if(!preparing&&cue&&(cue.upcoming||game.waveClock-cue.at<1.4)&&game.phase==='wave')drawKingdomText(ctx,`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title} · ${cue.lanes.map(id=>CitadelConfig.directions[id].name).join('／')}`,ui.safe.x+ui.safe.w/2,ui.safe.y+18,16,KINGDOM_UI.gold,'center',ui.safe.w-20);
       if(game.phase==='approach'||game.phase==='recovery'){
         const message=game.phase==='approach'?`第${game.wave}波 · ${level().waves[game.wave-1].title}`:'回收战利品 · 城防成长保留';
@@ -201,7 +207,8 @@ const CitadelApp = (() => {
     function growthCard(){
       const reward=game.armoryReward?.[0],upgrade=reward&&CitadelConfig.armoryUpgrades.find(u=>u.item===reward.item),g=upgrade?{title:`军械进阶 · ${upgrade.name}`,lines:[upgrade.detail],major:true}:CitadelConfig.growthReward(game.growth,profile);if(!g)return;
       const w=Math.min(g.major?352:330,ui.safe.w),h=g.major?88:68,anchor=CitadelView.project(view,{x:game.home.x,y:game.home.y-100}),castle=CitadelView.project(view,game.home);
-      const {x,y}=kingdomBuildTray(w,h,anchor,ui.safe,[{x:castle.x-75*view.k,y:castle.y-110*view.k,w:150*view.k,h:220*view.k}],[],[]);
+      const entrances=game.routeVersion>=5?game.lanes.map(lane=>{const p=CitadelView.project(view,CitadelModel.route(game,lane).start);return{x:p.x-65*view.k,y:p.y-5*view.k,w:105*view.k,h:80*view.k};}):[];
+      const {x,y}=kingdomBuildTray(w,h,anchor,ui.safe,[{x:castle.x-75*view.k,y:castle.y-110*view.k,w:150*view.k,h:220*view.k},...entrances],[],[]);
       drawKingdomBattlePanel(ctx,x,y,w,h,false,true);
       drawKingdomGlyph(ctx,g.major?'rally':'chevron',x+23,y+20,20,KINGDOM_UI.gold);
       drawKingdomText(ctx,g.title,x+42,y+19,16,KINGDOM_UI.gold,'left',w-54);

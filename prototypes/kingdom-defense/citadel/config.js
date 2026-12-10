@@ -4,9 +4,9 @@ const CitadelConfig = (() => {
   // Combat distance is in battlefield coordinates, independent of device size
   // and all permanent attack/speed upgrades.
   const attackRange = 280;
-  const routeVersion=4;
+  const routeVersion=5;
   const vehicles = {
-    supply:{name:'运兵辎重车',speed:27,impact:4,stop:0,color:'#9a7847'},
+    supply:{name:'运兵辎重车',speed:27,impact:4,stop:0,color:'#9a7847',entryWindup:1.5},
     ram:{name:'撞城盾车',speed:30,impact:5,stop:0,color:'#86734f'},
     siege:{name:'投石攻城车',speed:24,impact:5,stop:205,color:'#7d8062'},
   };
@@ -122,7 +122,7 @@ const CitadelConfig = (() => {
         for(const v of supplies)v.hp=Math.round(v.hp*.84);
       }
       if(isFinal)for(const v of vehicles)if(v.fire)v.hp=Math.round(v.hp*.85);
-      if(index===13)for(const v of vehicles)if(v.fire){v.fire=2.4-w*.6;v.cannonHp=Math.round(v.hp*.28);}
+      if(index===13)for(const v of vehicles)if(v.fire){v.fire=2.4-w*.6;v.fireIn=.6;v.cannonHp=Math.round(v.hp*.28);}
       if(index>=15){
         const n=index-15,h=1+w*.16,lane=active[(index+w)%active.length],other=active.find(l=>l!==lane);
         const ram=(lane,hp,shield)=>({type:'ram',lane,hp:Math.round(hp*h),shield:Math.round(shield*h),horn:0,armor:18});
@@ -284,7 +284,13 @@ const CitadelConfig = (() => {
       }
       rounded.push(points.at(-1));points=rounded;
     }
-    const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));
+    let lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));
+    if(version>=5){
+      // The actual battlefield starts at the enemy camp. Keep the existing
+      // near-keep curve, removing the unused road beyond infantry arrivals.
+      const full={points,lengths,length:lengths.at(-1),start:points[0],end:points.at(-1)},d=entryDistance(full,attackRange+65);
+      if(d>0){const at=sampleRoute(full,d),i=lengths.findIndex(n=>n>d+1e-7);points=[{x:at.x,y:at.y},...points.slice(i)];lengths=[0,...lengths.slice(i).map(n=>n-d)];}
+    }
     const result={id,name:start.name,start:points[0],end:points.at(-1),points,lengths,length:lengths.at(-1)};routeCache.set(key,result);return result;
   }
   function sampleRoute(r,d){
@@ -312,7 +318,7 @@ const CitadelConfig = (() => {
     }cache.set(radius,result);return result;
   }
   function vehicleEntry(home,id,radius,version=routeVersion){
-    const r=route(home,id,version);if(version<3)return entryDistance(r,radius);
+    const r=route(home,id,version);if(version>=5)return 0;if(version<3)return entryDistance(r,radius);
     // Keep the previous opening distance, including short original entries.
     // A longer visible bend must not add a long wait before enemies engage.
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));

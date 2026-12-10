@@ -26,8 +26,8 @@ assert.ok(totalReinforcements('tactical')<totalReinforcements('hull')*.6,'horn t
 const steadyHorn=simulate(api,9,'control',{rank:8,seed:2,strategy:'horn'});
 assert.equal(steadyHorn.actions,1);assert.equal(steadyHorn.result,'won');
 assert.ok(steadyHorn.reinforcements<row(10,'control').reinforcements*.5);
-const preFinal=simulate(api,13,'control',{rank:11,seed:2});
-assert.ok(preFinal.lives<30&&preFinal.lives>row(15,'control').lives,'the penultimate battle introduces stone losses before the final jump');
+const preFinal=[1,2,3,4].map(seed=>simulate(api,13,'control',{rank:11,seed}));
+assert.ok(preFinal.some(r=>r.lives<30)&&preFinal.every(r=>r.lives>row(15,'control',r.seed).lives),'the penultimate battle introduces stone losses across road patterns before the final jump');
 assert.equal(C.levels[4].kind,'breakthrough');assert.equal(C.levels[9].kind,'relief');assert.equal(C.levels[14].kind,'finale');
 assert.ok(C.levels[4].waves.every(w=>w.vehicles.every(v=>v.shield>0&&!v.fire&&!v.horn)));
 assert.deepEqual(copy(C.levels[9].waves.map(w=>w.vehicles.filter(v=>v.type==='supply').length)),[1,2,2]);

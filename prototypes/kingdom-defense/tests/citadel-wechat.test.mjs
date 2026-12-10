@@ -61,7 +61,7 @@ try {
   game.tapAt(bendView.offset[0]+bend.x*bendView.scale[0],bendView.offset[1]+bend.y*bendView.scale[1]);
   assert.equal(game.value().active.priority,'west','native battlefield touch selects the curved centerline');
   const beforeView=game.view(),beforeDrag=storage.get(key);assert.ok(beforeView.scale[0]>=.9,'default view preserves legible units');
-  game.drag(300,180,90,30);const afterView=game.view();assert.ok(afterView.offset[0]>beforeView.offset[0]+80);assert.ok(afterView.offset[1]>beforeView.offset[1]+20);
+  game.drag(300,180,90,30);const afterView=game.view();assert.equal(afterView.offset[0],beforeView.offset[0],'the shortened opening already fits horizontally; dragging cannot expose unused land');assert.ok(afterView.offset[1]>beforeView.offset[1]+20);
   assert.equal(storage.get(key),beforeDrag,'dragging does not choose a road or alter battle state');
   const pausePoint=game.point('暂停');game.drag(pausePoint.x,pausePoint.y,10,0);assert.ok(!game.labels().includes('继续战斗'),'dragged button cannot pause');
   game.tap('全图');assert.ok(game.view().scale[0]<beforeView.scale[0]);game.tap('放大');assert.deepEqual(game.view(),afterView,'return to magnification restores the same camera');
@@ -176,7 +176,7 @@ try {
   game.tap('选择关卡');game.tap('1 边境立足');game.tap('3 高地号角');
   const docked=game.view(),dockedState=storage.get(key),homeAtLeft=game.value().active.home;
   assert.ok(docked.offset[0]+homeAtLeft.x*docked.scale[0]<120,'actual native map with no west road puts its castle beside the left edge');
-  const homeDot=game.mapCastle();assert.ok(homeDot);game.drag(400,180,-90,0);assert.notDeepEqual(game.view(),docked);
+  const homeDot=game.mapCastle();assert.ok(homeDot);game.drag(400,180,0,40);assert.notDeepEqual(game.view(),docked);
   game.tapAt(homeDot.x,homeDot.y);assert.deepEqual(game.view(),docked,'actual cropped minimap castle uses the same inverse transform as the battlefield');
   assert.equal(storage.get(key),dockedState,'camera/minimap docking never relocates or changes saved combat');
   game.tap('全图');const fitView=game.view();assert.ok(fitView.scale[0]<=docked.scale[0]);

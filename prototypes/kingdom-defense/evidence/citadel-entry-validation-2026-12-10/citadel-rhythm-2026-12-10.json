@@ -1,0 +1,4457 @@
+{
+  "date": "2026-12-10",
+  "method": "120 fixed-growth deterministic middle-chapter battles, compared with a00dd61 encounter configuration; plus real structure destruction, saved-focus availability, legacy feedback and exact restore assertions. Not human fun, retention, phone performance or ad revenue.",
+  "runs": [
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 22,
+      "seconds": 50.6,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 483.06,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.6,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.94,
+          "lives": 22
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 22,
+      "seconds": 50.6,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 483.06,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.6,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.94,
+          "lives": 22
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 15,
+      "seconds": 51.46,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 504.76,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.28,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.94,
+          "lives": 15
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 15,
+      "seconds": 51.46,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 504.76,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.28,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.94,
+          "lives": 15
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 21,
+      "seconds": 50.34,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 32,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 474.54,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.6,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.68,
+          "lives": 21
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 21,
+      "seconds": 50.34,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 32,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 474.54,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.6,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.68,
+          "lives": 21
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 23,
+      "seconds": 51.92,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 501.24,
+      "vehicleOnlySeconds": 0.46,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.28,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.4,
+          "lives": 23
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 23,
+      "seconds": 51.92,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 501.24,
+      "vehicleOnlySeconds": 0.46,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.28,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.4,
+          "lives": 23
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.32,
+      "reinforcements": 2,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 33,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 387.56,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.58,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.68,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.34,
+      "reinforcements": 2,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 33,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 387.26,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.58,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.7,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.02,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 32,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 375.66,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.94,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.02,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.02,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 32,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 375.66,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.94,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.02,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.96,
+      "reinforcements": 2,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 6,
+      "slowed": 0,
+      "enemySeconds": 388,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.58,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.32,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.92,
+      "reinforcements": 2,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 6,
+      "slowed": 0,
+      "enemySeconds": 387.88,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.58,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.28,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 47.96,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 378,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.94,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.96,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 47.96,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 378,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.94,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.06,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.96,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.74,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 1256,
+      "enemySeconds": 460.9,
+      "vehicleOnlySeconds": 0.18,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.98,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.24,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.74,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 34,
+      "maxBlastKills": 0,
+      "slowed": 1256,
+      "enemySeconds": 460.9,
+      "vehicleOnlySeconds": 0.18,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.98,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.24,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.88,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 33,
+      "maxBlastKills": 0,
+      "slowed": 1259,
+      "enemySeconds": 445.96,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.78,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.88,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 33,
+      "maxBlastKills": 0,
+      "slowed": 1259,
+      "enemySeconds": 445.96,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.78,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.5,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 32,
+      "maxBlastKills": 0,
+      "slowed": 1259,
+      "enemySeconds": 453.88,
+      "vehicleOnlySeconds": 0.34,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.98,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.5,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 32,
+      "maxBlastKills": 0,
+      "slowed": 1259,
+      "enemySeconds": 453.88,
+      "vehicleOnlySeconds": 0.34,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.98,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.96,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 33,
+      "maxBlastKills": 0,
+      "slowed": 1261,
+      "enemySeconds": 458.88,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.86,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 6,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.96,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 33,
+      "maxBlastKills": 0,
+      "slowed": 1261,
+      "enemySeconds": 458.88,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.86,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.78,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 371.08,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.78,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 372,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.7,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 382.9,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.78,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.16,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.76,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.7,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 383.8,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.78,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.16,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.76,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.52,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 373.54,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.46,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.52,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 373.54,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.46,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.66,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 384.3,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.78,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.16,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "siege",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.66,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 385.52,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.78,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.16,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 25,
+      "seconds": 64,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 3,
+      "slowed": 0,
+      "enemySeconds": 571.8,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 20.92,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 24.32,
+          "lives": 25
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 25,
+      "seconds": 64.1,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 3,
+      "slowed": 0,
+      "enemySeconds": 572.32,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 20.92,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 24.42,
+          "lives": 25
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 25,
+      "seconds": 66.56,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 1,
+      "slowed": 0,
+      "enemySeconds": 598.3,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 21.88,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 25.44,
+          "lives": 25
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 25,
+      "seconds": 66.56,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 1,
+      "slowed": 0,
+      "enemySeconds": 598.3,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 21.88,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 25.44,
+          "lives": 25
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 25,
+      "seconds": 63.94,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 3,
+      "slowed": 0,
+      "enemySeconds": 575.58,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 20.92,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 24.26,
+          "lives": 25
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 25,
+      "seconds": 63.94,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 3,
+      "slowed": 0,
+      "enemySeconds": 575.58,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 20.92,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 24.26,
+          "lives": 25
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 25,
+      "seconds": 65.74,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 1,
+      "slowed": 0,
+      "enemySeconds": 579.4,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 21.88,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 24.62,
+          "lives": 25
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "swarm",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 25,
+      "seconds": 65.72,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 1,
+      "peakEnemies": 22,
+      "maxBlastKills": 1,
+      "slowed": 0,
+      "enemySeconds": 581.6,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 21.88,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 24.6,
+          "lives": 25
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.08,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1833,
+      "enemySeconds": 374.64,
+      "vehicleOnlySeconds": 2.36,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.84,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.64,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.08,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1833,
+      "enemySeconds": 374.64,
+      "vehicleOnlySeconds": 2.36,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.84,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.64,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.92,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1833,
+      "enemySeconds": 387.84,
+      "vehicleOnlySeconds": 2.42,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.94,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.92,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1834,
+      "enemySeconds": 388.36,
+      "vehicleOnlySeconds": 2.42,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.94,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.34,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1832,
+      "enemySeconds": 380.1,
+      "vehicleOnlySeconds": 3,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.84,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.9,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.34,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1832,
+      "enemySeconds": 380.1,
+      "vehicleOnlySeconds": 3,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.84,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.9,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.26,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1832,
+      "enemySeconds": 383.02,
+      "vehicleOnlySeconds": 2.94,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.28,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 7,
+      "gear": "control",
+      "rank": 6,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.26,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0,
+      "slowed": 1834,
+      "enemySeconds": 383.02,
+      "vehicleOnlySeconds": 2.94,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 20.28,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.12,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 341.46,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.22,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.2,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.12,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 338.06,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.22,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.2,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.3,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 334.94,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.18,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.22,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 338.96,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.2,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.24,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 328.84,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.22,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.32,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.04,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 334.76,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.22,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.12,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.36,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 330.4,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.24,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "siege",
+      "rank": 7,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.3,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 334.2,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.28,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.2,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 8,
+      "slowed": 0,
+      "enemySeconds": 290.04,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.58,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.72,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 8,
+      "slowed": 0,
+      "enemySeconds": 291.22,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.1,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.7,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 5,
+      "slowed": 0,
+      "enemySeconds": 288.7,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.04,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.18,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.48,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.7,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 5,
+      "slowed": 0,
+      "enemySeconds": 288.86,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.04,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.18,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.48,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.12,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 8,
+      "slowed": 0,
+      "enemySeconds": 291,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.5,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.16,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 8,
+      "slowed": 0,
+      "enemySeconds": 291.82,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 17.76,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.86,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.54,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.1,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 9,
+      "slowed": 0,
+      "enemySeconds": 285.14,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.04,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.18,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.88,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "swarm",
+      "rank": 7,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.18,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 9,
+      "slowed": 0,
+      "enemySeconds": 285.64,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.04,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.18,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.96,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.86,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 614,
+      "enemySeconds": 338.08,
+      "vehicleOnlySeconds": 0.42,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.02,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.94,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 614,
+      "enemySeconds": 338.62,
+      "vehicleOnlySeconds": 0.5,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.1,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.78,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 612,
+      "enemySeconds": 336.54,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.22,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.74,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 614,
+      "enemySeconds": 339.4,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.54,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 616,
+      "enemySeconds": 327.88,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.7,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.72,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 613,
+      "enemySeconds": 327.16,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.24,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.6,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.88,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.96,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 613,
+      "enemySeconds": 333.76,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.22,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.9,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 8,
+      "gear": "control",
+      "rank": 7,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 57.04,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 617,
+      "enemySeconds": 339.38,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 19.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.02,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.2,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 56,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 715.38,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.62,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.2,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 56,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 713.56,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.62,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.52,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 695.16,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.38,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.52,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 695.98,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.38,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.9,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 727.72,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.32,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.9,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 728.36,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.32,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.12,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 55,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 698.38,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.98,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 56.1,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 55,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 699.1,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.7,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.96,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.74,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 55,
+      "maxBlastKills": 21,
+      "slowed": 0,
+      "enemySeconds": 546.04,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.68,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.74,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 55,
+      "maxBlastKills": 21,
+      "slowed": 0,
+      "enemySeconds": 549.72,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.68,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.36,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 13,
+      "slowed": 0,
+      "enemySeconds": 549.14,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.2,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.36,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 13,
+      "slowed": 0,
+      "enemySeconds": 543.58,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.2,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.72,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 54.66,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 21,
+      "slowed": 0,
+      "enemySeconds": 553.32,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.6,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 54.66,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 21,
+      "slowed": 0,
+      "enemySeconds": 553.32,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.6,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.72,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 53,
+      "maxBlastKills": 13,
+      "slowed": 0,
+      "enemySeconds": 547.22,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.2,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.08,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.76,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 53,
+      "maxBlastKills": 13,
+      "slowed": 0,
+      "enemySeconds": 547.4,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 16.2,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.12,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.2,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 56,
+      "maxBlastKills": 0,
+      "slowed": 657,
+      "enemySeconds": 714,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.62,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.2,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 56,
+      "maxBlastKills": 0,
+      "slowed": 657,
+      "enemySeconds": 714,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.62,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 54.48,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 662,
+      "enemySeconds": 698.74,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.26,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.78,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 54.48,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 663,
+      "enemySeconds": 699.1,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.26,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.78,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.92,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 660,
+      "enemySeconds": 731.62,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.34,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.92,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 57,
+      "maxBlastKills": 0,
+      "slowed": 660,
+      "enemySeconds": 731.62,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.18,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.4,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.34,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.5,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 55,
+      "maxBlastKills": 0,
+      "slowed": 664,
+      "enemySeconds": 701.8,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.26,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.8,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 9,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 55.5,
+      "reinforcements": 1,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 55,
+      "maxBlastKills": 0,
+      "slowed": 667,
+      "enemySeconds": 701.72,
+      "vehicleOnlySeconds": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 18.44,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.26,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.8,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.68,
+      "reinforcements": 18,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 359.12,
+      "vehicleOnlySeconds": 0.38,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.14,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.02,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.36,
+      "reinforcements": 6,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 361.14,
+      "vehicleOnlySeconds": 0.18,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.64,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.2,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.82,
+      "reinforcements": 12,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 365.04,
+      "vehicleOnlySeconds": 0.34,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.52,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 16.44,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.04,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 364.68,
+      "vehicleOnlySeconds": 1.26,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.58,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 16.6,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.56,
+      "reinforcements": 9,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 359.54,
+      "vehicleOnlySeconds": 0.8,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 16.86,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.76,
+      "reinforcements": 6,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 363.74,
+      "vehicleOnlySeconds": 0.62,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.86,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 15.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.06,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.26,
+      "reinforcements": 18,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 27,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 354.98,
+      "vehicleOnlySeconds": 0.4,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 16.74,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 48.9,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 27,
+      "maxBlastKills": 0,
+      "slowed": 0,
+      "enemySeconds": 355.8,
+      "vehicleOnlySeconds": 1.42,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 16.3,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.08,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 50.2,
+      "reinforcements": 9,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 4,
+      "slowed": 0,
+      "enemySeconds": 304.16,
+      "vehicleOnlySeconds": 3.76,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.72,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.34,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.14,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 50.22,
+      "reinforcements": 9,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 4,
+      "slowed": 0,
+      "enemySeconds": 305.26,
+      "vehicleOnlySeconds": 3.9,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.72,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.38,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.12,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 50.3,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 309.84,
+      "vehicleOnlySeconds": 3.72,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.36,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.66,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 50.32,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 7,
+      "slowed": 0,
+      "enemySeconds": 310.22,
+      "vehicleOnlySeconds": 3.74,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.42,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.62,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.54,
+      "reinforcements": 9,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 23,
+      "maxBlastKills": 5,
+      "slowed": 0,
+      "enemySeconds": 304.34,
+      "vehicleOnlySeconds": 3.56,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.28,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.98,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.98,
+      "reinforcements": 9,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 24,
+      "maxBlastKills": 5,
+      "slowed": 0,
+      "enemySeconds": 307.12,
+      "vehicleOnlySeconds": 3.98,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.28,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.56,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.14,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 50.28,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 6,
+      "slowed": 0,
+      "enemySeconds": 308.48,
+      "vehicleOnlySeconds": 4.14,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.5,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.34,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.44,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 49.96,
+      "reinforcements": 0,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 6,
+      "slowed": 0,
+      "enemySeconds": 302.04,
+      "vehicleOnlySeconds": 3.72,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 14.5,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.56,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 17.9,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.76,
+      "reinforcements": 12,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 1004,
+      "enemySeconds": 356.86,
+      "vehicleOnlySeconds": 3.1,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.72,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.84,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.2,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 1,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 53.78,
+      "reinforcements": 6,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 999,
+      "enemySeconds": 356.16,
+      "vehicleOnlySeconds": 3.14,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.72,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.42,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.64,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.16,
+      "reinforcements": 18,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 1016,
+      "enemySeconds": 367.12,
+      "vehicleOnlySeconds": 2.82,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.16,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.36,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.64,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 2,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.3,
+      "reinforcements": 6,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 1001,
+      "enemySeconds": 368.66,
+      "vehicleOnlySeconds": 4.32,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.14,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 18.3,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.86,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 51.42,
+      "reinforcements": 39,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 1044,
+      "enemySeconds": 367.54,
+      "vehicleOnlySeconds": 3.16,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.84,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.16,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.42,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 3,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.6,
+      "reinforcements": 12,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 25,
+      "maxBlastKills": 0,
+      "slowed": 1009,
+      "enemySeconds": 365.46,
+      "vehicleOnlySeconds": 3.52,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.84,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.5,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 19.26,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "hull",
+      "result": "won",
+      "lives": 30,
+      "seconds": 51.86,
+      "reinforcements": 27,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 1022,
+      "enemySeconds": 353.44,
+      "vehicleOnlySeconds": 3.2,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.66,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.68,
+          "lives": 30
+        }
+      ],
+      "actions": 0
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "rank": 8,
+      "heads": 4,
+      "seed": 4,
+      "strategy": "horn",
+      "result": "won",
+      "lives": 30,
+      "seconds": 52.12,
+      "reinforcements": 3,
+      "stoneHits": 0,
+      "vehicleLeaks": 0,
+      "peakEnemies": 26,
+      "maxBlastKills": 0,
+      "slowed": 992,
+      "enemySeconds": 351.32,
+      "vehicleOnlySeconds": 3.54,
+      "waves": [
+        {
+          "wave": 1,
+          "seconds": 15.52,
+          "lives": 30
+        },
+        {
+          "wave": 2,
+          "seconds": 17.76,
+          "lives": 30
+        },
+        {
+          "wave": 3,
+          "seconds": 18.84,
+          "lives": 30
+        }
+      ],
+      "actions": 1
+    }
+  ],
+  "checks": [
+    "single-road opening, new flank, combined climax on 15 waves × 4 seeds",
+    "three arrival groups with at least two-second separation",
+    "exact troop budgets and seeded formations",
+    "reduced vehicle-only cleanup without removing persistent horn choice",
+    "available targets include live and queued parts, exclude destroyed parts",
+    "part-event kind no longer overwritten by payload",
+    "actual stop-reinforcement feedback survives cold restore",
+    "old event shape accepted",
+    "queries leave combat and saved preferences unchanged"
+  ]
+}

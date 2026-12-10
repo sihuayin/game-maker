@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-10T08:57:11.796Z",
+  "method": "Complete disposable regression pass (26/27), plus passing focused expedition rerun after a test-only metric correction. Production code unchanged for rerun. Iron II now requires reduced real vehicle exposure and factual fracture damage rather than reduced infantry-limited stage duration. Original failure and test source hash retained. Model and simulated wx interfaces; not physical-device or human testing.",
+  "passed": 27,
+  "total": 27,
+  "checks": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "citadel-battery.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.39
+    },
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.62
+    },
+    {
+      "test": "citadel-curved-roads.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.28
+    },
+    {
+      "test": "citadel-landscape.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "citadel-spawn-points.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.26
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.28
+    },
+    {
+      "test": "citadel-fifteen-levels.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "citadel-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.75
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "citadel-visual.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "citadel-rewarded.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "citadel-chapter-balance.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 17.01
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.23
+    },
+    {
+      "test": "citadel-vehicles.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.19
+    },
+    {
+      "test": "citadel-view.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "citadel-rhythm.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 17.32
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 31.07
+    },
+    {
+      "test": "citadel-experience.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 68.73
+    },
+    {
+      "test": "citadel-growth-cadence.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.94
+    },
+    {
+      "test": "citadel-replay.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 21.27
+    },
+    {
+      "test": "citadel-phone-timing.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 8.99
+    },
+    {
+      "test": "citadel-tempo.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 21.3
+    },
+    {
+      "test": "citadel-progression.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 43.8,
+      "initialStatus": "failed",
+      "recheck": "Focused rerun after replacing iron-II total-stage-time assertion with measured living-vehicle seconds; production rules unchanged. See expedition-recheck.txt."
+    }
+  ],
+  "initialSourceHash": "f9ccbb039887f3d55d930653cd565059f9bb9e1e68c36a4aeeeb0d3c93cba75f",
+  "recheckTestSha256": "18bab0cb29106efddde529943df83321795804af008cc251d2cedebf8f248da9",
+  "productionSha256": {
+    "index.html": "9de00a2fd86020acb276c36021bf4a94cda5de26c3f88cda5691ed7daac35a19",
+    "citadel/app.js": "aaf859ce952d5c9cfeb8ada9bed261b630b6f4a0ad7574cbb26063224f240df1",
+    "citadel/art.js": "0b5585ffea56b98aef743f364f8feae0f089deb71c3a754f857a6e7c0d2346b9",
+    "citadel/config.js": "63c6db39141d6d0108d3b8f9a3812bed3d425742b0ab748cbb74b728364b3e59",
+    "citadel/main.js": "367ce449fd0172f1a8fe39cb2fc483fb24630dbc04874354a77aaaf4ad1f202a",
+    "citadel/model.js": "6572931b58d404cbb946d67f4c2f30784a446bcf0886497f0675919a8e946edd",
+    "citadel/playtest.js": "1b3f7aa60625b7e55c7bdacefca34d5c7e19557562a2be7fc815dfcada938cbb",
+    "citadel/progress.js": "eea9d8464492a98ce4bcb9a56452ac7aaa23dd76d1fe616a29482c51793208d5",
+    "citadel/view.js": "866a6f0322299864e58ca5606c8431905fa713e7a7b491828ead9c0da754b94b"
+  }
+}

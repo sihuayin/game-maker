@@ -27,7 +27,7 @@ const restored=M.restore(copy(state));for(let i=0;i<700;i++){M.advance(state,.02
 const legacy=copy(state);delete legacy.assault;delete legacy.stats.peakEnemies;delete legacy.stats.maxBlastKills;
 for(const e of legacy.enemies)delete e.flank;for(const m of legacy.machines)delete m.burst;
 assert.ok(M.valid(legacy));const raw=copy(legacy);assert.deepEqual(copy(M.restore(legacy)),raw,'old live snapshot keeps original arrivals and mechanics');
-const oldConvoy=M.create(7,{...P.empty(),heads:1},'old-convoy');oldConvoy.phase='wave';oldConvoy.wave=1;oldConvoy.cooldown=oldConvoy.guardCooldown=999;oldConvoy.queue=[{at:999,lane:'west',hp:1}];
+const oldConvoy=M.create(7,{...P.empty(),heads:1},'old-convoy');oldConvoy.routeVersion=4;oldConvoy.phase='wave';oldConvoy.wave=1;oldConvoy.cooldown=oldConvoy.guardCooldown=999;oldConvoy.queue=[{at:999,lane:'west',hp:1}];
 const oldCar=M.makeMachine(oldConvoy,{type:'supply',lane:'west',d:30,hp:9999,horn:999,spawn:4,spawnIn:.01});delete oldCar.burst;
 const oldResumed=M.restore(copy(oldConvoy));M.advance(oldResumed,.02);assert.equal(oldResumed.enemies.length,1,'existing single-reinforcement car cannot inherit new triple bursts');
 const broken=copy(state);broken.assault.groups[1].at=-1;assert.equal(M.valid(broken),false);
