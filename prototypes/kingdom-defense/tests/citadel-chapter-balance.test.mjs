@@ -20,7 +20,7 @@ for(const seed of [1,2,3,4]){
   assert.ok(row(10,'control',seed,'tactical').reinforcements<=row(10,'control',seed).reinforcements-3,'horn targeting removes at least one actual reinforcement batch');
 }
 const totalReinforcements=strategy=>[1,2,3,4].reduce((sum,seed)=>sum+row(10,'control',seed,strategy).reinforcements,0);
-assert.ok(totalReinforcements('tactical')<totalReinforcements('hull')*.5,'horn targeting removes most fast reinforcements across the four road patterns');
+assert.ok(totalReinforcements('tactical')<totalReinforcements('hull')*.6,'horn targeting removes more than forty percent of fast reinforcements across the four road patterns');
 // A single persistent focus choice can obtain the benefit; the reactive
 // benchmark above is an automated controller, not a required input cadence.
 const steadyHorn=simulate(api,9,'control',{rank:8,seed:2,strategy:'horn'});

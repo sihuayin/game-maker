@@ -104,7 +104,9 @@ const CitadelConfig = (() => {
         const escorts=vehicles.filter(v=>v.type==='ram');
         const supplies=Array.from({length:w===0?1:2},(_,i)=>({type:'supply',lane:active[(active.indexOf(mainLane)+i)%active.length],hp:Math.round(hull*(i?4.2:5.8)),shield:Math.round(hull*.2),horn:650+w*100,spawn:1.8-w*.2,spawnIn:3.6,burst:3,stop:225,armor:18,reinforcement:{type:'runner',hp:Math.round(hp*(1+w*.12))}}));
         vehicles.splice(0,vehicles.length,...supplies,...escorts);
+        for(const v of supplies)v.hp=Math.round(v.hp*.84);
       }
+      if(isFinal)for(const v of vehicles)if(v.fire)v.hp=Math.round(v.hp*.85);
       if(index===13)for(const v of vehicles)if(v.fire){v.fire=2.4-w*.6;v.cannonHp=Math.round(v.hp*.28);}
       const troopCount=count+w*(kind==='swarm'?10:6),density=kind==='rush'?(chapter===1?1.65:1.8):kind==='swarm'&&chapter===1?1.65:1;
       return {lanes:[...active],count:kind==='intro'?[10,16,22][w]:Math.round(troopCount*density),hp:kind==='intro'?[32,38,46][w]:Math.round(hp*(1+w*.12)),
@@ -124,20 +126,21 @@ const CitadelConfig = (() => {
       {id:'escort',title:['horn','relief'].includes(level.kind)?'辎重增援':'兵车护送',at:4,count:Math.floor(spec.count*.32),gap:Math.min(level.kind==='rush'?.25:.36,4.4/Math.max(1,Math.ceil(Math.floor(spec.count*.32)/order.length)-1)),lanes:variant?[...order].reverse():order},
       {id:'surge',title:level.kind==='swarm'?'兵潮总攻':level.kind==='finale'?'最后总攻':'侧翼总攻',at:10,count:0,gap:level.kind==='swarm'?.24:.32,lanes:variant?order:[...order].reverse()},
     ];
-    // Each middle-chapter battle opens on one road, pauses, then reveals its
-    // second pressure. The last group reunites the available roads. Seeds only
-    // rotate the formation; troop budgets and the announced lanes stay exact.
+    // Preserve a readable road opening and flank, but keep the selected test
+    // maps moving into their climax without repeating long empty intervals.
+    const compactMiddle=[5,6,9].includes(index);
     const middle=index>=5&&index<=9;
     if(middle){
       const names={rush:['斥候接敌','侧翼疾跑','快兵合击'],armor:['前锋接敌','重甲护送','车阵冲城'],horn:['号角先遣','侧翼护送','双号夹击'],swarm:['兵潮试探','侧翼集结','四路兵潮'],relief:['辎重扎营','侧翼护送','断援总攻']}[level.kind];
       const middleLanes=[order.slice(0,1),order.slice(1,Math.min(3,order.length)),[...order]];
       groups.forEach((g,i)=>{
-        g.title=names[i];g.at=[0,6,13][i];g.lanes=middleLanes[i];
+        g.title=names[i];g.at=(compactMiddle?[0,5,10.5]:[0,6,13])[i];g.lanes=middleLanes[i];
         const span=i===0?2.4:i===1?3.4:level.kind==='swarm'?2.2:3;
         const size=i===2?spec.count-groups[0].count-groups[1].count:g.count;
         g.gap=Math.min(g.gap,span/Math.max(1,Math.ceil(size/g.lanes.length)-1));
       });
     }
+    if(index===11||index===14)groups[2].at=9;
     if(groups)groups[2].count=spec.count-groups[0].count-groups[1].count;
     if(groups&&index>=5&&['rush','armor'].includes(level.kind))groups[2].title=level.kind==='rush'?'金标疾跑突击':'金标重甲冲城';
     const queue=Array.from({length:spec.count},(_,i)=>{
@@ -152,8 +155,8 @@ const CitadelConfig = (() => {
       return {at,lane,hp:Math.round(spec.hp*spec.pressure*health),type,...(elite?{elite:true}:{}),...(stage?{stage}:{}),flank:groups?(i%2?10:-10):0};
     });
     function vehicleArrival(v,i){
-      if(middle){if(level.kind==='armor')return i===0?13.2:6.8;return i===0?3.8:v.type==='supply'?13.2:9.8;}
-      if(level.kind==='finale')return v.fire?10.2:4.2+i*.4;
+      if(middle){if(level.kind==='armor')return i===0?10.7:5.8;return i===0?3.8:v.type==='supply'?(compactMiddle?10.7:13.2):(compactMiddle?8:9.8);}
+      if(level.kind==='finale')return v.fire?9.2:4.2+i*.4;
       if(groups)return i===0||level.kind==='horn'&&v.type==='supply'?4.2+i*.7:10.2+(i-1)*.6;
       return v.at;
     }
