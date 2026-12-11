@@ -54,5 +54,10 @@
     "Opening times estimate wall time with march acceleration but exclude player thinking/render cost.",
     "Physical phone and real player enjoyment deferred; numerical balance retained based on current evidence.",
     "Dual-mode entry and actual ad configuration remain future release work."
-  ]
+  ],
+  "postValidationCleanup": {
+    "path": "tests/citadel-playability.test.mjs",
+    "change": "Remove trailing whitespace only; tokens unchanged. Frozen manifest records the executed test version.",
+    "finalSha256": "53dfc0ffe9e40a524425d7148ad2b5bfa5e1bf53905f74b4873c124e5d3f4561"
+  }
 }

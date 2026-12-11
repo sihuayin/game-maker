@@ -9,7 +9,7 @@ for(const gear of ['control','swarm','siege'])for(const seed of [2,1997]){
   const entry=run.entries.find(e=>e.level===level&&e.profile.active.wave===0);entries.push(entry);
   for(const policy of ['idle','prompt','delay2','delay5'])decisions.push({gear,seed,level:level+1,policy,...playEarned(api,entry.profile,policy).row});
  }
- assert.ok(run.levels.every(r=>r.result==='won')); 
+ assert.ok(run.levels.every(r=>r.result==='won'));
 }
 for(const seed of [2,1997]){
  const mem=new Map(),store=P.create({getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},()=>seed);let p=store.load();p=store.launch(0);let s=p.active,wall=0,first={},growth=[];
