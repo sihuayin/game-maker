@@ -1,0 +1,4366 @@
+{
+  "date": "2026-12-10",
+  "method": "actual route geometry and viewport projection; same-spaced synthetic units compare visible capacity, not human play or phone performance. Real model checks old-v2 resume and targetable v3 deployment.",
+  "capacity": [
+    {
+      "level": 1,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 99,
+          "units": 5,
+          "castle": {
+            "x": 479,
+            "y": 144
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 150
+          }
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 146,
+          "units": 8,
+          "castle": {
+            "x": 578,
+            "y": 191
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 191
+          }
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 190,
+          "units": 10,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 43,
+          "units": 3,
+          "castle": {
+            "x": 284,
+            "y": 140.175
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 150
+          }
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 90,
+          "units": 5,
+          "castle": {
+            "x": 333.5,
+            "y": 187.175
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 187.175
+          }
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 144,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 226.175
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 226.175
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 99,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 126,
+          "units": 7,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 170,
+          "units": 9,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 66,
+          "units": 4,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 90,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 112,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 139,
+          "units": 8,
+          "castle": {
+            "x": 479,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 160,
+          "units": 9,
+          "castle": {
+            "x": 578,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 182,
+          "units": 10,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 50,
+          "units": 3,
+          "castle": {
+            "x": 479,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 72,
+          "units": 4,
+          "castle": {
+            "x": 578,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 98,
+          "units": 6,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 102,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 135,
+          "units": 7,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 190,
+          "units": 10,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 61,
+          "units": 3,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 92,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 114,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 47,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 144
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 150
+          }
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 94,
+          "units": 5,
+          "castle": {
+            "x": 333.5,
+            "y": 191
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 191
+          }
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 148,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 100,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 134,
+          "units": 7,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 182,
+          "units": 10,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 48,
+          "units": 3,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 82,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 104,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 142,
+          "units": 8,
+          "castle": {
+            "x": 479,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 164,
+          "units": 9,
+          "castle": {
+            "x": 578,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 185,
+          "units": 10,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 51,
+          "units": 3,
+          "castle": {
+            "x": 479,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 74,
+          "units": 4,
+          "castle": {
+            "x": 578,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 100,
+          "units": 5,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 101,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 133,
+          "units": 7,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 185,
+          "units": 10,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 57,
+          "units": 3,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 89,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 110,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 101,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 133,
+          "units": 7,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 185,
+          "units": 10,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 57,
+          "units": 3,
+          "castle": {
+            "x": 89,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 89,
+          "units": 5,
+          "castle": {
+            "x": 89,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 110,
+          "units": 6,
+          "castle": {
+            "x": 89,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 89,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 47,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 144
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 150
+          }
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 94,
+          "units": 5,
+          "castle": {
+            "x": 333.5,
+            "y": 191
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 191
+          }
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 148,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 139,
+          "units": 8,
+          "castle": {
+            "x": 479,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 160,
+          "units": 9,
+          "castle": {
+            "x": 578,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 182,
+          "units": 10,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 50,
+          "units": 3,
+          "castle": {
+            "x": 479,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 479,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 72,
+          "units": 4,
+          "castle": {
+            "x": 578,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 578,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 98,
+          "units": 6,
+          "castle": {
+            "x": 807,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 807,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "north",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 96,
+          "units": 5,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "north",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 122,
+          "units": 7,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "north",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 147,
+          "units": 8,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "south",
+      "width": 568,
+      "height": 320,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 31,
+          "units": 2,
+          "castle": {
+            "x": 284,
+            "y": 183
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 341,
+          "units": 19,
+          "castle": {
+            "x": 284,
+            "y": 160.5
+          }
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "south",
+      "width": 667,
+      "height": 375,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 53,
+          "units": 3,
+          "castle": {
+            "x": 333.5,
+            "y": 210.5
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 333.5,
+            "y": 188
+          }
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "south",
+      "width": 896,
+      "height": 414,
+      "comparison": [
+        {
+          "version": 2,
+          "visibleLength": 77,
+          "units": 4,
+          "castle": {
+            "x": 448,
+            "y": 230
+          }
+        },
+        {
+          "version": 3,
+          "visibleLength": 365,
+          "units": 21,
+          "castle": {
+            "x": 448,
+            "y": 207.5
+          }
+        }
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "level": 1,
+      "lane": "west",
+      "homeDistance": 233.27963980666647,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.27963980666647
+        },
+        {
+          "kind": "shield",
+          "distance": 191.78582681116612
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999939219526
+        },
+        {
+          "kind": "cannon",
+          "distance": 221.39755226892498
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lane": "west",
+      "homeDistance": 244.35256690392805,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392805
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541485
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202167
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367422
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lane": "east",
+      "homeDistance": 244.352566903928,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.352566903928
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541485
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202167
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674215
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "north",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "east",
+      "homeDistance": 244.35256690392796,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392796
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541484
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999922021635
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367425
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674193
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "east",
+      "homeDistance": 244.51323396772725,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.51323396772725
+        },
+        {
+          "kind": "shield",
+          "distance": 198.4559858780866
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999972684867
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.55257460009426
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541484
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202164
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367423
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "east",
+      "homeDistance": 252.1202976087089,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 252.1202976087089
+        },
+        {
+          "kind": "shield",
+          "distance": 204.5914141194799
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999840810864
+        },
+        {
+          "kind": "cannon",
+          "distance": 262.361228008099
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "west",
+      "homeDistance": 244.352566903928,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.352566903928
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414854
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999922021675
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367422
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lane": "south",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "north",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "east",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414854
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674195
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lane": "west",
+      "homeDistance": 244.352566903928,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.352566903928
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414854
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367419
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lane": "east",
+      "homeDistance": 244.35256690392802,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392802
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202165
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674227
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674193
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "east",
+      "homeDistance": 244.51323396772725,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.51323396772725
+        },
+        {
+          "kind": "shield",
+          "distance": 198.4559858780866
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999972684867
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.55257460009426
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "north",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "east",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414843
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202166
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674207
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "west",
+      "homeDistance": 244.35256690392814,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392814
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541486
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999922021664
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367424
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lane": "south",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674193
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "east",
+      "homeDistance": 244.51323396772725,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.51323396772725
+        },
+        {
+          "kind": "shield",
+          "distance": 198.4559858780866
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999972684867
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.55257460009426
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "north",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "east",
+      "homeDistance": 244.35256690392802,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392802
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541485
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999922021675
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674212
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674193
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "east",
+      "homeDistance": 244.51323396772725,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.51323396772725
+        },
+        {
+          "kind": "shield",
+          "distance": 198.4559858780866
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999972684867
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.55257460009426
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541484
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202164
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367423
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "east",
+      "homeDistance": 252.1202976087089,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 252.1202976087089
+        },
+        {
+          "kind": "shield",
+          "distance": 204.5914141194799
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999840810864
+        },
+        {
+          "kind": "cannon",
+          "distance": 262.361228008099
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "north",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "east",
+      "homeDistance": 244.35256690392802,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392802
+        },
+        {
+          "kind": "shield",
+          "distance": 198.3387810541485
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999922021675
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674212
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "lane": "west",
+      "homeDistance": 244.352566903928,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.352566903928
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414854
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367419
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "lane": "east",
+      "homeDistance": 244.35256690392802,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392802
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202165
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674227
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674193
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "east",
+      "homeDistance": 244.51323396772725,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.51323396772725
+        },
+        {
+          "kind": "shield",
+          "distance": 198.4559858780866
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999972684867
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.55257460009426
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "west",
+      "homeDistance": 244.352566903928,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.352566903928
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414854
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999922021675
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.2094000367422
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lane": "south",
+      "homeDistance": 234.85316356101896,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 234.85316356101896
+        },
+        {
+          "kind": "shield",
+          "distance": 192.50990364147088
+        },
+        {
+          "kind": "horn",
+          "distance": 275.999998805037
+        },
+        {
+          "kind": "cannon",
+          "distance": 225.0822006885948
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "west",
+      "homeDistance": 244.35256690392794,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.35256690392794
+        },
+        {
+          "kind": "shield",
+          "distance": 198.33878105414846
+        },
+        {
+          "kind": "horn",
+          "distance": 275.9999992202168
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.20940003674193
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "north",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "east",
+      "homeDistance": 244.51323396772725,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 244.51323396772725
+        },
+        {
+          "kind": "shield",
+          "distance": 198.4559858780866
+        },
+        {
+          "kind": "horn",
+          "distance": 275.99999972684867
+        },
+        {
+          "kind": "cannon",
+          "distance": 246.55257460009426
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lane": "south",
+      "homeDistance": 233.04508299506836,
+      "parts": [
+        {
+          "kind": "hull",
+          "distance": 233.04508299506836
+        },
+        {
+          "kind": "shield",
+          "distance": 190.80373495717524
+        },
+        {
+          "kind": "horn",
+          "distance": 221.1289253217227
+        },
+        {
+          "kind": "cannon",
+          "distance": 275.999998805037
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "top/bottom roads use the wide axis and retain their final approach direction",
+    "near-castle visible arc increases on every existing vertical road in three landscape sizes",
+    "unchanged test-unit spacing yields more visible positions",
+    "saved v2 queues, poses and deployment remain exact",
+    "v3 geometry begins at the next safe preparation",
+    "all live parked components can be targeted within fixed range before the first shot",
+    "parked state and parts restore exactly"
+  ]
+}

@@ -1,0 +1,8603 @@
+{
+  "useful": [
+    {
+      "id": "hammer",
+      "cases": [
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 91.9,
+          "stockSeconds": 91.8
+        },
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 99.98,
+          "stockSeconds": 103.7
+        },
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "control",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 95.32,
+          "stockSeconds": 97.28
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 83.44,
+          "stockSeconds": 84.84
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 86.92,
+          "stockSeconds": 93.48
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "control",
+          "seed": 1,
+          "lives": 27,
+          "stockLives": 27,
+          "seconds": 88.16,
+          "stockSeconds": 94.56
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 74,
+          "stockSeconds": 75.1
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 25,
+          "stockLives": 20,
+          "seconds": 80.22,
+          "stockSeconds": 84.52
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 20,
+          "seconds": 80.7,
+          "stockSeconds": 84.86
+        },
+        {
+          "policy": "delayed",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 100.04,
+          "stockSeconds": 103.02
+        },
+        {
+          "policy": "delayed",
+          "level": 7,
+          "gear": "control",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 95.26,
+          "stockSeconds": 98.1
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 27,
+          "stockLives": 30,
+          "seconds": 83.06,
+          "stockSeconds": 85.38
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 86.24,
+          "stockSeconds": 94.34
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 27,
+          "seconds": 89.3,
+          "stockSeconds": 95.88
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 25,
+          "stockLives": 15,
+          "seconds": 70.06,
+          "stockSeconds": 73.92
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 15,
+          "stockLives": 15,
+          "seconds": 78.06,
+          "stockSeconds": 82.9
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "control",
+          "seed": 1,
+          "lives": 20,
+          "stockLives": 20,
+          "seconds": 79.54,
+          "stockSeconds": 85.22
+        },
+        {
+          "policy": "near-gate",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 100.04,
+          "stockSeconds": 103.18
+        },
+        {
+          "policy": "near-gate",
+          "level": 7,
+          "gear": "control",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 95.26,
+          "stockSeconds": 97.6
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 25,
+          "stockLives": 30,
+          "seconds": 84.08,
+          "stockSeconds": 87.06
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 86.24,
+          "stockSeconds": 95.74
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "control",
+          "seed": 1,
+          "lives": 26,
+          "stockLives": 27,
+          "seconds": 91.26,
+          "stockSeconds": 99.42
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 25,
+          "stockLives": 10,
+          "seconds": 70.06,
+          "stockSeconds": 71.84
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 15,
+          "stockLives": 15,
+          "seconds": 78.06,
+          "stockSeconds": 82.9
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "control",
+          "seed": 1,
+          "lives": 5,
+          "stockLives": 0,
+          "seconds": 77.46,
+          "stockSeconds": 52.28
+        }
+      ]
+    },
+    {
+      "id": "chisel",
+      "cases": [
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 91.32,
+          "stockSeconds": 91.38
+        },
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 102.4,
+          "stockSeconds": 101.94
+        },
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 95.54,
+          "stockSeconds": 97.44
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 25,
+          "seconds": 74.98,
+          "stockSeconds": 75.28
+        },
+        {
+          "policy": "delayed",
+          "level": 7,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 91.14,
+          "stockSeconds": 91.3
+        },
+        {
+          "policy": "delayed",
+          "level": 7,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 96.2,
+          "stockSeconds": 97.5
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 20,
+          "stockLives": 19,
+          "seconds": 88.04,
+          "stockSeconds": 87.66
+        },
+        {
+          "policy": "near-gate",
+          "level": 7,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 91,
+          "stockSeconds": 91.24
+        },
+        {
+          "policy": "near-gate",
+          "level": 7,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 97.16,
+          "stockSeconds": 98.58
+        }
+      ]
+    },
+    {
+      "id": "shards",
+      "cases": [
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 101.72,
+          "stockSeconds": 101.94
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 24,
+          "stockLives": 21,
+          "seconds": 85.6,
+          "stockSeconds": 84.94
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 25,
+          "stockLives": 30,
+          "seconds": 75.54,
+          "stockSeconds": 75.1
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 20,
+          "seconds": 85.16,
+          "stockSeconds": 84.86
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 26,
+          "stockLives": 19,
+          "seconds": 86.8,
+          "stockSeconds": 87.66
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 15,
+          "stockLives": 15,
+          "seconds": 72.98,
+          "stockSeconds": 73.92
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 27,
+          "stockLives": 21,
+          "seconds": 87.18,
+          "stockSeconds": 88.98
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "control",
+          "seed": 2,
+          "lives": 27,
+          "stockLives": 26,
+          "seconds": 104,
+          "stockSeconds": 103.94
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 10,
+          "stockLives": 10,
+          "seconds": 71.74,
+          "stockSeconds": 71.84
+        }
+      ]
+    },
+    {
+      "id": "sparks",
+      "cases": [
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 92.02,
+          "stockSeconds": 91.8
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 25,
+          "seconds": 73.38,
+          "stockSeconds": 75.28
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "control",
+          "seed": 2,
+          "lives": 25,
+          "stockLives": 20,
+          "seconds": 83.3,
+          "stockSeconds": 83.74
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 20,
+          "stockLives": 15,
+          "seconds": 72.76,
+          "stockSeconds": 74.36
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "control",
+          "seed": 2,
+          "lives": 15,
+          "stockLives": 10,
+          "seconds": 84.04,
+          "stockSeconds": 83.8
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 20,
+          "stockLives": 15,
+          "seconds": 72.76,
+          "stockSeconds": 72.42
+        }
+      ]
+    },
+    {
+      "id": "chill",
+      "cases": [
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 92,
+          "stockSeconds": 91.8
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 27,
+          "seconds": 97.12,
+          "stockSeconds": 94.56
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 25,
+          "seconds": 76.02,
+          "stockSeconds": 75.28
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 25,
+          "seconds": 83.42,
+          "stockSeconds": 79.66
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "control",
+          "seed": 2,
+          "lives": 25,
+          "stockLives": 20,
+          "seconds": 85.66,
+          "stockSeconds": 83.74
+        },
+        {
+          "policy": "delayed",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 102.86,
+          "stockSeconds": 103.02
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 27,
+          "seconds": 99.28,
+          "stockSeconds": 95.88
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 25,
+          "stockLives": 15,
+          "seconds": 75.16,
+          "stockSeconds": 74.36
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "control",
+          "seed": 2,
+          "lives": 15,
+          "stockLives": 10,
+          "seconds": 84.98,
+          "stockSeconds": 83.8
+        },
+        {
+          "policy": "near-gate",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 102.6,
+          "stockSeconds": 103.18
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 97.38,
+          "stockSeconds": 95.74
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 25,
+          "stockLives": 15,
+          "seconds": 73.94,
+          "stockSeconds": 72.42
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "control",
+          "seed": 2,
+          "lives": 5,
+          "stockLives": 0,
+          "seconds": 82.94,
+          "stockSeconds": 80.1
+        }
+      ]
+    },
+    {
+      "id": "resin",
+      "cases": [
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 30,
+          "seconds": 92.18,
+          "stockSeconds": 91.38
+        },
+        {
+          "policy": "prompt",
+          "level": 7,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 14,
+          "seconds": 106.88,
+          "stockSeconds": 101.94
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 27,
+          "stockLives": 21,
+          "seconds": 87.48,
+          "stockSeconds": 84.94
+        },
+        {
+          "policy": "prompt",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 29,
+          "seconds": 101.76,
+          "stockSeconds": 97.18
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 25,
+          "stockLives": 20,
+          "seconds": 88.72,
+          "stockSeconds": 84.52
+        },
+        {
+          "policy": "prompt",
+          "level": 15,
+          "gear": "control",
+          "seed": 1,
+          "lives": 30,
+          "stockLives": 20,
+          "seconds": 89.72,
+          "stockSeconds": 84.86
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 26,
+          "stockLives": 19,
+          "seconds": 89.24,
+          "stockSeconds": 87.66
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 28,
+          "seconds": 101.3,
+          "stockSeconds": 98.38
+        },
+        {
+          "policy": "delayed",
+          "level": 10,
+          "gear": "control",
+          "seed": 2,
+          "lives": 23,
+          "stockLives": 22,
+          "seconds": 104.18,
+          "stockSeconds": 97.72
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 20,
+          "stockLives": 15,
+          "seconds": 74.8,
+          "stockSeconds": 73.92
+        },
+        {
+          "policy": "delayed",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 20,
+          "stockLives": 15,
+          "seconds": 86.76,
+          "stockSeconds": 82.9
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "siege",
+          "seed": 2,
+          "lives": 27,
+          "stockLives": 21,
+          "seconds": 89.62,
+          "stockSeconds": 88.98
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "swarm",
+          "seed": 2,
+          "lives": 30,
+          "stockLives": 28,
+          "seconds": 101.62,
+          "stockSeconds": 98.6
+        },
+        {
+          "policy": "near-gate",
+          "level": 10,
+          "gear": "control",
+          "seed": 2,
+          "lives": 27,
+          "stockLives": 26,
+          "seconds": 114.9,
+          "stockSeconds": 103.94
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "siege",
+          "seed": 1,
+          "lives": 20,
+          "stockLives": 10,
+          "seconds": 74.8,
+          "stockSeconds": 71.84
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "swarm",
+          "seed": 1,
+          "lives": 20,
+          "stockLives": 15,
+          "seconds": 86.76,
+          "stockSeconds": 82.9
+        },
+        {
+          "policy": "near-gate",
+          "level": 15,
+          "gear": "control",
+          "seed": 1,
+          "lives": 10,
+          "stockLives": 0,
+          "seconds": 86.66,
+          "stockSeconds": 52.28
+        }
+      ]
+    }
+  ],
+  "method": "216 real battles with three bounded visible-threat policies, same frozen earned entry attributes/ammunition as command comparisons. No in-fight permanent growth; bounded offline orders, stock or one seeded family choice. First-clear/showcase bonuses absent; this is a mechanical comparison, not natural campaign completion or human fun data.",
+  "rows": [
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.38,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.32,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 680,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.42,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 673,
+        "splashes": 54,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92.18,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 783,
+        "splashes": 0,
+        "slows": 758
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.8,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.9,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 682,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92.02,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 689,
+        "splashes": 57,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 741,
+        "splashes": 0,
+        "slows": 714
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 14,
+      "seconds": 101.94,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 16,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 102.4,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2126,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 101.72,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1934,
+        "splashes": 105,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 106.88,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2197,
+        "splashes": 0,
+        "slows": 1066
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 103.7,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 99.98,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1918,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 103.72,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2043,
+        "splashes": 95,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 103.7,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2193,
+        "splashes": 0,
+        "slows": 927
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.44,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.54,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1001,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.42,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 953,
+        "splashes": 55,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 100.58,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1158,
+        "splashes": 0,
+        "slows": 1133
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.28,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.32,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 941,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.4,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 968,
+        "splashes": 68,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.1,
+      "actions": 6,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1103,
+        "splashes": 0,
+        "slows": 1074
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 84.84,
+      "actions": 5,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 83.44,
+      "actions": 5,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 493,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 27,
+      "seconds": 85.34,
+      "actions": 5,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 553,
+        "splashes": 55,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 86.98,
+      "actions": 6,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 615,
+        "splashes": 0,
+        "slows": 597
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 21,
+      "seconds": 84.94,
+      "actions": 5,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 9,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 21,
+      "seconds": 86.14,
+      "actions": 5,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 9,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 619,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 24,
+      "seconds": 85.6,
+      "actions": 5,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 6,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 545,
+        "splashes": 40,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 27,
+      "seconds": 87.48,
+      "actions": 6,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 644,
+        "splashes": 0,
+        "slows": 630
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 93.48,
+      "actions": 5,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 86.92,
+      "actions": 5,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1124,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.56,
+      "actions": 5,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1722,
+        "splashes": 47,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 96.38,
+      "actions": 5,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1804,
+        "splashes": 0,
+        "slows": 1064
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 29,
+      "seconds": 97.18,
+      "actions": 6,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 1,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 29,
+      "seconds": 100.72,
+      "actions": 6,
+      "reinforcements": 12,
+      "losses": {
+        "infantry": 1,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1796,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 29,
+      "seconds": 98.22,
+      "actions": 6,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 1,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1518,
+        "splashes": 43,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 101.76,
+      "actions": 5,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1809,
+        "splashes": 0,
+        "slows": 1223
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 27,
+      "seconds": 94.56,
+      "actions": 6,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 27,
+      "seconds": 88.16,
+      "actions": 5,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 702,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 24,
+      "seconds": 97.28,
+      "actions": 6,
+      "reinforcements": 12,
+      "losses": {
+        "infantry": 6,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 892,
+        "splashes": 74,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.12,
+      "actions": 6,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 967,
+        "splashes": 0,
+        "slows": 949
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 27,
+      "seconds": 94.4,
+      "actions": 6,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 27,
+      "seconds": 96.66,
+      "actions": 6,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 973,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 24,
+      "seconds": 97.14,
+      "actions": 6,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 6,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 863,
+        "splashes": 47,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 27,
+      "seconds": 100.12,
+      "actions": 6,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1027,
+        "splashes": 0,
+        "slows": 1013
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 75.1,
+      "actions": 4,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 74,
+      "actions": 5,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 569,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 25,
+      "seconds": 75.54,
+      "actions": 5,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 556,
+        "splashes": 62,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 76.7,
+      "actions": 4,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 687,
+        "splashes": 0,
+        "slows": 650
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 25,
+      "seconds": 75.28,
+      "actions": 5,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 74.98,
+      "actions": 3,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 632,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 73.38,
+      "actions": 4,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 547,
+        "splashes": 81,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 76.02,
+      "actions": 6,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 674,
+        "splashes": 0,
+        "slows": 644
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 20,
+      "seconds": 84.52,
+      "actions": 4,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 25,
+      "seconds": 80.22,
+      "actions": 4,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 1076,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 20,
+      "seconds": 84.86,
+      "actions": 4,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 1403,
+        "splashes": 55,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 25,
+      "seconds": 88.72,
+      "actions": 5,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 1609,
+        "splashes": 0,
+        "slows": 911
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 25,
+      "seconds": 79.66,
+      "actions": 4,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 20,
+      "seconds": 82.66,
+      "actions": 5,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 1619,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 20,
+      "seconds": 81.96,
+      "actions": 4,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 1442,
+        "splashes": 84,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 83.42,
+      "actions": 5,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1487,
+        "splashes": 0,
+        "slows": 870
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 20,
+      "seconds": 84.86,
+      "actions": 5,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 80.7,
+      "actions": 5,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 762,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 85.16,
+      "actions": 5,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 824,
+        "splashes": 66,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 89.72,
+      "actions": 6,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1014,
+        "splashes": 0,
+        "slows": 979
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 20,
+      "seconds": 83.74,
+      "actions": 5,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 20,
+      "seconds": 85.12,
+      "actions": 6,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 918,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 25,
+      "seconds": 83.3,
+      "actions": 4,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 837,
+        "splashes": 82,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "prompt",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 25,
+      "seconds": 85.66,
+      "actions": 6,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 970,
+        "splashes": 0,
+        "slows": 948
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.3,
+      "actions": 1,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.14,
+      "actions": 1,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 681,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.32,
+      "actions": 1,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 686,
+        "splashes": 51,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.24,
+      "actions": 2,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 804,
+        "splashes": 0,
+        "slows": 775
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92.22,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.86,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 683,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92.08,
+      "actions": 1,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 691,
+        "splashes": 54,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.78,
+      "actions": 1,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 738,
+        "splashes": 0,
+        "slows": 709
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 100.66,
+      "actions": 2,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 102.46,
+      "actions": 1,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2161,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 14,
+      "seconds": 101.08,
+      "actions": 3,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 16,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1932,
+        "splashes": 91,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 103.2,
+      "actions": 3,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1850,
+        "splashes": 0,
+        "slows": 948
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 14,
+      "seconds": 103.02,
+      "actions": 2,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 16,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 100.04,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1879,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 14,
+      "seconds": 103.1,
+      "actions": 3,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 16,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2117,
+        "splashes": 119,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 102.86,
+      "actions": 2,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2020,
+        "splashes": 0,
+        "slows": 887
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.5,
+      "actions": 4,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 96.2,
+      "actions": 3,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 994,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 99.94,
+      "actions": 4,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 945,
+        "splashes": 53,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 100.62,
+      "actions": 3,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1142,
+        "splashes": 0,
+        "slows": 1113
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.1,
+      "actions": 4,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.26,
+      "actions": 1,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 965,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.78,
+      "actions": 3,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 962,
+        "splashes": 66,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.28,
+      "actions": 2,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1090,
+        "splashes": 0,
+        "slows": 1053
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 85.38,
+      "actions": 2,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 27,
+      "seconds": 83.06,
+      "actions": 2,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 528,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 86.74,
+      "actions": 2,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 663,
+        "splashes": 66,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 87.24,
+      "actions": 2,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 649,
+        "splashes": 0,
+        "slows": 626
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 19,
+      "seconds": 87.66,
+      "actions": 3,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 11,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 20,
+      "seconds": 88.04,
+      "actions": 3,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 10,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 677,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 26,
+      "seconds": 86.8,
+      "actions": 2,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 571,
+        "splashes": 46,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 26,
+      "seconds": 89.24,
+      "actions": 2,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 690,
+        "splashes": 0,
+        "slows": 675
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 94.34,
+      "actions": 2,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 86.24,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1123,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.9,
+      "actions": 3,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1741,
+        "splashes": 47,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.38,
+      "actions": 0,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1841,
+        "splashes": 0,
+        "slows": 1088
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 28,
+      "seconds": 98.38,
+      "actions": 3,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 2,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 27,
+      "seconds": 101.12,
+      "actions": 3,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1851,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 26,
+      "seconds": 99.36,
+      "actions": 3,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1645,
+        "splashes": 51,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 101.3,
+      "actions": 3,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1800,
+        "splashes": 0,
+        "slows": 1213
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 27,
+      "seconds": 95.88,
+      "actions": 4,
+      "reinforcements": 12,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 89.3,
+      "actions": 2,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 748,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 27,
+      "seconds": 97.64,
+      "actions": 3,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 933,
+        "splashes": 75,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 99.28,
+      "actions": 2,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1008,
+        "splashes": 0,
+        "slows": 985
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 22,
+      "seconds": 97.72,
+      "actions": 4,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 8,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 21,
+      "seconds": 99.64,
+      "actions": 4,
+      "reinforcements": 18,
+      "losses": {
+        "infantry": 9,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1068,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 21,
+      "seconds": 98.58,
+      "actions": 4,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 9,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 926,
+        "splashes": 61,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 23,
+      "seconds": 104.18,
+      "actions": 4,
+      "reinforcements": 18,
+      "losses": {
+        "infantry": 7,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1165,
+        "splashes": 0,
+        "slows": 1135
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 15,
+      "seconds": 73.92,
+      "actions": 3,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 25,
+      "seconds": 70.06,
+      "actions": 0,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 545,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 15,
+      "seconds": 72.98,
+      "actions": 2,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 550,
+        "splashes": 61,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.8,
+      "actions": 0,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 680,
+        "splashes": 0,
+        "slows": 643
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.36,
+      "actions": 3,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.68,
+      "actions": 2,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 626,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 20,
+      "seconds": 72.76,
+      "actions": 0,
+      "reinforcements": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 540,
+        "splashes": 79,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 25,
+      "seconds": 75.16,
+      "actions": 2,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 664,
+        "splashes": 0,
+        "slows": 634
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 15,
+      "seconds": 82.9,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 15,
+      "seconds": 78.06,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 1126,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 15,
+      "seconds": 83.42,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 1391,
+        "splashes": 53,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 20,
+      "seconds": 86.76,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 1583,
+        "splashes": 0,
+        "slows": 908
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 80.32,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 25,
+      "seconds": 83.72,
+      "actions": 2,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 1546,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 25,
+      "seconds": 82.66,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 1353,
+        "splashes": 77,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 83.92,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1461,
+        "splashes": 0,
+        "slows": 856
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 20,
+      "seconds": 85.22,
+      "actions": 2,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 20,
+      "seconds": 79.54,
+      "actions": 2,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 751,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 20,
+      "seconds": 84.84,
+      "actions": 2,
+      "reinforcements": 8,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 823,
+        "splashes": 63,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 20,
+      "seconds": 89.14,
+      "actions": 2,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 1012,
+        "splashes": 0,
+        "slows": 977
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 10,
+      "seconds": 83.8,
+      "actions": 2,
+      "reinforcements": 8,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 5,
+      "seconds": 84.86,
+      "actions": 2,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 25
+      },
+      "stats": {
+        "hits": 914,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 15,
+      "seconds": 84.04,
+      "actions": 2,
+      "reinforcements": 8,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 843,
+        "splashes": 80,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "delayed",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 15,
+      "seconds": 84.98,
+      "actions": 2,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 957,
+        "splashes": 0,
+        "slows": 934
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.24,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 674,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.32,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 684,
+        "splashes": 51,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.3,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 790,
+        "splashes": 0,
+        "slows": 764
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92.22,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.86,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 683,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 92.08,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 691,
+        "splashes": 54,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.78,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 738,
+        "splashes": 0,
+        "slows": 709
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 101.1,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 102.46,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2161,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 100.96,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1735,
+        "splashes": 90,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 103.28,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1899,
+        "splashes": 0,
+        "slows": 974
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 14,
+      "seconds": 103.18,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 16,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 100.04,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1879,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 14,
+      "seconds": 102.3,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 16,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 2070,
+        "splashes": 116,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 102.6,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1983,
+        "splashes": 0,
+        "slows": 870
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.58,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.16,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 989,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.8,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 958,
+        "splashes": 50,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 99.52,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1139,
+        "splashes": 0,
+        "slows": 1116
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.6,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.26,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 965,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.78,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 964,
+        "splashes": 65,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 7,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 98.5,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1086,
+        "splashes": 0,
+        "slows": 1052
+      },
+      "entry": {
+        "attack": 6,
+        "speed": 6,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 2319865122,
+          "misses": 0,
+          "boxes": 2,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 87.06,
+      "actions": 2,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 25,
+      "seconds": 84.08,
+      "actions": 2,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 5,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 590,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 25,
+      "seconds": 87.08,
+      "actions": 2,
+      "reinforcements": 21,
+      "losses": {
+        "infantry": 5,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 695,
+        "splashes": 91,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 26,
+      "seconds": 93.4,
+      "actions": 2,
+      "reinforcements": 33,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 981,
+        "splashes": 0,
+        "slows": 933
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 21,
+      "seconds": 88.98,
+      "actions": 3,
+      "reinforcements": 21,
+      "losses": {
+        "infantry": 9,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 21,
+      "seconds": 88.96,
+      "actions": 3,
+      "reinforcements": 21,
+      "losses": {
+        "infantry": 9,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 723,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 27,
+      "seconds": 87.18,
+      "actions": 2,
+      "reinforcements": 12,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 571,
+        "splashes": 46,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 27,
+      "seconds": 89.62,
+      "actions": 2,
+      "reinforcements": 12,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 690,
+        "splashes": 0,
+        "slows": 675
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95.74,
+      "actions": 0,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 30,
+      "seconds": 86.24,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1123,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 30,
+      "seconds": 96.62,
+      "actions": 0,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1737,
+        "splashes": 53,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.38,
+      "actions": 0,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1841,
+        "splashes": 0,
+        "slows": 1088
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 28,
+      "seconds": 98.6,
+      "actions": 2,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 2,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 28,
+      "seconds": 101.02,
+      "actions": 2,
+      "reinforcements": 15,
+      "losses": {
+        "infantry": 2,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1843,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 28,
+      "seconds": 100.06,
+      "actions": 2,
+      "reinforcements": 18,
+      "losses": {
+        "infantry": 2,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1707,
+        "splashes": 57,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 30,
+      "seconds": 101.62,
+      "actions": 0,
+      "reinforcements": 9,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1816,
+        "splashes": 0,
+        "slows": 1227
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 27,
+      "seconds": 99.42,
+      "actions": 2,
+      "reinforcements": 21,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 26,
+      "seconds": 91.26,
+      "actions": 2,
+      "reinforcements": 24,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 921,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 27,
+      "seconds": 102,
+      "actions": 2,
+      "reinforcements": 30,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1070,
+        "splashes": 114,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 27,
+      "seconds": 104.86,
+      "actions": 2,
+      "reinforcements": 33,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1292,
+        "splashes": 0,
+        "slows": 1245
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 26,
+      "seconds": 103.94,
+      "actions": 4,
+      "reinforcements": 33,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 26,
+      "seconds": 105.96,
+      "actions": 4,
+      "reinforcements": 33,
+      "losses": {
+        "infantry": 4,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1237,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 27,
+      "seconds": 104,
+      "actions": 3,
+      "reinforcements": 30,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1046,
+        "splashes": 83,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 10,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 27,
+      "seconds": 114.9,
+      "actions": 3,
+      "reinforcements": 48,
+      "losses": {
+        "infantry": 3,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1565,
+        "splashes": 0,
+        "slows": 1499
+      },
+      "entry": {
+        "attack": 9,
+        "speed": 8,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 1330657910,
+          "misses": 0,
+          "boxes": 5,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 10,
+      "seconds": 71.84,
+      "actions": 0,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 25,
+      "seconds": 70.06,
+      "actions": 0,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 545,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 10,
+      "seconds": 71.74,
+      "actions": 0,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "stats": {
+        "hits": 532,
+        "splashes": 61,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.8,
+      "actions": 0,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 680,
+        "splashes": 0,
+        "slows": 643
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 15,
+      "seconds": 72.42,
+      "actions": 0,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 10,
+      "seconds": 73.92,
+      "actions": 0,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "stats": {
+        "hits": 619,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 20,
+      "seconds": 72.76,
+      "actions": 0,
+      "reinforcements": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 540,
+        "splashes": 79,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "siege",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 25,
+      "seconds": 73.94,
+      "actions": 0,
+      "reinforcements": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 649,
+        "splashes": 0,
+        "slows": 619
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 15,
+      "seconds": 82.9,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 15,
+      "seconds": 78.06,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 1126,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "won",
+      "lives": 15,
+      "seconds": 83.42,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "stats": {
+        "hits": 1391,
+        "splashes": 53,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 20,
+      "seconds": 86.76,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "stats": {
+        "hits": 1583,
+        "splashes": 0,
+        "slows": 908
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 80.32,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "won",
+      "lives": 25,
+      "seconds": 83.36,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 1550,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "won",
+      "lives": 25,
+      "seconds": 82.66,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "stats": {
+        "hits": 1353,
+        "splashes": 77,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "swarm",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 30,
+      "seconds": 83.92,
+      "actions": 0,
+      "reinforcements": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "stats": {
+        "hits": 1461,
+        "splashes": 0,
+        "slows": 856
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 52.28,
+      "actions": 0,
+      "reinforcements": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "siege",
+      "selected": "hammer",
+      "result": "won",
+      "lives": 5,
+      "seconds": 77.46,
+      "actions": 0,
+      "reinforcements": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 25
+      },
+      "stats": {
+        "hits": 732,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "crowd",
+      "selected": "shards",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 51.88,
+      "actions": 0,
+      "reinforcements": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "stats": {
+        "hits": 310,
+        "splashes": 25,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 1,
+      "choice": "control",
+      "selected": "resin",
+      "result": "won",
+      "lives": 10,
+      "seconds": 86.66,
+      "actions": 0,
+      "reinforcements": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "stats": {
+        "hits": 979,
+        "splashes": 0,
+        "slows": 944
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "stock",
+      "selected": "stock",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 80.1,
+      "actions": 0,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "stats": {
+        "hits": 0,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "siege",
+      "selected": "chisel",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 80.82,
+      "actions": 0,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "stats": {
+        "hits": 821,
+        "splashes": 0,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "crowd",
+      "selected": "sparks",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 81.06,
+      "actions": 0,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "stats": {
+        "hits": 810,
+        "splashes": 74,
+        "slows": 0
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    },
+    {
+      "policy": "near-gate",
+      "level": 15,
+      "gear": "control",
+      "seed": 2,
+      "choice": "control",
+      "selected": "chill",
+      "result": "won",
+      "lives": 5,
+      "seconds": 82.94,
+      "actions": 0,
+      "reinforcements": 7,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 25
+      },
+      "stats": {
+        "hits": 935,
+        "splashes": 0,
+        "slows": 913
+      },
+      "entry": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "rockets": {
+          "version": 2,
+          "ammo": 0,
+          "rng": 841721752,
+          "misses": 0,
+          "boxes": 11,
+          "rest": 0
+        }
+      }
+    }
+  ]
+}

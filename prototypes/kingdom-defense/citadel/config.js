@@ -49,7 +49,7 @@ const CitadelConfig = (() => {
     if(group.length<3)return null;
     const lane=group[0].lane,at=Math.min(...group.map(q=>q.at));
     group.forEach((q,i)=>{q.lane=lane;q.at=+(at+Math.floor(i/3)*.12).toFixed(3);q.flank=[-12,0,12][i%3];if(q.stage)q.stage='advance';});
-    result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];});
+    result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:plan.pacingVersion?g.at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];});
     result.queue.sort((a,b)=>a.at-b.at);result.lesson={lane,count:group.length};return result;
   }
   const vehicles = {
@@ -106,7 +106,7 @@ const CitadelConfig = (() => {
       used=[group[0].lane];const at=Math.min(...group.map(q=>q.at));
       group.forEach((q,i)=>{q.lane=used[0];q.at=+(at+Math.floor(i/3)*.12).toFixed(3);q.flank=[-12,0,12][i%3];});
     }else used=[...new Set(cars.map(q=>q.lane))];
-    result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];}).sort((a,b)=>a.at-b.at);
+    result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:plan.pacingVersion?g.at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];}).sort((a,b)=>a.at-b.at);
     result.queue.sort((a,b)=>a.at-b.at);result.showcase={id,lanes:used};return result;
   }
   const challenges=[{id:'first-watch',name:'初守城门',field:'waves',goal:1,item:'frost'},
@@ -301,16 +301,51 @@ const CitadelConfig = (() => {
     }
     return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)&&(index!==5||wave===1)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
   }
+  // These authored arrivals reuse the whole existing army. Every unit still
+  // walks from d=0; slower escorts depart earlier instead of gaining speed.
+  function expeditionPlan(index,plan){
+    if(encounterVersion<2||![16,18,19].includes(index))return plan;
+    const level=levels[index],r=lane=>route(level.home,lane),travel=q=>entryDistance(r(q.lane),attackRange)/(q.kind==='vehicle'?vehicles[q.type].speed:troops[q.type].speed);
+    const cars=plan.queue.filter(q=>q.kind==='vehicle'),soldiers=plan.queue.filter(q=>q.kind!=='vehicle'),lanes=[...new Set(soldiers.map(q=>q.lane))];
+    const arrive=(q,at)=>{q.at=+Math.max(0,at-travel(q)).toFixed(3);};
+    const names=index===16?['前锋接敌','双角错峰','清剿营地']:index===18?['疾跑侦察','兵车合击','截住追兵']:['投石压境','号角接援','破阵清剿'];
+    const targets=index===18?[11.5,18.8,22]:index===16?[8,14.5,18.5]:[8,13.8,20];
+    const counts={advance:0,escort:0,surge:0};
+    for(const q of soldiers){
+      const k=counts[q.stage]++,stage=['advance','escort','surge'].indexOf(q.stage),time=targets[stage]+Math.floor(k/lanes.length)*.15;
+      const opening=q.stage==='advance'?(index===18?q.type==='runner'?11.5+k*.38:q.type==='foot'?15.3+k*.13:18.8+k*.08:8+Math.floor(k/lanes.length)*.45):time;
+      arrive(q,opening);
+      if(q.stage==='surge'&&!q.elite){q.flank=[-12,0,12][k%3];}
+    }
+    if(index===16){
+      cars.filter(q=>q.horn).forEach((q,i)=>{q.stage='escort';arrive(q,14.8+i*.9);});
+      for(const q of cars.filter(q=>!q.horn)){q.stage='escort';arrive(q,16);}
+    }else if(index===18){
+      for(const q of cars){q.stage='escort';arrive(q,q.horn?19.5:18.8);}
+    }else{
+      for(const q of cars){q.stage=q.horn?'escort':'advance';arrive(q,q.horn?18:q.fire?11.5:13);}
+    }
+    plan.pacingVersion=1;
+    plan.groups=plan.groups.map((g,i)=>{const units=plan.queue.filter(q=>q.stage===g.id);return {...g,title:names[i],at:+Math.min(...units.map(q=>q.at+travel(q))).toFixed(3),count:units.filter(q=>q.kind!=='vehicle').length,lanes:[...new Set(units.map(q=>q.lane))]};}).sort((a,b)=>a.at-b.at);
+    plan.queue.sort((a,b)=>a.at-b.at);
+    return plan;
+  }
   // Three fixed command encounters. Pressure is authored in the enemy plan;
   // it never reads a player's equipment, upgrades or advertising history.
   function encounter(index,wave,seed){
-    const plan=assault(index,wave,seed);if(!plan.command)return plan;
+    const plan=expeditionPlan(index,assault(index,wave,seed));if(!plan.command)return plan;
     for(const q of plan.queue.filter(q=>q.kind==='vehicle')){
       if(index===6&&q.type==='ram'){q.impact=16;q.shield=2500+(wave-1)*450;q.rush={windup:5,speed:110};}
       if(index===9&&q.horn){q.hp=Math.round(q.hp*1.65);q.horn=2100+(wave-1)*250;q.stop=120;q.reinforcement={type:'runner',hp:1800+(wave-1)*120,armor:0,elite:true};q.burst=3;q.spawn=1.8;q.spawnIn=3;q.reinforcementLead=100;}
       if(index===14&&q.fire){q.hp=Math.round(q.hp*1.8);q.stoneDamage=5;q.fire=1.8;q.fireIn=1.8;q.cannonHp=1800+(wave-1)*200;}
     }
     return plan;
+  }
+  function scout(index,wave,seed){
+    const plan=encounter(index,wave,seed),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
+    const headline=plan.command?.training?'本波试令，点道路集火':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
+    const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
+    return {headline,details:`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',
@@ -457,5 +492,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

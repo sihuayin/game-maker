@@ -1,0 +1,47 @@
+{
+  "method": "Generated wx bundle, synthetic earned-capability checkpoints; actual touched orders and projectile results, saved v2 card choices. No physical phone/human claims.",
+  "nativeRefits": [
+    {
+      "width": 568,
+      "chosen": "chill",
+      "hits": 1
+    },
+    {
+      "width": 667,
+      "chosen": "sparks",
+      "hits": 1
+    }
+  ],
+  "payoffTouch": [
+    {
+      "width": 568,
+      "part": "shield",
+      "result": "北路集火 · 破盾，冲锋已止"
+    },
+    {
+      "width": 568,
+      "part": "horn",
+      "result": "北路集火 · 断援，停止出兵"
+    },
+    {
+      "width": 568,
+      "part": "cannon",
+      "result": "西路集火 · 废炮，停止投石"
+    },
+    {
+      "width": 667,
+      "part": "shield",
+      "result": "北路集火 · 破盾，冲锋已止"
+    },
+    {
+      "width": 667,
+      "part": "horn",
+      "result": "北路集火 · 断援，停止出兵"
+    },
+    {
+      "width": 667,
+      "part": "cannon",
+      "result": "西路集火 · 废炮，停止投石"
+    }
+  ]
+}
