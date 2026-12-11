@@ -1,0 +1,496 @@
+{
+  "date": "2026-12-11T17:33:55.261Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "46b0cfd43494ec10de9dbb2b73c77abb3ca4565d1a18fb72733f3b7860d3f362",
+  "passed": 81,
+  "total": 81,
+  "checks": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "citadel-battery.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 6.51
+    },
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.63
+    },
+    {
+      "test": "citadel-curved-roads.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.39
+    },
+    {
+      "test": "citadel-landscape.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.39
+    },
+    {
+      "test": "citadel-spawn-points.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.43
+    },
+    {
+      "test": "citadel-long-march.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 38.04
+    },
+    {
+      "test": "citadel-difficulty.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 39.73
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 11.12
+    },
+    {
+      "test": "citadel-fifteen-levels.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "citadel-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 6.64
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.28
+    },
+    {
+      "test": "citadel-visual.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "citadel-rewarded.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.23
+    },
+    {
+      "test": "citadel-chapter-balance.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 17.49
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.49
+    },
+    {
+      "test": "citadel-vehicles.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.21
+    },
+    {
+      "test": "citadel-view.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "citadel-rhythm.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 18.1
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 91.92
+    },
+    {
+      "test": "citadel-experience.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 166.76
+    },
+    {
+      "test": "citadel-difficulty-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 105.26
+    },
+    {
+      "test": "citadel-growth-cadence.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 6.51
+    },
+    {
+      "test": "citadel-replay.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 53.79
+    },
+    {
+      "test": "citadel-phone-timing.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.03
+    },
+    {
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 9.57
+    },
+    {
+      "test": "citadel-tempo.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 23.59
+    },
+    {
+      "test": "citadel-progression.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.06
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 105.17
+    },
+    {
+      "test": "citadel-cannon.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.56
+    },
+    {
+      "test": "citadel-cannon-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 59.74
+    },
+    {
+      "test": "citadel-battery-choice.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.66
+    },
+    {
+      "test": "citadel-formation-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 80.25
+    },
+    {
+      "test": "citadel-cannon-lesson.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.36
+    },
+    {
+      "test": "citadel-rockets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.74
+    },
+    {
+      "test": "citadel-rocket-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 81.24
+    },
+    {
+      "test": "citadel-rocket-rhythm.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.85
+    },
+    {
+      "test": "citadel-scene-choice.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 44.31
+    },
+    {
+      "test": "citadel-battle-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.76
+    },
+    {
+      "test": "citadel-battle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 15.26
+    },
+    {
+      "test": "citadel-growth-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.69
+    },
+    {
+      "test": "citadel-growth-payoff-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 83.7
+    },
+    {
+      "test": "citadel-growth-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 21.78
+    },
+    {
+      "test": "citadel-retry-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 50.85
+    },
+    {
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 40.55
+    },
+    {
+      "test": "citadel-command-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 46.26
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.71
+    },
+    {
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 16.39
+    },
+    {
+      "test": "citadel-refit-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 79.47
+    },
+    {
+      "test": "citadel-command-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.57
+    },
+    {
+      "test": "citadel-value-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 126.56
+    },
+    {
+      "test": "citadel-expedition-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.55
+    },
+    {
+      "test": "citadel-expedition-pace-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 233.15
+    },
+    {
+      "test": "citadel-expedition-pace-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1144.68
+    },
+    {
+      "test": "citadel-expedition-tactics.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.35
+    },
+    {
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2085.51
+    },
+    {
+      "test": "citadel-battle-intel.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.99
+    },
+    {
+      "test": "citadel-opening-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 929.18
+    },
+    {
+      "test": "citadel-opening-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.15
+    },
+    {
+      "test": "citadel-bridge-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 36.99
+    },
+    {
+      "test": "citadel-bridge-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 944.1
+    },
+    {
+      "test": "citadel-loot-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.18
+    },
+    {
+      "test": "citadel-middle-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 989.46
+    },
+    {
+      "test": "citadel-middle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 56.61
+    },
+    {
+      "test": "citadel-royal-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 285.77
+    },
+    {
+      "test": "citadel-royal-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 207.54
+    },
+    {
+      "test": "citadel-finale-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 211.39
+    },
+    {
+      "test": "citadel-finale-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 472.85
+    },
+    {
+      "test": "citadel-finale-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 20.4
+    },
+    {
+      "test": "citadel-expedition-finish.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 638.31
+    },
+    {
+      "test": "citadel-expedition-finish-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 256.98
+    },
+    {
+      "test": "citadel-expedition-finish-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 32.1
+    },
+    {
+      "test": "citadel-replay-variety.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 474.31
+    },
+    {
+      "test": "citadel-replay-variety-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 479.77
+    },
+    {
+      "test": "citadel-replay-variety-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 68.52
+    },
+    {
+      "test": "citadel-choice.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 243.02
+    },
+    {
+      "test": "citadel-flow.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 64.14
+    },
+    {
+      "test": "citadel-journey.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 29.41
+    },
+    {
+      "test": "citadel-playability.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1028.34
+    },
+    {
+      "test": "citadel-candidate.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 26.43
+    }
+  ],
+  "exportComplete": true
+}

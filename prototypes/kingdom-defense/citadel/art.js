@@ -307,6 +307,7 @@ const CitadelArt = (() => {
     c.globalAlpha=.17;c.fillStyle='#728450';c.fillRect(left,top,w,h);c.globalAlpha=1;
     if(assets.tree?.width)for(const t of scenery(level,s.routeVersion??1)){c.fillStyle='#263b2d26';c.beginPath();c.ellipse(t.x+4,t.y+1,t.size*.4,8,0,0,Math.PI*2);c.fill();sprite(c,'tree',t.x,t.y-t.h/(2*projection),t.size,t.h);}
     const covering=new Set(planning?[]:s.heads.filter(h=>h.lane&&CitadelModel.targets(s,h.lane).length).map(h=>h.lane));
+    const coverageByLane=new Map((planning?[]:CitadelModel.commandCoverage(s)).map(t=>[t.lane,t])),threatByLane=new Map((planning?[]:CitadelModel.threats(s)).map(t=>[t.lane,t]));
     for(const lane of s.lanes) {
       const r=CitadelModel.route(s,lane);
       road(c,r);
@@ -319,9 +320,9 @@ const CitadelArt = (() => {
       c.strokeStyle='#50442f';c.lineWidth=3;c.beginPath();c.moveTo(x,y+8);c.lineTo(x,y+18);c.stroke();
       box(c,x,y-3,48,22,'#493c29',covering.has(lane)?materials.gold:'#98815a');label(c,CitadelConfig.directions[lane].name,x,y-3,12,covering.has(lane)?KINGDOM_UI.gold:KINGDOM_UI.cream);
       }
-      const coverage=planning?null:CitadelModel.commandCoverage(s).find(t=>t.lane===lane);
+      const coverage=coverageByLane.get(lane);
       if(coverage){const at=CitadelConfig.sampleRoute(r,CitadelConfig.entryDistance(r,195));label(c,coverage.focused?'集火':`留守${coverage.heads}座`,at.x,at.y-22,13,coverage.focused?KINGDOM_UI.gold:coverage.heads?KINGDOM_UI.cream:KINGDOM_UI.danger);}
-      const threat=planning?null:CitadelModel.threats(s).find(t=>t.lane===lane);
+      const threat=threatByLane.get(lane);
       if(threat?.distance<150){const at=CitadelConfig.sampleRoute(r,r.length-120),px=at.x,py=at.y;label(c,threat.distance<100?'城门告急':'敌军逼近',px,py-35,16,threat.distance<100?'#ffe1a3':'#f9e7b5');}
     }
     c.fillStyle=planning?'#efdba507':'#efdba503';c.strokeStyle=planning?'#e8dab96b':'#e0d6ad3d';c.lineWidth=1.4;c.setLineDash([5,10]);

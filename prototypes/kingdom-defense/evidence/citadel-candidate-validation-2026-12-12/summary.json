@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-12",
+  "baseline": "fa579695",
+  "branch": "codex/kingdom-assembly-chapter-one",
+  "singleFullFinalSourceRun": true,
+  "passed": 81,
+  "total": 81,
+  "validationSnapshotHash": "46b0cfd43494ec10de9dbb2b73c77abb3ca4565d1a18fb72733f3b7860d3f362",
+  "frozenFiles": "frozen-files.json",
+  "frozenFileCount": 226,
+  "frozenFilesUnchangedAfterValidation": true,
+  "checks": "checks.json",
+  "logs": "full-checks/",
+  "method": "One full disposable-copy frozen-source run, actual model campaigns/source canvas/generated wx with simulated APIs. Browser visible-only independent trials. No physical device or human retention claim.",
+  "coverage": {
+    "browserContinuousOpeningMaps": 3,
+    "browserKeyMaps": [
+      7,
+      10,
+      15,
+      20
+    ],
+    "renderStressMaps": [
+      9,
+      15,
+      18,
+      20
+    ],
+    "canvasTraceComparisons": 18,
+    "roadQueriesBefore": 4,
+    "roadQueriesAfter": 1,
+    "lifecycleCases": 10,
+    "lifecycleWidths": [
+      568,
+      667
+    ],
+    "actualOrderRemainingDisplayed": true,
+    "nativeColdWaveCaption": true,
+    "hubLinkSourcesVerified": true
+  },
+  "delivery": {
+    "rawBytes": 1668526,
+    "baselineRawBytes": 1667866,
+    "increaseBytes": 660,
+    "mediaBytes": 1214750,
+    "images": 11,
+    "sounds": 9,
+    "newMediaBytes": 0,
+    "adsEnabled": false,
+    "uploaded": false,
+    "published": false,
+    "buildHash": "694abe4a423a33c09214050391f26ff759c9725b733a059c7e5606ebf3497024",
+    "buildMatchesSourceAndMeasuredHash": true,
+    "playableHub": "candidate.html",
+    "hubIncludedInWeChatPackage": false
+  },
+  "limits": [
+    "No-op canvas CPU timings exclude raster/GPU and physical storage delay; not phone FPS.",
+    "Timings vary with desktop load; only repeated-query count and render equivalence are asserted.",
+    "Agent browser interaction gaps can miss command windows; actual successful and missed attempts distinguished in browser-review.json.",
+    "Physical device, human first-play experience, real advertising and final default-classic mode selection deferred."
+  ]
+}
