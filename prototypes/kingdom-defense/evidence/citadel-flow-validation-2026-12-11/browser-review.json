@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "method": "Existing local in-app browser, actual visible canvas and accessibility controls, independent trials that earn previous progress in memory. Cropped screenshots derived from actual 568x320 game canvas. No browser storage or internal game state injection.",
+  "width": 568,
+  "observations": [
+    {
+      "area": "target",
+      "selected": "废投石",
+      "chargesBefore": 2,
+      "chargesAfter": 2,
+      "absentHornDisabled": true,
+      "screenshot": "target-568.jpg"
+    },
+    {
+      "area": "lossLoadout",
+      "actualDominantLoss": "投石",
+      "freeLoadoutDirect": true,
+      "sameEncounterRetryButton": "换装后重守",
+      "screenshot": "loadout-568.jpg"
+    },
+    {
+      "area": "firstGrowth",
+      "observed": "攻击Lv.1→Lv.2，箭力28→40，永久保存，自动成长提示",
+      "screenshot": "growth-568.jpg"
+    }
+  ],
+  "livePageChecked": "http://127.0.0.1:4189/prototypes/kingdom-defense/replay-variety-trial.html?scene=cannon20&moment=battle&wave=3&w=667",
+  "livePageStatus": "Paused for the user; 30/30 castle; continue button available.",
+  "errorLogs": [],
+  "limits": [
+    "Desktop browser only; no physical phone.",
+    "No human comprehension, retention or ad fill claim."
+  ]
+}

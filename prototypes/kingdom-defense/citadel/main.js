@@ -12,7 +12,7 @@ function syncCitadelControls(controls, summary) {
     button.type = 'button'; button.textContent = control.label;
     button.dataset.action = control.id; button.disabled = control.disabled;
     if (control.detail) button.setAttribute('aria-description', control.detail);
-    if (control.id.startsWith('lane:') || control.id.startsWith('weapon:')) button.setAttribute('aria-pressed', String(control.selected));
+    if (control.id.startsWith('lane:') || control.id.startsWith('weapon:') || control.id.startsWith('target:')) button.setAttribute('aria-pressed', String(control.selected));
     button.style.cssText = `left:${control.x}px;top:${control.y}px;width:${control.w}px;height:${control.h}px`;
     // The canvas needs the exact point for minimap taps and drags. Keep the
     // semantic button focusable so keyboard activation still returns home.

@@ -2,6 +2,36 @@
 
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
+  const lessonIds=['growth','heads','dismantle','command'];
+  function lesson(s,p,seen=[]){
+    if(!s||p.cleared.includes(2))return null;
+    const pending=id=>!p.lessons?.includes(id)&&!seen.includes(id),preparing=s.phase==='workshop';
+    if(preparing&&s.growth&&pending('growth'))return {id:'growth',text:'工料自动升级城防 · 成长跨关保留'};
+    const trial=CitadelModel.showcaseNotice(s);
+    if(pending('heads')&&s.heads.length>=2&&(preparing&&s.growth&&s.growth.to.heads>s.growth.from.heads||trial?.fulfilled&&CitadelConfig.showcases[s.showcase?.id]?.kind==='heads'))return {id:'heads',text:'新增弩头自动分守 · 多路可以同时攻击'};
+    if(s.phase!=='wave')return null;
+    const dismantled=CitadelModel.dismantleNotice(s);
+    if(pending('dismantle')&&dismantled)return {id:'dismantle',text:dismantled.text};
+    if(pending('command')&&s.command?.charges>0&&!s.command.remaining&&CitadelModel.threats(s).length)return {id:'command',text:'先选目标，再点道路 · 集火4秒，其余路减防'};
+    return null;
+  }
+  function resultNext(s,p){
+    if(s.phase==='lost'){const loss=CitadelModel.debrief(s);return {kind:'loadout',id:'workshop',detail:loss.dominant==='stone'?'投石最多 · 免费换装再试':loss.dominant==='vehicle'?'撞城最多 · 免费换装再试':loss.dominant==='infantry'?'漏兵最多 · 免费换装再试':'免费换装 · 重守原编队'};}
+    if(s.phase!=='won')return null;
+    const reward=s.armoryReward?.[0],upgrade=reward&&reward.item!==p.item&&CitadelConfig.armoryUpgrades.find(u=>u.item===reward.item);
+    if(upgrade)return {kind:'equip',id:'reward-equip',detail:`先装备${upgrade.name} · 下一关试用`};
+    if(s.level<CitadelConfig.levels.length-1){
+      const next=s.level+1,item=`${p.item}-2`,trial=CitadelConfig.itemRank(p)>=2&&p.showcases?.[item]==='pending'?CitadelConfig.showcases[item]:p.showcases?.[`heads-${p.heads}`]==='pending'?CitadelConfig.showcases[`heads-${p.heads}`]:null;
+      return {kind:'next',id:'next',detail:trial?`新武装待试 · ${trial.title}`:p.cannonLesson==='pending'?'守城炮已解锁 · 下关可试':CitadelConfig.levels[next].waves[0].title};
+    }
+    const c=campaign(p),g=CitadelConfig.replayGoals.find(g=>g.id===c.nextGoal);
+    return {kind:'campaign',id:'campaign',detail:c.next!==null?`挑战第${c.next+1}关30城防`:g?`${g.name} · ${replayStatus(p,g).base?'进阶':'基础'}`:'全目标已达成 · 可刷新战果'};
+  }
+  function bonusOutlook(p){
+    const before=CitadelConfig.nextGrowth(p);if(!before)return null;
+    const next=copy(p);next.materials+=60;let n,count=0;while((n=CitadelConfig.nextGrowth(next))&&next.materials>=n.cost){next.materials-=n.cost;next[n.kind]++;count++;}
+    return count?`可自动完成${count}次成长`:`距${before.name}还差${before.cost-next.materials}工料`;
+  }
   const betterRecord=(a,b)=>(a.value<=a.limit)!==(b.value<=b.limit)?a.value<=a.limit:a.value<b.value;
   const empty=()=>({version:1,campaignVersion:3,revision:0,serial:0,materials:40,attack:0,speed:0,heads:1,weapon:'base',core:'none',item:'none',
     unlocked:0,cleared:[],bestLives:{},replays:{},unlocks:['base','none'],muted:false,active:null,
@@ -41,6 +71,7 @@ const CitadelProgress = (() => {
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
     if(p.campaignVersion!==undefined&&![1,2,3].includes(p.campaignVersion))return false;
+    if(p.lessons!==undefined&&(!Array.isArray(p.lessons)||p.lessons.length>lessonIds.length||new Set(p.lessons).size!==p.lessons.length||p.lessons.some(id=>!lessonIds.includes(id))))return false;
     if(p.cannonLesson!==undefined&&(!['pending','done'].includes(p.cannonLesson)||!CitadelConfig.artilleryCount(p)))return false;
     if(p.rockets!==undefined&&(!CitadelConfig.validRocketStock(p.rockets)||!CitadelConfig.artilleryCount(p)))return false;
     if(p.showcases!==undefined&&(!p.showcases||Array.isArray(p.showcases)||typeof p.showcases!=='object'||Object.entries(p.showcases).some(([id,value])=>!CitadelConfig.showcases[id]||!['pending','done'].includes(value))))return false;
@@ -166,8 +197,10 @@ const CitadelProgress = (() => {
       unlockShowcases(p,before);
       recordGrowth(s,before,p);
     }
-    function save(state,muted=profile?.muted??false) {
+    function save(state,muted=profile?.muted??false,lessons=[]) {
       if(!profile)load();const p=copy(profile);
+      if(!Array.isArray(lessons)||lessons.some(id=>!lessonIds.includes(id)))throw new Error('首次提示记录无效');
+      if(lessons.length)p.lessons=[...new Set([...(p.lessons??[]),...lessons])];
       if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
     }
@@ -255,5 +288,5 @@ const CitadelProgress = (() => {
     }
     return {load,save,launch,retry,rematch,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice};
+  return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,bonusOutlook};
 })();

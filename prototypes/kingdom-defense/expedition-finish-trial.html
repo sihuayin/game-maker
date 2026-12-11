@@ -24,13 +24,13 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261211-finish"></script>
-  <script src="citadel/model.js?v=20261211-finish"></script>
-  <script src="citadel/progress.js?v=20261211-finish"></script>
+  <script src="citadel/config.js?v=20261211-flow"></script>
+  <script src="citadel/model.js?v=20261211-flow"></script>
+  <script src="citadel/progress.js?v=20261211-flow"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261211-finish"></script>
-  <script src="citadel/app.js?v=20261211-finish"></script>
+  <script src="citadel/art.js?v=20261211-flow"></script>
+  <script src="citadel/app.js?v=20261211-flow"></script>
   <script>
 // Earn real prior maps in isolated memory; the player build's rules run here.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
@@ -77,7 +77,7 @@ const trialControls=document.getElementById('game-controls'),trialStatus=documen
 trialApp=CitadelApp.start({document,window,Image,localStorage:storage,requestAnimationFrame:fn=>requestAnimationFrame(fn),onControls(controls,summary){
  const focused=document.activeElement?.dataset?.action;
  trialControls.replaceChildren(...controls.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.label;b.disabled=c.disabled;b.dataset.action=c.id;b.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`;
- if(c.detail)b.setAttribute('aria-description',c.detail);if(c.id.startsWith('lane:')||c.id.startsWith('weapon:'))b.setAttribute('aria-pressed',String(c.selected));if(c.id==='minimap')b.style.pointerEvents='none';
+ if(c.detail)b.setAttribute('aria-description',c.detail);if(c.id.startsWith('lane:')||c.id.startsWith('weapon:')||c.id.startsWith('target:'))b.setAttribute('aria-pressed',String(c.selected));if(c.id==='minimap')b.style.pointerEvents='none';
  let press,moved=false;b.onpointerdown=e=>{press={x:e.clientX,y:e.clientY};moved=false;};b.onpointermove=e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)moved=true;};b.onpointercancel=()=>{press=null;moved=true;};
  b.onclick=e=>{if(e.detail===0||!moved)trialApp.dispatch(c.id);press=null;};if(focused===c.id)queueMicrotask(()=>b.focus({preventScroll:true}));return b;}));trialStatus.textContent='独立'+scene.title+'试守，刷新可重试，不保存至正式进度。'+summary;
 }});

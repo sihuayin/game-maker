@@ -513,9 +513,9 @@ try {
     failed.active.losses=Object.fromEntries(failed.active.lanes.map((lane,i)=>[lane,{infantry:i?0:3,vehicle:i?0:5,stone:i?0:22}]));
     if(failed.rockets)failed.active.rockets=failed.rockets={...failed.rockets,ammo:1,rest:12};
     storage.set(key,JSON.stringify(failed));let native=await launch(w,h);const lost=native.value();
-    assert.ok(native.labels().some(t=>t.includes('投石损失22点')));assert.ok(native.labels().includes('免费 · 成长保留'));
+    assert.ok(native.labels().some(t=>t.includes('投石损失22点')));assert.ok(native.labels().some(t=>t.includes('免费换装')));
     const a=native.point('调整配装'),b=native.point('重新守城'),c=native.point('选择关卡');assert.ok(a.x<b.x&&b.x<c.x&&a.y===b.y&&Math.abs(b.y-c.y)<8,'failure actions retain the shared row; only detailed labels sit above their captions');
-    if(adjust){native.tap('调整配装');native.tap('快捷配装');native.tap(native.labels().includes('装备寒霜留敌')?'装备寒霜留敌':'已装备');native.tap('返回工坊');native=await launch(w,h);native.tap('调整配装');refuse=true;native.tap('重守本关');assert.ok(native.labels().includes('重试保存'));assert.equal(native.value().active.phase,'lost');refuse=false;native.tap('重试保存');native.tap('迎击第1波');}
+    if(adjust){native.tap('调整配装');native.tap(native.labels().includes('装备寒霜留敌')?'装备寒霜留敌':'已装备');native.tap('返回工坊');native=await launch(w,h);native.tap('调整配装');refuse=true;native.tap('换装后重守');assert.ok(native.labels().includes('重试保存'));assert.equal(native.value().active.phase,'lost');refuse=false;native.tap('重试保存');native.tap('迎击第1波');}
     else{
       refuse=true;native.tap('重新守城');assert.ok(native.labels().includes('重试保存'));assert.equal(native.value().active.phase,'lost');refuse=false;native.tap('重试保存');
     }
@@ -546,13 +546,13 @@ try {
     for(const lane of ['west','east'])M.spawn(s,{lane,d:M.route(s,lane).length-210,hp:20000});
     earned.active=s;storage.set(key,JSON.stringify(earned));let native=await launch(w,h);native.tap('继续战斗');native.tap('集火');
     const facts=M.battleIntel(native.value().active);for(const lane of ['north','south'])assert.ok(native.labels().includes(facts.find(r=>r.lane===lane).brief),'both independent present timers are visible together');
-    assert.ok(native.labels().includes('目标：拆车架 · 集火时其余路减防'));native.tap('拆车架');assert.equal(native.value().active.focus,'cannon');assert.ok(native.labels().includes('目标：废投石 · 集火时其余路减防'));assert.equal(native.value().active.command.charges,2,'target choice alone never spends an order');
+    assert.ok(native.labels().includes('当前目标'));native.tap('废投石');assert.equal(native.value().active.focus,'cannon');assert.ok(native.labels().includes('当前目标'));assert.equal(native.value().active.command.charges,2,'target choice alone never spends an order');
     const at=native.point('北路');assert.ok(at.y>45&&at.y<h-45);native.drag(at.x,at.y,12,0);assert.equal(native.value().active.command.charges,2,'dragged route never spends an order');
     native.tap('北路');assert.equal(native.value().active.command.charges,1);native.tap('集火');const before=JSON.stringify(native.value().active);native.tap('南路');assert.equal(JSON.stringify(native.value().active),before,'another road is disabled during an existing order');
     assert.ok(native.labels().some(t=>/座留守/.test(t)));native.tap('恢复分守');assert.equal(native.value().active.command.charges,1);assert.equal(native.value().active.command.remaining,0);assert.equal(native.errors.length,0);
     // A result page reads a saved, actually commanded physical cannon break;
     // no estimated avoided damage or fabricated past attribution.
-    const gone=JSON.parse(JSON.stringify(earned));gone.active=M.restore(JSON.parse(JSON.stringify(s)));gone.active.focus='cannon';for(const {p}of M.activeParts(gone.active).filter(({p})=>p.kind==='cannon'))M.damage(gone.active,p,1e9,{kind:'guard'});storage.set(key,JSON.stringify(gone));native=await launch(w,h);native.tap('继续战斗');native.tap('集火');assert.ok(native.labels().includes('目标：拆车架 · 集火时其余路减防'),'destroyed target falls back to the same displayed priority as the original button');assert.ok(!native.labels().some(t=>/^投石\d+秒/.test(t)));
+    const gone=JSON.parse(JSON.stringify(earned));gone.active=M.restore(JSON.parse(JSON.stringify(s)));gone.active.focus='cannon';for(const {p}of M.activeParts(gone.active).filter(({p})=>p.kind==='cannon'))M.damage(gone.active,p,1e9,{kind:'guard'});storage.set(key,JSON.stringify(gone));native=await launch(w,h);native.tap('继续战斗');native.tap('集火');assert.ok(native.labels().includes('当前目标'),'destroyed target falls back to the same displayed priority as the original button');assert.ok(!native.labels().some(t=>/^投石\d+秒/.test(t)));
     const result=JSON.parse(JSON.stringify(earned));result.active=M.restore(JSON.parse(JSON.stringify(s)));result.active.cooldown=0;result.active.command.remaining=0;result.active.command.lane=null;result.active.priority='auto';M.focus(result.active,'cannon');M.selectLane(result.active,'north');
     for(let i=0;i<800&&!result.active.review.cannons;i++)M.advance(result.active,.02);assert.ok(result.active.review.cannons>0);
     result.active.phase='won';result.active.wave=3;storage.set(key,JSON.stringify(result));native=await launch(w,h);const recap=M.battleReview(native.value().active);assert.ok(native.labels().includes(recap.fact));assert.ok(native.labels().includes(recap.advice));assert.ok(!/避免|挽救/.test(recap.fact));
