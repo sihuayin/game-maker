@@ -1,0 +1,16 @@
+Revisit losses: [{"gear":"control","formation":"mixed","seed":2,"level":15,"entry":{"attack":12,"speed":11,"heads":4},"grown":{"attack":14,"speed":14,"heads":4},"first":{"result":"lost","lives":0,"seconds":51.72,"leaks":0,"stoneHits":6,"reinforcements":2,"orders":0},"revisit":{"result":"lost","lives":0,"seconds":51.6,"leaks":0,"stoneHits":6,"reinforcements":1,"orders":0}}]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: earned endgame attributes revisit old maps without orders or ads
+    at file:///private/var/folders/mh/325x9glj5mgbdhsnm0wnp7lw0000gn/T/kingdom-citadel-release-AlqGXQ/kingdom-defense/tests/citadel-value-campaign.test.mjs:44:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

@@ -184,6 +184,7 @@ const CitadelProgress = (() => {
       p.active=CitadelModel.create(s.level,p,`citadel-${p.serial}`,s.seed);
       // A retry retains the encounter and its recorded challenge limits. Earned
       // growth and spent ammunition come from the latest failed checkpoint.
+      if(s.refit)p.active.refit={...copy(s.refit),selected:null};
       delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
       return write(p);
     }

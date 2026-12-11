@@ -19,11 +19,11 @@ function fixture(id,gear={}){
  M.begin(s,{...p,...gear});s.phase='wave';s.queue=[{at:999,lane:'north',hp:1}];s.guardCooldown=999;s.cooldown=999;s.cannonReadyAt=999;return s;
 }
 function victim(s,offset=0){M.spawn(s,{lane:'north',d:M.route(s,'north').length-190,hp:10000});const e=s.enemies.at(-1);e.x+=offset;e.speed=0;return e;}
-for(const [id,partScale,infantryScale]of [['hammer',1.4,.8],['chisel',1.65,1]]){
+for(const [id,partScale,infantryScale]of [['hammer',1.4,.9],['chisel',1.65,1]]){
  const s=fixture(id),e=victim(s),m=M.makeMachine(s,{type:'ram',lane:'east',d:M.route(s,'east').length-190,hp:10000,shield:10000});
  const t=m.parts.find(p=>p.kind==='shield');M.damage(s,t,100,{kind:'main',shot:1});assert.equal(10000-t.hp,100*partScale);
  M.damage(s,e,100,{kind:'main',shot:2});assert.equal(10000-e.hp,100*infantryScale);
- const hull=m.parts[0];M.damage(s,hull,100,{kind:'main',shot:3});assert.equal(10000-hull.hp,id==='chisel'?85:140);
+ const hull=m.parts[0];M.damage(s,hull,100,{kind:'main',shot:3});assert.equal(10000-hull.hp,id==='chisel'?92:140);
  const old=e.hp;M.damage(s,e,100,{kind:'main',rocket:true});assert.equal(old-e.hp,100,'bonus rockets keep their original damage');
 }
 for(const id of ['chill','resin']){
@@ -44,7 +44,7 @@ for(const id of ['shards','sparks']){
 for(const battery of ['bows','mixed']){
  const s=fixture('shards',{battery}),e=victim(s);s.cooldown=0;s.cannonReadyAt=0;
  for(let i=0;i<150&&!(battery==='mixed'?s.stats.cannonShots:s.stats.headShots);i++)M.advance(s,.02);
- assert.ok(s.stats.shots);if(battery==='mixed')assert.ok(s.cannonReadyAt-s.clock>C.cannonReload(s.loadout)*1.1);else assert.ok(s.cooldown>C.interval(s.loadout.speed,4)*1.1);
+ assert.ok(s.stats.shots);if(battery==='mixed')assert.ok(s.cannonReadyAt-s.clock>C.cannonReload(s.loadout)*1.04);else assert.ok(s.cooldown>C.interval(s.loadout.speed,4)*1.04);
 }
 const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>{if(refuse)throw Error('full');memory.set(k,v);}};let refuse=false;
 let profile=copy(p);profile.active=M.create(6,p,'saved',2);profile.active.wave=1;memory.set(P.key,JSON.stringify(profile));let store=P.create(storage),loaded=store.load(),stale=copy(loaded.active);const before=copy(loaded),choice=loaded.active.refit.offer[0];

@@ -1,0 +1,35 @@
+{
+  "method": "Real fired projectiles/physical vehicle parts, factual coverage, stronger slow movement and exact previous six v1 card continuations; no human or device claims.",
+  "legacy": [
+    {
+      "id": "hammer",
+      "frames": 700,
+      "exact": true
+    },
+    {
+      "id": "chisel",
+      "frames": 700,
+      "exact": true
+    },
+    {
+      "id": "shards",
+      "frames": 700,
+      "exact": true
+    },
+    {
+      "id": "sparks",
+      "frames": 700,
+      "exact": true
+    },
+    {
+      "id": "chill",
+      "frames": 700,
+      "exact": true
+    },
+    {
+      "id": "resin",
+      "frames": 700,
+      "exact": true
+    }
+  ]
+}

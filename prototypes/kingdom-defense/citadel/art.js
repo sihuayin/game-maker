@@ -319,6 +319,8 @@ const CitadelArt = (() => {
       c.strokeStyle='#50442f';c.lineWidth=3;c.beginPath();c.moveTo(x,y+8);c.lineTo(x,y+18);c.stroke();
       box(c,x,y-3,48,22,'#493c29',covering.has(lane)?materials.gold:'#98815a');label(c,CitadelConfig.directions[lane].name,x,y-3,12,covering.has(lane)?KINGDOM_UI.gold:KINGDOM_UI.cream);
       }
+      const coverage=planning?null:CitadelModel.commandCoverage(s).find(t=>t.lane===lane);
+      if(coverage){const at=CitadelConfig.sampleRoute(r,CitadelConfig.entryDistance(r,195));label(c,coverage.focused?'集火':`留守${coverage.heads}座`,at.x,at.y-22,13,coverage.focused?KINGDOM_UI.gold:coverage.heads?KINGDOM_UI.cream:KINGDOM_UI.danger);}
       const threat=planning?null:CitadelModel.threats(s).find(t=>t.lane===lane);
       if(threat?.distance<150){const at=CitadelConfig.sampleRoute(r,r.length-120),px=at.x,py=at.y;label(c,threat.distance<100?'城门告急':'敌军逼近',px,py-35,16,threat.distance<100?'#ffe1a3':'#f9e7b5');}
     }
@@ -405,7 +407,7 @@ const CitadelArt = (() => {
       if(f.kind==='stone-shot'&&Number.isFinite(f.tx)){c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo((f.x+f.tx)/2,(f.y+f.ty)/2-70,f.tx,f.ty);c.stroke();}
       if(f.kind==='summon'&&canLabel){label(c,'援军出动',f.x,f.y-34-t*12,14);textCells.add(cell);}
       if(['fracture','relay','freeze'].includes(f.kind)&&canLabel){label(c,{fracture:'裂损 · 车架重创',relay:'殉爆接力',freeze:'寒霜冻结'}[f.kind],f.x,f.y-35-t*12,14,color);textCells.add(cell);}
-      if(f.kind==='break'){if(canLabel){label(c,f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,16);textCells.add(cell);}c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<(reduced?2:5);i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
+      if(f.kind==='break'){if(canLabel){label(c,f.order?(f.stoppedRush?'集火破盾 · 冲锋中止':f.name==='号角'?'集火断援':f.name==='投石架'?'集火废炮':f.name==='木盾'?'集火破盾':'集火拆车'):f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,16);textCells.add(cell);}c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<(reduced?2:5);i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
       if(f.kind==='machine-break'&&canLabel){label(c,'攻城车解体',f.x,f.y-45-t*22,20);textCells.add(cell);}
       c.globalAlpha=1;
     }

@@ -8,7 +8,7 @@ const CitadelConfig = (() => {
   const encounterVersion=2;
   const commandLevels=[6,9,14];
   const commandSpec=index=>commandLevels.includes(index)||index===5?{version:1,seconds:4,charges:2,...(index===5?{training:true}:{})}:null;
-  const refits={
+  const legacyRefits={
     hammer:{family:'siege',name:'重锤铁箍',gain:'部件伤害＋40%',cost:'步兵伤害－20%',parts:1.4,infantry:.8,mark:'铁'},
     chisel:{family:'siege',name:'凿盾箭头',gain:'木盾伤害＋65%',cost:'车架伤害－15%',shield:1.65,hull:.85,mark:'凿'},
     shards:{family:'crowd',name:'碎片弹头',gain:'首击溅伤附近2兵',cost:'装填时间＋20%',radius:65,splash:.35,reload:1.2,mark:'散'},
@@ -16,6 +16,15 @@ const CitadelConfig = (() => {
     chill:{family:'control',name:'冷凝箭槽',gain:'命中减速1.2秒',cost:'弩炮伤害－12%',slow:1.2,frostExtra:1,power:.88,mark:'霜'},
     resin:{family:'control',name:'黏油箭槽',gain:'命中减速1.8秒',cost:'弩炮伤害－20%',slow:1.8,frostExtra:1.5,power:.8,mark:'油'},
   };
+  const refits={
+    hammer:{...legacyRefits.hammer,cost:'步兵伤害－10%',infantry:.9},
+    chisel:{...legacyRefits.chisel,cost:'车架伤害－8%',hull:.92},
+    shards:{...legacyRefits.shards,gain:'首击溅伤附近2兵',cost:'装填时间＋8%',splash:.5,reload:1.08},
+    sparks:{...legacyRefits.sparks,cost:'装填时间＋5%',splash:.35,reload:1.05},
+    chill:{...legacyRefits.chill,gain:'减速55%，持续1.5秒',cost:'弩炮伤害－6%',slow:1.5,slowFactor:.45,power:.94},
+    resin:{...legacyRefits.resin,gain:'减速65%，持续1.8秒',cost:'弩炮伤害－10%',slowFactor:.35,power:.9},
+  };
+  const refitSpec=(id,version=2)=>(version===1?legacyRefits:refits)[id]??null;
   function refitOffer(index,seed){
     if(!commandLevels.includes(index))return null;
     let x=((seed>>>0)^Math.imul(index+1,0x45d9f3b)^0x6d2b79f5)>>>0;
@@ -448,5 +457,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

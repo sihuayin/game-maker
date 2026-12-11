@@ -13,7 +13,7 @@ for(const level of [6,9,14])for(let wave=1;wave<=3;wave++){
  }
 }
 const armed={...P.empty(),attack:6,speed:6,heads:4,...C.loadouts.control,battery:'bows'};
-let s=M.create(6,armed,'command-unit');M.begin(s,armed);assert.deepEqual(copy(s.command),{version:1,charges:2,lane:null,remaining:0});
+let s=M.create(6,armed,'command-unit');M.begin(s,armed);assert.deepEqual(copy(s.command),{version:1,feedback:1,charges:2,lane:null,remaining:0});
 assert.equal(M.selectLane(s,'north'),false);s.phase='wave';s.queue=[];
 for(const lane of s.lanes)M.spawn(s,{lane,d:M.route(s,lane).length-200,hp:10000});
 const stock=copy(s.rockets??null),power=C.power(armed.attack);assert.ok(M.selectLane(s,'north'));assert.equal(s.command.charges,1);assert.equal(s.command.remaining,4);
