@@ -8,13 +8,13 @@ for(const file of ['config','model','progress'])vm.runInContext(execFileSync('gi
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),budgets=[],continuations=[];
 const strength=plan=>copy(plan.queue.map(({at,lane,stage,flank,...q})=>q)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
 for(let index=0;index<20;index++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
- const a=C.encounter(index,wave,seed),b=old.C.encounter(index,wave,seed);assert.deepEqual(strength(a),strength(b),'whole army count, health, armour, attacks and recruits retained');
+ const a=C.encounter(index,wave,seed),b=old.C.encounter(index,wave,seed);if(a.tacticsVersion){assert.deepEqual(strength({queue:a.queue.filter(q=>!q.kind)}),strength({queue:b.queue.filter(q=>!q.kind)}),'tactical finale retains the ordinary army');assert.equal(a.queue.length,b.queue.length);}else assert.deepEqual(strength(a),strength(b),'non-tactical waves retain whole-army strength');
  if(![16,18,19].includes(index)){assert.deepEqual(copy(a),copy(b));continue;}
  assert.equal(a.pacingVersion,1);assert.equal(a.queue.filter(q=>!q.kind).length,C.levels[index].waves[wave-1].count);assert.ok(a.queue.every(q=>q.at>=0));assert.deepEqual(copy(a),copy(C.encounter(index,wave,seed)));
  const travel=q=>C.entryDistance(C.route(C.levels[index].home,q.lane),C.attackRange)/(q.kind?C.vehicles[q.type].speed:C.troops[q.type].speed),arrival=q=>q.at+travel(q);
  assert.deepEqual(copy(a.groups.map(g=>g.id)),['advance','escort','surge']);
  const cars=a.queue.filter(q=>q.kind);
- if(index===16){const horns=cars.filter(q=>q.horn).sort((a,b)=>arrival(a)-arrival(b));assert.ok(arrival(horns[1])-arrival(horns[0])>.7&&arrival(horns[1])-arrival(horns[0])<1.2);}
+ if(index===16){const horns=cars.filter(q=>q.horn).sort((a,b)=>arrival(a)-arrival(b));const gap=arrival(horns[1])-arrival(horns[0]);assert.ok(a.tacticsVersion?gap>4.5&&gap<4.9:gap>.7&&gap<1.2);}
  if(index===18){const convoy=cars.map(arrival);assert.ok(Math.max(...convoy)-Math.min(...convoy)<1,'shield and recruitment arrive as one escort threat');const troops=a.queue.filter(q=>q.stage==='escort'&&!q.kind);assert.ok(troops.every(q=>Math.abs(arrival(q)-Math.min(...convoy))<3));}
  if(index===19){const cannon=cars.find(q=>q.fire),horn=cars.find(q=>q.horn);assert.ok(arrival(horn)-arrival(cannon)>5);assert.ok(a.queue.filter(q=>q.stage==='surge').every(q=>arrival(q)>arrival(horn)));}
  const state=M.create(index,P.empty(),'schedule',seed);state.wave=wave-1;M.begin(state,P.empty());assert.ok(M.valid(state));assert.ok(state.queue.every(q=>q.d===0));budgets.push({level:index+1,wave,seed,groups:copy(a.groups)});
@@ -37,5 +37,5 @@ const pressure=M.create(19,p,'pressure',2);M.begin(pressure,p);pressure.phase='w
 for(const [index,title]of [[16,'双号角错峰增援'],[18,'快兵与护送车合击'],[19,'投石先至，号角随后']])assert.equal(C.scout(index,1,2).headline,title);
 const badStage=M.create(18,p,'badstage',2);M.begin(badStage,p);badStage.queue[0].stage='wrong';assert.equal(M.valid(badStage),false);
 const spoiled=copy(s);spoiled.assault.contactAt=spoiled.waveClock+1;assert.equal(M.valid(spoiled),false);
-const out=new URL('../evidence/citadel-expedition-pace-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics.json',out),JSON.stringify({method:'Current versus frozen ce4fb8e7 armies: all 240 wave/seed budgets, 36 authored schedules, 3 exact old live continuations and actual contact/resume fixtures. No human or device claim.',budgets,continuations},null,2)+'\n');
-console.log('Citadel expedition pace: unchanged whole-army budgets, authored arrival differences, factual stage contact and legacy exact continuation passed.');
+const out=new URL('../evidence/citadel-expedition-pace-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics.json',out),JSON.stringify({method:'Current versus frozen ce4fb8e7 armies: all 240 wave/seed budgets (tactical finales retain ordinary infantry and vehicle count, with authored parts/recruits tested separately), 36 authored schedules, 3 exact old live continuations and actual contact/resume fixtures. No human or device claim.',budgets,continuations},null,2)+'\n');
+console.log('Citadel expedition pace: retained non-tactical budgets, authored arrival differences, factual stage contact and legacy exact continuation passed.');

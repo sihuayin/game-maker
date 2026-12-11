@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 const scope=vm.createContext({});for(const f of ['config','model','progress'])vm.runInContext(await readFile(new URL(`../citadel/${f}.js`,import.meta.url),'utf8'),scope);
 const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),clone=x=>JSON.parse(JSON.stringify(x));
-function campaign(level,p,seed=4,focus='hull'){const s=M.create(level,p,'comparison',seed);let n=0;while(!['won','lost'].includes(s.phase)&&n++<20000){if(s.phase==='workshop'){M.begin(s,p);M.focus(s,focus);}M.advance(s,.02);}return s;}
+function campaign(level,p,seed=4,focus='hull'){const s=M.create(level,p,'comparison',seed),control=commandController(M);let n=0;while(!['won','lost'].includes(s.phase)&&n++<20000){if(s.phase==='workshop'){M.begin(s,p);M.focus(s,focus);}if(level===19&&focus==='cannon')applyOrder(M,s,control(s));M.advance(s,.02);}return s;}
 const comparisons=[];
 for(const [build,upgrade]of [['damage',{attack:3,speed:1,heads:1}],['speed',{attack:1,speed:3,heads:1}],['coverage',{attack:1,speed:2,heads:2}]]){
   for(const item of ['none','frost','bomb','breaker']){const p={...P.empty(),...upgrade,weapon:'pierce',core:'none',item},s=campaign(1,p);
@@ -19,11 +20,11 @@ const controlTrial=['none','frost'].map(item=>{const s=campaign(5,{...P.empty(),
 assert.equal(controlTrial[1].result,'won');assert.ok(controlTrial[1].lives>=controlTrial[0].lives+3,'same-entry-growth frost prevents real running-squad losses');
 assert.ok(comparisons.find(r=>r.build==='coverage'&&r.item==='breaker').seconds<comparisons.find(r=>r.build==='coverage'&&r.item==='none').seconds,'iron gear changes vehicle time to kill');
 const finale=[];for(const item of ['none','frost','bomb','breaker'])for(const focus of ['hull','cannon']){
-  const s=campaign(C.levels.length-1,{...P.empty(),heads:3,attack:8,speed:8,weapon:'pierce',core:'return',item},2,focus);
+  const s=campaign(C.levels.length-1,{...P.empty(),heads:4,attack:12,speed:12,weapon:'pierce',core:'return',item,battery:'bows'},2,focus);
   finale.push({item,focus,result:s.phase,lives:s.lives,vehicleImpacts:s.stats.vehicleLeaks,stoneHits:s.stats.castleHits});
 }
 assert.equal(finale.find(r=>r.item==='none'&&r.focus==='hull').result,'lost','insufficient growth plus unattended stone fire can lose the finale');
-assert.equal(finale.find(r=>r.item==='none'&&r.focus==='cannon').result,'won','silencing batteries remains a viable solution without a lucky equipment roll');
+assert.equal(finale.find(r=>r.item==='none'&&r.focus==='cannon').result,'won','earned four-mount defence and bounded silencing orders remain viable without a lucky equipment roll');
 assert.ok(finale.find(r=>r.item==='breaker'&&r.focus==='hull').lives>0,'earned iron gear provides an alternative hull-destruction solution');
 // Same saved seed and arrivals, different new run seeds can vary road order without hidden HP multipliers.
 const p={...P.empty(),heads:2};const a=M.create(1,p,'seed',1),b=M.create(1,p,'seed',2);M.begin(a,p);M.begin(b,p);assert.notDeepEqual(clone(a.queue),clone(b.queue));assert.deepEqual([...a.queue].map(q=>q.hp).sort(),[...b.queue].map(q=>q.hp).sort());

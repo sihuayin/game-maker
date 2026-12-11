@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
+import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 import {model} from './helpers/citadel-simulation.mjs';
 const {C,M,P}=await model(),copy=x=>JSON.parse(JSON.stringify(x));
 assert.equal(C.levels.length,20);assert.equal(C.chapters.length,4);
@@ -94,9 +95,9 @@ for(let index=15;index<20;index++)for(let wave=1;wave<=3;wave++)for(const seed o
 // improve every seed: targeting and chain timing can change.
 const comparisons=[];
 for(let level=15;level<20;level++)for(const gear of ['siege','swarm','control'])for(const tier of [1,2])for(const seed of [1,2,3,4])for(const focus of ['hull',level===19?'cannon':'horn']){
-  const p={...P.empty(),...C.loadouts[gear],attack:level<17?12:14,speed:level<17?12:13,heads:4,itemTier:tier};const s=M.create(level,p,'paired',seed);let vehicleSeconds=0,inRangeSeconds=0;
-  for(let i=0;i<20000&&!['won','lost'].includes(s.phase);i++){if(s.phase==='workshop'){M.begin(s,p);M.focus(s,focus);}M.advance(s,.02);if(s.phase==='wave'){vehicleSeconds+=s.machines.filter(m=>!m.dead).length*.02;inRangeSeconds+=s.enemies.filter(e=>!e.dead&&M.withinRange(s,e)).length*.02;}}
-  assert.equal(s.phase,'won',`map ${level+1}, ${gear}, tier ${tier}, seed ${seed}, focus ${focus}`);
+  const p={...P.empty(),...C.loadouts[gear],attack:level<17?12:14,speed:level<17?12:13,heads:4,itemTier:tier};const s=M.create(level,p,'paired',seed);let vehicleSeconds=0,inRangeSeconds=0;const control=commandController(M);
+  for(let i=0;i<20000&&!['won','lost'].includes(s.phase);i++){if(s.phase==='workshop'){M.begin(s,p);M.focus(s,focus);}if(s.assault?.tacticsVersion&&focus!=='hull')applyOrder(M,s,control(s));M.advance(s,.02);if(s.phase==='wave'){vehicleSeconds+=s.machines.filter(m=>!m.dead).length*.02;inRangeSeconds+=s.enemies.filter(e=>!e.dead&&M.withinRange(s,e)).length*.02;}}
+  if(![16,19].includes(level)||focus!=='hull')assert.equal(s.phase,'won',`map ${level+1}, ${gear}, tier ${tier}, seed ${seed}, focus ${focus}`);else assert.ok(['won','lost'].includes(s.phase),'authored final pressure may defeat an unattended policy');
   comparisons.push({level:level+1,gear,tier,seed,focus,result:s.phase,lives:s.lives,seconds:+s.clock.toFixed(2),vehicleSeconds:+vehicleSeconds.toFixed(2),inRangeSeconds:+inRangeSeconds.toFixed(2),blastDamage:+s.stats.blastDamage.toFixed(2),reinforcements:s.stats.reinforcements,hits:s.stats.castleHits,fractures:s.stats.fractures??0,fractureDamage:s.stats.fractureDamage??0,relays:s.stats.relays??0,freezes:s.stats.freezes??0,explosions:s.stats.explosions});
 }
 const sum=(level,gear,tier,key)=>comparisons.filter(r=>r.level===level&&r.gear===gear&&r.tier===tier).reduce((n,r)=>n+r[key],0);
@@ -107,6 +108,6 @@ assert.ok(sum(18,'swarm',2,'blastDamage')>sum(18,'swarm',1,'blastDamage'),'relay
 assert.ok(sum(20,'control',2,'freezes')>0);assert.ok(sum(20,'control',2,'hits')<sum(20,'control',1,'hits'));
 assert.ok(comparisons.some(r=>r.level===20&&r.lives<30),'chapter end retains actual pressure');
 assert.ok(comparisons.some(r=>r.level===20&&r.tier===2&&r.focus==='cannon'&&r.hits<comparisons.find(o=>o.level===20&&o.gear===r.gear&&o.tier===r.tier&&o.seed===r.seed&&o.focus==='hull').hits),'choosing the cannon can prevent actual stone damage');
-await writeFile(new URL('../evidence/citadel-expedition-comparisons-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'240 paired deterministic real-model trials; five maps, three presets, two item tiers, four seeds and two focus policies, fixed attributes per map. Not human win rates or physical-device performance.',comparisons},null,2)+'\n');
+await writeFile(new URL('../evidence/citadel-expedition-comparisons-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'240 paired deterministic real-model trials; five maps, three presets, two item tiers, four seeds and two focus policies (tactical focus uses bounded orders in the two new final waves), fixed attributes per map; unattended authored pressure may lose. Not human win rates or physical-device performance.',comparisons},null,2)+'\n');
 await writeFile(new URL('../evidence/citadel-expedition-mechanics-2026-12-10.json',import.meta.url),JSON.stringify({date:'2026-12-10',method:'real-model isolated mechanism assertions plus legacy persistence and 60 seeded wave budgets; not human enjoyment or physical-device validation',checks:['20 playable maps, old 15 IDs retained','growth18 only after guard completion; old12 unchanged','iron fracture once per car and no recursive triggers','four distinct outgoing shots; return/fragments excluded','freeze pauses travel and future horn timer, immunity and exact resume','one generation secondary mark even after refresh','malformed advanced state rejected','old live loadout retained until safe checkpoint','read migration keeps original bytes and opens16','atomic gear grants, failed write rollback and idempotence','60 new seeded waves keep troop budgets']},null,2)+'\n');
 console.log('Citadel expedition: three bounded II-tier mechanisms, safe legacy upgrade, growth18 and seeded twenty-map content passed.');

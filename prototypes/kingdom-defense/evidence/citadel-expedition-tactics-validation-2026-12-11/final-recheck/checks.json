@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11T03:34:54.533Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "0217c5150148ee97ddce2f0333c1b41a252b61aba3f124cd56f79c2173c9bc3e",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.82
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 102.51
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 148.76
+    },
+    {
+      "test": "citadel-expedition-pace-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 211.91
+    },
+    {
+      "test": "citadel-expedition-tactics.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.08
+    },
+    {
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 277.39
+    }
+  ],
+  "exportComplete": true
+}

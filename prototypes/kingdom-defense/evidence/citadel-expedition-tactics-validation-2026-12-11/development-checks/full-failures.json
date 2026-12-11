@@ -1,0 +1,24 @@
+{
+  "report": "../full/checks.json",
+  "checks": [
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "failed",
+      "exitCode": 1,
+      "seconds": 6.1
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "failed",
+      "exitCode": 1,
+      "seconds": 83.8
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "failed",
+      "exitCode": 1,
+      "seconds": 107.36
+    }
+  ],
+  "resolution": "Original full snapshot retained. campaign-loop uses a stated four-mount earned-growth formation and bounded cannon policy; expedition retains idle failures but requires viable tactical policies; native fixture raises unlocked level and performs actual new final-wave commands. Corrected source rerun is in final-recheck; no player combat changes after the full snapshot."
+}

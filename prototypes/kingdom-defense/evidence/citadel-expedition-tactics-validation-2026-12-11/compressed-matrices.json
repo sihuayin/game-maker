@@ -1,0 +1,54 @@
+{
+  "method": "Lossless gzip mtime=0; decompression verified against original SHA256. Final current campaign/decision matrices remain readable in final-events; superseded snapshots are compressed.",
+  "files": [
+    {
+      "file": "full/citadel-difficulty-campaign-2026-12-10.json",
+      "compressed": "full/citadel-difficulty-campaign-2026-12-10.json.gz",
+      "originalBytes": 3986592,
+      "compressedBytes": 187943,
+      "sha256": "a516d29950d432a3f60b1d4048247ffe178aa3cad34e0baae2385ed477613ab8"
+    },
+    {
+      "file": "full/citadel-rhythm-experience-2026-12-10.json",
+      "compressed": "full/citadel-rhythm-experience-2026-12-10.json.gz",
+      "originalBytes": 2860004,
+      "compressedBytes": 137010,
+      "sha256": "b402a926fe178340ce18513e4eed3ae0413bfc02fa3ab211bf12e171630c8f8f"
+    },
+    {
+      "file": "full/citadel-battery-completion-2026-12-10/formation-campaigns.json",
+      "compressed": "full/citadel-battery-completion-2026-12-10/formation-campaigns.json.gz",
+      "originalBytes": 511684,
+      "compressedBytes": 29912,
+      "sha256": "d6195fbbc2c76292b7c8cc1ed76d7e9795dbbe3db1d74f52fd986a6060b7bd31"
+    },
+    {
+      "file": "full/citadel-expedition-tactics-validation-2026-12-11/decisions.json",
+      "compressed": "full/citadel-expedition-tactics-validation-2026-12-11/decisions.json.gz",
+      "originalBytes": 2641431,
+      "compressedBytes": 53711,
+      "sha256": "d3f9b323d42b34ba21764bc793e0b1dcef5da1a30f18a44ee09f8445135e892c"
+    },
+    {
+      "file": "full/citadel-expedition-tactics-validation-2026-12-11/campaigns.json",
+      "compressed": "full/citadel-expedition-tactics-validation-2026-12-11/campaigns.json.gz",
+      "originalBytes": 1613609,
+      "compressedBytes": 68966,
+      "sha256": "03e2475e907b0c13ee499284985e89c1d2339ca7045291476efe6ba7943258e3"
+    },
+    {
+      "file": "final-recheck/citadel-expedition-tactics-validation-2026-12-11/decisions.json",
+      "compressed": "final-recheck/citadel-expedition-tactics-validation-2026-12-11/decisions.json.gz",
+      "originalBytes": 2669222,
+      "compressedBytes": 58792,
+      "sha256": "1e6cb311b305388ea647e1581e6215f94c83e26349cfb841dfb24020c1831230"
+    },
+    {
+      "file": "final-recheck/citadel-expedition-tactics-validation-2026-12-11/campaigns.json",
+      "compressed": "final-recheck/citadel-expedition-tactics-validation-2026-12-11/campaigns.json.gz",
+      "originalBytes": 1613609,
+      "compressedBytes": 68966,
+      "sha256": "03e2475e907b0c13ee499284985e89c1d2339ca7045291476efe6ba7943258e3"
+    }
+  ]
+}

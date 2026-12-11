@@ -1,0 +1,484 @@
+{
+  "method": "Merged 57/57 acceptance: initial full snapshot 54/57; three older expectation/native-fixture failures retained unchanged and resolved by final six-suite recheck (6/6). That recheck also covers current mechanisms, trial bootstrap, 18 earned campaigns, 192 decision/ammunition comparisons and 48 growth replays. Final campaign report-only edit removes previous-wave events from each wave record and passes 1/1 again. Battle/config/app build sources unchanged from full snapshot; later edits affect offline checks and trial URL fallback; no claim that final source ran all 57 in one invocation. Physical phone and human enjoyment deferred; ads disabled.",
+  "sourceHash": "62b2f07c098604da1b99a8b302e45f762896cedb2beedcf0afc884c633526779",
+  "passed": 57,
+  "total": 57,
+  "package": {
+    "format": "kingdom-wechat-size/v1",
+    "method": "clean generated files, uncompressed; excludes project.config.json",
+    "buildHash": "c03d5afa3b31e19edc1e085035e432d5b5a061bb6ea9ec2a529cd532d415b263",
+    "packages": [
+      {
+        "name": "main",
+        "bytes": 405644,
+        "fileCount": 2,
+        "assetCount": 0
+      },
+      {
+        "name": "battle-assets",
+        "bytes": 1214750,
+        "fileCount": 21,
+        "assetCount": 11
+      }
+    ],
+    "totalBytes": 1620394
+  },
+  "checks": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-battery.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.3,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.82,
+      "sourceHash": "0217c5150148ee97ddce2f0333c1b41a252b61aba3f124cd56f79c2173c9bc3e",
+      "report": "final-recheck/checks.json"
+    },
+    {
+      "test": "citadel-curved-roads.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.37,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-landscape.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.4,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-spawn-points.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.5,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-long-march.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 42.44,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-difficulty.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 44.16,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 12.99,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-fifteen-levels.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.43,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.15,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.33,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-visual.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.12,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-rewarded.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.28,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-chapter-balance.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 18.28,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.22,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-vehicles.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.22,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-view.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-rhythm.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 18.21,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 102.51,
+      "sourceHash": "0217c5150148ee97ddce2f0333c1b41a252b61aba3f124cd56f79c2173c9bc3e",
+      "report": "final-recheck/checks.json"
+    },
+    {
+      "test": "citadel-experience.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 186.21,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-difficulty-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 124.85,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-growth-cadence.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.25,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-replay.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 63.07,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-phone-timing.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 13.74,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-tempo.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 31.77,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-progression.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.06,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 148.76,
+      "sourceHash": "0217c5150148ee97ddce2f0333c1b41a252b61aba3f124cd56f79c2173c9bc3e",
+      "report": "final-recheck/checks.json"
+    },
+    {
+      "test": "citadel-cannon.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.72,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-cannon-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 69.53,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-battery-choice.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.49,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-formation-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 97.63,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-cannon-lesson.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.62,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-rockets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.44,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-rocket-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 101.3,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-rocket-rhythm.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.38,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-scene-choice.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 60.23,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-battle-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 6.23,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-battle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 19.27,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-growth-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.97,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-growth-payoff-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 101.45,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-growth-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 26.29,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-retry-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 61.64,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 50.45,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-command-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 52.39,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.69,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 18.1,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-refit-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 87.32,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-command-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.85,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-value-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 145.97,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-expedition-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.58,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-expedition-pace-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 295.63,
+      "sourceHash": "9e06d320c027bf33848977692c191cb302cd03fe2b6bb40c73a6dce618f57ced",
+      "report": "full/checks.json"
+    },
+    {
+      "test": "citadel-expedition-pace-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 211.91,
+      "sourceHash": "0217c5150148ee97ddce2f0333c1b41a252b61aba3f124cd56f79c2173c9bc3e",
+      "report": "final-recheck/checks.json"
+    },
+    {
+      "test": "citadel-expedition-tactics.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.08,
+      "sourceHash": "0217c5150148ee97ddce2f0333c1b41a252b61aba3f124cd56f79c2173c9bc3e",
+      "report": "final-recheck/checks.json"
+    },
+    {
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 227.8,
+      "sourceHash": "62b2f07c098604da1b99a8b302e45f762896cedb2beedcf0afc884c633526779",
+      "report": "final-events/checks.json"
+    }
+  ]
+}

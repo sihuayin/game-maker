@@ -84,6 +84,10 @@ try {
     let saw=false;for(let i=0;i<1600&&!saw;i++){preview.step();saw=preview.labels().some(t=>t.startsWith('双角错峰')||t.startsWith('兵车合击')||t.startsWith('号角接援'));}
     assert.ok(saw,`${w}/${index+1}: actual contact shows the authored stage`);assert.equal(preview.errors.length,0);scoutingNative.push({width:w,level:index+1,headline});
   }
+  for(const [w,h]of [[568,320],[667,375]])for(const index of [16,19]){
+    const fixture={...P.empty(),materials:0,attack:13,speed:13,heads:4,unlocked:19,weapon:'pierce',core:'return',item:'breaker',unlocks:['base','none','pierce','fan','return','split','frost','bomb','breaker']};fixture.active=M.create(index,fixture,'native-final-scout',2);fixture.active.wave=2;storage.set(key,JSON.stringify(fixture));const preview=await launch(w,h);
+    assert.ok(preview.labels().some(t=>t.startsWith(C.scout(index,3,2).headline)));assert.ok(preview.labels().includes('本波2次集火'),'preparation states the existing limited action');assert.ok(!preview.labels().includes('战地改装'));
+  }
   storage.set(key,initialSave);game=await launch();
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
@@ -232,7 +236,7 @@ try {
   const improve=game.labels().find(t=>/^继续第\d+关$/.test(t));assert.ok(improve,'guard ending offers the newly opened expedition');
   game.tap(improve);assert.equal(game.value().active.level,Number(improve.match(/\d+/)[0])-1);
   assert.deepEqual(game.value().bestLives,JSON.parse(fullSave).bestLives,'replay retains earned campaign results');
-  const expeditionClears=[];
+  const expeditionClears=[],expeditionControl=commandController(M);
   for(let level=15;level<20;level++){
     assert.equal(game.value().active.level,level);
     game.tap('快捷配装');
@@ -241,6 +245,7 @@ try {
     game.tap('返回工坊');
     for(let i=0;i<12000&&!['won','lost'].includes(game.value().active.phase);i++){
       const start=game.labels().find(t=>/^迎击第\d波$/.test(t));if(start)game.tap(start);
+      const order=expeditionControl(game.value().active);if(order&&game.labels().includes('集火')){for(let j=0;j<3&&game.value().active.focus!==order.focus;j++)game.tap({hull:'拆车架',horn:'断援军',cannon:'废投石'}[game.value().active.focus]);game.tap(C.directions[order.lane].name);}
       game.step();
     }
     const p=game.value(),s=p.active;assert.equal(s.phase,'won',`native expedition map ${level+1}`);
@@ -415,8 +420,8 @@ try {
   for(let i=0;i<700;i++){game.listenStep();sawFastMarch||=game.labels().some(t=>t.includes('行军快进'));if(game.sounds.some(src=>src?.endsWith('/shoot-archer.wav'))){firstShotWall=(i+1)*.02;break;}}
   assert.ok(sawFastMarch);assert.ok(firstShotWall>7&&firstShotWall<11,`first actual bow shot arrives after safe march: ${firstShotWall}`);
   const commandTouch=[];
-  for(const [w,h]of [[568,320],[667,375]])for(const level of [6,9,14]){
-    const earned=JSON.parse(fullSave);earned.active=M.create(level,earned,`native-command-${w}-${level}`,2);M.begin(earned.active,earned);
+  for(const [w,h]of [[568,320],[667,375]])for(const level of [6,9,14,16,19]){
+    const earned=JSON.parse(fullSave);earned.unlocked=Math.max(earned.unlocked,level);earned.active=M.create(level,earned,`native-command-${w}-${level}`,2);if([16,19].includes(level))earned.active.wave=2;M.begin(earned.active,earned);
     for(let i=0;i<2500&&!M.threats(earned.active).length;i++)M.advance(earned.active,.02);
     storage.set(key,JSON.stringify(earned));let native=await launch(w,h);native.tap('继续战斗');native.tap('集火');assert.ok(native.labels().includes('集火4秒 · 本波剩2次'));
     const state=native.value().active,lane=M.threats(state)[0].lane,point=native.point(C.directions[lane].name);assert.ok(point.y>45&&point.y<h-45);
