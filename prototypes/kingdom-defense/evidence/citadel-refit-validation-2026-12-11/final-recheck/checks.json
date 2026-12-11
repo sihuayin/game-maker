@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11T01:39:40.151Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "c388d2b69dc7c4a3adf6718ee1764f36763afafb58f33e47798335483ca871ec",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 95
+    },
+    {
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 59.45
+    },
+    {
+      "test": "citadel-command-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 22.51
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.8
+    },
+    {
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 23.78
+    },
+    {
+      "test": "citadel-refit-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 35.36
+    }
+  ],
+  "exportComplete": true
+}

@@ -187,6 +187,14 @@ const CitadelProgress = (() => {
       delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
       return write(p);
     }
+    function chooseRefit(state,id){
+      if(!profile)load();
+      const saved=profile.active;
+      if(!state||state.runId!==saved?.runId||state.phase!=='workshop'||state.wave!==1||saved.phase!=='workshop'||saved.wave!==1)return {ok:false,profile:copy(profile)};
+      const p=copy(profile);
+      if(!CitadelModel.chooseRefit(p.active,id))return {ok:false,profile:copy(profile)};
+      return {ok:true,profile:write(p)};
+    }
     function resetTrial(){
       if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
       if(!profile)load();const p=empty(),before=attributes(p);p.showcases={};p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);recordGrowth(p.active,before,p);return write(p);
@@ -195,7 +203,7 @@ const CitadelProgress = (() => {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
       if(p.rockets)p.rockets=CitadelConfig.upgradeRocketStock(p.rockets);
-      p.active=CitadelModel.restore(state);CitadelModel.equip(p.active,p);
+      p.active=CitadelModel.restore(state);if(profile.active?.runId===state.runId&&profile.active.refit)p.active.refit=copy(profile.active.refit);CitadelModel.equip(p.active,p);
       return {ok:true,profile:write(p)};
     }
     function equip(state,slot,id) {
@@ -222,7 +230,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,retry,resetTrial,equip,equipLoadout,formation,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,retry,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,campaign,replayStatus,highlight};
 })();

@@ -24,18 +24,18 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261210-command"></script>
-  <script src="citadel/model.js?v=20261210-command"></script>
-  <script src="citadel/progress.js?v=20261210-command"></script>
+  <script src="citadel/config.js?v=20261211-refit"></script>
+  <script src="citadel/model.js?v=20261211-refit"></script>
+  <script src="citadel/progress.js?v=20261211-refit"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261210-command"></script>
-  <script src="citadel/app.js?v=20261210-command"></script>
+  <script src="citadel/art.js?v=20261211-refit"></script>
+  <script src="citadel/app.js?v=20261211-refit"></script>
   <script>
 // Independent trial: earn previous maps in memory, then pause an actual
 // current encounter. The app and battle rules are the player build's originals.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
-const scenes={shield:{level:6,title:'蓄势盾车'},horn:{level:9,title:'突击增援'},siege:{level:14,title:'双路投石'}};
+const scenes={practice:{level:5,title:'集火试令'},shield:{level:6,title:'蓄势盾车'},horn:{level:9,title:'突击增援'},siege:{level:14,title:'双路投石'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'shield',scene=scenes[sceneId];
 const selectedGear=Object.hasOwn(CitadelConfig.loadouts,trialParams.get('gear'))?trialParams.get('gear'):'control',bowTrial=trialParams.get('formation')==='bows';
 document.title='王国边境 · '+scene.title+'试守';
@@ -62,7 +62,7 @@ for(let level=0;level<=scene.level&&!found;level++){
   if(s.command&&s.command.remaining===0&&s.command.charges>0&&level!==scene.level){const kind=level===6?'shield':level===9?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
   const phase=s.phase;CitadelModel.advance(s,.02);
   const near=s.enemies.filter(e=>CitadelModel.withinRange(s,e)),aims=level===scene.level?CitadelModel.aiming(s):[];
-  const ready=sceneId==='shield'?s.machines.some(m=>m.rush?.phase==='windup'&&m.rush.left>2):sceneId==='horn'?s.machines.some(m=>!m.dead&&m.parts.some(p=>p.kind==='horn'&&!p.dead&&CitadelModel.withinRange(s,p))):s.machines.some(m=>!m.dead&&m.fire&&m.parts.some(p=>p.kind==='cannon'&&!p.dead&&CitadelModel.withinRange(s,p)));
+  const ready=sceneId==='practice'?s.command&&CitadelModel.threats(s).length>1:sceneId==='shield'?s.machines.some(m=>m.rush?.phase==='windup'&&m.rush.left>2):sceneId==='horn'?s.machines.some(m=>!m.dead&&m.parts.some(p=>p.kind==='horn'&&!p.dead&&CitadelModel.withinRange(s,p))):s.machines.some(m=>!m.dead&&m.fire&&m.parts.some(p=>p.kind==='cannon'&&!p.dead&&CitadelModel.withinRange(s,p)));
   if(level===scene.level&&ready){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase)trialProfile=trialStore.save(s);
  }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#344f40">
+  <title>王国边境 · 战地改装试守</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#263d32}
+    #game{display:block;width:100%;height:100%;touch-action:none;outline:none}
+    #game-controls{position:fixed;inset:0;pointer-events:none}
+    #game-controls button{position:absolute;margin:0;padding:0;border:0;background:transparent;color:transparent;pointer-events:auto;cursor:pointer;touch-action:manipulation;font-size:14px}
+    #game-controls button:focus-visible{outline:3px solid #fff0c6;outline-offset:-4px;border-radius:7px}
+    #game-controls button:disabled{pointer-events:none;cursor:default}
+    #game-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  </style>
+</head>
+<body>
+  <canvas id="game" role="application" aria-label="王国边境。永久升级城防，旋转弩台迎击多路敌人。">你的浏览器不支持游戏画布。</canvas>
+  <div id="trial-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:5px 12px;background:#263b2ef5;border:1px solid #95835a;border-radius:6px;color:#fff0bf;font:12px system-ui;pointer-events:none">战局试守 · 独立进度</div>
+  <nav id="game-controls" aria-label="守城操作"></nav>
+  <p id="game-status" role="status" aria-live="polite"></p>
+  <script src="audio-cues.js"></script>
+  <script src="kingdom-ui-skin.js"></script>
+  <script src="kingdom-hud.js"></script>
+  <script src="siege/art.js"></script>
+  <script src="citadel/config.js?v=20261211-refit"></script>
+  <script src="citadel/model.js?v=20261211-refit"></script>
+  <script src="citadel/progress.js?v=20261211-refit"></script>
+  <script src="citadel/playtest.js?v=20261210-expedition"></script>
+  <script src="citadel/view.js?v=20261210-first-roads4"></script>
+  <script src="citadel/art.js?v=20261211-refit"></script>
+  <script src="citadel/app.js?v=20261211-refit"></script>
+  <script>
+// Independent trial: earn previous maps in memory, then pause an actual
+// current encounter. The app and battle rules are the player build's originals.
+const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
+const scenes={shield:{level:6,title:'蓄势盾车'},horn:{level:9,title:'突击增援'},siege:{level:14,title:'双路投石'}};
+const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'shield',scene=scenes[sceneId];
+const selectedGear=Object.hasOwn(CitadelConfig.loadouts,trialParams.get('gear'))?trialParams.get('gear'):'control',bowTrial=trialParams.get('formation')==='bows';
+document.title='王国边境 · '+scene.title+'改装试守';
+const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';
+banner.replaceChildren(document.createTextNode('改装试守 · '));
+for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 7px';banner.append(a);}
+if([568,667].includes(trialWidth)){
+ const trialCanvas=document.getElementById('game');trialCanvas.style.width=trialWidth+'px';trialCanvas.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';
+}else if(innerWidth<900||innerHeight<500)banner.style.display='none';
+const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},trialStore=CitadelProgress.create(storage,()=>2);
+let trialProfile=trialStore.load(),found=false;
+for(let level=0;level<=scene.level&&!found;level++){
+ trialProfile=trialStore.launch(level);
+ for(let i=0;i<22000&&!found;i++){
+  let s=trialProfile.active;
+  if(s.phase==='won')break;
+  if(s.phase==='lost')throw Error('Trial preparation failed');
+  if(s.phase==='workshop'){
+   const gear=CitadelConfig.loadouts[level===scene.level?selectedGear:'siege'];
+   for(const slot of ['weapon','core','item'])if(trialProfile.unlocks.includes(gear[slot])){trialProfile=trialStore.equip(s,slot,gear[slot]).profile;s=trialProfile.active;}
+   if(CitadelConfig.artilleryCount(trialProfile)){trialProfile=trialStore.formation(s,bowTrial?'bows':'mixed').profile;s=trialProfile.active;}
+   CitadelModel.begin(s,trialProfile);
+  }
+  if(s.command&&s.command.remaining===0&&s.command.charges>0){const kind=level===6?'shield':level===9?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
+  const phase=s.phase;CitadelModel.advance(s,.02);
+  const near=s.enemies.filter(e=>CitadelModel.withinRange(s,e)),aims=level===scene.level?CitadelModel.aiming(s):[];
+  const ready=s.phase==='workshop'&&s.wave===1;
+  if(level===scene.level&&ready){trialProfile=trialStore.save(s);found=true;break;}
+  if(s.phase!==phase)trialProfile=trialStore.save(s);
+ }
+}
+if(!found)throw Error('No earned encounter');
+const trialControls=document.getElementById('game-controls'),trialStatus=document.getElementById('game-status');let trialApp;
+trialApp=CitadelApp.start({document,window,Image,localStorage:storage,requestAnimationFrame:fn=>requestAnimationFrame(fn),onControls(controls,summary){
+ const focused=document.activeElement?.dataset?.action;
+ trialControls.replaceChildren(...controls.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.label;b.disabled=c.disabled;b.dataset.action=c.id;b.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`;
+ if(c.detail)b.setAttribute('aria-description',c.detail);if(c.id.startsWith('lane:')||c.id.startsWith('weapon:'))b.setAttribute('aria-pressed',String(c.selected));if(c.id==='minimap')b.style.pointerEvents='none';
+ let press,moved=false;b.onpointerdown=e=>{press={x:e.clientX,y:e.clientY};moved=false;};b.onpointermove=e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)moved=true;};b.onpointercancel=()=>{press=null;moved=true;};
+ b.onclick=e=>{if(e.detail===0||!moved)trialApp.dispatch(c.id);press=null;};if(focused===c.id)queueMicrotask(()=>b.focus({preventScroll:true}));return b;}));trialStatus.textContent='独立'+scene.title+'改装试守，刷新可重试，不保存至正式进度。'+summary;
+}});
+</script>
+</body>
+</html>

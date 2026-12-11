@@ -60,6 +60,22 @@ try {
     const badge=preview.point(preview.labels().find(t=>t.includes('城防最佳 24 → 28'))),next=preview.point('工坊 · 前往第2关');assert.ok(badge.y+12<next.y-20,'personal progress never overlaps the next-stage button');
     assert.ok(preview.labels().includes(C.levels[1].waves[0].title),'next button previews the real coming threat');assert.equal(preview.errors.length,0);
   }
+  // Real generated package controls: pending choices interrupt only workshop,
+  // failed writes stay paused, cold restore keeps the committed choice.
+  const nativeRefits=[];
+  for(const [w,h]of [[568,320],[667,375]]){
+    const fixture={...P.empty(),materials:0,attack:7,speed:6,heads:4,unlocked:6,weapon:'pierce',core:'return',item:'frost',unlocks:['base','none','pierce','fan','return','split','frost','bomb','breaker']};
+    fixture.active=M.create(5,fixture,'native-training',2);storage.set(key,JSON.stringify(fixture));const teaching=await launch(w,h);
+    assert.ok(teaching.labels().some(t=>t.includes('本波试令')));teaching.tap('工坊');teaching.tap('军械配装');assert.ok(teaching.labels().some(t=>t.includes('本波试令')));assert.ok(!teaching.labels().some(t=>t.includes('双路投石')),'training forecast is derived from its real plan');
+    fixture.active=M.create(6,fixture,'native-refit',2);fixture.active.wave=1;storage.set(key,JSON.stringify(fixture));
+    let trial=await launch(w,h);assert.ok(trial.labels().includes('战地改装'));const offer=trial.value().active.refit.offer,chosen=offer.find(id=>C.refits[id].family===(w===568?'control':'crowd')),name=C.refits[chosen].name;
+    for(const id of offer){const at=trial.point(C.refits[id].name);assert.ok(at.x>30&&at.x<w-30&&at.y>40&&at.y<h-60);}
+    trial.tap('先看敌情');assert.equal(trial.value().active.refit.selected,null);trial.tap('迎击第2波');assert.ok(trial.labels().includes('战地改装'));
+    const before=JSON.stringify(trial.value());refuse=true;trial.tap(name);assert.ok(trial.labels().includes('重试保存'));assert.equal(JSON.stringify(trial.value()),before);refuse=false;trial.tap('重试保存');
+    assert.equal(trial.value().active.refit.selected,chosen);assert.ok(trial.labels().includes('迎击第2波'));
+    const permanent=JSON.stringify(M.loadout(trial.value()));trial=await launch(w,h);assert.equal(trial.value().active.refit.selected,chosen);assert.ok(!trial.labels().includes('战地改装'));assert.equal(JSON.stringify(M.loadout(trial.value())),permanent);
+    trial.tap('迎击第2波');const badge=trial.point(name+' · 本关改装'),castle=trial.view().offset[0]+trial.value().active.home.x*trial.view().scale[0];assert.ok(Math.abs(badge.x-castle)>80,'refit badge leaves the home weapons visible');for(let i=0;i<2500&&!trial.value().active.stats.refitHits;i++)trial.step();assert.ok(trial.value().active.stats.refitHits>0,'selected card modifies actual combat');assert.equal(trial.errors.length,0);nativeRefits.push({width:w,chosen,hits:trial.value().active.stats.refitHits});
+  }
   storage.set(key,initialSave);game=await launch();
   for(const file of game.images)await stat(path.join(dir,file));
   const initialView=game.view(),home=game.value().active.home;
@@ -94,6 +110,7 @@ try {
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
   const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M);let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
   while(n++<90000) {
+    if(game.labels().includes('战地改装'))game.tap('保持原装');
     const p=game.value(),s=p.active;
     const order=command(s);if(order&&game.labels().includes('集火')){for(let i=0;i<3&&game.value().active.focus!==order.focus;i++)game.tap({hull:'拆车架',horn:'断援军',cannon:'废投石'}[game.value().active.focus]);game.tap(C.directions[order.lane].name);}
     if(s.showcase&&game.labels().some(t=>/试阵|分守已兑现|进化弹道已展开/.test(t)))sawGrowthTrial=true;
@@ -182,6 +199,7 @@ try {
     let result=false;for(let i=0;i<10000;i++){
       const state=small.value().active;
       if(['won','lost'].includes(state.phase)){result=true;assert.ok(small.labels().some(t=>/^火箭\d+发 · 击败/.test(t)),'results report real bonus rounds and kills');break;}
+      if(small.labels().includes('战地改装'))small.tap('保持原装');
       const start=small.labels().find(t=>/^迎击第\d波$/.test(t));if(start)small.tap(start);small.step();
     }
     assert.ok(result,'small-screen trial reaches actual results');
@@ -239,6 +257,7 @@ try {
   assert.equal(game.value().active.objective.id,'convoy-time');
   assert.equal(game.value().active.objective.advancedLimit,C.replayGoal(6).advancedLimit);
   for(let i=0;i<12000&&game.value().active.phase!=='won';i++){
+    if(game.labels().includes('战地改装'))game.tap('保持原装');
     if(game.labels().some(t=>/^迎击第\d波$/.test(t)))game.tap(game.labels().find(t=>/^迎击第\d波$/.test(t)));
     game.step();
   }
