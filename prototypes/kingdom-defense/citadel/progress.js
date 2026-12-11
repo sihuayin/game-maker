@@ -54,7 +54,7 @@ const CitadelProgress = (() => {
         const g=CitadelConfig.replayGoals.find(g=>g.id===id);if(!g||!p.cleared.includes(g.level)||!r||!r.best||!r.last)return false;
         if(r.advanced!==undefined&&(!r.advanced||!r.advanced.best||!r.advanced.last))return false;
         for(const track of [r,...(r.advanced?[r.advanced]:[])]){
-          for(const record of [track.best,track.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||record.encounterVersion!==undefined&&![1,2].includes(record.encounterVersion)||record.commandVersion!==undefined&&record.commandVersion!==1||!CitadelModel.validLoadout(record.loadout))return false;
+          for(const record of [track.best,track.last])if(!Number.isFinite(record.value)||record.value<0||record.value>1e6||g.metric!=='seconds'&&!Number.isInteger(record.value)||!Number.isFinite(record.limit)||record.limit<0||record.limit>1000||typeof record.runId!=='string'||record.runId.length>100||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||!Number.isInteger(record.lives)||record.lives<1||record.lives>30||record.encounterVersion!==undefined&&![1,2].includes(record.encounterVersion)||record.commandVersion!==undefined&&record.commandVersion!==1||record.pattern!==undefined&&(!record.pattern||![14,19].includes(g.level)||record.pattern.version!==1||![0,1].includes(record.pattern.id)||Object.keys(record.pattern).some(k=>!['version','id'].includes(k)))||!CitadelModel.validLoadout(record.loadout))return false;
           if(betterRecord(track.last,track.best))return false;
         }
       }
@@ -141,7 +141,7 @@ const CitadelProgress = (() => {
         if(s.wave===3&&s.objective&&p.cleared.includes(s.level)&&p.active?.runId===s.runId){
           const previous=p.replays?.[goal.id];
           if(previous?.last.runId!==s.runId){
-            const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,encounterVersion:s.assault?.version??1,...(s.assault?.commandVersion?{commandVersion:s.assault.commandVersion}:{}),runId:s.runId,seed:s.seed,lives:s.lives,loadout:copy(s.loadout)};
+            const record={value:CitadelConfig.goalValue(s,goal),limit:s.objective.limit,encounterVersion:s.assault?.version??1,...(s.assault?.commandVersion?{commandVersion:s.assault.commandVersion}:{}),runId:s.runId,seed:s.seed,...(s.pattern?{pattern:copy(s.pattern)}:{}),lives:s.lives,loadout:copy(s.loadout)};
             // A saved short-road failure must not outrank a newly achieved
             // long-road target merely because its raw time was lower.
             const ranked=(prior,entry)=>{
@@ -168,7 +168,7 @@ const CitadelProgress = (() => {
     }
     function save(state,muted=profile?.muted??false) {
       if(!profile)load();const p=copy(profile);
-      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
+      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
     }
     function claimBonus(state,id,completed) {
@@ -181,6 +181,7 @@ const CitadelProgress = (() => {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
       const p=copy(profile),before=attributes(p);p.serial++;p.showcases??={};const reward={};armory(p,reward);grow(p);unlockShowcases(p,before);
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
+      if(p.cleared.includes(index)){const pattern=CitadelConfig.battlePattern(index,p.active.seed);if(pattern)p.active.pattern=pattern;}
       if(reward.armoryReward)p.active.armoryReward=reward.armoryReward;
       recordGrowth(p.active,before,p);
       return write(p);
@@ -193,6 +194,19 @@ const CitadelProgress = (() => {
       // A retry retains the encounter and its recorded challenge limits. Earned
       // growth and spent ammunition come from the latest failed checkpoint.
       if(s.refit)p.active.refit={...copy(s.refit),selected:null};
+      if(s.pattern)p.active.pattern=copy(s.pattern);
+      if(s.finishedBattle)p.active.previousBattle=copy(s.finishedBattle);
+      delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
+      return write(p);
+    }
+    function rematch(state){
+      if(!profile)load();state??=profile.active;
+      if(!CitadelModel.valid(state)||state.phase!=='won'||profile.active?.phase!=='won'||profile.active.runId!==state.runId)throw new Error('只能重守当前已结束关卡');
+      const p=copy(profile),s=CitadelModel.restore(p.active);settle(p,s);p.serial++;
+      p.active=CitadelModel.create(s.level,p,`citadel-${p.serial}`,s.seed);
+      if(s.pattern)p.active.pattern=copy(s.pattern);
+      if(s.refit)p.active.refit={...copy(s.refit),selected:null};
+      if(s.finishedBattle)p.active.previousBattle=copy(s.finishedBattle);
       delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
       return write(p);
     }
@@ -212,7 +226,7 @@ const CitadelProgress = (() => {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
       if(p.rockets)p.rockets=CitadelConfig.upgradeRocketStock(p.rockets);
-      p.active=CitadelModel.restore(state);if(profile.active?.runId===state.runId&&profile.active.refit)p.active.refit=copy(profile.active.refit);CitadelModel.equip(p.active,p);
+      p.active=CitadelModel.restore(state);if(profile.active?.runId===state.runId){for(const k of ['finishedBattle','previousBattle'])if(profile.active[k])p.active[k]=copy(profile.active[k]);}if(profile.active?.runId===state.runId&&profile.active.refit)p.active.refit=copy(profile.active.refit);CitadelModel.equip(p.active,p);
       return {ok:true,profile:write(p)};
     }
     function equip(state,slot,id) {
@@ -239,7 +253,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,retry,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,retry,rematch,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice};
 })();

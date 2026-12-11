@@ -1,0 +1,1037 @@
+{
+  "method": "24 replays use actual prior c58895a7 completed20 profile, original earned gear/II ranks, growth and ammo/drop. Both patterns freeze same enemy seed per entry; no granted ranks.",
+  "rows": [
+    {
+      "gear": "siege",
+      "seed": 2,
+      "level": 15,
+      "pattern": 0,
+      "result": "won",
+      "lives": 30,
+      "seconds": 73.32,
+      "recruits": 1,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.92,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.04,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 27.36,
+          "recruits": 1,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "level": 15,
+      "pattern": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 73.36,
+      "recruits": 1,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.92,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.04,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 27.4,
+          "recruits": 1,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "level": 20,
+      "pattern": 0,
+      "result": "won",
+      "lives": 30,
+      "seconds": 70.48,
+      "recruits": 6,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.84,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 24.34,
+          "recruits": 6,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "level": 20,
+      "pattern": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 69.96,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.2,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.82,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 23.94,
+          "recruits": 0,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1997,
+      "level": 15,
+      "pattern": 0,
+      "result": "won",
+      "lives": 30,
+      "seconds": 74.64,
+      "recruits": 1,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.54,
+          "recruits": 1,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 27.16,
+          "recruits": 1,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1997,
+      "level": 15,
+      "pattern": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 74.48,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 27,
+          "recruits": 0,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1997,
+      "level": 20,
+      "pattern": 0,
+      "result": "won",
+      "lives": 25,
+      "seconds": 69.54,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.2,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 24.7,
+          "recruits": 0,
+          "stones": 1
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1997,
+      "level": 20,
+      "pattern": 1,
+      "result": "won",
+      "lives": 18,
+      "seconds": 70.02,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 12
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.02,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.52,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 18,
+          "seconds": 25.48,
+          "recruits": 0,
+          "stones": 3
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "level": 15,
+      "pattern": 0,
+      "result": "won",
+      "lives": 25,
+      "seconds": 74.32,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 25,
+          "seconds": 23.5,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 27.82,
+          "recruits": 0,
+          "stones": 1
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "level": 15,
+      "pattern": 1,
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.14,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 25,
+          "seconds": 23.76,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 27.38,
+          "recruits": 0,
+          "stones": 2
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "level": 20,
+      "pattern": 0,
+      "result": "won",
+      "lives": 20,
+      "seconds": 72.48,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.62,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.04,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 28.82,
+          "recruits": 3,
+          "stones": 2
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "level": 20,
+      "pattern": 1,
+      "result": "won",
+      "lives": 15,
+      "seconds": 72.24,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.78,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 28.92,
+          "recruits": 0,
+          "stones": 3
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1997,
+      "level": 15,
+      "pattern": 0,
+      "result": "won",
+      "lives": 25,
+      "seconds": 72.98,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.14,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 27.2,
+          "recruits": 0,
+          "stones": 1
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1997,
+      "level": 15,
+      "pattern": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 73.94,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.14,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.68,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 28.12,
+          "recruits": 0,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1997,
+      "level": 20,
+      "pattern": 0,
+      "result": "won",
+      "lives": 20,
+      "seconds": 75.36,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.42,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.34,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 30.6,
+          "recruits": 3,
+          "stones": 2
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1997,
+      "level": 20,
+      "pattern": 1,
+      "result": "won",
+      "lives": 16,
+      "seconds": 74.64,
+      "recruits": 0,
+      "stones": 4,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 14
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 26,
+          "seconds": 21.9,
+          "recruits": 0,
+          "stones": 2
+        },
+        {
+          "wave": 3,
+          "lives": 16,
+          "seconds": 30.2,
+          "recruits": 0,
+          "stones": 4
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "level": 15,
+      "pattern": 0,
+      "result": "won",
+      "lives": 20,
+      "seconds": 73.16,
+      "recruits": 1,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 25,
+          "seconds": 22.92,
+          "recruits": 1,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 25,
+          "seconds": 23.04,
+          "recruits": 1,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 27.2,
+          "recruits": 1,
+          "stones": 2
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "level": 15,
+      "pattern": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 73.54,
+      "recruits": 2,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.92,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.42,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 27.2,
+          "recruits": 2,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "level": 20,
+      "pattern": 0,
+      "result": "won",
+      "lives": 25,
+      "seconds": 75.52,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.74,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 29.78,
+          "recruits": 0,
+          "stones": 1
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "level": 20,
+      "pattern": 1,
+      "result": "won",
+      "lives": 15,
+      "seconds": 75.42,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.26,
+          "recruits": 0,
+          "stones": 3
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1997,
+      "level": 15,
+      "pattern": 0,
+      "result": "won",
+      "lives": 30,
+      "seconds": 74.48,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 27,
+          "recruits": 0,
+          "stones": 0
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1997,
+      "level": 15,
+      "pattern": 1,
+      "result": "won",
+      "lives": 25,
+      "seconds": 74.34,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 3,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "refit": "stock",
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.4,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 27,
+          "recruits": 0,
+          "stones": 1
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1997,
+      "level": 20,
+      "pattern": 0,
+      "result": "won",
+      "lives": 20,
+      "seconds": 75.88,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.78,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.72,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 30.38,
+          "recruits": 3,
+          "stones": 2
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1997,
+      "level": 20,
+      "pattern": 1,
+      "result": "won",
+      "lives": 18,
+      "seconds": 74.82,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 12
+      },
+      "refit": null,
+      "refitHits": 0,
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.02,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 18,
+          "seconds": 29.92,
+          "recruits": 0,
+          "stones": 3
+        }
+      ]
+    }
+  ]
+}
