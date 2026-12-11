@@ -24,26 +24,26 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261211-expedition-tactics"></script>
-  <script src="citadel/model.js?v=20261211-expedition-tactics"></script>
-  <script src="citadel/progress.js?v=20261211-expedition-tactics"></script>
+  <script src="citadel/config.js?v=20261211-battle-intel"></script>
+  <script src="citadel/model.js?v=20261211-battle-intel"></script>
+  <script src="citadel/progress.js?v=20261211-battle-intel"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
   <script src="citadel/art.js?v=20261211-value"></script>
-  <script src="citadel/app.js?v=20261211-expedition-tactics"></script>
+  <script src="citadel/app.js?v=20261211-battle-intel"></script>
   <script>
 // Independent trial: earn previous maps in memory, then pause an actual
 // current encounter. The app and battle rules are the player build's originals.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
 const scenes={horns:{level:16,title:'双角营地'},escort:{level:18,title:'疾风护送'},finale:{level:19,title:'冰弩破围'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'escort',scene=scenes[sceneId];
-const requestedMoment=['prepare','battle','clear','decision','result'].includes(trialParams.get('moment'))?trialParams.get('moment'):'prepare',trialMoment=sceneId==='escort'&&['decision','result'].includes(requestedMoment)?'battle':requestedMoment;
-const trialWave=['decision','result'].includes(trialMoment)?3:trialParams.get('wave')==='3'?3:1;
-const selectedGear=Object.hasOwn(CitadelConfig.loadouts,trialParams.get('gear'))?trialParams.get('gear'):trialMoment==='decision'||trialMoment==='result'?'control':'siege',bowTrial=trialParams.get('formation')==='bows';
+const requestedMoment=['prepare','battle','clear','decision','result','intel','won','lost'].includes(trialParams.get('moment'))?trialParams.get('moment'):'prepare',trialMoment=sceneId==='escort'&&['decision','result','intel','won','lost'].includes(requestedMoment)?'battle':sceneId==='horns'&&requestedMoment==='lost'?'won':requestedMoment;
+const trialWave=['decision','result','intel','won','lost'].includes(trialMoment)?3:trialParams.get('wave')==='3'?3:1;
+const selectedGear=Object.hasOwn(CitadelConfig.loadouts,trialParams.get('gear'))?trialParams.get('gear'):['decision','result','intel','won','lost'].includes(trialMoment)?'control':'siege',bowTrial=trialParams.get('formation')==='bows';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';
 banner.replaceChildren(document.createTextNode('独立试守 · '));
-for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);if(id==='escort'&&['decision','result'].includes(trialMoment))url.searchParams.set('moment','battle');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 7px';banner.append(a);}
+for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);if(id==='escort'&&['decision','result','intel','won','lost'].includes(trialMoment))url.searchParams.set('moment','battle');if(id==='horns'&&trialMoment==='lost')url.searchParams.set('moment','won');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 7px';banner.append(a);}
 if([568,667].includes(trialWidth)){
  const trialCanvas=document.getElementById('game');trialCanvas.style.width=trialWidth+'px';trialCanvas.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';
 }else if(innerWidth<900||innerHeight<500)banner.style.display='none';
@@ -53,6 +53,7 @@ for(let level=0;level<=scene.level&&!found;level++){
  trialProfile=trialStore.launch(level);
  for(let i=0;i<22000&&!found;i++){
   let s=trialProfile.active;
+  if(level===scene.level&&['won','lost'].includes(trialMoment)&&s.phase===trialMoment){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase==='won')break;
   if(s.phase==='lost')throw Error('Trial preparation failed');
   if(s.phase==='workshop'){
@@ -62,11 +63,11 @@ for(let level=0;level<=scene.level&&!found;level++){
    if(level===scene.level&&s.wave===trialWave-1&&trialMoment==='prepare'){trialProfile=trialStore.save(s);found=true;break;}
    CitadelModel.begin(s,trialProfile);
   }
-  if(!(level===scene.level&&trialMoment==='decision'&&s.wave===trialWave)&&s.command&&s.command.remaining===0&&s.command.charges>0){const kind=s.level===6?'shield':[9,16].includes(s.level)?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
+  if(!(level===scene.level&&['decision','intel','lost'].includes(trialMoment)&&s.wave===trialWave)&&s.command&&s.command.remaining===0&&s.command.charges>0){const kind=s.level===6?'shield':[9,16].includes(s.level)?'horn':'cannon',t=CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}}
   const phase=s.phase;CitadelModel.advance(s,.02);
   const near=s.enemies.filter(e=>CitadelModel.withinRange(s,e)),aims=level===scene.level?CitadelModel.aiming(s):[];
   const stage=CitadelModel.cue(s),ready=trialMoment==='clear'?stage?.id==='surge'&&near.length>=3:sceneId==='horns'?s.machines.some(m=>!m.dead&&m.parts.some(p=>p.kind==='horn'&&!p.dead&&CitadelModel.withinRange(s,p))):sceneId==='escort'?s.machines.some(m=>!m.dead&&m.parts.some(p=>!p.dead&&CitadelModel.withinRange(s,p))):s.machines.some(m=>!m.dead&&m.fire&&m.parts.some(p=>!p.dead&&CitadelModel.withinRange(s,p)));
-  const chosenMoment=trialMoment==='result'?!!CitadelModel.commandResult(s):ready;
+  const chosenMoment=['won','lost'].includes(trialMoment)?false:trialMoment==='intel'?CitadelModel.battleIntel(s).filter(r=>r.facts.some(f=>f.state!=='march')).length>=2:trialMoment==='result'?!!CitadelModel.commandResult(s):ready;
   if(level===scene.level&&s.wave===trialWave&&trialMoment!=='prepare'&&chosenMoment){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase)trialProfile=trialStore.save(s);
  }

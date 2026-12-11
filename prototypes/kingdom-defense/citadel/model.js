@@ -104,6 +104,7 @@ const CitadelModel = (() => {
     s.assault={version:plan.version,...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
     if(plan.command)s.assault.commandVersion=1;
     delete s.command;if(plan.command){s.command={version:1,feedback:1,charges:plan.command.charges,lane:null,remaining:0,...(plan.command.training?{training:true}:{})};s.priority='auto';}
+    delete s.review;if(plan.tacticsVersion)s.review={version:1,commands:0,parts:0,horns:0,cannons:0};
     for(const q of s.queue)q.d=0;
     s.queue.sort((a,b)=>a.at-b.at);
     log(s,'wave-start',{wave:s.wave,loadout:copy(s.loadout)});return true;
@@ -156,6 +157,7 @@ const CitadelModel = (() => {
     if(lane==='auto'){if(c.lane){log(s,'command-ended',{lane:c.lane,reason:'cancel'});c.lane=null;c.remaining=0;s.priority='auto';s.volley=null;}return true;}
     if(c.remaining>0||c.charges<=0||!threats(s).some(t=>t.lane===lane))return false;
     c.charges--;c.lane=lane;c.remaining=CitadelConfig.commandSpec(s.level).seconds;s.priority=lane;s.volley=null;s.served=[];
+    if(s.review)s.review.commands++;
     s.stats.commands=(s.stats.commands??0)+1;s.stats.turns++;log(s,'command-started',{lane,focus:s.focus,...(c.feedback?{order:s.stats.commands,wave:s.wave}:{})});return true;
   }
   function commandNotice(s){const c=s.command;if(!c)return null;const ended=[...s.events].reverse().find(e=>e.kind==='command-ended'&&s.clock-e.at<2.6);return {active:c.remaining>0,ended:!!ended,lane:c.lane,remaining:c.remaining,charges:c.charges,text:c.remaining>0?`${CitadelConfig.directions[c.lane].name}集火 · ${Math.ceil(c.remaining)}秒 · 其余道路减防`:ended?'集火结束 · 武器已恢复分守':!c.charges?'本波指令已用完 · 武器自动分守':c.training?`试令 · 点道路集火4秒，余${c.charges}次`:`点道路集火4秒 · 本波剩${c.charges}次`};}
@@ -168,6 +170,35 @@ const CitadelModel = (() => {
       if(m.spawnArmed&&m.parts.some(p=>p.kind==='horn'&&!p.dead))return {text:`${lane}号角${Math.max(1,Math.ceil(m.spawnIn))}秒 · 来援${m.burst??1}名${m.reinforcementLead?'前投':''}${m.reinforcement?.elite?'金标兵':m.reinforcement?.type==='runner'?'疾跑兵':'步兵'}`};
     }
     return null;
+  }
+  // Observers report the present battlefield, never future queues or a
+  // recommended order. A frozen or still-moving battery has no live countdown.
+  function battleIntel(s){
+    const inBattle=s.phase==='wave',coverage=commandCoverage(s),roads=inBattle?threats(s):[];
+    return s.lanes.map(lane=>{
+      const troops=s.enemies.filter(e=>!e.dead&&e.lane===lane),cars=s.machines.filter(m=>!m.dead&&m.lane===lane),facts=[];
+      if(inBattle)for(const m of cars){
+        for(const p of m.parts.filter(p=>!p.dead&&['horn','cannon'].includes(p.kind))){
+          const cannon=p.kind==='cannon';if(cannon&&!m.fire)continue;
+          const near=withinRange(s,p),armed=cannon?m.d>=(m.stopD??Infinity)-1e-7:m.spawnArmed!==false;
+          const state=!near?'march':(m.frozen??0)>0?'frozen':!armed?'deploy':'ready',seconds=state==='ready'?Math.max(1,Math.ceil(cannon?m.fireIn:m.spawnIn)):null;
+          facts.push({kind:p.kind,state,seconds,part:p.id,machine:m.id,text:(cannon?'投石':'增援')+(state==='march'?'行军中':state==='frozen'?'冻结中':state==='deploy'?'架设中':seconds+'秒')});
+        }
+        if(m.rush?.phase==='windup')facts.push({kind:'shield',state:'ready',seconds:Math.max(1,Math.ceil(m.rush.left)),machine:m.id,text:`冲锋${Math.max(1,Math.ceil(m.rush.left))}秒`});
+      }
+      const names=[...new Set(facts.map(f=>f.kind))],brief=names.map(kind=>{
+        const same=facts.filter(f=>f.kind===kind).sort((a,b)=>Number(a.state==='march')-Number(b.state==='march')||(a.seconds??Infinity)-(b.seconds??Infinity));return same[0].text+(same.length>1?'等'+same.length+'处':'');
+      }).join('／');
+      const inRange=roads.some(t=>t.lane===lane),assigned=coverage.find(r=>r.lane===lane)?.heads??s.heads.filter((h,i)=>h.lane===lane&&(CitadelConfig.cannonHead(s.loadout,i)?cannonTarget(s,lane):targets(s,lane)[0])).length;
+      return {lane,infantry:troops.length,vehicles:cars.length,inRange,heads:inRange?assigned:0,focused:!!s.command?.remaining&&s.command.lane===lane,facts,brief:brief||(inRange?(troops.length?'步兵接近':'车队接近'):troops.length||cars.length?'未入射程':'暂无敌军')};
+    });
+  }
+  function battleReview(s){
+    if(![16,19].includes(s.level)||!['won','lost'].includes(s.phase))return null;
+    const loss=debrief(s),r=s.review,won=s.phase==='won';
+    const fact=won&&r?.cannons?`末波集火 · 废炮${r.cannons}处`:won&&r?.horns?`末波集火 · 断援${r.horns}处`:loss.dominant?`${{infantry:'漏兵',vehicle:'撞城',stone:'投石'}[loss.dominant]}造成${loss.totals[loss.dominant]}点损失`:s.stats.maxBlastKills>=3?`本关殉爆 · 一爆${s.stats.maxBlastKills}杀`:`本关来援${s.stats.reinforcements}名 · 剩余城防${s.lives}`;
+    const advice=loss.dominant==='stone'?'下次可试：优先废投石，再分守清兵':loss.dominant==='infantry'?'下次可试：散射或寒霜，集火时留意漏兵':loss.dominant==='vehicle'?'下次可试：贯穿配铁矢，集中拆车':s.level===16?(s.loadout.item==='bomb'?'换法可试：铁矢拆车，比较断援顺序':'换法可试：连爆清群，接住号角增援'):(s.loadout.item==='breaker'?'换法可试：寒霜留敌，再分守清群':'换法可试：铁矢先拆车，比较废炮顺序');
+    return {fact,advice,detail:`本关来援${s.stats.reinforcements}名 · 投石命中${s.stats.castleHits}次`,recorded:!!r};
   }
   function focus(s,id) {if(!['hull','horn','cannon'].includes(id))return false;if(s.command&&s.focus!==id)s.volley=null;s.focus=id;return true;}
   function focusOptions(s){
@@ -403,6 +434,7 @@ const CitadelModel = (() => {
       s.stats.parts++;milestone(s,'firstPart');const commanded=source.commandOrder&&source.commandLane===machine.lane&&source.commandWave===s.wave;
       const result=commanded?{order:source.commandOrder,wave:s.wave,stoppedRush:t.kind==='shield'&&['windup','charge'].includes(machine.rush?.phase),...(t.kind==='hull'?{silenced:machine.parts.filter(p=>!p.dead&&['horn','cannon'].includes(p.kind)).map(p=>p.kind)}:{})}:{};
       fx(s,'break',t.x,t.y,{life:1.15,remaining:1.15,name:t.name,...result});log(s,'part-destroyed',{part:t.kind,machine:machine.id,lane:machine.lane,...result});if(commanded)s.stats.commandParts=(s.stats.commandParts??0)+1;
+      if(commanded&&s.review){s.review.parts++;s.review.horns+=Number(t.kind==='horn')+Number(!!result.silenced?.includes('horn'));s.review.cannons+=Number(t.kind==='cannon')+Number(!!result.silenced?.includes('cannon'));}
       if(t.kind==='shield')s.stats.shieldBreaks++;if(t.kind==='horn')s.stats.hornBreaks++;
       if(['shield','horn','cannon'].includes(t.kind)){s.insights??={};s.insights[t.kind]??=s.clock;}
       rocketDrop(s,machine,t);
@@ -609,6 +641,7 @@ const CitadelModel = (() => {
     if([...s.enemies,...s.machines,...(s.assault?.pacingVersion?s.queue:[])].some(q=>q.stage!==undefined&&(!s.assault?.pacingVersion||!['advance','escort','surge'].includes(q.stage))))return false;
     if(s.assault?.pacingVersion!==undefined&&(s.assault.pacingVersion!==1||![16,18,19].includes(s.level)))return false;
     if(s.assault?.tacticsVersion!==undefined&&(s.assault.tacticsVersion!==1||![16,19].includes(s.level)||s.wave!==3||s.assault.pacingVersion!==1||!s.command))return false;
+    if(s.review!==undefined){const r=s.review;if(!r||r.version!==1||!s.assault?.tacticsVersion||!['commands','parts','horns','cannons'].every(k=>Number.isInteger(r[k])&&r[k]>=0)||r.commands>2||r.commands!==(s.stats.commands??0)||r.parts>(s.stats.commandParts??0)||r.horns>2||r.cannons>2||r.horns+r.cannons>r.parts*2||Object.keys(r).some(k=>!['version','commands','parts','horns','cannons'].includes(k)))return false;}
     if(s.assault?.commandVersion!==undefined&&(s.assault.commandVersion!==1||!s.command))return false;
     if(!s.losses||Object.keys(s.losses).length!==s.lanes.length||s.lanes.some(lane=>!s.losses[lane]||['infantry','vehicle','stone'].some(k=>!Number.isInteger(s.losses[lane][k])||s.losses[lane][k]<0))||!Number.isInteger(s.legacyDamage)||s.legacyDamage<0||!s.milestones||Object.entries(s.milestones).some(([k,v])=>!['firstShot','firstKill','firstPart','firstVehicle','firstDamage'].includes(k)||!finite(v)||v<0))return false;
     const laneList=a=>Array.isArray(a)&&a.length<=s.lanes.length&&new Set(a).size===a.length&&a.every(lane=>s.lanes.includes(lane));
@@ -660,5 +693,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,commandNotice,commandResult,commandCoverage,pressureNotice,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
+  return {create,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,commandNotice,commandResult,commandCoverage,pressureNotice,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,live,cue};
 })();

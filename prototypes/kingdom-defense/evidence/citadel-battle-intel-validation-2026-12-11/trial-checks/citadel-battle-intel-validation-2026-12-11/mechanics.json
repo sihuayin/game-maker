@@ -1,0 +1,36 @@
+{
+  "method": "Actual parked/marching/frozen units, independent timers, physical command projectiles, passive saved review attribution and framewise previous-release comparison. No phone/human claim.",
+  "continuations": [
+    {
+      "level": 17,
+      "battery": "bows",
+      "frames": 1800,
+      "combatExact": true
+    },
+    {
+      "level": 17,
+      "battery": "mixed",
+      "frames": 1800,
+      "combatExact": true
+    },
+    {
+      "level": 20,
+      "battery": "bows",
+      "frames": 1800,
+      "combatExact": true
+    },
+    {
+      "level": 20,
+      "battery": "mixed",
+      "frames": 1800,
+      "combatExact": true
+    }
+  ],
+  "review": {
+    "version": 1,
+    "commands": 1,
+    "parts": 1,
+    "horns": 0,
+    "cannons": 1
+  }
+}
