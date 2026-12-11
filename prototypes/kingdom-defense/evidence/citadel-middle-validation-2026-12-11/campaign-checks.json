@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-11T05:03:23.856Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764",
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.6
+    },
+    {
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 12.97
+    },
+    {
+      "test": "citadel-rocket-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 93.15
+    },
+    {
+      "test": "citadel-growth-payoff-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 93.17
+    },
+    {
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 46.53
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.17
+    },
+    {
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 238.94
+    }
+  ],
+  "exportComplete": true
+}

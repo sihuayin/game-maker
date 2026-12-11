@@ -1,5 +1,7 @@
 # 王国边境
 
+2026-12-11 第8—10关调优：双号角错峰形成拆车／断援取舍，第9关主路兵潮接侧袭，第10关保留有限集火与战地改装考验。工坊提前预览包铁重炮，实际赚得升级后安排一次清群试阵。24项不同定向检查分批通过，见[实施与验证](./evidence/citadel-middle-2026-12-11.md)，可直接[试玩](http://127.0.0.1:4189/prototypes/kingdom-defense/middle-trial.html?scene=horns&w=667)。
+
 2026-12-11 第4—7关衔接：第4关侧路金标兵、第5关首炮反打、第6关实际集火拦截与第7关厚盾改装校验；缴获回收显示真实15工料与下次成长进度，保留原掉落保底和永久成长。见[实施与验证](./evidence/citadel-bridge-2026-12-11.md)，可直接[试玩](http://127.0.0.1:4189/prototypes/kingdom-defense/bridge-trial.html?scene=cannon&w=667)。
 
 2026-12-11 开局闭环：保留第1关单弩到双弩的自然成长，第2关提供寒霜／连爆免费配装，第3关第2波给一次宽松的断援集火机会。王国风格、永久成长和共享媒体延续，见[本轮实施与验证](./evidence/citadel-opening-loop-2026-12-11.md)，可直接[试配装](http://127.0.0.1:4189/prototypes/kingdom-defense/opening-trial.html?scene=choice&w=667)。

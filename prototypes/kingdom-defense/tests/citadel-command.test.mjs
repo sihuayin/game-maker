@@ -8,7 +8,8 @@ const {C,M,P}=await model(),copy=x=>JSON.parse(JSON.stringify(x));
 for(const level of [6,9,14])for(let wave=1;wave<=3;wave++){
  let first;
  for(const seed of [1,2,3,4]){const plan=C.encounter(level,wave,seed),base=C.assault(level,wave,seed);
-  assert.deepEqual(copy(plan.queue.filter(q=>q.kind!=='vehicle')),copy(base.queue.filter(q=>q.kind!=='vehicle')),'ordinary armies and travel retain their budget');
+  const infantry=queue=>copy(queue.filter(q=>q.kind!=='vehicle').map(q=>{if(!plan.middleVersion)return q;const {at,lane,stage,flank,...strength}=q;return strength;})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  assert.deepEqual(infantry(plan.queue),infantry(base.queue),'ordinary strength stays fixed; map ten authors arrivals');
   const strength=copy(plan.queue.filter(q=>q.kind==='vehicle').map(({at,lane,...q})=>q)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));first??=strength;assert.deepEqual(strength,first,'seeds rotate roads, never secretly increase the authored pressure');
  }
 }

@@ -154,8 +154,8 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M),bridgeCheckpoints={};let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
-  function captureBridge(){const p=game.value(),s=p.active;if(s.phase!=='workshop')return;if(!bridgeCheckpoints.loot&&s.level>=3&&s.lootReward?.duplicate)bridgeCheckpoints.loot=storage.get(key);if(!bridgeCheckpoints.cannon&&p.cannonLesson==='pending')bridgeCheckpoints.cannon=storage.get(key);if(!bridgeCheckpoints.training&&s.level===5&&s.wave===0)bridgeCheckpoints.training=storage.get(key);}
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M),bridgeCheckpoints={},middleCheckpoints={};let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
+  function captureBridge(){const p=game.value(),s=p.active;if(s.phase!=='workshop')return;if(!bridgeCheckpoints.loot&&s.level>=3&&s.lootReward?.duplicate)bridgeCheckpoints.loot=storage.get(key);if(!bridgeCheckpoints.cannon&&p.cannonLesson==='pending')bridgeCheckpoints.cannon=storage.get(key);if(!bridgeCheckpoints.training&&s.level===5&&s.wave===0)bridgeCheckpoints.training=storage.get(key);if(s.level===7&&s.wave===0)middleCheckpoints.growth??=storage.get(key);if(s.level===9&&s.wave===1)middleCheckpoints.exam??=storage.get(key);if(p.showcases?.['cannon-1']==='pending')middleCheckpoints.heavy??=storage.get(key);}
   while(n++<90000) {
     if(game.labels().includes('战地改装'))game.tap('保持原装');
     const p=game.value(),s=p.active;
@@ -249,6 +249,24 @@ try {
     local.handlers.Hide();local=await launch(w,h);assert.equal(local.value().active.command.charges,remaining);assert.equal(local.errors.length,0);bridgeNative.push({width:w,reward:loot.brief,growthProgress:loot.progress,interception:interception.text,coldResume:true});
   }
   const bridgeOut=new URL('../evidence/citadel-bridge-validation-2026-12-11/',import.meta.url);await (await import('node:fs/promises')).mkdir(bridgeOut,{recursive:true});await writeFile(new URL('native-touch.json',bridgeOut),JSON.stringify({method:'Real generated wx bundle with actual earned campaign checkpoints, simulated touch/storage/background/cold resume at 568 and 667 widths. No physical phone or human claim.',bridgeNative},null,2)+'\n');
+  const middleNative=[];
+  for(const [w,h]of [[568,320],[667,375]]){
+    assert.ok(middleCheckpoints.growth&&middleCheckpoints.exam&&middleCheckpoints.heavy,`earned middle checkpoints: ${Object.keys(middleCheckpoints)}`);
+    storage.set(key,middleCheckpoints.growth);let local=await launch(w,h);local.tap('工坊');local.tap('军械配装');const before=storage.get(key),preview=C.growthOutlook(local.value()).milestone;local.tap('城防成长');
+    assert.ok(local.labels().includes('预览 · 包铁重炮'));assert.ok(local.labels().includes(C.cannonForm(local.value()).name));assert.ok(local.labels().some(t=>t.includes(`还需${preview.remaining}工料`)));assert.equal(storage.get(key),before,'preview never equips or grants future growth');
+    const form=local.point('预览 · 包铁重炮'),back=local.point('返回工坊');assert.ok(form.y<back.y-20&&form.y>100,'small landscape preview stays above its return control');local.tap('返回工坊');local.tap('返回');
+    storage.set(key,middleCheckpoints.heavy);local=await launch(w,h);const wave=local.value().active.wave+1;local.tap(`迎击第${wave}波`);assert.equal(local.value().active.showcase.id,'cannon-1');assert.equal(local.value().showcases['cannon-1'],'done');local.handlers.Hide();local=await launch(w,h);assert.equal(local.value().active.showcase.id,'cannon-1');local.tap('继续战斗');let cannonPayoff=false;
+    for(let i=0;i<2000&&!cannonPayoff;i++){local.step();if(local.labels().includes('重炮清群已兑现')){local.tap('暂停');assert.ok(M.showcaseNotice(local.value().active).fulfilled);cannonPayoff=true;}}
+    assert.ok(cannonPayoff,'earned heavy cannon makes a real multikill in the native bundle');
+    storage.set(key,middleCheckpoints.exam);local=await launch(w,h);if(local.labels().includes('战地改装'))local.tap('保持原装');assert.ok(local.labels().some(t=>t.startsWith('双路断援')));local.tap('迎击第2波');let actualResult,nextProbe=0;
+    for(let i=0;i<3000&&!actualResult;i++){
+      local.step();if(local.labels().some(t=>/集火.*(断援|整车停工)/.test(t))){local.tap('暂停');actualResult=M.commandResult(local.value().active);break;}
+      if(i>=nextProbe&&local.value().active.command?.charges>0&&!local.value().active.command?.remaining&&local.labels().includes('集火')){nextProbe=i+50;local.tap('暂停');const active=local.value().active,horn=M.activeParts(active).find(({p})=>p.kind==='horn'&&M.withinRange(active,p));local.tap('继续战斗');if(horn){if(local.value().active.focus==='hull')local.tap('拆车架');local.tap(C.directions[horn.m.lane].name);}}
+    }
+    assert.ok(actualResult,'map ten uses a real saved target/order payoff');const charges=local.value().active.command.charges;local.handlers.Hide();local=await launch(w,h);assert.equal(local.value().active.command.charges,charges);assert.equal(local.errors.length,0);
+    middleNative.push({width:w,preview:preview.title,remainingMaterials:preview.remaining,cannonPayoff,orderResult:actualResult.text,coldResume:true});
+  }
+  const middleOut=new URL('../evidence/citadel-middle-validation-2026-12-11/',import.meta.url);await (await import('node:fs/promises')).mkdir(middleOut,{recursive:true});await writeFile(new URL('native-touch.json',middleOut),JSON.stringify({method:'Real generated wx bundle, earned middle-campaign checkpoints, touch, actual cannon/command projectile results and cold resume at 568/667 widths. No gifted growth, phone or human claim.',middleNative},null,2)+'\n');
   for(const [w,h]of [[568,320],[667,375]]){
     storage.set(key,firstRocketSave);const small=await launch(w,h),ordinals=new Set();let exhausted=false,additive=false;
     small.tap('继续战斗');

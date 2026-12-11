@@ -80,6 +80,7 @@ const CitadelProgress = (() => {
       if(p.showcases===undefined)return;
       for(let n=before.heads+1;n<=p.heads;n++)if(CitadelConfig.showcases[`heads-${n}`])p.showcases[`heads-${n}`]??='pending';
       if(!CitadelConfig.evolved(before)&&CitadelConfig.evolved(p))p.showcases.evolution??='pending';
+      if(before.attack<10&&p.attack>=10)p.showcases['cannon-1']??='pending';
     }
     function armory(p,s){
       for(const u of CitadelConfig.armoryUpgrades)if(p.cleared.includes(u.level)&&(p.arsenal.ranks?.[u.item]??1)<u.rank){

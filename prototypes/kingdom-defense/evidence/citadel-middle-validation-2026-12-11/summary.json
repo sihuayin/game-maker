@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-11",
+  "baseline": "864e9aa0",
+  "method": "Distinct final passing suites collected from disposable validation batches, not one full historical-suite run. Targeted gameplay report precedes the final scout label, compact preview offset, trial bootstrap and native test corrections; latest native/regression batches cover those corrections. No physical phone, human enjoyment or ad fill claim.",
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.09,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-cannon-lesson.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.56,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-growth-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.79,
+      "batch": "targeted",
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "test": "citadel-expedition-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.54,
+      "batch": "targeted",
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "test": "citadel-expedition-tactics.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.75,
+      "batch": "targeted",
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "test": "citadel-opening-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.37,
+      "batch": "targeted",
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "test": "citadel-bridge-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 30.91,
+      "batch": "targeted",
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "test": "citadel-middle-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 53.6,
+      "batch": "targeted",
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.6,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 12.97,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-rocket-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 93.15,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-growth-payoff-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 93.17,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 46.53,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.17,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 238.94,
+      "batch": "campaign",
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 102.57,
+      "batch": "native-final",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.44,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-battle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 23.15,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-retry-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 70.49,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 24.51,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-command-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.49,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-bridge-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 23.32,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-loot-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.21,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "test": "citadel-middle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 56,
+      "batch": "regression",
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    }
+  ],
+  "batches": [
+    {
+      "name": "targeted",
+      "passed": 8,
+      "total": 9,
+      "sourceHash": "8dd59cb51d93f8a02d2854edb1bde776c13aafe1db0419bfb9198be4b54089c8"
+    },
+    {
+      "name": "campaign",
+      "passed": 7,
+      "total": 7,
+      "sourceHash": "41462781ea2a1f6bcd2d6d254461f9af9ef16c5005753ffb5265fa0c28aa2764"
+    },
+    {
+      "name": "native-final",
+      "passed": 1,
+      "total": 1,
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    },
+    {
+      "name": "regression",
+      "passed": 10,
+      "total": 10,
+      "sourceHash": "490a3fe72da3578d964b370f6f018c0b96fd2f08d3d309496dbcd61d98e06c51"
+    }
+  ],
+  "superseded": [
+    {
+      "test": "citadel-middle-trial.test.mjs",
+      "batch": "targeted",
+      "by": "regression",
+      "reason": "Trial bootstrap now keys off current-wave events and handles real wave contact."
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "batch": "/tmp/citadel-middle-native-20261211",
+      "by": "native-final",
+      "reason": "Compact growth preview moved above the return control and retested."
+    }
+  ],
+  "coverage": {
+    "unconditionalPlans": 240,
+    "changedWaves": 9,
+    "unchangedWaves": 51,
+    "oldAndCurrentEarned12MapCampaigns": 12,
+    "fixedEntryComparisons": 48,
+    "earnedGrowthReplays": 6,
+    "legacyLiveWaves": 6,
+    "exactFramesEach": 700,
+    "nativeWidths": [
+      568,
+      667
+    ]
+  },
+  "campaignProjections": [
+    "full-campaigns.json",
+    "growth-campaigns.json",
+    "rocket-campaigns.json"
+  ]
+}

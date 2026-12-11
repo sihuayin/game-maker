@@ -101,7 +101,7 @@ const CitadelModel = (() => {
     const ordinary=(CitadelConfig.encounter??CitadelConfig.assault)(s.level,s.wave,s.seed),lesson=p.cannonLesson==='pending'&&s.loadout.artillery?CitadelConfig.cannonLesson(ordinary):null,showcase=!lesson?CitadelConfig.showcasePlan(ordinary,p,s.home):null,plan=lesson??showcase??ordinary;
     delete s.cannonLesson;if(lesson)s.cannonLesson=copy(lesson.lesson);
     delete s.showcase;if(showcase)s.showcase={...copy(showcase.showcase),base:Object.fromEntries(['crossfires','headShots','fractures','relays','freezes'].map(k=>[k,s.stats[k]??0]))};
-    s.assault={version:plan.version,...(plan.bridgeVersion?{bridgeVersion:plan.bridgeVersion}:{}),...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
+    s.assault={version:plan.version,...(plan.middleVersion?{middleVersion:plan.middleVersion}:{}),...(plan.bridgeVersion?{bridgeVersion:plan.bridgeVersion}:{}),...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
     if(plan.command)s.assault.commandVersion=1;
     delete s.command;if(plan.command){s.command={version:1,feedback:1,charges:plan.command.charges,lane:null,remaining:0,...(plan.command.training?{training:true}:{})};s.priority='auto';}
     delete s.review;if(plan.tacticsVersion)s.review={version:1,commands:0,parts:0,horns:0,cannons:0};
@@ -125,9 +125,9 @@ const CitadelModel = (() => {
     const t=s.showcase;if(!t)return null;const spec=CitadelConfig.showcases[t.id];
     const metric=spec.kind==='heads'?'crossfires':spec.kind==='evolution'?'headShots':{breaker:'fractures',bomb:'relays',frost:'freezes'}[spec.kind];
     const current=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1);
-    const fulfilled=spec.kind==='evolution'?current.some(e=>e.kind==='battery-fired'&&!e.cannon):(s.stats[metric]??0)>t.base[metric];
+    const fulfilled=spec.kind==='cannon'?current.some(e=>e.kind==='cannon-burst'&&e.kills>=3):spec.kind==='evolution'?current.some(e=>e.kind==='battery-fired'&&!e.cannon):(s.stats[metric]??0)>t.base[metric];
     const detail=spec.kind==='evolution'?CitadelConfig.weaponPattern(s.loadout):spec.brief;
-    const trigger=current.find(e=>spec.kind==='heads'?e.kind==='battery-fired'&&new Set(e.lanes).size>1:spec.kind==='evolution'?e.kind==='battery-fired'&&!e.cannon:e.kind==={breaker:'hull-fractured',bomb:'mark-relayed',frost:'unit-frozen'}[spec.kind]);
+    const trigger=current.find(e=>spec.kind==='cannon'?e.kind==='cannon-burst'&&e.kills>=3:spec.kind==='heads'?e.kind==='battery-fired'&&new Set(e.lanes).size>1:spec.kind==='evolution'?e.kind==='battery-fired'&&!e.cannon:e.kind==={breaker:'hull-fractured',bomb:'mark-relayed',frost:'unit-frozen'}[spec.kind]);
     const first=current.find(e=>e.kind==='battery-fired');
     const visible=fulfilled?!!trigger&&s.clock-trigger.at<2.6:!!threats(s).length&&(!first||s.clock-first.at<3);
     return {fulfilled,visible,title:spec.title,text:fulfilled?spec.result:`${spec.title} · ${detail}`};
@@ -557,7 +557,7 @@ const CitadelModel = (() => {
     }
     if(s.lives<=0){s.lives=0;s.phase='lost';log(s,'lost');return;}
     if(s.assault?.pacingVersion){let current=s.assault.current;
-      for(let i=current+1;i<s.assault.groups.length;i++){const id=s.assault.groups[i].id,anchor=s.assault.bridgeVersion?null:id==='escort'?s.level===16||s.level===19?'horn':'vehicle':s.level===19&&id==='advance'?'cannon':null;
+      for(let i=current+1;i<s.assault.groups.length;i++){const id=s.assault.groups[i].id,anchor=s.assault.bridgeVersion?null:s.assault.middleVersion?(id==='escort'&&s.level!==8?'horn':null):id==='escort'?s.level===16||s.level===19?'horn':'vehicle':s.level===19&&id==='advance'?'cannon':null;
         const infantry=!anchor&&s.enemies.some(e=>!e.dead&&e.stage===id&&withinRange(s,e));
         const machine=s.machines.some(m=>!m.dead&&m.stage===id&&m.parts.some(p=>!p.dead&&(anchor==='vehicle'||!anchor||p.kind===anchor)&&withinRange(s,p)));
         if(infantry||machine)current=i;}
@@ -644,7 +644,9 @@ const CitadelModel = (() => {
     if(s.assault&&(!s.assault||![1,2].includes(s.assault.version)||![0,1].includes(s.assault.variant)||!Number.isInteger(s.assault.current)||!Array.isArray(s.assault.groups)||s.assault.groups.length>3||s.assault.current< -1||s.assault.current>=s.assault.groups.length||s.assault.groups.some((g,i)=>!g||!['advance','escort','surge'].includes(g.id)||typeof g.title!=='string'||g.title.length>20||!finite(g.at)||g.at<0||i&&g.at<=s.assault.groups[i-1].at||!Number.isInteger(g.count)||g.count<0||!Array.isArray(g.lanes)||!g.lanes.length||g.lanes.some(l=>!s.lanes.includes(l)))))return false;
     if(s.assault?.contactAt!==undefined&&(!s.assault.pacingVersion||!finite(s.assault.contactAt)||s.assault.contactAt<0||s.assault.contactAt>s.waveClock))return false;
     if([...s.enemies,...s.machines,...(s.assault?.pacingVersion?s.queue:[])].some(q=>q.stage!==undefined&&(!s.assault?.pacingVersion||!['advance','escort','surge'].includes(q.stage))))return false;
-    if(s.assault?.pacingVersion!==undefined&&(s.assault.pacingVersion!==1||![3,4,5,16,18,19].includes(s.level)))return false;
+    if(s.assault?.pacingVersion!==undefined&&(s.assault.pacingVersion!==1||![3,4,5,7,8,9,16,18,19].includes(s.level)))return false;
+    if(s.assault?.middleVersion!==undefined&&(s.assault.middleVersion!==1||![7,8,9].includes(s.level)||s.assault.pacingVersion!==1))return false;
+    if(s.assault?.pacingVersion&&[7,8,9].includes(s.level)&&s.assault.middleVersion!==1)return false;
     if(s.assault?.bridgeVersion!==undefined&&(s.assault.bridgeVersion!==1||![3,4,5].includes(s.level)||s.assault.pacingVersion!==1))return false;
     if(s.assault?.pacingVersion&&[3,4,5].includes(s.level)&&s.assault.bridgeVersion!==1)return false;
     if(s.assault?.tacticsVersion!==undefined&&(s.assault.tacticsVersion!==1||![16,19].includes(s.level)||s.wave!==3||s.assault.pacingVersion!==1||!s.command))return false;

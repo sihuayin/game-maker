@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {model} from './helpers/citadel-simulation.mjs';
+import {assertMiddleBudget} from './helpers/citadel-middle-budget.mjs';
 import {meter} from './helpers/citadel-balance.mjs';
 import {commandController,applyOrder,commandGear} from './helpers/citadel-command.mjs';
 import {assertBridgeBudget} from './helpers/citadel-bridge-budget.mjs';
@@ -11,6 +12,7 @@ for(const f of ['config','model','progress'])vm.runInContext(execFileSync('git',
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),entries=[],runs=[],paired=[],legacy=[];
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const plan=C.encounter(level,wave,seed),base=old.C.encounter(level,wave,seed);
+ if(plan.middleVersion){assertMiddleBudget(plan,base,level,wave);continue;}
  if(!plan.bridgeVersion){assert.deepEqual(copy(plan),copy(base));continue;}
  assertBridgeBudget(plan,base,level,wave);assert.deepEqual(copy(plan),copy(C.encounter(level,wave,seed)));
  assert.ok(plan.queue.every(q=>q.at>=0));assert.equal(plan.queue.filter(q=>!q.kind).length,base.queue.filter(q=>!q.kind).length);
