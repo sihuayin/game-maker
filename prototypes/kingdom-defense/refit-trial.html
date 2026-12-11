@@ -24,13 +24,13 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261211-battle-intel"></script>
-  <script src="citadel/model.js?v=20261211-battle-intel"></script>
-  <script src="citadel/progress.js?v=20261211-battle-intel"></script>
+  <script src="citadel/config.js?v=20261211-choice"></script>
+  <script src="citadel/model.js?v=20261211-choice"></script>
+  <script src="citadel/progress.js?v=20261211-choice"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
   <script src="citadel/art.js?v=20261211-value"></script>
-  <script src="citadel/app.js?v=20261211-battle-intel"></script>
+  <script src="citadel/app.js?v=20261211-choice"></script>
   <script>
 // Independent trial: earn previous maps in memory, then pause an actual
 // current encounter. The app and battle rules are the player build's originals.
@@ -45,7 +45,7 @@ for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a
 if([568,667].includes(trialWidth)){
  const trialCanvas=document.getElementById('game');trialCanvas.style.width=trialWidth+'px';trialCanvas.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';
 }else if(innerWidth<900||innerHeight<500)banner.style.display='none';
-const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},trialStore=CitadelProgress.create(storage,()=>2);
+const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},trialSeed=trialParams.get('seed')==='1'?1:2,trialStore=CitadelProgress.create(storage,()=>trialSeed);
 let trialProfile=trialStore.load(),found=false;
 for(let level=0;level<=scene.level&&!found;level++){
  trialProfile=trialStore.launch(level);

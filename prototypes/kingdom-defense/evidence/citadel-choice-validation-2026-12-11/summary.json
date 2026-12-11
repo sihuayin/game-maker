@@ -1,0 +1,499 @@
+{
+  "date": "2026-12-11",
+  "baseline": "56ee5b04",
+  "branch": "codex/kingdom-assembly-chapter-one",
+  "method": "All77 suites in one complete disposable-copy validation of frozen final source, with real battle model and generated WeChat bundle plus simulated wx. Earlier exploratory failures repaired before this freeze. Human enjoyment, physical device and actual advertising not verified.",
+  "singleFullFinalSourceRun": true,
+  "passed": 77,
+  "total": 77,
+  "validationSnapshotHash": "c787289893be9431a328a12fcf2433ea89088500e0544f363b7aeece43fb508a",
+  "checks": "checks.json",
+  "finalFiles": [
+    {
+      "path": "citadel/app.js",
+      "sha256": "6f3a75f9e7bef0b8f957e0f955bff7683b225a1bac1606736cadccec9fd07430"
+    },
+    {
+      "path": "citadel/art.js",
+      "sha256": "5c71ca275f1c5a9c7fe32fa112e002800afd44a6249b6a4d6e63e0778921b646"
+    },
+    {
+      "path": "citadel/config.js",
+      "sha256": "52371851c551244a5cdd6ca74f00906381dcc4852407e0539a571092f4dc4b9c"
+    },
+    {
+      "path": "citadel/main.js",
+      "sha256": "367ce449fd0172f1a8fe39cb2fc483fb24630dbc04874354a77aaaf4ad1f202a"
+    },
+    {
+      "path": "citadel/model.js",
+      "sha256": "7cbaf6e6dbe3244f41f23141830c8aaf5eb0ee0712cb75dc925297e07e8408b7"
+    },
+    {
+      "path": "citadel/playtest.js",
+      "sha256": "1b3f7aa60625b7e55c7bdacefca34d5c7e19557562a2be7fc815dfcada938cbb"
+    },
+    {
+      "path": "citadel/progress.js",
+      "sha256": "4ff94c5780c9501defa4fdd127361ff7fa211ca51244731e5f4e24ca90c08756"
+    },
+    {
+      "path": "citadel/view.js",
+      "sha256": "866a6f0322299864e58ca5606c8431905fa713e7a7b491828ead9c0da754b94b"
+    },
+    {
+      "path": "index.html",
+      "sha256": "214def79c27b7c8a9fa6f860ca0230456e455f59a7681c82abb7003fefcb45b6"
+    },
+    {
+      "path": "refit-trial.html",
+      "sha256": "d70d78d0a77f39e27f7343effdca1adca5956d3fb288d84af77facf06341dd59"
+    },
+    {
+      "path": "replay-variety-trial.html",
+      "sha256": "677ac5efeddd1abdc6adbd53802acbf4feead923cb6c7291f1aba71380f8159b"
+    },
+    {
+      "path": "tests/citadel-assault.test.mjs",
+      "sha256": "67e22f923dc6f2ef09c7a5e9a31aa24897f7136d348917cccc1d69aaef673611"
+    },
+    {
+      "path": "tests/citadel-auto-growth.test.mjs",
+      "sha256": "2b148b5e7688552862a8b74a84847ab5863b74aab908bced512841bf78d509b4"
+    },
+    {
+      "path": "tests/citadel-battery-choice.test.mjs",
+      "sha256": "3b437e2d2034e03b6f7abf788c3d4aad891a7ae544622b5d084492781480e60a"
+    },
+    {
+      "path": "tests/citadel-battery.test.mjs",
+      "sha256": "742e6a316926d22a870d95cfd7b7ce76362a91b5c70c6748e2a4f8dfe197f77d"
+    },
+    {
+      "path": "tests/citadel-battle-feedback.test.mjs",
+      "sha256": "50c53b7123150517a4e80e91584c942d1cb6352fd46b22ea10024b5e53ee4c32"
+    },
+    {
+      "path": "tests/citadel-battle-intel.test.mjs",
+      "sha256": "992590f0cfb1647bfd63a0871232cccc19d12ff5cb9a74e56122ac125b4fd2f6"
+    },
+    {
+      "path": "tests/citadel-battle-trial.test.mjs",
+      "sha256": "3bcd775c1fe90cd7d50bc26846b7202579f21ed61ba5ed2a3885c995afd7fc79"
+    },
+    {
+      "path": "tests/citadel-bridge-loop.test.mjs",
+      "sha256": "fb1d79d08d3235bcf4edcb75d0094a08663b11265e863ddf18c61407f32ce6a5"
+    },
+    {
+      "path": "tests/citadel-bridge-trial.test.mjs",
+      "sha256": "a881c99d786097326ed6f77974cc04d6de7171677ed4ca3118f226ced5208022"
+    },
+    {
+      "path": "tests/citadel-campaign-loop.test.mjs",
+      "sha256": "f1201c5a9edf2871785a384718a0846a3da93ff5a0a3a44387facb124dc42041"
+    },
+    {
+      "path": "tests/citadel-cannon-campaign.test.mjs",
+      "sha256": "5fe5fdb76e8c01d250648a70d9ab0a496fa6db9840bf10a019b92bb20f537c11"
+    },
+    {
+      "path": "tests/citadel-cannon-lesson.test.mjs",
+      "sha256": "1a032420845305a16cfe9ed771a17c0bdcef2b5f5da208845bd6ec1e26c1c2e6"
+    },
+    {
+      "path": "tests/citadel-cannon.test.mjs",
+      "sha256": "1fd95ef40ae8f605616d7741696145aa922bdb0f726d98fa9630a633a4d385b7"
+    },
+    {
+      "path": "tests/citadel-chapter-balance.test.mjs",
+      "sha256": "7cfdc99fbc648103abbf72cea3277f0be4af18fc815c1d48015673c7747bcb53"
+    },
+    {
+      "path": "tests/citadel-choice.test.mjs",
+      "sha256": "93907febd18a44450101b7a986feda9972cc7d09349e14a7a0d347e04f757ffe"
+    },
+    {
+      "path": "tests/citadel-command-payoff.test.mjs",
+      "sha256": "e2216ff3b3008fee5eaace126e153665f2e689576fdae196cdbc9688844d0715"
+    },
+    {
+      "path": "tests/citadel-command-trial.test.mjs",
+      "sha256": "5c51f12e2e21210e06ef524051833820a1812d2323e318f4ae602059c533d176"
+    },
+    {
+      "path": "tests/citadel-command.test.mjs",
+      "sha256": "1d50d3b4ed6855301a74c2c82c997a0b128492b0d65162151f1e14c7c8b2db68"
+    },
+    {
+      "path": "tests/citadel-curved-roads.test.mjs",
+      "sha256": "a30d893879278482dd1f0956224daef87c910263bc4f4370028c4e2108f584c4"
+    },
+    {
+      "path": "tests/citadel-difficulty-campaign.test.mjs",
+      "sha256": "acfa656ffb322e1624d4f97f91ac73ce48058ade3ca61be296015a51df16fc30"
+    },
+    {
+      "path": "tests/citadel-difficulty.test.mjs",
+      "sha256": "5ed0643a2ab84a7735e8b49b7098e44d02629eb50117ea81c8af36f30a03f27a"
+    },
+    {
+      "path": "tests/citadel-expedition-finish-trial.test.mjs",
+      "sha256": "70d17117618275b9c14efa835c60a01f36ddd032198fab8c3537e05d04ced9e8"
+    },
+    {
+      "path": "tests/citadel-expedition-finish-wechat.test.mjs",
+      "sha256": "eb9c1b07e57767d16135d2a9f82d44125b552c85c9a88d9c18260b161a368b75"
+    },
+    {
+      "path": "tests/citadel-expedition-finish.test.mjs",
+      "sha256": "eb8bfb8f391a0c0db91192b71c9d8765a0db21057b7c052cf44fbbb413f7e6e8"
+    },
+    {
+      "path": "tests/citadel-expedition-pace-campaign.test.mjs",
+      "sha256": "ea25175f451d50662631c7ca301db5897ceceec16c28b93cde54054b44ccc414"
+    },
+    {
+      "path": "tests/citadel-expedition-pace-trial.test.mjs",
+      "sha256": "6128115a99599a5a960a1eab5ee0a2a0367731917dbbd0d85c6d21a3d6cec86e"
+    },
+    {
+      "path": "tests/citadel-expedition-pace.test.mjs",
+      "sha256": "7fa3285f19eecc9436999d349616583f02cfe65ce01e127763a152a6c9a71374"
+    },
+    {
+      "path": "tests/citadel-expedition-tactics-campaign.test.mjs",
+      "sha256": "1588a1958d983ad149c7a90d893e7c03659219918fee91210a752819310fd231"
+    },
+    {
+      "path": "tests/citadel-expedition-tactics.test.mjs",
+      "sha256": "0326683c16ed1e1e5b3d58ff8a3c64a923f59ecf32215215e7694addb6a3f740"
+    },
+    {
+      "path": "tests/citadel-expedition.test.mjs",
+      "sha256": "59f1eb2acf1e780aff2a15081658ba118abbf76fc35f03383e25652385fe0d59"
+    },
+    {
+      "path": "tests/citadel-experience.test.mjs",
+      "sha256": "1095e7a5d020833c695983461da3f8b2db5328ddf966f432c3be85b2906e00ee"
+    },
+    {
+      "path": "tests/citadel-fifteen-levels.test.mjs",
+      "sha256": "769982afdcf45cbdbce8b06f4eca003232d60d39e70aa63cdadc95ec0581a55c"
+    },
+    {
+      "path": "tests/citadel-finale-loop.test.mjs",
+      "sha256": "56f1b5ae5b5f4be4b9b9d08a95d199943f746eb8c4a68dc82e29a559e1018bf3"
+    },
+    {
+      "path": "tests/citadel-finale-trial.test.mjs",
+      "sha256": "dbe69241c7699adb6141d0d625fc790d7e46379fd240d7955721f62f1f7330c2"
+    },
+    {
+      "path": "tests/citadel-finale-wechat.test.mjs",
+      "sha256": "8682f28ca43726495efb1df06193e470d6346938ced065b8c5633b5f876dc5fa"
+    },
+    {
+      "path": "tests/citadel-formation-campaign.test.mjs",
+      "sha256": "9f6538c43b1056a517ace0208708c3c42c35bff5e9aac02c801aed2e0d988568"
+    },
+    {
+      "path": "tests/citadel-growth-cadence.test.mjs",
+      "sha256": "4eca4718cef912ab47e401a48ff88fae444df964ca796483751835b24fa871bb"
+    },
+    {
+      "path": "tests/citadel-growth-feedback.test.mjs",
+      "sha256": "ffedc3afd0cf53592117534075e9031414d2dbc222bf9ce77aaa9441ce9c5135"
+    },
+    {
+      "path": "tests/citadel-growth-payoff-campaign.test.mjs",
+      "sha256": "b87f9b82f60f011ee26af976351af54c19db5474c0bc6064356c3daaca37342b"
+    },
+    {
+      "path": "tests/citadel-growth-payoff.test.mjs",
+      "sha256": "3b1ebbbb0a5d6fa3925b83e5507d4383150072ea8992e0c324249fc546e23f5e"
+    },
+    {
+      "path": "tests/citadel-growth-trial.test.mjs",
+      "sha256": "6742e641a9f031c9d19a34bc87cd883e0a342c91d3af6ed9fc90a65ecb38b3de"
+    },
+    {
+      "path": "tests/citadel-growth.test.mjs",
+      "sha256": "bcde95e5205aabc6241c6e0360573d374851f8e792028ec5f7cde88c26ccb4b3"
+    },
+    {
+      "path": "tests/citadel-landscape.test.mjs",
+      "sha256": "b66e84693949bb617e4ef2e4a3173dc966336a728e75acfd0a38c1156a3094d3"
+    },
+    {
+      "path": "tests/citadel-long-march.test.mjs",
+      "sha256": "f2294fb1c2aa98f0bfbde98edb2155e75893381b4857b02faf9fcfdc9186c708"
+    },
+    {
+      "path": "tests/citadel-loot-feedback.test.mjs",
+      "sha256": "4f8ecaaa1f215e7fe08f23e631c5ab74f6f5ec7b6941b5cc5ed447a2a4ec333a"
+    },
+    {
+      "path": "tests/citadel-middle-loop.test.mjs",
+      "sha256": "2738a1392706a1639ae70eff6241ab80f4b127489b65baecdacf783001afd544"
+    },
+    {
+      "path": "tests/citadel-middle-trial.test.mjs",
+      "sha256": "379116e2aae721f690d34ddf082bff692b16377ceecd5c195947bdf7b396a397"
+    },
+    {
+      "path": "tests/citadel-onboarding.test.mjs",
+      "sha256": "50483235de35950542f62c273477d86bed4d9508eaf8aa8d41f1eb4b977801ba"
+    },
+    {
+      "path": "tests/citadel-opening-loop.test.mjs",
+      "sha256": "9713a0ccf7d47e13f25baf00d16f5dd2701b2fa74e9e2ca8f9798a30ad1625a2"
+    },
+    {
+      "path": "tests/citadel-opening-trial.test.mjs",
+      "sha256": "45da7a91911d0ce3e65851750ec7216251a07d9e2e40ec8e64680ffa2034e64a"
+    },
+    {
+      "path": "tests/citadel-phone-timing.test.mjs",
+      "sha256": "7497bd4add9aae45c96db57166c2b171c58ea59dda372030ea39312d08bd4708"
+    },
+    {
+      "path": "tests/citadel-progression.test.mjs",
+      "sha256": "f94f95e6f0ac2f40585be2835965fa38c4b8fbe2191fbbd70dfde5cf72c2f5ea"
+    },
+    {
+      "path": "tests/citadel-refit-campaign.test.mjs",
+      "sha256": "36720e40b9c8adb970aadb292acef8401c3a7563a08e33d1bf454763263b8176"
+    },
+    {
+      "path": "tests/citadel-refit-trial.test.mjs",
+      "sha256": "4109c7edfd167232fa8b7abbdba39fe4c316ef772ca4300ee16ee52536aec940"
+    },
+    {
+      "path": "tests/citadel-refit.test.mjs",
+      "sha256": "ce7a7cf2a30bec997001379b73b039593d1ffa7ac98b83d5e4025fd40cad6376"
+    },
+    {
+      "path": "tests/citadel-release.test.mjs",
+      "sha256": "e9c9217a64e8694fa492d59be1de3702c707f22843b48a44a0015cd1522aca00"
+    },
+    {
+      "path": "tests/citadel-replay-variety-trial.test.mjs",
+      "sha256": "0659c95dc5d9d472528be117b79bc0f04a842eaadff467c1d337eb5ff43d404a"
+    },
+    {
+      "path": "tests/citadel-replay-variety-wechat.test.mjs",
+      "sha256": "7c9e4ed7ac4d2795cf8b380f04e6b46dae39c9eaf97801f127b1e54b158a901f"
+    },
+    {
+      "path": "tests/citadel-replay-variety.test.mjs",
+      "sha256": "905685c479d6f2417bcf3522b65b60bee4c1ec4c4c84da6077ce318fa03404da"
+    },
+    {
+      "path": "tests/citadel-replay.test.mjs",
+      "sha256": "81d5461ba50fc6e06dd7dcc61f9693c2125b0c94eef18ec2ca90a9b61a9b5920"
+    },
+    {
+      "path": "tests/citadel-retry-pace.test.mjs",
+      "sha256": "842836b3521abaab17c5d9bb0956788bee88eb971389cf70fec5eaeaad096b61"
+    },
+    {
+      "path": "tests/citadel-rewarded.test.mjs",
+      "sha256": "9a50c90d3e19e96abdb409254b8e9c50f0590e51e1a361d8c43b59c9239563ad"
+    },
+    {
+      "path": "tests/citadel-rhythm.test.mjs",
+      "sha256": "a64608222245e4b564382ecdd355721217ce6746b3b4c7f18a5e564c07c8f8cf"
+    },
+    {
+      "path": "tests/citadel-rocket-campaign.test.mjs",
+      "sha256": "a1fd55d755a703725590b9ed211ae4bbb2564d5970b5521c8bd1b7546692d171"
+    },
+    {
+      "path": "tests/citadel-rocket-rhythm.test.mjs",
+      "sha256": "e6e7c6fb32f6ea73944bdcaec75ad116f42bcdd186f568bc3eb19e47e423be2d"
+    },
+    {
+      "path": "tests/citadel-rockets.test.mjs",
+      "sha256": "c16e433008426cdfe89738509f8302e5766dda33221f00a696317104265f787e"
+    },
+    {
+      "path": "tests/citadel-royal-loop.test.mjs",
+      "sha256": "fb70c160bceabbb48e7d8112748e08968130701724abbaf474f0950760960508"
+    },
+    {
+      "path": "tests/citadel-royal-trial.test.mjs",
+      "sha256": "738d90ccf769b8db1f0fb6de72a17c90bd066392b99d5829f2223725f00ca664"
+    },
+    {
+      "path": "tests/citadel-scene-choice.test.mjs",
+      "sha256": "ec2b3333ede414534c5ef6d4a4049deff836095aec49d6e764eb4be49f8df55b"
+    },
+    {
+      "path": "tests/citadel-shared-assets.test.mjs",
+      "sha256": "c519214b20b4e7c21780a73ad7050c51d3d544c6d7443efa7b0a2425b624c2e6"
+    },
+    {
+      "path": "tests/citadel-spawn-points.test.mjs",
+      "sha256": "4e21dd7dd0d58bdb733f0ff3206f5eb4d5836e6ec124000c45ec03b359a81556"
+    },
+    {
+      "path": "tests/citadel-tempo.test.mjs",
+      "sha256": "1da8474d8e8b2110b5e7996e070bf40d9c17e4cdd15b9c99eacd455761c5f483"
+    },
+    {
+      "path": "tests/citadel-value-campaign.test.mjs",
+      "sha256": "31b8b1f8fe7a0b5358a9742b8cc7c552b3e7c0830cb811cf2ac0e60add7209a3"
+    },
+    {
+      "path": "tests/citadel-vehicles.test.mjs",
+      "sha256": "79c570468874de901f4e7abe00ae51adb54cec62f920a38d2b754642713bb90d"
+    },
+    {
+      "path": "tests/citadel-view.test.mjs",
+      "sha256": "4ceb86127cd73a41b072de42b38a5f19dfdf22f02f5d5abb3a2520443b8a7e25"
+    },
+    {
+      "path": "tests/citadel-visual.test.mjs",
+      "sha256": "3a84a3586ee1797f8f26f073b86cf24ce7ff50bb2e426182f1ca4c287723c5d5"
+    },
+    {
+      "path": "tests/citadel-wechat.test.mjs",
+      "sha256": "ca6ae49706cb6897a3c09c7b8f7b38407251c05d943650db0ec04d21239f0df0"
+    },
+    {
+      "path": "tests/helpers/citadel-balance.mjs",
+      "sha256": "953fae31ba44c07f47b1115ab893112129b9f3cbab8d1eb8e9a5283339874537"
+    },
+    {
+      "path": "tests/helpers/citadel-bridge-budget.mjs",
+      "sha256": "d7f0bc896c45b840dd26790ab8a35db435e03f8317d9ff2cc14d500a35a731e2"
+    },
+    {
+      "path": "tests/helpers/citadel-choice.mjs",
+      "sha256": "78676f10ff8f9d5171d4cfaa3f3045061570a4b507d744ebcb94ac4b0710ef3f"
+    },
+    {
+      "path": "tests/helpers/citadel-command.mjs",
+      "sha256": "303e1d7ca71fa6a0650b9d9301cb66a5c374cc67f6c90c514bd8c67a9f1fb859"
+    },
+    {
+      "path": "tests/helpers/citadel-convoy-budget.mjs",
+      "sha256": "e2fc8112b9261a1afb586bae9ae63ef5d2f2844e80d5b14db544f045d9af967d"
+    },
+    {
+      "path": "tests/helpers/citadel-expedition-tactics.mjs",
+      "sha256": "932d79ddbcc680ce28bd861c4e3ffa3480c2a5dfa834936fcb5e9de13d0bb777"
+    },
+    {
+      "path": "tests/helpers/citadel-finish.mjs",
+      "sha256": "6edb5519365bf62d4c11e3ed72eaaaa14234653c9513052276e61874cbc6564f"
+    },
+    {
+      "path": "tests/helpers/citadel-middle-budget.mjs",
+      "sha256": "7786aecee5cb5ea93b4168e9496c8226f85201d3aac72dc5f4d3297e8a03a819"
+    },
+    {
+      "path": "tests/helpers/citadel-replay-variety.mjs",
+      "sha256": "e4f070342955a0add0be17d45c9e5437c764fdaeb2b140e37e9e16de1922c67e"
+    },
+    {
+      "path": "tests/helpers/citadel-royal-budget.mjs",
+      "sha256": "b1aded512881fda2d7fd8bdfd872727961a891f8ff0957ca58c235bce01b7403"
+    },
+    {
+      "path": "tests/helpers/citadel-siege-budget.mjs",
+      "sha256": "5f19e5e6efc878ad8eca95531cb8d3e6a68d8acbbdf3bb2c70274c289623c5b9"
+    },
+    {
+      "path": "tests/helpers/citadel-simulation.mjs",
+      "sha256": "8855f6c32c6957d4b392e86898eba49784884cf11daa40b8f10ac46f1d57c328"
+    },
+    {
+      "path": "tests/helpers/citadel-tempo.mjs",
+      "sha256": "0ab8fb899b9c200f0fa61ecf694e5ec383d073092c98876e02f564e26a32e816"
+    },
+    {
+      "path": "tests/helpers/citadel-value.mjs",
+      "sha256": "23bad0a54d1a91ef3552035f6ba253f0aed7f607feabe077e36d5fa02b030901"
+    },
+    {
+      "path": "wechat/audio-assets.mjs",
+      "sha256": "be4a5311450920e6f221b047f647370fb55480d8d34f6ef68ecd37b4cd40a67c"
+    },
+    {
+      "path": "wechat/build-citadel.mjs",
+      "sha256": "2eadceccfe4854cd12278a61f1d4302e9f99426d6db7b77c7454855192542307"
+    },
+    {
+      "path": "wechat/build-classic.mjs",
+      "sha256": "e8a83405b6ca5a8458c41d4bb3606be35e2429a8344d561a7b24e479858d5544"
+    },
+    {
+      "path": "wechat/build-siege.mjs",
+      "sha256": "764a2751ffde037bf0cb27c0a7cfe45621cc1e2cdf7742f5e3af0503a92bc152"
+    },
+    {
+      "path": "wechat/build.mjs",
+      "sha256": "115d067bf0d226d1b41fadd0f91bd89e793a2563d3929fd96d40f4d0dff92bb3"
+    },
+    {
+      "path": "wechat/measure.mjs",
+      "sha256": "88573741f9969d37b16b8da6072abb9be45f8e4ec8baec284a96a5b548dd5033"
+    },
+    {
+      "path": "wechat/shared-mode-assets.mjs",
+      "sha256": "5ab247c62da701579678afcb1927f2f6f4cc9aaee1532ae04646073d7b183ffa"
+    },
+    {
+      "path": "wechat/validate-citadel.mjs",
+      "sha256": "750ff934b515c7cda6c7c42c7fd6028b6dd2753dcc8d698d3cbdb2117a5e7f98"
+    }
+  ],
+  "coverage": {
+    "firstClearPlansExact": 240,
+    "patternBudgetComparisons": 48,
+    "savedV1PatternComparisons": 48,
+    "earned20CampaignsInNewSuite": 6,
+    "actualPostclearPolicies": 36,
+    "earned7MapCampaignsInNewSuite": 3,
+    "shieldLoadoutPolicies": 12,
+    "baselineVsCurrentExtraBattles": 36,
+    "wxWidths": [
+      568,
+      667
+    ],
+    "independentReplayTrialStates": 14,
+    "legacyModifierCases": 2,
+    "legacyModifierFramesEach": 600,
+    "growthCadenceCampaigns": 12,
+    "growthRevisitComparisons": 48
+  },
+  "delivery": {
+    "rawBytes": 1659522,
+    "baselineRawBytes": 1658841,
+    "increaseBytes": 681,
+    "mediaBytes": 1214750,
+    "images": 11,
+    "sounds": 9,
+    "newMediaBytes": 0,
+    "adsEnabled": false,
+    "uploaded": false,
+    "published": false,
+    "buildMatchesFinalCodeAndMeasuredHash": true
+  },
+  "limits": [
+    "Priority policies are bounded visible-only probes, not optimal human strategies.",
+    "Baseline already had some strategy differences once the policy fallback flaw was fixed; no blanket claim of increased distinct outcomes.",
+    "Some configurations automatically dismantle horns, or both choices yield the same result.",
+    "Specialist chisel saves shield exposure time/orders in samples; it is not required for map7 and does not guarantee a rush stop.",
+    "Replays retain actual growth and ammo/drop continuity, so results do not isolate only one equipment change.",
+    "Physical phone testing deferred by user, human fun/retention and actual ad results unverified."
+  ],
+  "corrections": [
+    "Historical continuation fixtures are earned by the historical model, avoiding forward-version state fed into an older engine.",
+    "A write-error test that converts an ended state to preparation removes the incompatible finishedBattle field; production strict validation retained.",
+    "Native touch test selects a displayed card title, not an invented label.",
+    "First-choice policy waits for its preferred visible threat instead of silently spending first orders on fallback targets."
+  ]
+}

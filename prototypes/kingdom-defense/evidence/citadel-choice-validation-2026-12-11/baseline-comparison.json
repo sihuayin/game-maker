@@ -1,0 +1,1778 @@
+{
+  "method": "Same actual earned complete20 profiles, map20 fresh launch seed and ammo/drop/growth; baseline56ee5b04 vs current with true first-choice wait, then visible secondary threat.36 model battles, no human claim.",
+  "rows": [
+    {
+      "gear": "siege",
+      "id": 0,
+      "policy": "idle",
+      "version": "baseline",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.52,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.18,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "id": 0,
+      "policy": "idle",
+      "version": "current",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.52,
+      "recruits": 6,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.18,
+          "recruits": 6,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "id": 0,
+      "policy": "cannon",
+      "version": "baseline",
+      "result": "won",
+      "lives": 20,
+      "seconds": 69.24,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 23.9,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 17,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "id": 0,
+      "policy": "cannon",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 68.56,
+      "recruits": 6,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 23.22,
+          "recruits": 6,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.72,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "id": 0,
+      "policy": "horn",
+      "version": "baseline",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.52,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.18,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "id": 0,
+      "policy": "horn",
+      "version": "current",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.96,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.62,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.42,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "id": 1,
+      "policy": "idle",
+      "version": "baseline",
+      "result": "won",
+      "lives": 13,
+      "seconds": 68.74,
+      "recruits": 0,
+      "stones": 4,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 17
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 13,
+          "seconds": 23.4,
+          "recruits": 0,
+          "stones": 4
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "id": 1,
+      "policy": "idle",
+      "version": "current",
+      "result": "won",
+      "lives": 13,
+      "seconds": 68.74,
+      "recruits": 0,
+      "stones": 4,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 17
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 13,
+          "seconds": 23.4,
+          "recruits": 0,
+          "stones": 4
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "id": 1,
+      "policy": "cannon",
+      "version": "baseline",
+      "result": "won",
+      "lives": 23,
+      "seconds": 70.08,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.58,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 24.64,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.1,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "id": 1,
+      "policy": "cannon",
+      "version": "current",
+      "result": "won",
+      "lives": 23,
+      "seconds": 70.08,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.58,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 24.64,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.1,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "id": 1,
+      "policy": "horn",
+      "version": "baseline",
+      "result": "won",
+      "lives": 23,
+      "seconds": 70.34,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.58,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 24.9,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "id": 1,
+      "policy": "horn",
+      "version": "current",
+      "result": "won",
+      "lives": 23,
+      "seconds": 70.34,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.58,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 24.9,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "id": 0,
+      "policy": "idle",
+      "version": "baseline",
+      "result": "won",
+      "lives": 10,
+      "seconds": 70.9,
+      "recruits": 3,
+      "stones": 4,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 10,
+          "seconds": 27.9,
+          "recruits": 3,
+          "stones": 4
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "id": 0,
+      "policy": "idle",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 71.82,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 28.82,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "id": 0,
+      "policy": "cannon",
+      "version": "baseline",
+      "result": "won",
+      "lives": 25,
+      "seconds": 72,
+      "recruits": 3,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 29,
+          "recruits": 3,
+          "stones": 1
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.54,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.54,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 0,
+      "policy": "cannon",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 72.26,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.26,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.54,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.54,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 0,
+      "policy": "horn",
+      "version": "baseline",
+      "result": "won",
+      "lives": 10,
+      "seconds": 70.62,
+      "recruits": 3,
+      "stones": 4,
+      "rockets": 6,
+      "commands": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 10,
+          "seconds": 27.62,
+          "recruits": 3,
+          "stones": 4
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 18.54,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 0,
+      "policy": "horn",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 70.68,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 27.68,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.54,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 17.54,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 1,
+      "policy": "idle",
+      "version": "baseline",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.58,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.6,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "id": 1,
+      "policy": "idle",
+      "version": "current",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.58,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.6,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "id": 1,
+      "policy": "cannon",
+      "version": "baseline",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.62,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.64,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.56,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 1,
+      "policy": "cannon",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.62,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.64,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.56,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 1,
+      "policy": "horn",
+      "version": "baseline",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.06,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.08,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 11.56,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "id": 1,
+      "policy": "horn",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.06,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.08,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 11.56,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 0,
+      "policy": "idle",
+      "version": "baseline",
+      "result": "won",
+      "lives": 10,
+      "seconds": 73.8,
+      "recruits": 0,
+      "stones": 4,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 20
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.62,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 10,
+          "seconds": 28.3,
+          "recruits": 0,
+          "stones": 4
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "id": 0,
+      "policy": "idle",
+      "version": "current",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.3,
+      "recruits": 3,
+      "stones": 6,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.62,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 22.8,
+          "recruits": 3,
+          "stones": 6
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "id": 0,
+      "policy": "cannon",
+      "version": "baseline",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.1,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 28.52,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.96,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.96,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 0,
+      "policy": "cannon",
+      "version": "current",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.04,
+      "recruits": 9,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 28.46,
+          "recruits": 9,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.96,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.96,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 0,
+      "policy": "horn",
+      "version": "baseline",
+      "result": "won",
+      "lives": 30,
+      "seconds": 74.44,
+      "recruits": 3,
+      "stones": 0,
+      "rockets": 6,
+      "commands": 1,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 28.86,
+          "recruits": 3,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 18.98,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 0,
+      "policy": "horn",
+      "version": "current",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.62,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.04,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.96,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 17.96,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 1,
+      "policy": "idle",
+      "version": "baseline",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.2,
+      "recruits": 6,
+      "stones": 8,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 26,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 2
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 23.52,
+          "recruits": 6,
+          "stones": 8
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "id": 1,
+      "policy": "idle",
+      "version": "current",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.2,
+      "recruits": 6,
+      "stones": 8,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 26,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 2
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 23.52,
+          "recruits": 6,
+          "stones": 8
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "id": 1,
+      "policy": "cannon",
+      "version": "baseline",
+      "result": "won",
+      "lives": 18,
+      "seconds": 74.36,
+      "recruits": 6,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 12
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 18,
+          "seconds": 29.68,
+          "recruits": 6,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.86,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19.86,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 1,
+      "policy": "cannon",
+      "version": "current",
+      "result": "won",
+      "lives": 18,
+      "seconds": 74.36,
+      "recruits": 6,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 12
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 18,
+          "seconds": 29.68,
+          "recruits": 6,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.86,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19.86,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 1,
+      "policy": "horn",
+      "version": "baseline",
+      "result": "won",
+      "lives": 23,
+      "seconds": 74.92,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 30.24,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.86,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.86,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "id": 1,
+      "policy": "horn",
+      "version": "current",
+      "result": "won",
+      "lives": 23,
+      "seconds": 74.92,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 30.24,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.86,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.86,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    }
+  ]
+}

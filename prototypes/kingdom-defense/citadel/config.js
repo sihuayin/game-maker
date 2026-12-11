@@ -16,7 +16,7 @@ const CitadelConfig = (() => {
     chill:{family:'control',name:'冷凝箭槽',gain:'命中减速1.2秒',cost:'弩炮伤害－12%',slow:1.2,frostExtra:1,power:.88,mark:'霜'},
     resin:{family:'control',name:'黏油箭槽',gain:'命中减速1.8秒',cost:'弩炮伤害－20%',slow:1.8,frostExtra:1.5,power:.8,mark:'油'},
   };
-  const refits={
+  const previousRefits={
     hammer:{...legacyRefits.hammer,cost:'步兵伤害－10%',infantry:.9},
     chisel:{...legacyRefits.chisel,cost:'车架伤害－8%',hull:.92},
     shards:{...legacyRefits.shards,gain:'首击溅伤附近2兵',cost:'装填时间＋8%',splash:.5,reload:1.08},
@@ -24,7 +24,8 @@ const CitadelConfig = (() => {
     chill:{...legacyRefits.chill,gain:'减速55%，持续1.5秒',cost:'弩炮伤害－6%',slow:1.5,slowFactor:.45,power:.94},
     resin:{...legacyRefits.resin,gain:'减速65%，持续1.8秒',cost:'弩炮伤害－10%',slowFactor:.35,power:.9},
   };
-  const refitSpec=(id,version=2)=>(version===1?legacyRefits:refits)[id]??null;
+  const refits={...previousRefits,chisel:{...previousRefits.chisel,gain:'木盾伤害＋200%',shield:3}};
+  const refitSpec=(id,version=3)=>(version===1?legacyRefits:version===2?previousRefits:refits)[id]??null;
   function refitOffer(index,seed){
     if(!commandLevels.includes(index))return null;
     let x=((seed>>>0)^Math.imul(index+1,0x45d9f3b)^0x6d2b79f5)>>>0;
@@ -135,22 +136,28 @@ const CitadelConfig = (() => {
   ];
   function guardReward(p,index){const upgrade=armoryUpgrades[0];return index>=13&&index<=14&&!p.cleared.includes(14)?{...upgrade,preview:true}:null;}
   function armoryPreview(p,index){const u=armoryUpgrades.find(u=>index>=u.level-1&&index<=u.level&&!p.cleared.includes(u.level));return u?{...u,preview:true}:null;}
-  const battlePattern=(index,seed)=>[14,19].includes(index)?{version:1,id:(seed>>>1)&1}:null;
-  function patternPlan(index,plan,pattern){
+  const battlePattern=(index,seed)=>[14,19].includes(index)?{version:index===19?2:1,id:(seed>>>1)&1}:null;
+  const validPattern=(p,index)=>!!p&&[0,1].includes(p.id)&&(p.version===1&&[14,19].includes(index)||p.version===2&&index===19)&&Object.keys(p).every(k=>['version','id'].includes(k));
+  function patternPlan(index,wave,plan,pattern){
     if(!pattern||![14,19].includes(index))return plan;
-    plan.pattern={...pattern};if(pattern.id===0)return plan;
+    plan.pattern={...pattern};if(pattern.id===0&&!(pattern.version===2&&wave===3))return plan;
     const level=levels[index],travel=q=>entryDistance(route(level.home,q.lane),attackRange)/(q.kind?vehicles[q.type].speed:troops[q.type].speed),arrival=q=>q.at+travel(q),arrive=(q,t)=>{q.at=+Math.max(0,t-travel(q)).toFixed(3);};
     const guns=plan.queue.filter(q=>q.kind&&q.fire),horn=plan.queue.find(q=>q.kind&&q.horn&&!q.fire),first=Math.min(...guns.map(arrival));
-    if(horn){arrive(horn,first);horn.stage='advance';}
-    for(const q of guns){arrive(q,arrival(q)+2);q.stage='escort';}
-    for(const q of plan.queue.filter(q=>!q.kind&&q.stage==='escort'))arrive(q,arrival(q)+1);
-    const titles=[horn?'号角抢阵':'前锋接敌','兵炮护送','侧路清剿'];
+    // New post-clear finales let the existing horn contest the first battery.
+    // Saved v1 patterns retain their original next-wave arrivals on rematch.
+    if(pattern.id===0){if(horn)arrive(horn,first+2);}else{
+      if(horn){arrive(horn,first);horn.stage='advance';}
+      for(const q of guns){arrive(q,arrival(q)+2);q.stage='escort';}
+      for(const q of plan.queue.filter(q=>!q.kind&&q.stage==='escort'))arrive(q,arrival(q)+1);
+    }
+    const titles=pattern.id===0?['投石压境','号角夹击','破阵清剿']:[horn?'号角抢阵':'前锋接敌','兵炮护送','侧路清剿'];
     plan.groups=plan.groups.map((g,i)=>{const units=plan.queue.filter(q=>q.stage===g.id);return {...g,title:titles[i],at:+Math.min(...units.map(arrival)).toFixed(3),count:units.filter(q=>!q.kind).length,lanes:[...new Set(units.map(q=>q.lane))]};}).sort((a,b)=>a.at-b.at);
     plan.queue.sort((a,b)=>a.at-b.at);return plan;
   }
   const patternName=p=>p?.id===1?'护送抢阵':'炮击先遣';
-  function refitContext(id,plan,profile,version=2){
+  function refitContext(id,plan,profile,version=3){
     const r=refitSpec(id,version),cars=plan.queue.filter(q=>q.kind),shield=cars.some(q=>q.shield),horn=cars.some(q=>q.horn),gun=cars.some(q=>q.fire);
+    if(r.shield&&cars.some(q=>q.shield&&q.rush))return '只增木盾伤害 · 破盾可止冲锋';
     if(r.family==='siege')return r.shield?(shield?(gun?'只增木盾伤害 · 炮架不受益':horn?'只增木盾伤害 · 号角不受益':'木盾仍挡箭 · 破盾更快'):'本波没有木盾 · 加成用不上'):gun?'部件增伤 · 可加快废炮':horn?'部件增伤 · 可加快断援':'部件增伤 · 可加快拆车';
     if(r.family==='crowd')return profile.weapon==='fan'?'散射再补溅伤 · 留意装填变慢':'首击补两兵 · 木盾会挡溅伤';
     return profile.item==='frost'?'与寒霜叠用 · 延长留敌':'命中留敌 · 伤害略降';
@@ -474,20 +481,20 @@ const CitadelConfig = (() => {
         if(index===19&&(q.fire||q.type==='ram')){q.type='siege';q.hp=42000;q.cannonHp=4200;q.fire=1.4;q.fireIn=1.4;q.stop=260;q.stoneDamage=5;q.horn=0;}
       }
     }
-    bridgePlan(index,wave,plan);middlePlan(index,wave,plan);royalPlan(index,wave,plan);expeditionPlan(index,plan,wave);if(!plan.command){if(index===19)plan.stoneVersion=1;return patternPlan(index,siegePlan(index,wave,plan),pattern);}
+    bridgePlan(index,wave,plan);middlePlan(index,wave,plan);royalPlan(index,wave,plan);expeditionPlan(index,plan,wave);if(!plan.command){if(index===19)plan.stoneVersion=1;return patternPlan(index,wave,siegePlan(index,wave,plan),pattern);}
     for(const q of plan.queue.filter(q=>q.kind==='vehicle')){
       if(index===6&&q.type==='ram'){q.impact=16;q.shield=2500+(wave-1)*450;q.rush={windup:5,speed:110};}
       if(index===9&&q.horn){q.hp=Math.round(q.hp*1.65);q.horn=2100+(wave-1)*250;q.stop=120;q.reinforcement={type:'runner',hp:1800+(wave-1)*120,armor:0,elite:true};q.burst=3;q.spawn=1.8;q.spawnIn=3;q.reinforcementLead=100;}
       if(index===14&&q.fire){q.hp=Math.round(q.hp*1.8);q.stoneDamage=5;q.fire=1.8;q.fireIn=1.8;q.cannonHp=1800+(wave-1)*200;}
     }
     if(index===19)plan.stoneVersion=1;
-    return patternPlan(index,siegePlan(index,wave,plan),pattern);
+    return patternPlan(index,wave,siegePlan(index,wave,plan),pattern);
   }
   function scout(index,wave,seed,pattern){
     const plan=encounter(index,wave,seed,pattern),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
     const headline=plan.siegeVersion?index===13?'投石架设，护送随后':wave===3?'双路炮击，破阵清剿':'双路错峰，留意投石':plan.royalVersion?index===10?'主路清群，金标侧袭':index===11?(wave===3?'盾车蓄势6秒，重甲合围':'厚盾压境，重甲随后'):'双角前投，疾跑侧袭':plan.middleVersion?index===7?'双角错峰，护送随后':index===8?'主路兵潮，侧袭随后':horns.length>1?'双路断援，留意漏兵':'号角驻扎，留意漏兵':plan.bridgeVersion?index===3?(wave>1?'兵潮合围，金标疾跑夹击':'兵潮接敌，侧路随后'):index===4?'厚盾护送，破阵清剿':plan.command?.training?'本波试令，金标疾跑随后':'侧翼疾跑，金标随后':plan.openingVersion?'号角驻扎增援，拆角停止出兵':plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
     const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
-    return {headline:pattern?`${patternName(pattern)} · ${pattern.id===1?(horns.some(q=>!q.fire)?`增援先到，${guns.length>1?'双炮':'投石'}随后`:`兵群先到，${guns.length>1?'双炮':'投石'}护送`):`${guns.length>1?'双炮':'投石'}先到，${horns.length?'留意后援':'兵群随后'}`}`:headline,details:((plan.bridgeVersion||plan.royalVersion)&&elite.length?`${elite.length}名金标${elite[0].type==='heavy'?'重甲':'疾跑'}兵 · `:'')+(plan.tacticsVersion||plan.openingVersion||(plan.bridgeVersion||plan.middleVersion||plan.royalVersion||plan.siegeVersion)&&plan.command?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
+    return {headline:pattern?`${patternName(pattern)} · ${pattern.id===1?(horns.some(q=>!q.fire)?`增援先到，${guns.length>1?'双炮':'投石'}随后`:`兵群先到，${guns.length>1?'双炮':'投石'}护送`):pattern.version===2&&wave===3?'投石先到，号角夹击':`${guns.length>1?'双炮':'投石'}先到，${horns.length?'留意后援':'兵群随后'}`}`:headline,details:((plan.bridgeVersion||plan.royalVersion)&&elite.length?`${elite.length}名金标${elite[0].type==='heavy'?'重甲':'疾跑'}兵 · `:'')+(plan.tacticsVersion||plan.openingVersion||(plan.bridgeVersion||plan.middleVersion||plan.royalVersion||plan.siegeVersion)&&plan.command?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',
@@ -634,5 +641,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

@@ -106,7 +106,7 @@ try {
     for(const id of offer){const at=trial.point(C.refits[id].name);assert.ok(at.x>30&&at.x<w-30&&at.y>40&&at.y<h-60);}
     trial.tap('先看敌情');assert.equal(trial.value().active.refit.selected,null);trial.tap('迎击第2波');assert.ok(trial.labels().includes('战地改装'));
     const before=JSON.stringify(trial.value());refuse=true;trial.tap(name);assert.ok(trial.labels().includes('重试保存'));assert.equal(JSON.stringify(trial.value()),before);refuse=false;trial.tap('重试保存');
-    assert.equal(trial.value().active.refit.selected,chosen);assert.equal(trial.value().active.refit.version,2);assert.ok(trial.labels().includes('迎击第2波'));
+    assert.equal(trial.value().active.refit.selected,chosen);assert.equal(trial.value().active.refit.version,3);assert.ok(trial.labels().includes('迎击第2波'));
     const permanent=JSON.stringify(M.loadout(trial.value()));trial=await launch(w,h);assert.equal(trial.value().active.refit.selected,chosen);assert.ok(!trial.labels().includes('战地改装'));assert.equal(JSON.stringify(M.loadout(trial.value())),permanent);
     trial.tap('迎击第2波');const badge=trial.point(name+' · 本关改装'),castle=trial.view().offset[0]+trial.value().active.home.x*trial.view().scale[0];assert.ok(Math.abs(badge.x-castle)>80,'refit badge leaves the home weapons visible');for(let i=0;i<2500&&!trial.value().active.stats.refitHits;i++)trial.step();assert.ok(trial.value().active.stats.refitHits>0,'selected card modifies actual combat');assert.equal(trial.errors.length,0);nativeRefits.push({width:w,chosen,hits:trial.value().active.stats.refitHits});
   }

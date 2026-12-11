@@ -33,7 +33,8 @@ for(const phase of['won','lost']){
 }
 // Earlier live plans remain exact; new patterns are chosen only by fresh
 // post-clear launches. No pattern or historical result invented on load.
-for(const l of[14,19])for(const w of[1,3]){const p=runs[0].entries.find(e=>e.level===l&&e.profile.active.wave===w-1).profile,a=old.M.restore(copy(p.active));old.M.begin(a,p);for(let i=0;i<600;i++)old.M.advance(a,.02);const b=M.restore(copy(a));for(let i=0;i<600;i++){old.M.advance(a,.02);M.advance(b,.02);assert.deepEqual(copy(a),copy(b));}legacy.push({level:l+1,wave:w,frames:600,exact:true});}
+const legacyRun=earnCampaign(old,'siege',2);
+for(const l of[14,19])for(const w of[1,3]){const p=legacyRun.entries.find(e=>e.level===l&&e.profile.active.wave===w-1).profile,a=old.M.restore(copy(p.active));old.M.begin(a,p);for(let i=0;i<600;i++)old.M.advance(a,.02);const b=M.restore(copy(a));for(let i=0;i<600;i++){old.M.advance(a,.02);M.advance(b,.02);assert.deepEqual(copy(a),copy(b));}legacy.push({level:l+1,wave:w,frames:600,exact:true});}
 const end=copy(runs[0].end),mem=new Map([[P.key,JSON.stringify(end)]]),store=P.create({getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},()=>2);store.load();const ids=new Set();for(let i=0;i<8;i++){const p=store.launch(14);assert.equal(p.active.pattern.id,C.battlePattern(14,p.active.seed).id);ids.add(p.active.pattern.id);}assert.equal(ids.size,2);
 // Do not fabricate the equipped gear of an old result already edited in an
 // earlier release; loading/saving it stays without a historical gear record.

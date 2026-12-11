@@ -1,5 +1,7 @@
 # 王国边境
 
+2026-12-11 取舍收束：第20关新重守的炮击先遣末波提前原号角车，形成废炮／断援竞争；新出征凿盾改装木盾伤害＋200%，保留车架－8%与旧版本效果。见[实施、试玩与验收](./evidence/citadel-choice-2026-12-11.md)。
+
 2026-12-11 同关复玩：第15／20关首通后新出征可遇到炮击先遣／护送抢阵，兵力预算不变；改装卡补实际敌情用途，胜利或失败后换装重守保留种子、编队和余弹，记录真实上局末波装备及战果。见[实施与验证](./evidence/citadel-replay-variety-2026-12-11.md)及[发布候选说明](./第二模式发布候选说明.md)，可直接[试玩](http://127.0.0.1:4189/prototypes/kingdom-defense/replay-variety-trial.html?scene=horn20&moment=battle&w=667)。
 
 2026-12-11 远征收束：正常弹药审计关键关，保留第16／18关成长释放，补第19关号角与侧路追兵配合、第20关真实飞石；三种Ⅱ阶首通预告、实战反馈和失守免费换装衔接。73项不同检查最终分批通过，详见[实施与验证](./evidence/citadel-expedition-finish-2026-12-11.md)，可直接[看殉爆接力](http://127.0.0.1:4189/prototypes/kingdom-defense/expedition-finish-trial.html?scene=relay&moment=result&w=667)。

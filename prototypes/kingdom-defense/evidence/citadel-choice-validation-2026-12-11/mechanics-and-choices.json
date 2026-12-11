@@ -1,0 +1,8159 @@
+{
+  "baseline": "56ee5b04",
+  "method": "240 exact first-clear plans;96 saved-pattern/army comparisons;6 earned20 campaigns,36 postclear priority policies with a true first-choice wait and visible-only once-per-second orders;3 earned chapter7 entries and12 loadout/refit cases. Normal per-wave growth/ammo/drop retained. Legacy v2 effects and v1 rematch preserved. No human/phone/ad claim.",
+  "patterns": [
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 1,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 1,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 2,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 2,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 3,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 3,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 4,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 4,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 1,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 1,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 2,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 2,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 3,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 3,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 4,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 4,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 1,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 1,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 2,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 2,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 3,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 3,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 4,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 4,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 1,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 1,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 2,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 2,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 3,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 3,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 4,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 4,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 1,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 1,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 2,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 2,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 3,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 3,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 4,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 4,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 1,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 1,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 2,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 2,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 3,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 3,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 4,
+      "id": 0,
+      "budget": true,
+      "cold": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 4,
+      "id": 1,
+      "budget": true,
+      "cold": true
+    }
+  ],
+  "choices": [
+    {
+      "gear": "siege",
+      "seed": 2,
+      "id": 0,
+      "policy": "idle",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.52,
+      "recruits": 6,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.18,
+          "recruits": 6,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "id": 0,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 68.56,
+      "recruits": 6,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 23.22,
+          "recruits": 6,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.72,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "id": 0,
+      "policy": "horn",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.96,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.62,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.42,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "id": 1,
+      "policy": "idle",
+      "result": "won",
+      "lives": 13,
+      "seconds": 68.74,
+      "recruits": 0,
+      "stones": 4,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 17
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 13,
+          "seconds": 23.4,
+          "recruits": 0,
+          "stones": 4
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "id": 1,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 23,
+      "seconds": 70.08,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.58,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 24.64,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.1,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 2,
+      "id": 1,
+      "policy": "horn",
+      "result": "won",
+      "lives": 23,
+      "seconds": 70.34,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.58,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.86,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 24.9,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "seed": 1998,
+      "id": 0,
+      "policy": "idle",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.52,
+      "recruits": 6,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.18,
+          "recruits": 6,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "seed": 1998,
+      "id": 0,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 68.56,
+      "recruits": 6,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 23.22,
+          "recruits": 6,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.72,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1998,
+      "id": 0,
+      "policy": "horn",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.96,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.62,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.2,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.42,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1998,
+      "id": 1,
+      "policy": "idle",
+      "result": "won",
+      "lives": 15,
+      "seconds": 68.74,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 23.4,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "siege",
+      "seed": 1998,
+      "id": 1,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 25,
+      "seconds": 69.98,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 24.64,
+          "recruits": 0,
+          "stones": 1
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.2,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "seed": 1998,
+      "id": 1,
+      "policy": "horn",
+      "result": "won",
+      "lives": 25,
+      "seconds": 70.06,
+      "recruits": 0,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 24.72,
+          "recruits": 0,
+          "stones": 1
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 11.2,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 14.74,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "id": 0,
+      "policy": "idle",
+      "result": "won",
+      "lives": 20,
+      "seconds": 71.82,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 28.82,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "id": 0,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 72.26,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.26,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.54,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.54,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "id": 0,
+      "policy": "horn",
+      "result": "won",
+      "lives": 20,
+      "seconds": 70.68,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 21.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 27.68,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.54,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 17.54,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "id": 1,
+      "policy": "idle",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.58,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.6,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "id": 1,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.62,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.64,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.56,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 2,
+      "id": 1,
+      "policy": "horn",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.06,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.08,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 11.56,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1998,
+      "id": 0,
+      "policy": "idle",
+      "result": "won",
+      "lives": 15,
+      "seconds": 73.9,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.14,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "seed": 1998,
+      "id": 0,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.82,
+      "recruits": 3,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 30.06,
+          "recruits": 3,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.78,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 16.78,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1998,
+      "id": 0,
+      "policy": "horn",
+      "result": "won",
+      "lives": 20,
+      "seconds": 73.8,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 21.46,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 23.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.04,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.78,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 17.16,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1998,
+      "id": 1,
+      "policy": "idle",
+      "result": "won",
+      "lives": 13,
+      "seconds": 74.66,
+      "recruits": 0,
+      "stones": 4,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 17
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 13,
+          "seconds": 29.68,
+          "recruits": 0,
+          "stones": 4
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "swarm",
+      "seed": 1998,
+      "id": 1,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.26,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.28,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.56,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.56,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "seed": 1998,
+      "id": 1,
+      "policy": "horn",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.9,
+      "recruits": 0,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.66,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.32,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.92,
+          "recruits": 0,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 11.56,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 15.24,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "id": 0,
+      "policy": "idle",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.3,
+      "recruits": 3,
+      "stones": 6,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.62,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 22.8,
+          "recruits": 3,
+          "stones": 6
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "id": 0,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.04,
+      "recruits": 9,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 28.46,
+          "recruits": 9,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.96,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.96,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "id": 0,
+      "policy": "horn",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.62,
+      "recruits": 0,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.88,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 29.04,
+          "recruits": 0,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 13.96,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 17.96,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "id": 1,
+      "policy": "idle",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.2,
+      "recruits": 6,
+      "stones": 8,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 28,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 2,
+          "lives": 26,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 2
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 23.52,
+          "recruits": 6,
+          "stones": 8
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "id": 1,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 18,
+      "seconds": 74.36,
+      "recruits": 6,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 12
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 18,
+          "seconds": 29.68,
+          "recruits": 6,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.86,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19.86,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 2,
+      "id": 1,
+      "policy": "horn",
+      "result": "won",
+      "lives": 23,
+      "seconds": 74.92,
+      "recruits": 3,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 7
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 23,
+          "seconds": 30.24,
+          "recruits": 3,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.86,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.86,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1998,
+      "id": 0,
+      "policy": "idle",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.32,
+      "recruits": 3,
+      "stones": 6,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.7,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.82,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 22.8,
+          "recruits": 3,
+          "stones": 6
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "seed": 1998,
+      "id": 0,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 75.58,
+      "recruits": 9,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.06,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.84,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 29.68,
+          "recruits": 9,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.64,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.64,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1998,
+      "id": 0,
+      "policy": "horn",
+      "result": "won",
+      "lives": 15,
+      "seconds": 74.32,
+      "recruits": 3,
+      "stones": 3,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 15
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 23.06,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.84,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 15,
+          "seconds": 28.42,
+          "recruits": 3,
+          "stones": 3
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 14.64,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 18.64,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1998,
+      "id": 1,
+      "policy": "idle",
+      "result": "lost",
+      "lives": 0,
+      "seconds": 68.2,
+      "recruits": 6,
+      "stones": 7,
+      "rockets": 6,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 30
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 28,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 1
+        },
+        {
+          "wave": 3,
+          "lives": 0,
+          "seconds": 23.52,
+          "recruits": 6,
+          "stones": 7
+        }
+      ],
+      "orders": []
+    },
+    {
+      "gear": "control",
+      "seed": 1998,
+      "id": 1,
+      "policy": "cannon",
+      "result": "won",
+      "lives": 20,
+      "seconds": 74.74,
+      "recruits": 6,
+      "stones": 2,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 10
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 20,
+          "seconds": 30.06,
+          "recruits": 6,
+          "stones": 2
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 15.86,
+          "focus": "cannon",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 19.86,
+          "focus": "cannon",
+          "lane": "west"
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "seed": 1998,
+      "id": 1,
+      "policy": "horn",
+      "result": "won",
+      "lives": 25,
+      "seconds": 74.48,
+      "recruits": 3,
+      "stones": 1,
+      "rockets": 6,
+      "commands": 2,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 5
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 22.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 22.3,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 25,
+          "seconds": 29.8,
+          "recruits": 3,
+          "stones": 1
+        }
+      ],
+      "orders": [
+        {
+          "wave": 3,
+          "time": 12.86,
+          "focus": "horn",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 16.86,
+          "focus": "cannon",
+          "lane": "east"
+        }
+      ]
+    }
+  ],
+  "shieldRows": [
+    {
+      "gear": "siege",
+      "policy": "idle",
+      "choice": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 90.96,
+      "recruits": 1,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 29.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.44,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 30.58,
+          "recruits": 1,
+          "stones": 0
+        }
+      ],
+      "orders": [],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.16
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 23.96
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 49.3
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 53.34
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 79.38
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 80.82
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 84.18
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "siege",
+      "policy": "idle",
+      "choice": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 90.78,
+      "recruits": 1,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 29.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.44,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 30.4,
+          "recruits": 1,
+          "stones": 0
+        }
+      ],
+      "orders": [],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.16
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 23.96
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 48.38
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 53.34
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 78.88
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 79.96
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 83.32
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "siege",
+      "policy": "shield",
+      "choice": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 91.1,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 29.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.44,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 30.72,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 1,
+          "time": 18.28,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 1,
+          "time": 23.38,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 2,
+          "time": 18.6,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 18.46,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 20.5,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.16
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 23.96
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 49.3
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 53.42
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 79.38
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 80.82
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 85.1
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "siege",
+      "policy": "shield",
+      "choice": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 90.66,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 4,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 29.94,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.44,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 30.28,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 1,
+          "time": 18.28,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 1,
+          "time": 23.38,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.46,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 20.5,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.16
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 23.96
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 48.38
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 53.34
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 78.88
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 79.98
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 83.86
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "swarm",
+      "policy": "idle",
+      "choice": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.96,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 32.16,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 31.06,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 34.74,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.64
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25.08
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 52
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 57.02
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 83.6
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 84.46
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 88.38
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "swarm",
+      "policy": "idle",
+      "choice": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.7,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 32.16,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.54,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 35,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.64
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25.08
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 51.04
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 55.52
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 81.64
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 82.66
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 87.04
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "swarm",
+      "policy": "shield",
+      "choice": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.22,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 32.12,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.68,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 34.42,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 1,
+          "time": 18.28,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 1,
+          "time": 23.74,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 2,
+          "time": 18.64,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 2,
+          "time": 23.86,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.52,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 23.46,
+          "focus": "hull",
+          "lane": "north"
+        }
+      ],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.64
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25.62
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 51.96
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 56.58
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 83.18
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 84.46
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 88.44
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "swarm",
+      "policy": "shield",
+      "choice": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 97.18,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 5,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 32.12,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.24,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 34.82,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 1,
+          "time": 18.28,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 1,
+          "time": 23.74,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 2,
+          "time": 18.64,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 3,
+          "time": 18.74,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 22.82,
+          "focus": "hull",
+          "lane": "north"
+        }
+      ],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.64
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25.62
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 51
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 55.54
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 81.3
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 82.32
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 86.84
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "control",
+      "policy": "idle",
+      "choice": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 95,
+      "recruits": 1,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 30.16,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 31.38,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 33.46,
+          "recruits": 1,
+          "stones": 0
+        }
+      ],
+      "orders": [],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.7
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 50.04
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 55.8
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 81.04
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 82.82
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 88.64
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "control",
+      "policy": "idle",
+      "choice": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 94.66,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 0,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 30.16,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.64,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 33.86,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.7
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 49.04
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 53.88
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 79.7
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 80.76
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 87.1
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "control",
+      "policy": "shield",
+      "choice": "stock",
+      "result": "won",
+      "lives": 30,
+      "seconds": 94.56,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 30.16,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 31.14,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 33.26,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 1,
+          "time": 18.28,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 1,
+          "time": 23.8,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 2,
+          "time": 17.98,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 2,
+          "time": 22.9,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.72,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 20.76,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.7
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 50.04
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 55.68
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 80.8
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 82.68
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 87.46
+        }
+      ],
+      "rushes": 0
+    },
+    {
+      "gear": "control",
+      "policy": "shield",
+      "choice": "chisel",
+      "result": "won",
+      "lives": 30,
+      "seconds": 93.62,
+      "recruits": 0,
+      "stones": 0,
+      "rockets": 3,
+      "commands": 6,
+      "losses": {
+        "infantry": 0,
+        "vehicle": 0,
+        "stone": 0
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "lives": 30,
+          "seconds": 30.16,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 2,
+          "lives": 30,
+          "seconds": 30.72,
+          "recruits": 0,
+          "stones": 0
+        },
+        {
+          "wave": 3,
+          "lives": 30,
+          "seconds": 32.74,
+          "recruits": 0,
+          "stones": 0
+        }
+      ],
+      "orders": [
+        {
+          "wave": 1,
+          "time": 18.28,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 1,
+          "time": 23.8,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 2,
+          "time": 17.98,
+          "focus": "hull",
+          "lane": "north"
+        },
+        {
+          "wave": 2,
+          "time": 22.98,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 18.56,
+          "focus": "hull",
+          "lane": "east"
+        },
+        {
+          "wave": 3,
+          "time": 21.62,
+          "focus": "horn",
+          "lane": "north"
+        }
+      ],
+      "shields": [
+        {
+          "wave": 1,
+          "lane": "north",
+          "at": 19.7
+        },
+        {
+          "wave": 1,
+          "lane": "east",
+          "at": 25
+        },
+        {
+          "wave": 2,
+          "lane": "north",
+          "at": 49.04
+        },
+        {
+          "wave": 2,
+          "lane": "east",
+          "at": 53.96
+        },
+        {
+          "wave": 3,
+          "lane": "east",
+          "at": 79.78
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 80.84
+        },
+        {
+          "wave": 3,
+          "lane": "north",
+          "at": 84.76
+        }
+      ],
+      "rushes": 0
+    }
+  ],
+  "legacy": [
+    {
+      "kind": "refit-v2",
+      "id": "chisel",
+      "frames": 600,
+      "exact": true
+    },
+    {
+      "kind": "refit-v2",
+      "id": "resin",
+      "frames": 600,
+      "exact": true
+    }
+  ],
+  "campaigns": [
+    {
+      "gear": "siege",
+      "formation": "mixed",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.54,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 2,
+          "result": "won",
+          "lives": 30,
+          "seconds": 53.96,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-2",
+              "wave": 1,
+              "text": "双路分守已兑现"
+            },
+            {
+              "id": "evolution",
+              "wave": 2,
+              "text": "进化弹道已展开"
+            }
+          ],
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 3,
+          "result": "won",
+          "lives": 30,
+          "seconds": 84.8,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-3",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 4,
+          "result": "won",
+          "lives": 30,
+          "seconds": 62.2,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 5,
+          "result": "won",
+          "lives": 30,
+          "seconds": 57.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 6,
+          "result": "won",
+          "lives": 25,
+          "seconds": 86.48,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 5,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 7,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 5,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "south",
+              "damage": 3
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失5点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 7,
+          "result": "won",
+          "lives": 30,
+          "seconds": 90.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 6,
+          "actions": 6,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 2,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-4",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 8,
+          "result": "won",
+          "lives": 30,
+          "seconds": 63.76,
+          "recruits": 4,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 9,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.24,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 7,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 10,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.76,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 4,
+          "actions": 5,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 11,
+          "result": "won",
+          "lives": 29,
+          "seconds": 95.16,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 1,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "cannon-1",
+              "wave": 2,
+              "text": "重炮清群已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 1,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 1
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失1点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 12,
+          "result": "won",
+          "lives": 30,
+          "seconds": 71.38,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 13,
+          "result": "won",
+          "lives": 30,
+          "seconds": 86.56,
+          "recruits": 6,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 14,
+          "result": "won",
+          "lives": 30,
+          "seconds": 66.7,
+          "recruits": 2,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 7,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 15,
+          "result": "won",
+          "lives": 30,
+          "seconds": 74.22,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 3,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 16,
+          "result": "won",
+          "lives": 30,
+          "seconds": 83.06,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 4,
+          "fractures": 6,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "breaker-2",
+              "wave": 1,
+              "text": "铁矢Ⅱ · 车架裂损"
+            }
+          ],
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 17,
+          "result": "won",
+          "lives": 30,
+          "seconds": 67.2,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 9,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 18,
+          "result": "won",
+          "lives": 30,
+          "seconds": 71.52,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 6,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 19,
+          "result": "won",
+          "lives": 30,
+          "seconds": 76.34,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 6,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 20,
+          "result": "won",
+          "lives": 25,
+          "seconds": 71.18,
+          "recruits": 6,
+          "stones": 1,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 10,
+          "fractures": 9,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 5
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失5点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "formation": "mixed",
+      "seed": 1998,
+      "levels": [
+        {
+          "level": 1,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.54,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 2,
+          "result": "won",
+          "lives": 30,
+          "seconds": 53.44,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-2",
+              "wave": 1,
+              "text": "双路分守已兑现"
+            },
+            {
+              "id": "evolution",
+              "wave": 2,
+              "text": "进化弹道已展开"
+            }
+          ],
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 3,
+          "result": "won",
+          "lives": 30,
+          "seconds": 84.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-3",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 4,
+          "result": "won",
+          "lives": 30,
+          "seconds": 62.2,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 5,
+          "result": "won",
+          "lives": 30,
+          "seconds": 57.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 6,
+          "result": "won",
+          "lives": 23,
+          "seconds": 86.04,
+          "recruits": 1,
+          "stones": 0,
+          "leaks": 7,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 7,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 7,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "south",
+              "damage": 4
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失7点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 7,
+          "result": "won",
+          "lives": 30,
+          "seconds": 90.48,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 6,
+          "actions": 6,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 3,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-4",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 8,
+          "result": "won",
+          "lives": 30,
+          "seconds": 63.74,
+          "recruits": 2,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 9,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.18,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 10,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 10,
+          "result": "won",
+          "lives": 30,
+          "seconds": 81.54,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 11,
+          "result": "won",
+          "lives": 18,
+          "seconds": 95.64,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 12,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "cannon-1",
+              "wave": 2,
+              "text": "重炮清群已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 12,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "south",
+              "damage": 7
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失12点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 12,
+          "result": "won",
+          "lives": 30,
+          "seconds": 71.34,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 13,
+          "result": "won",
+          "lives": 30,
+          "seconds": 88.52,
+          "recruits": 6,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 14,
+          "result": "won",
+          "lives": 30,
+          "seconds": 66.2,
+          "recruits": 2,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 3,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 15,
+          "result": "won",
+          "lives": 30,
+          "seconds": 74,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 11,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 16,
+          "result": "won",
+          "lives": 30,
+          "seconds": 83.1,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 4,
+          "fractures": 6,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "breaker-2",
+              "wave": 1,
+              "text": "铁矢Ⅱ · 车架裂损"
+            }
+          ],
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 17,
+          "result": "won",
+          "lives": 30,
+          "seconds": 67.68,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 9,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 18,
+          "result": "won",
+          "lives": 30,
+          "seconds": 71.52,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 6,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 19,
+          "result": "won",
+          "lives": 30,
+          "seconds": 76.66,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 6,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 20,
+          "result": "won",
+          "lives": 25,
+          "seconds": 69.86,
+          "recruits": 6,
+          "stones": 1,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 9,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 5
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失5点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "formation": "mixed",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "result": "won",
+          "lives": 30,
+          "seconds": 85,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 2,
+          "result": "won",
+          "lives": 30,
+          "seconds": 52.84,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 9,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-2",
+              "wave": 1,
+              "text": "双路分守已兑现"
+            },
+            {
+              "id": "evolution",
+              "wave": 2,
+              "text": "进化弹道已展开"
+            }
+          ],
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 3,
+          "result": "won",
+          "lives": 30,
+          "seconds": 84.68,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 9,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-3",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 4,
+          "result": "won",
+          "lives": 29,
+          "seconds": 58.52,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 1,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 14,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 1,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "west",
+              "damage": 1
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失1点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 5,
+          "result": "won",
+          "lives": 30,
+          "seconds": 57.4,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 14,
+          "cannon": 10,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 6,
+          "result": "won",
+          "lives": 30,
+          "seconds": 84.42,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 10,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 7,
+          "result": "won",
+          "lives": 30,
+          "seconds": 90.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 6,
+          "actions": 6,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 2,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-4",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 8,
+          "result": "won",
+          "lives": 30,
+          "seconds": 64.96,
+          "recruits": 2,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 5,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 9,
+          "result": "won",
+          "lives": 30,
+          "seconds": 68.58,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 16,
+          "cannon": 7,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 10,
+          "result": "won",
+          "lives": 30,
+          "seconds": 94.3,
+          "recruits": 6,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 4,
+          "actions": 5,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 6,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 11,
+          "result": "won",
+          "lives": 26,
+          "seconds": 95.74,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 4,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 17,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "cannon-1",
+              "wave": 2,
+              "text": "重炮清群已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 4,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 4
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失4点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 12,
+          "result": "won",
+          "lives": 30,
+          "seconds": 71.38,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 13,
+          "result": "won",
+          "lives": 30,
+          "seconds": 86.26,
+          "recruits": 9,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 5,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 14,
+          "result": "won",
+          "lives": 30,
+          "seconds": 66.98,
+          "recruits": 1,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 10,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 15,
+          "result": "won",
+          "lives": 25,
+          "seconds": 74.5,
+          "recruits": 0,
+          "stones": 1,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 9,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 5
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失5点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 16,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.92,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 5,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 17,
+          "result": "won",
+          "lives": 30,
+          "seconds": 65.4,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 16,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 18,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.36,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 13,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 32,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "bomb-2",
+              "wave": 1,
+              "text": "殉爆Ⅱ · 印记已接力"
+            }
+          ],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 19,
+          "result": "won",
+          "lives": 30,
+          "seconds": 74.96,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 18,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 20,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 20,
+          "result": "won",
+          "lives": 25,
+          "seconds": 73.26,
+          "recruits": 3,
+          "stones": 1,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 14,
+          "cannon": 7,
+          "fractures": 0,
+          "relays": 23,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 5
+            },
+            "worst": {
+              "lane": "south",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失5点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "formation": "mixed",
+      "seed": 1998,
+      "levels": [
+        {
+          "level": 1,
+          "result": "won",
+          "lives": 30,
+          "seconds": 85,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 2,
+          "result": "won",
+          "lives": 30,
+          "seconds": 52.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 9,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-2",
+              "wave": 1,
+              "text": "双路分守已兑现"
+            },
+            {
+              "id": "evolution",
+              "wave": 2,
+              "text": "进化弹道已展开"
+            }
+          ],
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 3,
+          "result": "won",
+          "lives": 30,
+          "seconds": 83.36,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 7,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-3",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 4,
+          "result": "won",
+          "lives": 29,
+          "seconds": 58.52,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 1,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 14,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 1,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "west",
+              "damage": 1
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失1点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 5,
+          "result": "won",
+          "lives": 30,
+          "seconds": 57.4,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 14,
+          "cannon": 10,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 6,
+          "result": "won",
+          "lives": 29,
+          "seconds": 84.76,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 1,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 9,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 1,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "south",
+              "damage": 1
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失1点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 7,
+          "result": "won",
+          "lives": 30,
+          "seconds": 90.48,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 6,
+          "actions": 6,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 3,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-4",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 8,
+          "result": "won",
+          "lives": 30,
+          "seconds": 64.48,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 6,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 9,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.58,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 16,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 10,
+          "result": "won",
+          "lives": 30,
+          "seconds": 93,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 8,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 11,
+          "result": "won",
+          "lives": 14,
+          "seconds": 95.68,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 16,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 21,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "cannon-1",
+              "wave": 2,
+              "text": "重炮清群已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 16,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "south",
+              "damage": 9
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失16点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 12,
+          "result": "won",
+          "lives": 30,
+          "seconds": 71.34,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 13,
+          "result": "won",
+          "lives": 30,
+          "seconds": 86.9,
+          "recruits": 9,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 6,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 14,
+          "result": "won",
+          "lives": 30,
+          "seconds": 65.86,
+          "recruits": 1,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 10,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 15,
+          "result": "won",
+          "lives": 25,
+          "seconds": 73.88,
+          "recruits": 1,
+          "stones": 1,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 9,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 5
+            },
+            "worst": {
+              "lane": "east",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失5点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 16,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.78,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 6,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 17,
+          "result": "won",
+          "lives": 30,
+          "seconds": 65.94,
+          "recruits": 6,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 16,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 18,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.38,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 13,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 30,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "bomb-2",
+              "wave": 1,
+              "text": "殉爆Ⅱ · 印记已接力"
+            }
+          ],
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 19,
+          "result": "won",
+          "lives": 30,
+          "seconds": 76.22,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 13,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 21,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 20,
+          "result": "won",
+          "lives": 20,
+          "seconds": 74.76,
+          "recruits": 3,
+          "stones": 2,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 11,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 22,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 10
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失10点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "formation": "mixed",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.54,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 2,
+          "result": "won",
+          "lives": 30,
+          "seconds": 54.78,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-2",
+              "wave": 1,
+              "text": "双路分守已兑现"
+            },
+            {
+              "id": "evolution",
+              "wave": 2,
+              "text": "进化弹道已展开"
+            }
+          ],
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 3,
+          "result": "won",
+          "lives": 30,
+          "seconds": 85.1,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-3",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 4,
+          "result": "won",
+          "lives": 30,
+          "seconds": 62.32,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 5,
+          "result": "won",
+          "lives": 30,
+          "seconds": 59.74,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 10,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 6,
+          "result": "won",
+          "lives": 30,
+          "seconds": 85.64,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 7,
+          "result": "won",
+          "lives": 30,
+          "seconds": 95.42,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 6,
+          "actions": 6,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 2,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-4",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 8,
+          "result": "won",
+          "lives": 30,
+          "seconds": 66.38,
+          "recruits": 12,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 9,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.24,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 11,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 10,
+          "result": "won",
+          "lives": 21,
+          "seconds": 92.02,
+          "recruits": 9,
+          "stones": 0,
+          "leaks": 9,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 9,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 9
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失9点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 11,
+          "result": "won",
+          "lives": 30,
+          "seconds": 94.42,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "cannon-1",
+              "wave": 2,
+              "text": "重炮清群已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 12,
+          "result": "won",
+          "lives": 30,
+          "seconds": 75.26,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 13,
+          "result": "won",
+          "lives": 30,
+          "seconds": 87.84,
+          "recruits": 33,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 14,
+          "result": "won",
+          "lives": 30,
+          "seconds": 67.74,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 15,
+          "result": "won",
+          "lives": 30,
+          "seconds": 74.3,
+          "recruits": 4,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 3,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 16,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.8,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 17,
+          "result": "won",
+          "lives": 30,
+          "seconds": 68.24,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 18,
+          "result": "won",
+          "lives": 30,
+          "seconds": 70.96,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 19,
+          "result": "won",
+          "lives": 30,
+          "seconds": 76.9,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 20,
+          "result": "won",
+          "lives": 20,
+          "seconds": 76.56,
+          "recruits": 0,
+          "stones": 2,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 13,
+          "trials": [
+            {
+              "id": "frost-2",
+              "wave": 1,
+              "text": "寒霜Ⅱ · 敌车冻结0.6秒"
+            }
+          ],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 10
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失10点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "formation": "mixed",
+      "seed": 1998,
+      "levels": [
+        {
+          "level": 1,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.54,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 2,
+          "result": "won",
+          "lives": 30,
+          "seconds": 54.6,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-2",
+              "wave": 1,
+              "text": "双路分守已兑现"
+            },
+            {
+              "id": "evolution",
+              "wave": 2,
+              "text": "进化弹道已展开"
+            }
+          ],
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 3,
+          "result": "won",
+          "lives": 30,
+          "seconds": 84.86,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-3",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 4,
+          "result": "won",
+          "lives": 30,
+          "seconds": 62.32,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 0,
+          "boxes": 0,
+          "blast": 0,
+          "cannon": 0,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 5,
+          "result": "won",
+          "lives": 30,
+          "seconds": 59.74,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 10,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 6,
+          "result": "won",
+          "lives": 30,
+          "seconds": 86.54,
+          "recruits": 1,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 1,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 7,
+          "result": "won",
+          "lives": 30,
+          "seconds": 95.6,
+          "recruits": 1,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 6,
+          "actions": 6,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 2,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "heads-4",
+              "wave": 3,
+              "text": "多路分守已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 8,
+          "result": "won",
+          "lives": 30,
+          "seconds": 65.84,
+          "recruits": 12,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 9,
+          "result": "won",
+          "lives": 30,
+          "seconds": 69.24,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 11,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 10,
+          "result": "won",
+          "lives": 21,
+          "seconds": 93.54,
+          "recruits": 9,
+          "stones": 0,
+          "leaks": 9,
+          "commands": 5,
+          "actions": 6,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 6,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 9,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 6
+            },
+            "dominant": "infantry",
+            "sources": [
+              "infantry"
+            ],
+            "cause": "漏兵损失9点，占本局最多",
+            "advice": "可免费换散射或寒霜，减少漏兵。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 11,
+          "result": "won",
+          "lives": 30,
+          "seconds": 94.18,
+          "recruits": 1,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [
+            {
+              "id": "cannon-1",
+              "wave": 2,
+              "text": "重炮清群已兑现"
+            }
+          ],
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 12,
+          "result": "won",
+          "lives": 30,
+          "seconds": 75.44,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 13,
+          "result": "won",
+          "lives": 30,
+          "seconds": 88.68,
+          "recruits": 33,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 1,
+          "actions": 2,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 14,
+          "result": "won",
+          "lives": 30,
+          "seconds": 67.54,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 3,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 15,
+          "result": "won",
+          "lives": 25,
+          "seconds": 73.62,
+          "recruits": 5,
+          "stones": 1,
+          "leaks": 0,
+          "commands": 4,
+          "actions": 5,
+          "rockets": 6,
+          "boxes": 2,
+          "blast": 0,
+          "cannon": 11,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 5
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失5点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 16,
+          "result": "won",
+          "lives": 30,
+          "seconds": 82.78,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 4,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 17,
+          "result": "won",
+          "lives": 30,
+          "seconds": 67.7,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 9,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 18,
+          "result": "won",
+          "lives": 30,
+          "seconds": 70.96,
+          "recruits": 0,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 5,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 19,
+          "result": "won",
+          "lives": 30,
+          "seconds": 77.06,
+          "recruits": 3,
+          "stones": 0,
+          "leaks": 0,
+          "commands": 0,
+          "actions": 0,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 0,
+          "trials": [],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 0
+            },
+            "worst": null,
+            "dominant": null,
+            "sources": [],
+            "cause": "本局没有新增城防损失",
+            "advice": "这次没有新增城防损失，可免费换装再试。",
+            "legacy": 0
+          }
+        },
+        {
+          "level": 20,
+          "result": "won",
+          "lives": 20,
+          "seconds": 76.22,
+          "recruits": 0,
+          "stones": 2,
+          "leaks": 0,
+          "commands": 2,
+          "actions": 3,
+          "rockets": 3,
+          "boxes": 1,
+          "blast": 0,
+          "cannon": 8,
+          "fractures": 0,
+          "relays": 0,
+          "freezes": 12,
+          "trials": [
+            {
+              "id": "frost-2",
+              "wave": 1,
+              "text": "寒霜Ⅱ · 敌车冻结0.6秒"
+            }
+          ],
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "losses": {
+            "totals": {
+              "infantry": 0,
+              "vehicle": 0,
+              "stone": 10
+            },
+            "worst": {
+              "lane": "north",
+              "damage": 5
+            },
+            "dominant": "stone",
+            "sources": [
+              "stone"
+            ],
+            "cause": "投石损失10点，占本局最多",
+            "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+            "legacy": 0
+          }
+        }
+      ]
+    }
+  ]
+}

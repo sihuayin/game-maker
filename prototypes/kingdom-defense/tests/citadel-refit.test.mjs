@@ -20,7 +20,7 @@ function fixture(id,gear={}){
  M.begin(s,{...p,...gear});s.phase='wave';s.queue=[{at:999,lane:'north',hp:1}];s.guardCooldown=999;s.cooldown=999;s.cannonReadyAt=999;return s;
 }
 function victim(s,offset=0){M.spawn(s,{lane:'north',d:M.route(s,'north').length-190,hp:10000});const e=s.enemies.at(-1);e.x+=offset;e.speed=0;return e;}
-for(const [id,partScale,infantryScale]of [['hammer',1.4,.9],['chisel',1.65,1]]){
+for(const [id,partScale,infantryScale]of [['hammer',1.4,.9],['chisel',3,1]]){
  const s=fixture(id),e=victim(s),m=M.makeMachine(s,{type:'ram',lane:'east',d:M.route(s,'east').length-190,hp:10000,shield:10000});
  const t=m.parts.find(p=>p.kind==='shield');M.damage(s,t,100,{kind:'main',shot:1});assert.equal(10000-t.hp,100*partScale);
  M.damage(s,e,100,{kind:'main',shot:2});assert.equal(10000-e.hp,100*infantryScale);
