@@ -1,0 +1,541 @@
+{
+  "method": "Actual bridge-trial script with earned isolated-memory progression and DOM stub. No formal storage or granted growth; not a visible browser, physical device or human playtest.",
+  "rows": [
+    {
+      "scene": "flank",
+      "gear": "control",
+      "moment": "prepare",
+      "found": true,
+      "level": 4,
+      "wave": 2,
+      "phase": "workshop",
+      "attack": 5,
+      "heads": 3,
+      "loot": {
+        "version": 1,
+        "wave": 2,
+        "item": "frost",
+        "duplicate": true,
+        "materials": 15
+      },
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scene": "flank",
+      "gear": "control",
+      "moment": "battle",
+      "found": true,
+      "level": 4,
+      "wave": 3,
+      "phase": "wave",
+      "attack": 5,
+      "heads": 3,
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scene": "flank",
+      "gear": "swarm",
+      "moment": "prepare",
+      "found": true,
+      "level": 4,
+      "wave": 2,
+      "phase": "workshop",
+      "attack": 5,
+      "heads": 3,
+      "loot": {
+        "version": 1,
+        "wave": 2,
+        "item": "frost",
+        "duplicate": true,
+        "materials": 15
+      },
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scene": "flank",
+      "gear": "swarm",
+      "moment": "battle",
+      "found": true,
+      "level": 4,
+      "wave": 3,
+      "phase": "wave",
+      "attack": 5,
+      "heads": 3,
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scene": "cannon",
+      "gear": "control",
+      "moment": "prepare",
+      "found": true,
+      "level": 5,
+      "wave": 1,
+      "phase": "workshop",
+      "attack": 6,
+      "heads": 3,
+      "loot": {
+        "version": 1,
+        "wave": 1,
+        "item": "breaker",
+        "duplicate": true,
+        "materials": 15
+      },
+      "lesson": "pending",
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scene": "cannon",
+      "gear": "control",
+      "moment": "battle",
+      "found": true,
+      "level": 5,
+      "wave": 2,
+      "phase": "wave",
+      "attack": 6,
+      "heads": 3,
+      "lesson": "done",
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scene": "cannon",
+      "gear": "swarm",
+      "moment": "prepare",
+      "found": true,
+      "level": 5,
+      "wave": 1,
+      "phase": "workshop",
+      "attack": 6,
+      "heads": 3,
+      "loot": {
+        "version": 1,
+        "wave": 1,
+        "item": "breaker",
+        "duplicate": true,
+        "materials": 15
+      },
+      "lesson": "pending",
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scene": "cannon",
+      "gear": "swarm",
+      "moment": "battle",
+      "found": true,
+      "level": 5,
+      "wave": 2,
+      "phase": "wave",
+      "attack": 6,
+      "heads": 3,
+      "lesson": "done",
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scene": "training",
+      "gear": "control",
+      "moment": "prepare",
+      "found": true,
+      "level": 6,
+      "wave": 0,
+      "phase": "workshop",
+      "attack": 6,
+      "heads": 3,
+      "lesson": "done",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "scene": "training",
+      "gear": "control",
+      "moment": "battle",
+      "found": true,
+      "level": 6,
+      "wave": 1,
+      "phase": "wave",
+      "attack": 6,
+      "heads": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 2,
+        "lane": null,
+        "remaining": 0,
+        "training": true
+      },
+      "lesson": "done",
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "scene": "training",
+      "gear": "control",
+      "moment": "result",
+      "found": true,
+      "level": 6,
+      "wave": 1,
+      "phase": "wave",
+      "attack": 6,
+      "heads": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 1,
+        "lane": "north",
+        "remaining": 3.2399999999999993,
+        "training": true
+      },
+      "lesson": "done",
+      "bridge": 1,
+      "result": "北路集火 · 击破金标疾跑兵",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "scene": "training",
+      "gear": "swarm",
+      "moment": "prepare",
+      "found": true,
+      "level": 6,
+      "wave": 0,
+      "phase": "workshop",
+      "attack": 6,
+      "heads": 3,
+      "lesson": "done",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "scene": "training",
+      "gear": "swarm",
+      "moment": "battle",
+      "found": true,
+      "level": 6,
+      "wave": 1,
+      "phase": "wave",
+      "attack": 6,
+      "heads": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 2,
+        "lane": null,
+        "remaining": 0,
+        "training": true
+      },
+      "lesson": "done",
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "scene": "training",
+      "gear": "swarm",
+      "moment": "result",
+      "found": true,
+      "level": 6,
+      "wave": 1,
+      "phase": "wave",
+      "attack": 6,
+      "heads": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 1,
+        "lane": "north",
+        "remaining": 3.2199999999999993,
+        "training": true
+      },
+      "lesson": "done",
+      "bridge": 1,
+      "result": "北路集火 · 击破金标疾跑兵",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "scene": "exam",
+      "gear": "control",
+      "moment": "prepare",
+      "found": true,
+      "level": 7,
+      "wave": 1,
+      "phase": "workshop",
+      "attack": 7,
+      "heads": 4,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 0,
+        "lane": null,
+        "remaining": 0
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "resin",
+          "sparks",
+          "hammer"
+        ],
+        "selected": null
+      },
+      "lesson": "done",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "scene": "exam",
+      "gear": "control",
+      "moment": "battle",
+      "found": true,
+      "level": 7,
+      "wave": 2,
+      "phase": "wave",
+      "attack": 7,
+      "heads": 4,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 2,
+        "lane": null,
+        "remaining": 0
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "resin",
+          "sparks",
+          "hammer"
+        ],
+        "selected": "stock"
+      },
+      "lesson": "done",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "scene": "exam",
+      "gear": "swarm",
+      "moment": "prepare",
+      "found": true,
+      "level": 7,
+      "wave": 1,
+      "phase": "workshop",
+      "attack": 7,
+      "heads": 4,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 0,
+        "lane": null,
+        "remaining": 0
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "resin",
+          "sparks",
+          "hammer"
+        ],
+        "selected": null
+      },
+      "lesson": "done",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "scene": "exam",
+      "gear": "swarm",
+      "moment": "battle",
+      "found": true,
+      "level": 7,
+      "wave": 2,
+      "phase": "wave",
+      "attack": 7,
+      "heads": 4,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 2,
+        "lane": null,
+        "remaining": 0
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "resin",
+          "sparks",
+          "hammer"
+        ],
+        "selected": "stock"
+      },
+      "lesson": "done",
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "scene": "salvage",
+      "gear": "control",
+      "moment": "prepare",
+      "found": true,
+      "level": 4,
+      "wave": 2,
+      "phase": "workshop",
+      "attack": 5,
+      "heads": 3,
+      "loot": {
+        "version": 1,
+        "wave": 2,
+        "item": "frost",
+        "duplicate": true,
+        "materials": 15
+      },
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scene": "salvage",
+      "gear": "swarm",
+      "moment": "prepare",
+      "found": true,
+      "level": 4,
+      "wave": 2,
+      "phase": "workshop",
+      "attack": 5,
+      "heads": 3,
+      "loot": {
+        "version": 1,
+        "wave": 2,
+        "item": "frost",
+        "duplicate": true,
+        "materials": 15
+      },
+      "bridge": 1,
+      "valid": true,
+      "cleared": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

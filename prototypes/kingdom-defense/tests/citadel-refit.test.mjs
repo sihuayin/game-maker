@@ -3,6 +3,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {model} from './helpers/citadel-simulation.mjs';
+import {assertBridgeBudget} from './helpers/citadel-bridge-budget.mjs';
 import {commandController,applyOrder} from './helpers/citadel-command.mjs';
 const {C,M,P}=await model(),copy=x=>JSON.parse(JSON.stringify(x));
 const p={...P.empty(),materials:0,attack:7,speed:6,heads:4,unlocked:9,weapon:'pierce',core:'return',item:'none',unlocks:['base','none','pierce','fan','return','split','bomb','frost','breaker']};
@@ -59,7 +60,7 @@ for(const mutate of [s=>s.refit.offer.reverse(),s=>s.refit.selected='bad',s=>s.r
 const ctx=vm.createContext({});for(const f of ['config','model','progress'])vm.runInContext(execFileSync('git',['show',`e1186623:prototypes/kingdom-defense/citadel/${f}.js`],{encoding:'utf8'}),ctx);const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel})',ctx);
 for(const level of [6,9]){const a=old.M.create(level,p,'old',2);old.M.begin(a,p);for(let i=0;i<650;i++)old.M.advance(a,.02);const b=M.restore(copy(a));assert.equal(b.refit,undefined);for(let i=0;i<850;i++){old.M.advance(a,.02);M.advance(b,.02);assert.deepEqual(copy(a),copy(b));}}
 // Low-pressure trial: unchanged enemy budget, real redistribution and automatic end.
-const trainingProfile={...p,battery:'bows'};let s=M.create(5,trainingProfile,'training');M.begin(s,trainingProfile);assert.equal(s.command.training,true);assert.deepEqual(copy(C.encounter(5,1,2).queue),copy(C.assault(5,1,2).queue));
+const trainingProfile={...p,battery:'bows'};let s=M.create(5,trainingProfile,'training');M.begin(s,trainingProfile);assert.equal(s.command.training,true);assertBridgeBudget(C.encounter(5,1,2),C.assault(5,1,2),5,1);
 s.phase='wave';s.queue=[{at:999,lane:'north',hp:1}];for(const lane of s.lanes)M.spawn(s,{lane,d:M.route(s,lane).length-210,hp:100000});assert.ok(M.selectLane(s,'north'));assert.equal(M.allocation(s).jobs.filter(j=>j.lane==='north').length,3);for(let i=0;i<201;i++)M.advance(s,.02);assert.equal(s.priority,'auto');assert.equal(s.command.remaining,0);assert.match(M.commandNotice(s).text,/恢复分守/);s.phase='workshop';M.begin(s,p);assert.equal(s.command,undefined);
 const out=new URL('../evidence/citadel-refit-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics.json',out),JSON.stringify({method:'Real deterministic combat, actual storage failure/cold restore, exact e1186623 live continuation. No human fun or device claims.',offerPatterns:offers.size,cards:Object.keys(C.refits),checks:['family offers independent of inventory','six gains and costs','splash cap, deduplication, shields and range','actual reload cost for bows/cannon','atomic selection, stale preparation, same-seed retry','legacy live continuation','training redistribution and automatic recovery']},null,2)+'\n');
 console.log('Citadel refit: six real effects/tradeoffs, seeded choices, failure recovery, legacy compatibility and training passed.');

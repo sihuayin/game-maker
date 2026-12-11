@@ -31,6 +31,12 @@ const CitadelProgress = (() => {
     if(r.priorLives>0&&s.lives>r.priorLives)return {title:'城防最佳提升',detail:`城防最佳 ${r.priorLives} → ${s.lives}`};
     return null;
   }
+  function lootNotice(s,p){
+    const r=s?.lootReward;if(!r||r.wave!==s.wave)return null;
+    const item=CitadelConfig.items[r.item],next=CitadelConfig.nextGrowth(p);
+    const progress=next?`下次${next.name} · 工料${p.materials}/${next.cost}`:`工料已存入 · 共${p.materials}`;
+    return {title:r.duplicate?'缴获回收 · ＋15工料':`缴获 · ${item.name}`,brief:r.duplicate?`重复${item.name} → 15工料`:`永久获得${item.name}`,detail:r.duplicate?progress:item.detail,progress,duplicate:r.duplicate};
+  }
   function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2&&p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);if((p.campaignVersion??1)<3&&p.cleared.includes(14))p.unlocked=Math.max(p.unlocked,15);p.campaignVersion=3;return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
@@ -118,6 +124,7 @@ const CitadelProgress = (() => {
         // The saved RNG advances only once with an earned, idempotent wave settlement.
         let x=a.rng;x^=x<<13;x^=x>>>17;x^=x<<5;a.rng=x>>>0;
         if(a.rng%100<35){const ids=['frost','bomb','breaker'],id=ids[(a.rng>>>8)%ids.length];
+          s.lootReward={version:1,wave:s.wave,item:id,duplicate:p.unlocks.includes(id),materials:p.unlocks.includes(id)?15:0};
           if(p.unlocks.includes(id)){p.materials+=15;a.journal.unshift(`重复缴获${CitadelConfig.items[id].name} → 15工料`);}
           else{p.unlocks.push(id);a.journal.unshift(`战利品：${CitadelConfig.items[id].name}`);}
         }
@@ -233,5 +240,5 @@ const CitadelProgress = (() => {
     }
     return {load,save,launch,retry,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,campaign,replayStatus,highlight};
+  return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice};
 })();

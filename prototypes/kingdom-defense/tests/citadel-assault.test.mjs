@@ -23,10 +23,12 @@ for(let level=0;level<15;level++)for(let wave=1;wave<=3;wave++){
 const p={...P.empty(),attack:5,speed:5,heads:4,...C.loadouts.swarm};
 const state=M.create(3,p,'resume',2);M.begin(state,p);
 while(state.waveClock<3)M.advance(state,.02);
-assert.equal(M.cue(state).id,'escort');assert.equal(M.cue(state).upcoming,true);
+assert.equal(M.cue(state),null,'departures on distant roads do not announce an early battle stage');
+while(!M.threats(state).length)M.advance(state,.02);
+assert.equal(M.cue(state).id,'advance');assert.equal(M.cue(state).upcoming,false,'bridge stages follow actual contact');
 const restored=M.restore(copy(state));for(let i=0;i<700;i++){M.advance(state,.02);M.advance(restored,.02);}assert.deepEqual(copy(state),copy(restored));
 const legacy=copy(state);delete legacy.assault;delete legacy.stats.peakEnemies;delete legacy.stats.maxBlastKills;
-for(const e of legacy.enemies)delete e.flank;for(const m of legacy.machines)delete m.burst;
+for(const e of legacy.enemies){delete e.flank;delete e.stage;}for(const m of legacy.machines){delete m.burst;delete m.stage;}
 assert.ok(M.valid(legacy));const raw=copy(legacy);assert.deepEqual(copy(M.restore(legacy)),raw,'old live snapshot keeps original arrivals and mechanics');
 const oldConvoy=M.create(7,{...P.empty(),heads:1},'old-convoy');oldConvoy.routeVersion=4;oldConvoy.phase='wave';oldConvoy.wave=1;oldConvoy.cooldown=oldConvoy.guardCooldown=999;oldConvoy.queue=[{at:999,lane:'west',hp:1}];
 const oldCar=M.makeMachine(oldConvoy,{type:'supply',lane:'west',d:30,hp:9999,horn:999,spawn:4,spawnIn:.01});delete oldCar.burst;

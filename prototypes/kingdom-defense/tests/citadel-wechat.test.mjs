@@ -154,10 +154,12 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M);let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M),bridgeCheckpoints={};let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
+  function captureBridge(){const p=game.value(),s=p.active;if(s.phase!=='workshop')return;if(!bridgeCheckpoints.loot&&s.level>=3&&s.lootReward?.duplicate)bridgeCheckpoints.loot=storage.get(key);if(!bridgeCheckpoints.cannon&&p.cannonLesson==='pending')bridgeCheckpoints.cannon=storage.get(key);if(!bridgeCheckpoints.training&&s.level===5&&s.wave===0)bridgeCheckpoints.training=storage.get(key);}
   while(n++<90000) {
     if(game.labels().includes('战地改装'))game.tap('保持原装');
     const p=game.value(),s=p.active;
+    captureBridge();
     const order=command(s);if(order&&game.labels().includes('集火')){for(let i=0;i<3&&game.value().active.focus!==order.focus;i++)game.tap({hull:'拆车架',horn:'断援军',cannon:'废投石'}[game.value().active.focus]);game.tap(C.directions[order.lane].name);}
     if(s.showcase&&game.labels().some(t=>/试阵|分守已兑现|进化弹道已展开/.test(t)))sawGrowthTrial=true;
     if(game.labels().some(t=>/铁甲护卫|钢甲护卫|精钢护卫/.test(t)))sawArmorForecast=true;
@@ -205,6 +207,7 @@ try {
       let current=game.value();
       if(!defeats.length&&current.unlocks.includes('split')) {while(game.value().core!=='split')game.tap('切换箭型');}
       if(!defeats.length&&current.unlocks.includes('bomb')) {while(game.value().item!=='bomb')game.tap('切换道具');}
+      captureBridge();
       game.tap(game.labels().find(t=>/^迎击第\d波$/.test(t)));
     }
     game.step();
@@ -225,6 +228,27 @@ try {
   assert.ok(sawCannon,'earned cannon fires and explodes in the actual native bundle');
   assert.ok(sawRocketAmmo&&sawRocketFlight&&sawRocketImpact,'real native drops display ammo, launch homing rounds and apply impacts');
   assert.ok(firstRocketSave,'real earned first box is available for small-screen checks');
+  const bridgeNative=[];
+  for(const [w,h]of [[568,320],[667,375]]){
+    assert.ok(bridgeCheckpoints.loot&&bridgeCheckpoints.cannon&&bridgeCheckpoints.training,`earned checkpoints: ${Object.keys(bridgeCheckpoints)}`);
+    storage.set(key,bridgeCheckpoints.loot);let local=await launch(w,h),p=local.value(),loot=P.lootNotice(p.active,p),worth={materials:p.materials,attack:p.attack,speed:p.speed,heads:p.heads,rng:p.arsenal.rng};
+    const growth=C.growthReward(p.active.growth,p),title=growth?.title??loot.title;assert.ok(local.labels().includes(title));assert.ok(local.labels().includes(loot.brief));if(!growth)assert.ok(local.labels().includes(loot.progress));
+    const pos=local.point(title),castle=local.view().offset[0]+p.active.home.x*local.view().scale[0];assert.ok(Math.abs(pos.x-castle)>75*local.view().scale[0],'reward card leaves the weapon mounts visible');
+    local=await launch(w,h);p=local.value();assert.deepEqual({materials:p.materials,attack:p.attack,speed:p.speed,heads:p.heads,rng:p.arsenal.rng},worth,'reloading a visible reward cannot pay or roll again');
+    storage.set(key,bridgeCheckpoints.cannon);local=await launch(w,h);const firstCannon=local.value(),major=C.growthReward(firstCannon.active.growth,firstCannon);if(major?.major)assert.ok(local.labels().includes(major.title),'the major growth title takes priority over any loot');else assert.ok(local.labels().includes(`弩炮阵地 · Lv.${firstCannon.attack+1}`),'a cannon earned on a map ending stays visible on the next map');
+    storage.set(key,bridgeCheckpoints.training);local=await launch(w,h);local.tap('迎击第1波');let interception,nextProbe=0;
+    for(let i=0;i<2400&&!interception;i++){
+      local.step();
+      if(local.labels().some(t=>/击破金标疾跑兵/.test(t))){local.tap('暂停');interception=M.commandResult(local.value().active);break;}
+      if(i>=nextProbe&&local.labels().some(t=>/^金标合击/.test(t))&&local.value().active.command?.charges>0&&!local.value().active.command?.remaining){
+        nextProbe=i+30;
+        local.tap('暂停');const active=local.value().active,runner=active.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(active,e)).sort((a,b)=>Math.hypot(a.x-active.home.x,a.y-active.home.y)-Math.hypot(b.x-active.home.x,b.y-active.home.y))[0];local.tap('继续战斗');if(runner)local.tap(C.directions[runner.lane].name);
+      }
+    }
+    assert.ok(interception,JSON.stringify({width:w,command:local.value().active.command,phase:local.value().active.phase,commands:local.value().active.stats.commands,intercepts:local.value().active.events.filter(e=>e.kind==='command-intercepted')}));assert.match(interception.text,/集火 · 击破金标疾跑兵/);const remaining=local.value().active.command.charges;
+    local.handlers.Hide();local=await launch(w,h);assert.equal(local.value().active.command.charges,remaining);assert.equal(local.errors.length,0);bridgeNative.push({width:w,reward:loot.brief,growthProgress:loot.progress,interception:interception.text,coldResume:true});
+  }
+  const bridgeOut=new URL('../evidence/citadel-bridge-validation-2026-12-11/',import.meta.url);await (await import('node:fs/promises')).mkdir(bridgeOut,{recursive:true});await writeFile(new URL('native-touch.json',bridgeOut),JSON.stringify({method:'Real generated wx bundle with actual earned campaign checkpoints, simulated touch/storage/background/cold resume at 568 and 667 widths. No physical phone or human claim.',bridgeNative},null,2)+'\n');
   for(const [w,h]of [[568,320],[667,375]]){
     storage.set(key,firstRocketSave);const small=await launch(w,h),ordinals=new Set();let exhausted=false,additive=false;
     small.tap('继续战斗');

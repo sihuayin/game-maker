@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "method": "Actual in-app canvas and accessible controls with earned in-memory trial progress. Screenshots cropped offline from full JPEG capture. No formal storage, phone or human claims.",
+  "checks": [
+    {
+      "scene": "salvage",
+      "width": 568,
+      "facts": [
+        "real duplicate converts to 15 material",
+        "actual next speed progress 90/140",
+        "side card leaves castle and begin button visible"
+      ],
+      "image": "salvage-568.jpg"
+    },
+    {
+      "scene": "cannon",
+      "width": 667,
+      "facts": [
+        "first cannon earns priority over duplicate reward",
+        "weapon before/after and attack levels",
+        "ordinary begin starts original cannon showcase"
+      ],
+      "image": "cannon-667.jpg"
+    },
+    {
+      "scene": "training-result",
+      "width": 667,
+      "facts": [
+        "resume actual command projectile kill checkpoint",
+        "gold runner interception and real remaining duration",
+        "other-road retained weapon"
+      ],
+      "image": "intercept-667.jpg"
+    }
+  ]
+}

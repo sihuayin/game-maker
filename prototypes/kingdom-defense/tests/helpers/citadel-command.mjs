@@ -6,6 +6,7 @@ export function commandController(M){
   if(run!==s.runId){run=s.runId;next=0;}
   if(s.phase!=='wave'||!s.command||s.clock<next||s.command.remaining>0||s.command.charges===0)return null;
   next=s.clock+1;
+  if(s.level===5&&s.assault?.bridgeVersion){const runner=s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).sort((a,b)=>Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];return runner?{lane:runner.lane,focus:'hull'}:null;}
   const kind=s.level===6?'shield':[2,9,16].includes(s.level)?'horn':'cannon';
   const parts=M.activeParts(s).filter(({p,m})=>p.kind===kind&&M.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));
   const timer=m=>s.level===6?m.rush.left:[2,9,16].includes(s.level)?m.spawnIn:m.fireIn;

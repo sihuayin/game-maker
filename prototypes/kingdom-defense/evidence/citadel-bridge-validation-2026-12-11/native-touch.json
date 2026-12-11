@@ -1,0 +1,19 @@
+{
+  "method": "Real generated wx bundle with actual earned campaign checkpoints, simulated touch/storage/background/cold resume at 568 and 667 widths. No physical phone or human claim.",
+  "bridgeNative": [
+    {
+      "width": 568,
+      "reward": "重复破城铁矢 → 15工料",
+      "growthProgress": "下次攻速 · 工料90/140",
+      "interception": "北路集火 · 击破金标疾跑兵",
+      "coldResume": true
+    },
+    {
+      "width": 667,
+      "reward": "重复破城铁矢 → 15工料",
+      "growthProgress": "下次攻速 · 工料90/140",
+      "interception": "北路集火 · 击破金标疾跑兵",
+      "coldResume": true
+    }
+  ]
+}

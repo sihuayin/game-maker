@@ -301,8 +301,31 @@ const CitadelConfig = (() => {
     }
     return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)&&(index!==2||wave===2)&&(index!==5||wave===1)&&(![16,19].includes(index)||wave===3)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
   }
-  // These authored arrivals reuse the whole existing army. Every unit still
-  // walks from d=0; slower escorts depart earlier instead of gaining speed.
+  // Fixed early arrivals and gold-squad health steps never read player power.
+  // Every unit walks its full original road at its ordinary species speed.
+  function bridgePlan(index,wave,plan){
+    if(encounterVersion<2||![3,4,5].includes(index))return plan;
+    const level=levels[index],soldiers=plan.queue.filter(q=>!q.kind),cars=plan.queue.filter(q=>q.kind),order=[...new Set(soldiers.map(q=>q.lane))],main=order[0],side=order[1];
+    const travel=q=>entryDistance(route(level.home,q.lane),attackRange)/(q.kind?vehicles[q.type].speed:troops[q.type].speed);
+    const start=Math.max(8,...order.map(lane=>travel({lane,type:'foot'}))),targets=[start,start+4.5,start+(index===5?10.5:9)];
+    const counts={advance:0,escort:0,surge:0};let guards=0;
+    for(const q of soldiers){
+      const k=counts[q.stage]++,stage=['advance','escort','surge'].indexOf(q.stage);
+      q.lane=stage===0?main:stage===1?(q.type==='runner'?side:main):order[k%order.length];
+      if(index===3&&wave>1&&q.stage==='surge'&&q.type==='runner'&&guards++<2){q.hp=wave===2?1200:2000;q.elite=true;}
+      if(index===5&&q.elite)q.hp=Math.round(q.hp*1.4);
+      const at=targets[stage]+Math.floor(k/(stage===2?order.length:2))*(stage===2?.16:.25);
+      q.at=+Math.max(0,at-travel(q)).toFixed(3);q.flank=[-12,0,12][k%3];
+    }
+    cars.forEach((q,i)=>{q.stage=i===0?'escort':'surge';q.at=+Math.max(0,targets[i===0?1:2]+.5-travel(q)).toFixed(3);});
+    plan.pacingVersion=1;plan.bridgeVersion=1;
+    const titles=index===3?['兵潮接敌','侧路疾跑','四路夹击']:index===4?['盾阵接敌','护送入阵','破阵清剿']:['疾跑试探','侧翼疾跑','金标合击'];
+    plan.groups=plan.groups.map((g,i)=>{const units=plan.queue.filter(q=>q.stage===g.id);return {...g,title:titles[i],at:+Math.min(...units.map(q=>q.at+travel(q))).toFixed(3),count:units.filter(q=>!q.kind).length,lanes:[...new Set(units.map(q=>q.lane))]};}).sort((a,b)=>a.at-b.at);
+    plan.queue.sort((a,b)=>a.at-b.at);return plan;
+  }
+
+  // These authored arrivals reuse the whole existing army. Slower escorts
+  // depart earlier instead of gaining speed or starting halfway along a road.
   function expeditionPlan(index,plan){
     if(encounterVersion<2||![16,18,19].includes(index))return plan;
     const level=levels[index],r=lane=>route(level.home,lane),travel=q=>entryDistance(r(q.lane),attackRange)/(q.kind==='vehicle'?vehicles[q.type].speed:troops[q.type].speed);
@@ -351,7 +374,7 @@ const CitadelConfig = (() => {
         if(index===19&&(q.fire||q.type==='ram')){q.type='siege';q.hp=42000;q.cannonHp=4200;q.fire=1.4;q.fireIn=1.4;q.stop=260;q.stoneDamage=5;q.horn=0;}
       }
     }
-    expeditionPlan(index,plan);if(!plan.command)return plan;
+    bridgePlan(index,wave,plan);expeditionPlan(index,plan);if(!plan.command)return plan;
     for(const q of plan.queue.filter(q=>q.kind==='vehicle')){
       if(index===6&&q.type==='ram'){q.impact=16;q.shield=2500+(wave-1)*450;q.rush={windup:5,speed:110};}
       if(index===9&&q.horn){q.hp=Math.round(q.hp*1.65);q.horn=2100+(wave-1)*250;q.stop=120;q.reinforcement={type:'runner',hp:1800+(wave-1)*120,armor:0,elite:true};q.burst=3;q.spawn=1.8;q.spawnIn=3;q.reinforcementLead=100;}
@@ -361,9 +384,9 @@ const CitadelConfig = (() => {
   }
   function scout(index,wave,seed){
     const plan=encounter(index,wave,seed),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
-    const headline=plan.openingVersion?'号角驻扎增援，拆角停止出兵':plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
+    const headline=plan.bridgeVersion?index===3?(wave>1?'兵潮合围，金标疾跑夹击':'兵潮接敌，侧路随后'):index===4?'厚盾护送，破阵清剿':plan.command?.training?'本波试令，金标疾跑随后':'侧翼疾跑，金标随后':plan.openingVersion?'号角驻扎增援，拆角停止出兵':plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
     const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
-    return {headline,details:(plan.tacticsVersion||plan.openingVersion?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
+    return {headline,details:(plan.bridgeVersion&&elite.length?`${elite.length}名金标疾跑兵 · `:'')+(plan.tacticsVersion||plan.openingVersion||plan.bridgeVersion&&plan.command?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',

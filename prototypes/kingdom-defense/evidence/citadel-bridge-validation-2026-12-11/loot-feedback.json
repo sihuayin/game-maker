@@ -1,0 +1,74 @@
+{
+  "method": "Three actually won first waves from deterministic new-profile seeds, including a duplicate and two new items; no fabricated reward. Atomic failure/retry, idempotent settlement, cold restore, read-only notices and legacy absence.",
+  "rows": [
+    {
+      "seed": 3,
+      "item": "frost",
+      "notice": {
+        "title": "缴获回收 · ＋15工料",
+        "brief": "重复寒霜箭囊 → 15工料",
+        "detail": "下次攻击 · 工料35/65",
+        "progress": "下次攻击 · 工料35/65",
+        "duplicate": true
+      },
+      "rng": 811107,
+      "materials": 35,
+      "attack": 1,
+      "speed": 1,
+      "heads": 1,
+      "loot": {
+        "version": 1,
+        "wave": 1,
+        "item": "frost",
+        "duplicate": true,
+        "materials": 15
+      }
+    },
+    {
+      "seed": 9,
+      "item": "bomb",
+      "notice": {
+        "title": "缴获 · 殉爆印记",
+        "brief": "永久获得殉爆印记",
+        "detail": "每轮首名命中敌人挂弹，6秒内击毁会炸伤周围",
+        "progress": "下次攻击 · 工料20/65",
+        "duplicate": false
+      },
+      "rng": 2433321,
+      "materials": 20,
+      "attack": 1,
+      "speed": 1,
+      "heads": 1,
+      "loot": {
+        "version": 1,
+        "wave": 1,
+        "item": "bomb",
+        "duplicate": false,
+        "materials": 0
+      }
+    },
+    {
+      "seed": 20,
+      "item": "breaker",
+      "notice": {
+        "title": "缴获 · 破城铁矢",
+        "brief": "永久获得破城铁矢",
+        "detail": "对车辆部件伤害+60%，对重甲兵忽略护甲",
+        "progress": "下次攻击 · 工料20/65",
+        "duplicate": false
+      },
+      "rng": 5407413,
+      "materials": 20,
+      "attack": 1,
+      "speed": 1,
+      "heads": 1,
+      "loot": {
+        "version": 1,
+        "wave": 1,
+        "item": "breaker",
+        "duplicate": false,
+        "materials": 0
+      }
+    }
+  ]
+}

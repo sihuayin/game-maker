@@ -97,11 +97,11 @@ const CitadelModel = (() => {
     if(s.phase!=='workshop'||s.wave>=3)return false;
     if(s.wave===1&&s.refit&&!s.refit.selected)s.refit.selected='stock';
     equip(s,p);s.wave++;s.waveClock=0;s.transition=1.7;s.phase='approach';
-    s.enemies=[];s.machines=[];s.bullets=[];s.blasts=[];s.effects=[];s.shotMarks=[];s.cooldown=0;s.pending=null;delete s.growth;delete s.armoryReward;delete s.frostShots;
+    s.enemies=[];s.machines=[];s.bullets=[];s.blasts=[];s.effects=[];s.shotMarks=[];s.cooldown=0;s.pending=null;delete s.growth;delete s.armoryReward;delete s.frostShots;delete s.lootReward;
     const ordinary=(CitadelConfig.encounter??CitadelConfig.assault)(s.level,s.wave,s.seed),lesson=p.cannonLesson==='pending'&&s.loadout.artillery?CitadelConfig.cannonLesson(ordinary):null,showcase=!lesson?CitadelConfig.showcasePlan(ordinary,p,s.home):null,plan=lesson??showcase??ordinary;
     delete s.cannonLesson;if(lesson)s.cannonLesson=copy(lesson.lesson);
     delete s.showcase;if(showcase)s.showcase={...copy(showcase.showcase),base:Object.fromEntries(['crossfires','headShots','fractures','relays','freezes'].map(k=>[k,s.stats[k]??0]))};
-    s.assault={version:plan.version,...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
+    s.assault={version:plan.version,...(plan.bridgeVersion?{bridgeVersion:plan.bridgeVersion}:{}),...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
     if(plan.command)s.assault.commandVersion=1;
     delete s.command;if(plan.command){s.command={version:1,feedback:1,charges:plan.command.charges,lane:null,remaining:0,...(plan.command.training?{training:true}:{})};s.priority='auto';}
     delete s.review;if(plan.tacticsVersion)s.review={version:1,commands:0,parts:0,horns:0,cannons:0};
@@ -220,8 +220,9 @@ const CitadelModel = (() => {
     return {kind:part(recent),lane:recent.lane,text:`${CitadelConfig.directions[recent.lane].name} · ${{shield:'盾已破，箭路打通',horn:'号角已毁，停止增援',cannon:'投石架已毁，停止炮击'}[part(recent)]}`};
   }
   function commandResult(s){
-    const e=[...s.events].reverse().find(e=>e.kind==='part-destroyed'&&e.order&&e.wave===s.wave&&s.clock+.006>=e.at&&s.clock-e.at<3.2);
+    const e=[...s.events].reverse().find(e=>['part-destroyed','command-intercepted'].includes(e.kind)&&e.order&&e.wave===s.wave&&s.clock+.006>=e.at&&s.clock-e.at<3.2);
     if(!e)return null;
+    if(e.kind==='command-intercepted')return {lane:e.lane,order:e.order,text:`${CitadelConfig.directions[e.lane].name}集火 · 击破金标疾跑兵`};
     const result=e.stoppedRush?'破盾，冲锋已止':e.part==='shield'?'破盾，箭路打通':e.part==='horn'?'断援，停止出兵':e.part==='cannon'?'废炮，停止投石':e.silenced?.length?'拆车，整车停工':'拆毁车架';
     return {lane:e.lane,part:e.part,order:e.order,text:`${CitadelConfig.directions[e.lane].name}集火 · ${result}`};
   }
@@ -428,6 +429,7 @@ const CitadelModel = (() => {
       s.stats.kills++;milestone(s,'firstKill');if(t.type==='runner')s.stats.runnerKills++;if(source.kind==='guard')s.stats.guardKills++;
       if(source.shell||source.kind==='cannon-blast')s.stats.cannonKills=(s.stats.cannonKills??0)+1;
       if(source.rocket||source.kind==='rocket-blast')s.stats.rocketKills=(s.stats.rocketKills??0)+1;
+      if(s.assault?.bridgeVersion&&s.level===5&&t.elite&&source.commandOrder&&source.commandLane===t.lane&&source.commandWave===s.wave)log(s,'command-intercepted',{id:t.id,lane:t.lane,order:source.commandOrder,wave:s.wave});
       fx(s,'death',t.x,t.y);
       if(t.mark>0) {s.blasts.push({x:t.x,y:t.y,at:s.clock+.10,power:55+CitadelConfig.power(s.loadout.attack)*.55,...(CitadelConfig.itemRank(s.loadout)>=2&&s.loadout.item==='bomb'?{relay:!t.secondaryMark}:{})});log(s,'marked-death',{id:t.id});}
     } else {
@@ -555,7 +557,7 @@ const CitadelModel = (() => {
     }
     if(s.lives<=0){s.lives=0;s.phase='lost';log(s,'lost');return;}
     if(s.assault?.pacingVersion){let current=s.assault.current;
-      for(let i=current+1;i<s.assault.groups.length;i++){const id=s.assault.groups[i].id,anchor=id==='escort'?s.level===16||s.level===19?'horn':'vehicle':s.level===19&&id==='advance'?'cannon':null;
+      for(let i=current+1;i<s.assault.groups.length;i++){const id=s.assault.groups[i].id,anchor=s.assault.bridgeVersion?null:id==='escort'?s.level===16||s.level===19?'horn':'vehicle':s.level===19&&id==='advance'?'cannon':null;
         const infantry=!anchor&&s.enemies.some(e=>!e.dead&&e.stage===id&&withinRange(s,e));
         const machine=s.machines.some(m=>!m.dead&&m.stage===id&&m.parts.some(p=>!p.dead&&(anchor==='vehicle'||!anchor||p.kind===anchor)&&withinRange(s,p)));
         if(infantry||machine)current=i;}
@@ -607,6 +609,7 @@ const CitadelModel = (() => {
     }
     if(s.command?.feedback!==undefined&&s.command.feedback!==1)return false;
     if(s.events?.some(e=>e.kind==='part-destroyed'&&e.order!==undefined&&(!Number.isInteger(e.order)||e.order<1||e.order>(s.stats.commands??0)||!s.lanes.includes(e.lane)||!Number.isInteger(e.wave)||e.wave<1||e.wave>3||typeof e.stoppedRush!=='boolean'||e.silenced!==undefined&&(!Array.isArray(e.silenced)||e.silenced.some(k=>!['horn','cannon'].includes(k))))))return false;
+    if(s.events.some(e=>e.kind==='command-intercepted'&&(s.level!==5||s.assault?.bridgeVersion!==1||e.wave!==1||!Number.isInteger(e.order)||e.order<1||e.order>(s.stats.commands??0)||!s.lanes.includes(e.lane)||typeof e.id!=='string')))return false;
     if(s.command?.training!==undefined&&(s.command.training!==true||!(s.level===5&&s.wave===1||s.level===2&&s.wave===2&&s.assault?.openingVersion===1)))return false;
     if(s.command&&s.level===2&&(s.assault?.openingVersion!==1||s.wave!==2||s.command.training!==true||s.command.charges>1))return false;
     if(s.refit!==undefined){const r=s.refit;if(!r||![1,2].includes(r.version)||!Array.isArray(r.offer)||JSON.stringify(r.offer)!==JSON.stringify(CitadelConfig.refitOffer?.(s.level,s.seed))||r.selected!==null&&r.selected!=='stock'&&!r.offer.includes(r.selected)||Object.keys(r).some(k=>!['version','offer','selected'].includes(k)))return false;}
@@ -618,6 +621,7 @@ const CitadelModel = (() => {
     if(s.growth){for(const k of ['from','to'])if(!s.growth[k]||!['attack','speed','heads'].every(a=>Number.isInteger(s.growth[k][a]))||!validLoadout({...s.loadout,...s.growth[k],artillery:CitadelConfig.artilleryCount(s.growth[k])&&s.loadout.battery!=='bows'?1:undefined,batteryVersion:undefined}))return false;
       if(['attack','speed','heads'].some(k=>s.growth.to[k]<s.growth.from[k]))return false;}
     if(s.armoryReward!==undefined&&(!Array.isArray(s.armoryReward)||s.armoryReward.length>3||s.armoryReward.some(r=>!r||!CitadelConfig.armoryUpgrades.some(u=>u.item===r.item&&u.rank===r.rank)||Object.keys(r).some(k=>!['item','rank'].includes(k)))))return false;
+    if(s.lootReward!==undefined){const r=s.lootReward;if(!r||r.version!==1||r.wave!==s.wave||!['frost','bomb','breaker'].includes(r.item)||typeof r.duplicate!=='boolean'||r.materials!==(r.duplicate?15:0)||Object.keys(r).some(k=>!['version','wave','item','duplicate','materials'].includes(k)))return false;}
     if(s.frostShots!==undefined&&(!Array.isArray(s.frostShots)||s.frostShots.length>120||s.frostShots.some(n=>!Number.isInteger(n)||n<0)))return false;
     for(const unit of [...(Array.isArray(s.enemies)?s.enemies:[]),...(Array.isArray(s.machines)?s.machines:[])]){
       if(!unit||typeof unit!=='object')return false;
@@ -640,7 +644,9 @@ const CitadelModel = (() => {
     if(s.assault&&(!s.assault||![1,2].includes(s.assault.version)||![0,1].includes(s.assault.variant)||!Number.isInteger(s.assault.current)||!Array.isArray(s.assault.groups)||s.assault.groups.length>3||s.assault.current< -1||s.assault.current>=s.assault.groups.length||s.assault.groups.some((g,i)=>!g||!['advance','escort','surge'].includes(g.id)||typeof g.title!=='string'||g.title.length>20||!finite(g.at)||g.at<0||i&&g.at<=s.assault.groups[i-1].at||!Number.isInteger(g.count)||g.count<0||!Array.isArray(g.lanes)||!g.lanes.length||g.lanes.some(l=>!s.lanes.includes(l)))))return false;
     if(s.assault?.contactAt!==undefined&&(!s.assault.pacingVersion||!finite(s.assault.contactAt)||s.assault.contactAt<0||s.assault.contactAt>s.waveClock))return false;
     if([...s.enemies,...s.machines,...(s.assault?.pacingVersion?s.queue:[])].some(q=>q.stage!==undefined&&(!s.assault?.pacingVersion||!['advance','escort','surge'].includes(q.stage))))return false;
-    if(s.assault?.pacingVersion!==undefined&&(s.assault.pacingVersion!==1||![16,18,19].includes(s.level)))return false;
+    if(s.assault?.pacingVersion!==undefined&&(s.assault.pacingVersion!==1||![3,4,5,16,18,19].includes(s.level)))return false;
+    if(s.assault?.bridgeVersion!==undefined&&(s.assault.bridgeVersion!==1||![3,4,5].includes(s.level)||s.assault.pacingVersion!==1))return false;
+    if(s.assault?.pacingVersion&&[3,4,5].includes(s.level)&&s.assault.bridgeVersion!==1)return false;
     if(s.assault?.tacticsVersion!==undefined&&(s.assault.tacticsVersion!==1||![16,19].includes(s.level)||s.wave!==3||s.assault.pacingVersion!==1||!s.command))return false;
     if(s.assault?.openingVersion!==undefined&&(s.assault.openingVersion!==1||s.level!==2||s.wave!==2||!s.command))return false;
     if(s.review!==undefined){const r=s.review;if(!r||r.version!==1||!s.assault?.tacticsVersion||!['commands','parts','horns','cannons'].every(k=>Number.isInteger(r[k])&&r[k]>=0)||r.commands>2||r.commands!==(s.stats.commands??0)||r.parts>(s.stats.commandParts??0)||r.horns>2||r.cannons>2||r.horns+r.cannons>r.parts*2||Object.keys(r).some(k=>!['version','commands','parts','horns','cannons'].includes(k)))return false;}

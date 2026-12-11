@@ -10,7 +10,7 @@ for(const seed of [2,549,1997]){
       if(s.phase==='workshop'){
         for(const slot of ['weapon','core','item'])if(p.unlocks.includes(C.loadouts.swarm[slot])){p=store.equip(s,slot,C.loadouts.swarm[slot]).profile;s=p.active;}
         if(p.cannonLesson==='pending'){
-          unlocked=true;const normal=C.assault(level,s.wave+1,s.seed),count=normal.queue.length,hp=normal.queue.reduce((n,q)=>n+q.hp,0),vehicles=normal.queue.filter(q=>q.kind==='vehicle');
+          unlocked=true;const normal=C.encounter(level,s.wave+1,s.seed),count=normal.queue.length,hp=normal.queue.reduce((n,q)=>n+q.hp,0),vehicles=normal.queue.filter(q=>q.kind==='vehicle');
           const before=copy(s);M.begin(s,p);assert.ok(s.cannonLesson);assert.equal(s.queue.length,count);assert.equal(s.queue.reduce((n,q)=>n+q.hp,0),hp);
           assert.deepEqual(copy(s.queue.filter(q=>q.kind==='vehicle')),copy(vehicles.map(q=>({...q,d:0}))),'showcase never moves or weakens vehicles');
           assert.ok(s.queue.every(q=>q.d===0),'every unit starts at the real distant flag');
