@@ -5,12 +5,14 @@ import vm from 'node:vm';
 import {model} from './helpers/citadel-simulation.mjs';
 import {meter} from './helpers/citadel-balance.mjs';
 import {commandController,applyOrder,commandGear} from './helpers/citadel-command.mjs';
+import {assertRoyalBudget} from './helpers/citadel-royal-budget.mjs';
 import {assertMiddleBudget} from './helpers/citadel-middle-budget.mjs';
 const api=await model(),{C,M,P}=api,copy=x=>JSON.parse(JSON.stringify(x)),scope=vm.createContext({});
 for(const f of ['config','model','progress'])vm.runInContext(execFileSync('git',['show',`864e9aa0:prototypes/kingdom-defense/citadel/${f}.js`],{encoding:'utf8'}),scope);
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),entries=[],runs=[],paired=[],legacy=[],showcases=[];
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const a=C.encounter(level,wave,seed),b=old.C.encounter(level,wave,seed);
+ if(a.royalVersion){assertRoyalBudget(a,b,level,wave);continue;}
  if(!a.middleVersion){assert.deepEqual(copy(a),copy(b));continue;}
  assertMiddleBudget(a,b,level,wave);assert.deepEqual(copy(a),copy(C.encounter(level,wave,seed)));
  const p=P.empty(),s=M.create(level,p,'middle-budget',seed);s.wave=wave-1;M.begin(s,p);assert.ok(M.valid(s));assert.ok(s.queue.every(q=>q.d===0));
@@ -71,4 +73,4 @@ refuse=true;assert.throws(()=>store.save(state),/保存失败/);refuse=false;ass
 const resumed=M.restore(copy(state));for(let i=0;i<300;i++){M.advance(state,.02);M.advance(resumed,.02);}assert.deepEqual(copy(state),copy(resumed));
 const pending={...earned,battery:'bows',showcases:{'cannon-1':'pending'}},bow=M.create(9,pending,'retained-bows');M.begin(bow,pending);assert.notEqual(bow.showcase?.id,'cannon-1');
 const out=new URL('../evidence/citadel-middle-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics-and-campaigns.json',out),JSON.stringify({method:'Twelve old/current naturally earned twelve-map campaigns, 240 frozen plan comparisons, same saved growth/seed wave comparisons with temporary ammo removed, six earned-growth replays and six exact live legacy continuations. Real cannon burst >=3 kills, failed save/cold resume and retained-bow cases. No gifted progression, ads, human or physical phone claim.',runs,paired,replays,legacy,showcases:showcases.map(({profile,...r})=>r)},null,2)+'\n');
-console.log('Citadel middle: distinct horn/cleanup/order tradeoffs, actual heavy-cannon payoff, unchanged 51 waves, earned growth and exact saves passed.');
+console.log('Citadel middle: distinct horn/cleanup/order tradeoffs, actual heavy-cannon payoff, documented chapter budgets, earned growth and exact saves passed.');

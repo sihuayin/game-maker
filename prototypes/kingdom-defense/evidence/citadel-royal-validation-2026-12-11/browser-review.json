@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "method": "Actual in-app browser DOM/accessibility actions and rendered screenshots. In-memory trial earns all previous maps; no hidden state or storage edits. Full screenshots cropped offline to game rectangle.",
+  "checks": [
+    {
+      "scene": "cannon",
+      "width": 667,
+      "moment": "battle",
+      "actions": [
+        "继续战斗"
+      ],
+      "observed": "实际炮击9杀，重炮清群已兑现。",
+      "screenshot": "cannon-payoff-667.jpg"
+    },
+    {
+      "scene": "flank",
+      "width": 667,
+      "moment": "result",
+      "actions": [
+        "继续战斗"
+      ],
+      "observed": "北路集火 · 击破金标疾跑兵，南路留守1座。",
+      "screenshot": "flank-result-667.jpg"
+    },
+    {
+      "scene": "armor",
+      "width": 667,
+      "moment": "result",
+      "actions": [
+        "继续战斗"
+      ],
+      "observed": "西路集火 · 破盾，冲锋已止；其他道路减防信息可见。",
+      "screenshot": "armor-result-667.jpg"
+    },
+    {
+      "scene": "horns",
+      "width": 568,
+      "moment": "battle",
+      "actions": [
+        "继续战斗",
+        "集火"
+      ],
+      "observed": "原调度面板显示东路增援倒计时、南路增援行军中、各路火力和余2次。",
+      "screenshot": "horn-panel-568.jpg"
+    },
+    {
+      "scene": "flank",
+      "width": 667,
+      "moment": "prepare",
+      "observed": "战前预告26名金标疾跑兵与本波2次集火；可迎击或免费进工坊。"
+    }
+  ],
+  "limits": "No physical phone performance or human fun/retention conclusions."
+}

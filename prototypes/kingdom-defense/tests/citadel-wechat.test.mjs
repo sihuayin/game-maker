@@ -154,8 +154,8 @@ try {
   game.tap('继续战斗');game.handlers.Hide();const hidden=storage.get(key);game.handlers.Show();
   for(let i=0;i<20;i++)game.step(1000);assert.equal(storage.get(key),hidden);assert.ok(game.labels().includes('继续战斗'));
   game=await launch();assert.ok(game.labels().includes('继续战斗'));game.tap('继续战斗');game.tap('自动');
-  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M),bridgeCheckpoints={},middleCheckpoints={};let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
-  function captureBridge(){const p=game.value(),s=p.active;if(s.phase!=='workshop')return;if(!bridgeCheckpoints.loot&&s.level>=3&&s.lootReward?.duplicate)bridgeCheckpoints.loot=storage.get(key);if(!bridgeCheckpoints.cannon&&p.cannonLesson==='pending')bridgeCheckpoints.cannon=storage.get(key);if(!bridgeCheckpoints.training&&s.level===5&&s.wave===0)bridgeCheckpoints.training=storage.get(key);if(s.level===7&&s.wave===0)middleCheckpoints.growth??=storage.get(key);if(s.level===9&&s.wave===1)middleCheckpoints.exam??=storage.get(key);if(p.showcases?.['cannon-1']==='pending')middleCheckpoints.heavy??=storage.get(key);}
+  const clears=[],defeats=[],seenVehicles=new Map(),vehicleTypes=new Set(),stages=new Set(),command=commandController(M),bridgeCheckpoints={},middleCheckpoints={},royalCheckpoints={};let movingVehicles=false,turningVehicles=false,sawHeadGrowth=false,sawUpgradeFeedback=false,sawArmorForecast=false,sawArmoredTroops=false,sawCannon=false,sawRocketAmmo=false,sawRocketFlight=false,sawRocketImpact=false,sawGrowthTrial=false,firstRocketSave,n=0;
+  function captureBridge(){const p=game.value(),s=p.active;if(s.phase!=='workshop')return;if(!bridgeCheckpoints.loot&&s.level>=3&&s.lootReward?.duplicate)bridgeCheckpoints.loot=storage.get(key);if(!bridgeCheckpoints.cannon&&p.cannonLesson==='pending')bridgeCheckpoints.cannon=storage.get(key);if(!bridgeCheckpoints.training&&s.level===5&&s.wave===0)bridgeCheckpoints.training=storage.get(key);if(s.level===7&&s.wave===0)middleCheckpoints.growth??=storage.get(key);if(s.level===9&&s.wave===1)middleCheckpoints.exam??=storage.get(key);if(p.showcases?.['cannon-1']==='pending')middleCheckpoints.heavy??=storage.get(key);if([10,11,12].includes(s.level)&&s.wave===2)royalCheckpoints[s.level]??=storage.get(key);}
   while(n++<90000) {
     if(game.labels().includes('战地改装'))game.tap('保持原装');
     const p=game.value(),s=p.active;
@@ -193,7 +193,7 @@ try {
       assert.equal(game.value().attack,p.attack,'next level carries attack');assert.equal(game.value().core,p.core,'next level carries arrow type');
       assert.equal(game.value().heads,p.heads,'next level carries permanent head count');
     } else if(s.phase==='lost'){
-      assert.ok([6,9,14].includes(s.level),'authored command encounters may defeat unattended crowd gear');assert.ok(!defeats.some(r=>r.level===s.level+1),'an earned equipment change and bounded commands resolve each pilot encounter');
+      assert.ok([6,9,11,14].includes(s.level),'authored command encounters may defeat unattended crowd gear');assert.ok(!defeats.some(r=>r.level===s.level+1),'an earned equipment change and bounded commands resolve each pilot encounter');
       defeats.push({level:s.level+1,seed:s.seed,loadout:s.loadout,lives:s.lives});
       assert.ok(game.labels().includes('调整配装'),'defeat offers a free loadout adjustment');
       game.tap('重新守城');assert.equal(game.value().active.wave,0);assert.equal(game.value().active.lives,30);
@@ -267,6 +267,38 @@ try {
     middleNative.push({width:w,preview:preview.title,remainingMaterials:preview.remaining,cannonPayoff,orderResult:actualResult.text,coldResume:true});
   }
   const middleOut=new URL('../evidence/citadel-middle-validation-2026-12-11/',import.meta.url);await (await import('node:fs/promises')).mkdir(middleOut,{recursive:true});await writeFile(new URL('native-touch.json',middleOut),JSON.stringify({method:'Real generated wx bundle, earned middle-campaign checkpoints, touch, actual cannon/command projectile results and cold resume at 568/667 widths. No gifted growth, phone or human claim.',middleNative},null,2)+'\n');
+  // Earn a second real route for the shield result; the main native run
+  // deliberately retains crowd gear, whose shield weakness is part of play.
+  const royalMemory=new Map(),royalStore=P.create({getItem:k=>royalMemory.get(k)??null,setItem:(k,v)=>royalMemory.set(k,v)},()=>2);let royalProfile=royalStore.load();
+  for(let level=0;level<13;level++){
+    royalProfile=royalStore.launch(level);let active=royalProfile.active;const control=commandController(M);
+    for(let i=0;i<22000&&!['won','lost'].includes(active.phase);i++){
+      if(active.phase==='workshop'){
+        const preset=C.loadouts[level===11?'siege':'control'];for(const slot of ['weapon','core','item'])if(royalProfile.unlocks.includes(preset[slot])){royalProfile=royalStore.equip(active,slot,preset[slot]).profile;active=royalProfile.active;}
+        if(C.artilleryCount(royalProfile)){royalProfile=royalStore.formation(active,'mixed').profile;active=royalProfile.active;}
+        if([10,11,12].includes(level)&&active.wave===2)royalCheckpoints[level]=JSON.stringify(royalProfile);M.begin(active,royalProfile);
+      }
+      const order=control(active);if(order){M.focus(active,order.focus);M.selectLane(active,order.lane);}const phase=active.phase;M.advance(active,.02);if(active.phase!==phase){royalProfile=royalStore.save(active);active=royalProfile.active;}
+    }
+    assert.equal(active.phase,'won',`earned native royal route ${level+1}`);
+  }
+  const royalNative=[];
+  for(const [w,h]of [[568,320],[667,375]])for(const level of [10,11,12]){
+    assert.ok(royalCheckpoints[level],`earned royal checkpoint ${level+1}`);storage.set(key,royalCheckpoints[level]);let local=await launch(w,h);
+    assert.ok(local.labels().some(t=>t.includes('本波2次集火')));assert.ok(local.labels().includes('迎击第3波'));const prior=local.value();local.tap('迎击第3波');assert.equal(local.value().active.assault.royalVersion,1);assert.equal(local.value().active.command.charges,2);
+    const control=commandController(M);let actualResult,nextProbe=0,firstCharges;
+    for(let i=0;i<3300&&!actualResult;i++){
+      local.step();if(local.labels().some(t=>level===10?/集火.*金标/.test(t):level===11?/集火.*(破盾|拆车|拆毁)/.test(t):/集火.*(断援|整车停工)/.test(t))){local.tap('暂停');actualResult=M.commandResult(local.value().active);break;}
+      if(i>=nextProbe&&local.labels().includes('集火')&&local.value().active.command?.charges>0&&!local.value().active.command?.remaining){
+        nextProbe=i+25;local.tap('暂停');if(!local.labels().includes('继续战斗'))break;const active=local.value().active,order=control(active);local.tap('继续战斗');
+        if(order){for(let n=0;n<3&&local.value().active.focus!==order.focus;n++)local.tap({hull:'拆车架',horn:'断援军',cannon:'废投石'}[local.value().active.focus]);local.tap(C.directions[order.lane].name);firstCharges??=local.value().active.command.charges;}
+      }
+    }
+    assert.ok(actualResult,`earned royal real projectile result ${level+1}/${w}: ${JSON.stringify({entry:{attack:prior.attack,speed:prior.speed,item:prior.item,focus:prior.active.focus},phase:local.value().active.phase,charges:local.value().active.command?.charges,events:local.value().active.events.filter(e=>['command-started','part-destroyed','vehicle-hit','rush-started','rush-windup'].includes(e.kind))})}`);assert.equal(actualResult.order>=1,true);assert.equal(local.errors.length,0);const state=local.value(),charges=state.active.command.charges;
+    assert.equal(state.attack,prior.attack);assert.equal(state.speed,prior.speed);assert.equal(state.heads,prior.heads);local.handlers.Hide();local=await launch(w,h);assert.equal(local.value().active.command.charges,charges);assert.equal(local.value().active.seed,prior.active.seed);
+    royalNative.push({width:w,level:level+1,earnedItem:prior.item,result:actualResult.text,firstCharges,remainingCharges:charges,coldResume:true});
+  }
+  const royalOut=new URL('../evidence/citadel-royal-validation-2026-12-11/',import.meta.url);await (await import('node:fs/promises')).mkdir(royalOut,{recursive:true});await writeFile(new URL('native-touch.json',royalOut),JSON.stringify({method:'Actual generated wx bundle and naturally earned map11/12/13 final-wave checkpoints at 568/667. Existing controls, real command projectiles, unchanged growth and cold saved charges. No phone or human claim.',royalNative},null,2)+'\n');
   for(const [w,h]of [[568,320],[667,375]]){
     storage.set(key,firstRocketSave);const small=await launch(w,h),ordinals=new Set();let exhausted=false,additive=false;
     small.tap('继续战斗');

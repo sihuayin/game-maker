@@ -1,0 +1,1738 @@
+{
+  "method": "Command pilots 7/10/15 use a once-per-second visible-threat controller, maximum two four-second orders per wave, and free shield-equipment adaptation where needed. 12 earned twenty-map campaigns, six paired rewards on/off × 3 loadouts × 2 formations. No bonus currency, ad, physical phone or human enjoyment claim.",
+  "pairs": [
+    {
+      "gear": "siege",
+      "formation": "bows",
+      "before": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.96
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.8
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.2
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 58.28
+        },
+        {
+          "level": 6,
+          "lives": 24,
+          "seconds": 88.18
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.58
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 65.02
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 70.08
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 82.02
+        },
+        {
+          "level": 11,
+          "lives": 27,
+          "seconds": 104.2
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.96
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.9
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.84
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 74.2
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.2
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 67.68
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.84
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 77.94
+        },
+        {
+          "level": 20,
+          "lives": 20,
+          "seconds": 69.6
+        }
+      ],
+      "after": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.96,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.8,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.2,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 58.28,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 6,
+          "lives": 24,
+          "seconds": 86.56,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 7,
+          "peak": 6
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.58,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 2
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 65.02,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 7,
+          "peak": 4
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 70.06,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 11,
+          "peak": 7
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 81.52,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 11,
+          "lives": 27,
+          "seconds": 104.2,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.96,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.82,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 2
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.84,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 73.86,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.2,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 2
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 67.68,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 3
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.84,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 5,
+          "peak": 2
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 77.94,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 3
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 67.84,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        }
+      ]
+    },
+    {
+      "gear": "siege",
+      "formation": "mixed",
+      "before": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.96
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.8
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.2
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 57.98
+        },
+        {
+          "level": 6,
+          "lives": 25,
+          "seconds": 85.92
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.6
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 63.76
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 69.24
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 82.14
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 103.72
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 71.34
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.56
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.34
+        },
+        {
+          "level": 15,
+          "lives": 25,
+          "seconds": 76.34
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.06
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 67.2
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.52
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 77.1
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 71.24
+        }
+      ],
+      "after": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.96,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.8,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.2,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 57.6,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 6
+        },
+        {
+          "level": 6,
+          "lives": 25,
+          "seconds": 86.48,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 9,
+          "peak": 3
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.6,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 3
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 63.76,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 4
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 69.24,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 18,
+          "peak": 12
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 82.76,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 104.08,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 71.38,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.56,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 2
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.7,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 2
+        },
+        {
+          "level": 15,
+          "lives": 25,
+          "seconds": 75.2,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 8,
+          "peak": 4
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.06,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 2
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 67.2,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 3
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.52,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 9,
+          "peak": 5
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 77.1,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 11,
+          "peak": 4
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 71.18,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 2,
+          "peak": 2
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "formation": "bows",
+      "before": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.84
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.68
+        },
+        {
+          "level": 4,
+          "lives": 29,
+          "seconds": 58.52
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 57.44
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 84.24
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.58
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 63.22
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 68.8
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 92.64
+        },
+        {
+          "level": 11,
+          "lives": 29,
+          "seconds": 103.78
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.96
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 85.34
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 67.76
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 74.2
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.62
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 65
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 66.44
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 76.42
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 73.74
+        }
+      ],
+      "after": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.84,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.68,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 4,
+          "lives": 29,
+          "seconds": 58.52,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 57.42,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 84.24,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 2
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.58,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 2
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 63.32,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 3
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 68.8,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 91.82,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 11,
+          "lives": 29,
+          "seconds": 103.78,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.96,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 85.34,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 3
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 67.76,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 73.86,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.62,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 65,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 66.44,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 76.42,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 4
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 73.72,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        }
+      ]
+    },
+    {
+      "gear": "swarm",
+      "formation": "mixed",
+      "before": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.84
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.68
+        },
+        {
+          "level": 4,
+          "lives": 29,
+          "seconds": 58.52
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 57.42
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 84.5
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.6
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 64.96
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 68.58
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 94.3
+        },
+        {
+          "level": 11,
+          "lives": 26,
+          "seconds": 104.48
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 71.34
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.24
+        },
+        {
+          "level": 14,
+          "lives": 28,
+          "seconds": 67.88
+        },
+        {
+          "level": 15,
+          "lives": 25,
+          "seconds": 84.08
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.92
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 65.4
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 69.38
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 78.14
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 74.4
+        }
+      ],
+      "after": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.84,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.68,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 4,
+          "lives": 29,
+          "seconds": 58.52,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 57.4,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 84.42,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.6,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 3
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 64.96,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 3
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 68.58,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 8,
+          "peak": 7
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 94.3,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 11,
+          "lives": 26,
+          "seconds": 104.48,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 71.38,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.26,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 5,
+          "peak": 3
+        },
+        {
+          "level": 14,
+          "lives": 28,
+          "seconds": 68.52,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 15,
+          "lives": 15,
+          "seconds": 83.34,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 2,
+          "peak": 2
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.92,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 65.4,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 69.36,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 78.14,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 4
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 73.26,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "formation": "bows",
+      "before": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 54.78
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.1
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.32
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 59.62
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 86.02
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 93
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 65.74
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 69.84
+        },
+        {
+          "level": 10,
+          "lives": 24,
+          "seconds": 91.48
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 102.16
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 74.9
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.64
+        },
+        {
+          "level": 14,
+          "lives": 24,
+          "seconds": 67.84
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 83.76
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.96
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 68.08
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.46
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 77.06
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 75.36
+        }
+      ],
+      "after": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 54.78,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.1,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.32,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 59.62,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 85.36,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 5
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 93.04,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 66.46,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 7,
+          "peak": 5
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 69.84,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 5,
+          "peak": 3
+        },
+        {
+          "level": 10,
+          "lives": 24,
+          "seconds": 91.36,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 102.16,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 74.86,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 86.96,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 3
+        },
+        {
+          "level": 14,
+          "lives": 24,
+          "seconds": 67.78,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 4,
+          "peak": 2
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 83.54,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 6,
+          "peak": 3
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.96,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 2,
+          "peak": 1
+        },
+        {
+          "level": 17,
+          "lives": 29,
+          "seconds": 67.78,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 5,
+          "peak": 2
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.82,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 5,
+          "peak": 2
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 76.68,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 5
+        },
+        {
+          "level": 20,
+          "lives": 25,
+          "seconds": 75.44,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        }
+      ]
+    },
+    {
+      "gear": "control",
+      "formation": "mixed",
+      "before": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 54.78
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.1
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.32
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 59.96
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 85.64
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 95.42
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 66.38
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 69.24
+        },
+        {
+          "level": 10,
+          "lives": 24,
+          "seconds": 93.18
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 102.42
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 75.44
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.9
+        },
+        {
+          "level": 14,
+          "lives": 26,
+          "seconds": 68.92
+        },
+        {
+          "level": 15,
+          "lives": 20,
+          "seconds": 86.44
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.8
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 67.86
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 70.96
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 78.08
+        },
+        {
+          "level": 20,
+          "lives": 20,
+          "seconds": 76.78
+        }
+      ],
+      "after": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 54.78,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.1,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 62.32,
+          "boxes": 0,
+          "shots": 0,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 59.74,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 85.64,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 8,
+          "peak": 5
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 95.42,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 66.38,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 7,
+          "peak": 6
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 69.24,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 9,
+          "peak": 6
+        },
+        {
+          "level": 10,
+          "lives": 21,
+          "seconds": 92.02,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 102.42,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 0,
+          "peak": 0
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 75.26,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 1,
+          "peak": 1
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 87.84,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 5,
+          "peak": 3
+        },
+        {
+          "level": 14,
+          "lives": 26,
+          "seconds": 69,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 2
+        },
+        {
+          "level": 15,
+          "lives": 20,
+          "seconds": 85.4,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 6,
+          "peak": 4
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.8,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 3,
+          "peak": 2
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 68.24,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 6,
+          "peak": 3
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 70.96,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 7,
+          "peak": 3
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 77.92,
+          "boxes": 1,
+          "shots": 3,
+          "kills": 12,
+          "peak": 5
+        },
+        {
+          "level": 20,
+          "lives": 20,
+          "seconds": 76.56,
+          "boxes": 2,
+          "shots": 6,
+          "kills": 0,
+          "peak": 0
+        }
+      ]
+    }
+  ],
+  "projection": {
+    "method": "Per-level projection; removes nested waves only. Full report was produced in disposable batch.",
+    "sourceSha256": "bbb789e915ae77f86fe26e2302d3c99b5922eaf762d9dfdb450d3eac1a501174",
+    "sourceBytes": 33877
+  }
+}

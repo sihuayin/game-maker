@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {model} from './helpers/citadel-simulation.mjs';
+import {assertRoyalBudget} from './helpers/citadel-royal-budget.mjs';
 import {assertMiddleBudget} from './helpers/citadel-middle-budget.mjs';
 import {assertBridgeBudget} from './helpers/citadel-bridge-budget.mjs';
 const {C,M,P}=await model(),copy=x=>JSON.parse(JSON.stringify(x)),scope=vm.createContext({});
@@ -10,7 +11,7 @@ for(const file of ['config','model','progress'])vm.runInContext(execFileSync('gi
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),budgets=[],continuations=[];
 const strength=plan=>copy(plan.queue.map(({at,lane,stage,flank,...q})=>q)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
 for(let index=0;index<20;index++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
- const a=C.encounter(index,wave,seed),b=old.C.encounter(index,wave,seed);if(a.middleVersion){assertMiddleBudget(a,b,index,wave);continue;}if(a.bridgeVersion){assertBridgeBudget(a,b,index,wave);continue;}if(a.openingVersion){assert.equal(index,2);assert.equal(wave,2);assert.deepEqual(strength({queue:a.queue.filter(q=>!q.kind)}),strength({queue:b.queue.filter(q=>!q.kind)}));assert.equal(a.queue.length,b.queue.length);continue;}if(a.tacticsVersion){assert.deepEqual(strength({queue:a.queue.filter(q=>!q.kind)}),strength({queue:b.queue.filter(q=>!q.kind)}),'tactical finale retains the ordinary army');assert.equal(a.queue.length,b.queue.length);}else assert.deepEqual(strength(a),strength(b),'non-tactical waves retain whole-army strength');
+ const a=C.encounter(index,wave,seed),b=old.C.encounter(index,wave,seed);if(a.royalVersion){assertRoyalBudget(a,b,index,wave);continue;}if(a.middleVersion){assertMiddleBudget(a,b,index,wave);continue;}if(a.bridgeVersion){assertBridgeBudget(a,b,index,wave);continue;}if(a.openingVersion){assert.equal(index,2);assert.equal(wave,2);assert.deepEqual(strength({queue:a.queue.filter(q=>!q.kind)}),strength({queue:b.queue.filter(q=>!q.kind)}));assert.equal(a.queue.length,b.queue.length);continue;}if(a.tacticsVersion){assert.deepEqual(strength({queue:a.queue.filter(q=>!q.kind)}),strength({queue:b.queue.filter(q=>!q.kind)}),'tactical finale retains the ordinary army');assert.equal(a.queue.length,b.queue.length);}else assert.deepEqual(strength(a),strength(b),'non-tactical waves retain whole-army strength');
  if(![16,18,19].includes(index)){assert.deepEqual(copy(a),copy(b));continue;}
  assert.equal(a.pacingVersion,1);assert.equal(a.queue.filter(q=>!q.kind).length,C.levels[index].waves[wave-1].count);assert.ok(a.queue.every(q=>q.at>=0));assert.deepEqual(copy(a),copy(C.encounter(index,wave,seed)));
  const travel=q=>C.entryDistance(C.route(C.levels[index].home,q.lane),C.attackRange)/(q.kind?C.vehicles[q.type].speed:C.troops[q.type].speed),arrival=q=>q.at+travel(q);

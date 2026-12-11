@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#344f40">
+  <title>王国边境 · 王城前线试守</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#263d32}
+    #game{display:block;width:100%;height:100%;touch-action:none;outline:none}
+    #game-controls{position:fixed;inset:0;pointer-events:none}
+    #game-controls button{position:absolute;margin:0;padding:0;border:0;background:transparent;color:transparent;pointer-events:auto;cursor:pointer;touch-action:manipulation;font-size:14px}
+    #game-controls button:focus-visible{outline:3px solid #fff0c6;outline-offset:-4px;border-radius:7px}
+    #game-controls button:disabled{pointer-events:none;cursor:default}
+    #game-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  </style>
+</head>
+<body>
+  <canvas id="game" role="application" aria-label="王国边境。永久升级城防，旋转弩台迎击多路敌人。">你的浏览器不支持游戏画布。</canvas>
+  <div id="trial-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:5px 12px;background:#263b2ef5;border:1px solid #95835a;border-radius:6px;color:#fff0bf;font:12px system-ui;pointer-events:none">战局试守 · 独立进度</div>
+  <nav id="game-controls" aria-label="守城操作"></nav>
+  <p id="game-status" role="status" aria-live="polite"></p>
+  <script src="audio-cues.js"></script>
+  <script src="kingdom-ui-skin.js"></script>
+  <script src="kingdom-hud.js"></script>
+  <script src="siege/art.js"></script>
+  <script src="citadel/config.js?v=20261211-royal"></script>
+  <script src="citadel/model.js?v=20261211-royal"></script>
+  <script src="citadel/progress.js?v=20261211-royal"></script>
+  <script src="citadel/playtest.js?v=20261210-expedition"></script>
+  <script src="citadel/view.js?v=20261210-first-roads4"></script>
+  <script src="citadel/art.js?v=20261211-value"></script>
+  <script src="citadel/app.js?v=20261211-royal"></script>
+  <script>
+// Earn real prior maps in isolated memory; the player build's rules run here.
+const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
+const scenes={cannon:{level:10,wave:2,title:'重炮清群'},flank:{level:10,wave:3,title:'金标侧袭'},armor:{level:11,wave:3,title:'厚盾取舍'},horns:{level:12,wave:3,title:'断援转火'}};
+const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'flank',scene=scenes[sceneId];
+const trialMoment=sceneId!=='cannon'&&trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege'].includes(trialParams.get('gear'))?trialParams.get('gear'):'control';
+document.title='王国边境 · '+scene.title+'试守';
+const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
+for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);url.searchParams.delete('moment');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 5px';banner.append(a);}
+if([568,667].includes(trialWidth)){const c=document.getElementById('game');c.style.width=trialWidth+'px';c.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';banner.style.whiteSpace='nowrap';}
+else if(innerWidth<900||innerHeight<500)banner.style.display='none';
+const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},trialStore=CitadelProgress.create(storage,()=>2);
+let trialProfile=trialStore.load(),found=false,nextOrder=0;
+for(let level=0;level<=scene.level&&!found;level++){
+ trialProfile=trialStore.launch(level);nextOrder=0;
+ for(let i=0;i<22000&&!found;i++){
+  let s=trialProfile.active;
+  if(s.phase==='won')break;
+  if(s.phase==='lost')throw Error('Royal trial could not earn the next map');
+  if(s.phase==='workshop'){
+   const name=[6,11].includes(level)&&selectedGear==='swarm'?'siege':selectedGear,gear=CitadelConfig.loadouts[name];
+   for(const slot of ['weapon','core','item'])if(trialProfile.unlocks.includes(gear[slot])){trialProfile=trialStore.equip(s,slot,gear[slot]).profile;s=trialProfile.active;}
+   if(CitadelConfig.artilleryCount(trialProfile)){trialProfile=trialStore.formation(s,'mixed').profile;s=trialProfile.active;}
+   if(level===scene.level&&s.wave===scene.wave-1&&trialMoment==='prepare'){trialProfile=trialStore.save(s);found=true;break;}
+   CitadelModel.begin(s,trialProfile);
+  }
+  const chosen=level===scene.level&&s.wave===scene.wave;
+  if((!chosen||trialMoment==='result')&&s.command?.charges&&!s.command.remaining&&s.clock>=nextOrder){
+   nextOrder=s.clock+1;const kind=[6,11].includes(level)?'shield':[2,9,12].includes(level)?'horn':null,t=kind&&CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(kind!=='shield'||m.rush?.phase==='windup'));
+   const used=new Set(s.events.filter(e=>e.kind==='command-started'&&e.wave===s.wave).map(e=>e.lane)),runner=[5,10].includes(level)&&s.enemies.filter(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)).sort((a,b)=>Number(used.has(a.lane))-Number(used.has(b.lane))||Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];
+   if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}else if(runner)CitadelModel.selectLane(s,runner.lane);
+  }
+  const phase=s.phase;CitadelModel.advance(s,.02);
+  const current=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1),result=CitadelModel.commandResult(s);
+  const battle=sceneId==='cannon'?current.some(e=>e.kind==='cannon-burst'&&e.kills>=3):sceneId==='flank'?s.enemies.some(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)):CitadelModel.activeParts(s).some(({p,m})=>CitadelModel.withinRange(s,p)&&(sceneId==='armor'?p.kind==='shield'&&m.rush?.phase==='windup':p.kind==='horn'));
+  const earnedResult=result&&(sceneId==='flank'?result.text.includes('金标'):sceneId==='armor'?result.text.includes('冲锋已止'):/断援|整车停工/.test(result.text));
+  if(chosen&&s.phase==='wave'&&(trialMoment==='result'?earnedResult:trialMoment==='battle'&&battle)){trialProfile=trialStore.save(s);found=true;break;}
+  if(s.phase!==phase)trialProfile=trialStore.save(s);
+ }
+}
+if(!found)throw Error('No earned royal encounter');
+const trialControls=document.getElementById('game-controls'),trialStatus=document.getElementById('game-status');let trialApp;
+trialApp=CitadelApp.start({document,window,Image,localStorage:storage,requestAnimationFrame:fn=>requestAnimationFrame(fn),onControls(controls,summary){
+ const focused=document.activeElement?.dataset?.action;
+ trialControls.replaceChildren(...controls.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.label;b.disabled=c.disabled;b.dataset.action=c.id;b.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`;
+ if(c.detail)b.setAttribute('aria-description',c.detail);if(c.id.startsWith('lane:')||c.id.startsWith('weapon:'))b.setAttribute('aria-pressed',String(c.selected));if(c.id==='minimap')b.style.pointerEvents='none';
+ let press,moved=false;b.onpointerdown=e=>{press={x:e.clientX,y:e.clientY};moved=false;};b.onpointermove=e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)moved=true;};b.onpointercancel=()=>{press=null;moved=true;};
+ b.onclick=e=>{if(e.detail===0||!moved)trialApp.dispatch(c.id);press=null;};if(focused===c.id)queueMicrotask(()=>b.focus({preventScroll:true}));return b;}));trialStatus.textContent='独立'+scene.title+'试守，刷新可重试，不保存至正式进度。'+summary;
+}});
+</script>
+</body>
+</html>

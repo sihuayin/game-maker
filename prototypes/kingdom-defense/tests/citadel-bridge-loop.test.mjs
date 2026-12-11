@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {model} from './helpers/citadel-simulation.mjs';
+import {assertRoyalBudget} from './helpers/citadel-royal-budget.mjs';
 import {assertMiddleBudget} from './helpers/citadel-middle-budget.mjs';
 import {meter} from './helpers/citadel-balance.mjs';
 import {commandController,applyOrder,commandGear} from './helpers/citadel-command.mjs';
@@ -12,6 +13,7 @@ for(const f of ['config','model','progress'])vm.runInContext(execFileSync('git',
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),entries=[],runs=[],paired=[],legacy=[];
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const plan=C.encounter(level,wave,seed),base=old.C.encounter(level,wave,seed);
+ if(plan.royalVersion){assertRoyalBudget(plan,base,level,wave);continue;}
  if(plan.middleVersion){assertMiddleBudget(plan,base,level,wave);continue;}
  if(!plan.bridgeVersion){assert.deepEqual(copy(plan),copy(base));continue;}
  assertBridgeBudget(plan,base,level,wave);assert.deepEqual(copy(plan),copy(C.encounter(level,wave,seed)));
@@ -79,4 +81,4 @@ for(const level of [3,4,5,6])for(const wave of [1,3]){
  for(let i=0;i<750;i++){old.M.advance(a,.02);M.advance(b,.02);assert.deepEqual(copy(a),copy(b));}legacy.push({level:level+1,wave,frames:750,exact:true});
 }
 const out=new URL('../evidence/citadel-bridge-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('campaigns-and-choices.json',out),JSON.stringify({method:'Twelve old/current earned seven-map campaigns, fixed 0f5ba71d entry profiles for loadout/orders/delay comparisons, temporary ammunition removed only in adverse paired fixtures. Actual counters and generated notices, 240 plan comparisons and eight exact legacy continuations. No gifts, ads, human or physical-device claims.',runs,paired,legacy},null,2)+'\n');
-console.log('Citadel bridge loop: earned pressure/cannon/training/exam, fixed-entry choices, no-rocket solutions, unchanged 51 waves and exact old saves passed.');
+console.log('Citadel bridge loop: earned pressure/cannon/training/exam, fixed-entry choices, no-rocket solutions, documented chapter budgets and exact old saves passed.');

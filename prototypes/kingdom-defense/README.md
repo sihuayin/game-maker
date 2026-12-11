@@ -1,5 +1,7 @@
 # 王国边境
 
+2026-12-11 第11—13关：重炮清群接金标侧袭、厚盾压境与重甲合围、双角错峰接侧路疾跑。三关末波复用两次4秒集火；先前赚得的重炮试阵保留清群窗口。28项不同定向检查分批通过，详见[实施与验证](./evidence/citadel-royal-2026-12-11.md)，可直接[试玩](http://127.0.0.1:4189/prototypes/kingdom-defense/royal-trial.html?scene=flank&w=667)。
+
 2026-12-11 第8—10关调优：双号角错峰形成拆车／断援取舍，第9关主路兵潮接侧袭，第10关保留有限集火与战地改装考验。工坊提前预览包铁重炮，实际赚得升级后安排一次清群试阵。24项不同定向检查分批通过，见[实施与验证](./evidence/citadel-middle-2026-12-11.md)，可直接[试玩](http://127.0.0.1:4189/prototypes/kingdom-defense/middle-trial.html?scene=horns&w=667)。
 
 2026-12-11 第4—7关衔接：第4关侧路金标兵、第5关首炮反打、第6关实际集火拦截与第7关厚盾改装校验；缴获回收显示真实15工料与下次成长进度，保留原掉落保底和永久成长。见[实施与验证](./evidence/citadel-bridge-2026-12-11.md)，可直接[试玩](http://127.0.0.1:4189/prototypes/kingdom-defense/bridge-trial.html?scene=cannon&w=667)。

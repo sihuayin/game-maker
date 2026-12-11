@@ -7,7 +7,7 @@ const CitadelConfig = (() => {
   const routeVersion=6;
   const encounterVersion=2;
   const commandLevels=[6,9,14];
-  const commandSpec=index=>index===2?{version:1,seconds:4,charges:1,training:true}:commandLevels.includes(index)||[5,16,19].includes(index)?{version:1,seconds:4,charges:2,...(index===5?{training:true}:{})}:null;
+  const commandSpec=index=>index===2?{version:1,seconds:4,charges:1,training:true}:commandLevels.includes(index)||[5,10,11,12,16,19].includes(index)?{version:1,seconds:4,charges:2,...(index===5?{training:true}:{})}:null;
   const legacyRefits={
     hammer:{family:'siege',name:'重锤铁箍',gain:'部件伤害＋40%',cost:'步兵伤害－20%',parts:1.4,infantry:.8,mark:'铁'},
     chisel:{family:'siege',name:'凿盾箭头',gain:'木盾伤害＋65%',cost:'车架伤害－15%',shield:1.65,hull:.85,mark:'凿'},
@@ -106,6 +106,10 @@ const CitadelConfig = (() => {
     }else if(kind==='bomb'||kind==='evolution'||kind==='cannon'){
       used=[group[0].lane];const at=Math.min(...group.map(q=>q.at));
       group.forEach((q,i)=>{q.lane=used[0];q.at=+(at+Math.floor(i/3)*.12).toFixed(3);q.flank=[-12,0,12][i%3];});
+      if(kind==='cannon'&&plan.royalVersion){
+        const contact=entryDistance(route(home,used[0]),attackRange)/troops.foot.speed+at;
+        for(const q of result.queue.filter(q=>!q.kind&&!group.includes(q))){const travel=entryDistance(route(home,q.lane),attackRange)/troops[q.type].speed;if(q.at+travel<contact+3)q.at=+(contact+3-travel).toFixed(3);}
+      }
     }else used=[...new Set(cars.map(q=>q.lane))];
     result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:plan.pacingVersion?g.at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];}).sort((a,b)=>a.at-b.at);
     result.queue.sort((a,b)=>a.at-b.at);result.showcase={id,lanes:used};return result;
@@ -300,7 +304,7 @@ const CitadelConfig = (() => {
         group.at=Math.min(...queue.filter(q=>q.stage===group.id).map(q=>q.at));
       }
     }
-    return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)&&(index!==2||wave===2)&&(index!==5||wave===1)&&(![16,19].includes(index)||wave===3)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
+    return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)&&![10,11,12].includes(index)&&(index!==2||wave===2)&&(index!==5||wave===1)&&(![16,19].includes(index)||wave===3)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
   }
   // Fixed early arrivals and gold-squad health steps never read player power.
   // Every unit walks its full original road at its ordinary species speed.
@@ -344,6 +348,31 @@ const CitadelConfig = (() => {
     }else arrive(q,targets[1]+2);}
     plan.pacingVersion=1;plan.middleVersion=1;
     const titles=index===7?['前锋接敌','双角护送','追兵清剿']:index===8?['四面试探','主路兵潮','侧翼随后']:['前锋接敌','辎重驻扎','断援总攻'];
+    plan.groups=plan.groups.map((g,i)=>{const units=plan.queue.filter(q=>q.stage===g.id);return {...g,title:titles[i],at:+Math.min(...units.map(q=>q.at+travel(q))).toFixed(3),count:units.filter(q=>!q.kind).length,lanes:[...new Set(units.map(q=>q.lane))]};}).sort((a,b)=>a.at-b.at);
+    plan.queue.sort((a,b)=>a.at-b.at);return plan;
+  }
+
+  function royalPlan(index,wave,plan){
+    if(encounterVersion<2||![10,11,12].includes(index))return plan;
+    const level=levels[index],soldiers=plan.queue.filter(q=>!q.kind),cars=plan.queue.filter(q=>q.kind),lanes=[...new Set(soldiers.map(q=>q.lane))],main=lanes[0],side=lanes[1];
+    const travel=q=>entryDistance(route(level.home,q.lane),attackRange)/(q.kind?vehicles[q.type].speed:troops[q.type].speed),arrive=(q,t)=>{q.at=+Math.max(0,t-travel(q)).toFixed(3);};
+    const start=Math.max(8,...lanes.map(lane=>travel({lane,type:'foot'}))),targets=[start,start+4.5,start+(index===10?11:index===11?10:12)],counts={advance:0,escort:0,surge:0};let runners=0;
+    for(const q of soldiers){
+      const k=counts[q.stage]++,stage=['advance','escort','surge'].indexOf(q.stage);
+      q.lane=stage===0?main:index===10?stage===1?main:lanes[1+k%(lanes.length-1)]:index===11?stage===1?(q.type==='runner'?side:main):lanes[k%lanes.length]:stage===1?main:lanes[1+k%(lanes.length-1)];
+      if(index===10&&q.elite&&wave===3)q.hp=Math.round(q.hp*2.2);
+      if(index===12&&stage===2&&q.type==='runner'&&runners++<wave){q.hp=1000+wave*250;q.elite=true;}
+      arrive(q,targets[stage]+Math.floor(k/(stage===0||index===10&&stage===1?3:stage===1?2:lanes.length-1))*(stage===0?.25:stage===1?.18:.22));q.flank=[-12,0,12][k%3];
+    }
+    let horn=0;
+    for(const [i,q]of cars.entries()){
+      q.stage='escort';q.lane=i===0?main:side;
+      if(index===11&&wave===3&&i===0){q.rush={windup:6,speed:110};q.impact=16;}
+      if(index===12&&q.horn){q.lane=horn?side:main;q.hp=horn?19000:32000;q.horn=2200+(wave-1)*250;q.spawnIn=1.6;q.reinforcementLead=100;q.reinforcement={...q.reinforcement,hp:1600+(wave-1)*250,elite:true};arrive(q,targets[1]+horn++*4.5);}
+      else arrive(q,targets[1]+(index===10?2:0)+i*2.5);
+    }
+    plan.pacingVersion=1;plan.royalVersion=1;if(wave===3)plan.command=commandSpec(index);
+    const titles=index===10?['重炮接敌','主路清群','金标侧袭']:index===11?['前锋接敌','厚盾压境','重甲合围']:['前锋接敌','双角驻扎','侧翼疾跑'];
     plan.groups=plan.groups.map((g,i)=>{const units=plan.queue.filter(q=>q.stage===g.id);return {...g,title:titles[i],at:+Math.min(...units.map(q=>q.at+travel(q))).toFixed(3),count:units.filter(q=>!q.kind).length,lanes:[...new Set(units.map(q=>q.lane))]};}).sort((a,b)=>a.at-b.at);
     plan.queue.sort((a,b)=>a.at-b.at);return plan;
   }
@@ -396,7 +425,7 @@ const CitadelConfig = (() => {
         if(index===19&&(q.fire||q.type==='ram')){q.type='siege';q.hp=42000;q.cannonHp=4200;q.fire=1.4;q.fireIn=1.4;q.stop=260;q.stoneDamage=5;q.horn=0;}
       }
     }
-    bridgePlan(index,wave,plan);middlePlan(index,wave,plan);expeditionPlan(index,plan);if(!plan.command)return plan;
+    bridgePlan(index,wave,plan);middlePlan(index,wave,plan);royalPlan(index,wave,plan);expeditionPlan(index,plan);if(!plan.command)return plan;
     for(const q of plan.queue.filter(q=>q.kind==='vehicle')){
       if(index===6&&q.type==='ram'){q.impact=16;q.shield=2500+(wave-1)*450;q.rush={windup:5,speed:110};}
       if(index===9&&q.horn){q.hp=Math.round(q.hp*1.65);q.horn=2100+(wave-1)*250;q.stop=120;q.reinforcement={type:'runner',hp:1800+(wave-1)*120,armor:0,elite:true};q.burst=3;q.spawn=1.8;q.spawnIn=3;q.reinforcementLead=100;}
@@ -406,9 +435,9 @@ const CitadelConfig = (() => {
   }
   function scout(index,wave,seed){
     const plan=encounter(index,wave,seed),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
-    const headline=plan.middleVersion?index===7?'双角错峰，护送随后':index===8?'主路兵潮，侧袭随后':horns.length>1?'双路断援，留意漏兵':'号角驻扎，留意漏兵':plan.bridgeVersion?index===3?(wave>1?'兵潮合围，金标疾跑夹击':'兵潮接敌，侧路随后'):index===4?'厚盾护送，破阵清剿':plan.command?.training?'本波试令，金标疾跑随后':'侧翼疾跑，金标随后':plan.openingVersion?'号角驻扎增援，拆角停止出兵':plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
+    const headline=plan.royalVersion?index===10?'主路清群，金标侧袭':index===11?(wave===3?'盾车蓄势6秒，重甲合围':'厚盾压境，重甲随后'):'双角前投，疾跑侧袭':plan.middleVersion?index===7?'双角错峰，护送随后':index===8?'主路兵潮，侧袭随后':horns.length>1?'双路断援，留意漏兵':'号角驻扎，留意漏兵':plan.bridgeVersion?index===3?(wave>1?'兵潮合围，金标疾跑夹击':'兵潮接敌，侧路随后'):index===4?'厚盾护送，破阵清剿':plan.command?.training?'本波试令，金标疾跑随后':'侧翼疾跑，金标随后':plan.openingVersion?'号角驻扎增援，拆角停止出兵':plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
     const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
-    return {headline,details:(plan.bridgeVersion&&elite.length?`${elite.length}名金标疾跑兵 · `:'')+(plan.tacticsVersion||plan.openingVersion||(plan.bridgeVersion||plan.middleVersion)&&plan.command?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
+    return {headline,details:((plan.bridgeVersion||plan.royalVersion)&&elite.length?`${elite.length}名金标${elite[0].type==='heavy'?'重甲':'疾跑'}兵 · `:'')+(plan.tacticsVersion||plan.openingVersion||(plan.bridgeVersion||plan.middleVersion||plan.royalVersion)&&plan.command?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',

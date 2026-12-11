@@ -6,6 +6,12 @@ export function commandController(M){
   if(run!==s.runId){run=s.runId;next=0;}
   if(s.phase!=='wave'||!s.command||s.clock<next||s.command.remaining>0||s.command.charges===0)return null;
   next=s.clock+1;
+  if(s.assault?.royalVersion){
+   if(s.level===10){const used=new Set(s.events.filter(e=>e.kind==='command-started'&&e.wave===s.wave).map(e=>e.lane)),runner=s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).sort((a,b)=>Number(used.has(a.lane))-Number(used.has(b.lane))||Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];return runner?{lane:runner.lane,focus:'hull'}:null;}
+   const kind=s.level===11?'shield':'horn',parts=M.activeParts(s).filter(({p,m})=>p.kind===kind&&M.withinRange(s,p)&&(kind!=='shield'||m.rush?.phase==='windup'));
+   parts.sort((a,b)=>(kind==='shield'?a.m.rush.left:a.m.spawnIn)-(kind==='shield'?b.m.rush.left:b.m.spawnIn));
+   return parts[0]?{lane:parts[0].m.lane,focus:kind==='shield'?'hull':kind}:null;
+  }
   if(s.level===5&&s.assault?.bridgeVersion){const runner=s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).sort((a,b)=>Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];return runner?{lane:runner.lane,focus:'hull'}:null;}
   const kind=s.level===6?'shield':[2,9,16].includes(s.level)?'horn':'cannon';
   const parts=M.activeParts(s).filter(({p,m})=>p.kind===kind&&M.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));
@@ -17,4 +23,4 @@ export function commandController(M){
 export function applyOrder(M,s,order){if(!order)return 0;let actions=0;if(s.focus!==order.focus){M.focus(s,order.focus);actions++;}return actions+Number(M.selectLane(s,order.lane));}
 // A deliberately poor shield match may need free preparation as well as
 // orders. Keep the preferred route on every other map, including its II trial.
-export const commandGear=(gear,level,formation)=>level===6&&gear==='swarm'||level===14&&gear==='swarm'&&formation==='bows'?'siege':gear;
+export const commandGear=(gear,level,formation)=>[6,11].includes(level)&&gear==='swarm'||level===14&&gear==='swarm'&&formation==='bows'?'siege':gear;
