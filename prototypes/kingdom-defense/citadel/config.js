@@ -7,7 +7,7 @@ const CitadelConfig = (() => {
   const routeVersion=6;
   const encounterVersion=2;
   const commandLevels=[6,9,14];
-  const commandSpec=index=>commandLevels.includes(index)||[5,16,19].includes(index)?{version:1,seconds:4,charges:2,...(index===5?{training:true}:{})}:null;
+  const commandSpec=index=>index===2?{version:1,seconds:4,charges:1,training:true}:commandLevels.includes(index)||[5,16,19].includes(index)?{version:1,seconds:4,charges:2,...(index===5?{training:true}:{})}:null;
   const legacyRefits={
     hammer:{family:'siege',name:'重锤铁箍',gain:'部件伤害＋40%',cost:'步兵伤害－20%',parts:1.4,infantry:.8,mark:'铁'},
     chisel:{family:'siege',name:'凿盾箭头',gain:'木盾伤害＋65%',cost:'车架伤害－15%',shield:1.65,hull:.85,mark:'凿'},
@@ -299,7 +299,7 @@ const CitadelConfig = (() => {
         group.at=Math.min(...queue.filter(q=>q.stage===group.id).map(q=>q.at));
       }
     }
-    return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)&&(index!==5||wave===1)&&(![16,19].includes(index)||wave===3)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
+    return {version:encounterVersion,variant,...(encounterVersion>=2&&commandSpec(index)&&(index!==2||wave===2)&&(index!==5||wave===1)&&(![16,19].includes(index)||wave===3)?{command:commandSpec(index)}:{}),groups:groups?.map(({gap,...g})=>({...g,lanes:[...g.lanes]}))??[],queue:queue.sort((a,b)=>a.at-b.at)};
   }
   // These authored arrivals reuse the whole existing army. Every unit still
   // walks from d=0; slower escorts depart earlier instead of gaining speed.
@@ -334,6 +334,13 @@ const CitadelConfig = (() => {
   // it never reads a player's equipment, upgrades or advertising history.
   function encounter(index,wave,seed){
     const plan=assault(index,wave,seed);
+    // One forgiving first order. Only a newly begun wave adopts this cart;
+    // saved live queues keep their original parts, timing and allocation.
+    if(encounterVersion>=2&&index===2&&wave===2){
+      plan.openingVersion=1;
+      const cart=plan.queue.find(q=>q.kind==='vehicle'&&q.horn);
+      Object.assign(cart,{hp:7000,horn:1000,stop:225,spawn:2.4,spawnIn:5,burst:2,reinforcement:{type:'foot',hp:90,armor:0}});
+    }
     // Expedition command windows belong to the last wave only. Seeded armies
     // never inspect growth or drops; the same saved queue owns its own rules.
     if(encounterVersion>=2&&[16,19].includes(index)&&wave===3){
@@ -354,9 +361,9 @@ const CitadelConfig = (() => {
   }
   function scout(index,wave,seed){
     const plan=encounter(index,wave,seed),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
-    const headline=plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
+    const headline=plan.openingVersion?'号角驻扎增援，拆角停止出兵':plan.command?.training?'本波试令，点道路集火':plan.tacticsVersion?index===16?'双角前投金标突击兵':'双路投石，号角随后':plan.pacingVersion?index===16?'双号角错峰增援':index===18?'快兵与护送车合击':'投石先至，号角随后':rams.length?`盾车蓄势${rams[0].rush.windup}秒，破盾停冲`:horns.some(q=>q.reinforcementLead)?'号角前投金标突击兵':guns.length?`${guns.length>1?'双路':'单路'}投石，每击损${guns[0].stoneDamage??2}城防`:horns.length?`${horns.length>1?'多路':'单路'}号角持续增援`:elite.length?`总攻${elite.length}名金标${elite[0].type==='runner'?'疾跑':'重甲'}兵`:plan.queue.some(q=>q.shield)?'木盾护送，步兵同行':'步兵沿路集结';
     const heavy=plan.queue.filter(q=>q.type==='heavy'&&q.armor>=18),defense=heavy.length?`${defenseName(Math.max(...heavy.map(q=>q.armor)))}${heavy.length}名 · `:'';
-    return {headline,details:(plan.tacticsVersion?'本波2次集火 · ':'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
+    return {headline,details:(plan.tacticsVersion||plan.openingVersion?`本波${plan.command.charges}次集火 · `:'')+`${troopCount}兵 · `+defense+cars.map(q=>`${directions[q.lane].name}${q.fire?'投石车':q.horn?'号角车':'盾车'}`).join('／')};
   }
   const assets = {
     ground:'ground-valley.png',castle:'castle-damage-0.png',tree:'tree.png',

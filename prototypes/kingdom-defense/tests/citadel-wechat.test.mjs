@@ -50,6 +50,40 @@ try {
   // Generated native UI uses the selected formation and one factual result
   // mark, including compact landscape. No synthetic history is a player claim.
   const initialSave=storage.get(key);
+  // Build both early checkpoints from actual earned rewards, then exercise
+  // the generated touch UI. These are not granted-capability fixtures.
+  const earlyMem=new Map(),earlyStore=P.create({getItem:k=>earlyMem.get(k)??null,setItem:(k,v)=>earlyMem.set(k,v)},()=>2),earlyEntries=[];let earlyProfile=earlyStore.load();
+  for(let level=0;level<3;level++){
+    earlyProfile=earlyStore.launch(level);let s=earlyProfile.active;
+    for(let i=0;i<15000&&!['won','lost'].includes(s.phase);i++){
+      if(s.phase==='workshop'){
+        if(level===1&&s.wave===0||level===2&&s.wave===1)earlyEntries.push(JSON.stringify(earlyProfile));
+        if(level>0){earlyProfile=earlyStore.equipLoadout(s,'control').profile;s=earlyProfile.active;}M.begin(s,earlyProfile);
+      }
+      const before=s.phase;M.advance(s,.02);if(before!==s.phase){earlyProfile=earlyStore.save(s);s=earlyProfile.active;}
+    }
+    assert.equal(s.phase,'won');
+  }
+  const openingNative=[];
+  for(const [w,h]of [[568,320],[667,375]]){
+    storage.set(key,earlyEntries[0]);let trial=await launch(w,h),before=trial.value();
+    assert.ok(trial.labels().includes('寒霜留敌'));assert.ok(trial.labels().includes('连爆清群'));assert.ok(trial.labels().includes('迎击第1波'));
+    const castleX=trial.view().offset[0]+before.active.home.x*trial.view().scale[0];
+    for(const title of ['寒霜留敌','连爆清群']){const at=trial.point(title);assert.ok(at.y>70&&at.y<h-70);assert.ok(Math.abs(at.x-castleX)>75*trial.view().scale[0],'choice controls leave castle weapons visible');}
+    const button=trial.point('连爆清群'),dragSave=storage.get(key);trial.drag(button.x,button.y,12,0);assert.equal(storage.get(key),dragSave,'dragged choice never equips');
+    refuse=true;trial.tap('连爆清群');assert.ok(trial.labels().includes('重试保存'));assert.deepEqual(trial.value(),before);refuse=false;trial.tap('重试保存');
+    for(const slot of ['weapon','core','item'])assert.equal(trial.value()[slot],C.loadouts.swarm[slot]);for(const stat of ['attack','speed','heads','materials'])assert.equal(trial.value()[stat],before[stat]);
+    trial=await launch(w,h);assert.equal(trial.value().item,'bomb');trial.tap('寒霜留敌');assert.equal(trial.value().core,'return');trial.tap('迎击第1波');assert.ok(!trial.labels().includes('寒霜留敌'),'choice tray dismisses at the normal begin action');
+    storage.set(key,earlyEntries[1]);trial=await launch(w,h);assert.ok(trial.labels().includes('本波1次集火'));trial.tap('迎击第2波');
+    for(let i=0;i<1800;i++){trial.step();const s=trial.value().active;if(M.activeParts(s).some(({p})=>p.kind==='horn'&&M.withinRange(s,p)))break;}
+    let state=trial.value().active;const horn=M.activeParts(state).find(({p})=>p.kind==='horn'&&M.withinRange(state,p));assert.ok(horn);
+    trial.tap('拆车架');assert.equal(trial.value().active.focus,'horn');trial.tap(C.directions[horn.m.lane].name);assert.equal(trial.value().active.command.charges,0);assert.equal(trial.value().active.command.remaining,4);
+    trial.handlers.Hide();trial.handlers.Show();trial=await launch(w,h);assert.equal(trial.value().active.command.charges,0);trial.tap('继续战斗');let result;
+    for(let i=0;i<260&&!result;i++){trial.step();if(trial.labels().some(t=>/集火.*(断援|整车停工)/.test(t))){trial.tap('暂停');result=M.commandResult(trial.value().active);}}
+    assert.ok(result,'actual command payoff is visible between periodic saves');assert.match(result.text,/集火.*(断援|整车停工)/);assert.equal(trial.value().active.command.charges,0);assert.equal(trial.errors.length,0);
+    openingNative.push({width:w,freeChoice:true,failedWrite:true,coldResume:true,firstOrder:result.text});
+  }
+  const openingOut=new URL('../evidence/citadel-opening-loop-validation-2026-12-11/',import.meta.url);await (await import('node:fs/promises')).mkdir(openingOut,{recursive:true});await writeFile(new URL('native-touch.json',openingOut),JSON.stringify({method:'Real generated wx bundle and earned opening checkpoints, simulated touch/storage/hide/show at 568 and 667 widths. Not physical-device or human testing.',openingNative},null,2)+'\n');
   for(const [w,h]of [[568,320],[667,375]]){
     const profile={...P.empty(),materials:0,attack:15,speed:14,heads:4,battery:'bows',weapon:'pierce',core:'return',item:'breaker',unlocked:19,cleared:Array.from({length:20},(_,i)=>i),bestLives:Object.fromEntries(Array.from({length:20},(_,i)=>[i,30])),unlocks:['base','none','pierce','return','breaker','bomb','frost'],arsenal:{...P.empty().arsenal,ranks:{breaker:2,bomb:2,frost:2}}};
     profile.active=M.create(15,profile,'native-growth');profile.active.growth={from:{attack:14,speed:14,heads:4},to:{attack:15,speed:14,heads:4}};

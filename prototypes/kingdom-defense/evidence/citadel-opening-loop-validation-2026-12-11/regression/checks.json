@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-11T04:16:25.627Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "efe49a04b1b9c95d0a3fcbb677ef6fb6efa081022f375d473409661f0c66a8a2",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.05
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 14.71
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.43
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.35
+    },
+    {
+      "test": "citadel-battle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 20.9
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.85
+    },
+    {
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 21.51
+    },
+    {
+      "test": "citadel-expedition-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.13
+    },
+    {
+      "test": "citadel-expedition-tactics.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.96
+    },
+    {
+      "test": "citadel-battle-intel.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.39
+    },
+    {
+      "test": "citadel-opening-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.6
+    },
+    {
+      "test": "citadel-opening-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.14
+    }
+  ],
+  "exportComplete": true
+}

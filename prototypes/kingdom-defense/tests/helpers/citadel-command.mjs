@@ -6,9 +6,9 @@ export function commandController(M){
   if(run!==s.runId){run=s.runId;next=0;}
   if(s.phase!=='wave'||!s.command||s.clock<next||s.command.remaining>0||s.command.charges===0)return null;
   next=s.clock+1;
-  const kind=s.level===6?'shield':[9,16].includes(s.level)?'horn':'cannon';
+  const kind=s.level===6?'shield':[2,9,16].includes(s.level)?'horn':'cannon';
   const parts=M.activeParts(s).filter(({p,m})=>p.kind===kind&&M.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));
-  const timer=m=>s.level===6?m.rush.left:[9,16].includes(s.level)?m.spawnIn:m.fireIn;
+  const timer=m=>s.level===6?m.rush.left:[2,9,16].includes(s.level)?m.spawnIn:m.fireIn;
   const chosen=parts.sort((a,b)=>timer(a.m)-timer(b.m))[0];
   return chosen?{lane:chosen.m.lane,focus:kind==='shield'?'hull':kind}:null;
  };

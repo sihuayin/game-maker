@@ -1,0 +1,201 @@
+{
+  "method": "Actual opening-trial bootstrap with earned isolated-memory progression, DOM stub. No access to formal browser storage. Not visible-rendering or human evidence.",
+  "rows": [
+    {
+      "scene": "growth",
+      "gear": "none",
+      "moment": "prepare",
+      "found": true,
+      "level": 1,
+      "wave": 0,
+      "phase": "workshop",
+      "lives": 30,
+      "heads": 1,
+      "rank": 1,
+      "cleared": [],
+      "valid": true
+    },
+    {
+      "scene": "growth",
+      "gear": "none",
+      "moment": "prepare",
+      "found": true,
+      "level": 1,
+      "wave": 0,
+      "phase": "workshop",
+      "lives": 30,
+      "heads": 1,
+      "rank": 1,
+      "cleared": [],
+      "valid": true
+    },
+    {
+      "scene": "choice",
+      "gear": "frost",
+      "moment": "prepare",
+      "found": true,
+      "level": 2,
+      "wave": 0,
+      "phase": "workshop",
+      "lives": 30,
+      "heads": 2,
+      "rank": 2,
+      "cleared": [
+        0
+      ],
+      "valid": true
+    },
+    {
+      "scene": "choice",
+      "gear": "frost",
+      "moment": "prepare",
+      "found": true,
+      "level": 2,
+      "wave": 0,
+      "phase": "workshop",
+      "lives": 30,
+      "heads": 2,
+      "rank": 2,
+      "cleared": [
+        0
+      ],
+      "valid": true
+    },
+    {
+      "scene": "command",
+      "gear": "frost",
+      "moment": "prepare",
+      "found": true,
+      "level": 3,
+      "wave": 1,
+      "phase": "workshop",
+      "lives": 30,
+      "heads": 3,
+      "rank": 3,
+      "cleared": [
+        0,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "scene": "command",
+      "gear": "frost",
+      "moment": "battle",
+      "found": true,
+      "level": 3,
+      "wave": 2,
+      "phase": "wave",
+      "lives": 30,
+      "heads": 3,
+      "rank": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 1,
+        "lane": null,
+        "remaining": 0,
+        "training": true
+      },
+      "cleared": [
+        0,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "scene": "command",
+      "gear": "frost",
+      "moment": "result",
+      "found": true,
+      "level": 3,
+      "wave": 2,
+      "phase": "wave",
+      "lives": 30,
+      "heads": 3,
+      "rank": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 0,
+        "lane": "east",
+        "remaining": 2.5199999999999987,
+        "training": true
+      },
+      "cleared": [
+        0,
+        1
+      ],
+      "result": "东路集火 · 断援，停止出兵",
+      "valid": true
+    },
+    {
+      "scene": "command",
+      "gear": "bomb",
+      "moment": "prepare",
+      "found": true,
+      "level": 3,
+      "wave": 1,
+      "phase": "workshop",
+      "lives": 30,
+      "heads": 3,
+      "rank": 3,
+      "cleared": [
+        0,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "scene": "command",
+      "gear": "bomb",
+      "moment": "battle",
+      "found": true,
+      "level": 3,
+      "wave": 2,
+      "phase": "wave",
+      "lives": 30,
+      "heads": 3,
+      "rank": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 1,
+        "lane": null,
+        "remaining": 0,
+        "training": true
+      },
+      "cleared": [
+        0,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "scene": "command",
+      "gear": "bomb",
+      "moment": "result",
+      "found": true,
+      "level": 3,
+      "wave": 2,
+      "phase": "wave",
+      "lives": 30,
+      "heads": 3,
+      "rank": 3,
+      "command": {
+        "version": 1,
+        "feedback": 1,
+        "charges": 0,
+        "lane": "east",
+        "remaining": 2.0999999999999983,
+        "training": true
+      },
+      "cleared": [
+        0,
+        1
+      ],
+      "result": "东路集火 · 断援，停止出兵",
+      "valid": true
+    }
+  ]
+}

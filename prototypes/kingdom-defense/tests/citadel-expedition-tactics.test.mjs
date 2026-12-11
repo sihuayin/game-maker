@@ -9,6 +9,7 @@ const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})'
 const ordinary=plan=>copy(plan.queue.filter(q=>!q.kind).map(({at,lane,flank,stage,...q})=>q)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const a=C.encounter(level,wave,seed),b=old.C.encounter(level,wave,seed);
+ if(a.openingVersion){assert.equal(level,2);assert.equal(wave,2);assert.deepEqual(ordinary(a),ordinary(b));assert.equal(a.queue.length,b.queue.length);continue;}
  if(![16,19].includes(level)||wave!==3){assert.deepEqual(copy(a),copy(b));continue;}
  assert.equal(a.tacticsVersion,1);assert.equal(a.command.charges,2);assert.deepEqual(ordinary(a),ordinary(b));assert.equal(a.queue.length,b.queue.length);assert.ok(a.queue.every(q=>q.at>=0));
  assert.deepEqual(copy(a),copy(C.encounter(level,wave,seed)));assert.equal(C.refitOffer(level,seed),null,'no extra refit screen');
@@ -43,4 +44,4 @@ const retried=store.retry(failed),worth={attack:retried.attack,speed:retried.spe
 assert.equal(retried.active.seed,failed.seed);assert.equal(retried.active.wave,0);assert.equal(retried.active.lives,30);
 store=P.create(storage,()=>2);const loaded=store.load();assert.deepEqual(copy(loaded.active),copy(retried.active));assert.deepEqual({attack:loaded.attack,speed:loaded.speed,heads:loaded.heads,ammo:copy(loaded.rockets??null)},worth);
 const out=new URL('../evidence/citadel-expedition-tactics-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('mechanics.json',out),JSON.stringify({method:'240 plans compared to f5d10832; only two final waves differ. Four old live waves continue exactly, a new command restores exactly, deterministic fixed budgets and real range/departures.',budgets,legacy},null,2)+'\n');
-console.log('Citadel expedition tactics: two final-wave windows, 58 unchanged waves, deterministic armies and exact old/new continuations passed.');
+console.log('Citadel expedition tactics: two final-wave windows, documented opening training, deterministic armies and exact old/new continuations passed.');

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "baseline": "3eae1fbd",
+  "method": "Three disposable validation batches, 20 distinct suites. Gameplay sources identical across batches; native observation assertions were finalized separately. Not a single full historical-suite run, physical-device check, or human playability study.",
+  "passed": 20,
+  "total": 20,
+  "batches": [
+    {
+      "path": "regression/checks.json",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "path": "native/checks.json",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "path": "campaign/checks.json",
+      "passed": 7,
+      "total": 7
+    }
+  ],
+  "package": {
+    "format": "kingdom-wechat-size/v1",
+    "method": "clean generated files, uncompressed; excludes project.config.json",
+    "buildHash": "48ef9673d5f818c4bf386b48d74b3e8f69328ceed4b029519af5d572367d45bb",
+    "packages": [
+      {
+        "name": "main",
+        "bytes": 414634,
+        "fileCount": 2,
+        "assetCount": 0
+      },
+      {
+        "name": "battle-assets",
+        "bytes": 1214750,
+        "fileCount": 21,
+        "assetCount": 11
+      }
+    ],
+    "totalBytes": 1629384
+  },
+  "browserReview": "browser-review.json",
+  "checks": [
+    "four actual earned opening campaigns",
+    "eighteen naturally earned twenty-map simulations including six without rocket drops",
+    "same-entry preset and reaction-delay comparisons",
+    "59 untouched waves and six exact legacy continuations",
+    "free atomic equipment changes and cold restore",
+    "real generated native bundle touch, failed save, hide/show and cold resume",
+    "shared kingdom media unchanged"
+  ]
+}

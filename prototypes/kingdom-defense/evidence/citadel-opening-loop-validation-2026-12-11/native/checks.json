@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11T04:17:19.189Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "efe49a04b1b9c95d0a3fcbb677ef6fb6efa081022f375d473409661f0c66a8a2",
+  "passed": 1,
+  "total": 1,
+  "checks": [
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 82.23
+    }
+  ],
+  "exportComplete": true
+}
