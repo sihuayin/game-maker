@@ -185,6 +185,8 @@ try {
       seenVehicles.set(id,{d:m.d,theta:m.theta});
     }
     if(s.phase==='won') {
+      assert.ok(s.growthJourney?.to,'whole-run growth is frozen on actual native settlement');
+      const journey=C.growthReward(s.growthJourney,p);if(journey&&!s.armoryReward?.length)assert.ok(game.labels().some(t=>t.startsWith('本次成长')),'native result shows whole-run growth at actual settlement');
       if(s.resultMark?.perfect)assert.ok(game.labels().some(t=>t.includes('首次完美守城')),'actual first perfect survives earned settlement and appears in results');
       assert.ok(game.labels().some(t=>t.startsWith('本关战斗 ')),'automatic growth never hides the real duration and reinforcement recap');
       clears.push({level:s.level+1,heads:p.heads,attack:p.attack,speed:p.speed,materials:p.materials,lives:s.lives,explosions:s.stats.explosions,vehicles:s.stats.machines,vehicleLeaks:s.stats.vehicleLeaks,crossfires:s.stats.crossfires,salvos:s.stats.salvos,peakEnemies:s.stats.peakEnemies,maxBlastKills:s.stats.maxBlastKills});

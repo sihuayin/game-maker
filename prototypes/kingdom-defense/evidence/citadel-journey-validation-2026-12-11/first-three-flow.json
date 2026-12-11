@@ -1,0 +1,37 @@
+{
+  "firstSession": {
+    "clears": 3,
+    "facts": [
+      "工料自动升级城防",
+      "盾已破",
+      "新增弩头自动分守",
+      "号角已毁",
+      "先选目标，再点道路"
+    ],
+    "persisted": [
+      "growth",
+      "dismantle",
+      "heads",
+      "command"
+    ]
+  },
+  "method": "Actual earned20 profiles, actual loss plus source canvas UI controls at568/667, optional lesson saves with atomic failure and cold restore, genuine free loadout/same-seed retry and read-only next actions. Not human/device/ad validation.",
+  "rows": [
+    {
+      "width": 568,
+      "firstHintCold": true,
+      "lossToPresets": 1,
+      "presetsToRetry": 2,
+      "sameSeed": true,
+      "atomic": true
+    },
+    {
+      "width": 667,
+      "firstHintCold": true,
+      "lossToPresets": 1,
+      "presetsToRetry": 2,
+      "sameSeed": true,
+      "atomic": true
+    }
+  ]
+}

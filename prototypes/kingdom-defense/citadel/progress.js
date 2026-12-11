@@ -3,6 +3,15 @@
 const CitadelProgress = (() => {
   const key='kingdom-defense-citadel-v1',copy=v=>JSON.parse(JSON.stringify(v));
   const lessonIds=['growth','heads','dismantle','command'];
+  function journey(s,p){
+    const g=s.growthJourney;if(!g?.to||!['won','lost'].includes(s.phase))return null;
+    const reward=CitadelConfig.growthReward(g,p);if(!reward)return null;
+    const levels=[...reward.levels];if(g.to.heads>g.from.heads)levels.push(`弩头 ${g.from.heads} → ${g.to.heads}座`);
+    const brief=['attack','speed','heads'].filter(k=>g.to[k]>g.from[k]).map(k=>k==='heads'?`弩头${g.from.heads}→${g.to.heads}座`:`${k==='attack'?'攻击':'攻速'}${g.from[k]+1}→${g.to[k]+1}级`).join(' · ');
+    const lines=[];if(g.to.attack>g.from.attack)lines.push(`箭力 ${CitadelConfig.power(g.from.attack)} → ${CitadelConfig.power(g.to.attack)}`);
+    if(g.to.speed>g.from.speed||g.to.heads>g.from.heads)lines.push(`整轮装填 ${CitadelConfig.interval(g.from.speed,g.from.heads).toFixed(2)} → ${CitadelConfig.interval(g.to.speed,g.to.heads).toFixed(2)}秒`);
+    return {...reward,levels,lines,brief,from:copy(g.from),to:copy(g.to)};
+  }
   function lesson(s,p,seen=[]){
     if(!s||p.cleared.includes(2))return null;
     const pending=id=>!p.lessons?.includes(id)&&!seen.includes(id),preparing=s.phase==='workshop';
@@ -196,12 +205,13 @@ const CitadelProgress = (() => {
       if(['recovery','workshop','won','lost'].includes(s.phase)){p.showcases??={};armory(p,s);grow(p);}
       unlockShowcases(p,before);
       recordGrowth(s,before,p);
+      if(s.growthJourney&&!s.growthJourney.to&&['won','lost'].includes(s.phase))s.growthJourney.to=attributes(p);
     }
     function save(state,muted=profile?.muted??false,lessons=[]) {
       if(!profile)load();const p=copy(profile);
       if(!Array.isArray(lessons)||lessons.some(id=>!lessonIds.includes(id)))throw new Error('首次提示记录无效');
       if(lessons.length)p.lessons=[...new Set([...(p.lessons??[]),...lessons])];
-      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
+      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(p.active?.runId===s.runId&&p.active.growthJourney)s.growthJourney=copy(p.active.growthJourney);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
     }
     function claimBonus(state,id,completed) {
@@ -214,6 +224,7 @@ const CitadelProgress = (() => {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
       const p=copy(profile),before=attributes(p);p.serial++;p.showcases??={};const reward={};armory(p,reward);grow(p);unlockShowcases(p,before);
       p.active=CitadelModel.create(index,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);
+      p.active.growthJourney={from:before};
       if(p.cleared.includes(index)){const pattern=CitadelConfig.battlePattern(index,p.active.seed);if(pattern)p.active.pattern=pattern;}
       if(reward.armoryReward)p.active.armoryReward=reward.armoryReward;
       recordGrowth(p.active,before,p);
@@ -224,6 +235,7 @@ const CitadelProgress = (() => {
       if(!CitadelModel.valid(state)||state.phase!=='lost'||profile.active?.phase!=='lost'||profile.active.runId!==state.runId)throw new Error('只能重试当前失守关卡');
       const p=copy(profile),s=CitadelModel.restore(p.active);settle(p,s);p.serial++;
       p.active=CitadelModel.create(s.level,p,`citadel-${p.serial}`,s.seed);
+      p.active.growthJourney={from:attributes(p)};
       // A retry retains the encounter and its recorded challenge limits. Earned
       // growth and spent ammunition come from the latest failed checkpoint.
       if(s.refit)p.active.refit={...copy(s.refit),selected:null};
@@ -237,6 +249,7 @@ const CitadelProgress = (() => {
       if(!CitadelModel.valid(state)||state.phase!=='won'||profile.active?.phase!=='won'||profile.active.runId!==state.runId)throw new Error('只能重守当前已结束关卡');
       const p=copy(profile),s=CitadelModel.restore(p.active);settle(p,s);p.serial++;
       p.active=CitadelModel.create(s.level,p,`citadel-${p.serial}`,s.seed);
+      p.active.growthJourney={from:attributes(p)};
       if(s.pattern)p.active.pattern=copy(s.pattern);
       if(s.refit)p.active.refit={...copy(s.refit),selected:null};
       if(s.finishedBattle)p.active.previousBattle=copy(s.finishedBattle);
@@ -253,13 +266,13 @@ const CitadelProgress = (() => {
     }
     function resetTrial(){
       if(storageKey!==CitadelProgress.key+'-playtest')throw new Error('只能重开独立试玩档');
-      if(!profile)load();const p=empty(),before=attributes(p);p.showcases={};p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);recordGrowth(p.active,before,p);return write(p);
+      if(!profile)load();const p=empty(),before=attributes(p);p.showcases={};p.serial=profile.serial+1;p.arsenal.rng=(now()>>>0)||0x4d595df4;grow(p);p.active=CitadelModel.create(0,p,`citadel-${p.serial}`,(now()+p.serial*2654435761)>>>0);p.active.growthJourney={from:before};recordGrowth(p.active,before,p);return write(p);
     }
     function edit(state,change) {
       if(!profile)load();if(!state||!['workshop','won','lost'].includes(state.phase))return {ok:false,profile:copy(profile)};
       const p=copy(profile);if(!change(p))return {ok:false,profile:copy(profile)};
       if(p.rockets)p.rockets=CitadelConfig.upgradeRocketStock(p.rockets);
-      p.active=CitadelModel.restore(state);if(profile.active?.runId===state.runId){for(const k of ['finishedBattle','previousBattle'])if(profile.active[k])p.active[k]=copy(profile.active[k]);}if(profile.active?.runId===state.runId&&profile.active.refit)p.active.refit=copy(profile.active.refit);CitadelModel.equip(p.active,p);
+      p.active=CitadelModel.restore(state);if(profile.active?.runId===state.runId){for(const k of ['finishedBattle','previousBattle','growthJourney'])if(profile.active[k])p.active[k]=copy(profile.active[k]);}if(profile.active?.runId===state.runId&&profile.active.refit)p.active.refit=copy(profile.active.refit);CitadelModel.equip(p.active,p);
       return {ok:true,profile:write(p)};
     }
     function equip(state,slot,id) {
@@ -288,5 +301,5 @@ const CitadelProgress = (() => {
     }
     return {load,save,launch,retry,rematch,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,bonusOutlook};
+  return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,bonusOutlook,journey};
 })();

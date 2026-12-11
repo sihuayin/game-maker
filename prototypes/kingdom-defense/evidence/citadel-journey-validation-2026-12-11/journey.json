@@ -1,0 +1,43 @@
+{
+  "method": "Actual first map earned progression, source UI568/667, cold/failed writes, post-result bonus freeze, loss/retry entry reset, optional old record, authored plans exact and1000 combat frames exact to22f50b47. Simulated times omit player thinking; not human/device evidence.",
+  "firstKill": 10.05,
+  "firstGrowth": 23.78,
+  "firstClear": 72.04,
+  "summary": {
+    "title": "双弩就位",
+    "lines": [
+      "箭力 28 → 52",
+      "整轮装填 0.86 → 0.71秒"
+    ],
+    "levels": [
+      "攻击 Lv.1 → Lv.3",
+      "攻速 Lv.1 → Lv.3",
+      "弩头 1 → 2座"
+    ],
+    "major": true,
+    "sound": "win",
+    "brief": "攻击1→3级 · 攻速1→3级 · 弩头1→2座",
+    "from": {
+      "attack": 0,
+      "speed": 0,
+      "heads": 1
+    },
+    "to": {
+      "attack": 2,
+      "speed": 2,
+      "heads": 2
+    }
+  },
+  "plans": 240,
+  "legacyFrames": 1000,
+  "trials": [
+    {
+      "scene": "session",
+      "phase": "workshop"
+    },
+    {
+      "scene": "summary",
+      "phase": "won"
+    }
+  ]
+}

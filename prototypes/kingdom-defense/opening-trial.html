@@ -24,20 +24,20 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261211-flow"></script>
-  <script src="citadel/model.js?v=20261211-flow"></script>
-  <script src="citadel/progress.js?v=20261211-flow"></script>
+  <script src="citadel/config.js?v=20261211-journey"></script>
+  <script src="citadel/model.js?v=20261211-journey"></script>
+  <script src="citadel/progress.js?v=20261211-journey"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
   <script src="citadel/art.js?v=20261211-value"></script>
-  <script src="citadel/app.js?v=20261211-flow"></script>
+  <script src="citadel/app.js?v=20261211-journey"></script>
   <script>
 // Earn the previous waves with the real game model in isolated memory.
 // Refreshing restarts this trial; formal and playtest storage are never read.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
-const scenes={growth:{level:0,wave:1,title:'初守成长'},choice:{level:1,wave:1,title:'缴获配装'},command:{level:2,wave:2,title:'号角断援'}};
+const scenes={session:{level:0,wave:1,title:'从第1关开始'},growth:{level:0,wave:1,title:'初守成长'},summary:{level:0,wave:3,title:'首关成长结算'},choice:{level:1,wave:1,title:'缴获配装'},command:{level:2,wave:2,title:'号角断援'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'choice',scene=scenes[sceneId];
-const trialMoment=sceneId==='command'&&['battle','result'].includes(trialParams.get('moment'))?trialParams.get('moment'):'prepare';
+const trialMoment=sceneId==='summary'?'settled':sceneId==='command'&&['battle','result'].includes(trialParams.get('moment'))?trialParams.get('moment'):'prepare';
 const selectedGear=trialParams.get('gear')==='swarm'?'swarm':'control';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
@@ -50,7 +50,7 @@ for(let level=0;level<=scene.level&&!found;level++){
  trialProfile=trialStore.launch(level);
  for(let i=0;i<15000&&!found;i++){
   let s=trialProfile.active;
-  if(s.phase==='won')break;
+  if(s.phase==='won'){if(sceneId==='summary'&&level===scene.level)found=true;break;}
   if(s.phase==='lost')throw Error('Opening trial could not earn the next wave');
   if(s.phase==='workshop'){
    if(level>0&&!(sceneId==='choice'&&level===scene.level&&s.wave===0)){const r=trialStore.equipLoadout(s,selectedGear);if(!r.ok)throw Error('Trial equipment has not been earned');trialProfile=r.profile;s=trialProfile.active;}

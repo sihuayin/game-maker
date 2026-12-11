@@ -616,6 +616,7 @@ const CitadelModel = (() => {
     const level=CitadelConfig.levels[s.level];
     if(JSON.stringify(s.home)!==JSON.stringify(level.home)||JSON.stringify(s.lanes)!==JSON.stringify(level.lanes)||!['auto',...s.lanes].includes(s.priority)||!['hull','horn','cannon'].includes(s.focus))return false;
     if(!validLoadout(s.loadout))return false;
+    if(s.growthJourney!==undefined){const g=s.growthJourney,attributes=p=>p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).length===3&&['attack','speed','heads'].every(k=>Number.isInteger(p[k])&&p[k]>=(k==='heads'?1:0)&&p[k]<=(k==='heads'?4:CitadelConfig.expeditionRank));if(!g||typeof g!=='object'||Array.isArray(g)||Object.keys(g).some(k=>!['from','to'].includes(k))||!attributes(g.from)||g.to!==undefined&&(!['won','lost'].includes(s.phase)||!attributes(g.to)||['attack','speed','heads'].some(k=>g.to[k]<g.from[k])))return false;}
     if(s.objective!==undefined){const g=CitadelConfig.replayGoal(s.level);if(!g||!s.objective||typeof s.objective!=='object'||Array.isArray(s.objective)||s.objective.id!==g.id||!Number.isFinite(s.objective.limit)||s.objective.limit<0||s.objective.limit>1000||Object.keys(s.objective).some(k=>!['id','limit','advancedLimit'].includes(k)))return false;
       if(s.objective.advancedLimit!==undefined&&(!Number.isFinite(s.objective.advancedLimit)||s.objective.advancedLimit<0||s.objective.advancedLimit>=s.objective.limit))return false;}
     const finite=n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e8;

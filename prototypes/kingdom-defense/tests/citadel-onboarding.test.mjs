@@ -23,7 +23,9 @@ for(let level=0;level<2;level++){
 }
 assert.ok(growth.some(g=>g.to.heads>g.from.heads&&/新增/.test(C.growthSummary(g).title)));
 assert.ok(growth.some(g=>!C.evolved(g.from)&&C.evolved(g.to)&&/进化/.test(C.growthSummary(g).title)));
-const before=store.value(),raw=memory.get(P.key);s=copy(before.active);s.phase='workshop';delete s.resultMark;delete s.finishedBattle;s.growth=initial;
+// Start an actual preparation state for a failed-write check; a frozen result
+// cannot be turned back into the same run's preparation by changing its phase.
+p=store.launch(1);const before=store.value(),raw=memory.get(P.key);s=copy(before.active);s.growth=initial;
 full=true;assert.throws(()=>store.save(s),/保存失败/);full=false;assert.deepEqual(copy(store.value()),copy(before));assert.equal(memory.get(P.key),raw);
 
 const learning=M.create(0,P.empty(),'learning');learning.phase='wave';learning.wave=1;learning.clock=2;
