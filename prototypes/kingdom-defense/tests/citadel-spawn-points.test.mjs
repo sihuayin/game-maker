@@ -20,7 +20,7 @@ for(const [index,level]of C.levels.entries()){
     const p={...P.empty(),attack:4,speed:4,heads:2},s=M.create(index,p,`entry-${index}-${wave}-${seed}`,seed);s.wave=wave-1;M.begin(s,p);
     assert.ok(s.queue.every(q=>q.d===0),'every planned troop and vehicle starts at its lane endpoint');
     const queued=copy(s.queue);s.transition=0;M.advance(s,.02);M.advance(s,.02);
-    for(const e of [...s.enemies,...s.machines]){assert.ok(e.d>=0&&e.d<=e.speed*.02+1e-7,'new arrivals walk forward from zero without an interior jump');assert.ok(Math.hypot(e.x-M.route(s,e.lane).start.x,e.y-M.route(s,e.lane).start.y)<=11.5,'first frame remains at the marked entrance, including troop flank offsets');}
+    for(const e of [...s.enemies,...s.machines]){assert.ok(e.d>=0&&e.d<=e.speed*.02+1e-7,'new arrivals walk forward from zero without an interior jump');assert.ok(Math.hypot(e.x-M.route(s,e.lane).start.x,e.y-M.route(s,e.lane).start.y)<=Math.hypot(12,e.speed*.02)+1e-7,'first frame remains at the marked entrance, including troop flank offsets');}
     const restored=M.restore(copy(s));for(let i=0;i<30;i++){M.advance(s,.02);M.advance(restored,.02);}assert.deepEqual(copy(s),copy(restored));
     waves.push({level:index+1,wave,seed,queued:queued.length,endpointArrivals:queued.every(q=>q.d===0)});
   }

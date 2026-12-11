@@ -39,7 +39,7 @@ const failed=scene();failed.phase='lost';failed.lives=0;failed.losses[failed.lan
 const ctx=vm.createContext({});for(const name of ['config','model','progress'])vm.runInContext(execFileSync('git',['show',`fcd50b32:prototypes/kingdom-defense/citadel/${name}.js`],{encoding:'utf8'}),ctx);
 const prior=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',ctx),continuations=[];
 for(const level of [16,19])for(const battery of ['bows','mixed']){
- const p={...profile,battery},a=prior.M.create(level,p,'exact',2),b=M.create(level,p,'exact',2);a.wave=2;b.wave=2;prior.M.begin(a,p);M.begin(b,p);const ca=commandController(prior.M),cb=commandController(M);
+ const p={...profile,battery},a=prior.M.create(level,p,'exact',2),b=M.create(level,p,'exact',2);a.wave=2;b.wave=2;prior.M.begin(a,p);Object.assign(b,M.restore(copy(a)));b.review={version:1,commands:0,parts:0,horns:0,cannons:0};const ca=commandController(prior.M),cb=commandController(M);
  for(let i=0;i<1800;i++){applyOrder(prior.M,a,ca(a));applyOrder(M,b,cb(b));prior.M.advance(a,.02);M.advance(b,.02);M.battleIntel(b);const current=copy(b);delete current.review;assert.deepEqual(current,copy(a));}
  const c=M.restore(copy(b));for(let i=0;i<100;i++){M.advance(b,.02);M.advance(c,.02);}assert.deepEqual(copy(b),copy(c));continuations.push({level:level+1,battery,frames:1800,combatExact:true});
  const legacy=M.restore(copy(a));assert.equal(legacy.review,undefined);prior.M.advance(a,.02);M.advance(legacy,.02);assert.deepEqual(copy(a),copy(legacy));

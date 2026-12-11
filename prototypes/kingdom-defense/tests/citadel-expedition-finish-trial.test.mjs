@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const html=await readFile(new URL('../expedition-finish-trial.html',import.meta.url),'utf8'),source=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1],rows=[];
+for(const scene of ['iron','horns','relay','pursuit','freeze','finale','reward17','reward19','loss'])for(const moment of scene.startsWith('reward')?['won']:scene==='loss'?['lost']:['prepare','result']){
+ const url=new URL(`http://localhost/expedition-finish-trial.html?scene=${scene}&moment=${moment}&w=568`),els=new Map(),element=()=>({style:{},replaceChildren(){},append(){}}),document={getElementById:k=>{if(!els.has(k))els.set(k,element());return els.get(k);},createTextNode:t=>t,createElement:element};
+ const scope=vm.createContext({URL,URLSearchParams,location:{href:url.href,search:url.search},document,window:{},Image:class{},requestAnimationFrame(){},innerWidth:568,innerHeight:320,CitadelApp:{start(){return {dispatch(){}};}}});for(const f of ['config','model','progress'])vm.runInContext(await readFile(new URL(`../citadel/${f}.js`,import.meta.url),'utf8'),scope);
+ try{vm.runInContext(source,scope);}catch(e){throw Error(`${scene}/${moment}: ${e.message}`);}
+ const r=JSON.parse(vm.runInContext('JSON.stringify({found,level:trialProfile.active.level+1,wave:trialProfile.active.wave,phase:trialProfile.active.phase,valid:CitadelProgress.valid(trialProfile),item:trialProfile.item,ranks:trialProfile.arsenal.ranks,notice:CitadelModel.showcaseNotice(trialProfile.active),events:trialProfile.active.events.filter(e=>["relay-burst","unit-frozen"].includes(e.kind)),loss:CitadelModel.debrief(trialProfile.active),reward:trialProfile.active.armoryReward})',scope));
+ assert.ok(r.found&&r.valid);assert.equal(r.phase,moment==='prepare'?'workshop':moment==='won'?'won':moment==='lost'?'lost':'wave');
+ if(scene==='relay'&&moment==='result')assert.ok(r.events.some(e=>e.kind==='relay-burst'&&e.kills>0));if(scene==='freeze'&&moment==='result')assert.ok(r.events.some(e=>e.kind==='unit-frozen'&&e.vehicle));if(scene.startsWith('reward'))assert.ok(r.reward.some(x=>x.item===(scene==='reward17'?'bomb':'frost')));if(scene==='loss')assert.equal(r.loss.dominant,'stone');
+ rows.push({scene,moment,...r});
+}
+const out=new URL('../evidence/citadel-expedition-finish-validation-2026-12-11/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('trial-bootstrap.json',out),JSON.stringify({method:'15 isolated actual earned campaign trial states, including real secondary blast kills, frozen vehicles, both rewards and an actual unattended loss. No formal storage, granted growth or rendering claim.',rows},null,2)+'\n');console.log('Citadel expedition finish trial: actual rewards, relay kills, vehicle freeze and real loss passed.');

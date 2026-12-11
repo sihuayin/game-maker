@@ -101,7 +101,7 @@ const CitadelModel = (() => {
     const ordinary=(CitadelConfig.encounter??CitadelConfig.assault)(s.level,s.wave,s.seed),lesson=p.cannonLesson==='pending'&&s.loadout.artillery?CitadelConfig.cannonLesson(ordinary):null,showcase=!lesson?CitadelConfig.showcasePlan(ordinary,p,s.home):null,plan=lesson??showcase??ordinary;
     delete s.cannonLesson;if(lesson)s.cannonLesson=copy(lesson.lesson);
     delete s.showcase;if(showcase)s.showcase={...copy(showcase.showcase),base:Object.fromEntries(['crossfires','headShots','fractures','relays','freezes'].map(k=>[k,s.stats[k]??0]))};
-    s.assault={version:plan.version,...(plan.siegeVersion?{siegeVersion:plan.siegeVersion}:{}),...(plan.royalTempoVersion?{royalTempoVersion:plan.royalTempoVersion}:{}),...(plan.royalVersion?{royalVersion:plan.royalVersion}:{}),...(plan.middleVersion?{middleVersion:plan.middleVersion}:{}),...(plan.bridgeVersion?{bridgeVersion:plan.bridgeVersion}:{}),...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
+    s.assault={version:plan.version,...(plan.stoneVersion?{stoneVersion:plan.stoneVersion}:{}),...(plan.convoyVersion?{convoyVersion:plan.convoyVersion}:{}),...(plan.siegeVersion?{siegeVersion:plan.siegeVersion}:{}),...(plan.royalTempoVersion?{royalTempoVersion:plan.royalTempoVersion}:{}),...(plan.royalVersion?{royalVersion:plan.royalVersion}:{}),...(plan.middleVersion?{middleVersion:plan.middleVersion}:{}),...(plan.bridgeVersion?{bridgeVersion:plan.bridgeVersion}:{}),...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
     if(plan.command)s.assault.commandVersion=1;
     delete s.command;if(plan.command){s.command={version:1,feedback:1,charges:plan.command.charges,lane:null,remaining:0,...(plan.command.training?{training:true}:{})};s.priority='auto';}
     delete s.stones;delete s.review;if(plan.tacticsVersion)s.review={version:1,commands:0,parts:0,horns:0,cannons:0};
@@ -127,10 +127,13 @@ const CitadelModel = (() => {
     const current=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1);
     const fulfilled=spec.kind==='cannon'?current.some(e=>e.kind==='cannon-burst'&&e.kills>=3):spec.kind==='evolution'?current.some(e=>e.kind==='battery-fired'&&!e.cannon):(s.stats[metric]??0)>t.base[metric];
     const detail=spec.kind==='evolution'?CitadelConfig.weaponPattern(s.loadout):spec.brief;
-    const trigger=current.find(e=>spec.kind==='cannon'?e.kind==='cannon-burst'&&e.kills>=3:spec.kind==='heads'?e.kind==='battery-fired'&&new Set(e.lanes).size>1:spec.kind==='evolution'?e.kind==='battery-fired'&&!e.cannon:e.kind==={breaker:'hull-fractured',bomb:'mark-relayed',frost:'unit-frozen'}[spec.kind]);
+    let trigger=current.find(e=>spec.kind==='cannon'?e.kind==='cannon-burst'&&e.kills>=3:spec.kind==='heads'?e.kind==='battery-fired'&&new Set(e.lanes).size>1:spec.kind==='evolution'?e.kind==='battery-fired'&&!e.cannon:e.kind==={breaker:'hull-fractured',bomb:'mark-relayed',frost:'unit-frozen'}[spec.kind]);
+    if(t.feedbackVersion&&spec.kind==='frost')trigger=current.find(e=>e.kind==='unit-frozen'&&e.vehicle)??trigger;
     const first=current.find(e=>e.kind==='battery-fired');
-    const visible=fulfilled?!!trigger&&s.clock-trigger.at<2.6:!!threats(s).length&&(!first||s.clock-first.at<3);
-    return {fulfilled,visible,title:spec.title,text:fulfilled?spec.result:`${spec.title} · ${detail}`};
+    const relays=t.feedbackVersion?current.filter(e=>e.kind==='relay-burst'):[],last=relays.at(-1)??trigger;
+    const visible=fulfilled?!!last&&s.clock-last.at<2.6:!!threats(s).length&&(!first||s.clock-first.at<3);
+    const relayKills=relays.reduce((n,e)=>n+e.kills,0),payoff=relayKills>0?`殉爆Ⅱ · 接力击败${relayKills}名`:spec.kind==='frost'&&trigger?.vehicle?`寒霜Ⅱ · 敌车冻结0.6秒`:spec.result;
+    return {fulfilled,visible,title:spec.title,text:fulfilled?(t.feedbackVersion?payoff:spec.result):`${spec.title} · ${detail}`,...(t.feedbackVersion?{detailVersion:1}:{})};
   }
   function withinRange(s,t) {return Math.hypot(t.x-s.home.x,t.y-s.home.y)<=CitadelConfig.attackRange+1e-7;}
   function marching(s){
@@ -404,7 +407,7 @@ const CitadelModel = (() => {
           if(!s.frostShots.includes(source.shot)){
             s.frostShots.push(source.shot);if(s.frostShots.length>120)s.frostShots.shift();
             if((unit.freezeImmune??0)<=0&&t.hp>0){unit.frostStacks=(unit.frostUntil??0)>=s.clock?(unit.frostStacks??0)+1:1;unit.frostUntil=s.clock+3;
-              if(unit.frostStacks>=4){unit.frostStacks=0;unit.frozen=.6;unit.freezeImmune=4.6;s.stats.freezes=(s.stats.freezes??0)+1;fx(s,'freeze',unit.x,unit.y,{life:.7,remaining:.7});log(s,'unit-frozen',{id:unit.id,lane:unit.lane});}}
+              if(unit.frostStacks>=4){unit.frostStacks=0;unit.frozen=.6;unit.freezeImmune=4.6;s.stats.freezes=(s.stats.freezes??0)+1;fx(s,'freeze',unit.x,unit.y,{life:.7,remaining:.7});log(s,'unit-frozen',{id:unit.id,lane:unit.lane,...(s.showcase?.feedbackVersion?{vehicle:!!machine}:{} )});}}
           }
         }
       }
@@ -431,7 +434,7 @@ const CitadelModel = (() => {
       if(source.rocket||source.kind==='rocket-blast')s.stats.rocketKills=(s.stats.rocketKills??0)+1;
       if((s.assault?.bridgeVersion&&s.level===5||s.assault?.royalVersion&&s.level===10&&s.wave===3)&&t.elite&&source.commandOrder&&source.commandLane===t.lane&&source.commandWave===s.wave)log(s,'command-intercepted',{id:t.id,lane:t.lane,order:source.commandOrder,wave:s.wave});
       fx(s,'death',t.x,t.y);
-      if(t.mark>0) {s.blasts.push({x:t.x,y:t.y,at:s.clock+.10,power:55+CitadelConfig.power(s.loadout.attack)*.55,...(CitadelConfig.itemRank(s.loadout)>=2&&s.loadout.item==='bomb'?{relay:!t.secondaryMark}:{})});log(s,'marked-death',{id:t.id});}
+      if(t.mark>0) {s.blasts.push({x:t.x,y:t.y,at:s.clock+.10,power:55+CitadelConfig.power(s.loadout.attack)*.55,...(CitadelConfig.itemRank(s.loadout)>=2&&s.loadout.item==='bomb'?{relay:!t.secondaryMark}:{}),...(t.secondaryMark&&s.showcase?.feedbackVersion?{secondary:true}:{})});log(s,'marked-death',{id:t.id});}
     } else {
       s.stats.parts++;milestone(s,'firstPart');const commanded=source.commandOrder&&source.commandLane===machine.lane&&source.commandWave===s.wave;
       const result=commanded?{order:source.commandOrder,wave:s.wave,stoppedRush:t.kind==='shield'&&['windup','charge'].includes(machine.rush?.phase),...(t.kind==='hull'?{silenced:machine.parts.filter(p=>!p.dead&&['horn','cannon'].includes(p.kind)).map(p=>p.kind)}:{})}:{};
@@ -553,9 +556,9 @@ const CitadelModel = (() => {
       if(horn&&!horn.dead&&m.spawnArmed!==false&&(m.spawnIn-=dt)<=0) {m.spawnIn=m.spawn;for(let i=0;i<(m.burst??1);i++){s.stats.reinforcements++;spawn(s,{lane:m.lane,d:Math.max(0,m.d+(m.reinforcementLead??-35)-i*12),flank:m.burst>1?(i%2?10:-10):0,...(m.reinforcement??CitadelConfig.legacyReinforcement(s.level,s.wave))});}fx(s,'summon',horn.x,horn.y,{life:.85,remaining:.85});}
       if(m.fire&&m.d>=stop-1e-7&&(m.fireIn-=dt)<=0) {
         m.fireIn=m.fire;const p=m.parts.find(p=>p.kind==='cannon');
-        if(s.assault?.siegeVersion){s.stones??=[];s.stones.push({machine:m.id,lane:m.lane,damage:m.stoneDamage??2,remaining:.65});log(s,'stone-launched',{machine:m.id,lane:m.lane,damage:m.stoneDamage??2});}
+        if(s.assault?.siegeVersion||s.assault?.stoneVersion){s.stones??=[];s.stones.push({machine:m.id,lane:m.lane,damage:m.stoneDamage??2,remaining:.65});log(s,'stone-launched',{machine:m.id,lane:m.lane,damage:m.stoneDamage??2});}
         else {castleDamage(s,m.lane,'stone',m.stoneDamage??2);s.stats.castleHits++;}
-        fx(s,'stone-shot',p.x,p.y,{life:s.assault?.siegeVersion?.65:.55,remaining:s.assault?.siegeVersion?.65:.55,tx:s.home.x,ty:s.home.y,...(s.assault?.siegeVersion?{flight:true}:{})});
+        const flight=!!(s.assault?.siegeVersion||s.assault?.stoneVersion);fx(s,'stone-shot',p.x,p.y,{life:flight ? .65 : .55,remaining:flight ? .65 : .55,tx:s.home.x,ty:s.home.y,...(flight?{flight:true}:{})});
       }
     }
     for(const e of s.enemies.filter(e=>!e.dead)) {
@@ -589,7 +592,7 @@ const CitadelModel = (() => {
       for(const t of all(s).filter(t=>Math.hypot(t.x-blast.x,t.y-blast.y)<=92))damage(s,t,blast.power,{kind:'blast'});
       if(blast.relay){const target=s.enemies.filter(e=>!e.dead&&e.mark<=0&&Math.hypot(e.x-blast.x,e.y-blast.y)<=92).sort((a,b)=>Math.hypot(a.x-blast.x,a.y-blast.y)-Math.hypot(b.x-blast.x,b.y-blast.y)||a.id.localeCompare(b.id))[0];
         if(target){target.mark=6;target.secondaryMark=true;s.stats.relays=(s.stats.relays??0)+1;fx(s,'relay',target.x,target.y,{life:.7,remaining:.7});log(s,'mark-relayed',{id:target.id,lane:target.lane});}}
-      const defeated=s.stats.kills-kills;s.stats.maxBlastKills=Math.max(s.stats.maxBlastKills??0,defeated);fx(s,'explosion',blast.x,blast.y,{life:.75,remaining:.75,radius:92,kills:defeated});
+      const defeated=s.stats.kills-kills;if(blast.secondary)log(s,'relay-burst',{kills:defeated});s.stats.maxBlastKills=Math.max(s.stats.maxBlastKills??0,defeated);fx(s,'explosion',blast.x,blast.y,{life:.75,remaining:.75,radius:92,kills:defeated});
     }
     s.enemies=s.enemies.filter(e=>!e.dead);
     if(!s.queue.length&&!s.enemies.length&&!s.machines.some(m=>!m.dead)&&!s.blasts.length&&!s.stones?.length) {
@@ -610,7 +613,7 @@ const CitadelModel = (() => {
     if(s.objective!==undefined){const g=CitadelConfig.replayGoal(s.level);if(!g||!s.objective||typeof s.objective!=='object'||Array.isArray(s.objective)||s.objective.id!==g.id||!Number.isFinite(s.objective.limit)||s.objective.limit<0||s.objective.limit>1000||Object.keys(s.objective).some(k=>!['id','limit','advancedLimit'].includes(k)))return false;
       if(s.objective.advancedLimit!==undefined&&(!Number.isFinite(s.objective.advancedLimit)||s.objective.advancedLimit<0||s.objective.advancedLimit>=s.objective.limit))return false;}
     const finite=n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e8;
-    if(s.stones!==undefined&&(!s.assault?.siegeVersion||!Array.isArray(s.stones)||s.stones.length>30||s.stones.some(stone=>!stone||typeof stone.machine!=='string'||!s.lanes.includes(stone.lane)||!Number.isInteger(stone.damage)||stone.damage<1||stone.damage>10||!finite(stone.remaining)||stone.remaining<0||stone.remaining>.65||Object.keys(stone).some(k=>!['machine','lane','damage','remaining'].includes(k)))))return false;
+    if(s.stones!==undefined&&(!(s.assault?.siegeVersion||s.assault?.stoneVersion)||!Array.isArray(s.stones)||s.stones.length>30||s.stones.some(stone=>!stone||typeof stone.machine!=='string'||!s.lanes.includes(stone.lane)||!Number.isInteger(stone.damage)||stone.damage<1||stone.damage>10||!finite(stone.remaining)||stone.remaining<0||stone.remaining>.65||Object.keys(stone).some(k=>!['machine','lane','damage','remaining'].includes(k)))))return false;
     if(s.command!==undefined){const c=s.command;if(!CitadelConfig.commandSpec?.(s.level)||!c||c.version!==1||!Number.isInteger(c.charges)||c.charges<0||c.charges>2||!finite(c.remaining)||c.remaining<0||c.remaining>4||c.remaining>0&&(!s.lanes.includes(c.lane)||s.priority!==c.lane)||c.remaining===0&&c.lane!==null||Object.keys(c).some(k=>!['version','charges','lane','remaining','training','feedback'].includes(k)))return false;}
     for(const q of [...s.queue,...s.machines]){
       if(!q||typeof q!=='object')return false;
@@ -649,7 +652,7 @@ const CitadelModel = (() => {
     for(const k of ['rocketBoxes','rocketShots','rocketBursts','rocketDamage','rocketKills','maxRocketKills','rocketRetargets'])if(s.stats?.[k]!==undefined&&(!finite(s.stats[k])||s.stats[k]<0))return false;
     if(s.machines?.some(m=>m.rocketRolled!==undefined&&(typeof m.rocketRolled!=='boolean'||!s.rockets)))return false;
     if(s.cannonLesson!==undefined&&(!s.cannonLesson||!s.lanes.includes(s.cannonLesson.lane)||!Number.isInteger(s.cannonLesson.count)||s.cannonLesson.count<3||s.cannonLesson.count>9))return false;
-    if(s.showcase!==undefined&&(!s.showcase||!CitadelConfig.showcases[s.showcase.id]||!Array.isArray(s.showcase.lanes)||s.showcase.lanes.length<1||s.showcase.lanes.some(id=>!s.lanes.includes(id))||!s.showcase.base||['crossfires','headShots','fractures','relays','freezes'].some(k=>!Number.isInteger(s.showcase.base[k])||s.showcase.base[k]<0)))return false;
+    if(s.showcase!==undefined&&(s.showcase?.feedbackVersion!==undefined&&s.showcase.feedbackVersion!==1||!s.showcase||!CitadelConfig.showcases[s.showcase.id]||!Array.isArray(s.showcase.lanes)||s.showcase.lanes.length<1||s.showcase.lanes.some(id=>!s.lanes.includes(id))||!s.showcase.base||['crossfires','headShots','fractures','relays','freezes'].some(k=>!Number.isInteger(s.showcase.base[k])||s.showcase.base[k]<0)))return false;
     if(s.resultMark!==undefined&&(!s.resultMark||!Number.isInteger(s.resultMark.priorLives)||s.resultMark.priorLives<0||s.resultMark.priorLives>30||['perfect','basic','advanced'].some(k=>typeof s.resultMark[k]!=='boolean')||Object.keys(s.resultMark).some(k=>!['priorLives','perfect','basic','advanced'].includes(k))))return false;
     if(s.resultMark&&(s.phase!=='won'||s.wave!==3||s.resultMark.perfect&&s.lives!==30||(s.resultMark.basic||s.resultMark.advanced)&&!s.objective||s.resultMark.advanced&&s.objective?.advancedLimit===undefined))return false;
     if(s.insights&&(typeof s.insights!=='object'||Array.isArray(s.insights)||Object.entries(s.insights).some(([k,v])=>!['shield','horn','cannon'].includes(k)||!finite(v)||v<0||v>s.clock)))return false;
@@ -660,6 +663,8 @@ const CitadelModel = (() => {
     if(s.assault?.siegeVersion!==undefined&&(s.assault.siegeVersion!==1||![13,14].includes(s.level)||s.assault.pacingVersion!==1))return false;
     if(s.assault?.pacingVersion&&[13,14].includes(s.level)&&s.assault.siegeVersion!==1)return false;
     if(s.assault?.royalTempoVersion!==undefined&&(s.assault.royalTempoVersion!==1||s.level!==10||s.assault.royalVersion!==1))return false;
+    if(s.assault?.convoyVersion!==undefined&&(s.assault.convoyVersion!==1||s.level!==18||s.assault.pacingVersion!==1))return false;
+    if(s.assault?.stoneVersion!==undefined&&(s.assault.stoneVersion!==1||s.level!==19))return false;
     if(s.assault?.royalVersion!==undefined&&(s.assault.royalVersion!==1||![10,11,12].includes(s.level)||s.assault.pacingVersion!==1))return false;
     if(s.assault?.pacingVersion&&[10,11,12].includes(s.level)&&s.assault.royalVersion!==1)return false;
     if(s.assault?.middleVersion!==undefined&&(s.assault.middleVersion!==1||![7,8,9].includes(s.level)||s.assault.pacingVersion!==1))return false;
@@ -696,7 +701,7 @@ const CitadelModel = (() => {
     for(const f of s.effects)if(!f||!finite(f.x)||!finite(f.y)||!finite(f.life)||!finite(f.remaining)||f.life<=0)return false;
     if(s.effects.some(f=>f.kind==='rocket-crate'&&(!finite(f.tx)||!finite(f.ty))||f.kind==='rocket-blast'&&(!finite(f.radius)||f.radius<=0||f.radius>92)))return false;
     if(s.effects.some(f=>f.kind==='rocket-launch'&&(!Number.isInteger(f.ordinal)||f.ordinal<1||f.ordinal>3)))return false;
-    for(const b of s.blasts)if(!b||!finite(b.x)||!finite(b.y)||!finite(b.at)||!finite(b.power)||b.relay!==undefined&&typeof b.relay!=='boolean')return false;
+    for(const b of s.blasts)if(!b||!finite(b.x)||!finite(b.y)||!finite(b.at)||!finite(b.power)||b.relay!==undefined&&typeof b.relay!=='boolean'||b.secondary!==undefined&&typeof b.secondary!=='boolean')return false;
     if(s.settlements.some(id=>typeof id!=='string'||!id.startsWith(s.runId+':')))return false;
     if(s.pending&&(!Number.isInteger(s.pending.wave)||s.pending.wave<1||s.pending.wave>3||s.pending.id!==`${s.runId}:${s.pending.wave}`||!Number.isInteger(s.pending.materials)||s.pending.materials<0||s.pending.materials>1000))return false;
     if(s.rewardStats&&(['kills','shields'].some(k=>!Number.isSafeInteger(s.rewardStats[k])||s.rewardStats[k]<0)))return false;

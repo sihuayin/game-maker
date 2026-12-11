@@ -1,0 +1,612 @@
+{
+  "method": "15 isolated actual earned campaign trial states, including real secondary blast kills, frozen vehicles, both rewards and an actual unattended loss. No formal storage, granted growth or rendering claim.",
+  "rows": [
+    {
+      "scene": "iron",
+      "moment": "prepare",
+      "found": true,
+      "level": 16,
+      "wave": 0,
+      "phase": "workshop",
+      "valid": true,
+      "item": "breaker",
+      "ranks": {
+        "breaker": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "iron",
+      "moment": "result",
+      "found": true,
+      "level": 16,
+      "wave": 1,
+      "phase": "wave",
+      "valid": true,
+      "item": "breaker",
+      "ranks": {
+        "breaker": 2
+      },
+      "notice": {
+        "fulfilled": true,
+        "visible": true,
+        "title": "铁矢Ⅱ试阵",
+        "text": "铁矢Ⅱ · 车架裂损",
+        "detailVersion": 1
+      },
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "horns",
+      "moment": "prepare",
+      "found": true,
+      "level": 17,
+      "wave": 2,
+      "phase": "workshop",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "horns",
+      "moment": "result",
+      "found": true,
+      "level": 17,
+      "wave": 3,
+      "phase": "wave",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "relay",
+      "moment": "prepare",
+      "found": true,
+      "level": 18,
+      "wave": 0,
+      "phase": "workshop",
+      "valid": true,
+      "item": "bomb",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "relay",
+      "moment": "result",
+      "found": true,
+      "level": 18,
+      "wave": 1,
+      "phase": "wave",
+      "valid": true,
+      "item": "bomb",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2
+      },
+      "notice": {
+        "fulfilled": true,
+        "visible": true,
+        "title": "殉爆Ⅱ试阵",
+        "text": "殉爆Ⅱ · 接力击败4名",
+        "detailVersion": 1
+      },
+      "events": [
+        {
+          "at": 7.9,
+          "kind": "relay-burst",
+          "kills": 4
+        }
+      ],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "pursuit",
+      "moment": "prepare",
+      "found": true,
+      "level": 19,
+      "wave": 2,
+      "phase": "workshop",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "pursuit",
+      "moment": "result",
+      "found": true,
+      "level": 19,
+      "wave": 3,
+      "phase": "wave",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "freeze",
+      "moment": "prepare",
+      "found": true,
+      "level": 20,
+      "wave": 0,
+      "phase": "workshop",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2,
+        "frost": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "freeze",
+      "moment": "result",
+      "found": true,
+      "level": 20,
+      "wave": 1,
+      "phase": "wave",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2,
+        "frost": 2
+      },
+      "notice": {
+        "fulfilled": true,
+        "visible": true,
+        "title": "寒霜Ⅱ试阵",
+        "text": "寒霜Ⅱ · 敌车冻结0.6秒",
+        "detailVersion": 1
+      },
+      "events": [
+        {
+          "at": 10.6,
+          "kind": "unit-frozen",
+          "id": "m5",
+          "lane": "north",
+          "vehicle": true
+        }
+      ],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "finale",
+      "moment": "prepare",
+      "found": true,
+      "level": 20,
+      "wave": 2,
+      "phase": "workshop",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2,
+        "frost": 2
+      },
+      "notice": null,
+      "events": [
+        {
+          "at": 10.6,
+          "kind": "unit-frozen",
+          "id": "m5",
+          "lane": "north",
+          "vehicle": true
+        },
+        {
+          "at": 14.68,
+          "kind": "unit-frozen",
+          "id": "m14",
+          "lane": "east",
+          "vehicle": true
+        },
+        {
+          "at": 16.28,
+          "kind": "unit-frozen",
+          "id": "m5",
+          "lane": "north",
+          "vehicle": true
+        },
+        {
+          "at": 19.2,
+          "kind": "unit-frozen",
+          "id": "m52",
+          "lane": "west",
+          "vehicle": true
+        },
+        {
+          "at": 35.32,
+          "kind": "unit-frozen",
+          "id": "m343",
+          "lane": "west"
+        },
+        {
+          "at": 37.34,
+          "kind": "unit-frozen",
+          "id": "m352",
+          "lane": "west"
+        },
+        {
+          "at": 42.48,
+          "kind": "unit-frozen",
+          "id": "m392",
+          "lane": "north"
+        }
+      ],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "finale",
+      "moment": "result",
+      "found": true,
+      "level": 20,
+      "wave": 3,
+      "phase": "wave",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2,
+        "frost": 2
+      },
+      "notice": null,
+      "events": [
+        {
+          "at": 35.32,
+          "kind": "unit-frozen",
+          "id": "m343",
+          "lane": "west"
+        },
+        {
+          "at": 37.34,
+          "kind": "unit-frozen",
+          "id": "m352",
+          "lane": "west"
+        },
+        {
+          "at": 42.48,
+          "kind": "unit-frozen",
+          "id": "m392",
+          "lane": "north"
+        },
+        {
+          "at": 58.9,
+          "kind": "unit-frozen",
+          "id": "m729",
+          "lane": "north"
+        },
+        {
+          "at": 64.2,
+          "kind": "unit-frozen",
+          "id": "m756",
+          "lane": "south"
+        },
+        {
+          "at": 64.24,
+          "kind": "unit-frozen",
+          "id": "m729",
+          "lane": "north"
+        }
+      ],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      }
+    },
+    {
+      "scene": "reward17",
+      "moment": "won",
+      "found": true,
+      "level": 17,
+      "wave": 3,
+      "phase": "won",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      },
+      "reward": [
+        {
+          "item": "bomb",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "scene": "reward19",
+      "moment": "won",
+      "found": true,
+      "level": 19,
+      "wave": 3,
+      "phase": "won",
+      "valid": true,
+      "item": "bomb",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2,
+        "frost": 2
+      },
+      "notice": null,
+      "events": [],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 0
+        },
+        "worst": null,
+        "dominant": null,
+        "sources": [],
+        "cause": "本局没有新增城防损失",
+        "advice": "这次没有新增城防损失，可免费换装再试。",
+        "legacy": 0
+      },
+      "reward": [
+        {
+          "item": "frost",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "scene": "loss",
+      "moment": "lost",
+      "found": true,
+      "level": 20,
+      "wave": 3,
+      "phase": "lost",
+      "valid": true,
+      "item": "frost",
+      "ranks": {
+        "breaker": 2,
+        "bomb": 2,
+        "frost": 2
+      },
+      "notice": null,
+      "events": [
+        {
+          "at": 58.9,
+          "kind": "unit-frozen",
+          "id": "m729",
+          "lane": "north"
+        },
+        {
+          "at": 63.94,
+          "kind": "unit-frozen",
+          "id": "m756",
+          "lane": "south"
+        },
+        {
+          "at": 63.98,
+          "kind": "unit-frozen",
+          "id": "m729",
+          "lane": "north"
+        },
+        {
+          "at": 65.98,
+          "kind": "unit-frozen",
+          "id": "m772",
+          "lane": "west"
+        },
+        {
+          "at": 70.48,
+          "kind": "unit-frozen",
+          "id": "m756",
+          "lane": "south"
+        },
+        {
+          "at": 71.16,
+          "kind": "unit-frozen",
+          "id": "m772",
+          "lane": "west"
+        }
+      ],
+      "loss": {
+        "totals": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 30
+        },
+        "worst": {
+          "lane": "south",
+          "damage": 20
+        },
+        "dominant": "stone",
+        "sources": [
+          "stone"
+        ],
+        "cause": "投石损失30点，占本局最多",
+        "advice": "可优先“废投石”，也可免费换铁矢拆炮架。",
+        "legacy": 0
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {assertConvoyBudget} from './helpers/citadel-convoy-budget.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -14,6 +15,8 @@ for(const f of ['config','model','progress'])vm.runInContext(execFileSync('git',
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',scope),entries=[],runs=[],paired=[],legacy=[];
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const plan=C.encounter(level,wave,seed),base=old.C.encounter(level,wave,seed);
+ if(plan.stoneVersion){assert.equal(level,19);assert.equal(plan.stoneVersion,1);base.stoneVersion=1;}
+ if(plan.convoyVersion){assertConvoyBudget(plan,base,level,wave);continue;}
  if(plan.siegeVersion){assertSiegeBudget(plan,base,level,wave);continue;}
  if(plan.royalVersion){assertRoyalBudget(plan,base,level,wave);continue;}
  if(plan.middleVersion){assertMiddleBudget(plan,base,level,wave);continue;}

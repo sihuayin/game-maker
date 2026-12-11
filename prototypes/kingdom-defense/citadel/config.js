@@ -112,7 +112,7 @@ const CitadelConfig = (() => {
       }
     }else used=[...new Set(cars.map(q=>q.lane))];
     result.groups=result.groups.flatMap(g=>{const units=result.queue.filter(q=>q.stage===g.id);return units.length?[{...g,count:units.length,at:plan.pacingVersion?g.at:Math.min(...units.map(q=>q.at)),lanes:[...new Set(units.map(q=>q.lane))]}]:[];}).sort((a,b)=>a.at-b.at);
-    result.queue.sort((a,b)=>a.at-b.at);result.showcase={id,lanes:used};return result;
+    result.queue.sort((a,b)=>a.at-b.at);result.showcase={id,lanes:used,...(['breaker','bomb','frost'].includes(kind)?{feedbackVersion:1}:{})};return result;
   }
   const challenges=[{id:'first-watch',name:'初守城门',field:'waves',goal:1,item:'frost'},
     {id:'shield-breaker',name:'破盾工匠',field:'shields',goal:4,item:'breaker'},
@@ -134,6 +134,7 @@ const CitadelConfig = (() => {
     {level:18,item:'frost',rank:2,name:'寒霜箭囊Ⅱ',detail:'四次有效首击冻结0.6秒，解冻后4秒免冻'},
   ];
   function guardReward(p,index){const upgrade=armoryUpgrades[0];return index>=13&&index<=14&&!p.cleared.includes(14)?{...upgrade,preview:true}:null;}
+  function armoryPreview(p,index){const u=armoryUpgrades.find(u=>index>=u.level-1&&index<=u.level&&!p.cleared.includes(u.level));return u?{...u,preview:true}:null;}
   const itemRank=(p,item=p.item)=>(item===p.item?p.itemTier:undefined)??p.arsenal?.ranks?.[item]??1;
   const itemName=(p,item=p.item)=>items[item].name+(itemRank(p,item)>1?'Ⅱ':'');
   const growthLimit=p=>p.cleared?.includes(14)?expeditionRank:maxRank;
@@ -378,7 +379,7 @@ const CitadelConfig = (() => {
     plan.queue.sort((a,b)=>a.at-b.at);return plan;
   }
 
-  function expeditionPlan(index,plan){
+  function expeditionPlan(index,plan,wave){
     if(encounterVersion<2||![16,18,19].includes(index))return plan;
     const level=levels[index],r=lane=>route(level.home,lane),travel=q=>entryDistance(r(q.lane),attackRange)/(q.kind==='vehicle'?vehicles[q.type].speed:troops[q.type].speed);
     const cars=plan.queue.filter(q=>q.kind==='vehicle'),soldiers=plan.queue.filter(q=>q.kind!=='vehicle'),lanes=[...new Set(soldiers.map(q=>q.lane))];
@@ -397,6 +398,12 @@ const CitadelConfig = (() => {
       for(const q of cars.filter(q=>!q.horn)){q.stage='escort';arrive(q,16);}
     }else if(index===18){
       for(const q of cars){q.stage='escort';arrive(q,q.horn?19.5:18.8);}
+      // One visible recruitment threat and the existing gold runners compete
+      // for attention. The seeded army never reads the player's equipment.
+      const horn=cars.find(q=>q.horn);
+      if(horn){Object.assign(horn,{hp:15000+wave*1000,horn:1700+wave*200,spawnIn:2.4,reinforcementLead:100,reinforcement:{type:'runner',hp:800+wave*100,armor:0,elite:true}});
+        const side=lanes.find(lane=>lane!==horn.lane);let k=0;for(const q of soldiers.filter(q=>q.elite)){q.lane=side;arrive(q,21.5+k++*.18);}}
+      plan.convoyVersion=1;
     }else{
       let gun=0;for(const q of cars){q.stage=q.horn?'escort':'advance';arrive(q,q.horn?18:q.fire?11.5+(plan.tacticsVersion?gun++*4.2:0):13);}
     }
@@ -405,7 +412,7 @@ const CitadelConfig = (() => {
     plan.queue.sort((a,b)=>a.at-b.at);
     return plan;
   }
-  // Siege lessons and finale reuse the full army, changing arrival order only.
+  // Preserve the army; the map14 lesson has a budgeted chassis/first-shot change.
   function siegePlan(index,wave,plan){
     if(encounterVersion<2||![13,14].includes(index))return plan;
     const level=levels[index],soldiers=plan.queue.filter(q=>!q.kind),cars=plan.queue.filter(q=>q.kind),lanes=[...new Set(soldiers.map(q=>q.lane))];
@@ -447,12 +454,13 @@ const CitadelConfig = (() => {
         if(index===19&&(q.fire||q.type==='ram')){q.type='siege';q.hp=42000;q.cannonHp=4200;q.fire=1.4;q.fireIn=1.4;q.stop=260;q.stoneDamage=5;q.horn=0;}
       }
     }
-    bridgePlan(index,wave,plan);middlePlan(index,wave,plan);royalPlan(index,wave,plan);expeditionPlan(index,plan);if(!plan.command)return siegePlan(index,wave,plan);
+    bridgePlan(index,wave,plan);middlePlan(index,wave,plan);royalPlan(index,wave,plan);expeditionPlan(index,plan,wave);if(!plan.command){if(index===19)plan.stoneVersion=1;return siegePlan(index,wave,plan);}
     for(const q of plan.queue.filter(q=>q.kind==='vehicle')){
       if(index===6&&q.type==='ram'){q.impact=16;q.shield=2500+(wave-1)*450;q.rush={windup:5,speed:110};}
       if(index===9&&q.horn){q.hp=Math.round(q.hp*1.65);q.horn=2100+(wave-1)*250;q.stop=120;q.reinforcement={type:'runner',hp:1800+(wave-1)*120,armor:0,elite:true};q.burst=3;q.spawn=1.8;q.spawnIn=3;q.reinforcementLead=100;}
       if(index===14&&q.fire){q.hp=Math.round(q.hp*1.8);q.stoneDamage=5;q.fire=1.8;q.fireIn=1.8;q.cannonHp=1800+(wave-1)*200;}
     }
+    if(index===19)plan.stoneVersion=1;
     return siegePlan(index,wave,plan);
   }
   function scout(index,wave,seed){
@@ -606,5 +614,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,cannonReload,cannonLesson,defenseName,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

@@ -1,3 +1,4 @@
+import {assertConvoyBudget} from './helpers/citadel-convoy-budget.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -11,6 +12,8 @@ for(const f of ['config','model','progress'])vm.runInContext(execFileSync('git',
 const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',ctx),entries=[],runs=[],paired=[],legacy=[],rewards=[],previews=[];let launched,victory;
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const a=C.encounter(level,wave,seed),b=old.C.encounter(level,wave,seed);
+ if(a.stoneVersion){assert.equal(level,19);assert.equal(a.stoneVersion,1);b.stoneVersion=1;}
+ if(a.convoyVersion){assertConvoyBudget(a,b,level,wave);continue;}
  if(a.siegeVersion)assertSiegeBudget(a,b,level,wave);
  else if(level===10){assert.equal(a.royalTempoVersion,1);const strength=plan=>copy(plan.queue.map(({at,lane,stage,flank,...q})=>q)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));assert.deepEqual(strength(a),strength(b));assert.deepEqual(copy(a.command??null),copy(b.command??null));}
  else assert.deepEqual(copy(a),copy(b));
