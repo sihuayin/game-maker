@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {assertSiegeBudget} from './helpers/citadel-siege-budget.mjs';
 import {model} from './helpers/citadel-simulation.mjs';
 import {assertRoyalBudget} from './helpers/citadel-royal-budget.mjs';
 import {assertMiddleBudget} from './helpers/citadel-middle-budget.mjs';
@@ -12,6 +13,7 @@ const old=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})'
 const ordinary=plan=>copy(plan.queue.filter(q=>!q.kind).map(({at,lane,flank,stage,...q})=>q)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
 for(let level=0;level<20;level++)for(let wave=1;wave<=3;wave++)for(const seed of [1,2,3,4]){
  const a=C.encounter(level,wave,seed),b=old.C.encounter(level,wave,seed);
+ if(a.siegeVersion){assertSiegeBudget(a,b,level,wave);continue;}
  if(a.royalVersion){assertRoyalBudget(a,b,level,wave);continue;}
  if(a.middleVersion){assertMiddleBudget(a,b,level,wave);continue;}
  if(a.bridgeVersion){assertBridgeBudget(a,b,level,wave);continue;}

@@ -1,0 +1,23 @@
+{
+  "method": "Actual generated wx bundle, naturally earned 14/15/16 checkpoints, simulated touches 568/667, atomic reward equip and cold resume. No gifted rank, phone or human claim.",
+  "rows": [
+    {
+      "width": 568,
+      "preview": true,
+      "result": "西路集火 · 废炮，停止投石",
+      "coldCharges": 1,
+      "rewardAtomic": true,
+      "growthLimit": 18,
+      "fracture": true
+    },
+    {
+      "width": 667,
+      "preview": true,
+      "result": "西路集火 · 废炮，停止投石",
+      "coldCharges": 1,
+      "rewardAtomic": true,
+      "growthLimit": 18,
+      "fracture": true
+    }
+  ]
+}

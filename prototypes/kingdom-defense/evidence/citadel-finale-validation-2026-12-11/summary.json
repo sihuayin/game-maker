@@ -1,0 +1,556 @@
+{
+  "baseline": "735854fc",
+  "method": "32 distinct passing checks across seven disposable source-copy batches, latest passing result for each test; not a single full historical-suite run. Final production-source core/refit and generated WeChat replay repeated after the recap fix. Earlier campaign batches retain their source hashes; subsequent app-only changes restored recap and prioritized real fracture feedback. No physical phone or human enjoyment or ad-fill claim.",
+  "distinctPassed": 32,
+  "distinctTotal": 32,
+  "batches": [
+    {
+      "id": "citadel-finale-campaign-20261211",
+      "date": "2026-12-11T06:21:54.250Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "c8c6603b8c4f967f4623ae8f025825ba962408112f4c5787043743583c107e42",
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        {
+          "test": "citadel-shared-assets.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.4
+        },
+        {
+          "test": "citadel-release.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 12.6
+        },
+        {
+          "test": "citadel-rocket-campaign.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 99.59
+        },
+        {
+          "test": "citadel-growth-payoff-campaign.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 100.08
+        },
+        {
+          "test": "citadel-expedition-tactics-campaign.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1210.95
+        }
+      ],
+      "exportComplete": true
+    },
+    {
+      "id": "citadel-finale-regression-20261211",
+      "date": "2026-12-11T06:52:26.400Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "42197508fe9e4c3fc95727eefdcb58fbba0465da215d5536aaf082bd7c2d286d",
+      "passed": 14,
+      "total": 14,
+      "checks": [
+        {
+          "test": "citadel-onboarding.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.51
+        },
+        {
+          "test": "citadel-growth-feedback.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.09
+        },
+        {
+          "test": "citadel-cannon-lesson.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 4.12
+        },
+        {
+          "test": "citadel-retry-pace.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 998.98
+        },
+        {
+          "test": "citadel-command.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 987.91
+        },
+        {
+          "test": "citadel-refit.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 2.47
+        },
+        {
+          "test": "citadel-command-payoff.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 5.42
+        },
+        {
+          "test": "citadel-expedition-pace.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 4.1
+        },
+        {
+          "test": "citadel-expedition-tactics.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 4.34
+        },
+        {
+          "test": "citadel-battle-intel.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 6.22
+        },
+        {
+          "test": "citadel-opening-loop.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 7.03
+        },
+        {
+          "test": "citadel-loot-feedback.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.25
+        },
+        {
+          "test": "citadel-middle-loop.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1926.6
+        },
+        {
+          "test": "citadel-royal-loop.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1857.66
+        }
+      ],
+      "exportComplete": true
+    },
+    {
+      "id": "citadel-finale-final-ui-20261211",
+      "date": "2026-12-11T06:53:40.406Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "e58e13f6941a9f3b5423d502fdfe6ba27d635b850481f1c5478c5513284428d1",
+      "passed": 11,
+      "total": 11,
+      "checks": [
+        {
+          "test": "citadel-growth-feedback.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.1
+        },
+        {
+          "test": "citadel-battle-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 952.09
+        },
+        {
+          "test": "citadel-refit-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 953.54
+        },
+        {
+          "test": "citadel-command-payoff.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 6.66
+        },
+        {
+          "test": "citadel-battle-intel.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 932.08
+        },
+        {
+          "test": "citadel-opening-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 3.83
+        },
+        {
+          "test": "citadel-bridge-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 27.58
+        },
+        {
+          "test": "citadel-loot-feedback.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.21
+        },
+        {
+          "test": "citadel-middle-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 816.79
+        },
+        {
+          "test": "citadel-royal-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 882.09
+        },
+        {
+          "test": "citadel-finale-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 933.45
+        }
+      ],
+      "exportComplete": true
+    },
+    {
+      "id": "citadel-finale-native-final-20261211",
+      "date": "2026-12-11T06:52:03.053Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "e58e13f6941a9f3b5423d502fdfe6ba27d635b850481f1c5478c5513284428d1",
+      "passed": 1,
+      "total": 1,
+      "checks": [
+        {
+          "test": "citadel-wechat.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1806.34
+        }
+      ],
+      "exportComplete": true
+    },
+    {
+      "id": "citadel-finale-native-feedback-20261211",
+      "date": "2026-12-11T06:21:23.884Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "0b007e1e6665ac356021a55114c65e01b590f4e69bac34bbdd7dbafe7101b60e",
+      "passed": 1,
+      "total": 1,
+      "checks": [
+        {
+          "test": "citadel-finale-wechat.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 12.47
+        }
+      ],
+      "exportComplete": true
+    },
+    {
+      "id": "citadel-finale-trial-check-20261211",
+      "date": "2026-12-11T06:51:35.254Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "f7c76c9a685ba1521fd99d80b43605dc600213c1f9ac2189624f85faac931daa",
+      "passed": 5,
+      "total": 5,
+      "checks": [
+        {
+          "test": "citadel-growth-payoff.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1.24
+        },
+        {
+          "test": "citadel-bridge-loop.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 43.59
+        },
+        {
+          "test": "citadel-middle-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 62.44
+        },
+        {
+          "test": "citadel-royal-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1072.65
+        },
+        {
+          "test": "citadel-finale-trial.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 2846.33
+        }
+      ],
+      "exportComplete": true
+    },
+    {
+      "id": "citadel-finale-final-core-20261211",
+      "date": "2026-12-11T06:59:20.710Z",
+      "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+      "sourceHash": "e58e13f6941a9f3b5423d502fdfe6ba27d635b850481f1c5478c5513284428d1",
+      "passed": 3,
+      "total": 3,
+      "checks": [
+        {
+          "test": "citadel-command.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 39.05
+        },
+        {
+          "test": "citadel-refit-campaign.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 75.88
+        },
+        {
+          "test": "citadel-finale-loop.test.mjs",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 100.42
+        }
+      ],
+      "exportComplete": true
+    }
+  ],
+  "checks": [
+    {
+      "batch": "citadel-finale-campaign-20261211",
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.4
+    },
+    {
+      "batch": "citadel-finale-campaign-20261211",
+      "test": "citadel-release.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 12.6
+    },
+    {
+      "batch": "citadel-finale-campaign-20261211",
+      "test": "citadel-rocket-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 99.59
+    },
+    {
+      "batch": "citadel-finale-campaign-20261211",
+      "test": "citadel-growth-payoff-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 100.08
+    },
+    {
+      "batch": "citadel-finale-campaign-20261211",
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1210.95
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.51
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.1
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-cannon-lesson.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.12
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-retry-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 998.98
+    },
+    {
+      "batch": "citadel-finale-final-core-20261211",
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 39.05
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.47
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-command-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 6.66
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-expedition-pace.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.1
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-expedition-tactics.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.34
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-battle-intel.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 932.08
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-opening-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.03
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-loot-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.21
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-middle-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1926.6
+    },
+    {
+      "batch": "citadel-finale-regression-20261211",
+      "test": "citadel-royal-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1857.66
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-battle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 952.09
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 953.54
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-opening-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.83
+    },
+    {
+      "batch": "citadel-finale-final-ui-20261211",
+      "test": "citadel-bridge-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 27.58
+    },
+    {
+      "batch": "citadel-finale-trial-check-20261211",
+      "test": "citadel-middle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 62.44
+    },
+    {
+      "batch": "citadel-finale-trial-check-20261211",
+      "test": "citadel-royal-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1072.65
+    },
+    {
+      "batch": "citadel-finale-trial-check-20261211",
+      "test": "citadel-finale-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2846.33
+    },
+    {
+      "batch": "citadel-finale-native-final-20261211",
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1806.34
+    },
+    {
+      "batch": "citadel-finale-native-feedback-20261211",
+      "test": "citadel-finale-wechat.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 12.47
+    },
+    {
+      "batch": "citadel-finale-trial-check-20261211",
+      "test": "citadel-growth-payoff.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.24
+    },
+    {
+      "batch": "citadel-finale-trial-check-20261211",
+      "test": "citadel-bridge-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 43.59
+    },
+    {
+      "batch": "citadel-finale-final-core-20261211",
+      "test": "citadel-refit-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 75.88
+    },
+    {
+      "batch": "citadel-finale-final-core-20261211",
+      "test": "citadel-finale-loop.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 100.42
+    }
+  ],
+  "supersededFailures": [
+    "Original cannon-budget assumptions updated to allow explicitly authored map14/15 arrival order; strict army/strength comparisons remain.",
+    "Old command matrix no longer has a strict worse-order witness: permits equality. New finale and existing royal/refit comparisons check meaningful timing/choice outcomes.",
+    "Native tests caught hidden fracture feedback and replacement of ordinary full battle recap; both fixed and respective generated-bundle suites passed."
+  ]
+}

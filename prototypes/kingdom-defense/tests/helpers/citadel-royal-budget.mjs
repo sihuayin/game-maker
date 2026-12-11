@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 const copy=x=>JSON.parse(JSON.stringify(x));
 export function assertRoyalBudget(plan,base,index,wave){
- assert.ok([10,11,12].includes(index));assert.equal(plan.royalVersion,1);assert.equal(plan.pacingVersion,1);assert.equal(plan.queue.length,base.queue.length);
+ assert.ok([10,11,12].includes(index));assert.equal(plan.royalVersion,1);assert.equal(plan.pacingVersion,1);if(index===10)assert.equal(plan.royalTempoVersion,1);assert.equal(plan.queue.length,base.queue.length);
  const expected=copy(base.queue);
  if(index===10&&wave===3)for(const q of expected.filter(q=>q.elite))q.hp=Math.round(q.hp*2.2);
  if(index===11&&wave===3){const q=expected.find(q=>q.kind);q.rush={windup:6,speed:110};q.impact=16;}

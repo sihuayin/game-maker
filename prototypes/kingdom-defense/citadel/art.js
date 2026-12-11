@@ -404,7 +404,7 @@ const CitadelArt = (() => {
         if(!reduced)for(let i=0;i<7;i++){const a=i*Math.PI*2/7;c.fillStyle=i%2?'#e8c184':'#ffdf99';c.fillRect(f.x+Math.cos(a)*t*48,f.y+Math.sin(a)*t*48-12*Math.sin(t*Math.PI),4,4);}
         if(canLabel&&(f.kills??0)>=2){label(c,`${f.kind==='rocket-blast'?'火箭':'炮击'}${f.kills}杀`,f.x,f.y-35-t*15,20,KINGDOM_UI.gold);textCells.add(cell);}
       }
-      if(f.kind==='stone-shot'&&Number.isFinite(f.tx)){c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo((f.x+f.tx)/2,(f.y+f.ty)/2-70,f.tx,f.ty);c.stroke();}
+      if(f.kind==='stone-shot'&&Number.isFinite(f.tx)){c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo((f.x+f.tx)/2,(f.y+f.ty)/2-70,f.tx,f.ty);c.stroke();if(f.flight){const t=1-f.remaining/f.life,x=f.x+(f.tx-f.x)*t,y=f.y+(f.ty-f.y)*t-140*t*(1-t);c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fill();}}
       if(f.kind==='summon'&&canLabel){label(c,'援军出动',f.x,f.y-34-t*12,14);textCells.add(cell);}
       if(['fracture','relay','freeze'].includes(f.kind)&&canLabel){label(c,{fracture:'裂损 · 车架重创',relay:'殉爆接力',freeze:'寒霜冻结'}[f.kind],f.x,f.y-35-t*12,14,color);textCells.add(cell);}
       if(f.kind==='break'){if(canLabel){label(c,f.order?(f.stoppedRush?'集火破盾 · 冲锋中止':f.name==='号角'?'集火断援':f.name==='投石架'?'集火废炮':f.name==='木盾'?'集火破盾':'集火拆车'):f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,16);textCells.add(cell);}c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<(reduced?2:5);i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
