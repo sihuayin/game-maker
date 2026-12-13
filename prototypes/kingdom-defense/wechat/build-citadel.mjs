@@ -39,7 +39,9 @@ let loading=false,started=false,failed=false;
 function loadingScreen(message){const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#263d32';ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#fff0c6';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText(message,r.width/2,r.height/2);}
 function start(){
 ${sources.join('\n;\n')}
-CitadelApp.start({document,window,Image,localStorage,requestAnimationFrame:fn=>requestAnimationFrame(fn),assetPath:file=>'resources/assets/'+file,playtest:wx.getLaunchOptionsSync?.()?.query?.playtest==='1'});
+const query=wx.getLaunchOptionsSync?.()?.query;
+const siegeGrowth=${process.env.KINGDOM_CITADEL_SIEGE_GROWTH==='1'}||query?.siegeGrowth==='1';
+CitadelApp.start({document,window,Image,localStorage,requestAnimationFrame:fn=>requestAnimationFrame(fn),assetPath:file=>'resources/assets/'+file,playtest:!siegeGrowth&&query?.playtest==='1',siegeGrowth});
 }
 function load(){if(loading||started)return;loading=true;failed=false;loadingScreen('正在准备城防…');
 try{wx.loadSubpackage({name:'battle-assets',success(){loading=false;started=true;start();},fail(){loading=false;failed=true;loadingScreen('资源加载失败，点击重试');}});}

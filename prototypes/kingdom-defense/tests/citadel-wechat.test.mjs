@@ -15,8 +15,8 @@ try {
   vm.runInContext(await readFile(new URL('../citadel/progress.js',import.meta.url),'utf8'),routeScope);
   const {C,M,P}=vm.runInContext('({C:CitadelConfig,M:CitadelModel,P:CitadelProgress})',routeScope);
   let refuse=false;
-  async function launch(width=667,height=375,packageFail=false,isolated=false) {
-    const selectedKey=isolated?key+'-playtest':key;
+  async function launch(width=667,height=375,packageFail=false,isolated=false,siegeGrowth=false) {
+    const selectedKey=key+(siegeGrowth?'-siege-growth':isolated?'-playtest':'');
     let frames=[],draws=[],translations=[],scales=[],time=0,audioTime=0,errors=[],images=[],sounds=[],mapCastle=null;const handlers={};
     const ctx=new Proxy({clearRect(){draws=[];translations=[];scales=[];mapCastle=null;},translate(x,y){translations.push([x,y]);},scale(x,y){scales.push([x,y]);},fillText(t,x,y){draws.push({t:String(t),x,y});},fillRect(x,y,w,h){if(this.fillStyle==='#a8e5df'&&w===6&&h===6)mapCastle={x:x+3,y:y+3};},measureText:t=>({width:String(t).length*7}),createPattern:()=>({}),
       roundRect(x,y,w,h){if(![x,y,w,h].every(Number.isFinite)||w<0||h<0)errors.push([x,y,w,h]);}}, {get:(t,k)=>t[k]??(()=>{})});
@@ -26,7 +26,7 @@ try {
       getStorageSync:k=>storage.get(k)??'',setStorageSync(k,v){if(refuse)throw new Error('full');storage.set(k,v);},
       loadSubpackage({success,fail}){queueMicrotask(()=>packageFail?fail():success());},
       createImage(){const i={width:128,height:128};Object.defineProperty(i,'src',{set(v){images.push(v);queueMicrotask(()=>i.onload?.());}});return i;},
-      getLaunchOptionsSync:()=>({query:isolated?{playtest:'1'}:{}}),showShareMenu(){},onShareAppMessage(){},
+      getLaunchOptionsSync:()=>({query:siegeGrowth?{siegeGrowth:'1'}:isolated?{playtest:'1'}:{}}),showShareMenu(){},onShareAppMessage(){},
       createInnerAudioContext:()=>({onError(){},stop(){},play(){sounds.push(this.src);},pause(){},destroy(){}}),setInnerAudioOption(){}};
     for(const event of ['TouchStart','TouchEnd','TouchMove','TouchCancel','Hide','Show','WindowResize'])wx['on'+event]=fn=>handlers[event]=fn;
     const scope=vm.createContext({wx,console,Date:class extends Date{static now(){return 1765296000000+audioTime;}},queueMicrotask,setTimeout,clearTimeout,requestAnimationFrame:fn=>frames.push(fn)});
@@ -50,6 +50,17 @@ try {
   // Generated native UI uses the selected formation and one factual result
   // mark, including compact landscape. No synthetic history is a player claim.
   const initialSave=storage.get(key);
+  let field=await launch(568,320,false,false,true);
+  assert.ok(field.value().fieldRecords);
+  field.tap('迎击第1波');
+  for(let i=0;i<1800&&!field.labels().includes('装填提速');i++)field.step();
+  assert.ok(field.labels().includes('装填提速'),'native canvas shows the in-wave promotion');
+  assert.equal(field.value().active.phase,'wave');assert.equal(field.value().speed,1);
+  field.handlers.Hide();
+  field=await launch(568,320,false,false,true);
+  assert.ok(field.labels().includes('继续战斗'));
+  assert.equal(field.value().speed,1);
+  assert.equal(storage.get(key),initialSave);
   // Build both early checkpoints from actual earned rewards, then exercise
   // the generated touch UI. These are not granted-capability fixtures.
   const earlyMem=new Map(),earlyStore=P.create({getItem:k=>earlyMem.get(k)??null,setItem:(k,v)=>earlyMem.set(k,v)},()=>2),earlyEntries=[];let earlyProfile=earlyStore.load();

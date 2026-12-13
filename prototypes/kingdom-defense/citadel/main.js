@@ -27,10 +27,12 @@ function syncCitadelControls(controls, summary) {
   }));
   citadelStatus.textContent = summary;
 }
+const citadelQuery=new URLSearchParams(window.location.search);
 citadelApplication = CitadelApp.start({
   document, window, Image,
   localStorage: {getItem: key => window.localStorage.getItem(key), setItem: (key, value) => window.localStorage.setItem(key, value)},
   requestAnimationFrame: fn => requestAnimationFrame(fn),
   onControls: syncCitadelControls,
-  playtest: new URLSearchParams(window.location.search).get('playtest')==='1',
+  playtest: citadelQuery.get('playtest')==='1'&&!citadelQuery.has('siegeGrowth'),
+  siegeGrowth: citadelQuery.get('siegeGrowth')==='1',
 });

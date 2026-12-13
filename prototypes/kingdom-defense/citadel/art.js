@@ -172,7 +172,7 @@ const CitadelArt = (() => {
     }
     if(s.loadout.item!=='none') {
       const color=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':KINGDOM_UI.gold;
-      drawKingdomGlyph(c,{frost:'frost',breaker:'pierce',bomb:'blast'}[s.loadout.item],-43,59,19,color);
+      drawKingdomGlyph(c,{frost:'frost',breaker:'pierce',bomb:'blast',splinter:'blast'}[s.loadout.item],-43,59,19,color);
       if(CitadelConfig.itemRank(s.loadout)>1){c.fillStyle=KINGDOM_UI.gold;for(const x of [-48,-41])c.fillRect(x,73,4,4);}
     }
     if((s.rockets?.ammo??0)>0){
@@ -236,8 +236,8 @@ const CitadelArt = (() => {
     if(m.fire&&parked){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['break','machine-break','explosion','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
-    const weight=f=>['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const important=new Set(['field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
       const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
@@ -383,6 +383,33 @@ const CitadelArt = (() => {
     for(const f of planning?[]:visibleEffects(s.effects,reduced)) {
       const cell=`${Math.round(f.x/140)},${Math.round(f.y/90)}`,canLabel=!textCells.has(cell);
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
+      if(f.kind==='field-upgrade'){
+        c.save();c.translate(f.x,f.y);
+        const rise=reduced?.65:Math.min(1,t*5),fade=Math.max(0,1-t*1.35);
+        c.globalAlpha=fade;c.strokeStyle='#ffdd83';c.lineWidth=3;
+        c.beginPath();c.ellipse(0,5,42+28*rise,20+8*rise,0,0,Math.PI*2);c.stroke();
+        if(!reduced)for(let i=-2;i<=2;i++){
+          const x=i*19,y=6-Math.abs(i)*5,h=(70-Math.abs(i)*15)*rise;
+          c.fillStyle=i%2?'#ffba60':'#ffdc87';c.beginPath();c.moveTo(x-13,y);
+          c.quadraticCurveTo(x-14,y-h*.4,x+i*5,y-h);
+          c.quadraticCurveTo(x+8,y-h*.32,x+13,y);c.closePath();c.fill();
+          c.fillStyle='#fff1b4';c.beginPath();c.moveTo(x-6,y);c.lineTo(x+2,y-h*.68);c.lineTo(x+7,y);c.closePath();c.fill();
+        }
+        c.globalAlpha=Math.min(1,f.remaining*4);
+        label(c,f.title,0,-75,23,KINGDOM_UI.gold);label(c,f.detail,0,-51,15,KINGDOM_UI.cream);c.restore();
+        textCells.add(cell);continue;
+      }
+      if(f.kind==='shield-splinters'||f.kind==='rush-braked'){
+        const wood=f.kind==='shield-splinters',radius=wood?f.radius:43,spread=reduced?.7:.25+t*.65;
+        c.save();c.translate(f.x,f.y);c.strokeStyle=wood?'#e9b974':'#c0f2e5';c.fillStyle=wood?'#f6d39a':'#e2fff7';c.lineWidth=2.5;
+        c.beginPath();c.ellipse(0,4,radius*spread,radius*spread*.54,0,0,Math.PI*2);c.stroke();
+        for(let i=0;i<(reduced?4:9);i++){
+          const a=i*Math.PI*2/9,x=Math.cos(a)*radius*spread,y=Math.sin(a)*radius*spread*.56-12*Math.sin(t*Math.PI);
+          c.beginPath();c.moveTo(x+Math.cos(a)*16,y+Math.sin(a)*8);c.lineTo(x-6,y+3);c.lineTo(x-3,y-5);c.closePath();c.fill();
+        }
+        if(canLabel){label(c,wood?(f.kills?`碎盾击败${f.kills}兵`:'碎盾弹头'):'寒霜断冲',0,-38,18);textCells.add(cell);}
+        c.restore();continue;
+      }
       if(f.kind==='rocket-crate'){
         const p=reduced?1:1-Math.pow(1-t,2),x=f.x+(f.tx-f.x)*p,y=f.y+(f.ty-f.y)*p-(reduced?0:Math.sin(t*Math.PI)*35);
         c.save();c.translate(x,y);c.scale(1,1/projection);box(c,0,0,29,23,'#8a633b','#e0c17d');c.strokeStyle='#d6b373';c.lineWidth=2;c.strokeRect(-10,-8,20,16);rocket(c,0,0,-.6,.45);c.restore();label(c,'炼金火箭弹 · 装填×3',f.tx,f.ty-65,16,KINGDOM_UI.gold);continue;
