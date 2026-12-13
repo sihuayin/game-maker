@@ -23,6 +23,7 @@ function orders(style,seed){
   let rng=seed,ready=0,seen=new Map();
   const early=commandController(M);
   return s=>{
+    if(style==='normal'&&!s.assault?.expedition)return early(s);
     if(!s.command?.charges||s.command.remaining||s.phase!=='wave')return;
     if(style==='random'){
       if(s.clock<ready)return;
@@ -32,7 +33,6 @@ function orders(style,seed){
       ready=s.clock+4;
       return {lane:pick(options).lane,focus:pick(focus)};
     }
-    if(!s.assault?.expedition)return early(s);
     const parts=M.activeParts(s).filter(({p})=>M.withinRange(s,p));
     const threats=parts.filter(({p,m})=>s.level===16?p.kind==='horn':s.level===18?
       p.kind==='shield'&&m.rush?.phase==='windup'||p.kind==='horn':p.kind==='cannon');
@@ -57,17 +57,40 @@ for(const seed of seeds){
     const entry=storage(seed,p).store.launch(i);
     const gear=i>=15?targetGear[i-15]:[6,11].includes(i)?'siege':i===12?'swarm':'control';
     const prepared=i>=15?fitKit(entry,seed,gear):entry;
-    const right=fight(prepared,seed,{gear:i<15?gear:undefined,onTick:i>=15?record:undefined,orderPolicy:i>=15?orders('normal',seed):undefined});
+    const cutReinforcements=s=>{
+      if(s.wave===3&&M.activeParts(s).some(({p})=>p.kind==='horn'&&M.withinRange(s,p)))M.rally(s);
+    };
+    const right=fight(prepared,seed,{gear:i<15?gear:undefined,
+      onTick:i>=15?record:i===8?cutReinforcements:undefined,
+      orderPolicy:i>=15?orders('normal',seed):undefined});
     assert.equal(right.s.phase,'won',JSON.stringify({seed,level:i+1,lives:right.s.lives,gear}));
     if(i===16)assert.equal(right.p.arsenal.ranks.bomb,2);
     if(i===18)assert.equal(right.p.arsenal.ranks.frost,2);
     if(i===19){finalProfile??=right.p;fortress??=prepared;assert.ok(right.s.machines.some(m=>m.flagship&&m.dead));}
     const row={seed,level:i+1,prepared:right.s.lives};
-    if(seed===2||seed===1997||[16,18,19].includes(i)){
-      for(const style of ['idle','random','normal']){
-        const run=fight(entry,seed,{autoplay:style==='idle',customOpening:style==='random',orderPolicy:orders(style,seed)});
-        row[style]=run.s.lives;
-      }
+    for(const style of ['idle','random','normal','immediate','timed']){
+      // Idle, immediate and timed keep the same aim and equipment throughout.
+      // Random also tries the button at irregular intervals. The separate
+      // matched-kit comparison below isolates commands without any rallies.
+      const burst=style==='immediate'||style==='timed';
+      let rng=seed,attempt=0;
+      const onTick=s=>{
+        if(style==='random'){
+          if(s.phase!=='wave'||s.clock<attempt)return;
+          rng=(Math.imul(rng,1664525)+1013904223)>>>0;
+          attempt=s.clock+2+rng%6;
+          M.rally(s);
+          return;
+        }
+        if(!M.canRally(s))return;
+        const near=s.enemies.filter(e=>!e.dead&&M.withinRange(s,e));
+        if(style==='immediate'||near.filter(e=>e.elite).length>=3||near.length>=10||
+          s.machines.some(m=>!m.dead&&(m.rush?.phase==='windup'||m.fire&&m.d===m.stopD||m.spawnArmed&&m.parts.some(p=>p.kind==='horn'&&!p.dead))))M.rally(s);
+      };
+      const run=fight(entry,seed,{autoplay:style==='idle'||burst,customOpening:style==='random',
+        orderPolicy:orders(style,seed),onTick:burst||style==='random'?onTick:undefined});
+      if(burst)row[style+'Uses']=run.s.morale.uses;
+      row[style]=run.s.lives;
     }
     if([16,18,19].includes(i)){
       for(const kit of kits){
@@ -91,7 +114,17 @@ for(const level of [17,19,20]){
   assert.ok(wins('normal')>wins('random'));
   assert.ok(wins('idle')<=({17:6,19:3,20:1})[level]);
 }
-console.log('policies',JSON.stringify(audit.filter(r=>[2,1997].includes(r.seed))));
+for(let i=1;i<=20;i++){
+  const rows=audit.filter(r=>r.level===i);
+  const tally=key=>rows.filter(r=>r[key]>0).length;
+  console.log('map',i,...['idle','random','normal','prepared','immediate','timed'].map(tally),'uses',rows.map(r=>r.immediateUses).join('/'));
+}
+assert.ok(audit.filter(r=>r.immediateUses>=2&&r.immediateUses<=4).length>=audit.length*.9);
+for(const level of [3,5,10,15,19,20]){
+  const rows=audit.filter(r=>r.level===level);
+  assert.ok(rows.every(r=>r.idle===0)&&rows.some(r=>r.normal>0),'unattended breakthrough on '+level);
+}
+console.log('policies',JSON.stringify(audit));
 console.log('paired',JSON.stringify(pairs));
 
 // Every highlight must be reachable without a granted inventory. Resuming
@@ -192,6 +225,66 @@ for(const scene of ['session','iron','horns','relay','pursuit','freeze','finale'
   if(scene==='finale')assert.ok(p.active.machines.some(m=>m.flagship));
 }
 
+// Start with earned equipment and charge from wave two. No command, respec,
+// or extra reward distinguishes the three runs. Only the timing changes.
+function trialRally(query=''){
+  const url=new URL('http://localhost/?field=1&scene=rally'+query);
+  const p=trial(url,{getElementById:el,createTextNode:el,createElement:el},{},class{},1280,720,{start(){}});
+  assert.ok(P.valid(p));
+  return p;
+}
+const rallyProfile=trialRally(),prepare=trialRally('&moment=prepare');
+assert.ok(M.canRally(rallyProfile.active)&&M.canRally(trialRally('&gear=control').active));
+assert.equal(prepare.active.morale.points,prepare.active.morale.cost);
+function rallyWave(policy){
+  const s=M.restore(prepare.active);
+  assert.ok(M.begin(s,prepare));
+  assert.ok(!M.rally(s));
+  assert.equal(s.morale.points,prepare.active.morale.points);
+  while(s.phase==='approach')M.advance(s,.02);
+  assert.ok(!M.threats(s).length&&!M.rally(s));
+  for(let i=0;i<4000&&['approach','wave'].includes(s.phase);i++){
+    if(!s.morale.uses&&M.canRally(s)&&(policy==='early'||policy==='late'&&s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).length>=4)){
+      assert.ok(M.rally(s));
+    }
+    M.advance(s,.02);
+  }
+  assert.ok(['recovery','won','lost'].includes(s.phase),s.phase);
+  return s;
+}
+const idle=rallyWave('idle'),early=rallyWave('early'),late=rallyWave('late');
+console.log('rally timing', [idle,early,late].map(s=>[s.lives,s.morale.uses,s.morale.kills,s.stats.cannonShots]));
+assert.equal(early.morale.uses,1);
+assert.equal(late.morale.uses,1);
+assert.ok(late.lives>=Math.max(early.lives,idle.lives)+12);
+assert.ok(late.morale.kills>early.morale.kills&&late.stats.shots>idle.stats.shots&&late.stats.cannonShots>idle.stats.cannonShots);
+const liveBurst=M.restore(rallyProfile.active);
+assert.ok(M.rally(liveBurst)&&!M.rally(liveBurst));
+assert.equal(liveBurst.cooldown,0);
+assert.equal(liveBurst.cannonReadyAt,liveBurst.clock);
+for(let i=0;i<199;i++)M.advance(liveBurst,.02);
+assert.ok(M.rallying(liveBurst)&&liveBurst.morale.kills>0);
+assert.equal(liveBurst.morale.points,0);
+M.advance(liveBurst,.02);
+assert.ok(!M.rallying(liveBurst));
+const legacy=copy(rallyProfile.active);
+delete legacy.morale;delete legacy.assault.eliteDamage;
+assert.ok(M.valid(legacy)&&!M.rally(legacy));
+for(const bad of [{points:99999},{until:rallyProfile.active.clock+5},{uses:-1},{kills:1e7}]){
+  const invalid=copy(rallyProfile.active);
+  Object.assign(invalid.morale,bad);assert.ok(!M.valid(invalid));
+}
+const touch=await sourceUI({siegeGrowth:true,memory:storage(2,rallyProfile).data});
+assert.throws(()=>touch.control('rally'),/unavailable/);
+touch.touch('resume');
+touch.touch('rally',{dx:50});
+touch.touch('rally',{cancel:true});
+assert.equal(touch.value().active.morale.uses,0);
+touch.touch('rally');
+assert.equal(touch.value().active.morale.uses,1);
+assert.match(touch.summary(),/双倍装填剩4秒/);
+assert.throws(()=>touch.control('rally'),/unavailable/);
+
 const dir=await mkdtemp(path.join(tmpdir(),'citadel-field-preview-'));
 try{
   execFileSync(process.execPath,[new URL('../wechat/build-citadel.mjs',import.meta.url).pathname],{
@@ -207,6 +300,17 @@ try{
     const saved=copy(ui.value().active);
     ui=await start();
     assert.deepEqual(ui.value().active,saved);
+    assert.deepEqual(ui.errors,[]);
+    memory.set(key,JSON.stringify(rallyProfile));ui=await start();
+    ui.tap('继续战斗');ui.tap('王国齐射');
+    assert.equal(ui.value().active.morale.uses,1);
+    ui.step();ui.step();ui.handlers.Hide();
+    const during=copy(ui.value().active);
+    assert.ok(M.rallying(during));
+    ui=await start();
+    assert.deepEqual(ui.value().active,during);
+    ui.tap('继续战斗');ui.step();ui.step();
+    assert.ok(ui.labels().some(t=>t.includes('加速中')));
     assert.deepEqual(ui.errors,[]);
     memory.set(key,JSON.stringify(finalProfile));ui=await start();
     assert.ok(ui.labels().some(t=>t.includes('王国守护者勋章')));

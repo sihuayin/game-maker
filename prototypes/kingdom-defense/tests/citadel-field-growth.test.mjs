@@ -67,7 +67,7 @@ function frostRecovery(useSecond){
   let first=false;
   return s=>{
     if(s.wave!==3||s.phase!=='wave'||!s.command?.charges)return null;
-    const ram=s.machines.find(m=>!m.dead&&m.rush?.phase==='windup'&&m.impact===28);
+    const ram=s.machines.find(m=>!m.dead&&m.rush?.phase==='windup'&&m.impact===30);
     if(!ram)return null;
     if(!first){
       const flank=s.enemies.find(e=>e.type==='runner'&&e.elite&&e.lane!==ram.lane&&M.withinRange(s,e));
@@ -88,7 +88,7 @@ for(const [index,seed] of [[0,1],[1,2],[2,3],[3,4],[4,13],[5,66],[6,1997],[7,847
   for(const level of [3,4,5,6]){
     const entry=storage(seed,p).store.launch(level);
     if(level===3||level===5){
-      const easy=fight(entry,seed,{autoplay:true});
+      const easy=fight(entry,seed,level===3?{autoplay:true}:{gear:'control'});
       assert.equal(easy.s.phase,'won');
       p=easy.p;
       continue;
@@ -120,7 +120,7 @@ for(const [index,seed] of [[0,1],[1,2],[2,3],[3,4],[4,13],[5,66],[6,1997],[7,847
         const flankOnly=fight(same,seed,{orderPolicy:frostRecovery(false)});
         const saved=fight(same,seed,{orderPolicy:frostRecovery(true)});
         assert.ok(idle.s.lives<=13&&right.s.lives>idle.s.lives);
-        assert.ok(idle.s.events.some(e=>e.kind==='vehicle-impact'&&e.damage===17),'ordinary frost weakens the blow');
+        assert.ok(idle.s.events.some(e=>e.kind==='vehicle-impact'&&e.damage===18),'ordinary frost weakens the blow');
         assert.equal(saved.s.stats.commands,2);
         assert.ok(saved.s.lives>=20&&saved.s.lives>flankOnly.s.lives,`the second order saves the flank-first defence, seed ${seed}: ${flankOnly.s.lives} → ${saved.s.lives}`);
         assert.ok(saved.p.unlocks.includes('splinter'),'both kinds of interruption earn the drop');
@@ -161,7 +161,9 @@ for(const [n,seed] of [[0,1],[1,2],[3,4],[6,1997]]){
   assert.ok(fitted.s.stats.splinterHits>=7&&fitted.s.stats.splinterKills>=5);
   assert.equal(plain.s.stats.splinterHits,undefined);
   const nine=fitKit(storage(seed,fitted.p).store.launch(8),seed,'swarm');
-  const crowd=fight(nine,seed,{autoplay:true});
+  const crowd=fight(nine,seed,{onTick:s=>{
+    if(s.wave===3&&M.activeParts(s).some(({p})=>p.kind==='horn'&&M.withinRange(s,p)))M.rally(s);
+  }});
   assert.equal(crowd.s.phase,'won');
   assert.equal(crowd.s.stats.peakRoads,4);
   assert.ok(crowd.s.stats.maxCannonKills>=4);
@@ -170,7 +172,7 @@ for(const [n,seed] of [[0,1],[1,2],[3,4],[6,1997]]){
   const precision=fitKit(ten,seed,'control'),scatter=fitKit(ten,seed,'swarm');
   const idle=fight(precision,seed,{autoplay:true});
   const cut=fight(precision,seed);
-  const clear=fight(scatter,seed,{autoplay:true});
+  const clear=fight(scatter,seed);
   assert.equal(cut.s.phase,'won');
   assert.ok(cut.s.stats.reinforcements+12<=idle.s.stats.reinforcements);
   assert.ok(cut.s.lives>idle.s.lives);
@@ -212,7 +214,9 @@ function chapterOrders(level,policy){
 function compareChapter(entry,seed,kit,policy){
   let prepared=fitKit(entry,seed,kit==='splinter'?'control':kit);
   if(kit==='splinter')prepared=storage(seed,prepared).store.equip(prepared.active,'item','splinter').profile;
-  return fight(prepared,seed,{orderPolicy:chapterOrders(entry.active.level,policy),resetFinalFocus:true});
+  return fight(prepared,seed,{orderPolicy:chapterOrders(entry.active.level,policy),resetFinalFocus:true,onTick:s=>{
+    if(s.level===10&&s.wave===3&&policy==='right'&&s.enemies.some(e=>e.elite&&M.withinRange(s,e)))M.rally(s);
+  }});
 }
 const chapterChecks=[];
 let chapterReward;
@@ -282,7 +286,12 @@ console.log('Citadel chapter: flanks, splinter and iron, clear, twin guns, first
 for(const [p,seed,gear] of [[wins[1],2,'control'],[wins[6],1997,'swarm']]){
   let profile=p;
   for(let level=3;level<C.levels.length;level++){
-    const r=fight(storage(seed,profile).store.launch(level),seed,{gear});
+    const r=fight(storage(seed,profile).store.launch(level),seed,{gear,onTick:s=>{
+      if(s.wave!==3||!M.canRally(s))return;
+      if([5,10].includes(level)&&s.enemies.some(e=>e.elite&&M.withinRange(s,e))||
+        level===8&&M.activeParts(s).some(({p})=>p.kind==='horn'&&M.withinRange(s,p))||
+        level===15&&s.machines.some(m=>!m.dead&&M.withinRange(s,m)))M.rally(s);
+    }});
     assert.equal(r.s.phase,'won',`natural ${gear} campaign, map ${level+1}`);
     profile=r.p;
   }

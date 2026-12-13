@@ -24,13 +24,13 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261213-expedition"></script>
-  <script src="citadel/model.js?v=20261213-expedition"></script>
-  <script src="citadel/progress.js?v=20261213-expedition"></script>
+  <script src="citadel/config.js?v=20261213-rally"></script>
+  <script src="citadel/model.js?v=20261213-rally"></script>
+  <script src="citadel/progress.js?v=20261213-rally"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261213-expedition"></script>
-  <script src="citadel/app.js?v=20261213-expedition"></script>
+  <script src="citadel/art.js?v=20261213-rally"></script>
+  <script src="citadel/app.js?v=20261213-rally"></script>
   <script>
 // Run the real campaign in memory. Trial checkpoints never grant growth or
 // touch either formal or playtest browser storage.
@@ -71,6 +71,11 @@ for(let level=0;level<=scene.level&&!found;level++){
    nextOrder=s.clock+1;const kind=level===6?'shield':level===2?(scene.field&&s.wave===3?'cannon':'horn'):scene.field&&level===4?'cannon':null,t=kind&&CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(level!==6||m.rush?.phase==='windup'));
    const runner=level===5&&s.enemies.filter(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)).sort((a,b)=>Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];
    if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}else if(runner)CitadelModel.selectLane(s,runner.lane);
+  }
+  // Earn earlier maps using only actions the player can take.
+  if(s.morale&&s.phase==='wave'&&s.wave===3){
+    if(level===8)CitadelModel.focus(s,'horn');
+    if(level===8&&s.machines.some(m=>m.parts.some(p=>p.kind==='horn'&&CitadelModel.withinRange(s,p))))CitadelModel.rally(s);
   }
   const phase=s.phase;CitadelModel.advance(s,.02);
   const ready=sceneId==='bombard'||sceneId==='relief'?CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='bombard'?'cannon':'horn')&&CitadelModel.withinRange(s,p)):sceneId==='splinters'?CitadelModel.activeParts(s).some(({p,m})=>m.type==='ram'&&p.kind==='shield'&&CitadelModel.withinRange(s,p)):sceneId==='flank'||sceneId==='training'?s.enemies.some(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)):sceneId==='cannon'?(s.stats.cannonShots??0)>0:s.machines.some(m=>m.rush?.phase==='windup');

@@ -24,25 +24,25 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261213-expedition"></script>
-  <script src="citadel/model.js?v=20261213-expedition"></script>
-  <script src="citadel/progress.js?v=20261213-expedition"></script>
+  <script src="citadel/config.js?v=20261213-rally"></script>
+  <script src="citadel/model.js?v=20261213-rally"></script>
+  <script src="citadel/progress.js?v=20261213-rally"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261213-expedition"></script>
-  <script src="citadel/app.js?v=20261213-expedition"></script>
+  <script src="citadel/art.js?v=20261213-rally"></script>
+  <script src="citadel/app.js?v=20261213-rally"></script>
   <script>
 // Earn real prior maps in isolated memory; the player build's rules run here.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
 const field=trialParams.get('field')==='1';
-const scenes={...(field?{session:{level:0,wave:1,title:'从第1关开始'},victory:{level:19,wave:3,title:'王国守护者'}}:{}),iron:{level:15,wave:1,title:'铁矢裂损'},horns:{level:16,wave:3,title:'双角取舍'},relay:{level:17,wave:1,title:'殉爆接力'},pursuit:{level:18,wave:3,title:'护送追兵'},freeze:{level:19,wave:1,title:'寒霜冻结'},finale:{level:19,wave:3,title:'远征决战'},reward17:{level:16,wave:3,title:'殉爆Ⅱ凯旋'},reward19:{level:18,wave:3,title:'寒霜Ⅱ凯旋'},loss:{level:19,wave:3,title:'失守换装'}};
+const scenes={...(field?{session:{level:0,wave:1,title:'从第1关开始'},rally:{level:5,wave:3,title:'王国齐射'},victory:{level:19,wave:3,title:'王国守护者'}}:{}),iron:{level:15,wave:1,title:'铁矢裂损'},horns:{level:16,wave:3,title:'双角取舍'},relay:{level:17,wave:1,title:'殉爆接力'},pursuit:{level:18,wave:3,title:'护送追兵'},freeze:{level:19,wave:1,title:'寒霜冻结'},finale:{level:19,wave:3,title:'远征决战'},reward17:{level:16,wave:3,title:'殉爆Ⅱ凯旋'},reward19:{level:18,wave:3,title:'寒霜Ⅱ凯旋'},loss:{level:19,wave:3,title:'失守换装'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'relay',scene=scenes[sceneId];
-const trialMoment=sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['relay','reward19'].includes(sceneId)?'swarm':sceneId==='iron'?'siege':'control';
+const trialMoment=sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):sceneId==='rally'?'swarm':['relay','reward19'].includes(sceneId)?'swarm':sceneId==='iron'?'siege':'control';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
 for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);url.searchParams.delete('moment');if(field)url.searchParams.delete('gear');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 5px';banner.append(a);}
 if([568,667].includes(trialWidth)){const c=document.getElementById('game');c.style.width=trialWidth+'px';c.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';banner.style.whiteSpace='nowrap';}
-else if(innerWidth<900||innerHeight<500)banner.style.display='none';
+else if(innerWidth<980||innerHeight<500)banner.style.display='none';
 else{
  // Keep desktop-only scene shortcuts outside the game canvas and touch area.
  const c=document.getElementById('game');
@@ -76,9 +76,15 @@ for(let level=0;level<=scene.level&&!found;level++){
    }else if(runner)CitadelModel.selectLane(s,runner.lane);
   }
   if(!field&&chosen&&sceneId==='pursuit'&&trialMoment==='result')CitadelModel.focus(s,'horn');
+  // Earn earlier maps using only actions the player can take.
+  if(s.morale&&s.phase==='wave'&&s.wave===3){
+    if(level===8)CitadelModel.focus(s,'horn');
+    if(level===13)CitadelModel.focus(s,'cannon');
+    if(level===8&&s.machines.some(m=>m.parts.some(p=>p.kind==='horn'&&CitadelModel.withinRange(s,p))))CitadelModel.rally(s);
+  }
   const phase=s.phase;CitadelModel.advance(s,.02);
   const result=CitadelModel.commandResult(s),notice=CitadelModel.dismantleNotice(s),showcase=CitadelModel.showcaseNotice(s),events=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1);
-  const battle=field&&sceneId==='pursuit'?s.machines.some(m=>m.rush?.phase==='windup'):['iron','relay','freeze'].includes(sceneId)?showcase?.fulfilled:CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='horns'||sceneId==='pursuit'?'horn':'cannon')&&CitadelModel.withinRange(s,p));
+  const battle=sceneId==='rally'?CitadelModel.canRally(s)&&s.enemies.filter(e=>e.elite&&CitadelModel.withinRange(s,e)).length>=4:field&&sceneId==='pursuit'?s.machines.some(m=>m.rush?.phase==='windup'):['iron','relay','freeze'].includes(sceneId)?showcase?.fulfilled:CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='horns'||sceneId==='pursuit'?'horn':'cannon')&&CitadelModel.withinRange(s,p));
   const earnedResult=field&&sceneId==='pursuit'?notice?.kind==='shield':sceneId==='iron'?showcase?.fulfilled:sceneId==='relay'?events.some(e=>e.kind==='relay-burst'&&e.kills>0):sceneId==='freeze'?events.some(e=>e.kind==='unit-frozen'&&e.vehicle):sceneId==='pursuit'?notice?.kind==='horn':!!result;
   if(chosen&&s.phase==='wave'&&(trialMoment==='result'?earnedResult:trialMoment==='battle'&&battle)){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase)trialProfile=trialStore.save(s);

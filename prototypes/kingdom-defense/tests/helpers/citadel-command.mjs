@@ -4,6 +4,10 @@ export function commandController(M){
  let next=0,run;
  return s=>{
   if(run!==s.runId){run=s.runId;next=0;}
+  if(s.field&&s.phase==='wave'&&s.wave===3){
+   if(s.level===8)M.focus(s,'horn');
+   if(s.level===13)M.focus(s,'cannon');
+  }
   if(s.phase!=='wave'||!s.command||s.clock<next||s.command.remaining>0||s.command.charges===0)return null;
   next=s.clock+1;
   if(s.assault?.royalVersion){

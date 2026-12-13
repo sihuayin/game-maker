@@ -137,6 +137,42 @@ const CitadelArt = (() => {
         c.save();c.translate(xx+Math.cos(a)*reach,yy+Math.sin(a)*reach);c.rotate(a);c.globalAlpha=flash*.8;c.fillStyle=cannon?'#ffcc7c':'#fff0bf';c.beginPath();c.moveTo(cannon?30:10+power*6,0);c.lineTo(-7,cannon?-12:-3-power*2);c.lineTo(-3,0);c.lineTo(-7,cannon?12:3+power*2);c.closePath();c.fill();c.restore();}
     });
   }
+  function rallyBanner(c,s,reduced){
+    const t=CitadelConfig.rally.duration-(s.morale.until-s.clock);
+    const wave=reduced?0:Math.sin(t*12)*3,lift=reduced?0:Math.max(0,1-t*5)*38;
+    c.save();c.translate(0,-63+lift);c.scale(1,1/projection);
+    c.strokeStyle='#513720';c.lineWidth=5;c.beginPath();c.moveTo(0,30);c.lineTo(0,-46);c.stroke();
+    c.strokeStyle='#fbd573';c.lineWidth=2;c.stroke();
+    c.fillStyle='#e8ac37';c.beginPath();c.arc(0,-46,4,0,Math.PI*2);c.fill();
+    c.fillStyle='#ffc443';c.beginPath();c.moveTo(2,-41);c.lineTo(47,-41+wave);
+    c.lineTo(37,-28+wave);c.lineTo(47,-15+wave);c.lineTo(2,-15);c.closePath();
+    c.strokeStyle='#824520';c.stroke();c.fill();
+    drawKingdomGlyph(c,'wave',21,-28+wave*.5,18,'#883a1b');
+    c.restore();
+    c.save();c.strokeStyle='#ffda69';c.lineWidth=3;c.beginPath();c.ellipse(0,-4,74,52,0,0,Math.PI*2);c.stroke();
+    if(!reduced){
+      for(let i=0;i<18;i++){
+        const a=i*2.4,k=(t*1.6+i*.37)%1;
+        c.globalAlpha=1-k;c.fillStyle=i%2?'#fff1a2':'#ff982f';
+        c.fillRect(73*Math.cos(a),52*Math.sin(a)-k*52,3,6);
+      }
+      if(t<.45){
+        const rise=t/.45;
+        for(let i=0;i<12;i++){
+          const a=i*Math.PI/6,x=70*Math.cos(a),y=49*Math.sin(a)-rise*52;
+          const h=(26+i%3*9)*(1+Math.sin(rise*Math.PI));
+          c.globalAlpha=(1-rise)*.92;
+          c.fillStyle=i%2?'#ff9b26':'#ffe26a';
+          c.beginPath();c.moveTo(x-9,y);c.lineTo(x-4,y-h*.55);
+          c.lineTo(x+6,y-h);c.lineTo(x+5,y-h*.42);c.lineTo(x+10,y);c.closePath();c.fill();
+        }
+      }
+      if(t<.55){
+        c.globalAlpha=1-t/.55;c.lineWidth=5;c.beginPath();c.ellipse(0,0,76+t*175,55+t*112,0,0,Math.PI*2);c.stroke();
+      }
+    }
+    c.restore();
+  }
   function home(c,s,scale=1,planning=false,{growthFlash=0,reduced=false}={}) {
     c.save();c.translate(s.home.x,s.home.y);
     c.fillStyle='#66724a45';c.beginPath();c.ellipse(0,51,72,37,0,0,Math.PI*2);c.fill();
@@ -153,6 +189,7 @@ const CitadelArt = (() => {
       c.strokeStyle='#5e4930';c.lineWidth=3;c.beginPath();c.moveTo(x,26);c.lineTo(x,-28);c.stroke();
       c.fillStyle=s.loadout.weapon==='fan'?'#b89649':'#527358';c.beginPath();c.moveTo(x,-28);c.lineTo(x+Math.sign(x)*19,-21);c.lineTo(x,-12);c.closePath();c.fill();
     }
+    if(!planning&&s.phase==='wave'&&CitadelModel.rallying(s))rallyBanner(c,s,reduced);
     // A raised stone battery carries the shared kingdom weapon artwork.
     const wide=s.heads.length>1,rx=wide?59:40,ry=wide?38:23;
     c.fillStyle='#59614d';c.beginPath();c.ellipse(0,4,rx+2,ry+2,0,0,Math.PI*2);c.fill();
