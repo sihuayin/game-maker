@@ -38,6 +38,15 @@ const CitadelConfig = (() => {
   // A full meter costs roughly one wave of ordinary kills and broken parts.
   // All three waves share the price, even after refits and replays.
   const rally={duration:4,rate:2,part:4,hull:8};
+  // Each standard modifies a manual rally only. The ordinary gear slot stays free.
+  const standards=[
+    {id:'snow',level:5,name:'霜羽旗',glyph:'frost',color:'#70cdde',rule:'单次齐射击败20兵',effect:'范围内冻兵0.8秒',freeze:.8},
+    {id:'sun',level:9,name:'破阵旗',glyph:'pierce',color:'#ed8750',rule:'末波集火断援，全关来援≤3',effect:'拆盾、角、炮架增伤35%',power:1.35},
+    {id:'oak',level:14,name:'坚城旗',glyph:'tower-details',color:'#a4ce78',rule:'末波集火停掉两路投石',effect:'抵挡一次撞城或投石8点',guard:8},
+  ];
+  const standard=id=>standards.find(f=>f.id===id);
+  const keeps=['边境哨所','石墙堡垒','双塔要塞','王城金堡','加冕王城'];
+  const keepTier=p=>p.fieldRecords?Math.min(keeps.length-1,Math.floor(p.cleared.length/5)):0;
   function moraleCost(index){
     const waves=levels[index].waves;
     return Math.round(waves.reduce((sum,w)=>sum+w.count+w.vehicles.length*(rally.part+rally.hull),0)/3*(index===0?.55:.8));
@@ -955,5 +964,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rally,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

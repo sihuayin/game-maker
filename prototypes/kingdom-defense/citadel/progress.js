@@ -84,6 +84,20 @@ const CitadelProgress = (() => {
     const progress=next?`下次${next.name} · 工料${p.materials}/${next.cost}`:`工料已存入 · 共${p.materials}`;
     return {title:r.duplicate?'缴获回收 · ＋15工料':`缴获 · ${item.name}`,brief:r.duplicate?`重复${item.name} → 15工料`:`永久获得${item.name}`,detail:r.duplicate?progress:item.detail,progress,duplicate:r.duplicate};
   }
+  function flagChallenge(s){
+    const flag=CitadelConfig.standards.find(f=>f.level===s.level);
+    if(!flag)return null;
+    const best=s.morale?.best??0,arrivals=s.stats.reinforcements,cut=!!s.field?.cutSupply,stopped=s.field?.disarmedBatteries?.length??0;
+    if(flag.id==='snow')return {flag,met:best>=20,status:'单次齐射最高 '+best+'/20兵'};
+    if(flag.id==='sun')return {flag,met:cut&&arrivals<=3,status:(cut?'已断援':'未集火断援')+' · 来援 '+arrivals+'/3兵'};
+    return {flag,met:stopped===2,status:'末波集火停炮 '+stopped+'/2路'};
+  }
+  function collection(p){
+    const tier=CitadelConfig.keepTier(p),count=p.cleared.length,owned=p.arsenal.standards??[];
+    const next=CitadelConfig.keeps[tier+1];
+    return {count,tier,name:CitadelConfig.keeps[tier],next,remaining:next?(tier+1)*5-count:0,
+      stars:p.cleared.filter(i=>p.bestLives[i]===30).length,owned,raised:CitadelConfig.standard(p.arsenal.raised)};
+  }
   function normalize(p){p.heads??=1;p.arsenal??=empty().arsenal;p.bonusClaims??=[];p.replays??={};if((p.campaignVersion??1)<2&&p.cleared.includes(4))p.unlocked=Math.max(p.unlocked,5);if((p.campaignVersion??1)<3&&p.cleared.includes(14))p.unlocked=Math.max(p.unlocked,15);p.campaignVersion=3;return p;}
   function valid(p) {
     if(!p||p.version!==1||!CitadelModel.validLoadout(p)||!Number.isInteger(p.revision)||p.revision<0||!Number.isInteger(p.serial)||p.serial<0||!Number.isSafeInteger(p.materials)||p.materials<0)return false;
@@ -111,6 +125,11 @@ const CitadelProgress = (() => {
     if(p.arsenal?.ranks!==undefined){const ranks=p.arsenal.ranks;if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)||Object.entries(ranks).some(([item,rank])=>!CitadelConfig.armoryUpgrades.some(u=>u.item===item&&u.rank===rank&&p.cleared.includes(u.level))||!p.unlocks.includes(item)))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     if(p.fieldRecords!==undefined&&(!Array.isArray(p.fieldRecords)||p.fieldRecords.length!==3*CitadelConfig.levels.length||p.fieldRecords.some((n,i)=>!Number.isInteger(n)||n<0||n>CitadelConfig.fieldBudget(Math.floor(i/3),i%3+1))))return false;
+    const flags=p.arsenal?.standards,raised=p.arsenal?.raised;
+    if(flags!==undefined&&(!p.fieldRecords||!Array.isArray(flags)||new Set(flags).size!==flags.length||
+      flags.some(id=>!p.cleared.includes(CitadelConfig.standard(id)?.level))))return false;
+    if(raised!==undefined&&!flags?.includes(raised))return false;
+    if(p.active&&(p.active.standard!==raised||p.active.standardReward!==undefined&&!flags?.includes(p.active.standardReward)))return false;
     return !p.active || CitadelModel.valid(p.active)&&p.active.level<=p.unlocked&&(!p.active.field||!!p.fieldRecords);
   }
   function create(storage,now=()=>Date.now(),storageKey=key) {
@@ -227,6 +246,14 @@ const CitadelProgress = (() => {
         }
         p.unlocked=Math.max(p.unlocked,Math.min(CitadelConfig.levels.length-1,s.level+1));
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
+        if(s.field&&s.wave===3&&firstSettlement){
+          const challenge=flagChallenge(s);
+          if(challenge?.met&&!p.arsenal.standards?.includes(challenge.flag.id)){
+            (p.arsenal.standards??=[]).push(challenge.flag.id);
+            s.standardReward=challenge.flag.id;
+            p.arsenal.journal=['稀有战旗 · '+challenge.flag.name,...p.arsenal.journal].slice(0,8);
+          }
+        }
         const {item}=CitadelConfig.shieldSalvage;
         if(s.field?.shieldSalvage&&!p.unlocks.includes(item)){
           p.unlocks.push(item);
@@ -314,6 +341,16 @@ const CitadelProgress = (() => {
       const catalogs={weapon:CitadelConfig.weapons,core:CitadelConfig.cores,item:CitadelConfig.items};
       return edit(state,p=>{if(!catalogs[slot]?.[id]||!p.unlocks.includes(id))return false;p[slot]=id;return true;});
     }
+    function raiseStandard(state,id){
+      if(!profile)load();
+      if(!profile.fieldRecords||!state||state.runId!==profile.active?.runId||state.phase!==profile.active.phase||
+        !['workshop','won','lost'].includes(state.phase)||id!==null&&!profile.arsenal.standards?.includes(id))return {ok:false,profile:copy(profile)};
+      return edit(profile.active,p=>{
+        if(id===null)delete p.arsenal.raised;
+        else p.arsenal.raised=id;
+        return true;
+      });
+    }
     function equipLoadout(state,id){
       const preset=CitadelConfig.loadouts[id];
       return edit(state,p=>{
@@ -334,7 +371,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,retry,rematch,resetTrial,equip,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,retry,rematch,resetTrial,equip,raiseStandard,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
+  return {key,create,valid,empty,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
 })();
