@@ -13,6 +13,12 @@ export function commandController(M){
    return parts[0]?{lane:parts[0].m.lane,focus:kind==='shield'?'hull':kind}:null;
   }
   if(s.level===5&&s.assault?.bridgeVersion){const runner=s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).sort((a,b)=>Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];return runner?{lane:runner.lane,focus:'hull'}:null;}
+  if(s.assault?.expedition&&s.level===18){
+   const parts=M.activeParts(s).filter(({p})=>M.withinRange(s,p));
+   const ram=parts.find(({p,m})=>p.kind==='shield'&&m.rush?.phase==='windup');
+   const horn=parts.find(({p})=>p.kind==='horn');
+   return ram?{lane:ram.m.lane,focus:'hull'}:horn?{lane:horn.m.lane,focus:'horn'}:null;
+  }
   const kind=s.level===6?'shield':[2,9,16].includes(s.level)?'horn':'cannon';
   const parts=M.activeParts(s).filter(({p,m})=>p.kind===kind&&M.withinRange(s,p)&&(s.level!==6||m.rush?.phase==='windup'));
   const timer=m=>s.level===6?m.rush.left:[2,9,16].includes(s.level)?m.spawnIn:m.fireIn;

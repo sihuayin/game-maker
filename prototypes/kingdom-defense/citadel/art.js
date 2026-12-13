@@ -208,6 +208,12 @@ const CitadelArt = (() => {
       else if(m.type==='supply'){c.moveTo(-23,-18);c.lineTo(23,-18);c.lineTo(23,18);c.lineTo(-23,18);c.closePath();c.moveTo(-12,-18);c.lineTo(-12,18);c.moveTo(11,-18);c.lineTo(11,18);}
       else{for(const y of [-16,0,16]){c.moveTo(-26,y);c.lineTo(26,y);}}
       c.stroke();
+      if(p.kind==='hull'&&m.flagship){
+        // Crimson pennant with a gold crown, bound to the moving frame.
+        c.fillStyle='#8f3324';c.strokeStyle='#f6cc73';c.lineWidth=2;
+        c.beginPath();c.moveTo(23,-18);c.lineTo(-32,-18);c.lineTo(-24,0);c.lineTo(-32,18);c.lineTo(23,18);c.closePath();c.fill();c.stroke();
+        c.fillStyle='#ffe098';c.beginPath();c.moveTo(-13,-8);c.lineTo(-6,-2);c.lineTo(0,-12);c.lineTo(6,-2);c.lineTo(13,-8);c.lineTo(10,7);c.lineTo(-10,7);c.closePath();c.fill();c.fillRect(-10,9,20,2);
+      }
       if(p.kind==='hull'&&m.type==='supply'){
         c.fillStyle='#b4ad82';c.beginPath();c.roundRect(-19,-16,38,30,6);c.fill();c.strokeStyle='#e1d4a3';c.lineWidth=2;c.beginPath();c.moveTo(-10,-14);c.lineTo(-10,12);c.moveTo(9,-14);c.lineTo(9,12);c.stroke();c.strokeStyle='#5d5034';c.beginPath();c.moveTo(-21,14);c.lineTo(21,14);c.stroke();
       }
@@ -233,11 +239,11 @@ const CitadelArt = (() => {
     if(m.rush?.phase==='charge')label(c,'冲城',m.x,m.y-68,13,'#ffe1a3');
     if(m.mark>0){c.fillStyle='#e7b55c';c.strokeStyle='#553f2e';c.lineWidth=3;c.beginPath();c.arc(m.x+20,m.y-42,11,0,Math.PI*2);c.fill();c.stroke();c.strokeStyle='#ffe3a0';c.beginPath();c.moveTo(m.x+24,m.y-52);c.lineTo(m.x+30,m.y-60);c.stroke();}
     const parked=m.stopD!==undefined?m.d>=m.stopD-1e-7:Math.hypot(m.x-home.x,m.y-home.y)<=m.stop+1e-7;
-    if(m.fire&&parked){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/m.fire));c.stroke();}
+    if(m.fire&&parked){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/(m.firstWindup??m.fire)));c.stroke();}
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
-    const weight=f=>['field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const important=new Set(['supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
       const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
@@ -383,6 +389,27 @@ const CitadelArt = (() => {
     for(const f of planning?[]:visibleEffects(s.effects,reduced)) {
       const cell=`${Math.round(f.x/140)},${Math.round(f.y/90)}`,canLabel=!textCells.has(cell);
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
+      if(f.kind==='tier-moment'||f.kind==='flagship-fall'){
+        const boss=f.kind==='flagship-fall',ice=f.metric==='freezes',color=ice?'#bcfaff':boss?'#ffd879':f.metric==='relays'?'#ffb55a':'#fff0bd';
+        c.save();c.translate(f.x,f.y);c.scale(1,1/projection);
+        c.globalAlpha=Math.min(1,f.remaining*3);c.strokeStyle=color;c.lineWidth=2.5;
+        const radius=reduced?37:18+Math.min(1,t*2)*(boss?69:30);
+        c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.stroke();
+        if(!reduced)for(let i=0;i<(boss?14:8);i++){
+          const angle=i*2.4,d=radius*(.55+(i%4)*.19),lift=boss?35*Math.sin(t*Math.PI):0;
+          c.save();c.translate(d*Math.cos(angle),d*.72*Math.sin(angle)-lift);
+          c.rotate(angle+t*4);c.fillStyle=boss&&i%2?'#a34826':color;
+          if(boss)c.fillRect(-7,-4,14,8);
+          else{c.beginPath();c.moveTo(11,0);c.lineTo(-5,3);c.lineTo(-5,-3);c.closePath();c.fill();}
+          c.restore();
+        }
+        if(boss&&!reduced)for(let i=0;i<3;i++){
+          const p=t*2.4-i*.46;if(p<0||p>=1)continue;
+          c.globalAlpha=1-p;c.fillStyle=i===1?'#fff4b5':'#f4a044';c.beginPath();c.arc((i-1)*23,i%2?-22:0,12+36*p,0,Math.PI*2);c.fill();
+        }
+        c.globalAlpha=Math.min(1,f.remaining*4);drawKingdomText(c,boss?'王旗攻城车解体':f.title,0,boss?-64:-44,boss?20:16,color);
+        c.restore();textCells.add(cell);continue;
+      }
       if(f.kind==='field-upgrade'){
         c.save();c.translate(f.x,f.y);
         const rise=reduced?.65:Math.min(1,t*5),fade=Math.max(0,1-t*1.35);
@@ -408,6 +435,13 @@ const CitadelArt = (() => {
           c.beginPath();c.moveTo(x+Math.cos(a)*16,y+Math.sin(a)*8);c.lineTo(x-6,y+3);c.lineTo(x-3,y-5);c.closePath();c.fill();
         }
         if(canLabel){label(c,wood?(f.kills?`碎盾击败${f.kills}兵`:'碎盾弹头'):'寒霜断冲',0,-38,18);textCells.add(cell);}
+        c.restore();continue;
+      }
+      if(f.kind==='supply'){
+        const k=reduced?1:Math.min(1,t*2),x=f.x+(f.tx-f.x)*k,y=f.y+(f.ty-f.y)*k-24-(reduced?0:54*Math.sin(k*Math.PI));
+        const color={gear:'#ffc355',banner:'#ff9364',ice:'#a6f1ff',repair:'#b5eb90'}[f.id];
+        c.save();c.translate(x,y);c.scale(1,1/projection);c.globalAlpha=Math.min(1,f.remaining*4);
+        box(c,0,0,29,25,'#594431',color);drawKingdomText(c,{gear:'速',banner:'旗',ice:'冰',repair:'修'}[f.id],0,0,16,color);
         c.restore();continue;
       }
       if(f.kind==='rocket-crate'){
