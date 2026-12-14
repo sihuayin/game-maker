@@ -97,8 +97,8 @@ const CitadelProgress = (() => {
   }
   function collection(p){
     const tier=CitadelConfig.keepTier(p),count=p.cleared.length,owned=p.arsenal.standards??[];
-    const next=CitadelConfig.keeps[tier+1];
-    return {count,tier,name:CitadelConfig.keeps[tier],next,remaining:next?(tier+1)*5-count:0,
+    const dragon=CitadelConfig.dragonKeep(p),next=CitadelConfig.keeps[tier+1];
+    return {count,tier,dragon,name:CitadelConfig.keeps[tier],formName:dragon?'龙翼王城':CitadelConfig.keeps[tier],next,remaining:next?(tier+1)*5-count:0,
       stars:p.cleared.filter(i=>p.bestLives[i]===30).length,owned,raised:CitadelConfig.standard(p.arsenal.raised)};
   }
   function gallery(p){
@@ -154,6 +154,21 @@ const CitadelProgress = (() => {
     if(p.arsenal?.ranks!==undefined){const ranks=p.arsenal.ranks;if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)||Object.entries(ranks).some(([item,rank])=>!CitadelConfig.armoryUpgrades.some(u=>u.item===item&&u.rank===rank&&p.cleared.includes(u.level))||!p.unlocks.includes(item)))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     if(p.fieldRecords!==undefined&&(!Array.isArray(p.fieldRecords)||p.fieldRecords.length!==3*CitadelConfig.levels.length||p.fieldRecords.some((n,i)=>!Number.isInteger(n)||n<0||n>CitadelConfig.fieldBudget(Math.floor(i/3),i%3+1))))return false;
+    const scores=p.trialBests;
+    if(scores!==undefined&&(!p.fieldRecords||p.cleared.length!==CitadelConfig.levels.length||!scores||
+      typeof scores!=='object'||Array.isArray(scores)||Object.entries(scores).some(([mode,n])=>CitadelConfig.trialLevel(mode,n)===undefined)))return false;
+    if(p.active?.trial||p.trialReturn!==undefined){
+      if(!p.active?.trial||!p.fieldRecords||p.cleared.length!==CitadelConfig.levels.length||
+        p.active.trial.kit!==undefined&&!CitadelConfig.trialKits(p).includes(p.active.trial.kit)||
+        !p.trialReturn||p.trialReturn.trial!==undefined||!valid({...p,active:p.trialReturn,trialReturn:undefined}))return false;
+    }
+    const forge=p.arsenal?.forge;
+    if(forge!==undefined&&(!p.fieldRecords||!CitadelConfig.validForge(forge)))return false;
+    if(p.active?.forge&&Object.entries(p.active.forge).some(([id,n])=>n!==(forge?.[id]??0)))return false;
+    if(p.active?.dragonKeep&&!CitadelConfig.dragonKeep(p))return false;
+    if(p.active?.dragonReward!==undefined&&(!p.active.dragonKeep||p.active.dragonReward!==true||p.active.phase!=='won'))return false;
+    const award=p.active?.forgeReward;
+    if(award!==undefined&&(p.active.phase!=='won'||!award||award!==p.active.field?.seized?.kind||!forge?.[award]))return false;
     const {defeated,trophies,prizes,crest,mastered}=p.arsenal??{};
     if(prizes!==undefined&&(!p.fieldRecords||!Array.isArray(prizes)||prizes.length>16||
       prizes.some(r=>!r||!Number.isInteger(r.level)||r.level<4||r.level>p.unlocked||!Number.isInteger(r.grade)||!CitadelConfig.prizes[r.grade])||
@@ -295,9 +310,16 @@ const CitadelProgress = (() => {
       }
     }
     function settle(p,s) {
+      if(s.trial){
+        if(s.phase==='won'){
+          const scores=p.trialBests??={}, {mode,round}=s.trial;
+          scores[mode]=Math.max(scores[mode]??0,round);
+        }
+        return;
+      }
       const before=attributes(p);
       settleField(p,s);
-      const afterField=attributes(p);
+      const afterField=attributes(p),wasDragon=CitadelConfig.dragonKeep(p);
       if(s.rockets)p.rockets=copy(s.rockets);
       if(s.showcase&&p.showcases?.[s.showcase.id]==='pending')p.showcases[s.showcase.id]='done';
       if(s.cannonLesson&&p.cannonLesson==='pending')p.cannonLesson='done';
@@ -351,6 +373,14 @@ const CitadelProgress = (() => {
         p.unlocked=Math.max(p.unlocked,Math.min(CitadelConfig.levels.length-1,s.level+1));
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
         if(s.field&&s.wave===3&&firstSettlement){
+          const part=s.field.seized?.kind;
+          if(part&&(p.arsenal.forge?.[part]??0)<3){
+            const forge=p.arsenal.forge??={};
+            const n=forge[part]=(forge[part]??0)+1;
+            s.forgeReward=part;
+            p.arsenal.journal.unshift(CitadelConfig.salvageParts[part].name+' · '+CitadelConfig.forgeRanks[n]);
+            p.arsenal.journal.length=Math.min(8,p.arsenal.journal.length);
+          }
           const id=CitadelModel.earnedTrophy(s);
           if(id&&s.lives===30&&s.field.seized&&p.arsenal.trophies?.includes(id)&&!p.arsenal.mastered?.includes(id)){
             (p.arsenal.mastered??=[]).push(id);
@@ -382,6 +412,7 @@ const CitadelProgress = (() => {
           p.arsenal.journal=['断冲缴获：碎盾弹头',...p.arsenal.journal].slice(0,8);
         }
       }
+      if(!wasDragon&&CitadelConfig.dragonKeep(p))s.dragonReward=true;
       // Growth is part of the same atomic wave reward as currency and loot.
       // A live legacy battle keeps its saved loadout until the next workshop.
       if(s.field&&!CitadelConfig.artilleryCount(before)&&CitadelConfig.artilleryCount(p)&&p.cannonLesson===undefined)p.cannonLesson='pending';
@@ -394,14 +425,53 @@ const CitadelProgress = (() => {
       if(!profile)load();const p=copy(profile);
       if(!Array.isArray(lessons)||lessons.some(id=>!lessonIds.includes(id)))throw new Error('首次提示记录无效');
       if(lessons.length)p.lessons=[...new Set([...(p.lessons??[]),...lessons])];
-      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(p.active?.runId===s.runId&&p.active.growthJourney)s.growthJourney=copy(p.active.growthJourney);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
+      if((state?.trial||p.active?.trial)&&(state?.runId!==p.active?.runId||state?.trial?.mode!==p.active?.trial?.mode||
+        state?.trial?.round!==p.active?.trial?.round))throw new Error('挑战进度已更换');
+      if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(p.active?.runId===s.runId&&p.active.growthJourney)s.growthJourney=copy(p.active.growthJourney);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(!s.trial&&['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
     }
-    function claimBonus(state,id,completed) {
+    function trial(mode,advance=false,kit){
       if(!profile)load();
-      if(!completed||!state||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
+      const p=copy(profile),prev=p.active;
+      if(!p.fieldRecords||p.cleared.length!==CitadelConfig.levels.length||!prev||
+        (advance&&(prev.trial?.mode!==mode||prev.phase!=='won'))||prev.trial&&CitadelModel.live.includes(prev.phase))throw new Error('挑战暂不可用');
+      const round=advance?prev.trial.round+1:1,level=CitadelConfig.trialLevel(mode,round);
+      if(level===undefined)throw new Error('没有下一场挑战');
+      if(prev.trial)kit=prev.trial.kit;
+      if(kit!==undefined&&!CitadelConfig.trialKits(p).includes(kit))throw new Error('配装尚未解锁');
+      p.trialReturn??=prev;
+      p.serial++;
+      const s=CitadelModel.create(level,p,'trial-'+p.serial,(now()+p.serial*2654435761)>>>0);
+      s.trial={mode,round,...(kit?{kit}:{})};s.wave=2;
+      delete s.objective;
+      if(s.refit)s.refit.selected='stock';
+      if(advance&&mode==='endless')s.lives=Math.min(30,prev.lives+3);
+      const equipment={...p,showcases:{},cannonLesson:'done'};
+      if(kit)for(const k of ['weapon','core','item'])equipment[k]=CitadelConfig.loadouts[kit][k];
+      CitadelModel.begin(s,equipment);
+      p.active=s;
+      return write(p);
+    }
+    function leaveTrial(){
+      if(!profile?.trialReturn)throw new Error('没有进行中的挑战');
+      const p=copy(profile);p.active=p.trialReturn;delete p.trialReturn;
+      return write(p);
+    }
+    function claimBonus(state,id,completed,kind='materials') {
+      if(!profile)load();
+      if(!completed||!state||profile.active?.trial||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
       if(profile.active?.runId!==state.runId||profile.active.phase!=='won'||profile.bonusClaims.includes(id))return {ok:false,profile:copy(profile)};
-      const p=copy(profile),before=attributes(p);p.materials+=60;p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);unlockShowcases(p,before);recordGrowth(p.active,before,p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
+      const p=copy(profile),before=attributes(p);
+      if(kind==='part'){
+        const part=p.active.forgeReward,forge=p.arsenal.forge;
+        if(!part||!forge?.[part]||forge[part]>=3)return {ok:false,profile:copy(profile)};
+        const wasDragon=CitadelConfig.dragonKeep(p);
+        forge[part]++;
+        p.arsenal.journal=['额外部件 · '+CitadelConfig.salvageParts[part].name,...p.arsenal.journal].slice(0,8);
+        if(!wasDragon&&CitadelConfig.dragonKeep(p))p.active.dragonReward=true;
+      }else if(kind==='materials')p.materials+=60;
+      else return {ok:false,profile:copy(profile)};
+      p.bonusClaims=[...p.bonusClaims,id].slice(-20);grow(p);unlockShowcases(p,before);recordGrowth(p.active,before,p);CitadelModel.equip(p.active,p);return {ok:true,profile:write(p)};
     }
     function launch(index) {
       if(!profile)load();if(!Number.isInteger(index)||index<0||index>profile.unlocked)throw new Error('关卡尚未解锁');
@@ -519,7 +589,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,retry,rematch,resetTrial,equip,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,trial,leaveTrial,launch,retry,rematch,resetTrial,equip,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,gallery,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
 })();

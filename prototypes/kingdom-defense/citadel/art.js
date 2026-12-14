@@ -249,10 +249,23 @@ const CitadelArt = (() => {
     }
     c.restore();
   }
-  function keep(c,tier,flag,field=false,earned=[]){
+  function wings(c,build){
+    for(const side of [-1,1]){
+      c.save();c.translate(side*45,-15);c.scale(side*(.14+.86*build),1);c.rotate(.5*(1-build));
+      const ribs=[[72,-52],[66,-18],[54,9],[34,31]];
+      c.beginPath();c.moveTo(0,16);c.lineTo(19,-38);c.lineTo(48,-58);
+      for(const [x,y] of ribs){c.lineTo(x,y);c.lineTo(x-21,y+2);}
+      c.closePath();c.fillStyle='#a9322b';c.fill();c.lineWidth=5;c.strokeStyle='#613621';c.stroke();
+      c.lineWidth=2.5;c.strokeStyle='#ffd578';c.stroke();
+      for(const [x,y] of ribs){c.beginPath();c.moveTo(19,-37);c.lineTo(x,y);c.stroke();}
+      c.restore();
+    }
+  }
+  function keep(c,tier,flag,field=false,earned=[],{dragon=false,build=1,forge}={}){
     if(!tier&&!flag){sprite(c,'castle',0,20,108,122);return;}
     const gold=tier>=3,trim=gold?'#f4c45b':'#ccbb92',wall=gold?'#bd985b':'#998766';
     c.save();c.translate(0,20);c.scale(1,1/projection);
+    if(dragon)wings(c,build);
     if(tier){
       if(tier===4&&!earned.includes('twins'))for(const side of [-1,1]){
         c.save();c.translate(side*59,-45);c.rotate(side*.3);
@@ -262,6 +275,7 @@ const CitadelArt = (() => {
       box(c,0,30,128,36,wall,'#59412b');
       for(const side of [-1,1]){
         c.save();c.translate(side*(field&&tier>=2?62:55),0);
+        if(build<1){c.translate(0,47);c.scale(1,.08+.92*build);c.translate(0,-47);}
         const top=tier===1?17:field?(tier===2?-39:-47):tier===2?-13:-28;
         box(c,0,(top+47)/2,24,47-top,wall,'#513823');
         c.fillStyle='#ffeba942';c.fillRect(-9,top+2,7,43-top);
@@ -285,6 +299,12 @@ const CitadelArt = (() => {
     sprite(c,'castle',0,0,108,122*projection);
     if(tier>=3||flag)pennant(c,0,21,27,flag?.color??'#aa3828',flag?.glyph??'royal-chief');
     if(earned.length&&!field)regalia(c,earned,false);
+    if(forge)for(const [i,id] of ['shield','horn','cannon'].entries()){
+      if(!forge[id])continue;
+      const color=['','#d29969','#d5ecf7','#ffdf73'][forge[id]],x=(i-1)*22;
+      box(c,x,field?41:56,20,19,'#553527',color);
+      drawKingdomGlyph(c,CitadelConfig.spoilsOfWar[id].glyph,x,field?41:56,15,color);
+    }
     if(tier===4&&!earned.includes('crown')){
       c.translate(0,field?-73:-55);
       c.beginPath();c.moveTo(-19,-15);c.lineTo(-8,-7);c.lineTo(0,-21);c.lineTo(8,-7);c.lineTo(19,-15);
@@ -336,7 +356,7 @@ const CitadelArt = (() => {
     c.fillStyle='#a79a7152';c.beginPath();c.ellipse(0,49,65,31,0,0,Math.PI*2);c.fill();
     c.strokeStyle='#62654a55';c.lineWidth=1;for(const y of [35,48,61]){c.beginPath();c.moveTo(-45,y);c.lineTo(45,y);c.stroke();}
     c.fillStyle='#293c3059';c.beginPath();c.ellipse(3,35,61,26,0,0,Math.PI*2);c.fill();
-    keep(c,tier,CitadelConfig.standard(s.standard),true,earned);
+    keep(c,tier,CitadelConfig.standard(s.standard),true,earned,{dragon:s.dragonKeep,forge:s.forge});
     const form=CitadelConfig.appearance(s.loadout);
     if(form.tier>=2){
       for(const x of [-42,42]){box(c,x,52,14,36,form.tier===3?'#c9b075':'#8e9c8c','#536049');}
@@ -530,7 +550,7 @@ const CitadelArt = (() => {
     c.restore();
   }
   function coffer(c,x,y,id,scale=1){
-    const spec=id==='gold'?{grade:'稀有',mark:'金',color:'#ffda57'}:CitadelConfig.cargo[id],rare=id==='relic'||spec.grade,color=spec.color;
+    const spec=typeof id==='object'?id:id==='gold'?{grade:'稀有',mark:'金',color:'#ffda57'}:CitadelConfig.cargo[id],rare=id==='relic'||spec.grade,color=spec.color;
     c.save();c.translate(x,y);c.scale(scale,scale);
     const wood=id==='gold'?'#a55f1b':id==='seal'?'#ab3721':spec.grade?'#673876':rare?'#83402d':'#5c4332';
     box(c,0,3,34,23,wood,color);
@@ -598,8 +618,8 @@ const CitadelArt = (() => {
     c.restore();
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
-    const weight=f=>['seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const important=new Set(['material-gain','morale-gain','ranks-broken','seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['ranks-broken','seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
       const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
@@ -824,6 +844,9 @@ const CitadelArt = (() => {
       }
       if(e.type==='runner'){c.strokeStyle='#efd49b';c.lineWidth=2;c.beginPath();c.moveTo(e.x-24,e.y-16);c.lineTo(e.x-36,e.y-16);c.moveTo(e.x-22,e.y-10);c.lineTo(e.x-31,e.y-10);c.stroke();}
       if(bars.has(e.id)){c.fillStyle='#283b2c';c.fillRect(e.x-17,top-10,34,6);c.fillStyle=e.elite?materials.gold:'#d3dba5';c.fillRect(e.x-16,top-9,32*e.hp/e.maxHp,4);}
+      if(s.field?.rankArmor&&e.elite&&bars.has(e.id)){
+        drawKingdomGlyph(c,'tower-details',e.x-10,top-17,14,'#ffe181');
+      }
       if(e.elite&&bars.has(e.id)){c.fillStyle=materials.gold;c.strokeStyle='#5a4b2c';c.lineWidth=1.5;c.beginPath();c.moveTo(e.x,top-20);c.lineTo(e.x+4,top-16);c.lineTo(e.x,top-12);c.lineTo(e.x-4,top-16);c.closePath();c.fill();c.stroke();}
       if(e.slow>0){c.strokeStyle='#a6e1dcb3';c.lineWidth=2;c.beginPath();c.ellipse(e.x,e.y+4,17,7,0,0,Math.PI*2);c.stroke();}
       if((e.frozen??0)>0){c.strokeStyle='#d2fbf1';c.lineWidth=2.5;c.beginPath();c.moveTo(e.x-12,e.y-29);c.lineTo(e.x+12,e.y+2);c.moveTo(e.x+12,e.y-29);c.lineTo(e.x-12,e.y+2);c.stroke();}
@@ -887,6 +910,26 @@ const CitadelArt = (() => {
     for(const f of planning?[]:visibleEffects(s.effects,reduced)) {
       const cell=`${Math.round(f.x/140)},${Math.round(f.y/90)}`,canLabel=!textCells.has(cell);
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
+      if(f.kind==='ranks-broken'){
+        c.save();c.strokeStyle='#ffdf66';c.lineWidth=3;
+        c.beginPath();c.arc(f.x,f.y,CitadelConfig.attackRange*(reduced?1:.35+.65*t),0,Math.PI*2);c.stroke();
+        for(const e of s.enemies)if(e.elite&&CitadelModel.withinRange(s,e)){
+          for(const side of [-1,1]){c.fillStyle='#fff1a2';c.fillRect(e.x+side*(reduced?9:9+16*t),e.y-24,4,7);}
+        }
+        c.restore();continue;
+      }
+      if(f.kind==='material-gain'||f.kind==='morale-gain'){
+        const gold=f.kind==='material-gain',color=gold?'#ffcf4f':'#6de4ff';
+        const p=reduced?1:t*t,x=f.x+(s.home.x-f.x)*p,y=f.y-16+(s.home.y-f.y)*p-(reduced?0:45*Math.sin(Math.PI*t));
+        c.save();c.translate(x,y);c.scale(1,1/projection);
+        c.globalAlpha=Math.min(1,(1-t)*4);
+        c.fillStyle=color+'44';c.beginPath();c.arc(0,0,gold?11:8,0,2*Math.PI);c.fill();
+        if(gold){
+          drawKingdomGlyph(c,'coin',0,0,14,color);
+          if(f.amount>=3)drawKingdomText(c,'+'+f.amount,0,-14,12,'#fff1ab');
+        }else{c.rotate(Math.PI/4);box(c,0,0,8,8,color,'#205379');}
+        c.restore();continue;
+      }
       if(f.kind==='repair'){
         c.save();c.strokeStyle='#c0ff83';c.lineWidth=4;c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.tx,f.ty);c.stroke();
         const k=reduced?1:Math.min(1,t*3),x=f.x+(f.tx-f.x)*k,y=f.y+(f.ty-f.y)*k;
@@ -953,7 +996,9 @@ const CitadelArt = (() => {
         c.save();c.translate(f.x,f.y);c.scale(1,1/projection);
         const radius=reduced?68:52+52*t;
         c.strokeStyle='#ffda64';c.lineWidth=3;c.beginPath();c.ellipse(0,0,radius,radius*.46,0,0,Math.PI*2);c.stroke();
-        if(f.source==='pursuit'){
+        if(f.source==='citadel'&&s.field?.seized?.wingStrike){
+          label(c,'龙翼追击',0,-93,19,'#ffda82');
+        }else if(f.source==='pursuit'){
           if(!s.effects.some(e=>e.kind==='field-upgrade'))label(c,CitadelConfig.pursuit(s.loadout.attack).title,0,-78,19,'#ffe07b');
         }else if(!['salvo','festival','citadel'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
         c.restore();continue;
@@ -1040,6 +1085,11 @@ const CitadelArt = (() => {
         c.globalAlpha=fade;c.strokeStyle='#ffdd83';c.lineWidth=3;
         c.beginPath();c.ellipse(0,5,42+28*rise,20+8*rise,0,0,Math.PI*2);c.stroke();
         if(f.major){
+          if(!reduced){
+            c.fillStyle='#fff1a0';c.globalAlpha=.64*fade;
+            c.beginPath();c.ellipse(0,-25,22*rise,92*rise,0,0,Math.PI*2);c.fill();
+            c.globalAlpha=fade;
+          }
           c.strokeStyle='#fff6c1';c.lineWidth=2;
           c.beginPath();c.ellipse(0,5,52+40*rise,26+12*rise,0,0,Math.PI*2);c.stroke();
           for(const side of [-1,1])for(let i=0;i<4;i++){

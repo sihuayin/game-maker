@@ -97,8 +97,11 @@ for(const seed of seeds){
     }
     // Compare the same entry, including the rolled cards and pocket item.
     // The idle baseline keeps stock. Random spends without waiting for a pack.
-    for(const style of ['tap','planned']){
-      const deliberate=style==='planned';
+    // Keep the previous general-purpose policy for direct comparisons. On
+    // gold-armour maps the new planner reserves its volley for the rear group.
+    const ranks=[7,12,17].includes(i);
+    for(const style of ranks?['tap','beforeRanks','planned']:['tap','planned']){
+      const deliberate=style!=='tap';
       let attempt=0,rng=seed^Math.imul(i+1,1009);
       const roll=()=>rng=(Math.imul(rng,1664525)+1013904223)>>>0;
       const selectRefit=s=>s.refit.offer[deliberate?([2,4,6,9,11,13,14,15,16,18,19].includes(i)?2:[5,10].includes(i)?1:0):roll()%3];
@@ -109,12 +112,15 @@ for(const seed of seeds){
         const pack=s.enemies.filter(e=>!e.dead&&M.withinRange(s,e));
         const urgent=pack.filter(e=>e.elite).length>=3||s.machines.some(m=>!m.dead&&(m.rush?.phase==='windup'||m.d===m.stopD&&m.fire||m.spawnArmed&&m.parts.some(p=>p.kind==='horn'&&!p.dead)));
         if(s.wave===3&&(urgent||pack.length>=6||s.haul?.held==='horn'))M.useCargo(s);
-        if(urgent||pack.length>=10)M.rally(s);
+        if(ranks&&style==='planned'){
+          if(s.wave===3&&M.rankCount(s)>=6&&!s.morale.uses)M.rally(s);
+        }else if(urgent||pack.length>=10)M.rally(s);
       };
       const run=fight(entry,seed,{customOpening:!deliberate,selectRefit,onTick,orderPolicy:orders(deliberate?'normal':'random',seed)}).s;
       assert.ok(M.valid(run));
       row[style]=run.lives;
-      if(deliberate){
+      if(style==='planned'){
+        if(ranks)row.broken=run.field.rankArmor===false;
         row.card=run.refit?.selected;row.item=run.haul?.used;row.chain=run.stats.bestCombo;
         row.loot=Number(!!(run.haul?.used||run.haul?.held))+Number(!!run.haul?.found)+(run.stats.supplies??0)+(run.stats.rocketBoxes??0);
       }
@@ -159,6 +165,12 @@ for(let level=1;level<=20;level++){
   const sample=audit.filter(r=>r.level===level);
   assert.ok(sample.every(r=>r.loot>=2&&r.loot<=4));
   assert.ok(sample.some(r=>r.planned>0));
+  if([8,13,18].includes(level)){
+    const wins=k=>sample.filter(r=>r[k]>0).length;
+    console.log('gold armour',level,wins('beforeRanks'),wins('tap'),wins('planned'));
+    assert.ok(sample.every(r=>r.broken&&r.planned>0));
+    assert.ok(wins('planned')>wins('beforeRanks'));
+  }
   console.log('cargo',level,...['idle','tap','planned'].map(k=>sample.filter(r=>r[k]>0).length),'drops',...sample.map(r=>r.loot));
 }
 const totals=['idle','tap','planned'].map(style=>audit.filter(r=>r[style]>0).length);

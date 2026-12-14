@@ -14,6 +14,8 @@ const CitadelModel = (() => {
     const goal=CitadelConfig.replayGoal(index),replay=goal&&profile.cleared?.includes(index)?{objective:{id:goal.id,limit:goal.limit,advancedLimit:goal.advancedLimit}}:{};
     const field=!!profile.fieldRecords,offer=field?CitadelConfig.evolutionOffer(index,seed):CitadelConfig.refitOffer(index,seed);
     return {version:5,routeVersion:CitadelConfig.routeVersion,level:index,runId,seed:seed>>>0,...replay,...(offer?{refit:{version:field?4:3,offer,selected:null}}:{}),...(profile.rockets?{rockets:copy(profile.rockets)}:{}),home:{...level.home},lanes:[...level.lanes],losses:losses(level.lanes),legacyDamage:0,milestones:{},
+      ...(field&&profile.arsenal?.forge?{forge:{...profile.arsenal.forge}}:{}),
+      ...(CitadelConfig.dragonKeep(profile)?{dragonKeep:true}:{}),
       ...(field&&profile.arsenal?.crest?{crest:profile.arsenal.crest}:{}),
       ...(profile.fieldRecords&&profile.arsenal?.raised?{standard:profile.arsenal.raised}:{}),
       phase:'workshop',wave:0,lives:30,maxLives:30,clock:0,waveClock:0,transition:0,
@@ -31,6 +33,10 @@ const CitadelModel = (() => {
   function equip(s,p) {
     if(s.phase==='workshop')s.routeVersion=CitadelConfig.routeVersion;
     if(s.morale&&!live.includes(s.phase))delete s.morale.guarding;
+    if(p.fieldRecords&&p.arsenal?.forge)s.forge={...p.arsenal.forge};
+    else delete s.forge;
+    if(CitadelConfig.dragonKeep(p))s.dragonKeep=true;
+    else delete s.dragonKeep;
     if(p.fieldRecords&&p.arsenal?.crest)s.crest=p.arsenal.crest;
     else delete s.crest;
     if(p.fieldRecords&&p.arsenal?.raised)s.standard=p.arsenal.raised;
@@ -50,15 +56,24 @@ const CitadelModel = (() => {
   const stoneFlight=s=>!!(s.assault?.siegeVersion||s.assault?.stoneVersion||fieldFinal(s)||s.level===4&&s.assault?.fieldPressure===1);
   const fieldYield=s=>Math.floor(CitadelConfig.fieldBudget(s.level,s.wave)*s.field.damage/s.field.pool+1e-7);
   function fieldProgress(s){
-    if(!s.field)return null;
+    if(!s.field||s.trial)return null;
     const step=CitadelConfig.nextGrowth(s.loadout,s.field.limit);
     return step?{name:step.kind==='heads'?`弩头 ${step.rank-1}→${step.rank}座`:step.name,points:Math.min(step.cost,s.field.balance),cost:step.cost}:null;
   }
-  function creditFieldHit(s,actual){
-    const f=s.field;if(!f||f.damage>=f.pool)return;
+  // Merge nearby gains in time. The animation never grants or delays a reward.
+  function pickup(s,t,kind,amount){
+    if(amount<=0)return;
+    const flight=s.effects.find(f=>f.kind===kind&&f.remaining>.34);
+    if(flight)flight.amount+=amount;
+    else fx(s,kind,t.x,t.y,{amount,life:.56,remaining:.56});
+  }
+  function creditFieldHit(s,actual,t){
+    const f=s.field;if(s.trial||!f||f.damage>=f.pool)return;
     // More damage can improve a failed attempt's payout up to this wave's cap.
     const beforePoints=Math.max(f.prior,fieldYield(s));f.damage=Math.min(f.pool,f.damage+actual);
-    f.balance+=Math.max(0,fieldYield(s)-beforePoints);
+    const gain=Math.max(0,fieldYield(s)-beforePoints);
+    f.balance+=gain;
+    pickup(s,t,'material-gain',gain);
     spendField(s);
   }
   function spendField(s){
@@ -113,10 +128,17 @@ const CitadelModel = (() => {
     const tier=CitadelConfig.pursuit(s.loadout.attack);
     if(royalVolley(s,'pursuit',tier.arrows,tier.all?s.lanes:[threatLane(s)]))s.field.pursuit='spent';
   }
+  const rankCount=s=>s.enemies.filter(e=>e.elite&&!e.dead&&withinRange(s,e)).length;
   function rally(s){
     if(!canRally(s))return false;
     if(s.field?.escort&&s.level===7){
       for(const e of s.enemies)if(e.elite&&!e.dead&&withinRange(s,e))e.frozen=Math.max(e.frozen??0,1);
+    }
+    if(s.field?.rankArmor&&rankCount(s)>=3){
+      s.field.rankArmor=false;
+      s.field.brokenAt=s.clock;
+      log(s,'ranks-broken',{count:rankCount(s)});
+      fx(s,'ranks-broken',s.home.x,s.home.y,{life:.72,remaining:.72});
     }
     const meter=s.morale;
     meter.points=0;meter.until=s.clock+CitadelConfig.rally.duration;meter.uses++;
@@ -268,6 +290,8 @@ const CitadelModel = (() => {
     if(!aimed&&!rallying(s))return;
     const a=s.field.seized={kind:t.kind,lane:m.lane,at:s.clock,part:t.id};
     a.grade=s.field.prize??0;
+    // Snapshot the rank before granting this victory's part.
+    a.rank=s.forge?.[t.kind]??0;
     if(t.kind==='shield')a.wall=6;
     if(t.kind==='horn')s.field.guard=guardUnit(s,m.lane);
     if(t.kind==='cannon')Object.assign(a,{rounds:3,next:s.clock+.35,angle:Math.atan2(t.y-s.home.y,t.x-s.home.x)});
@@ -304,10 +328,11 @@ const CitadelModel = (() => {
   }
   function advanceGuard(s,g){
     if(g&&s.clock-g.at<5&&s.clock>=g.next){
+      const rank=g===s.field.guard?s.field.seized.rank:0;
       const pos=guardPosition(s,g);
       const line=s.enemies.filter(e=>!e.dead&&e.lane===g.lane&&withinRange(s,e)&&!g.hits.includes(e.id)&&Math.hypot(e.x-pos.x,e.y-pos.y)<65);
       for(const e of line.slice(0,Math.min(3,9-g.hits.length))){
-        g.hits.push(e.id);e.frozen=Math.max(e.frozen??0,1.4);
+        g.hits.push(e.id);e.frozen=Math.max(e.frozen??0,rank>=2?1.8:1.4);
         damage(s,e,CitadelConfig.power(s.loadout.attack)*3,{kind:'guard'});
         fx(s,'guard',e.x,e.y);
       }
@@ -316,7 +341,7 @@ const CitadelModel = (() => {
         if(frame){
           g.hitFrame=frame.id;
           const hull=frame.parts.find(p=>p.kind==='hull');
-          damage(s,hull,CitadelConfig.power(s.loadout.attack)*4,{kind:'guard'});
+          damage(s,hull,CitadelConfig.power(s.loadout.attack)*(rank===3?8:4),{kind:'guard'});
           fx(s,'guard',hull.x,hull.y);
           log(s,'guard-breach',{lane:g.lane});
         }
@@ -340,6 +365,9 @@ const CitadelModel = (() => {
         fx(s,'hit',t.x,t.y);
       }
     }
+    if(s.dragonKeep&&a?.form!==undefined&&a.pulses===3&&!a.wingStrike&&s.clock-a.at>=2.7&&s.clock-a.at<4){
+      if(royalVolley(s,'citadel',2))a.wingStrike=true;
+    }
     if(a?.form!==undefined&&a.pulses<3&&s.clock-a.at>=.48+.72*a.pulses&&s.clock-a.at<3){
       if(royalVolley(s,'citadel',1+a.form))a.pulses++;
     }
@@ -350,7 +378,7 @@ const CitadelModel = (() => {
     a.angle=Math.atan2(t.y-y,t.x-x);
     a.next=s.clock+.85;a.rounds--;
     projectile(s,a.angle,4*CitadelConfig.power(s.loadout.attack),{kind:'support',shell:true,x,y,ox:x,oy:y,lane,
-      speed:380,splash:.55,radius:76,flight:Math.max(1,Math.hypot(t.x-x,t.y-y))});
+      speed:380,splash:a.rank===3?.70:.55,radius:a.rank>=2?88:76,flight:Math.max(1,Math.hypot(t.x-x,t.y-y))});
     log(s,'support-shot',{lane});
   }
   function castleDamage(s,lane,kind,amount) {
@@ -366,6 +394,9 @@ const CitadelModel = (() => {
     if(a?.wall&&a.lane===lane){
       const blocked=Math.min(amount,a.wall);a.wall=0;a.blocked=blocked;amount-=blocked;
       fx(s,'standard-guard',s.home.x,s.home.y,{life:.9,remaining:.9,blocked,wall:true});
+      if(a.rank>=2)for(const e of s.enemies){
+        if(!e.dead&&e.lane===lane&&withinRange(s,e))e.frozen=Math.max(e.frozen??0,a.rank===3?2:1);
+      }
       log(s,'wall-block',{lane,blocked});
       if(!amount)return;
     }
@@ -468,8 +499,17 @@ const CitadelModel = (() => {
     delete s.cannonLesson;if(lesson)s.cannonLesson=copy(lesson.lesson);
     delete s.showcase;if(showcase)s.showcase={...copy(showcase.showcase),base:Object.fromEntries(['crossfires','headShots','fractures','relays','freezes'].map(k=>[k,s.stats[k]??0]))};
     s.assault={version:plan.version,...(plan.stoneVersion?{stoneVersion:plan.stoneVersion}:{}),...(plan.convoyVersion?{convoyVersion:plan.convoyVersion}:{}),...(plan.siegeVersion?{siegeVersion:plan.siegeVersion}:{}),...(plan.royalTempoVersion?{royalTempoVersion:plan.royalTempoVersion}:{}),...(plan.royalVersion?{royalVersion:plan.royalVersion}:{}),...(plan.middleVersion?{middleVersion:plan.middleVersion}:{}),...(plan.bridgeVersion?{bridgeVersion:plan.bridgeVersion}:{}),...(plan.openingVersion?{openingVersion:plan.openingVersion}:{}),...(plan.pacingVersion?{pacingVersion:plan.pacingVersion}:{}),...(plan.tacticsVersion?{tacticsVersion:plan.tacticsVersion}:{}),variant:plan.variant,groups:plan.groups,current:-1};s.queue=copy(plan.queue);
+    if(s.trial){
+      // Reuse the final wave. Earlier maps need more scaling for a fully grown keep.
+      const {mode,round}=s.trial;
+      const scale=mode==='endless'?1+Math.min(4,.1*(round-1)):CitadelConfig.trials[mode].scales[round-1];
+      for(const q of s.queue){
+        for(const key of ['hp','shield','horn','cannonHp'])if(q[key]>0)q[key]=Math.ceil(q[key]*scale);
+      }
+      s.morale.points=s.morale.cost;
+    }
     if(s.field&&s.queue.some(q=>q.repair))s.field.escort=true;
-    if(s.field&&s.wave===3&&CitadelConfig.goldConvoys[s.level]&&!p.arsenal.goldClaims?.includes(s.level)){
+    if(!s.trial&&s.field&&s.wave===3&&CitadelConfig.goldConvoys[s.level]&&!p.arsenal.goldClaims?.includes(s.level)){
       const cart=s.queue.find(q=>q.type==='ram'&&!q.fire&&!q.rush&&!q.horn&&!q.repair);
       if(cart){
         cart.gold=true;
@@ -480,6 +520,7 @@ const CitadelModel = (() => {
       s.assault.supportVersion=1;
       if(s.level===16)s.assault.reinforcedHorns=true;
     }
+    if(plan.rankArmor)s.field.rankArmor=true;
     if(plan.eliteDamage)s.assault.eliteDamage=plan.eliteDamage;
     if(plan.runnerSlowCap)s.assault.runnerSlowCap=plan.runnerSlowCap;
     if(plan.expedition)s.assault.expedition=1;
@@ -1048,6 +1089,7 @@ const CitadelModel = (() => {
         if(machine.cracked)power*=1.55;
       }
     }
+    if(infantry&&t.elite&&s.field?.rankArmor)power*=.62;
     if(s.field?.escort&&infantry&&t.elite&&t.type==='runner'){
       if(s.level===7&&rallying(s))power*=1.15;
       if(s.level===10&&source.commandOrder&&source.commandLane===t.lane&&source.commandWave===s.wave)power*=1.2;
@@ -1061,7 +1103,7 @@ const CitadelModel = (() => {
     if(machine&&actual>0){
       const repeated=t.kind==='hull'?Math.min(machine.mended??0,actual):0;
       if(repeated)machine.mended-=repeated;
-      if(actual>repeated)creditFieldHit(s,actual-repeated);
+      if(actual>repeated)creditFieldHit(s,actual-repeated,t);
     }
     if(source.kind==='blast')s.stats.blastDamage+=actual;
     if(source.shell||source.kind==='cannon-blast')s.stats.cannonDamage=(s.stats.cannonDamage??0)+actual;
@@ -1136,7 +1178,11 @@ const CitadelModel = (() => {
         m.streak++;
         m.best=Math.max(m.best??0,m.streak);
       }
-    }else cheer(s,infantry?1:t.kind==='hull'?CitadelConfig.rally.hull:CitadelConfig.rally.part);
+    }else{
+      const before=s.morale?.points;
+      cheer(s,infantry?1:t.kind==='hull'?CitadelConfig.rally.hull:CitadelConfig.rally.part);
+      if(s.morale)pickup(s,t,'morale-gain',s.morale.points-before);
+    }
     // Hits, leaks and broken parts are not kills. Keep only distinct entries
     // for this wave so discovery survives the bounded combat event history.
     if(s.field&&(infantry||t.kind==='hull'&&!machine.boss)){
@@ -1452,7 +1498,7 @@ const CitadelModel = (() => {
     s.enemies=s.enemies.filter(e=>!e.dead);
     if(!s.queue.length&&!s.enemies.length&&!s.machines.some(m=>!m.dead)&&!s.blasts.length&&!s.stones?.length) {
       const materials=Math.max(0,55+CitadelConfig.levels[s.level].chapter*10+s.stats.machines*5-(s.field?CitadelConfig.fieldWaveReward(s.level,s.wave):0));
-      s.pending={id:`${s.runId}:${s.wave}`,wave:s.wave,materials:materials-(s.field?.crate==='timber'?8:0)};
+      if(!s.trial)s.pending={id:`${s.runId}:${s.wave}`,wave:s.wave,materials:materials-(s.field?.crate==='timber'?8:0)};
       s.phase='recovery';s.transition=1.4;log(s,'wave-won',{wave:s.wave});
     }
   }
@@ -1468,6 +1514,8 @@ const CitadelModel = (() => {
     for(const k of ['enemies','machines','bullets','queue','effects','blasts','shotMarks','events','settlements'])if(!Array.isArray(s[k])||s[k].length>2000)return false;
     if([...s.enemies,...s.queue].some(q=>!q||typeof q!=='object'))return false;
     if(s.machines.some(m=>!m||!Array.isArray(m.parts)||m.parts.some(p=>!p||typeof p!=='object')))return false;
+    if(s.trial!==undefined&&(!s.trial||CitadelConfig.trialLevel(s.trial.mode,s.trial.round)!==s.level||
+      s.wave!==3||s.phase==='workshop'||!s.field||!s.morale||s.pending||s.field.gold||s.forgeReward||s.trophyReward))return false;
     if(s.routeVersion!==undefined&&![1,2,3,4,5,6].includes(s.routeVersion))return false;
     if(!Number.isInteger(s.wave)||s.wave<0||s.wave>3||!Number.isInteger(s.lives)||s.lives<0||s.lives>30||s.maxLives!==30)return false;
     const level=CitadelConfig.levels[s.level];
@@ -1558,12 +1606,21 @@ const CitadelModel = (() => {
     const combo=s.field?.combo,best=s.stats?.bestCombo;
     if(best!==undefined&&(!s.haul||!Number.isSafeInteger(best)||best<1||best>s.stats.kills))return false;
     if(combo!==undefined&&(!best||!combo||!Number.isInteger(combo.count)||combo.count<1||combo.count>best||!finite(combo.last)||combo.last<0||combo.last>s.clock))return false;
+    if(s.effects.some(f=>['material-gain','morale-gain'].includes(f.kind)&&(!s.field||!Number.isSafeInteger(f.amount)||f.amount<=0)))return false;
+    if(s.field?.rankArmor!==undefined){
+      if(s.wave!==3||![7,12,17].includes(s.level)||typeof s.field.rankArmor!=='boolean')return false;
+      if(s.field.rankArmor?s.field.brokenAt!==undefined:!s.morale?.uses||!finite(s.field.brokenAt)||s.field.brokenAt<0||s.field.brokenAt>s.clock)return false;
+    }else if(s.field?.brokenAt!==undefined)return false;
+    if(s.forge!==undefined&&!CitadelConfig.validForge(s.forge))return false;
+    if(s.dragonKeep!==undefined&&(s.dragonKeep!==true||!Object.keys(CitadelConfig.salvageParts).every(k=>s.forge?.[k]===3)))return false;
     const seized=s.field?.seized;
     if(s.field?.prize!==undefined&&(s.wave!==3||s.level<4||!Number.isInteger(s.field.prize)||!CitadelConfig.prizes[s.field.prize]))return false;
     if(seized!==undefined){
       if(!seized||s.wave!==3||s.level<4||!Object.hasOwn(CitadelConfig.spoilsOfWar,seized.kind)||
         !finite(seized.at)||seized.at<0||seized.at>s.clock||
         !s.machines.some(m=>!m.gold&&m.lane===seized.lane&&m.parts.some(p=>p.dead&&p.id===seized.part&&p.kind===seized.kind)))return false;
+      if(seized.rank!==undefined&&(!Number.isInteger(seized.rank)||seized.rank<0||seized.rank>(s.forge?.[seized.kind]??0)))return false;
+      if(seized.wingStrike!==undefined&&(seized.wingStrike!==true||!s.dragonKeep||seized.pulses!==3))return false;
       if(seized.grade!==(s.field.prize??0)||seized.open!==undefined&&seized.open!==true||
         seized.deferred!==undefined&&(!seized.open||seized.grade!==0||seized.deferred!==true))return false;
       if(seized.grade===3&&seized.open?!Array.isArray(seized.scorched)||seized.scorched.length>2000||
@@ -1782,5 +1839,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,dragonX,guardPosition,earnedTrophy,bossStatus,twinAid,guardNear,selectRepair,repairTarget,swapCargo,canUseCargo,useCargo,canRally,rally,rallying,battleRecord,comparison,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,orderAvailable,commandNotice,commandResult,commandCoverage,pressureNotice,supportWave,activeSupport,supportedBy,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,fieldProgress,fieldYield,live,cue};
+  return {create,rankCount,dragonX,guardPosition,earnedTrophy,bossStatus,twinAid,guardNear,selectRepair,repairTarget,swapCargo,canUseCargo,useCargo,canRally,rally,rallying,battleRecord,comparison,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,orderAvailable,commandNotice,commandResult,commandCoverage,pressureNotice,supportWave,activeSupport,supportedBy,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,fieldProgress,fieldYield,live,cue};
 })();
