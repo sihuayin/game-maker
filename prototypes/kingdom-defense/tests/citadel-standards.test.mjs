@@ -17,6 +17,9 @@ assert.deepEqual(P.collection(earned).owned,['snow','sun','oak']);
 assert.equal(P.collection(earned).raised,undefined);
 const old=copy(earned);
 delete old.arsenal.standards;
+// Saves predating flags also predate the flag-backed cargo rolls.
+delete old.arsenal.caches;
+delete old.arsenal.reserve;
 const restored=storage(2,old).reopen().load();
 assert.deepEqual(P.collection(restored).owned,[]);
 assert.equal(P.collection(restored).stars,P.collection(earned).stars);

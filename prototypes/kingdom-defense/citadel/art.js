@@ -246,6 +246,12 @@ const CitadelArt = (() => {
       c.strokeStyle='#5e4930';c.lineWidth=3;c.beginPath();c.moveTo(x,26);c.lineTo(x,-28);c.stroke();
       c.fillStyle=s.loadout.weapon==='fan'?'#b89649':'#527358';c.beginPath();c.moveTo(x,-28);c.lineTo(x+Math.sign(x)*19,-21);c.lineTo(x,-12);c.closePath();c.fill();
     }
+    if(!planning&&s.phase==='wave'&&s.haul?.sealUntil>s.clock){
+      c.save();c.strokeStyle='#ffdf63';c.lineWidth=3;
+      c.beginPath();c.ellipse(0,0,86,58,0,0,Math.PI*2);c.stroke();
+      for(let i=0;i<8;i++){const a=i*Math.PI/4+(reduced?0:s.clock);c.save();c.translate(86*Math.cos(a),58*Math.sin(a));c.rotate(Math.PI/4);box(c,0,0,9,9,'#ffce54','#fff2a9');c.restore();}
+      c.restore();
+    }
     if(!planning&&s.phase==='wave'&&CitadelModel.rallying(s))rallyBanner(c,s,reduced);
     // A raised stone battery carries the shared kingdom weapon artwork.
     const wide=s.heads.length>1,rx=wide?59:40,ry=wide?38:23;
@@ -347,8 +353,25 @@ const CitadelArt = (() => {
     const parked=m.stopD!==undefined?m.d>=m.stopD-1e-7:Math.hypot(m.x-home.x,m.y-home.y)<=m.stop+1e-7;
     if(m.fire&&parked){c.strokeStyle='#ecac72';c.lineWidth=4;c.beginPath();c.arc(m.x,m.y,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-m.fireIn/(m.firstWindup??m.fire)));c.stroke();}
   }
+  function jewel(c,x,y,index,lit){
+    c.save();c.translate(x,y);c.rotate(Math.PI/4);
+    box(c,0,0,15,15,lit?['#62dceb','#ec7850','#b0dc61'][index]:'#4b5041',lit?'#ffdd83':'#9c9072');
+    if(lit){c.fillStyle='#fff6ce';c.fillRect(-5,-5,5,5);c.fillStyle='#fff6ce88';c.fillRect(1,1,4,4);}
+    c.restore();
+  }
+  function coffer(c,x,y,id,scale=1){
+    const spec=CitadelConfig.cargo[id],rare=id==='relic'||spec.grade,color=spec.color;
+    c.save();c.translate(x,y);c.scale(scale,scale);
+    const wood=id==='seal'?'#ab3721':spec.grade?'#673876':rare?'#83402d':'#5c4332';
+    box(c,0,3,34,23,wood,color);
+    box(c,0,-9-(rare?5:0),36,9,wood,color);
+    for(const side of [-1,1])box(c,side*13,3,3,20,color,'#38271e');
+    box(c,0,2,20,20,'#28392f',color);
+    drawKingdomText(c,spec.mark,0,2,14,color);
+    c.restore();
+  }
   function treasure(c,f,t,reduced){
-    const spec=CitadelConfig.cargo[f.id],rare=f.id==='relic',color=spec.color;
+    const spec=CitadelConfig.cargo[f.id],rare=f.id==='relic'||spec.grade,color=spec.color;
     const p=reduced?1:Math.min(1,Math.max(0,(t-.26)/.54)),k=p*p*(3-2*p);
     const x=f.x+(f.tx-f.x)*k,y=f.y+(f.ty-f.y)*k-24-66*Math.sin(Math.PI*p);
     c.save();c.translate(x,y);c.scale(1,1/projection);
@@ -365,10 +388,12 @@ const CitadelArt = (() => {
         c.fillRect(r*Math.cos(a)-2,r*Math.sin(a)*.8-12*t-2,4,4);
       }
     }
-    box(c,0,3,32,23,rare?'#83402d':'#5c4332',color);
-    box(c,0,-9-(rare?5:0),34,9,rare?'#bd5d36':'#946440',color);
-    box(c,0,2,19,19,'#28392f',color);
-    drawKingdomText(c,spec.mark,0,2,14,color);
+    if(spec.grade){
+      c.strokeStyle=color;c.lineWidth=2;
+      c.beginPath();c.arc(0,0,reduced?26:24+6*Math.sin(t*Math.PI),0,Math.PI*2);c.stroke();
+      drawKingdomText(c,spec.grade+' · '+spec.name,0,-44,16,color);
+    }
+    coffer(c,0,0,f.id);
     c.restore();
   }
   function shatter(c,f,t){
@@ -403,8 +428,8 @@ const CitadelArt = (() => {
     c.restore();
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
-    const weight=f=>['pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const important=new Set(['encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
       const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
@@ -538,6 +563,11 @@ const CitadelArt = (() => {
     if(pair&&!reduced&&!planning&&s.phase==='approach')evolutionFlare(c,s,pair,1.7-s.transition);
     for(const b of planning?[]:s.bullets) {
       if(b.rocket){c.save();c.translate(b.x,b.y);c.scale(1,1/projection);rocket(c,0,0,Math.atan2(b.dy*projection,b.dx),.7,!reduced);c.restore();continue;}
+      if(b.kind==='royal'){
+        c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));
+        c.fillStyle='#f9a734';c.beginPath();c.moveTo(-34,0);c.lineTo(0,-6);c.lineTo(11,0);c.lineTo(0,6);c.fill();
+        c.fillStyle='#fffbd7';c.fillRect(-19,-2,25,4);c.restore();continue;
+      }
       if(pair&&b.kind==='main'&&!reduced){
         c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));
         c.strokeStyle=pair.color;c.lineWidth=2;c.globalAlpha=.84;
@@ -568,7 +598,24 @@ const CitadelArt = (() => {
       const t=1-f.remaining/f.life;c.globalAlpha=Math.max(0,1-t);
       if(f.kind==='treasure'){
         treasure(c,{...f,y:Math.max(f.y,topEdge+45),ty:Math.max(f.ty,topEdge+24)},t,reduced);
+        if(f.id==='relic'&&jewels>s.haul?.crown&&t>.5){
+          const x=within(f.tx,(safe.x+78-v.x)/v.k,(safe.x+safe.w-78-v.x)/v.k);
+          const y=Math.max(topEdge+12,f.ty-98);
+          c.save();c.translate(x,y);c.scale(1,1/projection);c.globalAlpha=Math.min(1,f.remaining*5);
+          jewel(c,-61,0,jewels-1,true);
+          drawKingdomText(c,'解锁 · '+CitadelConfig.jewels[jewels-1].name,11,0,17,'#fff19b');c.restore();
+        }
         continue;
+      }
+      if(f.kind==='encourage'){
+        label(c,'王冠鼓舞',f.x,f.y-74-(reduced?0:24*t),16,'#ffda64');continue;
+      }
+      if(f.kind==='royal'){
+        c.save();c.translate(f.x,f.y);c.scale(1,1/projection);
+        const radius=reduced?68:52+52*t;
+        c.strokeStyle='#ffda64';c.lineWidth=3;c.beginPath();c.ellipse(0,0,radius,radius*.46,0,0,Math.PI*2);c.stroke();
+        if(f.source!=='salvo')drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
+        c.restore();continue;
       }
       if(f.kind==='pair-triggered'){
         if(!pair)continue;
@@ -593,7 +640,7 @@ const CitadelArt = (() => {
           const j=i===5||reduced?0:(i%2?.1:-.1);
           c.lineTo(f.x+dx*i/5-j*dy,f.y+dy*i/5+j*dx);
         }
-        c.lineWidth=6;c.strokeStyle='#408bcb';c.stroke();c.lineWidth=2;c.strokeStyle='#f3ffff';c.stroke();c.restore();continue;
+        c.lineWidth=6;c.strokeStyle=f.storm?'#b168ea':'#408bcb';c.stroke();c.lineWidth=2;c.strokeStyle='#f3ffff';c.stroke();c.restore();continue;
       }
       if(f.kind==='ice-ring'||f.kind==='cargo-use'){
         const item=CitadelConfig.cargo[f.id],radius=f.radius??(f.id==='gem'?CitadelConfig.attackRange:96);
@@ -701,5 +748,5 @@ const CitadelArt = (() => {
     if(!view&&s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
     c.restore();projection=1;return v;
   }
-  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,pennant,keep,visibleEffects,labelLayout,healthBars};
+  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,pennant,keep,coffer,jewel,visibleEffects,labelLayout,healthBars};
 })();

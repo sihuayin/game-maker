@@ -133,6 +133,22 @@ const CitadelProgress = (() => {
     if(p.active?.haul?.found&&ledger?.find(t=>t.level===p.active.level)?.id!==p.active.haul.found)return false;
     if(p.active?.refit?.version===4&&!p.fieldRecords)return false;
     const flags=p.arsenal?.standards,raised=p.arsenal?.raised;
+    const {reserve,caches}=p.arsenal??{},bag=p.active?.haul;
+    if(reserve!==undefined&&(!p.fieldRecords||!CitadelConfig.carryable.includes(reserve)))return false;
+    if(caches!==undefined&&(!p.fieldRecords||!Array.isArray(caches)||caches.length>CitadelConfig.levels.length-6||
+      caches.some(t=>!t||!Number.isInteger(t.level)||t.level<6||t.level>p.unlocked||
+        t.id!==null&&!CitadelConfig.rareCargo.includes(t.id)||t.spent!==undefined&&t.spent!==true||
+        t.award!==undefined&&(!t.id||!Array.isArray(flags)||!flags.includes(t.award)))||
+      new Set(caches.map(t=>t.level)).size!==caches.length))return false;
+    const awards=caches?.filter(t=>t.award).map(t=>t.award)??[];
+    if(new Set(awards).size!==awards.length)return false;
+    if(bag?.crown!==undefined&&bag.crown>CitadelConfig.relics(p).rank)return false;
+    if(bag?.reserve&&p.active.phase!=='won'&&reserve!==(bag.fromReserve&&bag.used?undefined:bag.reserve))return false;
+    if(bag?.cache&&bag.drop){
+      const row=caches?.find(t=>t.level===bag.cache.level);
+      if(!row||row.id!==bag.cache.id||row.award!==bag.cache.award||
+        !!row.spent!==(p.active.phase==='won'||!!bag.used&&!bag.fromReserve))return false;
+    }
     if(flags!==undefined&&(!p.fieldRecords||!Array.isArray(flags)||new Set(flags).size!==flags.length||
       flags.some(id=>!p.cleared.includes(CitadelConfig.standard(id)?.level))))return false;
     if(raised!==undefined&&!flags?.includes(raised))return false;
@@ -186,8 +202,29 @@ const CitadelProgress = (() => {
       }catch{throw new Error('城防保存失败，已暂停。请重试保存');}
       profile=copy(p);return copy(profile);
     }
+    function settleCargo(p,s){
+      const h=s.haul;
+      if(!h?.drop)return;
+      const a=p.arsenal;
+      if(h.cache){
+        const history=a.caches??=[];
+        let row=history.find(t=>t.level===s.level);
+        if(!row){
+          const roll=CitadelConfig.cacheRoll(p,s.level,s.seed);
+          if(!roll||roll.id!==h.cache.id||roll.award!==h.cache.award)throw Error('战利品记录不一致');
+          row={...roll};history.push(row);
+        }
+        if(s.phase==='won'||h.used&&!h.fromReserve)row.spent=true;
+      }
+      if(p.active?.runId!==s.runId||p.active.phase==='won')return;
+      if(h.fromReserve&&h.used)delete a.reserve;
+      if(s.phase!=='won'||h.used&&!h.fromReserve)return;
+      // Never overwrite the stored item without a choice on the victory screen.
+      a.reserve??=h.drop;
+    }
     function settleField(p,s){
       if(!s.field)return;
+      settleCargo(p,s);
       // Credit progress and spend the earned upgrades in the same save.
       const i=s.level*3+s.wave-1,prior=p.fieldRecords[i],points=Math.max(prior,CitadelModel.fieldYield(s));
       p.fieldRecords[i]=points;p.materials+=points-prior;
@@ -331,6 +368,15 @@ const CitadelProgress = (() => {
       delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
       return write(p);
     }
+    function swapReserve(state){
+      if(!profile)load();
+      const p=copy(profile),s=p.active,h=s?.haul;
+      if(!s||s.runId!==state?.runId||state.phase!==s.phase||!h?.reserve||!h.drop||h.used||h.reserve===h.drop)return {ok:false,profile:copy(profile)};
+      if(s.phase==='won'){
+        p.arsenal.reserve=p.arsenal.reserve===h.reserve?h.drop:h.reserve;
+      }else if(!CitadelModel.swapCargo(s))return {ok:false,profile:copy(profile)};
+      return {ok:true,profile:write(p)};
+    }
     function chooseRefit(state,id){
       if(!profile)load();
       const saved=profile.active;
@@ -384,7 +430,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,retry,rematch,resetTrial,equip,raiseStandard,equipLoadout,formation,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,retry,rematch,resetTrial,equip,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
 })();

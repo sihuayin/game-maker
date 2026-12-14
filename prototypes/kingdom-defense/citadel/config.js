@@ -63,10 +63,38 @@ const CitadelConfig = (() => {
     haste:{name:'急速齿轮',mark:'速',brief:'装填快35% · 6秒',color:'#ffae50'},
     gem:{name:'冰霜宝石',mark:'冰',brief:'冻住近兵1.3秒',color:'#7de6ff'},
     horn:{name:'王国号角',mark:'令',brief:'补40%士气',color:'#f6d67b'},
+    storm:{name:'雷霆核心',mark:'雷',brief:'4次命中连锁3兵',color:'#cfabff',grade:'史诗'},
+    salvo:{name:'皇家弹药箱',mark:'箭',brief:'各路追加3箭',color:'#f6b1fc',grade:'史诗'},
+    seal:{name:'王国圣印',mark:'圣',brief:'弩炮增伤50% · 5秒',color:'#ffdb66',grade:'传说'},
     timber:{name:'工料箱',mark:'材',brief:'提前收取8工料',color:'#ade6a0'},
     relic:{name:'王冠宝箱',mark:'冠',brief:'王冠碎片＋1',color:'#ffcf55'},
   };
   const pocket=['haste','gem','horn'];
+  const rareCargo=['storm','salvo','seal'];
+  const carryable=[...pocket,...rareCargo];
+  const jewels=[
+    {name:'余辉',effect:'齐射结束追击一箭'},
+    {name:'鼓舞',effect:'每关首拆战车加12士气'},
+    {name:'皇家齐射',effect:'齐射开始时各路加射两箭'},
+  ];
+  // Only previously unsearched maps advance the guarantee. Flag awards
+  // apply once each, independently of the normal crown and gear rolls.
+  function cacheOutlook(p){
+    const history=p.arsenal?.caches??[];
+    const award=p.arsenal?.standards?.find(id=>!history.some(t=>t.award===id));
+    let remaining=4;
+    for(let i=history.length-1;i>=0&&!history[i].id&&remaining>1;i--)remaining--;
+    return {award,remaining:award?1:remaining,unopened:levels.length-6-history.length};
+  }
+  function cacheRoll(p,index,seed){
+    if(!p.fieldRecords||index<6)return null;
+    const history=p.arsenal.caches??[],prior=history.find(t=>t.level===index);
+    if(prior)return prior.spent?null:prior;
+    const {award,remaining}=cacheOutlook(p);
+    const roll=lootRoll(seed^0x63cb1e29,index+1);
+    const id=award==='oak'||roll%100<5?'seal':remaining===1||roll%100<25?['storm','salvo'][(roll>>>12)&1]:null;
+    return {level:index,id,...(award?{award}:{})};
+  }
   // Mechanics use separate salts so taking loot cannot reroll encounters,
   // rocket crates, equipment or the next wave.
   function cargoDraw(seed,wave,pity){
@@ -1060,5 +1088,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

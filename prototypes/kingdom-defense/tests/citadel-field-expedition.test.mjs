@@ -152,7 +152,8 @@ for(const level of [3,5,10,15,19,20]){
   assert.ok(rows.every(r=>r.idle===0)&&rows.some(r=>r.normal>0),'unattended breakthrough on '+level);
 }
 assert.equal(new Set(audit.map(r=>r.card).filter(Boolean)).size,6);
-assert.equal(new Set(audit.map(r=>r.item).filter(Boolean)).size,3);
+const usedItems=new Set(audit.map(r=>r.item).filter(Boolean));
+for(const id of C.carryable)assert.ok(usedItems.has(id),'missing item '+id);
 assert.ok(audit.some(r=>r.chain>=30));
 for(let level=1;level<=20;level++){
   const sample=audit.filter(r=>r.level===level);
