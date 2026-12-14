@@ -24,25 +24,27 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261214-support"></script>
-  <script src="citadel/model.js?v=20261214-support"></script>
-  <script src="citadel/progress.js?v=20261214-support"></script>
+  <script src="citadel/config.js?v=20261214-convoy"></script>
+  <script src="citadel/model.js?v=20261214-convoy"></script>
+  <script src="citadel/progress.js?v=20261214-convoy"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261214-support"></script>
-  <script src="citadel/app.js?v=20261214-support"></script>
+  <script src="citadel/art.js?v=20261214-convoy"></script>
+  <script src="citadel/app.js?v=20261214-convoy"></script>
   <script>
 // Earn real prior maps in isolated memory; the player build's rules run here.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
 const field=trialParams.get('field')==='1';
 const scenes={...(field?{
+  gold:{level:3,wave:3,title:'金车夺宝',convoy:true},gold11:{level:10,wave:3,title:'侧袭夺金',convoy:true},gold17:{level:16,wave:3,title:'双角夺金',convoy:true},goldwin:{level:3,wave:3,title:'金箱选带'},
+  castle:{level:4,wave:3,title:'石墙进阶'},towers:{level:9,wave:3,title:'双塔进阶'},palace:{level:14,wave:3,title:'金堡进阶'},
   drum:{level:6,wave:3,title:'战鼓夹击',officer:'drum'},
   captain:{level:11,wave:3,title:'护卫队长',officer:'captain'},
   charge:{level:12,wave:3,title:'战鼓合围',officer:'drum'},
   escort:{level:16,wave:3,title:'双角护送',officer:'captain'},
   session:{level:0,wave:1,title:'从第1关开始'},satchel:{level:6,wave:2,title:'战利品行囊'},carry:{level:7,wave:3,title:'跨关雷霆'},seal:{level:15,wave:2,title:'王国圣印'},royal:{level:17,wave:3,title:'皇家齐射'},evolve:{level:5,wave:2,title:'霜雷与冰裂'},echo:{level:7,wave:2,title:'双重殉爆'},ranks:{level:7,wave:3,title:'快兵合围'},power:{level:5,wave:2,title:'战地强化'},treasure:{level:5,wave:2,title:'王冠宝箱'},rally:{level:5,wave:3,title:'王国齐射'},standards:{level:15,wave:1,title:'稀有战旗'},victory:{level:19,wave:3,title:'王国守护者'}}:{}),iron:{level:15,wave:1,title:'铁矢裂损'},horns:{level:16,wave:3,title:'双角取舍'},relay:{level:17,wave:1,title:'殉爆接力'},pursuit:{level:18,wave:3,title:'护送追兵'},freeze:{level:19,wave:1,title:'寒霜冻结'},finale:{level:19,wave:3,title:'远征决战'},reward17:{level:16,wave:3,title:'殉爆Ⅱ凯旋'},reward19:{level:18,wave:3,title:'寒霜Ⅱ凯旋'},loss:{level:19,wave:3,title:'失守换装'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'relay',scene=scenes[sceneId];
-const trialMoment=scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['relay','reward19'].includes(sceneId)?'swarm':['captain','escort','iron','standards','ranks','satchel','seal'].includes(sceneId)?'siege':'control';
+const trialMoment=scene.convoy?'battle':['goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['relay','reward19'].includes(sceneId)?'swarm':['captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
 for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);url.searchParams.delete('moment');if(field)url.searchParams.delete('gear');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 5px';banner.append(a);}
@@ -84,6 +86,7 @@ for(let level=0;level<=scene.level&&!found;level++){
    CitadelModel.begin(s,trialProfile);
   }
   const chosen=level===scene.level&&s.wave===scene.wave;
+  if(chosen&&sceneId==='goldwin'&&s.field.gold?.state==='open')CitadelModel.selectLane(s,s.field.gold.lane);
   if(s.phase==='wave'&&(!chosen||trialMoment==='result'||field&&trialMoment==='won')&&!(chosen&&trialMoment==='lost')&&s.command?.charges&&!s.command.remaining&&s.clock>=nextOrder){
    nextOrder=s.clock+1;const kind=field&&(level===2&&s.wave===3||level===4)?'cannon':field&&level===18?'shield':[6,11].includes(level)?'shield':[2,9,12,16].includes(level)?'horn':[14,19].includes(level)?'cannon':null,t=kind&&CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(kind!=='shield'||m.rush?.phase==='windup'));
    const used=new Set(s.events.filter(e=>e.kind==='command-started'&&e.wave===s.wave).map(e=>e.lane)),runner=[5,10].includes(level)&&s.enemies.filter(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)).sort((a,b)=>Number(used.has(a.lane))-Number(used.has(b.lane))||Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];
@@ -103,7 +106,7 @@ for(let level=0;level<=scene.level&&!found;level++){
   }
   const phase=s.phase;CitadelModel.advance(s,.02);
   const result=CitadelModel.commandResult(s),notice=CitadelModel.dismantleNotice(s),showcase=CitadelModel.showcaseNotice(s),events=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1);
-  const battle=scene.officer?s.enemies.some(e=>e.support===scene.officer&&CitadelModel.activeSupport(s,e)):sceneId==='treasure'?s.effects.some(f=>f.kind==='treasure'&&f.id==='relic'):['royal','rally'].includes(sceneId)?CitadelModel.canRally(s)&&s.enemies.filter(e=>e.elite&&CitadelModel.withinRange(s,e)).length>=4:field&&sceneId==='pursuit'?s.machines.some(m=>m.rush?.phase==='windup'):['iron','relay','freeze'].includes(sceneId)?showcase?.fulfilled:CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='horns'||sceneId==='pursuit'?'horn':'cannon')&&CitadelModel.withinRange(s,p));
+  const battle=scene.convoy?s.field?.gold?.state==='open':scene.officer?s.enemies.some(e=>e.support===scene.officer&&CitadelModel.activeSupport(s,e)):sceneId==='treasure'?s.effects.some(f=>f.kind==='treasure'&&f.id==='relic'):['royal','rally'].includes(sceneId)?CitadelModel.canRally(s)&&s.enemies.filter(e=>e.elite&&CitadelModel.withinRange(s,e)).length>=4:field&&sceneId==='pursuit'?s.machines.some(m=>m.rush?.phase==='windup'):['iron','relay','freeze'].includes(sceneId)?showcase?.fulfilled:CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='horns'||sceneId==='pursuit'?'horn':'cannon')&&CitadelModel.withinRange(s,p));
   const earnedResult=field&&sceneId==='pursuit'?notice?.kind==='shield':sceneId==='iron'?showcase?.fulfilled:sceneId==='relay'?events.some(e=>e.kind==='relay-burst'&&e.kills>0):sceneId==='freeze'?events.some(e=>e.kind==='unit-frozen'&&e.vehicle):sceneId==='pursuit'?notice?.kind==='horn':!!result;
   if(chosen&&s.phase==='wave'&&(trialMoment==='result'?earnedResult:trialMoment==='battle'&&battle)){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase)trialProfile=trialStore.save(s);

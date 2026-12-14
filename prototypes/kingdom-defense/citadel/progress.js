@@ -133,7 +133,12 @@ const CitadelProgress = (() => {
     if(p.active?.haul?.found&&ledger?.find(t=>t.level===p.active.level)?.id!==p.active.haul.found)return false;
     if(p.active?.refit?.version===4&&!p.fieldRecords)return false;
     const flags=p.arsenal?.standards,raised=p.arsenal?.raised;
-    const {reserve,caches}=p.arsenal??{},bag=p.active?.haul;
+    const {reserve,caches,goldClaims}=p.arsenal??{},bag=p.active?.haul;
+    if(goldClaims!==undefined&&(!p.fieldRecords||!Array.isArray(goldClaims)||
+      new Set(goldClaims).size!==goldClaims.length||
+      goldClaims.some(level=>!CitadelConfig.goldConvoys[level]||!p.cleared.includes(level))))return false;
+    if(p.active?.field?.gold&&!!goldClaims?.includes(p.active.level)!==
+      (p.active.phase==='won'&&p.active.field.gold.state==='caught'))return false;
     if(reserve!==undefined&&(!p.fieldRecords||!CitadelConfig.carryable.includes(reserve)))return false;
     if(caches!==undefined&&(!p.fieldRecords||!Array.isArray(caches)||caches.length>CitadelConfig.levels.length-6||
       caches.some(t=>!t||!Number.isInteger(t.level)||t.level<6||t.level>p.unlocked||
@@ -297,6 +302,12 @@ const CitadelProgress = (() => {
         p.unlocked=Math.max(p.unlocked,Math.min(CitadelConfig.levels.length-1,s.level+1));
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
         if(s.field&&s.wave===3&&firstSettlement){
+          const prize=s.field.gold?.prize;
+          if(prize&&!p.arsenal.goldClaims?.includes(s.level)){
+            (p.arsenal.goldClaims??=[]).push(s.level);
+            if(!s.haul.reserve||s.haul.fromReserve&&s.haul.used)p.arsenal.reserve=prize;
+            p.arsenal.journal=['截获金车 · '+CitadelConfig.cargo[prize].name,...p.arsenal.journal].slice(0,8);
+          }
           const challenge=flagChallenge(s);
           if(challenge?.met&&!p.arsenal.standards?.includes(challenge.flag.id)){
             (p.arsenal.standards??=[]).push(challenge.flag.id);
@@ -368,9 +379,17 @@ const CitadelProgress = (() => {
       delete p.active.objective;if(s.objective)p.active.objective=copy(s.objective);
       return write(p);
     }
-    function swapReserve(state){
+    function swapReserve(state,choice){
       if(!profile)load();
       const p=copy(profile),s=p.active,h=s?.haul;
+      if(choice!==undefined){
+        const prize=s?.field?.gold?.prize;
+        const options=[prize,h?.used&&!h.fromReserve?null:h?.drop,h?.used&&h.fromReserve?null:h?.reserve];
+        if(!prize||s.runId!==state?.runId||s.phase!=='won'||state.phase!=='won'||!choice||!options.includes(choice))
+          return {ok:false,profile:copy(profile)};
+        p.arsenal.reserve=choice;
+        return {ok:true,profile:write(p)};
+      }
       if(!s||s.runId!==state?.runId||state.phase!==s.phase||!h?.reserve||!h.drop||h.used||h.reserve===h.drop)return {ok:false,profile:copy(profile)};
       if(s.phase==='won'){
         p.arsenal.reserve=p.arsenal.reserve===h.reserve?h.drop:h.reserve;
