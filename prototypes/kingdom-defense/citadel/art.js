@@ -598,8 +598,8 @@ const CitadelArt = (() => {
     c.restore();
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
-    const weight=f=>['boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const important=new Set(['seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
       const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
@@ -684,6 +684,81 @@ const CitadelArt = (() => {
     }
   }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
+  function dragon(c,s,reduced,minY){
+    const x=CitadelModel.dragonX(s),t=s.clock-s.field.seized.at-.65;
+    const y=Math.max(minY,s.home.y-92-14*Math.sin(t*4)),flap=reduced?.5:Math.cos(t*13);
+    c.save();
+    const radius=CitadelConfig.attackRange;
+    c.beginPath();c.arc(s.home.x,s.home.y,radius,0,Math.PI*2);c.clip();
+    for(let i=-9;i<=9;i++){
+      c.fillStyle=i%2?'#ff611197':'#ffd05f99';
+      const dy=i*32;
+      c.beginPath();c.moveTo(x+29,s.home.y+dy);c.lineTo(x-80-(reduced?0:32*Math.sin(i+t*9)),s.home.y+dy-17);
+      c.lineTo(x+6,s.home.y+dy-32);c.fill();
+    }
+    c.restore();
+    c.save();c.translate(x,y);c.scale(1,1/projection);
+    c.strokeStyle='#53281b';c.lineWidth=3;
+    for(const side of [-1,1]){
+      c.save();c.scale(1,side);c.fillStyle=side===1?'#bf3e25':'#852e20';
+      const tip=54+22*flap;
+      c.beginPath();c.moveTo(15,0);c.quadraticCurveTo(22,24,-4,tip);c.lineTo(-15,tip-19);
+      c.lineTo(-38,tip-17);c.lineTo(-34,tip-33);c.lineTo(-58,10);c.lineTo(-14,1);c.fill();c.stroke();
+      c.strokeStyle='#ffb337';c.lineWidth=2;c.beginPath();c.moveTo(9,3);c.lineTo(-15,tip-19);c.lineTo(-4,tip-3);c.stroke();c.restore();
+    }
+    c.fillStyle='#ce4924';c.beginPath();c.moveTo(-90,9);c.quadraticCurveTo(-40,10,-24,-9);
+    c.lineTo(16,-10);c.lineTo(26,-22);c.lineTo(38,-9);c.lineTo(55,-5);c.lineTo(54,6);c.lineTo(12,10);
+    c.quadraticCurveTo(-20,6,-90,9);c.fill();c.stroke();
+    box(c,32,-4,7,5,'#ffe982');c.restore();
+  }
+  function reinforcements(c,s,reduced,v,safe){
+    const a=s.field?.seized;
+    if(a?.scorched&&s.clock-a.at<2.26)dragon(c,s,reduced,(safe.y+62-v.y)/(v.k*projection));
+    const wing=a?.form!==undefined?a.at:s.crest==='crown'?s.field.crestAt:undefined;
+    if(wing!==undefined&&s.clock-wing<3){
+      const form=a?.form??3,t=(s.clock-wing)/3,k=reduced?1:Math.min(1,t*9,(1-t)*6);
+      c.save();c.translate(s.home.x,s.home.y);c.scale(1,1/projection);
+      const hue=['#9be6ff','#91f8db','#ffda69','#ffa778'][form];
+      for(const side of [-1,1]){
+        c.save();c.scale(side,1);c.translate(58,6);
+        for(let i=0;i<3+form;i++){
+          const h=16+i*7;
+          c.fillStyle=i%2?hue:'#fff2ba';c.strokeStyle='#693d29';c.lineWidth=2;
+          c.beginPath();c.moveTo(0,-i*8);c.lineTo((25+h*.6)*k,-i*8-h*k);c.lineTo(13*k,7-i*8);c.closePath();c.fill();c.stroke();
+        }
+        pennant(c,7,0,32,'#86352c','rank',true);c.restore();
+      }
+      if(!reduced)for(let i=0;i<16;i++){
+        const theta=i*Math.PI/8,d=65+90*((t*3+i*.38)%1);
+        c.fillStyle=hue;c.fillRect(Math.cos(theta)*d,Math.sin(theta)*d*.53-8,4,6);
+      }
+      c.restore();
+    }
+    for(const g of [s.field.guard,s.field.crestGuard])if(g&&s.clock-g.at<5){
+      for(const side of [-1,0,1]){
+        const {x,y}=CitadelModel.guardPosition(s,g,side*22);
+        const bob=reduced?0:Math.sin(15*(s.clock-g.at)+side)*1.6;
+        c.save();c.translate(x,y);c.scale(1,1/projection);
+        c.fillStyle='#122b2260';c.beginPath();c.ellipse(0,5,13,5,0,0,Math.PI*2);c.fill();
+        for(const k of [-1,1])box(c,k*4,2+k*bob,5,8,'#664428');
+        c.translate(0,bob);
+        box(c,0,-8,16,17,'#2571a0');box(c,0,-20,16,13,'#a7c7c7');
+        box(c,0,-19,13,4,'#303b44');box(c,0,-27,5,7,'#5aeaff');
+        pennant(c,4,-5,18,'#2561ad','rank',true);c.restore();
+      }
+    }
+    if(a?.wall){
+      const d=CitadelModel.route(s,a.lane).length-103;
+      for(let i=-1;i<=1;i++){
+        const pos=CitadelModel.position(s,a.lane,d,i*24);
+        c.save();c.translate(pos.x,pos.y);c.scale(1,1/projection);
+        pennant(c,0,0,26,'#297491','tower-details',i===0);c.restore();
+      }
+    }
+    if(a?.kind==='cannon'&&(a.rounds||a.next>s.clock)){
+      singleCannon(c,s.loadout,s.home.x,s.home.y-48,.45,a.angle,reduced?0:Math.max(0,1-(s.clock-a.next+.85)*6));
+    }
+  }
   function battle(c,s,rect,{reduced=false,view,planning=false,growthFlash=0,tier=0,jewels=0,earned=[],safe=rect,aims:currentAims}={}) {
     const v=view??viewport(rect),level=CitadelConfig.levels[s.level];
     projection=v.squash;c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
@@ -774,6 +849,7 @@ const CitadelArt = (() => {
       for(let i=0;i<8;i++){const a=i*Math.PI/4,d=25+t*62;c.globalAlpha=(1-t)*.65;c.fillStyle=i%2?'#dfc07d':'#fff0bf';c.fillRect(s.home.x+Math.cos(a)*d-2,s.home.y-7+Math.sin(a)*d*.6-12*t,4,4);}
       c.restore();
     }
+    if(!planning&&s.field)reinforcements(c,s,reduced,v,safe);
     const pair=s.wave>=2&&s.refit?.version===4&&CitadelConfig.pairing(s.loadout,s.refit.selected);
     if(pair&&!reduced&&!planning&&s.phase==='approach')evolutionFlare(c,s,pair,1.7-s.transition);
     for(const b of planning?[]:s.bullets) {
@@ -817,6 +893,12 @@ const CitadelArt = (() => {
         c.fillStyle='#eaffc7';c.fillRect(x-10,y-3,20,6);c.fillRect(x-3,y-10,6,20);
         label(c,'车架 +'+f.amount,f.tx,Math.max(topEdge,f.ty-55-(reduced?0:26*t)),17,'#c5ff95');
         c.restore();textCells.add(cell);continue;
+      }
+      if(f.kind==='seized'){
+        const spec=CitadelConfig.spoilsOfWar[s.field.seized.kind],p=reduced?1:Math.min(1,t*2);
+        const x=f.x+(s.home.x-f.x)*p,y=f.y+(s.home.y-f.y)*p-42-55*Math.sin(Math.PI*p);
+        c.save();c.translate(x,y);c.scale(1,1/projection);
+        pennant(c,0,0,36,'#206799',spec.glyph,true);c.restore();continue;
       }
       if(f.kind==='squad-down'){
         const pad=Math.min(safe.w/2,Math.max(80,f.title.length*9*v.k+8));
@@ -873,7 +955,7 @@ const CitadelArt = (() => {
         c.strokeStyle='#ffda64';c.lineWidth=3;c.beginPath();c.ellipse(0,0,radius,radius*.46,0,0,Math.PI*2);c.stroke();
         if(f.source==='pursuit'){
           if(!s.effects.some(e=>e.kind==='field-upgrade'))label(c,CitadelConfig.pursuit(s.loadout.attack).title,0,-78,19,'#ffe07b');
-        }else if(!['salvo','festival'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
+        }else if(!['salvo','festival','citadel'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
         c.restore();continue;
       }
       if(f.kind==='pair-triggered'){
@@ -923,7 +1005,7 @@ const CitadelArt = (() => {
       if(f.kind==='machine-break'&&f.heavy&&!reduced)shatter(c,f,t);
       if(f.kind==='standard-guard'){
         c.strokeStyle='#d8ed85';c.lineWidth=4;c.beginPath();c.ellipse(f.x,f.y,76,57,0,0,Math.PI*2);c.stroke();
-        label(c,'坚城旗 · 抵挡'+f.blocked,f.x,f.y-79-(reduced?0:t*20),16,'#e5ffad');continue;
+        label(c,(f.wall?'盾墙':f.crest?'舷盾':'坚城旗')+' · 抵挡'+f.blocked,f.x,f.y-79-(reduced?0:t*20),16,'#e5ffad');continue;
       }
       if(f.kind==='tier-moment'||f.kind==='flagship-fall'){
         const boss=f.kind==='flagship-fall',ice=f.metric==='freezes',color=ice?'#bcfaff':boss?'#ffd879':f.metric==='relays'?'#ffb55a':'#fff0bd';
@@ -978,6 +1060,9 @@ const CitadelArt = (() => {
         c.globalAlpha=Math.min(1,f.remaining*4);
         label(c,f.title,0,-75,23,KINGDOM_UI.gold);label(c,f.detail,0,-51,15,KINGDOM_UI.cream);c.restore();
         textCells.add(cell);continue;
+      }
+      if(f.kind==='horn-shock'){
+        c.strokeStyle='#ffec8e';c.lineWidth=5;c.beginPath();c.arc(f.x,f.y,reduced?110:130*t,0,Math.PI*2);c.stroke();continue;
       }
       if(f.kind==='shield-splinters'||f.kind==='rush-braked'){
         const wood=f.kind==='shield-splinters',radius=wood?f.radius:43,spread=reduced?.7:.25+t*.65;

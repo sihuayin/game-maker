@@ -666,11 +666,31 @@ const CitadelConfig = (() => {
     twins:{level:14,name:'双生攻城巨兽'},
     crown:{level:19,name:'黑冠战争堡垒',threshold:.32,windup:5,plate:12000,impact:18}
   };
+  const prizes=[
+    {grade:'普通',name:'士气鼓',detail:'补5士气',color:'#ffe4ac'},
+    {grade:'稀有',name:'霜晶',detail:'同路冻兵1.5秒',color:'#96e8ff'},
+    {grade:'史诗',name:'雷霆',detail:'各路追射4箭',color:'#f8b0ff'},
+    {grade:'传奇',name:'赤龙',detail:'龙焰扫过射程',color:'#ffbe55'}
+  ];
+  // The ledger is keyed by distinct maps. Retrying a failed defence cannot reroll it.
+  function prizeRank(history,level,seed){
+    const previous=history.find(r=>r.level===level);
+    if(previous)return previous.grade;
+    if(history.length-history.findLastIndex(r=>r.grade===3)>=8)return 3;
+    const n=lootRoll(seed^0xa54ff53a,level+1)%100;
+    return n<60?0:n<87?1:n<98?2:3;
+  }
+  const citadelForms=['石墙反击','双塔合击','金堡怒涛','王城天威'];
+  const spoilsOfWar={
+    shield:{name:'临时盾墙',brief:'本路抵挡一次，最多6点',glyph:'tower-details'},
+    horn:{name:'王国援军',brief:'出城拦截同路步兵',glyph:'rally'},
+    cannon:{name:'攻城重炮',brief:'自动增援3炮',glyph:'blast'}
+  };
   const trophies={
-    beast:{name:'冲城兽角',place:'城门两侧的象牙角'},
-    fortress:{name:'运输堡舷盾',place:'双塔上的铜边盾徽'},
-    twins:{name:'双生战幡',place:'城顶的赤蓝双幡'},
-    crown:{name:'黑冠王玺',place:'王冠上的黑金宝石'}
+    beast:{name:'冲城兽角',place:'城门象牙角',skill:'破盾震荡 · 同路附近步兵停1秒'},
+    fortress:{name:'运输堡舷盾',place:'双塔盾徽',skill:'全关首次撞城或投石抵挡3点'},
+    twins:{name:'双生战幡',place:'赤蓝双幡',skill:'每波首次齐射召唤援军'},
+    crown:{name:'黑冠王玺',place:'黑金王冠',skill:'每波首次齐射展开王翼 · 各路3箭'}
   };
   // The first page follows the normal campaign. The second shows special escorts.
   const bestiary={
@@ -1231,5 +1251,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,prizes,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

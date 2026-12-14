@@ -115,7 +115,7 @@ const CitadelProgress = (() => {
     const groups=[
       ['首领奖杯',Object.entries(C.trophies).map(([id,t])=>{
         const b=C.chapterBosses[id];
-        return {id,name:t.name,owned:!!a.trophies?.includes(id),how:'第'+(b.level+1)+'关击破'+b.name+'并守住',detail:t.place};
+        return {id,name:t.name,owned:!!a.trophies?.includes(id),how:'第'+(b.level+1)+'关击破'+b.name+'并守住',detail:t.skill,equipped:a.crest===id,mastered:!!a.mastered?.includes(id)};
       })],
       ['王国军械',gear],
       ['稀有战旗',C.standards.map(f=>({...f,owned:!!a.standards?.includes(f.id),how:'第'+(f.level+1)+'关 · '+f.rule,detail:'齐射时'+f.effect}))],
@@ -154,10 +154,18 @@ const CitadelProgress = (() => {
     if(p.arsenal?.ranks!==undefined){const ranks=p.arsenal.ranks;if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)||Object.entries(ranks).some(([item,rank])=>!CitadelConfig.armoryUpgrades.some(u=>u.item===item&&u.rank===rank&&p.cleared.includes(u.level))||!p.unlocks.includes(item)))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     if(p.fieldRecords!==undefined&&(!Array.isArray(p.fieldRecords)||p.fieldRecords.length!==3*CitadelConfig.levels.length||p.fieldRecords.some((n,i)=>!Number.isInteger(n)||n<0||n>CitadelConfig.fieldBudget(Math.floor(i/3),i%3+1))))return false;
-    const {defeated,trophies}=p.arsenal??{};
+    const {defeated,trophies,prizes,crest,mastered}=p.arsenal??{};
+    if(prizes!==undefined&&(!p.fieldRecords||!Array.isArray(prizes)||prizes.length>16||
+      prizes.some(r=>!r||!Number.isInteger(r.level)||r.level<4||r.level>p.unlocked||!Number.isInteger(r.grade)||!CitadelConfig.prizes[r.grade])||
+      new Set(prizes.map(r=>r.level)).size!==prizes.length))return false;
+    if(p.active?.field?.prize!==undefined&&p.active.field.prize!==CitadelConfig.prizeRank(prizes??[],p.active.level,p.active.seed))return false;
     if(defeated!==undefined&&(!p.fieldRecords||!CitadelConfig.validEntries(defeated,CitadelConfig.bestiary)))return false;
     if(trophies!==undefined&&(!p.fieldRecords||!CitadelConfig.validEntries(trophies,CitadelConfig.trophies)||
       trophies.some(id=>!p.cleared.includes(CitadelConfig.chapterBosses[id].level))))return false;
+    if(crest!==undefined&&!trophies?.includes(crest)||p.active&&p.active.crest!==crest)return false;
+    if(mastered!==undefined&&(!CitadelConfig.validEntries(mastered,CitadelConfig.trophies)||
+      mastered.some(id=>!trophies?.includes(id)||p.bestLives[CitadelConfig.chapterBosses[id].level]!==30)))return false;
+    if(p.active?.masteryReward!==undefined&&!mastered?.includes(p.active.masteryReward))return false;
     if(p.active?.trophyReward!==undefined&&!trophies?.includes(p.active.trophyReward))return false;
     const ledger=p.arsenal?.treasures;
     if(ledger!==undefined&&(!p.fieldRecords||!Array.isArray(ledger)||ledger.length>CitadelConfig.levels.length||
@@ -263,6 +271,10 @@ const CitadelProgress = (() => {
     function settleField(p,s){
       if(!s.field)return;
       settleCargo(p,s);
+      if(s.field.seized&&s.field.prize!==undefined){
+        const ledger=p.arsenal.prizes??=[];
+        if(!ledger.some(r=>r.level===s.level))ledger.push({level:s.level,grade:s.field.prize});
+      }
       for(const id of s.field.defeated??[]){
         const entries=p.arsenal.defeated??=[];
         if(!entries.includes(id))entries.push(id);
@@ -340,6 +352,11 @@ const CitadelProgress = (() => {
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
         if(s.field&&s.wave===3&&firstSettlement){
           const id=CitadelModel.earnedTrophy(s);
+          if(id&&s.lives===30&&s.field.seized&&p.arsenal.trophies?.includes(id)&&!p.arsenal.mastered?.includes(id)){
+            (p.arsenal.mastered??=[]).push(id);
+            s.masteryReward=id;
+            p.arsenal.journal=['重守金章 · '+CitadelConfig.trophies[id].name,...p.arsenal.journal].slice(0,8);
+          }
           if(id&&!p.arsenal.trophies?.includes(id)){
             (p.arsenal.trophies??=[]).push(id);
             s.trophyReward=id;
@@ -462,6 +479,16 @@ const CitadelProgress = (() => {
       const catalogs={weapon:CitadelConfig.weapons,core:CitadelConfig.cores,item:CitadelConfig.items};
       return edit(state,p=>{if(!catalogs[slot]?.[id]||!p.unlocks.includes(id))return false;p[slot]=id;return true;});
     }
+    function equipCrest(state,id){
+      if(!profile)load();
+      if(!profile.fieldRecords||!state||state.runId!==profile.active?.runId||state.phase!==profile.active.phase||
+        !['workshop','won','lost'].includes(state.phase)||id!==null&&!profile.arsenal.trophies?.includes(id))return {ok:false,profile:copy(profile)};
+      return edit(profile.active,p=>{
+        if(id===null)delete p.arsenal.crest;
+        else p.arsenal.crest=id;
+        return true;
+      });
+    }
     function raiseStandard(state,id){
       if(!profile)load();
       if(!profile.fieldRecords||!state||state.runId!==profile.active?.runId||state.phase!==profile.active.phase||
@@ -492,7 +519,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,launch,retry,rematch,resetTrial,equip,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,launch,retry,rematch,resetTrial,equip,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,gallery,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
 })();
