@@ -92,6 +92,30 @@ for(const seed of seeds){
       if(burst)row[style+'Uses']=run.s.morale.uses;
       row[style]=run.s.lives;
     }
+    // Compare the same entry, including the rolled cards and pocket item.
+    // The idle baseline keeps stock. Random spends without waiting for a pack.
+    for(const style of ['tap','planned']){
+      const deliberate=style==='planned';
+      let attempt=0,rng=seed^Math.imul(i+1,1009);
+      const roll=()=>rng=(Math.imul(rng,1664525)+1013904223)>>>0;
+      const selectRefit=s=>s.refit.offer[deliberate?([2,4,6,9,11,13,14,15,16,18,19].includes(i)?2:[5,10].includes(i)?1:0):roll()%3];
+      const onTick=s=>{
+        if(s.phase!=='wave'||s.clock<attempt)return;
+        attempt=s.clock+(deliberate?.4:1+roll()%5);
+        if(!deliberate){M.useCargo(s);M.rally(s);return;}
+        const pack=s.enemies.filter(e=>!e.dead&&M.withinRange(s,e));
+        const urgent=pack.filter(e=>e.elite).length>=3||s.machines.some(m=>!m.dead&&(m.rush?.phase==='windup'||m.d===m.stopD&&m.fire||m.spawnArmed&&m.parts.some(p=>p.kind==='horn'&&!p.dead)));
+        if(s.wave===3&&(urgent||pack.length>=6||s.haul?.held==='horn'))M.useCargo(s);
+        if(urgent||pack.length>=10)M.rally(s);
+      };
+      const run=fight(entry,seed,{customOpening:!deliberate,selectRefit,onTick,orderPolicy:orders(deliberate?'normal':'random',seed)}).s;
+      assert.ok(M.valid(run));
+      row[style]=run.lives;
+      if(deliberate){
+        row.card=run.refit?.selected;row.item=run.haul?.used;row.chain=run.stats.bestCombo;
+        row.loot=Number(!!(run.haul?.used||run.haul?.held))+Number(!!run.haul?.found)+(run.stats.supplies??0)+(run.stats.rocketBoxes??0);
+      }
+    }
     if([16,18,19].includes(i)){
       for(const kit of kits){
         const initial=fitKit(entry,seed,kit);
@@ -123,6 +147,15 @@ assert.ok(audit.filter(r=>r.immediateUses>=2&&r.immediateUses<=4).length>=audit.
 for(const level of [3,5,10,15,19,20]){
   const rows=audit.filter(r=>r.level===level);
   assert.ok(rows.every(r=>r.idle===0)&&rows.some(r=>r.normal>0),'unattended breakthrough on '+level);
+}
+assert.equal(new Set(audit.map(r=>r.card).filter(Boolean)).size,6);
+assert.equal(new Set(audit.map(r=>r.item).filter(Boolean)).size,3);
+assert.ok(audit.some(r=>r.chain>=30));
+for(let level=1;level<=20;level++){
+  const sample=audit.filter(r=>r.level===level);
+  assert.ok(sample.every(r=>r.loot>=2&&r.loot<=4));
+  assert.ok(sample.some(r=>r.planned>0));
+  console.log('cargo',level,...['idle','tap','planned'].map(k=>sample.filter(r=>r[k]>0).length),'drops',...sample.map(r=>r.loot));
 }
 console.log('policies',JSON.stringify(audit));
 console.log('paired',JSON.stringify(pairs));
@@ -167,6 +200,7 @@ function loot(draw,lives=30){
   assert.ok(M.begin(s,fortress));
   s.phase='wave';s.lives=lives;
   for(let seed=1;seed<=200;seed++)if(C.expeditionDrop(seed,s.wave)===draw){s.seed=seed;break;}
+  if(s.refit?.version===4)s.refit.offer=C.evolutionOffer(s.level,s.seed);
   assert.equal(C.expeditionDrop(s.seed,s.wave),draw);
   const q=s.queue.find(u=>u.kind==='vehicle'&&u.shield),m=M.makeMachine(s,q);
   M.damage(s,m.parts.find(t=>t.kind==='shield'),1e6);

@@ -25,7 +25,43 @@ const CitadelConfig = (() => {
     resin:{...legacyRefits.resin,gain:'减速65%，持续1.8秒',cost:'弩炮伤害－10%',slowFactor:.35,power:.9},
   };
   const refits={...previousRefits,chisel:{...previousRefits.chisel,gain:'木盾伤害＋200%',shield:3}};
-  const refitSpec=(id,version=3)=>(version===1?legacyRefits:version===2?previousRefits:refits)[id]??null;
+  // Field campaigns roll one card per role. Keep older refits and their
+  // tradeoffs intact for existing runs and the original ruleset.
+  const evolutions={
+    thunder:{family:'crowd',name:'雷霆弩箭',mark:'雷',gain:'首击电弧跳向两名敌兵',cost:'各受35%伤害',radius:105,splash:.35,chain:true},
+    ember:{family:'crowd',name:'连环爆破',mark:'焰',gain:'首击再爆一次',cost:'近处最多3兵受45%伤害',radius:62,splash:.45,targets:3},
+    glacier:{family:'control',name:'冰霜爆破',mark:'冰',gain:'首击扩散冰霜',cost:'附近3兵减速40% · 1.6秒',radius:85,ice:1.6,targets:3},
+    bind:{family:'control',name:'缠藤箭',mark:'藤',gain:'命中减速55%',cost:'对步兵和战车持续1.4秒',slow:1.4,slowFactor:.45,frostExtra:.5},
+    breach:{family:'siege',name:'碎甲锥',mark:'破',gain:'拆部件增伤22%',cost:'木盾、号角、投石架',component:1.22},
+    finish:{family:'siege',name:'裂车重击',mark:'裂',gain:'车架低于半血时',cost:'对车架增伤35%',finish:1.35},
+  };
+  const refitSpec=(id,version=3)=>(version===1?legacyRefits:version===2?previousRefits:version===4?evolutions:refits)[id]??null;
+  function evolutionOffer(index,seed){
+    if(index<2)return null;
+    const roll=lootRoll(seed,index+1);
+    return [['thunder','ember'],['glacier','bind'],['breach','finish']].map((pair,i)=>pair[(roll>>>i)&1]);
+  }
+  const cargo={
+    haste:{name:'急速齿轮',mark:'速',brief:'装填快35% · 6秒',color:'#ffae50'},
+    gem:{name:'冰霜宝石',mark:'冰',brief:'冻住近兵1.3秒',color:'#7de6ff'},
+    horn:{name:'王国号角',mark:'令',brief:'补40%士气',color:'#f6d67b'},
+    timber:{name:'工料箱',mark:'材',brief:'提前收取8工料',color:'#ade6a0'},
+    relic:{name:'王冠宝箱',mark:'冠',brief:'王冠碎片＋1',color:'#ffcf55'},
+  };
+  const pocket=['haste','gem','horn'];
+  // Mechanics use separate salts so taking loot cannot reroll encounters,
+  // rocket crates, equipment or the next wave.
+  function cargoDraw(seed,wave,pity){
+    const roll=lootRoll(seed^0x4572c8a1,wave);
+    return wave===1?pocket[roll%3]:pity>=2||roll%100<30?'relic':'timber';
+  }
+  function relics(p){
+    const ledger=p.arsenal?.treasures??[];
+    const count=ledger.filter(t=>t.id==='relic').length;
+    let pity=0;
+    for(let i=ledger.length-1;i>=0&&pity<2&&ledger[i].id==='timber';i--)pity++;
+    return {count,rank:Math.min(3,Math.floor(count/2)),pity};
+  }
   function refitOffer(index,seed){
     if(!commandLevels.includes(index))return null;
     let x=((seed>>>0)^Math.imul(index+1,0x45d9f3b)^0x6d2b79f5)>>>0;
@@ -59,11 +95,14 @@ const CitadelConfig = (() => {
   };
   // One independent roll per wave. Same encounter retries keep the draw and
   // never consume the persistent rocket or equipment random sequence.
-  function expeditionDrop(seed,wave){
+  function lootRoll(seed,wave){
     let x=(seed^Math.imul(wave,0x9e3779b9))>>>0;
     x=Math.imul(x^(x>>>16),0x7feb352d);
     x=Math.imul(x^(x>>>15),0x846ca68b);
-    x=(x^(x>>>16))>>>0;
+    return (x^(x>>>16))>>>0;
+  }
+  function expeditionDrop(seed,wave){
+    const x=lootRoll(seed,wave);
     return x%100<60?Object.keys(spoils)[(x>>>12)%4]:null;
   }
   const rocketLimit=level=>(level+1)%5===0?2:1;
@@ -657,9 +696,9 @@ const CitadelConfig = (() => {
       }else{
         // The flagship has a separate horn and catapult. Destroying its frame
         // removes both, but launched stones and deployed troops stay live.
-        Object.assign(lead,{flagship:true,hp:82000,shield:4800,cannonHp:15400,fire:1.25,fireIn:3.5,stoneDamage:9,
+        Object.assign(lead,{flagship:true,hp:82000,shield:4800,cannonHp:15400,fire:1.05,fireIn:3.5,stoneDamage:9,
           horn:3800,spawn:2.4,spawnIn:4.5,burst:2,reinforcementLead:78,reinforcement:{type:'runner',hp:2400,elite:true}});
-        Object.assign(side,{hp:40000,cannonHp:9900,fire:1.65,fireIn:3.3,stoneDamage:6});
+        Object.assign(side,{hp:48000,cannonHp:9900,fire:1.35,fireIn:3.3,stoneDamage:6});
         group(lead.stage).title='王旗攻城车 · 双路投石';
       }
     }
@@ -964,5 +1003,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,evolutionOffer,cargo,pocket,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

@@ -9,7 +9,8 @@ const CitadelProgress = (() => {
     const levels=[...reward.levels];if(g.to.heads>g.from.heads)levels.push(`弩头 ${g.from.heads} → ${g.to.heads}座`);
     const brief=['attack','speed','heads'].filter(k=>g.to[k]>g.from[k]).map(k=>k==='heads'?`弩头${g.from.heads}→${g.to.heads}座`:`${k==='attack'?'攻击':'攻速'}${g.from[k]+1}→${g.to[k]+1}级`).join(' · ');
     const lines=[];if(g.to.attack>g.from.attack)lines.push(`箭力 ${CitadelConfig.power(g.from.attack)} → ${CitadelConfig.power(g.to.attack)}`);
-    if(g.to.speed>g.from.speed||g.to.heads>g.from.heads)lines.push(`整轮装填 ${CitadelConfig.interval(g.from.speed,g.from.heads).toFixed(2)} → ${CitadelConfig.interval(g.to.speed,g.to.heads).toFixed(2)}秒`);
+    if(s.field&&g.to.heads>g.from.heads)lines.push('多路自动分守 · 空闲弩头协同齐射');
+    else if(g.to.speed>g.from.speed||g.to.heads>g.from.heads)lines.push(`整轮装填 ${CitadelConfig.interval(g.from.speed,g.from.heads).toFixed(2)} → ${CitadelConfig.interval(g.to.speed,g.to.heads).toFixed(2)}秒`);
     return {...reward,levels,lines,brief,from:copy(g.from),to:copy(g.to)};
   }
   function lesson(s,p,seen=[]){
@@ -125,6 +126,12 @@ const CitadelProgress = (() => {
     if(p.arsenal?.ranks!==undefined){const ranks=p.arsenal.ranks;if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)||Object.entries(ranks).some(([item,rank])=>!CitadelConfig.armoryUpgrades.some(u=>u.item===item&&u.rank===rank&&p.cleared.includes(u.level))||!p.unlocks.includes(item)))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     if(p.fieldRecords!==undefined&&(!Array.isArray(p.fieldRecords)||p.fieldRecords.length!==3*CitadelConfig.levels.length||p.fieldRecords.some((n,i)=>!Number.isInteger(n)||n<0||n>CitadelConfig.fieldBudget(Math.floor(i/3),i%3+1))))return false;
+    const ledger=p.arsenal?.treasures;
+    if(ledger!==undefined&&(!p.fieldRecords||!Array.isArray(ledger)||ledger.length>CitadelConfig.levels.length||
+      ledger.some(t=>!t||!Number.isInteger(t.level)||t.level<0||t.level>p.unlocked||!['relic','timber'].includes(t.id))||
+      new Set(ledger.map(t=>t.level)).size!==ledger.length))return false;
+    if(p.active?.haul?.found&&ledger?.find(t=>t.level===p.active.level)?.id!==p.active.haul.found)return false;
+    if(p.active?.refit?.version===4&&!p.fieldRecords)return false;
     const flags=p.arsenal?.standards,raised=p.arsenal?.raised;
     if(flags!==undefined&&(!p.fieldRecords||!Array.isArray(flags)||new Set(flags).size!==flags.length||
       flags.some(id=>!p.cleared.includes(CitadelConfig.standard(id)?.level))))return false;
@@ -184,6 +191,12 @@ const CitadelProgress = (() => {
       // Credit progress and spend the earned upgrades in the same save.
       const i=s.level*3+s.wave-1,prior=p.fieldRecords[i],points=Math.max(prior,CitadelModel.fieldYield(s));
       p.fieldRecords[i]=points;p.materials+=points-prior;
+      if(s.field.crate&&s.wave===2&&!p.arsenal.treasures?.some(t=>t.level===s.level)){
+        const id=s.field.crate;
+        (p.arsenal.treasures??=[]).push({level:s.level,id});
+        if(id==='timber')p.materials+=8;
+        else p.arsenal.journal=['王冠宝箱 · 碎片＋1',...p.arsenal.journal].slice(0,8);
+      }
       let step=CitadelConfig.nextGrowth(p,s.field.limit);
       while(step&&s.loadout[step.kind]>p[step.kind]&&p.materials>=step.cost){
         p.materials-=step.cost;p[step.kind]++;

@@ -14,7 +14,7 @@ export function fieldHarness({C,M,P}){
     return {store,data,block:value=>blocked=value,reopen:()=>P.create(io,()=>seed,key)};
   }
 
-  function fight(start,seed,{delay=2,finish='cannon',loot=true,equip=true,autoplay=false,gear,orderPolicy,resetFinalFocus=false,customOpening=false,onTick}={}){
+  function fight(start,seed,{delay=2,finish='cannon',loot=true,equip=true,autoplay=false,gear,orderPolicy,resetFinalFocus=false,customOpening=false,selectRefit,onTick}={}){
     const {store}=storage(seed,start);
     let p=store.load(),s=p.active,seen=null,salvageWorkshop;
     const orders=[],upgrades=[],parked=new Map(),controller=commandController(M);
@@ -28,6 +28,10 @@ export function fieldHarness({C,M,P}){
         if(gear&&s.level>2){
           const preset=C.loadouts[commandGear(gear,s.level,'mixed')];
           for(const slot of ['weapon','core','item'])if(p.unlocks.includes(preset[slot]))p=store.equip(p.active,slot,preset[slot]).profile;
+        }
+        if(selectRefit&&p.active.wave===1&&p.active.refit&&!p.active.refit.selected){
+          const chosen=store.chooseRefit(p.active,selectRefit(p.active));
+          assert.ok(chosen.ok);p=chosen.profile;
         }
         s=p.active;seen=null;
         if(resetFinalFocus&&s.wave===2)M.focus(s,'hull');

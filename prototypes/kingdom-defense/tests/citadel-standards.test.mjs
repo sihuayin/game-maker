@@ -3,23 +3,12 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import vm from 'node:vm';
+import {api,scene} from './helpers/citadel-earned-scene.mjs';
 import {fieldHarness} from './helpers/citadel-field.mjs';
 import {sourceUI} from './helpers/citadel-ui.mjs';
 import {launchExpedition} from './helpers/citadel-expedition-wx.mjs';
 
-const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8');
-const files=await Promise.all(['config','model','progress'].map(f=>read('citadel/'+f+'.js')));
-const api=vm.compileFunction(files.join('\n;\n')+'\nreturn {C:CitadelConfig,M:CitadelModel,P:CitadelProgress}')();
 const {C,M,P}=api,{storage,fight,copy,key}=fieldHarness(api);
-// Use the trial's real sequence of battles rather than granting flags in fixtures.
-const trial=(await read('expedition-finish-trial.html')).split('<script>').at(-1).split('</script>')[0];
-const run=vm.compileFunction(trial+'\nreturn trialProfile;',[
-  'location','document','window','Image','innerWidth','innerHeight','CitadelApp','CitadelConfig','CitadelModel','CitadelProgress']);
-function scene(id){
-  const el=()=>({style:{},replaceChildren(){},append(){}});
-  return run(new URL('http://localhost/?field=1&scene='+id),{getElementById:el,createTextNode:el,createElement:el},{},class{},568,320,{start(){}},C,M,P);
-}
 const start=scene('session'),rally=scene('rally'),earned=scene('standards'),final=scene('victory');
 assert.deepEqual([start,rally,earned,final].map(p=>P.collection(p).count),[0,5,15,20]);
 assert.deepEqual([start,rally,earned,final].map(C.keepTier),[0,1,3,4]);
