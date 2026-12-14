@@ -314,7 +314,7 @@ const CitadelApp = (() => {
       if(!preparing&&cue&&(cue.upcoming||game.waveClock-cue.at<1.4)&&game.phase==='wave')drawKingdomText(ctx,`${cue.upcoming?`${cue.seconds}秒后 · `:''}${cue.title} · ${cue.lanes.map(id=>CitadelConfig.directions[id].name).join('／')}`,ui.safe.x+ui.safe.w/2,ui.safe.y+18,16,KINGDOM_UI.gold,'center',ui.safe.w-20);
       const coverage=CitadelModel.commandCoverage(game),weakened=coverage.filter(r=>!r.focused),covered=weakened.map(r=>`${CitadelConfig.directions[r.lane].name}${r.heads}座`);
       if(covered.length&&right-left>=120){drawKingdomText(ctx,`集火中 · ${covered.join('／')}留守`,left+4,start.y+12,11,KINGDOM_UI.gold,'left',right-left-8);}
-      else if(!preparing&&game.command&&game.phase==='wave'&&!routesOpen&&right-left>=150){const roads=CitadelModel.battleIntel(game).filter(r=>r.facts.some(f=>f.state!=='march'));if(roads.length>1)fit(roads.slice(0,2).map(r=>`${CitadelConfig.directions[r.lane].name} ${r.brief}`).join(' · '),left+4,start.y+12,right-left-8,10,KINGDOM_UI.gold);}
+      else if(!preparing&&game.command&&game.phase==='wave'&&!routesOpen&&right-left>=150){const roads=CitadelModel.battleIntel(game).filter(r=>r.facts.some(f=>f.state!=='march'));if(roads.length>1||roads.some(r=>r.facts.some(f=>f.kind==='drum'||f.kind==='captain')))fit(roads.slice(0,2).map(r=>`${CitadelConfig.directions[r.lane].name} ${r.brief}`).join(' · '),left+4,start.y+12,right-left-8,10,KINGDOM_UI.gold);}
       if(game.phase==='approach'||game.phase==='recovery'){
         const goal=flagHint();
         const message=game.phase==='approach'?(goal&&game.wave===3?'守住并夺旗 · '+goal:`第${game.wave}波 · ${level().waves[game.wave-1].title}`):'回收战利品 · 城防成长保留';
@@ -399,6 +399,8 @@ const CitadelApp = (() => {
       }
       const flash=game.effects.find(f=>f.kind==='tier-moment'||f.kind==='flagship-fall');
       if(flash)return flash.kind==='tier-moment'?flash.title:'王旗攻城车解体';
+      const down=game.effects.findLast(f=>f.kind==='support-down');
+      if(down)return down.support==='drum'?'战鼓兵倒下 · 加速解除':'护卫队长倒下 · 减伤解除';
       const event=game.events.findLast(e=>game.clock-e.at<2.5&&['rush-braked','shield-splintered'].includes(e.kind));
       if(!event)return '';
       return event.kind==='rush-braked'?`${CitadelConfig.directions[event.lane].name}寒霜断冲 · 盾车失速`:`碎盾弹头 · 波及${event.hits}兵${event.kills?` · 击败${event.kills}兵`:''}`;
@@ -460,8 +462,9 @@ const CitadelApp = (() => {
       const tw=(w-24-10)/3;
       ['hull','horn','cannon'].forEach((id,i)=>button('target:'+id,{hull:'拆车架',horn:'断援军',cannon:'废投石'}[id],x+12+i*(tw+5),y+42,tw,44,{selected:(options.includes(game.focus)?game.focus:'hull')===id,disabled:!options.includes(id)||c?.remaining>0,detail:!options.includes(id)?'当前无此部件':c?.remaining>0?'本次集火中':(options.includes(game.focus)?game.focus:'hull')===id?'当前目标':'点选不耗次数'}));
       const shieldRush=game.level===6&&game.assault?.fieldPressure;
-      const orderTip=game.assault?.expedition&&game.level===18?'蓄势或冲锋时集火该路 · 破盾增伤70%':game.assault?.fieldBatteries&&game.loadout.item==='frost'?'选择废投石 · 寒霜集火能拖慢发射':game.assault?.fieldFlanks?'点侧路集火优先拦截金标快兵':c?'选目标不扣次数 · 点道路才集火，其他路减防':'先选拆解目标 · 再选优先道路';
-      fit(shieldRush?(game.assault.fieldPressure===2?'寒霜集火 · 蓄势剩2秒或冲锋时可止冲':'集火木盾可停冲 · 寒霜可减轻撞击'):orderTip,x+12,y+98,w-24,10,KINGDOM_UI.cream);
+      const support=CitadelModel.supportWave(game);
+      const orderTip=support?.part==='horn'?'集火号角增伤60% · 拆掉后停止增援':support&&game.level===11?'集火破盾增伤50% · 碎盾弹头无视护卫减伤':support?.roles.includes('drum')?'战鼓加速附近步兵 · 冻结或击败可中止':game.assault?.expedition&&game.level===18?'蓄势或冲锋时集火该路 · 破盾增伤70%':game.assault?.fieldBatteries&&game.loadout.item==='frost'?'选择废投石 · 寒霜集火能拖慢发射':game.assault?.fieldFlanks?'点侧路集火优先拦截金标快兵':c?'选目标不扣次数 · 点道路才集火，其他路减防':'先选拆解目标 · 再选优先道路';
+      fit(shieldRush?(support?'集火破盾增伤65% · 寒霜集火可在最后2秒断冲':game.assault.fieldPressure===2?'寒霜集火 · 蓄势剩2秒或冲锋时可止冲':'集火木盾可停冲 · 寒霜可减轻撞击'):orderTip,x+12,y+98,w-24,10,KINGDOM_UI.cream);
       ids.forEach((id,i)=>{
         const inRange=CitadelModel.threats(game).some(t=>t.lane===id),disabled=!!c&&id!=='auto'&&(game.phase!=='wave'||c.remaining>0||c.charges===0||!inRange);
         const row=intel.find(r=>r.lane===id),detail=id==='auto'?(c?'撤回不返还次数':'自动轮流迎敌'):row.brief;
@@ -973,10 +976,17 @@ const CitadelApp = (() => {
     }
     function resetTrialPanel(){const p=panel(490,218);text('重新从零试玩？',p.x+20,p.y+35,23,KINGDOM_UI.ink,'left',true);fit('当前试玩成长将重新开始，正式存档保留。',p.x+20,p.y+80,p.w-40,13);
       button('trial-reset-confirm','确认重开试玩',p.x+20,p.y+139,(p.w-52)/2,46,{primary:true});button('trial-reset-cancel','返回记录',p.x+32+(p.w-52)/2,p.y+139,(p.w-52)/2,46);}
+    function officerNotice(){
+      if(!CitadelModel.supportWave(game))return '';
+      return game.enemies.filter(e=>e.support&&!e.dead&&CitadelModel.withinRange(game,e)).map(e=>
+        CitadelConfig.directions[e.lane].name+(e.support==='drum'?'战鼓兵':'护卫队长')+
+        (e.frozen>0?'冻结中':e.support==='drum'?' · 附近步兵加速':' · 附近步兵减伤')).join('／');
+    }
     function resumeContext(){const labels={hull:'拆车架',horn:'断援军',cannon:'废投石'},command=game.command?.remaining>0?`${CitadelConfig.directions[game.command.lane].name}集火 · 余${game.command.remaining.toFixed(1)}秒`:game.command?`集火余${game.command.charges}次 · ${labels[game.focus]}`:labels[game.focus];return `第${game.level+1}关 · 第${game.wave}/3波 · ${command}`;}
-    function pausePanel(){const p=panel(460,224);text('已暂停，城防进度已保存',p.x+20,p.y+35,21,KINGDOM_UI.ink,'left',true);
+    function pausePanel(){const hint=officerNotice(),extra=hint?20:0,p=panel(460,224+extra);text('已暂停，城防进度已保存',p.x+20,p.y+35,21,KINGDOM_UI.ink,'left',true);
       fit(resumeContext(),p.x+20,p.y+61,p.w-40,12);
-      button('resume','继续战斗',p.x+20,p.y+79,p.w-40,46,{primary:true});button('levels','返回地图',p.x+20,p.y+140,p.w-40,44);}
+      if(hint)fit(hint,p.x+20,p.y+81,p.w-40,13,'#83421d');
+      button('resume','继续战斗',p.x+20,p.y+79+extra,p.w-40,46,{primary:true});button('levels','返回地图',p.x+20,p.y+140+extra,p.w-40,44);}
     function confirmPanel(){const p=panel(490,218);text('重新出征？',p.x+20,p.y+35,23,KINGDOM_UI.ink,'left',true);text('从第一波重新出战，永久城防与工料保留。',p.x+20,p.y+80,p.w<450?12:13);
       button('confirm','重新出征',p.x+20,p.y+139,(p.w-52)/2,46,{primary:true});button('cancel','返回',p.x+32+(p.w-52)/2,p.y+139,(p.w-52)/2,46);}
     function errorPanel(){const p=panel(520,226);text('城防进度暂时无法保存',p.x+20,p.y+33,21,KINGDOM_UI.ink,'left',true);fit(error,p.x+20,p.y+81,p.w-40,13,'#9a5d43');
@@ -1031,6 +1041,7 @@ const CitadelApp = (() => {
       if(game?.loadout.artillery&&['workshop','battle'].includes(screen))summary+=`，1门守城炮，${game.heads.length-1}座弩，炮击范围清群`;
       if(profile?.fieldRecords&&screen==='workshop'&&game.level===0&&game.wave===0)summary+='，命中战车积攒工料，满额立即升级';
       if(screen==='workshop'&&!shopOpen&&fieldLoot())summary+=fieldLoot()==='breaker'?'，成功断援，永久缴获破城铁矢':'，可一键装备碎盾弹头';
+      if(screen==='battle'&&game?.phase==='wave'&&!routesOpen){const hint=officerNotice();if(hint)summary+='，'+hint;}
       if(screen==='battle'&&!paused&&game?.phase==='wave'){const fact=fieldTacticFeedback();if(fact)summary+=`，${fact}`;}
       if(screen==='battle'&&!paused&&game?.phase==='wave'){
         const field=CitadelModel.fieldProgress(game),event=game.effects.findLast(f=>f.kind==='field-upgrade');
