@@ -35,6 +35,24 @@ const CitadelConfig = (() => {
     breach:{family:'siege',name:'碎甲锥',mark:'破',gain:'拆部件增伤22%',cost:'木盾、号角、投石架',component:1.22},
     finish:{family:'siege',name:'裂车重击',mark:'裂',gain:'车架低于半血时',cost:'对车架增伤35%',finish:1.35},
   };
+  // A pairing is evaluated against the equipped gear, never stored as a
+  // permanent unlock. Swapping equipment between waves can change the match.
+  const pairings={
+    thunder:{item:'frost',name:'霜雷连锁',color:'#8df3ff',detail:'寒霜多跳1兵，冻结多跳2兵'},
+    ember:{item:'bomb',name:'双重殉爆',color:'#ff984b',detail:'印记爆炸后追加半威力余爆'},
+    breach:{weapon:'pierce',name:'贯穿碎盾',color:'#ffdb72',detail:'破盾时碎片横扫同路步兵'},
+    finish:{item:'frost',name:'冰裂重击',color:'#bcacff',detail:'受控车架额外受到20%伤害'},
+  };
+  function pairHint(id){
+    const rule=pairings[id];
+    if(!rule)return '';
+    return rule.item?items[rule.item].name:weapons[rule.weapon].name;
+  }
+  function pairing(p,id){
+    const rule=pairings[id];
+    if(rule&&(rule.item?p.item===rule.item:p.weapon===rule.weapon))return rule;
+    return null;
+  }
   const refitSpec=(id,version=3)=>(version===1?legacyRefits:version===2?previousRefits:version===4?evolutions:refits)[id]??null;
   function evolutionOffer(index,seed){
     if(index<2)return null;
@@ -605,13 +623,21 @@ const CitadelConfig = (() => {
     const plan=encounter(index,wave,seed,pattern);
     if(field&&encounterVersion>=2){
       if(wave===3&&[5,8,9,10].includes(index))plan.eliteDamage=3;
+      // Only the two dedicated flank attacks have slow resistance. A full
+      // freeze still stops them, and the player sees the cap before the wave.
+      if(wave===3&&[5,10].includes(index))plan.runnerSlowCap=index===5?20:10;
       // The second group of gold runners follows the first by 1.3 seconds.
       if(index===5&&wave===3){
         const runners=plan.queue.filter(q=>q.elite);
-        runners.forEach((q,i)=>{q.hp=1950;if(i>=10)q.at+=1.3;});
+        runners.forEach((q,i)=>{q.hp=2820;if(i>=10)q.at+=1.3;});
         plan.queue.sort((a,b)=>a.at-b.at);
       }
-      if(index>=15)return fieldExpedition(plan,index,wave);
+      if(index>=15)fieldExpedition(plan,index,wave);
+      if(wave===3&&[7,12,17].includes(index)){
+        if(index===12)fieldChapterFinal(plan,index);
+        return closingRanks(plan,index);
+      }
+      if(index>=15)return plan;
       if(index===7&&wave===1)return splinterEscort(plan,index);
       if(index===8&&wave===3)return fourRoadSurge(plan,index);
       if(index===9&&wave===3)return reliefFinal(plan,index);
@@ -630,8 +656,36 @@ const CitadelConfig = (() => {
     plan.command=commandSpec(index,true);
     return plan;
   }
-  // The expedition changes only newly launched siege-growth waves. Keep the
-  // same flag starts, roads and unit counts for any equipment or upgrade rank.
+  // Keep the wave budget and flag entrances. Form squads at the attack
+  // circle by accounting for each road's travel time before scheduling spawns.
+  function closingRanks(plan,index){
+    const level=levels[index],last=plan.groups.find(g=>g.id==='surge');
+    const {count,size,hp,title}=({
+      7:{count:24,size:6,hp:2420,title:'四队快兵追击'},
+      12:{count:36,size:9,hp:2900,title:'号角掩护快兵'},
+      17:{count:48,size:8,hp:2620,title:'金标兵潮合围'},
+    })[index];
+    const travel=level.lanes.map(lane=>entryDistance(route(level.home,lane),attackRange)/troops.runner.speed);
+    const contact=Math.max(last.at,Math.max(...travel)+2);
+    const ranks=plan.queue.filter(q=>q.type==='foot').slice(-count);
+    ranks.forEach((q,i)=>{
+      const pack=Math.floor(i/size),road=pack%level.lanes.length;
+      const at=contact+pack*.36+i%size*.08-travel[road];
+      Object.assign(q,{stage:'surge',lane:level.lanes[road],at:+at.toFixed(3),type:'runner',elite:true,hp,flank:[-12,0,12][i%3]});
+    });
+    plan.eliteDamage=3;
+    last.title=title;
+    for(const group of plan.groups){
+      const units=plan.queue.filter(q=>q.stage===group.id);
+      if(!units.length)continue;
+      group.count=units.filter(q=>!q.kind).length;
+      group.lanes=[...new Set(units.map(q=>q.lane))];
+      group.at=+Math.min(...units.map(q=>q.at+entryDistance(route(level.home,q.lane),attackRange)/(q.kind?vehicles[q.type].speed:troops[q.type].speed))).toFixed(3);
+    }
+    plan.groups.sort((a,b)=>a.at-b.at);
+    plan.queue.sort((a,b)=>a.at-b.at);
+    return plan;
+  }
   function fieldExpedition(plan,index,wave){
     const cars=plan.queue.filter(q=>q.kind==='vehicle'),level=levels[index];
     const travel=q=>entryDistance(route(level.home,q.lane),attackRange)/(q.kind?vehicles[q.type].speed:troops[q.type].speed);
@@ -646,12 +700,12 @@ const CitadelConfig = (() => {
       for(const q of cars){
         const frameScale=wave===1?1.65:wave===2?4:q===lead?10.24:16;
         q.hp=Math.round(q.hp*frameScale);
-        if(wave===3)q.impact=15;
+        if(wave===3){q.impact=15;q.hp=Math.round(q.hp*1.21);}
         q.shield=Math.round(q.shield*.8);
       }
     }else if(index===16&&wave===3){
       for(const [i,q] of horns.entries()){
-        Object.assign(q,{hp:48000,horn:7400,spawnIn:3.2,spawn:1.05,stop:204,
+        Object.assign(q,{hp:48000,horn:10400,spawnIn:3.2,spawn:.87,burst:2,stop:204,
           reinforcement:{type:'runner',hp:6000,elite:true}});
         if(i)arrive(q,arrival(horns[0])+5);
       }
@@ -751,7 +805,7 @@ const CitadelConfig = (() => {
       q.flank=[-12,0,12][i%3];
     });
     for(const q of plan.queue.filter(q=>q.horn)){
-      Object.assign(q,{hp:23500,horn:4800,stop:190,burst:3,spawnIn:3,spawn:1.65,
+      Object.assign(q,{hp:23500,horn:4800,stop:190,burst:3,spawnIn:3,spawn:1.58,
         reinforcementLead:82,reinforcement:{type:'runner',hp:1900,elite:true}});
     }
     stage.title='四路兵潮';stage.lanes=[...level.lanes];
@@ -771,7 +825,7 @@ const CitadelConfig = (() => {
       runners.forEach((q,i)=>{
         const squad=Math.floor(i/11);
         q.lane=flanks[squad%flanks.length];
-        q.hp=Math.round(q.hp*1.42);
+        q.hp=Math.round(q.hp*1.68);
         arrive(q,contact+squad*4+i%11*.19);
       });
       stage('surge').title='两翼金标快兵';
@@ -798,7 +852,7 @@ const CitadelConfig = (() => {
       stage('surge').title='援兵与护卫成群';
     }else if(index===13){
       const gun=cars.find(q=>q.fire);
-      Object.assign(gun,{fireIn:4.5,hp:90000,shield:21800,cannonHp:7800,stoneDamage:10,fire:.75});
+      Object.assign(gun,{fireIn:4.5,hp:90000,shield:40000,cannonHp:7800,stoneDamage:10,fire:.75});
       stage('advance').title='投石蓄势 · 看清炮架';
     }else{
       const [lead,rear]=cars.filter(q=>q.fire).sort((a,b)=>arrival(a)-arrival(b));
@@ -823,6 +877,10 @@ const CitadelConfig = (() => {
   }
   function scout(index,wave,seed,pattern,field){
     const plan=fieldEncounter(index,wave,seed,pattern,field),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
+    if(field&&wave===3&&[7,12,17].includes(index)){
+      const title=plan.groups.find(g=>g.id==='surge').title;
+      return {headline:title+' · 金标快兵每名损3城防',details:elite.length+'名金标兵 · '+(index===7?'多路同时入圈':index===12?'两侧号角仍可出援':'殉爆Ⅱ可传递印记')};
+    }
     if(plan.expedition){
       if(index===19){
         if(wave===1)return {headline:'盾阵先遣 · 步兵集结',details:'密集护卫伴随盾车'};
@@ -831,20 +889,19 @@ const CitadelConfig = (() => {
         return {headline:pattern?.id===1?'号角抢阵 · 王旗随后':'王旗攻城车 · 投石与增援',details:'两次集火 · '+directions[boss.lane].name+'重炮损9／'+directions[other.lane].name+'侧炮损6'};
       }
       if(index===15)return {headline:'破盾出征 · 重车护送',details:wave===3?'每辆重车撞击损15城防':'铁矢Ⅱ首次拆下部件会裂损车架'};
-      if(index===16&&wave===3)return {headline:'双角错峰 · 金标快兵每名损3城防',details:'两次集火 · 号角拆除后停止出兵'};
+      if(index===16&&wave===3)return {headline:'双角错峰 · 金标快兵每名损3城防',details:'每次增援2兵 · 拆毁号角停止出兵'};
       if(index===17)return {headline:'密集兵潮 · 殉爆Ⅱ传递印记',details:troopCount+'兵 · 四路清群'};
       if(index===18&&wave===3)return {headline:'重盾蓄势6秒 · 侧路号角随后',details:'集火破盾增伤70% · 冲锋撞击30城防'};
     }
     if(fieldFinal(index,wave,field))return {headline:`投石与运兵车驻扎 · 投石每击损${guns[0].stoneDamage}城防`,details:`本波1次集火 · ${troopCount}兵 · ${directions[guns[0].lane].name}投石／${directions[horns[0].lane].name}运兵`};
     if(field&&index===2&&wave===2)return {headline:'集火拆号角 · 缴获破城铁矢',details:`本波1次集火 · ${directions[horns[0].lane].name}号角驻扎出兵`};
     if(field&&index===7&&wave===1)return {headline:'盾车护送密集步兵 · 碎盾可波及护卫',details:`${troopCount}兵 · ${directions[cars.find(q=>q.type==='ram').lane].name}盾车`};
-    if(field&&index===5&&wave===3)return {headline:'金标快兵分两批进攻 · 每名损3城防',details:'击败敌军攒士气 · 齐射可留到快兵接近'};
+    if(field&&index===5&&wave===3)return {headline:'两批金标快兵 · 减速上限20%',details:'每名损3城防 · 冻结仍能拦住快兵'};
     if(field&&index===8&&wave===3)return {headline:'四路兵潮 · 双角前投金标兵',details:'金标兵每名损3城防 · 拆号角可停援'};
     if(plan.fieldRelief)return {headline:'双车错峰驻扎 · 金标快兵每名损3城防',details:`本波2次集火 · ${horns.map(q=>directions[q.lane].name).join('／')}号角 · ${troopCount}兵`};
     if(field&&wave===3&&index>=10&&index<=14){
-      if(index===10)return {headline:'主路交火 · 两翼金标快兵分批逼近',details:'金标兵每名损3城防 · 寒霜留敌，散射截群'};
+      if(index===10)return {headline:'两翼金标快兵 · 减速上限10%',details:'每名损3城防 · 最多集火两次'};
       if(index===11)return {headline:'盾车带护卫 · 另一辆重车单走',details:'本波2次集火 · 碎盾扫护卫，铁矢拆重车'};
-      if(index===12)return {headline:'双角出援 · 护卫成群进入火力区',details:'炮击与殉爆可连续清群'};
       if(index===13)return {headline:'投石车先架设 · 护卫还在路上',details:`第一发蓄势${guns[0].fireIn}秒 · 每击损10城防`};
       const [lead,rear]=guns.sort((a,b)=>b.stoneDamage-a.stoneDamage);
       return {headline:'双路投石错峰 · 重甲护卫随后',details:`本波2次集火 · ${directions[lead.lane].name}每击损8 · ${directions[rear.lane].name}每击损4`};
@@ -1003,5 +1060,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,evolutionOffer,cargo,pocket,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

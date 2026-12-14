@@ -88,7 +88,7 @@ for(const [index,seed] of [[0,1],[1,2],[2,3],[3,4],[4,13],[5,66],[6,1997],[7,847
   for(const level of [3,4,5,6]){
     const entry=storage(seed,p).store.launch(level);
     if(level===3||level===5){
-      const easy=fight(entry,seed,level===3?{autoplay:true}:{gear:'control'});
+      const easy=fight(entry,seed,level===3?{autoplay:true}:{gear:'control',onTick:rallyFastGroup});
       assert.equal(easy.s.phase,'won');
       p=easy.p;
       continue;
@@ -156,7 +156,7 @@ for(const [n,seed] of [[0,1],[1,2],[3,4],[6,1997]]){
   const eight=saved.store.launch(7);
   const chosen=saved.store.equip(eight.active,'item','splinter');
   assert.ok(chosen.ok);
-  const fitted=fight(chosen.profile,seed,{autoplay:true}),plain=fight(eight,seed,{autoplay:true});
+  const fitted=fight(chosen.profile,seed,{autoplay:true,onTick:rallyFastGroup}),plain=fight(eight,seed,{autoplay:true,onTick:rallyFastGroup});
   assert.equal(fitted.s.phase,'won');
   assert.ok(fitted.s.stats.splinterHits>=7&&fitted.s.stats.splinterKills>=5);
   assert.equal(plain.s.stats.splinterHits,undefined);
@@ -211,10 +211,14 @@ function chapterOrders(level,policy){
     return {lane,focus:level===14&&!wrong?'cannon':'hull'};
   };
 }
+function rallyFastGroup(s){
+  if(s.wave===3&&s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).length>=6)M.rally(s);
+}
 function compareChapter(entry,seed,kit,policy){
   let prepared=fitKit(entry,seed,kit==='splinter'?'control':kit);
   if(kit==='splinter')prepared=storage(seed,prepared).store.equip(prepared.active,'item','splinter').profile;
   return fight(prepared,seed,{orderPolicy:chapterOrders(entry.active.level,policy),resetFinalFocus:true,onTick:s=>{
+    if([10,12].includes(s.level)&&policy==='burst')rallyFastGroup(s);
     if(s.level===10&&s.wave===3&&policy==='right'&&s.enemies.some(e=>e.elite&&M.withinRange(s,e)))M.rally(s);
   }});
 }
@@ -230,7 +234,7 @@ for(const {seed,profile:earned} of chapterEntries){
     for(const units of [q=>!q.kind,q=>q.kind])assert.equal(field.queue.filter(units).length,base.queue.filter(units).length);
     if(level===10){
       const idle=compareChapter(entry,seed,'swarm','idle'),acted=compareChapter(entry,seed,'swarm','right');
-      const frost=compareChapter(entry,seed,'control','idle');
+      const frost=compareChapter(entry,seed,'control','burst');
       assert.equal(acted.s.phase,'won');
       assert.ok(acted.s.stats.leaks+2<=idle.s.stats.leaks,'a timely flank order saves at least two leaks');
       assert.equal(frost.s.phase,'won');
@@ -248,7 +252,9 @@ for(const {seed,profile:earned} of chapterEntries){
       row.armor=[wrong.s.lives,salvage.s.lives,iron.s.lives,blast];
       p=salvage.p;
     }else if(level===12){
-      const relief=compareChapter(entry,seed,'swarm','idle');
+      const idle=compareChapter(entry,seed,'swarm','idle');
+      const relief=compareChapter(entry,seed,'swarm','burst');
+      assert.ok(relief.s.morale.uses>0&&relief.s.lives>idle.s.lives,'timing the volley saves the convoy flank');
       assert.ok(relief.s.lives>=25&&relief.s.stats.maxBlastKills>=5);
       row.crowd=[relief.s.lives,relief.s.stats.maxBlastKills];
       p=relief.p;
@@ -286,11 +292,17 @@ console.log('Citadel chapter: flanks, splinter and iron, clear, twin guns, first
 for(const [p,seed,gear] of [[wins[1],2,'control'],[wins[6],1997,'swarm']]){
   let profile=p;
   for(let level=3;level<C.levels.length;level++){
-    const r=fight(storage(seed,profile).store.launch(level),seed,{gear,onTick:s=>{
+    const r=fight(storage(seed,profile).store.launch(level),seed,{gear,
+      selectRefit:level===15?s=>s.refit.offer[2]:undefined,onTick:s=>{
       if(s.wave!==3||!M.canRally(s))return;
-      if([5,10].includes(level)&&s.enemies.some(e=>e.elite&&M.withinRange(s,e))||
+      if([7,12,17].includes(level))rallyFastGroup(s);
+      if(level===5&&s.enemies.filter(e=>e.elite&&M.withinRange(s,e)).length>=4||
+        level===10&&s.enemies.some(e=>e.elite&&M.withinRange(s,e))||
         level===8&&M.activeParts(s).some(({p})=>p.kind==='horn'&&M.withinRange(s,p))||
-        level===15&&s.machines.some(m=>!m.dead&&M.withinRange(s,m)))M.rally(s);
+        level===15&&s.machines.some(m=>!m.dead&&M.withinRange(s,m))){
+        if(level===5||level===15)M.useCargo(s);
+        M.rally(s);
+      }
     }});
     assert.equal(r.s.phase,'won',`natural ${gear} campaign, map ${level+1}`);
     profile=r.p;

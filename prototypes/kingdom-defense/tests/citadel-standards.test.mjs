@@ -39,7 +39,7 @@ assert.equal(db.store.raiseStandard(equipped.active,null).profile.active.standar
 
 const idle=fight(rally,2,{autoplay:true});
 const burst=fight(rally,2,{autoplay:true,onTick:s=>{if(!s.morale.uses)M.rally(s);}});
-assert.equal(idle.s.phase,'won');
+assert.equal(idle.s.phase,'lost','the exposed swarm formation needs the saved volley');
 assert.equal(idle.s.standardReward,undefined);
 assert.equal(burst.s.phase,'won');
 assert.ok(burst.s.morale.best>=20);

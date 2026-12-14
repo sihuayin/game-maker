@@ -57,11 +57,14 @@ for(const seed of seeds){
     const entry=storage(seed,p).store.launch(i);
     const gear=i>=15?targetGear[i-15]:[6,11].includes(i)?'siege':i===12?'swarm':'control';
     const prepared=i>=15?fitKit(entry,seed,gear):entry;
-    const cutReinforcements=s=>{
+    const respond=(s,profile)=>{
+      if(i>=15)record(s,profile);
+      if([5,7,10,12,17].includes(i)&&s.wave===3&&s.enemies.filter(e=>!e.dead&&e.elite&&M.withinRange(s,e)).length>=6)M.rally(s);
+      if(i!==8)return;
       if(s.wave===3&&M.activeParts(s).some(({p})=>p.kind==='horn'&&M.withinRange(s,p)))M.rally(s);
     };
     const right=fight(prepared,seed,{gear:i<15?gear:undefined,
-      onTick:i>=15?record:i===8?cutReinforcements:undefined,
+      onTick:respond,
       orderPolicy:i>=15?orders('normal',seed):undefined});
     assert.equal(right.s.phase,'won',JSON.stringify({seed,level:i+1,lives:right.s.lives,gear}));
     if(i===16)assert.equal(right.p.arsenal.ranks.bomb,2);
@@ -157,7 +160,11 @@ for(let level=1;level<=20;level++){
   assert.ok(sample.some(r=>r.planned>0));
   console.log('cargo',level,...['idle','tap','planned'].map(k=>sample.filter(r=>r[k]>0).length),'drops',...sample.map(r=>r.loot));
 }
+const totals=['idle','tap','planned'].map(style=>audit.filter(r=>r[style]>0).length);
 console.log('policies',JSON.stringify(audit));
+console.log('victories',totals,'of',audit.length);
+assert.ok(totals[0]<=audit.length*.30,'waiting through the waves must not clear most maps');
+assert.ok(totals[2]>=audit.length*.85&&totals[2]-totals[1]>=audit.length*.20,'thoughtful choices should beat button mashing');
 console.log('paired',JSON.stringify(pairs));
 
 // Every highlight must be reachable without a granted inventory. Resuming
@@ -303,6 +310,8 @@ M.advance(liveBurst,.02);
 assert.ok(!M.rallying(liveBurst));
 const legacy=copy(rallyProfile.active);
 delete legacy.morale;delete legacy.assault.eliteDamage;
+assert.ok(!M.valid(legacy),'减速上限需要对应精英配置');
+delete legacy.assault.runnerSlowCap;
 assert.ok(M.valid(legacy)&&!M.rally(legacy));
 for(const bad of [{points:99999},{until:rallyProfile.active.clock+5},{uses:-1},{kills:1e7}]){
   const invalid=copy(rallyProfile.active);
