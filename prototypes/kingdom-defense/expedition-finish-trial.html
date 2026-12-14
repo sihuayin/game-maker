@@ -24,18 +24,21 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261214-convoy"></script>
-  <script src="citadel/model.js?v=20261214-convoy"></script>
-  <script src="citadel/progress.js?v=20261214-convoy"></script>
+  <script src="citadel/config.js?v=20261214-boss"></script>
+  <script src="citadel/model.js?v=20261214-boss"></script>
+  <script src="citadel/progress.js?v=20261214-boss"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261214-convoy"></script>
-  <script src="citadel/app.js?v=20261214-convoy"></script>
+  <script src="citadel/art.js?v=20261214-boss"></script>
+  <script src="citadel/app.js?v=20261214-boss"></script>
   <script>
 // Earn real prior maps in isolated memory; the player build's rules run here.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
 const field=trialParams.get('field')==='1';
 const scenes={...(field?{
+  beast:{level:4,wave:3,title:'铁甲冲城兽',boss:'beast'},chargeShield:{level:4,wave:3,title:'破盾停冲',stage:'charge'},
+  fortress:{level:9,wave:3,title:'千军运输堡',boss:'fortress'},cutPod:{level:9,wave:3,title:'拆第一舱',stage:'half'},
+  repair:{level:7,wave:3,title:'修理车',repair:true},repair14:{level:13,wave:3,title:'投石护送',repair:true},
   gold:{level:3,wave:3,title:'金车夺宝',convoy:true},gold11:{level:10,wave:3,title:'侧袭夺金',convoy:true},gold17:{level:16,wave:3,title:'双角夺金',convoy:true},goldwin:{level:3,wave:3,title:'金箱选带'},
   castle:{level:4,wave:3,title:'石墙进阶'},towers:{level:9,wave:3,title:'双塔进阶'},palace:{level:14,wave:3,title:'金堡进阶'},
   drum:{level:6,wave:3,title:'战鼓夹击',officer:'drum'},
@@ -44,11 +47,11 @@ const scenes={...(field?{
   escort:{level:16,wave:3,title:'双角护送',officer:'captain'},
   session:{level:0,wave:1,title:'从第1关开始'},satchel:{level:6,wave:2,title:'战利品行囊'},carry:{level:7,wave:3,title:'跨关雷霆'},seal:{level:15,wave:2,title:'王国圣印'},royal:{level:17,wave:3,title:'皇家齐射'},evolve:{level:5,wave:2,title:'霜雷与冰裂'},echo:{level:7,wave:2,title:'双重殉爆'},ranks:{level:7,wave:3,title:'快兵合围'},power:{level:5,wave:2,title:'战地强化'},treasure:{level:5,wave:2,title:'王冠宝箱'},rally:{level:5,wave:3,title:'王国齐射'},standards:{level:15,wave:1,title:'稀有战旗'},victory:{level:19,wave:3,title:'王国守护者'}}:{}),iron:{level:15,wave:1,title:'铁矢裂损'},horns:{level:16,wave:3,title:'双角取舍'},relay:{level:17,wave:1,title:'殉爆接力'},pursuit:{level:18,wave:3,title:'护送追兵'},freeze:{level:19,wave:1,title:'寒霜冻结'},finale:{level:19,wave:3,title:'远征决战'},reward17:{level:16,wave:3,title:'殉爆Ⅱ凯旋'},reward19:{level:18,wave:3,title:'寒霜Ⅱ凯旋'},loss:{level:19,wave:3,title:'失守换装'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'relay',scene=scenes[sceneId];
-const trialMoment=scene.convoy?'battle':['goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['relay','reward19'].includes(sceneId)?'swarm':['captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
+const trialMoment=scene.convoy||scene.boss||scene.stage||scene.repair?'battle':['goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['relay','reward19'].includes(sceneId)?'swarm':['captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
 for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);url.searchParams.delete('moment');if(field)url.searchParams.delete('gear');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 5px';banner.append(a);}
-if([568,667].includes(trialWidth)){const c=document.getElementById('game');c.style.width=trialWidth+'px';c.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';banner.style.whiteSpace='nowrap';}
+if([568,667].includes(trialWidth)){const c=document.getElementById('game');c.style.width=trialWidth+'px';c.style.height=trialHeight+'px';banner.style.left=trialWidth/2+'px';banner.style.top=trialHeight+12+'px';Object.assign(banner.style,{width:trialWidth+'px',maxWidth:'100vw',overflowX:'auto',whiteSpace:'nowrap'});}
 else if(innerWidth<1100||innerHeight<500)banner.style.display='none';
 else{
  // Keep desktop-only scene shortcuts outside the game canvas and touch area.
@@ -83,11 +86,13 @@ for(let level=0;level<=scene.level&&!found;level++){
    if(sceneId==='treasure'&&level===scene.level&&s.wave===1){
      trialProfile=trialStore.chooseRefit(s,'thunder').profile;s=trialProfile.active;
    }
+   // Do not carry a horn order from the previous wave into the decision.
+   if(scene.boss&&level===scene.level&&s.wave===2)CitadelModel.focus(s,'hull');
    CitadelModel.begin(s,trialProfile);
   }
   const chosen=level===scene.level&&s.wave===scene.wave;
   if(chosen&&sceneId==='goldwin'&&s.field.gold?.state==='open')CitadelModel.selectLane(s,s.field.gold.lane);
-  if(s.phase==='wave'&&(!chosen||trialMoment==='result'||field&&trialMoment==='won')&&!(chosen&&trialMoment==='lost')&&s.command?.charges&&!s.command.remaining&&s.clock>=nextOrder){
+  if(s.phase==='wave'&&(!chosen||scene.stage||trialMoment==='result'||field&&trialMoment==='won')&&!(chosen&&trialMoment==='lost')&&s.command?.charges&&!s.command.remaining&&s.clock>=nextOrder){
    nextOrder=s.clock+1;const kind=field&&(level===2&&s.wave===3||level===4)?'cannon':field&&level===18?'shield':[6,11].includes(level)?'shield':[2,9,12,16].includes(level)?'horn':[14,19].includes(level)?'cannon':null,t=kind&&CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(kind!=='shield'||m.rush?.phase==='windup'));
    const used=new Set(s.events.filter(e=>e.kind==='command-started'&&e.wave===s.wave).map(e=>e.lane)),runner=[5,10].includes(level)&&s.enemies.filter(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)).sort((a,b)=>Number(used.has(a.lane))-Number(used.has(b.lane))||Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];
    if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}else if(field&&level===18){
@@ -101,12 +106,15 @@ for(let level=0;level<=scene.level&&!found;level++){
     if(!chosen&&[5,10].includes(level)&&s.enemies.filter(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)).length>=4)CitadelModel.rally(s);
     if([7,12,17].includes(level)&&!chosen&&s.enemies.filter(e=>e.elite&&CitadelModel.withinRange(s,e)).length>=6)CitadelModel.rally(s);
     if(level===8)CitadelModel.focus(s,'horn');
-    if(level===13)CitadelModel.focus(s,'cannon');
+    if(level===13&&!(chosen&&scene.repair))CitadelModel.focus(s,'cannon');
     if(level===8&&s.machines.some(m=>m.parts.some(p=>p.kind==='horn'&&CitadelModel.withinRange(s,p))))CitadelModel.rally(s);
   }
   const phase=s.phase;CitadelModel.advance(s,.02);
   const result=CitadelModel.commandResult(s),notice=CitadelModel.dismantleNotice(s),showcase=CitadelModel.showcaseNotice(s),events=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1);
-  const battle=scene.convoy?s.field?.gold?.state==='open':scene.officer?s.enemies.some(e=>e.support===scene.officer&&CitadelModel.activeSupport(s,e)):sceneId==='treasure'?s.effects.some(f=>f.kind==='treasure'&&f.id==='relic'):['royal','rally'].includes(sceneId)?CitadelModel.canRally(s)&&s.enemies.filter(e=>e.elite&&CitadelModel.withinRange(s,e)).length>=4:field&&sceneId==='pursuit'?s.machines.some(m=>m.rush?.phase==='windup'):['iron','relay','freeze'].includes(sceneId)?showcase?.fulfilled:CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='horns'||sceneId==='pursuit'?'horn':'cannon')&&CitadelModel.withinRange(s,p));
+  const battle=scene.boss?s.machines.some(m=>m.boss===scene.boss&&m.announced)
+    :scene.stage?s.effects.some(f=>f.kind==='boss-stage'&&f.stage===scene.stage)
+    :scene.repair?s.machines.some(m=>CitadelModel.repairTarget(s,m))
+    :scene.convoy?s.field?.gold?.state==='open':scene.officer?s.enemies.some(e=>e.support===scene.officer&&CitadelModel.activeSupport(s,e)):sceneId==='treasure'?s.effects.some(f=>f.kind==='treasure'&&f.id==='relic'):['royal','rally'].includes(sceneId)?CitadelModel.canRally(s)&&s.enemies.filter(e=>e.elite&&CitadelModel.withinRange(s,e)).length>=4:field&&sceneId==='pursuit'?s.machines.some(m=>m.rush?.phase==='windup'):['iron','relay','freeze'].includes(sceneId)?showcase?.fulfilled:CitadelModel.activeParts(s).some(({p})=>p.kind===(sceneId==='horns'||sceneId==='pursuit'?'horn':'cannon')&&CitadelModel.withinRange(s,p));
   const earnedResult=field&&sceneId==='pursuit'?notice?.kind==='shield':sceneId==='iron'?showcase?.fulfilled:sceneId==='relay'?events.some(e=>e.kind==='relay-burst'&&e.kills>0):sceneId==='freeze'?events.some(e=>e.kind==='unit-frozen'&&e.vehicle):sceneId==='pursuit'?notice?.kind==='horn':!!result;
   if(chosen&&s.phase==='wave'&&(trialMoment==='result'?earnedResult:trialMoment==='battle'&&battle)){trialProfile=trialStore.save(s);found=true;break;}
   if(s.phase!==phase)trialProfile=trialStore.save(s);
@@ -125,7 +133,7 @@ trialApp=CitadelApp.start({document,window,Image,localStorage:storage,siegeGrowt
  }
  const focused=document.activeElement?.dataset?.action;
  trialControls.replaceChildren(...controls.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.label;b.disabled=c.disabled;b.dataset.action=c.id;b.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`;
- if(c.detail)b.setAttribute('aria-description',c.detail);if(c.id.startsWith('lane:')||c.id.startsWith('weapon:')||c.id.startsWith('target:'))b.setAttribute('aria-pressed',String(c.selected));if(c.id==='minimap')b.style.pointerEvents='none';
+ if(c.detail)b.setAttribute('aria-description',c.detail);if(c.id.startsWith('lane:')||c.id.startsWith('weapon:')||c.id.startsWith('target:'))b.setAttribute('aria-pressed',String(c.selected));if(c.id==='minimap'||c.draggable)b.style.pointerEvents='none';
  let press,moved=false;b.onpointerdown=e=>{press={x:e.clientX,y:e.clientY};moved=false;};b.onpointermove=e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)moved=true;};b.onpointercancel=()=>{press=null;moved=true;};
  b.onclick=e=>{if(e.detail===0||!moved)trialApp.dispatch(c.id);press=null;};if(focused===c.id)queueMicrotask(()=>b.focus({preventScroll:true}));return b;}));trialStatus.textContent='独立'+scene.title+'试守，刷新可重试，不保存至正式进度。'+summary;
 }});
