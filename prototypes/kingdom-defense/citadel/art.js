@@ -188,12 +188,73 @@ const CitadelArt = (() => {
     }
     c.restore();
   }
-  function keep(c,tier,flag,field=false){
+  // The same trophies appear on the map, the victory banner and the gallery.
+  function trophy(c,id,x,y,size){
+    c.save();c.translate(x,y);c.scale(size/48,size/48);
+    const dark='#492b20',edge='#ffd67d';
+    if(id==='beast'){
+      for(const side of [-1,1]){
+        c.save();c.scale(side,1);c.beginPath();c.moveTo(4,3);
+        c.quadraticCurveTo(18,3,22,-19);c.quadraticCurveTo(27,9,6,15);c.closePath();
+        c.fillStyle='#fff0c2';c.fill();c.strokeStyle=dark;c.lineWidth=2.5;c.stroke();
+        c.rotate(-.46);box(c,6,10,6,13,'#d29943',dark);c.restore();
+      }
+      pennant(c,0,7,22,'#a83e29','rank');
+    }else if(id==='fortress'){
+      pennant(c,0,0,44,'#2b5569',null);
+      box(c,0,3,21,14,'#b87938',edge);
+      for(const a of [-8,0,8])box(c,a,-7,6,7,'#e8b45d',dark);
+      box(c,0,7,7,8,dark,edge);
+    }else if(id==='twins'){
+      for(const side of [-1,1]){
+        c.save();c.rotate(side*.36);box(c,0,0,4,44,edge,dark);
+        pennant(c,side*8,-8,26,side<0?'#b43129':'#286fa2','rank');c.restore();
+      }
+      box(c,0,6,9,7,edge,dark);
+    }else if(id==='crown'){
+      c.beginPath();c.moveTo(-21,-12);c.lineTo(-9,-5);c.lineTo(0,-20);c.lineTo(9,-5);
+      c.lineTo(21,-12);c.lineTo(15,12);c.lineTo(-15,12);c.closePath();c.fillStyle='#efad36';c.fill();
+      c.strokeStyle=dark;c.lineWidth=2;c.stroke();box(c,0,12,33,6,edge,dark);
+      c.rotate(Math.PI/4);box(c,0,0,13,13,'#292435','#ffedac');box(c,-2,-2,4,4,'#c4b4ef');
+    }
+    c.restore();
+  }
+  function regalia(c,earned,field){
+    if(earned.includes('beast'))trophy(c,'beast',0,field?10:41,field?30:35);
+    for(const side of [-1,1]){
+      if(earned.includes('fortress'))trophy(c,'fortress',side*(field?63:55),field?16:6,24);
+      if(earned.includes('twins')){
+        const x=side*68,y=field?-54:-38;
+        box(c,x,y,4,48,'#f1c26c','#56341c');
+        pennant(c,x+side*10,y-10,25,side<0?'#ba3528':'#2877ad','rank',true);
+      }
+    }
+    if(earned.includes('crown'))trophy(c,'crown',0,field?-81:-63,43);
+  }
+  function exhibit(c,category,e,x,y,size){
+    c.save();c.translate(x,y);
+    if(!e.owned)c.globalAlpha*=.38;
+    if(category===0)trophy(c,e.id,0,0,size);
+    else if(category===2)pennant(c,0,0,size*.88,e.color,e.glyph);
+    else if(category===3){c.scale(size/25,size/25);jewel(c,0,0,e.id,true);}
+    else if(category===4&&['foot','runner','heavy','guard','captain','drum','banner','rider'].includes(e.id)){
+      sprite(c,['heavy','guard','captain'].includes(e.id)?'heavy0':'light0',0,0,size*.9,size);
+      if(e.id!=='foot')pennant(c,size*.27,size*.22,size*.48,'#8b4228',e.glyph);
+    }else if(category===4&&e.id==='gold')coffer(c,0,0,'gold',size/42);
+    else{
+      c.scale(size/48,size/48);
+      c.fillStyle=category===1?'#27584f':'#744131';c.strokeStyle='#d79c4b';c.lineWidth=2;
+      c.beginPath();c.arc(0,0,21,0,Math.PI*2);c.fill();c.stroke();
+      drawKingdomGlyph(c,e.glyph,0,0,27,'#ffdf91');
+    }
+    c.restore();
+  }
+  function keep(c,tier,flag,field=false,earned=[]){
     if(!tier&&!flag){sprite(c,'castle',0,20,108,122);return;}
     const gold=tier>=3,trim=gold?'#f4c45b':'#ccbb92',wall=gold?'#bd985b':'#998766';
     c.save();c.translate(0,20);c.scale(1,1/projection);
     if(tier){
-      if(tier===4)for(const side of [-1,1]){
+      if(tier===4&&!earned.includes('twins'))for(const side of [-1,1]){
         c.save();c.translate(side*59,-45);c.rotate(side*.3);
         box(c,0,-12,4,42,'#f9dc77','#603b1e');
         pennant(c,side*11,-20,22,'#bf3920','rank',true);c.restore();
@@ -223,7 +284,8 @@ const CitadelArt = (() => {
     }
     sprite(c,'castle',0,0,108,122*projection);
     if(tier>=3||flag)pennant(c,0,21,27,flag?.color??'#aa3828',flag?.glyph??'royal-chief');
-    if(tier===4){
+    if(earned.length&&!field)regalia(c,earned,false);
+    if(tier===4&&!earned.includes('crown')){
       c.translate(0,field?-73:-55);
       c.beginPath();c.moveTo(-19,-15);c.lineTo(-8,-7);c.lineTo(0,-21);c.lineTo(8,-7);c.lineTo(19,-15);
       c.lineTo(14,0);c.lineTo(-14,0);c.closePath();c.fillStyle='#f3bb42';c.fill();c.strokeStyle='#56341c';c.stroke();
@@ -268,13 +330,13 @@ const CitadelArt = (() => {
     }
     c.restore();
   }
-  function home(c,s,scale=1,planning=false,{growthFlash=0,reduced=false,tier=0,jewels=0}={}) {
+  function home(c,s,scale=1,planning=false,{growthFlash=0,reduced=false,tier=0,jewels=0,earned=[]}={}) {
     c.save();c.translate(s.home.x,s.home.y);
     c.fillStyle='#66724a45';c.beginPath();c.ellipse(0,51,72,37,0,0,Math.PI*2);c.fill();
     c.fillStyle='#a79a7152';c.beginPath();c.ellipse(0,49,65,31,0,0,Math.PI*2);c.fill();
     c.strokeStyle='#62654a55';c.lineWidth=1;for(const y of [35,48,61]){c.beginPath();c.moveTo(-45,y);c.lineTo(45,y);c.stroke();}
     c.fillStyle='#293c3059';c.beginPath();c.ellipse(3,35,61,26,0,0,Math.PI*2);c.fill();
-    keep(c,tier,CitadelConfig.standard(s.standard),true);
+    keep(c,tier,CitadelConfig.standard(s.standard),true,earned);
     const form=CitadelConfig.appearance(s.loadout);
     if(form.tier>=2){
       for(const x of [-42,42]){box(c,x,52,14,36,form.tier===3?'#c9b075':'#8e9c8c','#536049');}
@@ -308,6 +370,9 @@ const CitadelArt = (() => {
       c.save();c.translate(mount.x,mount.y-39);c.scale(1,1/projection);
       box(c,0,0,48,12,'#263b2e','#9c8b59');c.fillStyle=ready?'#f8d36f':'#cab885';c.fillRect(-21,-3,42*Math.max(0,1-remaining/duration),6);
       c.restore();
+    }
+    if(earned.length){
+      c.save();c.translate(0,20);c.scale(1,1/projection);regalia(c,earned,true);c.restore();
     }
     if(s.loadout.item!=='none') {
       const color=s.loadout.item==='frost'?'#9edbd9':s.loadout.item==='breaker'?'#d7e4e4':KINGDOM_UI.gold;
@@ -619,7 +684,7 @@ const CitadelArt = (() => {
     }
   }
   function viewport(rect) {const squash=.7,k=Math.min(rect.w/1040,rect.h/(600*squash));return {x:rect.x+(rect.w-1040*k)/2,y:rect.y+(rect.h-600*k*squash)/2,k,squash};}
-  function battle(c,s,rect,{reduced=false,view,planning=false,growthFlash=0,tier=0,jewels=0,safe=rect,aims:currentAims}={}) {
+  function battle(c,s,rect,{reduced=false,view,planning=false,growthFlash=0,tier=0,jewels=0,earned=[],safe=rect,aims:currentAims}={}) {
     const v=view??viewport(rect),level=CitadelConfig.levels[s.level];
     projection=v.squash;c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();c.translate(v.x,v.y);c.scale(v.k,v.k*v.squash);
     const left=(rect.x-v.x)/v.k,top=(rect.y-v.y)/(v.k*v.squash),w=rect.w/v.k,h=rect.h/(v.k*v.squash);
@@ -662,7 +727,7 @@ const CitadelArt = (() => {
       c.beginPath();c.moveTo(m.x,m.y);c.lineTo(target.x,target.y);c.stroke();c.restore();
     }
     for(const e of entities) {
-      if(e.home){home(c,s,1,planning,{growthFlash,reduced,tier,jewels});continue;}
+      if(e.home){home(c,s,1,planning,{growthFlash,reduced,tier,jewels,earned});continue;}
       if(e.parts){machine(c,e,s.home,aimed);continue;}
       c.fillStyle='#233e3444';c.beginPath();c.ellipse(e.x,e.y+7,14,5,0,0,Math.PI*2);c.fill();
       for(const leader of active)if(CitadelModel.supportedBy(e,leader)){
@@ -754,7 +819,8 @@ const CitadelArt = (() => {
         c.restore();textCells.add(cell);continue;
       }
       if(f.kind==='squad-down'){
-        const x=within(f.x,(safe.x+80-v.x)/v.k,(safe.x+safe.w-80-v.x)/v.k);
+        const pad=Math.min(safe.w/2,Math.max(80,f.title.length*9*v.k+8));
+        const x=within(f.x,(safe.x+pad-v.x)/v.k,(safe.x+safe.w-pad-v.x)/v.k);
         label(c,f.title,x,Math.max(topEdge+24,f.y-58-(reduced?0:26*t)),17,f.role==='rider'?'#ffda74':'#ffe8c6');
         textCells.add(cell);continue;
       }
@@ -805,7 +871,9 @@ const CitadelArt = (() => {
         c.save();c.translate(f.x,f.y);c.scale(1,1/projection);
         const radius=reduced?68:52+52*t;
         c.strokeStyle='#ffda64';c.lineWidth=3;c.beginPath();c.ellipse(0,0,radius,radius*.46,0,0,Math.PI*2);c.stroke();
-        if(!['salvo','festival'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
+        if(f.source==='pursuit'){
+          if(!s.effects.some(e=>e.kind==='field-upgrade'))label(c,CitadelConfig.pursuit(s.loadout.attack).title,0,-78,19,'#ffe07b');
+        }else if(!['salvo','festival'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
         c.restore();continue;
       }
       if(f.kind==='pair-triggered'){
@@ -889,8 +957,19 @@ const CitadelArt = (() => {
         const rise=reduced?.65:Math.min(1,t*5),fade=Math.max(0,1-t*1.35);
         c.globalAlpha=fade;c.strokeStyle='#ffdd83';c.lineWidth=3;
         c.beginPath();c.ellipse(0,5,42+28*rise,20+8*rise,0,0,Math.PI*2);c.stroke();
+        if(f.major){
+          c.strokeStyle='#fff6c1';c.lineWidth=2;
+          c.beginPath();c.ellipse(0,5,52+40*rise,26+12*rise,0,0,Math.PI*2);c.stroke();
+          for(const side of [-1,1])for(let i=0;i<4;i++){
+            const x=side*(36+20*rise),y=6-8*i;
+            c.fillStyle=i%2?'#ffbf38':'#fff0a4';
+            c.beginPath();c.moveTo(x,y);
+            c.lineTo(x+side*(19+i*7)*rise,y-(10+i*6)*rise);
+            c.lineTo(x+side*4,y+7);c.closePath();c.fill();
+          }
+        }
         if(!reduced)for(let i=-2;i<=2;i++){
-          const x=i*19,y=6-Math.abs(i)*5,h=(70-Math.abs(i)*15)*rise;
+          const x=i*19,y=6-Math.abs(i)*5,h=((f.major?101:70)-Math.abs(i)*15)*rise;
           c.fillStyle=i%2?'#ffba60':'#ffdc87';c.beginPath();c.moveTo(x-13,y);
           c.quadraticCurveTo(x-14,y-h*.4,x+i*5,y-h);
           c.quadraticCurveTo(x+8,y-h*.32,x+13,y);c.closePath();c.fill();
@@ -943,7 +1022,10 @@ const CitadelArt = (() => {
       if(f.kind==='stone-shot'&&Number.isFinite(f.tx)){c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo((f.x+f.tx)/2,(f.y+f.ty)/2-70,f.tx,f.ty);c.stroke();if(f.flight){const t=1-f.remaining/f.life,x=f.x+(f.tx-f.x)*t,y=f.y+(f.ty-f.y)*t-140*t*(1-t);c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fill();}}
       if(f.kind==='summon'&&canLabel){label(c,'援军出动',f.x,f.y-34-t*12,14);textCells.add(cell);}
       if(['fracture','relay','freeze'].includes(f.kind)&&canLabel){label(c,{fracture:'裂损 · 车架重创',relay:'殉爆接力',freeze:'寒霜冻结'}[f.kind],f.x,f.y-35-t*12,14,color);textCells.add(cell);}
-      if(f.kind==='break'){if(canLabel&&!f.cabin){label(c,f.order?(f.stoppedRush?'集火破盾 · 冲锋中止':f.name==='号角'?'集火断援':f.name==='投石架'?'集火废炮':f.name==='木盾'?'集火破盾':'集火拆车'):f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,f.x,f.y-33-t*20,16);textCells.add(cell);}c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<(reduced?2:5);i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
+      if(f.kind==='break'){if(canLabel&&!f.cabin){
+        const pad=Math.min(safe.w/2,(f.order?94:76)*v.k+6);
+        const x=s.field?within(f.x,(safe.x+pad-v.x)/v.k,(safe.x+safe.w-pad-v.x)/v.k):f.x;
+        label(c,f.order?(f.stoppedRush?'集火破盾 · 冲锋中止':f.name==='号角'?'集火断援':f.name==='投石架'?'集火废炮':f.name==='木盾'?'集火破盾':'集火拆车'):f.name==='号角'?'断援 · 停止出兵':f.name==='木盾'?'破盾 · 箭路打通':f.name==='投石架'?'废炮 · 停止投石':`${f.name}击毁`,x,s.field?Math.max(topEdge,f.y-33-t*20):f.y-33-t*20,16);textCells.add(cell);}c.save();c.translate(f.x,f.y);c.rotate(t*2);for(let i=0;i<(reduced?2:5);i++){const a=i*Math.PI*.4;c.fillRect(Math.cos(a)*t*45,Math.sin(a)*t*45,9,5);}c.restore();}
       if(f.kind==='machine-break'&&canLabel){label(c,'攻城车解体',f.x,f.y-45-t*22,20);textCells.add(cell);}
       c.globalAlpha=1;
     }
@@ -957,5 +1039,5 @@ const CitadelArt = (() => {
     if(!view&&s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
     c.restore();projection=1;return v;
   }
-  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,pennant,keep,coffer,jewel,visibleEffects,labelLayout,healthBars};
+  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,pennant,keep,coffer,jewel,exhibit,trophy,visibleEffects,labelLayout,healthBars};
 })();

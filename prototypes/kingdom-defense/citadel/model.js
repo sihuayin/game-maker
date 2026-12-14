@@ -66,8 +66,8 @@ const CitadelModel = (() => {
     while(step&&f.balance>=step.cost){f.balance-=step.cost;next[step.kind]++;step=CitadelConfig.nextGrowth(next,f.limit);}
     s.loadout=loadout(next);s.heads=makeHeads(next.heads,s.angle).map((h,i)=>s.heads[i]??h);
     s.volley=null;s.served=[];
-    const to={attack:next.attack,speed:next.speed,heads:next.heads},reward=CitadelConfig.growthReward({from:before,to},next);
-    fx(s,'field-upgrade',s.home.x,s.home.y,{life:1.05,remaining:1.05,from:before,title:reward.title,detail:reward.lines[0],levels:reward.levels.join(" · ")});
+    const to={attack:next.attack,speed:next.speed,heads:next.heads},reward=CitadelConfig.growthReward({from:before,to},next,true);
+    fx(s,'field-upgrade',s.home.x,s.home.y,{life:1.05,remaining:1.05,from:before,major:reward.major,title:reward.title,detail:reward.lines[0],levels:reward.levels.join(" · ")});
     s.stats.fieldUpgrades=(s.stats.fieldUpgrades??0)+1;
     log(s,'field-upgrade',{from:before,to,title:reward.title});
   }
@@ -84,8 +84,7 @@ const CitadelModel = (() => {
   }
   // The extra arrows use ordinary collision and range checks, without
   // spending rockets, resetting reloads or triggering another equipment proc.
-  function royalVolley(s,source,arrows){
-    const roads=source==='afterglow'?[threatLane(s)]:s.lanes;
+  function royalVolley(s,source,arrows,roads=source==='afterglow'?[threatLane(s)]:s.lanes){
     let count=0;
     for(const lane of roads){
       const list=targets(s,lane);
@@ -102,6 +101,14 @@ const CitadelModel = (() => {
     if(!count)return;
     fx(s,'royal',s.home.x,s.home.y,{source,life:.86,remaining:.86});
     log(s,'royal-volley',{source,count});
+    return count;
+  }
+  // Resolve after all impacts. A destroyed part cannot take the follow-up.
+  function firePursuit(s){
+    if(s.field?.pursuit!=='ready')return;
+    if(!rallying(s)){delete s.field.pursuit;return;}
+    const tier=CitadelConfig.pursuit(s.loadout.attack);
+    if(royalVolley(s,'pursuit',tier.arrows,tier.all?s.lanes:[threatLane(s)]))s.field.pursuit='spent';
   }
   function rally(s){
     if(!canRally(s))return false;
@@ -1008,11 +1015,20 @@ const CitadelModel = (() => {
     if(rallying(s)){
       const m=s.morale;
       m[infantry?'kills':'parts']++;
+      if(s.field&&!s.field.pursuit&&!infantry&&['shield','horn','cannon'].includes(t.kind)&&CitadelConfig.pursuit(s.loadout.attack))
+        s.field.pursuit='ready';
       if(infantry&&m.streak!==undefined){
         m.streak++;
         m.best=Math.max(m.best??0,m.streak);
       }
     }else cheer(s,infantry?1:t.kind==='hull'?CitadelConfig.rally.hull:CitadelConfig.rally.part);
+    // Hits, leaks and broken parts are not kills. Keep only distinct entries
+    // for this wave so discovery survives the bounded combat event history.
+    if(s.field&&(infantry||t.kind==='hull'&&!machine.boss)){
+      const id=unit.squad??unit.support??(unit.repair?'repair':unit.gold?'gold':unit.type);
+      const seen=s.field.defeated??=[];
+      if(!seen.includes(id))seen.push(id);
+    }
     if(infantry) {
       if(t.squad==='banner'){
         for(const e of s.enemies)if(supportedBy(e,t)&&!e.squad)e.frozen=Math.max(e.frozen??0,1);
@@ -1232,7 +1248,9 @@ const CitadelModel = (() => {
         m.dead=true;m.leaked=true;castleDamage(s,m.lane,'vehicle',impact);s.stats.vehicleLeaks++;s.stats.leaks++;log(s,'vehicle-impact',{id:m.id,damage:impact});
         continue;
       }
-      const horn=m.parts.find(p=>p.kind==='horn'&&!p.dead);
+      // Legacy single-horn saves record entering range even for a broken horn.
+      // The fortress instead uses the remaining live bay after either one falls.
+      const horn=m.parts.find(p=>p.kind==='horn'&&(!s.field||!p.dead));
       if(m.spawnArmed===false&&horn&&m.stageName!=='armor'&&(fieldFinal(s)||s.assault?.fieldRelief?m.d>=stop-1e-7:withinRange(s,horn)))m.spawnArmed=true;
       if(horn&&!horn.dead&&m.spawnArmed!==false&&(m.spawnIn-=dt)<=0) {
         if(s.field?.chainRank!==undefined&&s.level===8&&s.wave===3){
@@ -1304,12 +1322,19 @@ const CitadelModel = (() => {
         if(s.assault?.expedition)s.stats.relayKills=(s.stats.relayKills??0)+defeated;
       }s.stats.maxBlastKills=Math.max(s.stats.maxBlastKills??0,defeated);fx(s,'explosion',blast.x,blast.y,{life:.75,remaining:.75,radius:92,kills:defeated});
     }
+    firePursuit(s);
     s.enemies=s.enemies.filter(e=>!e.dead);
     if(!s.queue.length&&!s.enemies.length&&!s.machines.some(m=>!m.dead)&&!s.blasts.length&&!s.stones?.length) {
       const materials=Math.max(0,55+CitadelConfig.levels[s.level].chapter*10+s.stats.machines*5-(s.field?CitadelConfig.fieldWaveReward(s.level,s.wave):0));
       s.pending={id:`${s.runId}:${s.wave}`,wave:s.wave,materials:materials-(s.field?.crate==='timber'?8:0)};
       s.phase='recovery';s.transition=1.4;log(s,'wave-won',{wave:s.wave});
     }
+  }
+  function earnedTrophy(s){
+    if(!s.field||s.phase!=='won'||s.wave!==3)return;
+    const bosses=s.machines.filter(m=>m.boss),id=bosses[0]?.boss;
+    if(CitadelConfig.chapterBosses[id]?.level===s.level&&bosses.length===(id==='twins'?2:1)&&
+      bosses.every(m=>m.boss===id&&m.dead&&!m.leaked&&m.parts.some(p=>p.kind==='hull'&&p.dead)))return id;
   }
   function valid(s) {
     if(s?.version>=1&&s?.version<=4){try{return valid(migrate(s));}catch{return false;}}
@@ -1407,6 +1432,10 @@ const CitadelModel = (() => {
     const combo=s.field?.combo,best=s.stats?.bestCombo;
     if(best!==undefined&&(!s.haul||!Number.isSafeInteger(best)||best<1||best>s.stats.kills))return false;
     if(combo!==undefined&&(!best||!combo||!Number.isInteger(combo.count)||combo.count<1||combo.count>best||!finite(combo.last)||combo.last<0||combo.last>s.clock))return false;
+    if(s.field?.pursuit!==undefined&&(!['ready','spent'].includes(s.field.pursuit)||!s.morale?.parts||!CitadelConfig.pursuit(s.loadout.attack)))return false;
+    if(s.field?.defeated!==undefined&&!CitadelConfig.validEntries(s.field.defeated,CitadelConfig.bestiary))return false;
+    if(s.trophyReward!==undefined&&(!s.field||s.phase!=='won'||typeof s.trophyReward!=='string'||
+      s.trophyReward!==earnedTrophy(s)))return false;
     if(s.field?.chainRank===undefined&&(s.field?.frenzy!==undefined||s.field?.gifts!==undefined))return false;
     if(s.field?.chainRank!==undefined){
       const f=s.field;
@@ -1423,7 +1452,7 @@ const CitadelModel = (() => {
       f.kind==='squad-down'&&(!s.field||s.wave!==3||typeof f.title!=='string'||f.title.length>36||
         f.role!==CitadelConfig.squads[s.level]&&!(s.level===8&&f.role==='reinforce'))||
       f.kind==='arc'&&(!finite(f.tx)||!finite(f.ty))||f.kind==='ice-ring'&&f.radius!==85||
-      f.kind==='royal'&&!['crown','afterglow','salvo','festival'].includes(f.source)||
+      f.kind==='royal'&&(f.source==='pursuit'?s.field?.pursuit!=='spent':!['crown','afterglow','salvo','festival'].includes(f.source))||
       f.kind==='cargo-use'&&!CitadelConfig.carryable.includes(f.id)||
       f.kind==='treasure'&&(!s.field?.crate||f.id!==s.field.crate||!finite(f.tx)||!finite(f.ty)||typeof f.title!=='string'||f.title.length>36)))return false;
     if(s.assault?.runnerSlowCap!==undefined&&(s.assault.eliteDamage!==3||s.assault.runnerSlowCap!==({5:20,10:10})[s.level]))return false;
@@ -1599,5 +1628,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,bossStatus,twinAid,guardNear,selectRepair,repairTarget,swapCargo,canUseCargo,useCargo,canRally,rally,rallying,battleRecord,comparison,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,orderAvailable,commandNotice,commandResult,commandCoverage,pressureNotice,supportWave,activeSupport,supportedBy,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,fieldProgress,fieldYield,live,cue};
+  return {create,earnedTrophy,bossStatus,twinAid,guardNear,selectRepair,repairTarget,swapCargo,canUseCargo,useCargo,canRally,rally,rallying,battleRecord,comparison,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,orderAvailable,commandNotice,commandResult,commandCoverage,pressureNotice,supportWave,activeSupport,supportedBy,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,fieldProgress,fieldYield,live,cue};
 })();
