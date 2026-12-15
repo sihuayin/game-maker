@@ -33,7 +33,7 @@ assert.ok(M.valid(later));
 const early=copy(royal.active),xp=early.training.xp;
 assert.ok(M.rally(early));assert.equal(early.training.xp,xp);
 const legacy=copy(rank.active);
-delete legacy.training;delete legacy.charms;legacy.effects=legacy.effects.filter(e=>e.kind!=='battle-rank');
+delete legacy.training;delete legacy.charms;delete legacy.field.sparks;legacy.effects=legacy.effects.filter(e=>e.kind!=='battle-rank');
 for(let i=0;i<2000&&!(M.rankReady(legacy)&&M.canRally(legacy));i++)tick(legacy,1);
 assert.ok(M.rally(legacy));assert.equal(legacy.battleRank,1);assert.ok(M.valid(legacy));
 console.log('Four linked evolutions, replay, early and charged rallies passed.');

@@ -75,13 +75,27 @@ const CitadelModel = (() => {
   function trainingBar({xp,level}){
     return level===5?1:(xp-thresholds[level-1])/(thresholds[level]-thresholds[level-1]);
   }
+  // At full rank the second pick changes the wing, leaving the original bow intact.
+  const wingSchool=s=>s.training?.evolution&&s.training.level===5&&s.wave===3?
+    CitadelConfig.blueprints[s.blueprint]?.school??CitadelConfig.school(s.refit?.selected):CitadelConfig.school(s.refit?.selected);
   function trainingName(s){
-    const school=CitadelConfig.schools[CitadelConfig.school(s.refit?.selected)];
-    return ['守城','协同齐射提速','副弩就位',school?school.name+'副弩':'双发副弩','龙翼展开'][s.training.level-1];
+    const school=CitadelConfig.schools[wingSchool(s)];
+    return ['守城','协同齐射提速','副弩就位',school?school.name+'副弩':'双发副弩',school?school.name+'龙翼':'龙翼展开'][s.training.level-1];
+  }
+  // Cosmetic only. Merge nearby pickups in the same volley, never delay XP or
+  // take a slot from the combat cue budget. The clock freezes on pause.
+  function spark(s,t,heavy){
+    if(!s.training?.evolution||s.training.level===5)return;
+    const drops=s.field.sparks??=[];
+    const near=drops.find(p=>s.clock-p.at<.09&&Math.hypot(t.x-p.x,t.y-p.y)<72);
+    if(near){near.count=Math.min(4,near.count+1);near.gold||=heavy;return;}
+    if(drops.length===10)drops.shift();
+    drops.push({x:t.x,y:t.y,at:s.clock,gold:heavy,count:1});
   }
   function train(s){
     const t=s.training,f=s.field;
     if(!t)return;
+    if(f.sparks?.length)while(f.sparks.length&&s.clock-f.sparks[0].at>=.46)f.sparks.shift();
     const kills=s.stats.kills-t.start,weight=f.pool?(t.troops?65:100):0;
     const earned=Math.floor((weight?weight*f.damage/f.pool:0)+(100-weight)*Math.min(1,kills/Math.max(1,t.troops)));
     t.xp=Math.min(300,t.base+earned);
@@ -102,7 +116,7 @@ const CitadelModel = (() => {
     const near=s.enemies.filter(e=>!e.dead&&withinRange(s,e)).sort((a,b)=>Number(b.lane===lane)-Number(a.lane===lane)||a.length-a.d-(b.length-b.d));
     const target=near[0];if(!target)return;
     lane=target.lane;
-    const school=t.level>=4?CitadelConfig.school(s.refit?.selected):null;
+    const school=t.level>=4?wingSchool(s):null;
     const x=s.home.x+58,y=s.home.y+8;
     const angle=Math.atan2(target.y-y,target.x-x);
     t.next=s.clock+2;t.angle=angle;
@@ -131,6 +145,7 @@ const CitadelModel = (() => {
   function creditFieldHit(s,actual,t){
     const f=s.field;if(s.trial||!f||f.damage>=f.pool)return;
     // More damage can improve a failed attempt's payout up to this wave's cap.
+    spark(s,t,true);
     const beforePoints=Math.max(f.prior,fieldYield(s));f.damage=Math.min(f.pool,f.damage+actual);
     const gain=Math.max(0,fieldYield(s)-beforePoints);
     f.balance+=gain;
@@ -160,8 +175,13 @@ const CitadelModel = (() => {
     if(meter.points===meter.cost)log(s,'rally-ready',{wave:s.wave});
   }
   // Earn the final-wave burst across the whole defence. It shares the morale button.
+  // Earlier chapters earn one six-second burst from a completed build and
+  // a directed capture. Chapter four keeps its existing charge formula.
+  const earlyFury=s=>s.level>=4&&s.level<14&&s.training?.evolution&&s.training.level===5&&
+    s.field?.seized?.targeted&&!!CitadelConfig.blueprints[s.blueprint];
   function furyCharge(s){
-    if(!s.field||s.level<14||s.trial||s.field.fury)return 0;
+    if(!s.field||s.trial||s.field.fury)return 0;
+    if(s.level<14)return earlyFury(s)?CitadelConfig.fury.goal:0;
     return Math.min(CitadelConfig.fury.goal,Math.floor(s.stats.kills/2)+Math.min(30,s.stats.bestCombo??0)+
       s.stats.parts*3+(s.field.seized?20:0));
   }
@@ -240,6 +260,44 @@ const CitadelModel = (() => {
   const covered=(m,e)=>!!m&&e.elite&&e.lane===m.lane&&Math.abs(e.d-m.d)<170;
   const rankCount=s=>s.enemies.filter(e=>e.elite&&!e.dead&&withinRange(s,e)).length;
   const charm=(s,id)=>s.charms?.[id]?CitadelConfig.charmPower(id,s.charms[id]):0;
+  // Bond effects use the two equipped slots frozen at the start of this run.
+  const bond=s=>s.training?.evolution&&s.charms?CitadelConfig.bond(Object.keys(s.charms)):undefined;
+  function bondPulse(s){
+    s.field.bondAt=s.clock;
+    log(s,'bond',{name:bond(s).name});
+  }
+  function charmDeath(s,t){
+    if(!t.mark||!s.training?.evolution||!(s.charms.ice&&s.charms.bomb||s.charms.dragon&&s.charms.bomb))return;
+    const ice=!!s.charms.ice;
+    if(ice?!t.frozen:t.secondaryMark)return;
+    let n=0;
+    for(const e of s.enemies){
+      if(e.dead||e===t||!withinRange(s,e)||Math.hypot(e.x-t.x,e.y-t.y)>85)continue;
+      if(ice)e.frozen=Math.max(e.frozen??0,.8);
+      else{
+        if(e.mark)continue;
+        e.mark=4;e.secondaryMark=true;fx(s,'mark',e.x,e.y);
+      }
+      if(++n===(ice?4:2))break;
+    }
+    if(n){
+      if(ice)fx(s,'ice-ring',t.x,t.y,{radius:85});
+      bondPulse(s);
+    }
+  }
+  function bondShots(s){
+    if(!s.training?.evolution||!s.charms.gear||!s.charms.storm||!rallying(s))return;
+    s.field.tempo=((s.field.tempo??0)+1)%3;
+    if(s.field.tempo)return;
+    let from=s.home,n=0;
+    for(const e of s.enemies){
+      if(e.dead||!withinRange(s,e))continue;
+      fx(s,'arc',from.x,from.y,{tx:e.x,ty:e.y,storm:true});
+      damage(s,e,CitadelConfig.power(s.loadout.attack)*.65,{kind:'school'});
+      from=e;if(++n===3)break;
+    }
+    if(n)bondPulse(s);
+  }
   function rallyCharms(s){
     if(!s.charms||s.field.charmAt!==undefined)return;
     const n=charm(s,'horn'),ice=charm(s,'ice'),bomb=charm(s,'bomb'),storm=charm(s,'storm');
@@ -253,12 +311,14 @@ const CitadelModel = (() => {
     let from=s.home;
     for(const [i,e] of near.slice(0,Math.max(ice,bomb,storm)).entries()){
       if(i<ice){e.slow=Math.max(e.slow,2);fx(s,'frost',e.x,e.y);}
+      if(s.training?.evolution&&i<ice&&i<bomb)e.frozen=Math.max(e.frozen??0,1.8);
       if(i<bomb){e.mark=6;fx(s,'mark',e.x,e.y);}
       if(i<storm){
         fx(s,'arc',from.x,from.y,{tx:e.x,ty:e.y,storm:true});
         damage(s,e,CitadelConfig.power(s.loadout.attack),{kind:'school'});from=e;
       }
     }
+    if(s.training?.evolution&&ice&&bomb&&near.length)bondPulse(s);
     log(s,'charm-rally',{wave:s.wave});
   }
   function rally(s){
@@ -646,7 +706,30 @@ const CitadelModel = (() => {
     }
     if(!count)return;
     s.field.awake={id,count,at:s.clock};
+    if(s.training?.evolution&&a.targeted&&doctrine(s)===id){
+      // One captured device joins the school. Its ordinary charge is left intact.
+      const link=s.field.link={kind:a.kind,at:s.clock};
+      if(a.kind==='cannon')royalVolley(s,'school',2,[a.lane]);
+      if(a.kind==='horn')link.guard=guardUnit(s,threatLane(s));
+      if(a.kind==='shield')for(const e of s.enemies){
+        if(!e.dead&&withinRange(s,e))e.frozen=Math.max(e.frozen??0,1.25);
+      }
+      log(s,'device-link',{part:a.kind,id});
+    }
     log(s,'school-awake',{id,count,part:a.kind});
+  }
+  // Couriers bring an escort on the same road. Orders or freezing the escort
+  // break its cover. Intercepting earns a short-lived reward before settlement.
+  function courierCover(s,t){
+    const q=s.field?.courier;
+    return !!(q&&q.id===t.id&&q.escort&&!rallying(s)&&s.priority!==q.lane&&
+      s.enemies.some(e=>e.id===q.escort&&!e.dead&&!e.frozen&&Math.hypot(e.x-t.x,e.y-t.y)<130));
+  }
+  function intercept(s){
+    const f=s.field,gift=CitadelConfig.courierGift(s.level,s.seed);
+    f.gift=gift;
+    if(gift==='riders')f.rider=guardUnit(s,f.courier.lane);
+    log(s,'intercept',{gift});
   }
   function advanceAid(s){
     if(!s.field.decision&&s.wave===3){
@@ -666,6 +749,25 @@ const CitadelModel = (() => {
     }
     const courier=s.field.courier;
     if(courier&&courier.at===undefined&&s.enemies.some(e=>e.id===courier.id&&!e.dead&&withinRange(s,e)))courier.at=s.clock;
+    if(s.field.tideUntil>s.clock&&s.field.tideUntil-s.clock<=3){
+      for(const e of s.enemies)if(!e.dead&&withinRange(s,e))e.slow=Math.max(e.slow,.35);
+    }
+    if(s.training?.evolution&&s.charms.echo&&s.field.patrol&&!s.field.returned&&s.clock-s.field.charmAt>=5){
+      s.field.returned=guardUnit(s,threatLane(s));bondPulse(s);
+    }
+    if(s.field.returned)advanceGuard(s,s.field.returned);
+    if(s.field.link?.guard)advanceGuard(s,s.field.link.guard);
+    if(s.field.rider)advanceGuard(s,s.field.rider);
+    if(s.field.gift&&s.field.gift!=='riders'&&s.clock-s.field.caughtAt<4){
+      const frost=s.field.gift==='blizzard';
+      for(const e of s.enemies){
+        if((s.field.blessed??0)>=6)break;
+        if(e.dead||!withinRange(s,e)||e.blessed||!frost&&e.mark)continue;
+        s.field.blessed=(s.field.blessed??0)+1;e.blessed=true;
+        if(frost)e.frozen=Math.max(e.frozen??0,1.15);else e.mark=6;
+        fx(s,frost?'frost':'mark',e.x,e.y);
+      }
+    }
     if(s.field.patrol)for(const guard of s.field.patrol)advanceGuard(s,guard);
     if(s.charms?.dragon&&rallying(s)&&!(s.field.nextFlame>s.clock)){
       let left=charm(s,'dragon');
@@ -762,6 +864,10 @@ const CitadelModel = (() => {
     const actual=Math.min(s.lives,amount);s.lives-=actual;s.losses[lane][kind]+=actual;
     if(s.charms?.sand&&s.lives>0&&s.lives<=10&&!s.training.sand){
       s.training.sand=true;
+      if(s.training.evolution&&s.charms.ice){
+        s.field.tideUntil=s.clock+charm(s,'sand')+3;
+        bondPulse(s);
+      }
       for(const e of [...s.enemies,...s.machines]){
         if(e.dead||!(e.parts?e.parts.some(p=>!p.dead&&withinRange(s,p)):withinRange(s,e)))continue;
         e.frozen=Math.max(e.frozen??0,charm(s,'sand'));fx(s,'frost',e.x,e.y);
@@ -793,6 +899,8 @@ const CitadelModel = (() => {
       if(kind==='swift')e.speed*=1.18;
       if(kind==='iron')e.armor=Math.min(100,e.armor+6);
       log(s,'courier',{id:e.id,lane:e.lane,kindId:kind});
+    }else if(s.training?.evolution&&q.at!==undefined&&s.field.courier?.lane===q.lane&&!s.field.courier.escort&&!q.squad&&!q.support){
+      s.field.courier.escort=id;
     }
   }
   function makeMachine(s,q) {
@@ -868,7 +976,7 @@ const CitadelModel = (() => {
       if(s.wave===1&&!s.trial){
         const v=p.arsenal.vault;
         s.charms=Object.fromEntries((v?.slots??[]).map(id=>[id,v.levels[id]]));
-        s.training={level:1,xp:0};
+        s.training={level:1,xp:0,evolution:1};
         const bounty=CitadelConfig.bounty(s.level,s.seed,!!s.replayEvent);
         if(bounty)s.training.bounty=bounty;
       }
@@ -1544,6 +1652,7 @@ const CitadelModel = (() => {
       const lanes=new Set(jobs.map(j=>j.lane));s.stats.shots++;s.stats.crossfires+=Number(lanes.size>1);s.stats.salvos+=jobs.length-lanes.size;
       const served=s.volley.served;
       for(const job of jobs)fire(s,job.head,job.lane);
+      bondShots(s);
       if(s.blueprint&&s.blueprint!=='stock')fireBlueprint(s,jobs[0].lane);
       s.served=served;log(s,'battery-fired',{lanes:jobs.map(j=>j.lane)});s.volley=null;s.cooldown=CitadelConfig.interval(s.loadout.speed,s.heads.length)*(refit(s)?.reload??1);
     }
@@ -1580,6 +1689,7 @@ const CitadelModel = (() => {
     if(t.dead)return;
     const infantry=!t.kind,machine=infantry?null:s.machines.find(m=>m.parts.some(p=>p.id===t.id)),unit=machine??t;
     if(machine?.dead)return;
+    if(infantry&&s.field?.courier?.id===t.id&&courierCover(s,t))power*=.55;
     if(source.side==='frost')unit.slow=Math.max(unit.slow,1.5);
     if(source.side==='blaze'&&infantry)t.mark=6;
     const commanded=machine&&source.commandOrder&&source.commandLane===machine.lane&&source.commandWave===s.wave;
@@ -1754,13 +1864,16 @@ const CitadelModel = (() => {
         log(s,'support-down',{id:t.id,lane:t.lane,support:t.support});
         fx(s,'support-down',t.x,t.y,{support:t.support,life:1,remaining:1});
       }
+      charmDeath(s,t);
       const flow=doctrine(s);
       if(flow==='blaze'||flow==='frost')spread(s,t,flow);
       if(s.field?.courier?.id===t.id&&(rallying(s)||s.command?.remaining>0&&s.command.lane===t.lane||!s.command&&s.priority===t.lane)){
         s.training.caught=true;s.field.caughtAt=s.clock;
         if(s.training.bounty==='turn')royalVolley(s,'school',2,[t.lane]);
+        if(s.training.evolution)intercept(s);
         log(s,'courier-caught',{lane:t.lane});
       }
+      if(s.training&&s.stats.kills-s.training.start<s.training.troops)spark(s,t,!!(t.heavy||t.elite));
       s.stats.kills++;combo(s,t);milestone(s,'firstKill');if(t.type==='runner')s.stats.runnerKills++;if(source.kind==='guard')s.stats.guardKills++;
       if(source.shell||source.kind==='cannon-blast')s.stats.cannonKills=(s.stats.cannonKills??0)+1;
       if(source.rocket||source.kind==='rocket-blast')s.stats.rocketKills=(s.stats.rocketKills??0)+1;
@@ -2220,6 +2333,11 @@ const CitadelModel = (() => {
       if(!s.field||s.wave!==3||![1,3].includes(s.level)||escorts.length!==1||escorts[0].type!=='ram'||escorts[0].screen!==true)return false;
       if(screen!==undefined&&(!screen||!escorts[0].parts?.some(p=>p.kind==='shield'&&p.dead)||!finite(screen.at)||screen.at<0||screen.at>s.clock||typeof screen.ordered!=='boolean'||!Number.isInteger(screen.count)||screen.count<0))return false;
     }
+    const drops=s.field?.sparks;
+    if(s.training?.evolution!==undefined&&s.training.evolution!==1)return false;
+    if(drops!==undefined&&(!s.training?.evolution||!Array.isArray(drops)||drops.length>10||
+      drops.some(p=>!p||!finite(p.x)||!finite(p.y)||!finite(p.at)||p.at>s.clock||p.at<0||
+        typeof p.gold!=='boolean'||![1,2,3,4].includes(p.count))))return false;
     if(s.charms!==undefined&&(!s.training||!CitadelConfig.validCharms(s.charms)||Object.keys(s.charms).length>2))return false;
     if(s.vaultReward!==undefined){
       const r=s.vaultReward;
@@ -2294,10 +2412,23 @@ const CitadelModel = (() => {
     const validGuard=(g,at)=>g&&s.lanes.includes(g.lane)&&g.at===at&&finite(g.next)&&g.next>=at&&g.next<=s.clock+.121&&
       Array.isArray(g.hits)&&g.hits.length<=9&&new Set(g.hits).size===g.hits.length&&g.hits.every(id=>typeof id==='string')&&
       (g.hitFrame===undefined||s.machines.some(m=>m.id===g.hitFrame&&m.lane===g.lane));
+    const f=s.field;
+    if(f?.bondAt!==undefined&&(!bond(s)||!finite(f.bondAt)||f.bondAt<0||f.bondAt>s.clock))return false;
+    if(f?.tempo!==undefined&&(!s.training?.evolution||!s.charms?.gear||!s.charms.storm||![0,1,2].includes(f.tempo)))return false;
+    if(f?.returned!==undefined&&(!s.training?.evolution||!s.charms?.echo||!s.charms.horn||!f.patrol||!finite(f.returned?.at)||f.returned.at>s.clock||
+      f.returned.at-f.charmAt<5||!validGuard(f.returned,f.returned.at)))return false;
+    if(f?.tideUntil!==undefined&&(!s.training?.evolution||!s.training.sand||!s.charms?.ice||!finite(f.tideUntil)||f.tideUntil<0||f.tideUntil>s.clock+7))return false;
+    const link=s.field?.link;
+    if(link!==undefined&&(!link||!awake||!seized?.targeted||link.kind!==seized.kind||!s.training?.evolution||
+      link.at!==awake.at||doctrine(s)!==awake.id||(link.kind==='horn'?!validGuard(link.guard,link.at):link.guard!==undefined)))return false;
     const courier=s.field?.courier;
     if(s.field?.caughtAt!==undefined&&(!courier||!s.training?.caught||!finite(s.field.caughtAt)||s.field.caughtAt<0||s.field.caughtAt>s.clock))return false;
     if(courier!==undefined&&(!s.training?.bounty||s.wave!==2||!courier||typeof courier.id!=='string'||!s.lanes.includes(courier.lane)||
       courier.at!==undefined&&(!finite(courier.at)||courier.at<0||courier.at>s.clock)))return false;
+    if(courier?.escort!==undefined&&(!s.training?.evolution||typeof courier.escort!=='string'||courier.escort===courier.id))return false;
+    if(f?.gift!==undefined&&(!s.training?.caught||!s.training.evolution||f.caughtAt===undefined||f.gift!==CitadelConfig.courierGift(s.level,s.seed)))return false;
+    if(f?.gift==='riders'?!validGuard(f.rider,f.caughtAt):f?.rider!==undefined)return false;
+    if(f?.blessed!==undefined&&(!['embers','blizzard'].includes(f.gift)||!Number.isInteger(f.blessed)||f.blessed<1||f.blessed>6))return false;
     const patrol=s.field?.patrol,at=s.field?.charmAt;
     if(at!==undefined&&(!finite(at)||at<0||at>s.clock||!s.charms||!s.morale?.uses))return false;
     if(at!==undefined&&s.charms.horn?(!Array.isArray(patrol)||patrol.length!==Math.min(charm(s,'horn'),s.lanes.length)||
@@ -2365,7 +2496,7 @@ const CitadelModel = (() => {
     if(s.standardReward!==undefined&&(s.phase!=='won'||!s.field||CitadelConfig.standard(s.standardReward)?.level!==s.level))return false;
     if(s.field?.cutSupply!==undefined&&(!s.assault?.fieldRelief||s.field.cutSupply!==true))return false;
     const fury=s.field?.fury;
-    if(fury!==undefined&&(!fury||s.trial||s.level<14||s.wave!==3||!s.morale?.uses||!finite(fury.at)||fury.at<0||fury.at>s.clock||
+    if(fury!==undefined&&(!fury||s.trial||s.level<14&&!earlyFury(s)||s.wave!==3||!s.morale?.uses||!finite(fury.at)||fury.at<0||fury.at>s.clock||
       ['kills','cars','salvos'].some(k=>!Number.isSafeInteger(fury[k])||fury[k]<0)||
       fury.kills>s.morale.kills||fury.cars>s.stats.machines||fury.salvos>3||
       s.morale.until<fury.at+CitadelConfig.fury.duration-1e-6))return false;
@@ -2423,7 +2554,7 @@ const CitadelModel = (() => {
     if(s.field?.cycles!==undefined&&(!CitadelConfig.blueprints[s.blueprint]||s.wave!==3||!Number.isSafeInteger(s.field.cycles)||
       s.field.cycles<1||s.field.cycles>s.stats.shots))return false;
     if(s.bullets.some(b=>b?.kind==='side'?!(s.training?.level>=3)||!s.lanes.includes(b.lane)||
-      b.side!==true&&(!Object.hasOwn(CitadelConfig.schools,b.side)||b.side!==CitadelConfig.school(s.refit?.selected)):b?.side!==undefined))return false;
+      b.side!==true&&(!Object.hasOwn(CitadelConfig.schools,b.side)||b.side!==CitadelConfig.school(s.refit?.selected)&&b.side!==wingSchool(s)):b?.side!==undefined))return false;
     if(s.bullets.some(b=>b?.blueprint!==undefined&&(b.kind!=='royal'||b.blueprint!==s.blueprint||!['seeker','twin'].includes(b.blueprint))))return false;
     if(s.refit!==undefined){
       const r=s.refit;
@@ -2451,6 +2582,7 @@ const CitadelModel = (() => {
       if(unit.slowFactor!==undefined&&(![.35,.45].includes(unit.slowFactor)||!(unit.slowFactor===.45&&s.field?.supply?.id==='ice')&&![2,3,4].includes(s.refit?.version)))return false;
       for(const k of ['frozen','freezeImmune','frostUntil'])if(unit[k]!==undefined&&(!finite(unit[k])||unit[k]<0))return false;
       if(unit.frostStacks!==undefined&&(!Number.isInteger(unit.frostStacks)||unit.frostStacks<0||unit.frostStacks>3))return false;
+      if(unit.blessed!==undefined&&(unit.blessed!==true||!s.field?.blessed))return false;
       if(unit.secondaryMark!==undefined&&typeof unit.secondaryMark!=='boolean'||unit.cracked!==undefined&&typeof unit.cracked!=='boolean')return false;
       if(unit.spawnArmed!==undefined&&typeof unit.spawnArmed!=='boolean')return false;
     }
@@ -2554,5 +2686,5 @@ const CitadelModel = (() => {
     return s;
   }
   function restore(value) {const s=migrate(value);if(!valid(s))throw new Error('战斗存档不完整，原记录已保留');return s;}
-  return {create,trainingBar,trainingName,rankReady,doctrine,enraged,reserveSpoil,availableSpoil,spoilKind,flankGuard,convoyArmor,convoyBoost,chooseBlueprint,furyCharge,furyReady,raging,decision,canContinue,screenCart,covered,rankCount,dragonX,guardPosition,earnedTrophy,bossStatus,twinAid,guardNear,selectRepair,repairTarget,swapCargo,canUseCargo,useCargo,canRally,rally,rallying,battleRecord,comparison,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,orderAvailable,commandNotice,commandResult,commandCoverage,pressureNotice,supportWave,activeSupport,supportedBy,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,fieldProgress,fieldYield,live,cue};
+  return {create,courierCover,bond,wingSchool,trainingBar,trainingName,rankReady,doctrine,enraged,reserveSpoil,availableSpoil,spoilKind,flankGuard,convoyArmor,convoyBoost,chooseBlueprint,furyCharge,furyReady,raging,decision,canContinue,screenCart,covered,rankCount,dragonX,guardPosition,earnedTrophy,bossStatus,twinAid,guardNear,selectRepair,repairTarget,swapCargo,canUseCargo,useCargo,canRally,rally,rallying,battleRecord,comparison,begin,advance,equip,chooseRefit,refit,selectLane,concentrate,orderAvailable,commandNotice,commandResult,commandCoverage,pressureNotice,supportWave,activeSupport,supportedBy,battleIntel,battleReview,focus,focusOptions,cycleFocus,dismantleNotice,showcaseNotice,aiming,aimNotice,targets,threatLane,threats,allocation,activeParts,withinRange,marching,marchRate,position,route,damage,segment,spawn,makeMachine,valid,validLoadout,restore,loadout,debrief,fieldProgress,fieldYield,live,cue};
 })();
