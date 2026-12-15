@@ -1412,5 +1412,5 @@ const CitadelArt = (() => {
     if(!view&&s.phase==='recovery')label(c,'工匠回收战利品 · 城防成长保留',520,560,22);
     c.restore();projection=1;return v;
   }
-  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,pennant,keep,coffer,jewel,exhibit,trophy,visibleEffects,labelLayout,healthBars};
+  return {setAssets(value){assets=value;groundPatterns=new WeakMap();},battle,weapon,viewport,home,machine,pennant,keep,coffer,jewel,exhibit,trophy,visibleEffects,labelLayout,healthBars};
 })();
