@@ -299,6 +299,10 @@ const CitadelArt = (() => {
     sprite(c,'castle',0,0,108,122*projection);
     if(tier>=3||flag)pennant(c,0,21,27,flag?.color??'#aa3828',flag?.glyph??'royal-chief');
     if(earned.length&&!field)regalia(c,earned,false);
+    if(earned.length)for(const [i,id] of Object.keys(CitadelConfig.coreColors).entries()){
+      c.save();c.translate((i-1.5)*13,field?27:39);c.rotate(Math.PI/4);
+      box(c,0,0,8,8,earned.includes(id)?CitadelConfig.coreColors[id]:'#523a2b','#ffdd80');c.restore();
+    }
     if(forge)for(const [i,id] of ['shield','horn','cannon'].entries()){
       if(!forge[id])continue;
       const color=['','#d29969','#d5ecf7','#ffdf73'][forge[id]],x=(i-1)*22;
@@ -320,7 +324,26 @@ const CitadelArt = (() => {
   }
   function rallyBanner(c,s,reduced){
     const flag=CitadelConfig.standard(s.standard);
-    const t=CitadelConfig.rally.duration-(s.morale.until-s.clock);
+    const fury=CitadelModel.raging(s);
+    const t=(fury?CitadelConfig.fury:CitadelConfig.rally).duration-(s.morale.until-s.clock);
+    if(fury){
+      const lift=reduced?1:Math.min(1,t*4,(CitadelConfig.fury.duration-t)*4);
+      c.save();c.scale(1,1/projection);
+      for(const side of [-1,1]){
+        c.save();c.scale(side,1);c.translate(40+24*lift,0);
+        for(let i=0;i<4;i++){
+          const x=8*i,h=(46-i*6+(reduced?0:7*Math.sin(13*t+i*5)))*lift;
+          c.beginPath();c.moveTo(x-8,14);c.quadraticCurveTo(x-14,-9,x+11,-h);
+          c.quadraticCurveTo(x+4,-h*.3,x+8,10);c.closePath();
+          c.fillStyle=i%2?'#ffad31':'#ffe577';c.fill();c.lineWidth=2;c.strokeStyle='#d34818';c.stroke();
+        }
+        box(c,5,8,29,38,'#953821','#542817');
+        box(c,5,8,21,30,'#c34c20','#ffdc63');
+        drawKingdomGlyph(c,'royal-chief',5,7,19,'#ffed86');
+        c.restore();
+      }
+      c.restore();
+    }
     const wave=reduced?0:Math.sin(t*12)*3,lift=reduced?0:Math.max(0,1-t*5)*38;
     c.save();c.translate(0,-63+lift);c.scale(1,1/projection);
     c.strokeStyle='#513720';c.lineWidth=5;c.beginPath();c.moveTo(0,30);c.lineTo(0,-46);c.stroke();
@@ -737,6 +760,15 @@ const CitadelArt = (() => {
     c.quadraticCurveTo(-20,6,-90,9);c.fill();c.stroke();
     box(c,32,-4,7,5,'#ffe982');c.restore();
   }
+  const sockets={shield:[0,48],horn:[-59,-26],cannon:[0,-48],drum:[-48,22],repair:[48,22]};
+  function fitting(c,id,charge){
+    const d=CitadelConfig.badges[id]??CitadelConfig.spoilsOfWar[id];
+    const trim=d.color??'#ffdc7b';
+    box(c,0,0,31,28,'#4e3424',trim);
+    box(c,0,0,25,22,'#234763','#937141');
+    drawKingdomGlyph(c,d.glyph,0,-1,19,trim);
+    if(charge!==undefined)for(let i=0;i<3;i++)box(c,(i-1)*9,13,7,5,i<charge?'#ffdf75':'#482f25','#714021');
+  }
   function reinforcements(c,s,reduced,v,safe){
     const a=s.field?.seized;
     if(a?.scorched&&s.clock-a.at<2.26)dragon(c,s,reduced,(safe.y+62-v.y)/(v.k*projection));
@@ -783,12 +815,22 @@ const CitadelArt = (() => {
         pennant(c,4,-5,18,'#2561ad','rank',true);c.restore();
       }
     }
+    if(a&&(a.wall||a.rounds||a.kind==='horn'&&s.clock-a.at<5)&&(reduced||s.clock-a.at>=.33)){
+      const [x,y]=sockets[a.kind];
+      c.save();c.translate(s.home.x+x,s.home.y+y);c.scale(1,1/projection);
+      fitting(c,a.kind,a.kind==='horn'?Math.ceil((5-s.clock+a.at)*.6):a.rounds);
+      c.restore();
+    }
     if(a?.wall){
       const d=CitadelModel.route(s,a.lane).length-103;
       for(let i=-1;i<=1;i++){
         const pos=CitadelModel.position(s,a.lane,d,i*24);
         c.save();c.translate(pos.x,pos.y);c.scale(1,1/projection);
-        pennant(c,0,0,26,'#297491','tower-details',i===0);c.restore();
+        box(c,0,-7,25,28,'#6e452d','#503426');
+        for(const k of [-1,0,1])box(c,k*8,-8,6,27,'#b57a42','#563a2b');
+        for(const k of [-16,1])box(c,0,k,26,5,'#91a9b6','#454341');
+        if(!i)drawKingdomGlyph(c,'tower-details',0,-9,18,'#fff1a5');
+        c.restore();
       }
     }
     if(a?.kind==='cannon'&&(a.rounds||a.next>s.clock)){
@@ -874,6 +916,23 @@ const CitadelArt = (() => {
         c.save();c.strokeStyle='#b5ecff';c.lineWidth=3;c.beginPath();c.ellipse(m.x,m.y,57,44,0,0,2*Math.PI);c.stroke();c.restore();
       }
     }
+    if(s.field?.formation==='flanks'){
+      for(const e of s.enemies)if(!e.dead&&CitadelModel.withinRange(s,e)&&CitadelModel.flankGuard(s,e)){
+        drawKingdomGlyph(c,'rank',e.x,e.y-30,15,'#ffcb52');
+      }
+    }
+    if(s.field?.formation==='convoy')for(const m of s.machines){
+      if(m.dead)continue;
+      if(CitadelModel.convoyArmor(s,m))drawKingdomGlyph(c,'shield',m.x,m.y-48,22,'#afd9ff');
+      if(CitadelModel.convoyBoost(s,m)){
+        c.save();c.translate(m.x,m.y);c.rotate(m.theta);
+        c.strokeStyle='#ffb633';c.lineWidth=5;
+        for(const x of [-62,-77]){
+          c.beginPath();c.moveTo(x,-14);c.lineTo(x+10,0);c.lineTo(x,14);c.stroke();
+        }
+        c.restore();
+      }
+    }
     for(const e of officers)officer(c,e,s.clock,reduced,active.includes(e));
     if(s.phase==='recovery'&&s.lastReward>0){
       const progress=Math.max(0,Math.min(1,1-s.transition/1.4));c.save();
@@ -893,6 +952,10 @@ const CitadelArt = (() => {
     if(pair&&!reduced&&!planning&&s.phase==='approach')evolutionFlare(c,s,pair,1.7-s.transition);
     for(const b of planning?[]:s.bullets) {
       if(b.rocket){c.save();c.translate(b.x,b.y);c.scale(1,1/projection);rocket(c,0,0,Math.atan2(b.dy*projection,b.dx),.7,!reduced);c.restore();continue;}
+      if(b.blueprint==='seeker'){
+        c.save();c.translate(b.x,b.y);c.scale(1,1/projection);
+        rocket(c,0,0,Math.atan2(b.dy*projection,b.dx),.74,!reduced);c.restore();continue;
+      }
       if(b.kind==='royal'){
         c.save();c.translate(b.x,b.y);c.rotate(Math.atan2(b.dy,b.dx));
         c.fillStyle='#f9a734';c.beginPath();c.moveTo(-34,0);c.lineTo(0,-6);c.lineTo(11,0);c.lineTo(0,6);c.fill();
@@ -958,11 +1021,19 @@ const CitadelArt = (() => {
         c.restore();textCells.add(cell);continue;
       }
       if(f.kind==='seized'||f.kind==='capture'){
-        const spec=f.kind==='capture'?CitadelConfig.badges[f.id]:CitadelConfig.spoilsOfWar[s.field.seized.kind],p=reduced?1:Math.min(1,t*2);
-        const x=f.x+(s.home.x-f.x)*p,y=f.y+(s.home.y-f.y)*p-42-55*Math.sin(Math.PI*p);
+        const id=f.kind==='capture'?f.id:s.field.seized.kind,[dx,dy]=sockets[id];
+        const age=f.life-f.remaining,p=reduced?1:Math.min(1,age/.33);
+        const x=f.x+(s.home.x+dx-f.x)*p,y=f.y+(s.home.y+dy-f.y)*p-58*Math.sin(Math.PI*p);
         c.save();c.translate(x,y);c.scale(1,1/projection);
-        if(p===1){c.strokeStyle=spec.color??'#ffda68';c.lineWidth=3;c.beginPath();c.arc(0,-12,19+(reduced?0:45*(t-.5)),0,Math.PI*2);c.stroke();}
-        pennant(c,0,0,36,'#206799',spec.glyph,true);c.restore();continue;
+        if(p<1){
+          c.rotate((1-p)*-.6);
+          fitting(c,id);
+        }else if(age<.85&&!reduced){
+          const r=16+Math.max(0,age-.33)*54;
+          c.strokeStyle='#ffe484';c.lineWidth=3;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
+          for(let i=0;i<8;i++){c.rotate(Math.PI/4);box(c,r+5,0,8,4,'#fff0a5','#d39639');}
+        }
+        c.restore();continue;
       }
       if(f.kind==='squad-down'){
         const pad=Math.min(safe.w/2,Math.max(80,f.title.length*9*v.k+8));
@@ -1021,7 +1092,7 @@ const CitadelArt = (() => {
           label(c,'龙翼追击',0,-93,19,'#ffda82');
         }else if(f.source==='pursuit'){
           if(!s.effects.some(e=>e.kind==='field-upgrade'))label(c,CitadelConfig.pursuit(s.loadout.attack).title,0,-78,19,'#ffe07b');
-        }else if(!['salvo','festival','citadel','debut','school'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
+        }else if(!['salvo','festival','citadel','debut','school','fury','meteor'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
         c.restore();continue;
       }
       if(f.kind==='pair-triggered'){

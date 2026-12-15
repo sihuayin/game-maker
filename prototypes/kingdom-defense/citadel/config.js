@@ -125,8 +125,22 @@ const CitadelConfig = (() => {
   const artillery={enabled:true,attack:6,minHeads:2,radius:64,power:3.6,splash:.34,reload:1.8,speed:310};
   const rocket={enabled:true,rounds:3,chance:25,pity:3,power:4.4,splash:.4,radius:78,speed:360,rest:24};
   const rocketStock=seed=>({version:2,ammo:0,rng:(seed>>>0)||0x6d2b79f5,misses:0,boxes:0,rest:0});
-  // A full meter costs roughly one wave of ordinary kills and broken parts.
-  // All three waves share the price, even after refits and replays.
+  const blueprints={
+    twin:{name:'双生连击',glyph:'pierce',line:'追加两枚重矢',role:'集火拆车',school:'royal'},
+    fire:{name:'地狱烈焰',glyph:'blast',line:'点燃至多3兵',role:'倒下时殉爆',school:'blaze'},
+    meteor:{name:'流星弹雨',glyph:'rally',line:'各路追加1箭',role:'同时守多路',school:'royal'},
+    chain:{name:'雷霆连锁',glyph:'wave',line:'跳击至多4兵',role:'优先打近兵',school:'storm'},
+    ice:{name:'冰封领域',glyph:'frost',line:'冻住目标与近兵',role:'截停快兵和战车',school:'frost'},
+    seeker:{name:'追踪火箭',glyph:'blast',line:'追击最前方目标',role:'不消耗库存',school:'blaze'}
+  };
+  function blueprintOffer(level,seed){
+    const pool=Object.keys(blueprints),offer=[];
+    // Sample without replacement using a separate stream from loot.
+    for(let i=0;i<3;i++)offer.push(pool.splice(lootRoll(seed^0x16a74937,level*3+i+1)%pool.length,1)[0]);
+    return offer;
+  }
+  const fury={duration:6,goal:100};
+  // The three waves share one morale price, even after refits and replays.
   const rally={duration:4,rate:2,part:4,hull:8};
   // Each standard modifies a manual rally only. The ordinary gear slot stays free.
   const standards=[
@@ -668,6 +682,12 @@ const CitadelConfig = (() => {
     twins:{level:14,name:'双生攻城巨兽'},
     crown:{level:19,name:'黑冠战争堡垒',threshold:.32,windup:5,plate:12000,impact:18}
   };
+  // First-clear aid never changes a boss, convoy or gold-armour encounter.
+  function campaignAid(index,seed){
+    if(index<4||goldConvoys[index]||[7,12,17].includes(index)||(index+1)%5===0)return;
+    if(lootRoll(seed^0x319f01,index+1)%2)return;
+    return replayEvent(index,seed^0x7a25);
+  }
   const encounters={
     escort:'骑士出城',winter:'圈内敌军冻结2秒',festival:'各路追射3箭'
   };
@@ -721,7 +741,7 @@ const CitadelConfig = (() => {
     return t.stages[t.loop?(round-1)%t.stages.length:round-1];
   }
   const salvageParts={
-    shield:{name:'城门盾徽',from:'破木盾',example:7,upgrade:'挡伤后冻同路兵1秒',master:'冻结延至2秒'},
+    shield:{name:'城门盾徽',from:'破木盾',example:7,upgrade:'挡伤后冻同路兵1秒',master:'冻结2秒并反伤'},
     horn:{name:'卫队号角',from:'拆号角或兵舱',example:10,upgrade:'援军拦截延长0.4秒',master:'援军冲车伤害翻倍'},
     cannon:{name:'金铸炮座',from:'废投石架',example:5,upgrade:'重炮爆炸半径增至88',master:'重炮溅射提高至70%'}
   };
@@ -730,6 +750,7 @@ const CitadelConfig = (() => {
     Object.hasOwn(salvageParts,id)&&Number.isInteger(n)&&n>=1&&n<=3);
   const dragonKeep=p=>!!p.fieldRecords&&p.cleared.length===levels.length&&p.arsenal.trophies?.length===4&&
     Object.keys(salvageParts).every(id=>p.arsenal.forge?.[id]===3);
+  const coreColors={beast:'#ff8a46',fortress:'#75daff',twins:'#e1a6ff',crown:'#ffe15d'};
   const trophies={
     beast:{name:'冲城兽角',place:'城门象牙角',skill:'破盾震荡 · 同路附近步兵停1秒'},
     fortress:{name:'运输堡舷盾',place:'双塔盾徽',skill:'全关首次撞城或投石抵挡3点'},
@@ -1119,10 +1140,10 @@ const CitadelConfig = (() => {
         const boss=guns.find(q=>q.flagship),other=guns.find(q=>!q.flagship);
         return {headline:pattern?.id===1?'号角抢阵 · 黑冠战争堡垒':'黑冠战争堡垒 · 脱甲冲锋',details:'两次集火 · '+directions[boss.lane].name+'重炮损9／'+directions[other.lane].name+'侧炮损6'};
       }
-      if(index===15)return {headline:wave===3?'重甲护卫 · 保护同路车架':'破盾出征 · 重车护送',details:wave===3?'重车撞城损15 · 冻护卫，齐射打减速车架':'铁矢Ⅱ首次拆下部件会裂损车架'};
+      if(index===15)return {headline:wave===3?'重甲护卫 · 保护同路车架':'破盾出征 · 重车护送',details:wave===3?'末车加速 · 铁矢、皇家强化或冰冻破甲':'铁矢Ⅱ首次拆下部件会裂损车架'};
       if(index===16&&wave===3)return {headline:'双角错峰 · 金标快兵每名损3城防',details:'战鼓加速 · 护卫减伤 · 集火号角伤害×3'};
       if(index===17)return {headline:'密集兵潮 · 殉爆Ⅱ传递印记',details:troopCount+'兵 · 四路清群'};
-      if(index===18&&wave===3)return {headline:'重盾蓄势6秒 · 侧路号角随后',details:'集火破盾增伤70% · 冲锋撞击30城防'};
+      if(index===18&&wave===3)return {headline:'重盾蓄势6秒 · 侧路号角随后',details:'蓄势时非集火减半 · 集火破盾增伤70% · 撞击30'};
     }
     if(fieldFinal(index,wave,field))return {headline:`投石与运兵车驻扎 · 投石每击损${guns[0].stoneDamage}城防`,details:`本波1次集火 · ${troopCount}兵 · ${directions[guns[0].lane].name}投石／${directions[horns[0].lane].name}运兵`};
     if(field&&index===2&&wave===2)return {headline:'集火拆号角 · 缴获破城铁矢',details:`本波1次集火 · ${directions[horns[0].lane].name}号角驻扎出兵`};
@@ -1131,7 +1152,7 @@ const CitadelConfig = (() => {
     if(field&&index===8&&wave===3)return {headline:'旗手加速 · 双角第4轮增援变强',details:'金标兵每名损3城防 · 拆号角可停援'};
     if(plan.fieldRelief)return {headline:'千军运输堡 · 双舱增援，金标兵损3城防',details:`本波2次集火 · ${horns.map(q=>directions[q.lane].name).join('／')}号角 · ${troopCount}兵`};
     if(field&&wave===3&&index>=10&&index<=14){
-      if(index===10)return {headline:'两翼金标快兵 · 减速上限10%',details:'集火快兵增伤20% · 修理车跟进'};
+      if(index===10)return {headline:'两翼金标快兵 · 减速上限10%',details:'成队冲刺减伤 · 集火或冰冻破阵'};
       if(index===11)return {headline:'护卫队长减伤 · 另路重车撞击30',details:'集火破盾增伤50% · 碎盾弹头穿透护卫'};
       if(index===13)return {headline:'投石车先架设 · 修理车随后',details:`首发${guns[0].fireIn}秒 · 废投石解除掩护并拖慢装填`};
       const [lead,rear]=guns.sort((a,b)=>b.stoneDamage-a.stoneDamage);
@@ -1302,5 +1323,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,dragonKeep,encounters,replayEvent,schools,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,coreColors,dragonKeep,encounters,campaignAid,replayEvent,schools,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,blueprints,blueprintOffer,fury,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();
