@@ -95,6 +95,18 @@ const CitadelProgress = (() => {
     if(flag.id==='sun')return {flag,met:cut&&arrivals<=3,status:(cut?'已断援':'未集火断援')+' · 来援 '+arrivals+'/3兵'};
     return {flag,met:stopped===2,status:'末波集火停炮 '+stopped+'/2路'};
   }
+  function ambitions(p){
+    const C=CitadelConfig,a=p.arsenal,book=collection(p),trophies=a.trophies??[],forge=a.forge??{};
+    const parts=Object.keys(C.salvageParts).filter(id=>(forge[id]??0)<3)
+      .sort((a,b)=>C.salvageParts[a].example-C.salvageParts[b].example);
+    const boss=Object.keys(C.chapterBosses).find(id=>!trophies.includes(id));
+    const id=parts[0],part=C.salvageParts[id],rank=forge[id]??0;
+    const title=book.next?'再收 '+book.remaining+' 面关旗 · '+book.next:book.dragon?'龙翼已展开 · 首领战缴获后各路追加2箭':'集齐 4 座奖杯、3 件精铸部件 · 龙翼王城';
+    const trophy=boss?'第'+(C.chapterBosses[boss].level+1)+'关击破首领并守住 · '+C.trophies[boss].name:'奖杯已齐 · 重守首领关，缴获并满城防获金章';
+    const repair=part?'第'+part.example+'关末波 · 齐射'+part.from+'并守住 · '+part.name+' '+rank+'/3':'全部精铸 · 盾徽、号角和炮座已满阶';
+    const skill=part?(rank===2?part.master:rank===1?part.upgrade:C.spoilsOfWar[id].name+' · 首件入藏'):'首个缴获部件自动助战';
+    return {book,title,trophy,repair,skill,trophies:trophies.length,masters:3-parts.length};
+  }
   function collection(p){
     const tier=CitadelConfig.keepTier(p),count=p.cleared.length,owned=p.arsenal.standards??[];
     const dragon=CitadelConfig.dragonKeep(p),next=CitadelConfig.keeps[tier+1];
@@ -427,6 +439,7 @@ const CitadelProgress = (() => {
       if(lessons.length)p.lessons=[...new Set([...(p.lessons??[]),...lessons])];
       if((state?.trial||p.active?.trial)&&(state?.runId!==p.active?.runId||state?.trial?.mode!==p.active?.trial?.mode||
         state?.trial?.round!==p.active?.trial?.round))throw new Error('挑战进度已更换');
+      if(state&&p.active?.runId===state.runId&&state.continued!==p.active.continued)throw new Error('续战记录已变更，请重新读取进度');
       if(state) {if(!CitadelModel.valid(state)||state.level>p.unlocked)throw new Error('战斗记录无法保存');const s=CitadelModel.restore(state);if(p.active?.runId===s.runId&&p.active.growthJourney)s.growthJourney=copy(p.active.growthJourney);if(['won','lost'].includes(s.phase)&&p.active?.runId===s.runId){if(p.active.finishedBattle)s.finishedBattle=copy(p.active.finishedBattle);else if(!['won','lost'].includes(p.active.phase))s.finishedBattle??=CitadelModel.battleRecord(s);}settle(p,s);if(!s.trial&&['workshop','won','lost'].includes(s.phase))CitadelModel.equip(s,p);p.active=s;}
       p.muted=muted;return write(p);
     }
@@ -456,6 +469,23 @@ const CitadelProgress = (() => {
       if(!profile?.trialReturn)throw new Error('没有进行中的挑战');
       const p=copy(profile);p.active=p.trialReturn;delete p.trialReturn;
       return write(p);
+    }
+    // Reopen the committed defeat in place. Never replay a settled wave,
+    // re-roll the cargo or reset a spent charge. A failed write is retryable.
+    function continueBattle(runId,completed){
+      if(!profile)load();
+      if(completed!==true||profile.active?.runId!==runId||!CitadelModel.canContinue(profile.active))
+        return {ok:false,profile:copy(profile)};
+      const p=copy(profile),s=p.active;
+      s.phase='wave';s.lives=12;s.continued=true;
+      delete s.finishedBattle;
+      if(s.growthJourney)delete s.growthJourney.to;
+      s.field.prior=p.fieldRecords[s.level*3+s.wave-1];
+      s.field.balance=p.materials;
+      s.enemies=s.enemies.filter(e=>!e.dead);
+      for(const unit of [...s.machines,...s.enemies])if(!unit.dead&&CitadelModel.withinRange(s,unit))
+        unit.frozen=Math.max(unit.frozen??0,4);
+      return {ok:true,profile:write(p)};
     }
     function claimBonus(state,id,completed,kind='materials') {
       if(!profile)load();
@@ -589,7 +619,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,trial,leaveTrial,launch,retry,rematch,resetTrial,equip,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,recover,value:()=>copy(profile??empty())};
+    return {load,save,trial,leaveTrial,launch,retry,rematch,resetTrial,equip,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,claimBonus,continueBattle,recover,value:()=>copy(profile??empty())};
   }
-  return {key,create,valid,empty,gallery,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
+  return {key,create,valid,empty,gallery,ambitions,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
 })();

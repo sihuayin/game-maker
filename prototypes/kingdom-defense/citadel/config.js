@@ -38,6 +38,8 @@ const CitadelConfig = (() => {
   // A pairing is evaluated against the equipped gear, never stored as a
   // permanent unlock. Swapping equipment between waves can change the match.
   const pairings={
+    glacier:{item:'frost',name:'冰裂飞溅',color:'#91e7ff',detail:'冰环击中已减速兵，追加30%伤害'},
+    bind:{item:'bomb',name:'藤火连印',color:'#ffbf72',detail:'缠藤命中，附近另1兵挂印'},
     thunder:{item:'frost',name:'霜雷连锁',color:'#8df3ff',detail:'寒霜多跳1兵，冻结多跳2兵'},
     ember:{item:'bomb',name:'双重殉爆',color:'#ff984b',detail:'印记爆炸后追加半威力余爆'},
     breach:{weapon:'pierce',name:'贯穿碎盾',color:'#ffdb72',detail:'破盾时碎片横扫同路步兵'},
@@ -749,10 +751,13 @@ const CitadelConfig = (() => {
     const level=levels[index],ram=plan.queue.find(q=>q.type==='ram');
     const travel=(q,speed)=>entryDistance(route(level.home,q.lane),attackRange)/speed;
     const contact=ram.at+travel(ram,vehicles.ram.speed);
+    ram.screen=true;
+    ram.shield=index===1?660:860;
     const escorts=plan.queue.filter(q=>!q.kind&&(index===1?q.type==='runner':q.stage==='surge'&&q.type==='foot'));
     escorts.slice(index===1?-6:-5).forEach((q,i)=>{
-      Object.assign(q,{type:'runner',elite:true,hp:index===1?2300:1850,armor:0,
-        at:Math.max(0,contact+i*.15-travel(q,troops.runner.speed))});
+      q.lane=ram.lane;
+      Object.assign(q,{type:'runner',elite:true,hp:index===1?2450:2050,armor:0,
+        at:Math.max(0,contact-.85+i*.14-travel(q,troops.runner.speed))});
     });
     plan.queue.sort((a,b)=>a.at-b.at);
   }
@@ -841,7 +846,7 @@ const CitadelConfig = (() => {
   function closingRanks(plan,index){
     const level=levels[index],last=plan.groups.find(g=>g.id==='surge');
     const {count,size,hp,title}=({
-      7:{count:24,size:6,hp:2400,title:'四队快兵追击'},
+      7:{count:24,size:6,hp:2580,title:'四队快兵追击'},
       12:{count:36,size:9,hp:3030,title:'号角掩护快兵'},
       17:{count:48,size:8,hp:3000,title:'金标兵潮反扑'},
     })[index];
@@ -1081,7 +1086,7 @@ const CitadelConfig = (() => {
   function scout(index,wave,seed,pattern,field){
     const plan=fieldEncounter(index,wave,seed,pattern,field),cars=plan.queue.filter(q=>q.kind==='vehicle'),horns=cars.filter(q=>q.horn),guns=cars.filter(q=>q.fire),rams=cars.filter(q=>q.rush),elite=plan.queue.filter(q=>q.elite),troopCount=plan.queue.filter(q=>q.kind!=='vehicle').length;
     if(field&&wave===3&&[1,3].includes(index)&&encounterVersion>=2)
-      return {headline:'快兵伴车冲锋',details:elite.length+'名金标快兵 · '+(index===1?'留齐射拦截':'点道路优先防守')};
+      return {headline:'快兵伴车冲锋',details:elite.length+'名金标快兵 · '+(index===1?'齐射破盾，护送队停步':'点金车所在路，破盾抢箱')};
     if(field&&wave===3&&[7,12,17].includes(index)){
       const title=plan.groups.find(g=>g.id==='surge').title;
       return {headline:title+' · 金标快兵每名损3城防',details:elite.length+'名金标兵 · 圈内满3人时齐射破甲'};
@@ -1093,7 +1098,7 @@ const CitadelConfig = (() => {
         const boss=guns.find(q=>q.flagship),other=guns.find(q=>!q.flagship);
         return {headline:pattern?.id===1?'号角抢阵 · 黑冠战争堡垒':'黑冠战争堡垒 · 脱甲冲锋',details:'两次集火 · '+directions[boss.lane].name+'重炮损9／'+directions[other.lane].name+'侧炮损6'};
       }
-      if(index===15)return {headline:wave===3?'重甲护卫 · 保护同路车架':'破盾出征 · 重车护送',details:wave===3?'每辆重车撞击损15城防':'铁矢Ⅱ首次拆下部件会裂损车架'};
+      if(index===15)return {headline:wave===3?'重甲护卫 · 保护同路车架':'破盾出征 · 重车护送',details:wave===3?'重车撞城损15 · 冻护卫，齐射打减速车架':'铁矢Ⅱ首次拆下部件会裂损车架'};
       if(index===16&&wave===3)return {headline:'双角错峰 · 金标快兵每名损3城防',details:'战鼓加速 · 护卫减伤 · 集火号角伤害×3'};
       if(index===17)return {headline:'密集兵潮 · 殉爆Ⅱ传递印记',details:troopCount+'兵 · 四路清群'};
       if(index===18&&wave===3)return {headline:'重盾蓄势6秒 · 侧路号角随后',details:'集火破盾增伤70% · 冲锋撞击30城防'};
@@ -1107,7 +1112,7 @@ const CitadelConfig = (() => {
     if(field&&wave===3&&index>=10&&index<=14){
       if(index===10)return {headline:'两翼金标快兵 · 减速上限10%',details:'集火快兵增伤20% · 修理车跟进'};
       if(index===11)return {headline:'护卫队长减伤 · 另路重车撞击30',details:'集火破盾增伤50% · 碎盾弹头穿透护卫'};
-      if(index===13)return {headline:'投石车先架设 · 修理车随后',details:`首发${guns[0].fireIn}秒 · 选废投石拖慢装填`};
+      if(index===13)return {headline:'投石车先架设 · 修理车随后',details:`首发${guns[0].fireIn}秒 · 废投石解除掩护并拖慢装填`};
       const [lead,rear]=guns.sort((a,b)=>b.stoneDamage-a.stoneDamage);
       return {headline:'双生攻城巨兽 · 赤催射，蓝护甲',details:`本波2次集火 · ${directions[lead.lane].name}每击损8 · ${directions[rear.lane].name}每击损4`};
     }
