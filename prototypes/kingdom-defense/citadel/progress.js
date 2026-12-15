@@ -164,6 +164,12 @@ const CitadelProgress = (() => {
       }
     }
     if(p.arsenal){const a=p.arsenal;if(!Number.isInteger(a.rng)||a.rng<0||a.rng>4294967295||!a.totals||['waves','shields','kills'].some(k=>!Number.isSafeInteger(a.totals[k])||a.totals[k]<0)||!Array.isArray(a.claimed)||a.claimed.some(id=>!CitadelConfig.challenges.some(c=>c.id===id))||new Set(a.claimed).size!==a.claimed.length||!Array.isArray(a.journal)||a.journal.length>8||a.journal.some(t=>typeof t!=='string'||t.length>100))return false;}
+    const vault=p.arsenal?.vault;
+    if(vault!==undefined&&(!p.fieldRecords||!vault||!CitadelConfig.validCharms(vault.levels)||
+      !Number.isSafeInteger(vault.shards)||vault.shards<0||!Array.isArray(vault.slots)||vault.slots.length>2||
+      new Set(vault.slots).size!==vault.slots.length||vault.slots.some(id=>typeof id!=='string'||!Object.hasOwn(vault.levels,id))))return false;
+    if(p.active?.charms&&Object.entries(p.active.charms).some(([id,n])=>!(vault?.levels[id]>=n)))return false;
+    if(p.active?.vaultReward?.id&&!vault?.levels[p.active.vaultReward.id])return false;
     if(p.arsenal?.ranks!==undefined){const ranks=p.arsenal.ranks;if(!ranks||typeof ranks!=='object'||Array.isArray(ranks)||Object.entries(ranks).some(([item,rank])=>!CitadelConfig.armoryUpgrades.some(u=>u.item===item&&u.rank===rank&&p.cleared.includes(u.level))||!p.unlocks.includes(item)))return false;}
     if(p.bonusClaims&&(!Array.isArray(p.bonusClaims)||p.bonusClaims.length>20||p.bonusClaims.some(id=>typeof id!=='string'||id.length>120)))return false;
     if(p.fieldRecords!==undefined&&(!Array.isArray(p.fieldRecords)||p.fieldRecords.length!==3*CitadelConfig.levels.length||p.fieldRecords.some((n,i)=>!Number.isInteger(n)||n<0||n>CitadelConfig.fieldBudget(Math.floor(i/3),i%3+1))))return false;
@@ -312,6 +318,14 @@ const CitadelProgress = (() => {
       // Never overwrite the stored item without a choice on the victory screen.
       a.reserve??=h.drop;
     }
+    function settleVault(p,s,first){
+      const v=p.arsenal.vault??={levels:{},slots:[],shards:0};
+      const id=CitadelConfig.vaultDrop(s,first),duplicate=!!v.levels[id];
+      const shards=(s.training.caught?2:0)+(duplicate?3:id?0:1);
+      if(id&&!duplicate)v.levels[id]=1;
+      v.shards+=shards;
+      s.vaultReward={...(id?{id}:{}),duplicate,shards};
+    }
     function settleHonors(p,s){
       if(s.level<4||s.trial)return;
       const add=(key,id)=>{
@@ -409,6 +423,8 @@ const CitadelProgress = (() => {
             p.replays??={};p.replays[goal.id]=updated;
           }
         }
+        if(firstSettlement&&s.training&&s.wave===3)settleVault(p,s,!p.cleared.includes(s.level));
+        else if(!firstSettlement&&p.active?.vaultReward)s.vaultReward=copy(p.active.vaultReward);
         if(!p.cleared.includes(s.level)) {
           const firstClear=s.field&&CitadelConfig.firstFieldExpansion(s.level,s.wave)?0:100;
           p.cleared.push(s.level);p.cleared.sort((a,b)=>a-b);p.materials+=firstClear;s.lastReward+=firstClear;
@@ -529,10 +545,13 @@ const CitadelProgress = (() => {
     }
     function claimBonus(state,id,completed,kind='materials') {
       if(!profile)load();
-      if(!completed||!state||profile.active?.trial||profile.fieldRecords&&profile.active?.continued||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
+      if(completed!==true||!state||profile.active?.trial||profile.fieldRecords&&profile.active?.continued||state.phase!=='won'||id!==`${state.runId}:bonus`)return {ok:false,profile:copy(profile)};
       if(profile.active?.runId!==state.runId||profile.active.phase!=='won'||profile.bonusClaims.includes(id))return {ok:false,profile:copy(profile)};
       const p=copy(profile),before=attributes(p);
-      if(kind==='polish'){
+      if(kind==='shards'){
+        if(!p.active.vaultReward?.duplicate||!p.arsenal.vault)return {ok:false,profile:copy(profile)};
+        p.arsenal.vault.shards+=3;
+      }else if(kind==='polish'){
         const s=p.active;
         if(!s.field?.seized||s.field.prize>=3||p.arsenal.polished?.includes(s.level))return {ok:false,profile:copy(profile)};
         (p.arsenal.polished??=[]).push(s.level);
@@ -648,6 +667,25 @@ const CitadelProgress = (() => {
       const catalogs={weapon:CitadelConfig.weapons,core:CitadelConfig.cores,item:CitadelConfig.items};
       return edit(state,p=>{if(!catalogs[slot]?.[id]||!p.unlocks.includes(id))return false;p[slot]=id;return true;});
     }
+    function changeCharm(state,id,action){
+      if(!profile)load();
+      const s=profile.active;
+      if(!profile.fieldRecords||!s||s.trial||s.runId!==state?.runId||s.phase!==state.phase||
+        !(s.phase==='won'||s.phase==='lost'||s.phase==='workshop'&&!s.wave)||!Object.hasOwn(CitadelConfig.charms,id))
+        return {ok:false,profile:copy(profile)};
+      return edit(s,p=>{
+        const v=p.arsenal.vault;if(!v)return false;
+        const rank=v.levels[id]??0;
+        if(action==='forge'){
+          const cost=CitadelConfig.charmCost(id,rank);
+          if(!cost||cost>v.shards)return false;
+          v.shards-=cost;v.levels[id]=rank+1;
+        }else if(action==='equip'&&rank&&!v.slots.includes(id)&&v.slots.length<2)v.slots.push(id);
+        else if(action==='remove'&&v.slots.includes(id))v.slots=v.slots.filter(slot=>slot!==id);
+        else return false;
+        return true;
+      });
+    }
     function equipCrest(state,id){
       if(!profile)load();
       if(!profile.fieldRecords||!state||state.runId!==profile.active?.runId||state.phase!==profile.active.phase||
@@ -688,7 +726,7 @@ const CitadelProgress = (() => {
       }catch{throw new Error('备份恢复失败，原记录保留');}
       profile=normalize(p);return copy(profile);
     }
-    return {load,save,trial,leaveTrial,launch,retry,rematch,resetTrial,equip,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,chooseBlueprint,refreshOffer,claimBonus,continueBattle,recover,value:()=>copy(profile??empty())};
+    return {load,save,trial,leaveTrial,launch,retry,rematch,resetTrial,equip,changeCharm,equipCrest,raiseStandard,equipLoadout,formation,swapReserve,chooseRefit,chooseBlueprint,refreshOffer,claimBonus,continueBattle,recover,value:()=>copy(profile??empty())};
   }
   return {key,create,valid,empty,gallery,ambitions,collection,flagChallenge,campaign,replayStatus,highlight,lootNotice,lesson,resultNext,resultEquipment,bonusOutlook,journey};
 })();

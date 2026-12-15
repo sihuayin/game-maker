@@ -18,19 +18,24 @@ for(const [id,p] of [['storm',scene('thunderPath')],['frost',scene('frostPath')]
   tick(s,90);tick(back,90);assert.deepEqual(s,back);assert.ok(M.valid(s));
 }
 const first=copy(rank.active);
-assert.equal(first.battleRank,undefined);
-assert.ok(M.rally(first));
-assert.equal(first.battleRank,1);
+assert.equal(first.training.level,2);
+assert.equal(first.morale.uses,0);
 assert.ok(first.effects.some(f=>f.kind==='battle-rank'));
-assert.ok(!M.rally(first));
-broken(first,t=>t.battleRank=2);
-const later=fight(storage(2,rank).store.save(first),2,{onTick:s=>{
-  if(s.field?.damage>=s.field?.pool*.25)M.rally(s);
-}}).s;
-assert.ok(later.battleRank>=2);
+const back=storage(2,rank).reopen().load().active;
+tick(first,40);tick(back,40);assert.deepEqual(first,back);
+assert.equal(first.events.filter(e=>e.kind==='battle-rank').length,1);
+broken(first,t=>t.training.level=5);
+broken(first,t=>t.training.xp=-1);
+broken(first,t=>t.battleRank=1);
+const later=fight(rank,2).s;
+assert.equal(later.training.level,5);
 assert.ok(M.valid(later));
-const early=copy(royal.active);
-assert.ok(M.rally(early));assert.equal(early.battleRank,undefined);
+const early=copy(royal.active),xp=early.training.xp;
+assert.ok(M.rally(early));assert.equal(early.training.xp,xp);
+const legacy=copy(rank.active);
+delete legacy.training;delete legacy.charms;legacy.effects=legacy.effects.filter(e=>e.kind!=='battle-rank');
+for(let i=0;i<2000&&!(M.rankReady(legacy)&&M.canRally(legacy));i++)tick(legacy,1);
+assert.ok(M.rally(legacy));assert.equal(legacy.battleRank,1);assert.ok(M.valid(legacy));
 console.log('Four linked evolutions, replay, early and charged rallies passed.');
 
 for(const [name,kind,id] of [['beast','cannon','dragon'],['royalPath','horn','legion'],['gold11','shield','sand'],['repair','shield','echo']]){

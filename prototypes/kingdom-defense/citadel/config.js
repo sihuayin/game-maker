@@ -698,6 +698,36 @@ const CitadelConfig = (() => {
     frost:{name:'冰霜',color:'#85f8ff',effect:'冻结'},
     royal:{name:'皇家',color:'#ffe783',effect:'追射'}
   };
+  // Kept separate from the legendary effects of an individual captured part.
+  const charms={
+    gear:{name:'飞轮',grade:'精良',glyph:'tower-details',effect:'齐射装填再加快',unit:'%',base:5,step:3},
+    ice:{name:'霜铃',grade:'精良',glyph:'frost',effect:'首轮齐射减速近兵',unit:'名',base:3,step:2},
+    bomb:{name:'火种',grade:'精良',glyph:'blast',effect:'首轮齐射标记殉爆',unit:'名',base:2,step:1},
+    storm:{name:'雷石',grade:'稀有',glyph:'blast',effect:'首轮齐射连击近兵',unit:'名',base:3,step:1},
+    horn:{name:'军号',grade:'稀有',glyph:'rally',effect:'首轮齐射卫队出击',unit:'路',base:1,step:1},
+    dragon:{name:'龙鳞',grade:'史诗',glyph:'blast',effect:'齐射每隔4秒引燃',unit:'名',base:2,step:1},
+    sand:{name:'流沙',grade:'史诗',glyph:'frost',effect:'城防降至10冻结敌军',unit:'秒',base:2,step:1},
+    echo:{name:'回响',grade:'史诗',glyph:'rally',effect:'缴获时各路追加',unit:'箭',base:1,step:1}
+  };
+  const charmPower=(id,rank)=>charms[id].base+(rank-1)*charms[id].step;
+  const charmCost=(id,rank)=>rank===3?0:rank?rank*4:({精良:4,稀有:6,史诗:10})[charms[id].grade];
+  const validCharms=levels=>!!levels&&typeof levels==='object'&&!Array.isArray(levels)&&
+    Object.entries(levels).every(([id,n])=>Object.hasOwn(charms,id)&&[1,2,3].includes(n));
+  const bounties={swift:'疾行信使',iron:'铁甲押运',turn:'倒戈斥候'};
+  function bounty(level,seed,replay){
+    if(level<4||!replay&&((level+1)%5===0||lootRoll(seed^0x598fd,level)%3))return;
+    return Object.keys(bounties)[lootRoll(seed^0x59310,level)%3];
+  }
+  function vaultDrop(s,first){
+    const roll=lootRoll(s.seed^0x146d2,s.level+1);
+    if(first){
+      const fixed={0:'gear',1:'ice',4:'storm',9:'dragon',14:'sand',19:'echo'}[s.level];
+      if(fixed)return fixed;
+    }
+    if(s.field?.seized?.targeted)return ({shield:'sand',cannon:'dragon',horn:'echo'})[s.field.seized.kind];
+    if(s.resultMark?.advanced||s.resultMark?.basic)return 'horn';
+    if(first||roll%4===0)return ['gear','ice','bomb','storm','horn'][Math.floor(roll/4)%5];
+  }
   const legends={
     dragon:{name:'龙焰核心',effect:'3秒内点燃近兵',glyph:'blast'},
     legion:{name:'皇家援军令',effect:'各路卫队出城',glyph:'rally'},
@@ -1357,5 +1387,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,coreColors,dragonKeep,encounters,campaignAid,replayEvent,schools,doctrines,legends,legendGoal,legendDrop,honors,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,blueprints,blueprintOffer,fury,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,charms,charmPower,charmCost,validCharms,vaultDrop,bounty,bounties,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,coreColors,dragonKeep,encounters,campaignAid,replayEvent,schools,doctrines,legends,legendGoal,legendDrop,honors,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,blueprints,blueprintOffer,fury,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();
