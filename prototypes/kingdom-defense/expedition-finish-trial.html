@@ -24,18 +24,26 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261215-fury"></script>
-  <script src="citadel/model.js?v=20261215-fury"></script>
-  <script src="citadel/progress.js?v=20261215-fury"></script>
+  <script src="citadel/config.js?v=20261215-doctrine"></script>
+  <script src="citadel/model.js?v=20261215-doctrine"></script>
+  <script src="citadel/progress.js?v=20261215-doctrine"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261215-fury"></script>
-  <script src="citadel/app.js?v=20261215-fury"></script>
+  <script src="citadel/art.js?v=20261215-doctrine"></script>
+  <script src="citadel/app.js?v=20261215-doctrine"></script>
   <script>
 // Earn real prior maps in isolated memory; the player build's rules run here.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
 const field=trialParams.get('field')==='1';
 const scenes={...(field?{
+  rankPath:{level:6,wave:1,title:'齐射升阶',promote:true},
+  thunderPath:{level:8,wave:3,title:'雷暴连锁',card:'thunder',pick:'chain',flow:true},
+  firePath:{level:6,wave:3,title:'燎原传火',card:'ember',pick:'seeker',flow:true},
+  frostPath:{level:7,wave:3,title:'冰裂截兵',card:'bind',pick:'ice',flow:true},
+  royalPath:{level:9,wave:3,title:'王翼夺舱',card:'breach',pick:'twin',boss:'fortress'},
+  prizePath:{level:9,wave:3,title:'传奇援军',card:'breach',pick:'twin',lock:true},
+  honorPath:{level:9,wave:3,title:'传奇战功',card:'breach',pick:'twin',lock:true},
+  honors:{level:6,wave:1,title:'传奇战功簿'},
   storm:{level:4,wave:3,title:'雷霆觉醒',card:'thunder',spoils:'cannon'},
   blaze:{level:6,wave:3,title:'烈焰觉醒',card:'ember',spoils:'shield'},
   frost:{level:4,wave:3,title:'冰霜觉醒',card:'glacier',spoils:'cannon'},
@@ -70,7 +78,7 @@ const scenes={...(field?{
   escort:{level:16,wave:3,title:'双角护送',officer:'captain'},
   session:{level:0,wave:1,title:'从第1关开始'},satchel:{level:6,wave:2,title:'战利品行囊'},carry:{level:7,wave:3,title:'跨关雷霆'},seal:{level:15,wave:2,title:'王国圣印'},royal:{level:17,wave:3,title:'皇家齐射'},evolve:{level:5,wave:2,title:'霜雷与冰裂'},echo:{level:7,wave:2,title:'双重殉爆'},ranks:{level:7,wave:3,title:'快兵合围'},power:{level:5,wave:2,title:'战地强化'},treasure:{level:5,wave:2,title:'王冠宝箱'},rally:{level:5,wave:3,title:'王国齐射'},standards:{level:15,wave:1,title:'稀有战旗'},victory:{level:19,wave:3,title:'王国守护者'}}:{}),iron:{level:15,wave:1,title:'铁矢裂损'},horns:{level:16,wave:3,title:'双角取舍'},relay:{level:17,wave:1,title:'殉爆接力'},pursuit:{level:18,wave:3,title:'护送追兵'},freeze:{level:19,wave:1,title:'寒霜冻结'},finale:{level:19,wave:3,title:'远征决战'},reward17:{level:16,wave:3,title:'殉爆Ⅱ凯旋'},reward19:{level:18,wave:3,title:'寒霜Ⅱ凯旋'},loss:{level:19,wave:3,title:'失守换装'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'relay',scene=scenes[sceneId];
-const trialMoment=scene.aid||scene.screen||scene.rare||scene.debut||scene.ranksNow||scene.spoils||scene.evolution||scene.squad||scene.combo||scene.convoy||scene.boss||scene.stage||scene.repair?'battle':['encore','gallery','forge','dragonkeep','challenges','exhibits','goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['split','charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['fury','stand18','volley18','relay','reward19'].includes(sceneId)?'swarm':['blaze','dragon','wall','guard','festival','captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
+const trialMoment=sceneId==='honorPath'?'won':scene.promote||scene.flow||scene.lock||scene.aid||scene.screen||scene.rare||scene.debut||scene.ranksNow||scene.spoils||scene.evolution||scene.squad||scene.combo||scene.convoy||scene.boss||scene.stage||scene.repair?'battle':['encore','gallery','forge','dragonkeep','challenges','exhibits','goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['thunderPath','split','charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['fury','stand18','volley18','relay','reward19'].includes(sceneId)?'swarm':['blaze','dragon','wall','guard','festival','captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
 for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);url.searchParams.delete('moment');if(field)url.searchParams.delete('gear');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 5px';banner.append(a);}
@@ -114,16 +122,21 @@ for(let level=0;level<=scene.level&&!found;level++){
    if(sceneId==='treasure'&&level===scene.level&&s.wave===1){
      trialProfile=trialStore.chooseRefit(s,'thunder').profile;s=trialProfile.active;
    }
+   if(scene.pick&&level===scene.level&&s.wave===2){
+     const picked=trialStore.chooseBlueprint(s,scene.pick);
+     if(!picked.ok)throw Error('Missing evolution '+scene.pick);
+     trialProfile=picked.profile;s=trialProfile.active;
+   }
    // Do not carry a horn order from the previous wave into the decision.
    if(scene.boss&&level===scene.level&&s.wave===2)CitadelModel.focus(s,'hull');
    CitadelModel.begin(s,trialProfile);
   }
   const chosen=level===scene.level&&s.wave===scene.wave;
   if(chosen&&sceneId==='goldwin'&&s.field.gold?.state==='open')CitadelModel.selectLane(s,s.field.gold.lane);
-  if(s.phase==='wave'&&(!chosen||scene.spoils||scene.evolution||scene.stage||trialMoment==='result'||field&&trialMoment==='won')&&!(chosen&&trialMoment==='lost')&&s.command?.charges&&!s.command.remaining&&s.clock>=nextOrder){
+  if(s.phase==='wave'&&(!chosen||scene.lock||scene.spoils||scene.evolution||scene.stage||trialMoment==='result'||field&&trialMoment==='won')&&!(chosen&&trialMoment==='lost')&&s.command?.charges&&!s.command.remaining&&s.clock>=nextOrder){
    nextOrder=s.clock+1;const kind=field&&(level===2&&s.wave===3||level===4)?'cannon':field&&level===18?'shield':[6,11].includes(level)?'shield':[2,9,12,16].includes(level)?'horn':[14,19].includes(level)?'cannon':null,t=kind&&CitadelModel.activeParts(s).find(({p,m})=>p.kind===kind&&CitadelModel.withinRange(s,p)&&(kind!=='shield'||m.rush?.phase==='windup'));
    const used=new Set(s.events.filter(e=>e.kind==='command-started'&&e.wave===s.wave).map(e=>e.lane)),runner=[5,10].includes(level)&&s.enemies.filter(e=>!e.dead&&e.elite&&CitadelModel.withinRange(s,e)).sort((a,b)=>Number(used.has(a.lane))-Number(used.has(b.lane))||Math.hypot(a.x-s.home.x,a.y-s.home.y)-Math.hypot(b.x-s.home.x,b.y-s.home.y))[0];
-   if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);CitadelModel.selectLane(s,t.m.lane);}else if(field&&level===18){
+   if(t){CitadelModel.focus(s,kind==='shield'?'hull':kind);if(chosen&&scene.lock&&!s.field.wanted)CitadelModel.reserveSpoil(s,s.focus);CitadelModel.selectLane(s,t.m.lane);}else if(field&&level===18){
      const cart=CitadelModel.activeParts(s).find(({p})=>p.kind==='horn'&&CitadelModel.withinRange(s,p));
      if(cart){CitadelModel.focus(s,'horn');CitadelModel.selectLane(s,cart.m.lane);}
    }else if(runner)CitadelModel.selectLane(s,runner.lane);
@@ -139,7 +152,7 @@ for(let level=0;level<=scene.level&&!found;level++){
   }
   const phase=s.phase;CitadelModel.advance(s,.02);
   const result=CitadelModel.commandResult(s),notice=CitadelModel.dismantleNotice(s),showcase=CitadelModel.showcaseNotice(s),events=s.events.slice(s.events.findLastIndex(e=>e.kind==='wave-start')+1);
-  const battle=scene.aid?s.aid&&CitadelModel.canRally(s):scene.screen?CitadelModel.screenCart(s)&&CitadelModel.canRally(s)&&CitadelModel.rankCount(s)>=3:
+  const battle=scene.promote?CitadelModel.rankReady(s)&&CitadelModel.canRally(s):scene.flow?s.field?.procs>0:scene.lock?!!s.field?.legend:scene.aid?s.aid&&CitadelModel.canRally(s):scene.screen?CitadelModel.screenCart(s)&&CitadelModel.canRally(s)&&CitadelModel.rankCount(s)>=3:
     scene.debut?s.events.some(e=>e.kind==='debut'&&e.wave===s.wave&&e.form===scene.debut):
     scene.rare?s.field?.rare?.kind===scene.rare:scene.ranksNow?CitadelModel.rankCount(s)>=3&&CitadelModel.canRally(s):scene.spoils?s.field?.seized?.kind===scene.spoils:sceneId==='ascend'?s.effects.some(f=>f.kind==='field-upgrade'&&f.title==='破阵追射')
     :sceneId==='volley18'?s.effects.some(f=>f.kind==='royal'&&f.source==='pursuit')
@@ -157,13 +170,13 @@ for(let level=0;level<=scene.level&&!found;level++){
 if(!found)throw Error('No earned expedition encounter');
 if(sceneId==='encore')trialProfile=trialStore.launch(scene.level);
 const trialControls=document.getElementById('game-controls'),trialStatus=document.getElementById('game-status');let trialApp;
-let showAmbitions=sceneId==='ambitions';
+let showAmbitions=sceneId==='ambitions'||sceneId==='honors';
 let showChallenge=sceneId==='challenges';
 let showGallery=['gallery','exhibits','forge'].includes(sceneId);
 let showBag=['satchel','seal','carry'].includes(sceneId);
 let showFlags=sceneId==='standards'&&trialMoment==='prepare';
 trialApp=CitadelApp.start({document,window,Image,localStorage:storage,siegeGrowth:field,previewKeep:sceneId==='dragonkeep',requestAnimationFrame:fn=>requestAnimationFrame(fn),onControls(controls,summary){
- if(showAmbitions&&controls.some(c=>c.id==='shop')){showAmbitions=false;queueMicrotask(()=>{trialApp.dispatch('shop');trialApp.dispatch('equipment');trialApp.dispatch('growth');trialApp.dispatch('ambitions');});}
+ if(showAmbitions&&controls.some(c=>c.id==='shop')){showAmbitions=false;queueMicrotask(()=>{trialApp.dispatch('shop');trialApp.dispatch('equipment');trialApp.dispatch('growth');trialApp.dispatch('ambitions');if(sceneId==='honors')trialApp.dispatch('honors');});}
  if(showGallery&&controls.some(c=>c.id==='gallery')){showGallery=false;queueMicrotask(()=>{trialApp.dispatch('gallery');if(sceneId==='forge')trialApp.dispatch('forge');});}
  if(showChallenge&&controls.some(c=>c.id==='campaign')){showChallenge=false;queueMicrotask(()=>{trialApp.dispatch('campaign');trialApp.dispatch('trials');});}
  if(showBag&&controls.some(c=>c.id==='satchel')){

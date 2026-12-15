@@ -185,6 +185,13 @@ const CitadelProgress = (() => {
     if(p.active?.dragonReward!==undefined&&(!p.active.dragonKeep||p.active.dragonReward!==true||p.active.phase!=='won'))return false;
     const award=p.active?.forgeReward;
     if(award!==undefined&&(p.active.phase!=='won'||!award||award!==p.active.field?.seized?.kind||!forge?.[award]))return false;
+    for(const key of ['legends','honors']){
+      const list=p.arsenal?.[key];
+      if(list!==undefined&&(!p.fieldRecords||!CitadelConfig.validEntries(list,CitadelConfig[key])))return false;
+    }
+    const medals=p.active?.medals;
+    if(medals!==undefined&&(p.active.phase!=='won'||p.active.trial||!Array.isArray(medals)||!medals.length||
+      new Set(medals).size!==medals.length||medals.some(id=>!p.arsenal?.legends?.includes(id)&&!p.arsenal?.honors?.includes(id))))return false;
     const {defeated,trophies,prizes,crest,mastered}=p.arsenal??{};
     if(prizes!==undefined&&(!p.fieldRecords||!Array.isArray(prizes)||prizes.length>16||
       prizes.some(r=>!r||!Number.isInteger(r.level)||r.level<4||r.level>p.unlocked||!Number.isInteger(r.grade)||!CitadelConfig.prizes[r.grade])||
@@ -305,6 +312,21 @@ const CitadelProgress = (() => {
       // Never overwrite the stored item without a choice on the victory screen.
       a.reserve??=h.drop;
     }
+    function settleHonors(p,s){
+      if(s.level<4||s.trial)return;
+      const add=(key,id)=>{
+        const entries=p.arsenal[key]??=[];
+        if(entries.includes(id))return;
+        entries.push(id);(s.medals??=[]).push(id);
+        p.arsenal.journal=['首次获得 · '+CitadelConfig[key][id].name,...p.arsenal.journal].slice(0,8);
+      };
+      const a=s.field.seized;
+      if(s.field.legend)add('legends',s.field.legend.id);
+      if(a?.targeted&&a.kind===CitadelConfig.legendGoal(s.level).part)add('honors','precise');
+      if(s.stats.bestCombo>=100)add('honors','streak');
+      if(!s.continued&&s.lives<=5)add('honors','last');
+      if(!s.field.reinforced&&s.machines.some(m=>m.parts.some(t=>t.kind==='horn'&&t.dead)))add('honors','silence');
+    }
     function settleField(p,s){
       if(!s.field)return;
       settleCargo(p,s);
@@ -395,6 +417,7 @@ const CitadelProgress = (() => {
         p.unlocked=Math.max(p.unlocked,Math.min(CitadelConfig.levels.length-1,s.level+1));
         p.bestLives[s.level]=Math.max(p.bestLives[s.level]??0,s.lives);
         if(s.field&&s.wave===3&&firstSettlement){
+          settleHonors(p,s);
           for(const id of s.captures??[]){
             if(p.arsenal.badges?.includes(id))continue;
             (p.arsenal.badges??=[]).push(id);

@@ -698,6 +698,40 @@ const CitadelConfig = (() => {
     frost:{name:'冰霜',color:'#85f8ff',effect:'冻结'},
     royal:{name:'皇家',color:'#ffe783',effect:'追射'}
   };
+  const legends={
+    dragon:{name:'龙焰核心',effect:'3秒内点燃近兵',glyph:'blast'},
+    legion:{name:'皇家援军令',effect:'各路卫队出城',glyph:'rally'},
+    sand:{name:'时间沙漏',effect:'圈内敌军冻结2秒',glyph:'frost'},
+    echo:{name:'复制符文',effect:'再得一份缴获',glyph:'tower-details'}
+  };
+  const honors={
+    silence:{name:'断援高手',rule:'末波拆角且零增援'},
+    last:{name:'绝境守城',rule:'未续战，剩1至5城防'},
+    streak:{name:'百人连斩',rule:'单次连杀达到100'},
+    precise:{name:'精准拆机',rule:'定向缴获指定部件'}
+  };
+  const legendParts=['cannon','shield','horn','shield','horn','horn','shield','horn','horn','cannon','cannon','shield','horn','shield','horn','cannon'];
+  function legendGoal(level){
+    const part=legendParts[level-4];
+    if(!part)return;
+    const id=['dragon','legion','sand','echo'][(level-4)%4];
+    const target=({shield:'木盾',horn:'兵舱',cannon:'投石架'})[part];
+    return {id,part,target,name:legends[id].name};
+  }
+  function legendDrop(s){
+    const a=s.field?.seized,goal=legendGoal(s.level);
+    if(!goal||s.trial||!a||s.wave!==3)return;
+    if(a.targeted&&a.kind===goal.part)return goal.id;
+    if(!a.targeted&&!blueprints[s.blueprint])return;
+    const n=lootRoll(s.seed^0x9cb74327,s.level+1);
+    if(n%100<10)return Object.keys(legends)[(n>>>12)%4];
+  }
+  const doctrines={
+    storm:{name:'雷暴',rule:'连杀越高，最多跳击8兵',glyph:'wave'},
+    blaze:{name:'燎原',rule:'殉爆向附近两兵传火',glyph:'blast'},
+    frost:{name:'冰裂',rule:'冻兵倒下时震冻近兵',glyph:'frost'},
+    royal:{name:'王翼',rule:'每拆一件，全路追射',glyph:'rally'}
+  };
   const school=id=>({thunder:'storm',ember:'blaze',glacier:'frost',bind:'frost',breach:'royal',finish:'royal'})[id];
   const badges={
     drum:{name:'战鼓',glyph:'wave',color:'#ffbf59'},
@@ -1323,5 +1357,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,coreColors,dragonKeep,encounters,campaignAid,replayEvent,schools,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,blueprints,blueprintOffer,fury,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,coreColors,dragonKeep,encounters,campaignAid,replayEvent,schools,doctrines,legends,legendGoal,legendDrop,honors,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,blueprints,blueprintOffer,fury,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();
