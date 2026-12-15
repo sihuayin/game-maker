@@ -261,7 +261,7 @@ const CitadelArt = (() => {
       c.restore();
     }
   }
-  function keep(c,tier,flag,field=false,earned=[],{dragon=false,build=1,forge}={}){
+  function keep(c,tier,flag,field=false,earned=[],{dragon=false,build=1,forge,badges=[]}={}){
     if(!tier&&!flag){sprite(c,'castle',0,20,108,122);return;}
     const gold=tier>=3,trim=gold?'#f4c45b':'#ccbb92',wall=gold?'#bd985b':'#998766';
     c.save();c.translate(0,20);c.scale(1,1/projection);
@@ -304,6 +304,11 @@ const CitadelArt = (() => {
       const color=['','#d29969','#d5ecf7','#ffdf73'][forge[id]],x=(i-1)*22;
       box(c,x,field?41:56,20,19,'#553527',color);
       drawKingdomGlyph(c,CitadelConfig.spoilsOfWar[id].glyph,x,field?41:56,15,color);
+    }
+    for(const id of badges){
+      const x=id==='drum'?-48:48,y=field?22:41,d=CitadelConfig.badges[id];
+      box(c,x,y,24,22,'#533921',d.color);
+      drawKingdomGlyph(c,d.glyph,x,y,18,d.color);
     }
     if(tier===4&&!earned.includes('crown')){
       c.translate(0,field?-73:-55);
@@ -356,7 +361,8 @@ const CitadelArt = (() => {
     c.fillStyle='#a79a7152';c.beginPath();c.ellipse(0,49,65,31,0,0,Math.PI*2);c.fill();
     c.strokeStyle='#62654a55';c.lineWidth=1;for(const y of [35,48,61]){c.beginPath();c.moveTo(-45,y);c.lineTo(45,y);c.stroke();}
     c.fillStyle='#293c3059';c.beginPath();c.ellipse(3,35,61,26,0,0,Math.PI*2);c.fill();
-    keep(c,tier,CitadelConfig.standard(s.standard),true,earned,{dragon:s.dragonKeep,forge:s.forge});
+    const installed=s.phase==='wave'&&s.captures?[...new Set([...(s.badges??[]),...s.captures])]:s.badges;
+    keep(c,tier,CitadelConfig.standard(s.standard),true,earned,{dragon:s.dragonKeep,forge:s.forge,badges:installed});
     const form=CitadelConfig.appearance(s.loadout);
     if(form.tier>=2){
       for(const x of [-42,42]){box(c,x,52,14,36,form.tier===3?'#c9b075':'#8e9c8c','#536049');}
@@ -618,8 +624,8 @@ const CitadelArt = (() => {
     c.restore();
   }
   function visibleEffects(effects,reduced=false){
-    const important=new Set(['material-gain','morale-gain','rare-gift','screen-down','ranks-broken','seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
-    const weight=f=>['rare-gift','screen-down','ranks-broken','seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
+    const important=new Set(['material-gain','morale-gain','rare-gift','screen-down','ranks-broken','capture','seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','break','machine-break','explosion','shield-splinters','rush-braked','cannon-blast','rocket-blast','rocket-crate','rocket-launch','rocket-empty','stone-shot','bombard','leak','fracture','relay','freeze']),cells=new Set(),picked=[],limits={hit:0,frost:0,mark:0,death:0,guard:0,summon:0},max=reduced?12:28;
+    const weight=f=>['rare-gift','screen-down','ranks-broken','capture','seized','boss-stage','squad-down','repair','gold-result','support-down','encourage','royal','pair-triggered','combo','treasure','cargo-use','arc','ice-ring','standard-guard','supply','tier-moment','flagship-fall','field-upgrade','shield-splinters','rush-braked'].includes(f.kind)?4:['break','machine-break','bombard','leak'].includes(f.kind)?3:important.has(f.kind)?2:1;
     const ordered=[...effects].sort((a,b)=>weight(b)-weight(a)||(b.kills??0)-(a.kills??0)||b.remaining/b.life-a.remaining/a.life);
     for(const f of ordered){
       const key=`${f.kind}:${Math.round(f.x/55)},${Math.round(f.y/55)}`;if(cells.has(key))continue;
@@ -734,11 +740,12 @@ const CitadelArt = (() => {
   function reinforcements(c,s,reduced,v,safe){
     const a=s.field?.seized;
     if(a?.scorched&&s.clock-a.at<2.26)dragon(c,s,reduced,(safe.y+62-v.y)/(v.k*projection));
-    const wing=a?.form!==undefined?a.at:s.crest==='crown'?s.field.crestAt:undefined;
+    const awake=s.field.awake,school=awake&&s.clock-awake.at<3?CitadelConfig.schools[awake.id]:null;
+    const wing=school?awake.at:a?.form!==undefined?a.at:s.crest==='crown'?s.field.crestAt:undefined;
     if(wing!==undefined&&s.clock-wing<3){
       const form=a?.form??3,t=(s.clock-wing)/3,k=reduced?1:Math.min(1,t*9,(1-t)*6);
       c.save();c.translate(s.home.x,s.home.y);c.scale(1,1/projection);
-      const hue=['#9be6ff','#91f8db','#ffda69','#ffa778'][form];
+      const hue=school?.color??['#9be6ff','#91f8db','#ffda69','#ffa778'][form];
       for(const side of [-1,1]){
         c.save();c.scale(side,1);c.translate(58,6);
         for(let i=0;i<3+form;i++){
@@ -754,7 +761,7 @@ const CitadelArt = (() => {
       }
       c.restore();
     }
-    for(const g of [s.field.guard,s.field.crestGuard,s.field.rare?.guard])if(g&&s.clock-g.at<5){
+    for(const g of [s.field.guard,s.field.crestGuard,s.field.eventGuard,s.field.rare?.guard])if(g&&s.clock-g.at<5){
       for(const side of [-1,0,1]){
         const {x,y}=CitadelModel.guardPosition(s,g,side*22);
         const bob=reduced?0:Math.sin(15*(s.clock-g.at)+side)*1.6;
@@ -950,10 +957,11 @@ const CitadelArt = (() => {
         label(c,'车架 +'+f.amount,f.tx,Math.max(topEdge,f.ty-55-(reduced?0:26*t)),17,'#c5ff95');
         c.restore();textCells.add(cell);continue;
       }
-      if(f.kind==='seized'){
-        const spec=CitadelConfig.spoilsOfWar[s.field.seized.kind],p=reduced?1:Math.min(1,t*2);
+      if(f.kind==='seized'||f.kind==='capture'){
+        const spec=f.kind==='capture'?CitadelConfig.badges[f.id]:CitadelConfig.spoilsOfWar[s.field.seized.kind],p=reduced?1:Math.min(1,t*2);
         const x=f.x+(s.home.x-f.x)*p,y=f.y+(s.home.y-f.y)*p-42-55*Math.sin(Math.PI*p);
         c.save();c.translate(x,y);c.scale(1,1/projection);
+        if(p===1){c.strokeStyle=spec.color??'#ffda68';c.lineWidth=3;c.beginPath();c.arc(0,-12,19+(reduced?0:45*(t-.5)),0,Math.PI*2);c.stroke();}
         pennant(c,0,0,36,'#206799',spec.glyph,true);c.restore();continue;
       }
       if(f.kind==='squad-down'){
@@ -1013,7 +1021,7 @@ const CitadelArt = (() => {
           label(c,'龙翼追击',0,-93,19,'#ffda82');
         }else if(f.source==='pursuit'){
           if(!s.effects.some(e=>e.kind==='field-upgrade'))label(c,CitadelConfig.pursuit(s.loadout.attack).title,0,-78,19,'#ffe07b');
-        }else if(!['salvo','festival','citadel','debut'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
+        }else if(!['salvo','festival','citadel','debut','school'].includes(f.source))drawKingdomText(c,f.source==='crown'?'皇家齐射':'余辉追击',0,-85,18,'#ffe07b');
         c.restore();continue;
       }
       if(f.kind==='pair-triggered'){
@@ -1073,7 +1081,7 @@ const CitadelArt = (() => {
       if(f.kind==='machine-break'&&f.heavy&&!reduced)shatter(c,f,t);
       if(f.kind==='standard-guard'){
         c.strokeStyle='#d8ed85';c.lineWidth=4;c.beginPath();c.ellipse(f.x,f.y,76,57,0,0,Math.PI*2);c.stroke();
-        label(c,(f.wall?'盾墙':f.crest?'舷盾':'坚城旗')+' · 抵挡'+f.blocked,f.x,f.y-79-(reduced?0:t*20),16,'#e5ffad');continue;
+        label(c,(f.brace?'修理铺':f.wall?'盾墙':f.crest?'舷盾':'坚城旗')+' · 抵挡'+f.blocked,f.x,f.y-79-(reduced?0:t*20),16,'#e5ffad');continue;
       }
       if(f.kind==='tier-moment'||f.kind==='flagship-fall'){
         const boss=f.kind==='flagship-fall',ice=f.metric==='freezes',color=ice?'#bcfaff':boss?'#ffd879':f.metric==='relays'?'#ffb55a':'#fff0bd';

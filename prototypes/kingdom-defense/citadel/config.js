@@ -56,10 +56,10 @@ const CitadelConfig = (() => {
     return null;
   }
   const refitSpec=(id,version=3)=>(version===1?legacyRefits:version===2?previousRefits:version===4?evolutions:refits)[id]??null;
-  function evolutionOffer(index,seed){
+  function evolutionOffer(index,seed,refreshed=false){
     if(index<2)return null;
     const roll=lootRoll(seed,index+1);
-    return [['thunder','ember'],['glacier','bind'],['breach','finish']].map((pair,i)=>pair[(roll>>>i)&1]);
+    return [['thunder','ember'],['glacier','bind'],['breach','finish']].map((pair,i)=>pair[((roll>>>i)&1)^(refreshed?1:0)]);
   }
   const cargo={
     haste:{name:'急速齿轮',mark:'速',brief:'装填快35% · 6秒',color:'#ffae50'},
@@ -668,6 +668,22 @@ const CitadelConfig = (() => {
     twins:{level:14,name:'双生攻城巨兽'},
     crown:{level:19,name:'黑冠战争堡垒',threshold:.32,windup:5,plate:12000,impact:18}
   };
+  const encounters={
+    escort:'骑士出城',winter:'圈内敌军冻结2秒',festival:'各路追射3箭'
+  };
+  const replayEvent=(index,seed)=>['escort','winter','festival'][lootRoll(seed^0xde7181,index+1)%3];
+  const schools={
+    storm:{name:'雷霆',color:'#baccff',effect:'跳击'},
+    blaze:{name:'烈焰',color:'#ff9953',effect:'引燃'},
+    frost:{name:'冰霜',color:'#85f8ff',effect:'冻结'},
+    royal:{name:'皇家',color:'#ffe783',effect:'追射'}
+  };
+  const school=id=>({thunder:'storm',ember:'blaze',glacier:'frost',bind:'frost',breach:'royal',finish:'royal'})[id];
+  const badges={
+    drum:{name:'战鼓',glyph:'wave',color:'#ffbf59'},
+    repair:{name:'修理铺',glyph:'tower-details',color:'#a4f68c'}
+  };
+  const validBadges=a=>Array.isArray(a)&&a.length<=2&&new Set(a).size===a.length&&a.every(id=>Object.hasOwn(badges,id));
   const prizes=[
     {grade:'普通',name:'士气鼓',detail:'补5士气',color:'#ffe4ac'},
     {grade:'稀有',name:'霜晶',detail:'同路冻兵1.5秒',color:'#96e8ff'},
@@ -675,12 +691,17 @@ const CitadelConfig = (() => {
     {grade:'传奇',name:'赤龙',detail:'龙焰扫过射程',color:'#ffbe55'}
   ];
   // The ledger is keyed by distinct maps. Retrying a failed defence cannot reroll it.
-  function prizeRank(history,level,seed){
+  const dragonIn=history=>Math.max(1,8-(history.length-1-history.findLastIndex(r=>r.grade===3)));
+  function prizeRank(history,level,seed,version=2){
     const previous=history.find(r=>r.level===level);
     if(previous)return previous.grade;
     if(history.length-history.findLastIndex(r=>r.grade===3)>=8)return 3;
     const n=lootRoll(seed^0xa54ff53a,level+1)%100;
-    return n<60?0:n<87?1:n<98?2:3;
+    if(version===1)return n<60?0:n<87?1:n<98?2:3;
+    // Six and seven distinct captures raise the legendary chance to 8% and 18%.
+    const bonus=({3:5,2:15})[dragonIn(history)]??0;
+    // Promote only common rolls so the rare and epic odds stay intact.
+    return n>=97||n<bonus?3:n<55?0:n<83?1:2;
   }
   const citadelForms=['石墙反击','双塔合击','金堡怒涛','王城天威'];
   const spoilsOfWar={
@@ -1281,5 +1302,5 @@ const CitadelConfig = (() => {
     const old=route(home,id,2),p=sampleRoute(old,entryDistance(old,radius));
     return entryDistance(r,Math.min(radius,Math.hypot(p.x-home.x,p.y-home.y)));
   }
-  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,dragonKeep,prizes,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
+  return {version:5,trials,trialLevel,trialKits,salvageParts,forgeRanks,validForge,dragonKeep,encounters,replayEvent,schools,school,badges,validBadges,prizes,dragonIn,prizeRank,citadelForms,spoilsOfWar,pursuits,pursuit,trophies,bestiary,validEntries,squads,supportWaves,chapterBosses,repairCart,title:'王国边境 · 我的城防',attackRange,routeVersion,encounterVersion,commandSpec,evolutions,pairHint,pairing,evolutionOffer,cargo,pocket,rareCargo,goldConvoys,goldPrize,carryable,cacheOutlook,cacheRoll,jewels,cargoDraw,relics,refits,refitSpec,refitOffer,artillery,rocket,rally,standards,standard,keeps,keepTier,moraleCost,spoils,expeditionDrop,rocketStock,rocketLimit,upgradeRocketStock,validRocketStock,artilleryCount,usesArtillery,cannonHead,batteryName,formations,showcases,showcasePlan,cannonForm,defenseName,cannonReload,cannonLesson,legacyReinforcement,vehicles,troops,challenges,replayGoals,replayGoal,goalValue,chapters,maxRank,expeditionRank,armoryUpgrades,guardReward,armoryPreview,battlePattern,validPattern,patternName,refitContext,itemRank,itemName,growthLimit,directions,weapons,cores,items,loadouts,levels,scout,assets,power,interval,cost,headCost,nextGrowth,growthOutlook,mounts,evolved,appearance,weaponPattern,growthReward,growthSummary,assault,encounter,fieldEncounter,fieldWaveReward,fieldBudget,fieldFinal,fieldRushSpeed,shieldSalvage,firstFieldExpansion,route,sampleRoute,routeDistance,entryDistance,vehicleEntry};
 })();

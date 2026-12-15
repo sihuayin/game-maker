@@ -24,18 +24,23 @@
   <script src="kingdom-ui-skin.js"></script>
   <script src="kingdom-hud.js"></script>
   <script src="siege/art.js"></script>
-  <script src="citadel/config.js?v=20261215-awaken"></script>
-  <script src="citadel/model.js?v=20261215-awaken"></script>
-  <script src="citadel/progress.js?v=20261215-awaken"></script>
+  <script src="citadel/config.js?v=20261215-reign"></script>
+  <script src="citadel/model.js?v=20261215-reign"></script>
+  <script src="citadel/progress.js?v=20261215-reign"></script>
   <script src="citadel/playtest.js?v=20261210-expedition"></script>
   <script src="citadel/view.js?v=20261210-first-roads4"></script>
-  <script src="citadel/art.js?v=20261215-awaken"></script>
-  <script src="citadel/app.js?v=20261215-awaken"></script>
+  <script src="citadel/art.js?v=20261215-reign"></script>
+  <script src="citadel/app.js?v=20261215-reign"></script>
   <script>
 // Earn real prior maps in isolated memory; the player build's rules run here.
 const trialParams=new URLSearchParams(location.search),trialWidth=Number(trialParams.get('w')),trialHeight=trialWidth===568?320:375;
 const field=trialParams.get('field')==='1';
 const scenes={...(field?{
+  storm:{level:4,wave:3,title:'雷霆觉醒',card:'thunder',spoils:'cannon'},
+  blaze:{level:6,wave:3,title:'烈焰觉醒',card:'ember',spoils:'shield'},
+  frost:{level:4,wave:3,title:'冰霜觉醒',card:'glacier',spoils:'cannon'},
+  royalAid:{level:4,wave:3,title:'皇家觉醒',card:'finish',spoils:'cannon'},
+  encore:{level:4,wave:3,title:'重守援助'},
   reclaim:{level:4,wave:3,title:'缴获重炮',spoils:'cannon'},wall:{level:6,wave:3,title:'临时盾墙',spoils:'shield'},
   guards:{level:9,wave:3,title:'援军出城',spoils:'horn'},dragon:{level:14,wave:3,title:'赤龙助战',spoils:'cannon'},
   awaken:{level:19,wave:3,title:'王城天威',spoils:'cannon'},
@@ -63,7 +68,7 @@ const scenes={...(field?{
   escort:{level:16,wave:3,title:'双角护送',officer:'captain'},
   session:{level:0,wave:1,title:'从第1关开始'},satchel:{level:6,wave:2,title:'战利品行囊'},carry:{level:7,wave:3,title:'跨关雷霆'},seal:{level:15,wave:2,title:'王国圣印'},royal:{level:17,wave:3,title:'皇家齐射'},evolve:{level:5,wave:2,title:'霜雷与冰裂'},echo:{level:7,wave:2,title:'双重殉爆'},ranks:{level:7,wave:3,title:'快兵合围'},power:{level:5,wave:2,title:'战地强化'},treasure:{level:5,wave:2,title:'王冠宝箱'},rally:{level:5,wave:3,title:'王国齐射'},standards:{level:15,wave:1,title:'稀有战旗'},victory:{level:19,wave:3,title:'王国守护者'}}:{}),iron:{level:15,wave:1,title:'铁矢裂损'},horns:{level:16,wave:3,title:'双角取舍'},relay:{level:17,wave:1,title:'殉爆接力'},pursuit:{level:18,wave:3,title:'护送追兵'},freeze:{level:19,wave:1,title:'寒霜冻结'},finale:{level:19,wave:3,title:'远征决战'},reward17:{level:16,wave:3,title:'殉爆Ⅱ凯旋'},reward19:{level:18,wave:3,title:'寒霜Ⅱ凯旋'},loss:{level:19,wave:3,title:'失守换装'}};
 const sceneId=Object.hasOwn(scenes,trialParams.get('scene'))?trialParams.get('scene'):'relay',scene=scenes[sceneId];
-const trialMoment=scene.screen||scene.rare||scene.debut||scene.ranksNow||scene.spoils||scene.evolution||scene.squad||scene.combo||scene.convoy||scene.boss||scene.stage||scene.repair?'battle':['gallery','forge','dragonkeep','challenges','exhibits','goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['split','charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['stand18','volley18','relay','reward19'].includes(sceneId)?'swarm':['dragon','wall','guard','festival','captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
+const trialMoment=scene.screen||scene.rare||scene.debut||scene.ranksNow||scene.spoils||scene.evolution||scene.squad||scene.combo||scene.convoy||scene.boss||scene.stage||scene.repair?'battle':['encore','gallery','forge','dragonkeep','challenges','exhibits','goldwin','castle','towers','palace'].includes(sceneId)?'won':scene.officer?trialParams.get('moment')==='prepare'?'prepare':'battle':sceneId==='royal'?'battle':['satchel','seal','carry','evolve','echo','ranks','power'].includes(sceneId)?'prepare':sceneId==='treasure'?'battle':sceneId==='rally'&&trialParams.get('moment')!=='prepare'?'battle':sceneId==='session'?'prepare':sceneId==='victory'||sceneId.startsWith('reward')?'won':sceneId==='loss'?'lost':trialParams.get('moment')==='result'?'result':trialParams.get('moment')==='battle'?'battle':'prepare',selectedGear=['swarm','siege','control'].includes(trialParams.get('gear'))?trialParams.get('gear'):['split','charge','rally','power','treasure','echo'].includes(sceneId)?'swarm':['stand18','volley18','relay','reward19'].includes(sceneId)?'swarm':['blaze','dragon','wall','guard','festival','captain','escort','gold17','iron','standards','ranks','satchel','seal','palace'].includes(sceneId)?'siege':'control';
 document.title='王国边境 · '+scene.title+'试守';
 const banner=document.getElementById('trial-banner');banner.style.pointerEvents='auto';banner.replaceChildren(document.createTextNode('独立试守 · '));
 for(const [id,entry]of Object.entries(scenes)){const a=document.createElement('a'),url=new URL(location.href);url.searchParams.set('scene',id);url.searchParams.delete('moment');if(field)url.searchParams.delete('gear');a.href=url.href;a.textContent=entry.title;a.style.cssText='color:#fff0bf;margin:0 5px';banner.append(a);}
@@ -96,6 +101,9 @@ for(let level=0;level<=scene.level&&!found;level++){
      if(sceneId==='carry'){trialProfile=trialStore.swapReserve(s).profile;s=trialProfile.active;}
    }
    if(level===scene.level&&s.wave===scene.wave-1&&trialMoment==='prepare'){trialProfile=trialStore.save(s);found=true;break;}
+   if(scene.card&&level===scene.level&&s.wave===1){
+     trialProfile=trialStore.chooseRefit(s,scene.card).profile;s=trialProfile.active;
+   }
    if(sceneId==='ranks'&&level===scene.level&&s.wave===1){
      trialProfile=trialStore.chooseRefit(s,'breach').profile;s=trialProfile.active;
    }
@@ -143,6 +151,7 @@ for(let level=0;level<=scene.level&&!found;level++){
  }
 }
 if(!found)throw Error('No earned expedition encounter');
+if(sceneId==='encore')trialProfile=trialStore.launch(scene.level);
 const trialControls=document.getElementById('game-controls'),trialStatus=document.getElementById('game-status');let trialApp;
 let showAmbitions=sceneId==='ambitions';
 let showChallenge=sceneId==='challenges';
