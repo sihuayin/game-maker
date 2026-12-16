@@ -117,4 +117,45 @@ assert.equal(await waiting,'unavailable','广告加载超时可回到开战');
 finishLoad();
 await new Promise(resolve=>setImmediate(resolve));
 assert.equal(shown,0,'超时后迟到的资源不会在战斗中打开视频');
+
+const timers=new Map(),videos=[];
+world.setTimeout=(callback,delay)=>{timers.set(delay,callback);return delay;};
+world.clearTimeout=delay=>timers.delete(delay);
+const watchWithoutClose=world.createKingdomRewardedVideoPlayer({createRewardedVideoAd(){
+ const video={onClose(fn){this.close=fn;},offClose(){},onError(){},offError(){},
+  load(){},show(){},destroy(){this.destroyed=true;}};
+ videos.push(video);
+ return video;
+}},'close-test');
+const missingClose=watchWithoutClose();
+await new Promise(resolve=>setImmediate(resolve));
+assert.ok(timers.has(120000));
+timers.get(120000)();
+assert.equal(await missingClose,'unavailable');
+assert.ok(videos[0].destroyed);
+const recoveredVideo=watchWithoutClose();
+await new Promise(resolve=>setImmediate(resolve));
+videos[0].close({isEnded:true});
+videos[1].close({isEnded:false});
+assert.equal(await recoveredVideo,'skipped','旧实例的迟到回调不能发放新请求的奖励');
+assert.equal(timers.size,0);
+
+let releaseAd,shownAfterCancel=0;
+const lateVideo={
+ onClose(fn){this.close=fn;},offClose(){},onError(){},offError(){},
+ load:()=>new Promise(resolve=>{releaseAd=resolve;}),
+ show(){shownAfterCancel++;},destroy(){this.destroyed=true;}
+};
+const cancellable=world.createKingdomRewardedVideoPlayer({createRewardedVideoAd:()=>lateVideo},'cancel-test');
+const cancelled=cancellable();
+await Promise.resolve();
+assert.equal(typeof releaseAd,'function');
+assert.ok(cancellable.cancel());
+assert.equal(await cancelled,'cancelled');
+assert.ok(lateVideo.destroyed);
+releaseAd();
+await new Promise(resolve=>setImmediate(resolve));
+lateVideo.close({isEnded:true});
+assert.equal(shownAfterCancel,0);
+assert.equal(timers.size,0);
 console.log('微信环境适配：画布、触摸、后台切换、分享菜单和配置检查通过（模拟 API）');

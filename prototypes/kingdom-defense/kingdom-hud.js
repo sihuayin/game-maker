@@ -365,6 +365,14 @@ function kingdomHudLayout(width,height,view){
   const primary=view.overlay.reportOpen?null:ids.at(-1);
   const buttonBottom=type==='treasure'&&h<170?50:view.overlay.battleFacts?54:replay?62:invite||report?52:unused&&view.overlay.failedWaveLeaks?68:view.overlay.nextHint||unused?60:73;
   overlayButtons=ids.map((id,index)=>({id,x:start+index*(buttonWidth+buttonGap),y:y+h-buttonBottom,w:buttonWidth,h:invite||report||unused?44:48,primary:id===primary,disabled:replay==='loading'}));
+  if(type==='pause'&&view.modeMenu){
+   const width=Math.min(94,w/4);
+   overlayButtons.push({id:'mode-menu',x:x+w-width-12,y:y+9,w:width,h:34});
+  }
+  if(['win','lose'].includes(type)&&view.modeMenu&&!view.overlay.supportDetails&&!view.overlay.battleDetails){
+   const width=Math.min(94,w/4);
+   overlayButtons.push({id:'mode-menu',x:x+w-width-12,y:y+9,w:width,h:34});
+  }
   if(removeCard&&kingdomRectOverlap(removeCard,overlayButtons[1])){
    const [cancel,accept]=overlayButtons;
    [cancel.x,accept.x]=[accept.x,cancel.x];
@@ -1174,7 +1182,7 @@ function drawKingdomHud(ctx,width,height,view,images){
    const actions={'battle-details':'战绩详情','battle-details-back':'返回结算','battle-details-page':detail.battleDetailsPage?'上一页':'更多战绩','support-details':'援军记录','early-support-details':detail.earlyBattleFacts?'战绩详情':'援军记录','support-details-back':detail.battleFacts?'返回战绩':'返回结算','replay-start':'开战','replay-ad':'看视频带战令','trial-report-back':'返回结算',
     'confirm-cancel':'取消','confirm-accept':({remove:'确认拆除','campaign-return':'继续战役','ford-reset':'确认重置','barricade-repair':'确认修复','equip-spear':'确认装备'})[confirmation]??'切换关卡',
     'tutorial-skip':'跳过引导','tutorial-next':detail.step>=3?'开始布防':'下一步','lesson-close':detail.supportGuide?(detail.keepPaused?'关闭说明':'继续战斗'):'开始布防',
-    'ford-reset':'重置布防',
+    'ford-reset':'重置布防','mode-menu':'选择模式',
     'wave-mode':view.autoStart?'改为手动开波':'开启自动开波',
     'power-mode':view.powerSaving?'关闭省电':'开启省电',
     'load-cancel':'返回当前关','load-retry':'重新加载','load-recover':'恢复可用进度',next:'立即进入',levels:'返回选关','continue-campaign':'继续战役',

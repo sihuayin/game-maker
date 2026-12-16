@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import {A,Campaign,Challenges,E,Rewards,R,U,play} from './helpers/army-simulation.mjs';
+
+const tick=(s,n)=>{for(let i=0;i<n;i++)A.tick(s);};
+const old=Campaign.read('{"stars":[3,2,1,1,2,3],"scrap":8}');
+assert.deepEqual(old.medals,[]);
+assert.deepEqual(Campaign.read('{"stars":[1],"medals":["guard","guard",null,"constructor"]}').medals,['guard']);
+assert.equal(A.start('campaign',1,7,6,old).barracks,true);
+assert.equal(A.start('campaign',1,6,5).barracks,false);
+assert.equal(A.start('full',1,7,20).barracks,false);
+
+const drops=A.start('campaign',1,1);
+drops.mode='play';
+const shard={id:'shield',grade:1,fly:.6,due:1},flag={id:'flag',grade:2,fly:.7,due:1.2};
+drops.incoming.push(shard,flag);
+assert.ok(!A.pickup(drops,{...flag}));
+assert.ok(A.pickup(drops,flag));
+assert.ok(!A.pickup(drops,flag));
+tick(drops,15);
+assert.deepEqual(drops.installed,{flag:1});
+tick(drops,40);
+assert.deepEqual(drops.installed,{flag:1,shield:1});
+assert.equal(drops.incoming.length,0);
+const treasure={id:'treasure',grade:1,fly:3,due:3.5};
+drops.incoming.push(treasure);
+assert.ok(A.pickup(drops,treasure));
+assert.ok(!drops.treasure);
+tick(drops,16);
+assert.ok(drops.treasure);
+assert.equal(drops.finds.filter(k=>k===drops.event.gift).length,1);
+
+const s=A.start('campaign',123,7);
+const gain=(b,n)=>b.xp+=n;
+assert.equal(R.progress(s).left,9);
+for(let i=0;i<2;i++)R.feat(s,'破阵追击',gain);
+assert.equal(s.xp,5);assert.equal(s.charge,10);
+assert.equal(R.progress(s).left,4);
+const recruit=id=>{
+  const man={id};s.fugitives.push(man);
+  U.enlist(s,{id,x:300,y:140,abandoned:true},[man]);
+};
+recruit(100);
+assert.equal(s.joined,0);
+s.orders=1;
+for(let i=0;i<5;i++)recruit(101+i);
+assert.equal(s.joined,3);
+assert.equal(s.kills,0);
+s.recruitsThisWave=0;
+recruit(106);recruit(107);
+assert.equal(s.reserve.length,4);
+s.mode='play';s.rally=4;
+tick(s,50);assert.equal(s.assists,0);
+tick(s,100);assert.equal(s.allies.length,4);
+tick(s,200);assert.equal(s.allies.length,0);
+assert.equal(s.assists,4);
+assert.equal(s.reserve.length,0);
+const before=JSON.stringify(old);
+s.mode='lost';Campaign.award(old,s);assert.equal(JSON.stringify(old),before);
+
+const profile=Campaign.read(null),built=[];
+for(let level=1;level<=20;level++){
+  const opts={profile,level,seed:264527,style:'frost',bonus:'pierce',policy:'adaptive'};
+  const {s:b,waves}=play(opts);
+  assert.equal(b.mode,'won');
+  assert.equal(waves.length,2);
+  assert.equal(b.total,[11,16].includes(level)?2:level===13?4:3);
+  assert.equal(R.number(b),b.total);
+  assert.equal(waves[0][1]===0,b.total===2);
+  if(b.total===4)assert.ok(b.reinforced);
+  assert.ok(!b.prep);
+  assert.ok(level<=6?!b.joined:b.assists>0);
+  if(level===9){
+    const gold=play({...opts,policy:'hunter',seed:2}).s;
+    assert.equal(gold.incidentsWon,2);
+    assert.equal(gold.goldCarts,2);
+    const copy=structuredClone(profile);
+    Campaign.award(copy,gold);
+    assert.ok(gold.prizes.includes('金车 · 工料 +4'));
+    assert.ok(copy.medals.includes('hunter'));
+    const scrap=copy.scrap;
+    Campaign.award(copy,gold);
+    assert.equal(copy.scrap,scrap);
+  }
+  Campaign.award(profile,b);
+  if(b.built)built.push([level,b.built]);
+  assert.deepEqual(Campaign.read(JSON.stringify(profile)).medals,profile.medals);
+}
+assert.deepEqual(built,R.buildings.map(b=>b.slice(0,2)));
+assert.ok(profile.medals.includes('guard'));
+assert.equal(new Set(profile.medals).size,profile.medals.length);
+const replay=play({level:6,profile,seed:264527,policy:'adaptive'}).s;
+assert.ok(Campaign.award(profile,replay));assert.equal(replay.built,undefined);
+const elite=Challenges.start(profile,'elite',11);
+assert.equal(elite.total,3);assert.ok(!elite.prep);
+const medals=profile.medals.slice();
+elite.mode='won';Campaign.award(profile,elite);
+assert.deepEqual(profile.medals,medals);
+assert.equal(Rewards.offer(elite),undefined);
+
+const ad=A.start('campaign',2,11);
+ad.mode='play';A.tick(ad);
+assert.equal(ad.mode,'choose');assert.equal(ad.prep,true);
+const free=E.offer(ad);
+assert.ok(await Rewards.watch(ad,profile,async()=>'completed'));
+assert.notDeepEqual(E.offer(ad),free);
+ad.originalOffer=true;
+assert.deepEqual(E.offer(ad),free);
+A.choose(ad,'frost');
+assert.deepEqual(ad.mods,[free[1]]);
+assert.equal(R.number(ad),1);assert.equal(ad.prep,false);
+console.log('Realm passed: pickups, honors, recruits, chapter pacing, double event payouts, construction, saves and ad choices.');

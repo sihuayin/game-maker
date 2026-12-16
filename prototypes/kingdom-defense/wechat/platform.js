@@ -1,7 +1,19 @@
 // Small adapter for the APIs actually used by this game. The rules and canvas
 // renderer are shared with the browser version; no DOM is created in WeChat.
-function createKingdomWeChatPlatform(wx, config) {
- const nativeCanvas=wx.createCanvas();
+function kingdomWeChatCanvasContext(canvas,type='2d'){
+ const ctx=canvas.getContext(type);
+ if(ctx&&!ctx.roundRect)ctx.roundRect=function(x,y,w,h,r){
+  const radius=Math.max(0,Math.min(typeof r==='number'?r:0,w/2,h/2));
+  this.moveTo(x+radius,y);this.lineTo(x+w-radius,y);this.quadraticCurveTo(x+w,y,x+w,y+radius);
+  this.lineTo(x+w,y+h-radius);this.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);
+  this.lineTo(x+radius,y+h);this.quadraticCurveTo(x,y+h,x,y+h-radius);
+  this.lineTo(x,y+radius);this.quadraticCurveTo(x,y,x+radius,y);this.closePath();
+ };
+ return ctx;
+}
+function createKingdomWeChatPlatform(wx, config, host) {
+ const nativeCanvas=host?.canvas??wx.createCanvas();
+ const listen=(name,fn)=>host?host.listen(name,fn):wx[name]?.(fn);
  const events=Object.create(null), docEvents=Object.create(null), windowEvents=Object.create(null);
  let activePointer=null;
  const info=()=>typeof wx.getWindowInfo==='function'?wx.getWindowInfo():wx.getSystemInfoSync();
@@ -20,17 +32,7 @@ function createKingdomWeChatPlatform(wx, config) {
  const canvas={
   get width(){return nativeCanvas.width;},set width(v){nativeCanvas.width=v;},
   get height(){return nativeCanvas.height;},set height(v){nativeCanvas.height=v;},
-  getContext(type){
-   const ctx=nativeCanvas.getContext(type);
-   if(ctx&&!ctx.roundRect)ctx.roundRect=function(x,y,w,h,r){
-    const radius=Math.max(0,Math.min(typeof r==='number'?r:0,w/2,h/2));
-    this.moveTo(x+radius,y);this.lineTo(x+w-radius,y);this.quadraticCurveTo(x+w,y,x+w,y+radius);
-    this.lineTo(x+w,y+h-radius);this.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);
-    this.lineTo(x+radius,y+h);this.quadraticCurveTo(x,y+h,x,y+h-radius);
-    this.lineTo(x,y+radius);this.quadraticCurveTo(x,y,x+radius,y);this.closePath();
-   };
-   return ctx;
-  },
+  getContext(type){return kingdomWeChatCanvasContext(nativeCanvas,type);},
   getBoundingClientRect(){const {width,height}=dimensions();return {left:0,top:0,width,height};},
   addEventListener(type,fn){on(events,type,fn);},setPointerCapture(){}
  };
@@ -75,24 +77,25 @@ function createKingdomWeChatPlatform(wx, config) {
   emit(events,kind,{pointerId:activePointer,isPrimary:true,clientX:touch.clientX??touch.x,clientY:touch.clientY??touch.y});
   if(kind==='pointerup'||kind==='pointercancel')activePointer=null;
  }
- wx.onTouchStart(e=>dispatchTouch('pointerdown',e));
- wx.onTouchMove(e=>dispatchTouch('pointermove',e));
- wx.onTouchEnd(e=>dispatchTouch('pointerup',e));
- wx.onTouchCancel(e=>{if(e.changedTouches?.length)dispatchTouch('pointercancel',e);else cancelTouch();});
- if(wx.onWindowResize)wx.onWindowResize(()=>{cancelTouch();emit(windowEvents,'resize',{});});
- wx.onMemoryWarning?.(()=>emit(windowEvents,'memorywarning',{}));
- if(wx.onHide)wx.onHide(()=>{
+ listen('onTouchStart',e=>dispatchTouch('pointerdown',e));
+ listen('onTouchMove',e=>dispatchTouch('pointermove',e));
+ listen('onTouchEnd',e=>dispatchTouch('pointerup',e));
+ listen('onTouchCancel',e=>{if(e.changedTouches?.length)dispatchTouch('pointercancel',e);else cancelTouch();});
+ listen('onWindowResize',()=>{cancelTouch();emit(windowEvents,'resize',{});});
+ listen('onMemoryWarning',()=>emit(windowEvents,'memorywarning',{}));
+ listen('onHide',()=>{
   cancelTouch();
   window.kingdomAudio?.close();
   document.hidden=true;emit(docEvents,'visibilitychange',{});
  });
- if(wx.onShow)wx.onShow(()=>{document.hidden=false;emit(docEvents,'visibilitychange',{});emit(windowEvents,'resize',{});});
+ listen('onShow',()=>{document.hidden=false;emit(docEvents,'visibilitychange',{});emit(windowEvents,'resize',{});});
  function Image(){return wx.createImage();}
  function AudioContext(){return wx.createWebAudioContext();}
  function fetch(path){return path==='config/game.json'?Promise.resolve({ok:true,json:()=>Promise.resolve(config)}):Promise.reject(new Error('未知资源路径'));}
  const localStorage={getItem(key){return wx.getStorageSync(key)||null;},setItem(key,value){wx.setStorageSync(key,value);}};
  if(config.adsEnabled===true&&config.wechatRewardedAdUnitId&&typeof wx.createRewardedVideoAd==='function'){
   window.kingdomWatchRewardedVideo=createKingdomRewardedVideoPlayer(wx,config.wechatRewardedAdUnitId);
+  window.kingdomRewardedPlacements=config.rewardedPlacements;
  }
  return {document,window,Image,AudioContext,fetch,localStorage};
 }
@@ -144,31 +147,45 @@ function createKingdomNativeAudio(wx){
 }
 
 function createKingdomRewardedVideoPlayer(wx,adUnitId){
- let ad,active=false;
- return function watch(){
-  if(active)return Promise.resolve('unavailable');
+ let ad,pending;
+ function watch(){
+  if(pending)return Promise.resolve('unavailable');
   try{ad??=wx.createRewardedVideoAd({adUnitId});}
   catch{return Promise.resolve('unavailable');}
   if(!ad)return Promise.resolve('unavailable');
-  active=true;
+  const video=ad;
   return new Promise(resolve=>{
-   let settled=false,showing=false;
-   const finish=result=>{
+   let settled=false,showing=false,loadTimeout,showTimeout;
+   const finish=(result,discard=false)=>{
     if(settled)return;
-    settled=true;active=false;
+    settled=true;pending=null;
     clearTimeout(loadTimeout);
-    ad.offClose(onClose);ad.offError(onError);
+    clearTimeout(showTimeout);
+    try{video.offClose(onClose);video.offError(onError);}catch{}
+    if(discard){
+     if(ad===video)ad=null;
+     try{video.destroy?.();}catch{}
+    }
     resolve(result);
    };
    const onClose=result=>{if(showing)finish(result?.isEnded===true?'completed':'skipped');};
    const onError=()=>finish('unavailable');
-   const loadTimeout=setTimeout(onError,8000);
-   ad.onClose(onClose);ad.onError(onError);
-   Promise.resolve().then(()=>{if(!settled)return ad.load();}).then(()=>{
+   pending={cancel(){
+    if(showing)return false;
+    finish('cancelled',true);
+    return true;
+   }};
+   loadTimeout=setTimeout(()=>finish('unavailable',true),8000);
+   try{video.onClose(onClose);video.onError(onError);}
+   catch{onError();return;}
+   Promise.resolve().then(()=>{if(!settled)return video.load();}).then(()=>{
     if(settled)return;
     clearTimeout(loadTimeout);showing=true;
-    return ad.show();
+    showTimeout=setTimeout(()=>finish('unavailable',true),120000);
+    return video.show();
    }).catch(onError);
   });
- };
+ }
+ watch.cancel=()=>pending?.cancel()??false;
+ return watch;
 }

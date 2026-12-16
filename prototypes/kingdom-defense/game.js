@@ -2934,6 +2934,7 @@ function hudView(drawMap=false){
  const showRepairStatus=repaired.size>1&&game.laneRepairs.has(building?.unit);
  const followUp=game?.phase==='build'&&!game.done&&!settingRally&&!game.loot.placing?kingdomLaneFollowUp(repaired):null;
  const view={state:game,gameTitle:content?.title,items:visible&&!(landscape&&settingRally)?hudItems(building,repairRoute):[],anchor:visible?anchor:null,levelIndex:game?.i??0,levelCount:content?.levels.length??0,settingRally,muted,fit:camera.fit,hint:kingdomVisibleHint(),buildingInfo:info,previewId:preview?`build:${preview.type}`:null,overlay:kingdomBossDeathBeforeResult()?null:kingdomActiveOverlay(),pressed:pointer.dragged?null:pointer.control,insets:screen.insets,navigation:!!game,quietPanels:landscape||!!game?.levelConfig.battleArt};
+ view.modeMenu=typeof window.kingdomModeMenu==='function';
  if(game){
   const notices=game.laneBreachNotices;
   view.breachReturn=game.phase==='wave'&&!game.done&&!!game.laneBreachReturnView;
@@ -3375,6 +3376,9 @@ function performHud(id){
   return;
  }
  if(id==='wave-mode'&&game.paused&&!overlay){toggleKingdomAutoStart();return;}
+ if(id==='mode-menu'&&(game?.paused&&!overlay||['win','lose'].includes(kingdomActiveOverlay()?.type))){
+  window.kingdomModeMenu?.();return;
+ }
  if(id==='power-mode'&&game.paused&&!overlay){
   powerSaving=!kingdomPowerSaving();
   try{localStorage.setItem(POWER_SAVING_KEY,powerSaving?'on':'off');}catch{}
