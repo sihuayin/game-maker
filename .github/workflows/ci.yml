@@ -68,6 +68,8 @@ jobs:
         run: pnpm build
       - name: pnpm test
         run: pnpm test
+      - name: Kingdom Border dual-mode tests
+        run: node --test prototypes/kingdom-defense/tests/army-*.test.mjs
 
   typecheck:
     name: typecheck
