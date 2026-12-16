@@ -1,7 +1,7 @@
 'use strict';
 
 const ArmySave=(()=>{
-  const key=ArmyCampaign.key,backup=key+'.backup';
+  const key=ArmyCampaign.key,backup=key+'.backup',receiptKey=key+'.reward';
   function parse(raw){
     if(raw===null)return null;
     const value=JSON.parse(raw);
@@ -10,24 +10,38 @@ const ArmySave=(()=>{
     return value;
   }
   function read(storage){
-    let raw=null,data=null,problem='';
+    let raw=null,data=null,problem='',recovered=false,receipt=false;
     try{raw=storage.getItem(key);data=parse(raw);}
     catch{
       problem=raw===null?'unavailable':'damaged';
-      try{data=parse(storage.getItem(backup));}catch{}
+    }
+    if(data){
+      try{
+        // Recover an earned reward only on the exact save it was granted to.
+        const pending=JSON.parse(storage.getItem(receiptKey));
+        if(pending?.base===raw&&typeof pending.value==='string'){
+          data=parse(pending.value);
+          receipt=true;
+        }
+      }catch{}
+    }else{
+      try{data=parse(storage.getItem(backup));}
+      catch{problem||='damaged';}
+      recovered=!!data;
     }
     return {profile:ArmyCampaign.read(JSON.stringify(data)),sound:data?.sound!==false,
       // Backup progress is safe to restore even if a former run already paid out.
-      run:problem?null:data?.run,stats:data?.stats&&typeof data.stats==='object'&&!Array.isArray(data.stats)?data.stats:{},
+      run:recovered?null:data?.run,stats:data?.stats&&typeof data.stats==='object'&&!Array.isArray(data.stats)?data.stats:{},
       raw:data?JSON.stringify(data):null,primary:raw,blocked:!!problem&&!data,
-      recovered:!!problem&&!!data,problem};
+      recovered,receipt,problem};
   }
-  function write(storage,file,run,sound){
+  function write(storage,file,run,sound,reward=false){
     const current=storage.getItem(key);
     if(file.pendingWrite&&current===file.pendingWrite){
       file.raw=file.primary=current;
       file.pendingWrite=null;
       file.recovered=false;
+      if(file.receipt)clearReceipt(storage,file);
     }
     if(file.blocked){
       // Recover from an unavailable store. Keep a malformed or unreadable save
@@ -39,9 +53,17 @@ const ArmySave=(()=>{
       return false;
     }
     const next=JSON.stringify({...file.profile,run,sound,stats:file.stats});
-    if(file.raw===next&&!file.recovered){file.problem='';return true;}
-    if(file.raw&&!file.recovered){
-      const previous=parse(file.raw);
+    if(file.raw===next&&!file.recovered&&!file.receipt){file.problem='';return true;}
+    if(reward&&current&&!file.recovered){
+      try{
+        // If the process exits after this write, the next launch can finish
+        // saving without granting the video reward a second time.
+        storage.setItem(receiptKey,JSON.stringify({base:current,value:next}));
+        file.receipt=true;
+      }catch{}
+    }
+    if(current&&!file.recovered){
+      const previous=parse(current);
       delete previous.run;
       storage.setItem(backup,JSON.stringify(previous));
     }
@@ -52,7 +74,12 @@ const ArmySave=(()=>{
     file.pendingWrite=null;
     file.recovered=false;
     file.problem='';
+    if(file.receipt)clearReceipt(storage,file);
     return true;
+  }
+  function clearReceipt(storage,file){
+    file.receipt=false;
+    try{storage.setItem(receiptKey,'');}catch{}
   }
   function snapshot(s){
     if(s.scene!=='campaign'||s.challenge||!['play','choose','ready'].includes(s.mode))return null;

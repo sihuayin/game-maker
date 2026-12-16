@@ -66,7 +66,10 @@ const ArmyChallenges=(()=>{
       }
     }else{
       c.score=s.lives*1000+s.broken*100+s.routed+s.kills;
-      r.score=Math.max(c.day===r.day?r.score:0,c.score);r.day=c.day;
+      if(c.day>=r.day){
+        r.score=Math.max(c.day===r.day?r.score:0,c.score);
+        r.day=c.day;
+      }
     }
     return true;
   }

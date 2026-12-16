@@ -12,7 +12,7 @@ KINGDOM_GAME_MODE=dual node wechat/build.mjs
 
 默认输出到 `out/kingdom-army/wechat-dual`。启动默认选中经典守卫，从任一模式的暂停页可以回到选择模式。经典守卫使用原有存档，军团远征继续使用自己的存档。军团的 19 张图和音频在共用分包中，经典专用素材按需加载。
 
-首次构建可用 `KINGDOM_ARMY_APPID` 指定本地开发工程的小游戏 AppID。后续构建沿用输出目录已有的 AppID。广告默认关闭。有正式广告位后可用 `KINGDOM_ARMY_AD_CONFIG` 指定本地 JSON。双模式默认启用的军团广告场景是 `continue`（本波续战）和 `chest`（胜利追加箱）。可用配置中的 `placements` 数组调整，`refresh` 对应波间刷新。试玩统计记录在军团本地存档的 `stats` 字段。
+首次构建可用 `KINGDOM_ARMY_APPID` 指定本地开发工程的小游戏 AppID。后续构建沿用输出目录已有的 AppID。广告默认关闭。有正式广告位后可用 `KINGDOM_ARMY_AD_CONFIG` 指定本地 JSON。双模式默认启用的军团广告场景是 `continue`（末波失守后续战，每局一次）和 `chest`（胜利追加箱，观看前显示奖励）。可用配置中的 `placements` 数组调整，`refresh` 对应波间刷新。试玩统计记录在军团本地存档的 `stats` 字段。
 
 本轮已用微信开发者工具的 iPhone 12/13 模拟器打开双模式工程，进入两种模式并验证军团启动、暂停和返回选择。模拟器报告 `setInnerAudioOption` 需上真机验证。发布前仍需校验真机、正式广告和微信实际打包。详见[发布前改造清单](第二模式发布前改造清单.md)。
 

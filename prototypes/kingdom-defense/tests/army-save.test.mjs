@@ -57,6 +57,48 @@ assert.deepEqual(restored.profile.stars,[3]);
 assert.ok(Save.write(storage,restored,null,restored.sound));
 assert.deepEqual(Save.read(storage).profile.stars,[3]);
 
+values.delete(key);
+const missing=Save.read(storage);
+assert.equal(missing.recovered,true);
+assert.deepEqual(missing.profile.stars,[3]);
+fail=true;
+assert.throws(()=>Save.write(storage,missing,null,false),/write failed/);
+assert.deepEqual(Save.read(storage).profile.stars,[3]);
+fail=false;
+assert.ok(Save.write(storage,missing,null,false));
+
+const rewarded=Save.read(storage);
+const previousScrap=rewarded.profile.scrap;
+rewarded.profile.scrap+=2;
+fail=true;
+assert.throws(()=>Save.write(storage,rewarded,null,false,true),/write failed/);
+const reopened=Save.read(storage);
+assert.equal(reopened.receipt,true);
+assert.equal(reopened.profile.scrap,previousScrap+2);
+fail=false;
+assert.ok(Save.write(storage,reopened,null,false));
+const settled=Save.read(storage);
+assert.equal(settled.receipt,false);
+assert.equal(settled.profile.scrap,previousScrap+2);
+assert.ok(Save.write(storage,rewarded,null,false,true),'retry recognizes the same committed reward');
+const later=Save.read(storage);
+later.profile.stars.push(2);
+assert.ok(Save.write(storage,later,null,false));
+assert.equal(Save.write(storage,rewarded,null,false,true),false,'stale reward cannot overwrite newer progress');
+
+const continued=Save.read(storage);
+const lastWave=A.start('campaign',264527,3,2,continued.profile);
+for(const card of ['frost','pierce'])A.choose(Object.assign(lastWave,{mode:'choose'}),card);
+assert.ok(A.continueWave(Object.assign(lastWave,{mode:'lost'})));
+fail=true;
+assert.throws(()=>Save.write(storage,continued,Save.snapshot(lastWave),false,true),/write failed/);
+const resumeFile=Save.read(storage),retry=Save.resume(resumeFile.run,resumeFile.profile);
+assert.ok(retry.continued);
+assert.equal(retry.wave,3);
+assert.equal(A.continueWave(Object.assign(retry,{mode:'lost'})),false);
+fail=false;
+assert.ok(Save.write(storage,resumeFile,resumeFile.run,false));
+
 values.delete(backup);values.set(key,'unreadable');
 const broken=Save.read(storage);
 assert.equal(broken.blocked,true);

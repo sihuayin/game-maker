@@ -94,21 +94,21 @@ canvas{display:block;touch-action:none;cursor:pointer}
     savedRun=null;
     saveProfile();
   }
-  function saveProfile(){
+  function saveProfile(reward=false){
     loadProfile();
-    try{saveError=!ArmySave.write(localStorage,saveFile,savedRun,sound);}
+    try{saveError=!ArmySave.write(localStorage,saveFile,savedRun,sound,reward);}
     catch{saveError=true;}
   }
   function storageNotice(){
-    if(saveFile.recovered)return '已从上次备份恢复';
+    if(saveFile.recovered&&!saveError)return '已从上次备份恢复';
     if(!saveError)return '';
     if(saveFile.blocked&&saveFile.problem==='damaged')return '主档与备份无法读取 · 原档保留';
     if(saveFile.problem==='changed')return '存档已更新 · 请重新进入';
     return '进度暂未保存 · 可重试';
   }
-  function saveWave(){
+  function saveWave(reward=false){
     const snapshot=ArmySave.snapshot(s);
-    if(snapshot){savedRun=snapshot;saveProfile();}
+    if(snapshot){savedRun=snapshot;saveProfile(reward);}
   }
   function recordResult(result){
     if(!s.countedStart||s.countedResult)return;
@@ -1615,7 +1615,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
     const pause=s.mode==='pause',choose=s.mode==='choose',win=s.mode==='won';
     const w=Math.min(490,W-24),x=(W-w)/2;
     ctx.fillStyle='#0e241e99';ctx.fillRect(0,0,W,320);
-    const rewardKind=ArmyRewards.offer(s);
+    const rewardKind=ArmyRewards.offer(s,profile);
     const offer=typeof window.kingdomWatchRewardedVideo==='function'&&rewardKind&&
       (window.kingdomRewardedPlacements?.includes(rewardKind)??true)&&rewardKind;
     drawKingdomDialog(ctx,art,{x,y:30,w,h:offer||choose&&s.refreshed===s.wave?282:260});
@@ -1625,12 +1625,12 @@ canvas{display:block;touch-action:none;cursor:pointer}
       button('swap',x+109,249,w-218,32,s.originalOffer?'查看新能力':'查看原能力');
     }
     if(offer){
-      const name={continue:'本波重来 · 恢复本波开场状态',refresh:'更换进化能力并附赠补给',chest:s.treasure?'再开部件箱 · 另得工料 1':'追加部件箱'}[offer];
+      const name={continue:'末波续战 · 恢复开场状态',refresh:'更换进化能力并附赠补给',chest:offer==='chest'?ArmyRewards.chest(s,profile).label:''}[offer];
       if(s.waiting){
         text('正在等待视频…',x+w/2-49,270,12,skin.ink);
         button('cancel-video',x+w-131,252,108,36,'取消等待');
       }else button('reward',x+96,252,w-192,36,s.adMessage?s.adMessage+' · 点此重试':'观看视频 · '+name,null,true);
-    }
+    }else if(win&&s.extra)paper((saveError?'追加奖励待保存 · ':'追加奖励已入库 · ')+s.extra,266,12);
     if(choose){
       const intel=campaign.intel(s.level,s.wave+1,s.tactics[s.wave+1],s.challenge||s.scene!=='campaign');
       if(s.wave===2&&campaign.chiefs[s.level]){
@@ -1665,6 +1665,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
         }
         if(specialized&&!final)hint=id==='storm'?'通向雷霆或巨龙王国':'通向钢铁或征服王国';
         if(doctrine)hint=doctrine.parts.map(part=>A.mounts[part][0]+' '+Math.min(3,(s.gear[part]||0)+(s.installed[part]||0))+'/3').join(' · ');
+        if(doctrine===E.doctrines.thunder&&s.level===20)hint='齐射时集火骑队 · 雷链减速';
         if(s.level===7&&!s.challenge&&s.wave===1&&id==='frost')hint='召骑时备好冰霜 · 可截停骑队';
         if(s.level>=6&&s.lives<=22&&s.scene==='campaign'){
           hint=id==='frost'||id==='blast'?'同时修复 10 点城防':'本局额外攻击 +8%';
@@ -1775,7 +1776,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
   }
   async function claim(){
     const current=s;
-    const kind=ArmyRewards.offer(current);
+    const kind=ArmyRewards.offer(current,profile);
     if(!kind)return;
     const ads=saveFile.stats.ads??={};
     const stat=ads[kind]??={requests:0,complete:0};
@@ -1785,8 +1786,8 @@ canvas{display:block;touch-action:none;cursor:pointer}
     const ok=await pending;
     if(s!==current)return;
     if(ok)stat.complete++;
-    if(ok&&s.extra)saveProfile();
-    else if(ok)saveWave();
+    if(ok&&s.extra)saveProfile(true);
+    else if(ok)saveWave(true);
     else saveProfile();
     if(ok&&s.continued)resetView();
     if(!document.hidden)render();
@@ -1978,6 +1979,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
     }
     requestAnimationFrame(step);
   }
+  if(saveFile.receipt)saveProfile();
   landscape();resize();render();requestAnimationFrame(step);
 })();
 </script>

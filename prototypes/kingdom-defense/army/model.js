@@ -1192,6 +1192,7 @@ const Army=(()=>{
     }
     const radius=(s.bonus==='blast'?82:54)+(b.retort&&socketTier(s,'cannon')===3?32:0);
     const trackThunder=arcs>0&&E.doctrine(s)==='thunder';
+    const stormIntercept=trackThunder&&b.focused&&s.level===20&&s.rally>s.clock;
     for(const other of s.units){
       if(other===e||other.visitor||!canHit(other))continue;
       if(b.cannon&&distance(e,other)<radius){
@@ -1200,6 +1201,7 @@ const Army=(()=>{
       }
       else if(!b.cannon&&arcs>0&&!other.cart&&distance(e,other)<(lightning?85:55)){
         if(trackThunder)s.arcHits=(s.arcHits||0)+1;
+        if(stormIntercept&&other.flank)other.chill=Math.max(other.chill||0,s.clock+.9);
         if(s.pairs.includes('chain')&&e.marked)other.marked=true;
         fx(s,'arc',e,.15,{to:other});hit(s,other,lightning?26:12);arcs--;
       }
