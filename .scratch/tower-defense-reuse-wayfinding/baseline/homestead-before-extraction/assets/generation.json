@@ -1,0 +1,15 @@
+{
+  "prompt": "Create one cohesive game asset sprite sheet in the style of the supplied reference: polished adorable rounded cartoon tower defense, turquoise emerald woodland, warm yellow, orange and soft cream, soft dimensional painted shading and dark green outlines. A strict 3 by 2 grid of SIX individual centered game objects, with wide clear separation and no overlap: top row fluffy bunny enemy, mischievous orange fox enemy, stout brown boar enemy; bottom row cozy woodland home, green seed shooter tower, purple berry cannon tower. Each object occupies its own equal square cell, consistent camera viewpoint, no letters, no numbers, no UI. Solid uniform bright magenta background in every cell for removal. Do not include magenta on objects.",
+  "call": {
+    "protocol": "openai",
+    "ms": 49189,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2611,
+      "outputTokens": 1584,
+      "totalTokens": 4195
+    }
+  }
+}

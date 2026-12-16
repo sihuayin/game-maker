@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: same-growth frost saves real castle health against the running squad on the new roads
+    at file:///private/var/folders/mh/325x9glj5mgbdhsnm0wnp7lw0000gn/T/kingdom-citadel-release-5UaDfZ/kingdom-defense/tests/citadel-campaign-loop.test.mjs:16:51 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

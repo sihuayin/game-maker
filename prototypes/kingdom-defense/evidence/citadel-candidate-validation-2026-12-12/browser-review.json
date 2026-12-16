@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "method": "Actual in-app browser, visible canvas/AX and real controls only; independent memory trials. No internal game variables, browser storage or code-injected combat changes.",
+  "opening": {
+    "continuousMapsCompleted": 3,
+    "livesEach": 30,
+    "gear": "swarm chosen on map2",
+    "firstCommand": "window seen; missed in continuous sampling; separate generated UI regression covers actual order"
+  },
+  "keyScenes": [
+    {
+      "level": 7,
+      "observed": "selected chisel, 5-second windup forecast, actual wave2 completed"
+    },
+    {
+      "level": 10,
+      "observed": "selected hammer; actual horn destroyed/stop reinforcement and per-road facts; wave2 completed"
+    },
+    {
+      "level": 15,
+      "observed": "paused wave3 context, physical cannon/threat road panel; later actual victory30, no manual order in time"
+    },
+    {
+      "level": 20,
+      "observed": "waited to real loss from30stone damage; free siege loadout and same-army retry; refreshed independent original checkpoint, cannon target and north road order; actual result20castle and one commanded cannon disabled",
+      "commandedResult": {
+        "lives": 20,
+        "commandedCannonBreaks": 1
+      }
+    }
+  ],
+  "hub": "candidate.html visible link inventory checked; link sources checked in test",
+  "errors": [],
+  "limits": [
+    "Desktop proxy play, not first-human playability evidence.",
+    "Tool action gaps can exceed combat windows; missed attempts documented, not counted as successful commands.",
+    "Independent trial reload resets by design; production cold recovery is tested in source/native harnesses."
+  ],
+  "responsiveHub": {
+    "viewport": [
+      568,
+      320
+    ],
+    "documentWidth": 568,
+    "horizontalOverflow": false,
+    "primaryHeight": 48,
+    "sceneLinkHeight": 44
+  }
+}

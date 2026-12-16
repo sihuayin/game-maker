@@ -1,0 +1,5478 @@
+{
+  "head": "70814be453d822b355751f5e2d489e61c5360c51",
+  "sourceSha256": {
+    "prototypes/kingdom-defense/config/game.json": "d67e6a4fd91f196e5341a3fda36bf16818258f10d187bebb33530a3f6a554d32",
+    "prototypes/kingdom-defense/tests/campaign-continuity.test.mjs": "4c64b4596608a6afa01da18207d4a95eb7ab0ca5c16c207525cf2f8db2c92479",
+    "prototypes/homestead/wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "prototypes/kingdom-defense/game.js": "4a12a909a4d66dcf7a5a62c1d7a53cf4dcfeebf385a2def5acb0ccf718ebd10b",
+    "prototypes/kingdom-defense/kingdom-assets.js": "0d000e16342eade139bf98e038dae01fbc23e338e15ede29ef6821934e26a6be",
+    "prototypes/kingdom-defense/tools/campaign-baseline.mjs": "4d0fd1ad670917411ad313bb819952be1c4e027c183d73bf9067edd3c94ad36d",
+    "prototypes/homestead/collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "prototypes/homestead/enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "prototypes/homestead/home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "prototypes/homestead/core/combat-rules.js": "237ee1413571d4dd9b23876538d1c65c5e972e158cd606c38a4a07589f646d9d",
+    "prototypes/homestead/core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "prototypes/homestead/core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "prototypes/homestead/core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "prototypes/homestead/core/outcome-rules.js": "ff6e3b1cfdb6cdb1c4317bc941cd2ef33bfc8f57d5adc7784a4ab637034271e5",
+    "prototypes/homestead/core/enemy-rules.js": "020cda34734e4e541117cd617f8d0327795f6da2bc5df73861806b8427c531ad",
+    "prototypes/homestead/core/tower-fire.js": "cd334babd156718f8fe7cfc695f00b368c94d5e9fbc5cbd499f89bded1a93f96",
+    "prototypes/homestead/core/barracks-rules.js": "1feb7e4b227a386a02c186c4037b2c7b98c9f9c068691b5a0b14762b7deed623",
+    "prototypes/homestead/core/game-runtime.js": "d767010ba83cfa4595d76b66b4f5ab906f2fd9aa19262f008369199704a6254e"
+  },
+  "modifiedSources": [
+    "prototypes/kingdom-defense/config/game.json",
+    "prototypes/kingdom-defense/tests/campaign-continuity.test.mjs"
+  ],
+  "scope": "配置清单与引擎自动模拟；哈希仅覆盖列出的模拟来源，并非完整游戏或微信构建；不代表画布操作、真人试玩或微信真机。宝物的具体选择、可用资源和操作时机需以实战状态为准。",
+  "levels": [
+    {
+      "number": 1,
+      "id": null,
+      "name": "绿谷边境",
+      "initialCoins": 180,
+      "initialLives": 10,
+      "killRewardMultiplier": 0.75,
+      "cleanWaveBonus": 6,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        }
+      ],
+      "barracksCost": 75,
+      "support": null,
+      "treasureWave": null,
+      "treasureCandidates": [],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 11
+          },
+          "total": 11,
+          "reward": 35,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "goblin": 8,
+            "raider": 3
+          },
+          "total": 11,
+          "reward": 35,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "goblin": 8,
+            "raider": 3,
+            "brute": 2
+          },
+          "total": 13,
+          "reward": 35,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "brute",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "brute",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "raider": 4,
+            "goblin": 6,
+            "brute": 3
+          },
+          "total": 13,
+          "reward": 35,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "brute",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "brute",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "raider",
+              "delay": 0.46
+            },
+            {
+              "id": "goblin",
+              "delay": 0.46
+            },
+            {
+              "id": "brute",
+              "delay": 0.46
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": null,
+      "name": "暮影山道",
+      "initialCoins": 190,
+      "initialLives": 10,
+      "killRewardMultiplier": 0.75,
+      "cleanWaveBonus": 6,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        }
+      ],
+      "barracksCost": 75,
+      "support": null,
+      "treasureWave": null,
+      "treasureCandidates": [],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 7,
+            "raider": 2
+          },
+          "total": 9,
+          "reward": 40,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.68
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.7399999999999999
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 1.4300000000000002
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.7799999999999998
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.6399999999999997
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "raider": 3,
+            "goblin": 7,
+            "brute": 1
+          },
+          "total": 11,
+          "reward": 40,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.74
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.6799999999999999
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.7200000000000002
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.08999999999999986
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.6200000000000001
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.79
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.6299999999999994
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 2,
+            "raider": 4,
+            "goblin": 6
+          },
+          "total": 12,
+          "reward": 40,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.74
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.6799999999999999
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.7200000000000002
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.08999999999999986
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.6200000000000001
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.79
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.6299999999999994
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "brute": 4,
+            "raider": 4,
+            "goblin": 6
+          },
+          "total": 14,
+          "reward": 40,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.78
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.6399999999999999
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.6699999999999999
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.7600000000000002
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.5499999999999998
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.16000000000000014
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.7099999999999995
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 1.4100000000000001
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.020000000000000462
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": null,
+      "name": "石门隘口",
+      "initialCoins": 195,
+      "initialLives": 10,
+      "killRewardMultiplier": 0.7,
+      "cleanWaveBonus": 6,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": null,
+      "treasureCandidates": [],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 10,
+            "raider": 2
+          },
+          "total": 12,
+          "reward": 49,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.87
+            },
+            {
+              "id": "goblin",
+              "delay": 0.4600000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.41999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.4700000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3999999999999999
+            },
+            {
+              "id": "raider",
+              "delay": 0.8799999999999999
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3999999999999999
+            },
+            {
+              "id": "goblin",
+              "delay": 0.4700000000000002
+            },
+            {
+              "id": "raider",
+              "delay": 0.8700000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.5099999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3700000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "raider": 4,
+            "goblin": 8,
+            "brute": 1
+          },
+          "total": 13,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "delay": 0.39
+            },
+            {
+              "id": "goblin",
+              "delay": 0.53
+            },
+            {
+              "id": "goblin",
+              "delay": 0.92
+            },
+            {
+              "id": "raider",
+              "delay": 0.47999999999999976
+            },
+            {
+              "id": "goblin",
+              "delay": 0.43999999999999995
+            },
+            {
+              "id": "goblin",
+              "delay": 0.52
+            },
+            {
+              "id": "goblin",
+              "delay": 0.40000000000000036
+            },
+            {
+              "id": "goblin",
+              "delay": 0.9199999999999995
+            },
+            {
+              "id": "raider",
+              "delay": 0.45999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.45999999999999996
+            },
+            {
+              "id": "raider",
+              "delay": 0.4900000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.4300000000000006
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "goblin": 10,
+            "raider": 3,
+            "brute": 2
+          },
+          "total": 15,
+          "reward": 53,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "delay": 0.47
+            },
+            {
+              "id": "goblin",
+              "delay": 0.33000000000000007
+            },
+            {
+              "id": "raider",
+              "delay": 0.44999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3500000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7999999999999998
+            },
+            {
+              "id": "brute",
+              "delay": 0.45999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3500000000000001
+            },
+            {
+              "id": "raider",
+              "delay": 0.4500000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.34999999999999964
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7999999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 0.4500000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.35000000000000053
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "raider": 4,
+            "goblin": 10,
+            "brute": 2
+          },
+          "total": 16,
+          "reward": 54,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "delay": 0.34
+            },
+            {
+              "id": "goblin",
+              "delay": 0.42
+            },
+            {
+              "id": "raider",
+              "delay": 0.77
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3400000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.41999999999999993
+            },
+            {
+              "id": "raider",
+              "delay": 0.2999999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.45999999999999996
+            },
+            {
+              "id": "brute",
+              "delay": 0.4400000000000004
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3299999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3900000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3700000000000001
+            },
+            {
+              "id": "brute",
+              "delay": 0.3700000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.39999999999999947
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "enemies": {
+            "brute": 4,
+            "goblin": 10,
+            "raider": 5
+          },
+          "total": 19,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.44
+            },
+            {
+              "id": "goblin",
+              "delay": 0.36000000000000004
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "delay": 0.8
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "delay": 0.3799999999999999
+            },
+            {
+              "id": "goblin",
+              "delay": 0.41999999999999993
+            },
+            {
+              "id": "brute",
+              "delay": 0.4700000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.33999999999999986
+            },
+            {
+              "id": "raider",
+              "delay": 0.43000000000000016
+            },
+            {
+              "id": "goblin",
+              "delay": 0.36999999999999966
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7999999999999998
+            },
+            {
+              "id": "brute",
+              "delay": 0.3700000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 0.4300000000000006
+            },
+            {
+              "id": "raider",
+              "delay": 0.46999999999999975
+            },
+            {
+              "id": "goblin",
+              "delay": 0.33000000000000007
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "id": "double-fords",
+      "name": "双渡口",
+      "initialCoins": 210,
+      "initialLives": 10,
+      "killRewardMultiplier": 0.68,
+      "cleanWaveBonus": 6,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": null,
+      "treasureCandidates": [],
+      "routeGate": {
+        "forkIndex": 3,
+        "mergeIndex": 8,
+        "x": 385,
+        "y": 261,
+        "bridges": {
+          "north": [
+            490,
+            150
+          ],
+          "south": [
+            506,
+            353
+          ]
+        }
+      },
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 7,
+            "raider": 1,
+            "brute": 1
+          },
+          "total": 9,
+          "reward": 52,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.79
+            },
+            {
+              "id": "goblin",
+              "delay": 0.79
+            },
+            {
+              "id": "goblin",
+              "delay": 0.6799999999999997
+            },
+            {
+              "id": "goblin",
+              "delay": 0.8200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.79
+            },
+            {
+              "id": "goblin",
+              "delay": 1.5
+            },
+            {
+              "id": "raider",
+              "delay": 0.5800000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 1.0899999999999999
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            }
+          ],
+          "route": "north",
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用窗口内选择闸门路线",
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "raider": 3,
+            "goblin": 6,
+            "brute": 2
+          },
+          "total": 11,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "delay": 0.88
+            },
+            {
+              "id": "goblin",
+              "delay": 0.35
+            },
+            {
+              "id": "goblin",
+              "delay": 0.71
+            },
+            {
+              "id": "goblin",
+              "delay": 1.58
+            },
+            {
+              "id": "brute",
+              "delay": 0.25
+            },
+            {
+              "id": "goblin",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 0.5300000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 1.6600000000000001
+            },
+            {
+              "id": "goblin",
+              "delay": 1.2400000000000002
+            },
+            {
+              "id": "brute",
+              "delay": 0.4399999999999995
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": "south",
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用窗口内选择闸门路线",
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 2,
+            "raider": 4,
+            "goblin": 7
+          },
+          "total": 13,
+          "reward": 59,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.62
+            },
+            {
+              "id": "brute",
+              "delay": 3.41
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 1.3099999999999996
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.41000000000000014
+            },
+            {
+              "id": "goblin",
+              "delay": 0.20999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.20999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.20999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.20999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.20999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.20999999999999996
+            },
+            {
+              "id": "goblin",
+              "delay": 0.9900000000000002
+            },
+            {
+              "id": "raider",
+              "delay": 0.7300000000000004
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": "north",
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用窗口内选择闸门路线",
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "brute": 2,
+            "raider": 5,
+            "goblin": 8
+          },
+          "total": 15,
+          "reward": 63,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.2
+            },
+            {
+              "id": "raider",
+              "delay": 0.6000000000000001
+            },
+            {
+              "id": "brute",
+              "delay": 0.25
+            },
+            {
+              "id": "raider",
+              "delay": 1.55
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.19999999999999973
+            },
+            {
+              "id": "raider",
+              "delay": 0.6500000000000004
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 2.3
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.35999999999999943
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 1.2200000000000006
+            },
+            {
+              "id": "goblin",
+              "delay": 0.35999999999999943
+            },
+            {
+              "id": "goblin",
+              "delay": 0.35999999999999943
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000012
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": "south",
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用窗口内选择闸门路线",
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "enemies": {
+            "brute": 4,
+            "raider": 6,
+            "goblin": 9
+          },
+          "total": 19,
+          "reward": 69,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.45
+            },
+            {
+              "id": "raider",
+              "delay": 0.23000000000000004
+            },
+            {
+              "id": "brute",
+              "delay": 0.5199999999999999
+            },
+            {
+              "id": "raider",
+              "delay": 0.16000000000000014
+            },
+            {
+              "id": "brute",
+              "delay": 0.49
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.19999999999999973
+            },
+            {
+              "id": "raider",
+              "delay": 0.6000000000000001
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.7000000000000002
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.6999999999999997
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 3.8
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.9500000000000011
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": "north",
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用窗口内选择闸门路线",
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": null,
+      "name": "王城守卫",
+      "initialCoins": 265,
+      "initialLives": 10,
+      "killRewardMultiplier": 0.63,
+      "cleanWaveBonus": 6,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "raider": 7,
+            "goblin": 8,
+            "brute": 1
+          },
+          "total": 16,
+          "reward": 57,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.63
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.5399999999999999
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.53
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.6500000000000001
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 1.17
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.5699999999999998
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.6100000000000003
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.7999999999999998
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.3700000000000001
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 1.04
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.13999999999999968
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "raider": 6,
+            "goblin": 7,
+            "brute": 3
+          },
+          "total": 16,
+          "reward": 59,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.65
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.5199999999999999
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.6500000000000001
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.53
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.6400000000000001
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.5299999999999998
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.6499999999999999
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.5300000000000002
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.6399999999999997
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.5300000000000002
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 5,
+            "raider": 8,
+            "goblin": 6
+          },
+          "total": 19,
+          "reward": 61,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.55
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.44999999999999996
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.55
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.44999999999999996
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.5499999999999998
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.4500000000000002
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.54
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.4500000000000002
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.5499999999999998
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.4500000000000002
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.5499999999999998
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.4500000000000002
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "brute": 4,
+            "goblin": 8,
+            "raider": 11
+          },
+          "total": 23,
+          "reward": 63,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.22
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.22
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.22000000000000003
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.039999999999999925
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.18000000000000005
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.22000000000000008
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.21999999999999997
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.07999999999999985
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.14000000000000012
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.06000000000000005
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.1200000000000001
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.10000000000000009
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.06000000000000005
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.14000000000000012
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.14000000000000012
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.16000000000000014
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.11999999999999966
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "enemies": {
+            "brute": 5,
+            "goblin": 15,
+            "raider": 9
+          },
+          "total": 29,
+          "reward": 65,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.19
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.19
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.18999999999999995
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.19000000000000006
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.020000000000000018
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.18999999999999995
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.1200000000000001
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.07000000000000006
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.020000000000000018
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.040000000000000036
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.1499999999999999
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.050000000000000044
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.1399999999999999
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.10000000000000009
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.08999999999999986
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.16999999999999993
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.020000000000000018
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.1900000000000004
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.17999999999999972
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.010000000000000231
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.09999999999999964
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.54
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.6500000000000004
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 6,
+          "enemies": {
+            "brute": 12,
+            "goblin": 10,
+            "raider": 14
+          },
+          "total": 36,
+          "reward": 74,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.15
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.03
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.14
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.010000000000000009
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.02999999999999997
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.09000000000000002
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.06
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.030000000000000027
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.05999999999999994
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.040000000000000036
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.030000000000000027
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.019999999999999907
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.030000000000000027
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.09999999999999998
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.050000000000000044
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.020000000000000018
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.06999999999999995
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.08000000000000007
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.07000000000000006
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.1499999999999999
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.020000000000000018
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.050000000000000044
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.1499999999999999
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.07000000000000006
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.050000000000000044
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.09999999999999987
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.07000000000000006
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.21999999999999997
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "id": "campaign-6",
+      "name": "旗手初现",
+      "initialCoins": 220,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "goblin": 8,
+            "banner": 1,
+            "raider": 4
+          },
+          "total": 13,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999995
+            },
+            {
+              "id": "goblin",
+              "delay": 0.040000000000000036
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.040000000000000036
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 3,
+            "goblin": 6,
+            "banner": 1,
+            "raider": 3
+          },
+          "total": 13,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.36
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "goblin": 6,
+            "raider": 6,
+            "banner": 1,
+            "brute": 3
+          },
+          "total": 16,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.36
+            },
+            {
+              "id": "raider",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "brute",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "brute",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "brute",
+              "delay": 0.3600000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "id": "campaign-7",
+      "name": "标记协同",
+      "initialCoins": 220,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "goblin": 2,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 4,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 1,
+            "goblin": 2,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 5,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "goblin": 2,
+            "raider": 2,
+            "brute": 1,
+            "banner": 1
+          },
+          "total": 6,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "campaign-8",
+      "name": "守住路障",
+      "initialCoins": 240,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "工匠工具箱",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": {
+        "distance": 553.5,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      },
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "goblin": 12,
+            "raider": 4
+          },
+          "total": 16,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.28
+            },
+            {
+              "id": "goblin",
+              "delay": 0.72
+            },
+            {
+              "id": "raider",
+              "delay": 0.28
+            },
+            {
+              "id": "raider",
+              "delay": 0.72
+            },
+            {
+              "id": "goblin",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7200000000000002
+            },
+            {
+              "id": "raider",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 1.2200000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 4,
+            "goblin": 8,
+            "raider": 4
+          },
+          "total": 16,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.28
+            },
+            {
+              "id": "brute",
+              "delay": 0.72
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28
+            },
+            {
+              "id": "goblin",
+              "delay": 0.72
+            },
+            {
+              "id": "raider",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 0.7200000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 1.2200000000000002
+            },
+            {
+              "id": "brute",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "brute",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "raider",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "goblin": 8,
+            "brute": 8,
+            "raider": 4
+          },
+          "total": 20,
+          "reward": 50,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.28
+            },
+            {
+              "id": "goblin",
+              "delay": 0.72
+            },
+            {
+              "id": "brute",
+              "delay": 0.28
+            },
+            {
+              "id": "brute",
+              "delay": 0.72
+            },
+            {
+              "id": "raider",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 0.7200000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0.2799999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7200000000000002
+            },
+            {
+              "id": "brute",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "brute",
+              "delay": 0.21999999999999975
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "brute",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "brute",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "raider",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "goblin",
+              "delay": 0.28000000000000025
+            },
+            {
+              "id": "goblin",
+              "delay": 0.7199999999999998
+            },
+            {
+              "id": "brute",
+              "delay": 0.27999999999999936
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "id": "campaign-9",
+      "name": "工兵逼近",
+      "initialCoins": 240,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "工匠工具箱",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": {
+        "distance": 661.5,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      },
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "engineer": 1
+          },
+          "total": 3,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "raider": 2,
+            "goblin": 1,
+            "engineer": 1
+          },
+          "total": 4,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 3,
+            "banner": 1,
+            "goblin": 1,
+            "engineer": 1,
+            "raider": 1
+          },
+          "total": 7,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.6
+            },
+            {
+              "id": "brute",
+              "delay": 0.4
+            },
+            {
+              "id": "banner",
+              "delay": 0.19999999999999996
+            },
+            {
+              "id": "brute",
+              "delay": 0.8
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 2,
+            "brute": 3,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 8,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "delay": 0.6000000000000001
+            },
+            {
+              "id": "brute",
+              "delay": 0.3999999999999999
+            },
+            {
+              "id": "banner",
+              "delay": 0.20000000000000018
+            },
+            {
+              "id": "brute",
+              "delay": 0.7999999999999998
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "campaign-10",
+      "name": "废弃要塞",
+      "initialCoins": 260,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "工匠工具箱",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": {
+        "distance": 594,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      },
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 1,
+            "engineer": 1,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "brute": 2,
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 5,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.65
+            },
+            {
+              "id": "brute",
+              "delay": 0.35
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 2,
+            "brute": 3,
+            "raider": 1
+          },
+          "total": 7,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "delay": 0.6499999999999999
+            },
+            {
+              "id": "brute",
+              "delay": 0.3500000000000001
+            },
+            {
+              "id": "raider",
+              "delay": 0.2999999999999998
+            },
+            {
+              "id": "brute",
+              "delay": 0.7000000000000002
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1,
+            "engineer": 1,
+            "brute": 3
+          },
+          "total": 7,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "delay": 0.6500000000000004
+            },
+            {
+              "id": "brute",
+              "delay": 0.6499999999999995
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "enemies": {
+            "siege_boss": 1,
+            "goblin": 2,
+            "raider": 1,
+            "engineer": 1
+          },
+          "total": 5,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "siege_boss",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 2
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 2
+            },
+            {
+              "id": "engineer",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "id": "campaign-11",
+      "name": "旧路新防",
+      "initialCoins": 235,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "brute": 3,
+            "goblin": 3,
+            "raider": 3
+          },
+          "total": 9,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.36
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "goblin": 6,
+            "banner": 1,
+            "raider": 3
+          },
+          "total": 10,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.36
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "brute": 6,
+            "goblin": 3,
+            "banner": 1,
+            "raider": 3
+          },
+          "total": 13,
+          "reward": 55,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.36
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "brute",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "brute",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "brute",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "id": "campaign-12",
+      "name": "荒原峡谷",
+      "initialCoins": 260,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": null,
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "brute": 3,
+            "goblin": 3,
+            "raider": 3
+          },
+          "total": 9,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.36
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "banner": 1,
+            "goblin": 3,
+            "raider": 3,
+            "brute": 3
+          },
+          "total": 10,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "banner",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "raider": 6,
+            "goblin": 3,
+            "brute": 3,
+            "banner": 1
+          },
+          "total": 13,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.32
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.32
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.36
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "banner",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "id": "campaign-13",
+      "name": "双威胁",
+      "initialCoins": 250,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "工匠工具箱",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": {
+        "distance": 573.75,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      },
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 3,
+            "raider": 3
+          },
+          "total": 7,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "raider",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "brute": 3,
+            "banner": 1,
+            "goblin": 3,
+            "engineer": 1,
+            "raider": 3
+          },
+          "total": 11,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.32
+            },
+            {
+              "id": "brute",
+              "delay": 0.36
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "raider",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "goblin": 6,
+            "engineer": 1,
+            "brute": 3,
+            "banner": 1,
+            "raider": 3
+          },
+          "total": 14,
+          "reward": 60,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.32
+            },
+            {
+              "id": "goblin",
+              "delay": 0.36
+            },
+            {
+              "id": "engineer",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "brute",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "brute",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "banner",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "raider",
+              "delay": 0.3600000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "goblin",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "id": "campaign-14",
+      "name": "终战预演",
+      "initialCoins": 270,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "工匠工具箱",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": {
+        "route": "north",
+        "distance": 351.7224339935186,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      },
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 1,
+            "raider": 1
+          },
+          "total": 2,
+          "reward": 65,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 3,
+            "brute": 3
+          },
+          "total": 7,
+          "reward": 65,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "banner": 1,
+            "raider": 3,
+            "goblin": 3,
+            "engineer": 1
+          },
+          "total": 8,
+          "reward": 65,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "banner",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "engineer",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "engineer": 1,
+            "brute": 3,
+            "goblin": 3,
+            "banner": 1,
+            "raider": 3
+          },
+          "total": 11,
+          "reward": 65,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.32000000000000006
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.3600000000000001
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.31999999999999984
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 0.3599999999999999
+            },
+            {
+              "id": "banner",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.3200000000000003
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0.3199999999999994
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "id": "campaign-15",
+      "name": "王城外壁",
+      "initialCoins": 300,
+      "initialLives": 10,
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "availableTowers": [
+        {
+          "id": "archer",
+          "cost": 60
+        },
+        {
+          "id": "cannon",
+          "cost": 90
+        },
+        {
+          "id": "mage",
+          "cost": 75
+        },
+        {
+          "id": "ballista",
+          "cost": 100
+        },
+        {
+          "id": "flame",
+          "cost": 95
+        },
+        {
+          "id": "marker",
+          "cost": 100
+        }
+      ],
+      "barracksCost": 75,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "treasureCandidates": [
+        "黄金枪",
+        "工匠工具箱",
+        "穿甲旗帜",
+        "金币补给（候选不足时填充）"
+      ],
+      "routeGate": null,
+      "barricade": {
+        "route": "north",
+        "distance": 353.9373560746157,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      },
+      "waves": [
+        {
+          "number": 1,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "total": 3,
+          "reward": 70,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "north",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "enemies": {
+            "engineer": 1,
+            "brute": 2,
+            "goblin": 1
+          },
+          "total": 4,
+          "reward": 70,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.7
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.30000000000000004
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": true,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "enemies": {
+            "goblin": 1,
+            "banner": 1,
+            "engineer": 1,
+            "raider": 1
+          },
+          "total": 4,
+          "reward": 70,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "goblin",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "engineer",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 4,
+          "enemies": {
+            "brute": 2,
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 5,
+          "reward": 70,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.7
+            },
+            {
+              "id": "brute",
+              "route": "north",
+              "delay": 0.30000000000000004
+            },
+            {
+              "id": "goblin",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        },
+        {
+          "number": 5,
+          "enemies": {
+            "engineer": 1,
+            "brute": 2,
+            "final_boss": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "total": 6,
+          "reward": 70,
+          "initialDelay": 0,
+          "spawnSchedule": [
+            {
+              "id": "engineer",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.7
+            },
+            {
+              "id": "brute",
+              "route": "south",
+              "delay": 0.30000000000000004
+            },
+            {
+              "id": "final_boss",
+              "route": "north",
+              "delay": 1
+            },
+            {
+              "id": "banner",
+              "route": "south",
+              "delay": 1
+            },
+            {
+              "id": "raider",
+              "route": "south",
+              "delay": 0
+            }
+          ],
+          "route": null,
+          "treasureAfterWave": false,
+          "decisionOpportunities": {
+            "beforeWave": [
+              "建造、升级、拆除和调整集结点（取决于资源与已有建筑）",
+              "检查路障并按状态修复"
+            ],
+            "duringWave": [
+              "可用时选择援军位置",
+              "掉落出现时选择是否使用"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "arrowRisk": [
+    {
+      "level": 7,
+      "lives": 10,
+      "fullLives": true
+    },
+    {
+      "level": 9,
+      "lives": 8,
+      "fullLives": false
+    },
+    {
+      "level": 10,
+      "lives": 8,
+      "fullLives": false
+    },
+    {
+      "level": 15,
+      "lives": 6,
+      "fullLives": false
+    }
+  ],
+  "sixthWaveCounts": [
+    3,
+    13,
+    13,
+    16
+  ],
+  "simulation": {
+    "command": "node prototypes/kingdom-defense/tests/campaign-continuity.test.mjs",
+    "exitCode": 0,
+    "stdout": "1 绿谷边境：剩余 10 命，存档解锁 2\n2 暮影山道：剩余 10 命，存档解锁 3\n3 石门隘口：剩余 10 命，存档解锁 4\n4 双渡口：剩余 10 命，存档解锁 5\n5 王城守卫：剩余 5 命，存档解锁 6\n6 旗手初现：剩余 8 命，存档解锁 7\n7 标记协同：剩余 10 命，存档解锁 8\n8 守住路障：剩余 5 命，存档解锁 9\n9 工兵逼近：剩余 8 命，存档解锁 10\n10 废弃要塞：剩余 8 命，存档解锁 11\n11 旧路新防：剩余 6 命，存档解锁 12\n12 荒原峡谷：剩余 8 命，存档解锁 13\n13 双威胁：剩余 9 命，存档解锁 14\n14 终战预演：剩余 9 命，存档解锁 15\n15 王城外壁：剩余 6 命，存档解锁 15\n",
+    "stderr": ""
+  }
+}

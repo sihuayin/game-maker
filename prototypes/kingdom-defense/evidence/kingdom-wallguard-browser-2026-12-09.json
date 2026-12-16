@@ -1,0 +1,434 @@
+{
+  "format": "kingdom-wallguard-browser-observation/1",
+  "date": "2026-12-09",
+  "sourceSha256": "a99dd8bd45d56ef235a869ead2f8cff952414e00aad2dfc539e8d4105958639b",
+  "modelSha256": "d485876706716572ca5209834acf4963cfda01c086ab2035c95469e40583ad15",
+  "method": "Actual in-app browser UI clicks, screenshots, downloaded JSON and read-only DOM layout. No hidden game-state access or state injection.",
+  "campaign": {
+    "barrel": "pierce",
+    "core": "return",
+    "phase": "won",
+    "lives": 11,
+    "clock": 43.12,
+    "stats": {
+      "kills": 75,
+      "leaks": 0,
+      "damage": 7022,
+      "shots": 51,
+      "projectiles": 84,
+      "hits": 280,
+      "returnHits": 47,
+      "fragmentHits": 0,
+      "pierceExtraHits": 87,
+      "maxShotKills": 17,
+      "helperKills": 18,
+      "helperDamage": 1156,
+      "castleHits": 3,
+      "partsBroken": 8,
+      "podsBroken": 4,
+      "machinesKilled": 4,
+      "summoned": 19,
+      "shieldDamage": 710,
+      "hullDamage": 2410,
+      "podDamage": 740,
+      "multiPartShots": 14,
+      "backHullHits": 23,
+      "fragmentPartHits": 0,
+      "blastTargetDamage": 152,
+      "powderBroken": 2,
+      "blastDamage": 1942,
+      "chainExplosions": 2,
+      "guardShots": 20,
+      "guardKills": 5,
+      "guardDamage": 194
+    },
+    "results": [
+      {
+        "wave": 1,
+        "name": "守城弩炮",
+        "barrel": null,
+        "core": null,
+        "evolved": false,
+        "investment": null,
+        "priority": "hull",
+        "lives": 14,
+        "seconds": 5.52,
+        "stats": {
+          "kills": 1,
+          "leaks": 0,
+          "damage": 150,
+          "shots": 7,
+          "projectiles": 9,
+          "hits": 9,
+          "returnHits": 0,
+          "fragmentHits": 0,
+          "pierceExtraHits": 0,
+          "maxShotKills": 1,
+          "helperKills": 0,
+          "helperDamage": 0,
+          "castleHits": 0,
+          "partsBroken": 0,
+          "podsBroken": 0,
+          "machinesKilled": 1,
+          "summoned": 1,
+          "shieldDamage": 0,
+          "hullDamage": 120,
+          "podDamage": 0,
+          "multiPartShots": 0,
+          "backHullHits": 0,
+          "fragmentPartHits": 0,
+          "blastTargetDamage": 0,
+          "powderBroken": 0,
+          "blastDamage": 0,
+          "chainExplosions": 0,
+          "guardShots": 2,
+          "guardKills": 0,
+          "guardDamage": 24
+        },
+        "machine": {
+          "name": "机括辎重车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m1-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m1-pod0",
+              "kind": "pod",
+              "hp": 40,
+              "dead": false,
+              "spawned": 1,
+              "spawnIn": 0.54,
+              "destroyedAt": null
+            }
+          ]
+        }
+      },
+      {
+        "wave": 2,
+        "name": "长臂重弩",
+        "barrel": "pierce",
+        "core": null,
+        "evolved": false,
+        "investment": null,
+        "priority": "hull",
+        "lives": 13,
+        "seconds": 14.42,
+        "stats": {
+          "kills": 16,
+          "leaks": 0,
+          "damage": 1030,
+          "shots": 17,
+          "projectiles": 35,
+          "hits": 57,
+          "returnHits": 0,
+          "fragmentHits": 0,
+          "pierceExtraHits": 23,
+          "maxShotKills": 3,
+          "helperKills": 0,
+          "helperDamage": 0,
+          "castleHits": 1,
+          "partsBroken": 1,
+          "podsBroken": 0,
+          "machinesKilled": 1,
+          "summoned": 6,
+          "shieldDamage": 210,
+          "hullDamage": 340,
+          "podDamage": 0,
+          "multiPartShots": 8,
+          "backHullHits": 0,
+          "fragmentPartHits": 0,
+          "blastTargetDamage": 0,
+          "powderBroken": 0,
+          "blastDamage": 0,
+          "chainExplosions": 0,
+          "guardShots": 18,
+          "guardKills": 5,
+          "guardDamage": 170
+        },
+        "machine": {
+          "name": "木盾攻城车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m3-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m3-shield",
+              "kind": "shield",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 12.18
+            },
+            {
+              "id": "m3-pod0",
+              "kind": "pod",
+              "hp": 72,
+              "dead": false,
+              "spawned": 3,
+              "spawnIn": 0.68,
+              "destroyedAt": null
+            },
+            {
+              "id": "m3-pod1",
+              "kind": "pod",
+              "hp": 72,
+              "dead": false,
+              "spawned": 3,
+              "spawnIn": 1.48,
+              "destroyedAt": null
+            }
+          ]
+        }
+      },
+      {
+        "wave": 3,
+        "name": "回旋重弩",
+        "barrel": "pierce",
+        "core": "return",
+        "evolved": false,
+        "investment": "helper",
+        "priority": "hull",
+        "lives": 12,
+        "seconds": 11.9,
+        "stats": {
+          "kills": 27,
+          "leaks": 0,
+          "damage": 1580,
+          "shots": 14,
+          "projectiles": 14,
+          "hits": 86,
+          "returnHits": 22,
+          "fragmentHits": 0,
+          "pierceExtraHits": 26,
+          "maxShotKills": 4,
+          "helperKills": 15,
+          "helperDamage": 560,
+          "castleHits": 1,
+          "partsBroken": 1,
+          "podsBroken": 1,
+          "machinesKilled": 1,
+          "summoned": 8,
+          "shieldDamage": 0,
+          "hullDamage": 550,
+          "podDamage": 110,
+          "multiPartShots": 3,
+          "backHullHits": 11,
+          "fragmentPartHits": 0,
+          "blastTargetDamage": 0,
+          "powderBroken": 0,
+          "blastDamage": 0,
+          "chainExplosions": 0,
+          "guardShots": 0,
+          "guardKills": 0,
+          "guardDamage": 0
+        },
+        "machine": {
+          "name": "符文军车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m20-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m20-pod0",
+              "kind": "pod",
+              "hp": 110,
+              "dead": false,
+              "spawned": 4,
+              "spawnIn": 2.96,
+              "destroyedAt": null
+            },
+            {
+              "id": "m20-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 1,
+              "spawnIn": 2.78,
+              "destroyedAt": 22.36
+            },
+            {
+              "id": "m20-pod2",
+              "kind": "pod",
+              "hp": 110,
+              "dead": false,
+              "spawned": 3,
+              "spawnIn": 1.56,
+              "destroyedAt": null
+            }
+          ]
+        }
+      },
+      {
+        "wave": 4,
+        "name": "双轨回旋重弩",
+        "barrel": "pierce",
+        "core": "return",
+        "evolved": true,
+        "investment": "helper",
+        "priority": "ammo",
+        "lives": 11,
+        "seconds": 11.28,
+        "stats": {
+          "kills": 31,
+          "leaks": 0,
+          "damage": 4262,
+          "shots": 13,
+          "projectiles": 26,
+          "hits": 128,
+          "returnHits": 25,
+          "fragmentHits": 0,
+          "pierceExtraHits": 38,
+          "maxShotKills": 17,
+          "helperKills": 3,
+          "helperDamage": 596,
+          "castleHits": 1,
+          "partsBroken": 6,
+          "podsBroken": 3,
+          "machinesKilled": 1,
+          "summoned": 4,
+          "shieldDamage": 500,
+          "hullDamage": 1400,
+          "podDamage": 630,
+          "multiPartShots": 3,
+          "backHullHits": 12,
+          "fragmentPartHits": 0,
+          "blastTargetDamage": 152,
+          "powderBroken": 2,
+          "blastDamage": 1942,
+          "chainExplosions": 2,
+          "guardShots": 0,
+          "guardKills": 0,
+          "guardDamage": 0
+        },
+        "machine": {
+          "name": "火药投石车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m48-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m48-shield",
+              "kind": "shield",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 34.28
+            },
+            {
+              "id": "m48-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 2,
+              "spawnIn": 2.16,
+              "destroyedAt": 34.28
+            },
+            {
+              "id": "m48-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 2,
+              "spawnIn": 2.96,
+              "destroyedAt": 34.28
+            },
+            {
+              "id": "m48-pod2",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.56,
+              "destroyedAt": 34.28
+            },
+            {
+              "id": "m48-ammo0",
+              "kind": "ammo",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 34.12
+            },
+            {
+              "id": "m48-ammo1",
+              "kind": "ammo",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 34.28
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "observed": [
+    "Two wall archers present from opening.",
+    "Main weapon kept on hull throughout shield wave; wall archers automatically shot infantry.",
+    "Rune install replaces basic archers with support crossbow on rampart.",
+    "Three recoveries and upgrades, four machine kills and two powder explosions completed.",
+    "Two combat target controls retained, no extra command needed for archers."
+  ],
+  "responsive": {
+    "667x375": {
+      "horizontalOverflow": false,
+      "targetHeight": 44,
+      "guardStatusWidth": 89.83
+    },
+    "390x844": {
+      "horizontalOverflow": false,
+      "guardStatusWidth": 81.67,
+      "guardStatusOverlapsOtherHUD": false
+    }
+  },
+  "checks": {
+    "consoleErrors": [],
+    "finalSourceReloaded": true,
+    "viewportReset": true,
+    "previewEntryVerified": true,
+    "oldSalvageUnchanged": true
+  },
+  "scope": "Actual four-wave session precedes only final archive-metadata addition; mechanics and final drawings match. Delivered source reloaded at entry.",
+  "limits": [
+    "Art remains Canvas concept drawings.",
+    "Guard capacity stress run is synthetic and is documented separately.",
+    "Second wave may be defended with either priority; meaningful tactical balance is not established.",
+    "No WeChat physical-device or human comprehension study."
+  ]
+}

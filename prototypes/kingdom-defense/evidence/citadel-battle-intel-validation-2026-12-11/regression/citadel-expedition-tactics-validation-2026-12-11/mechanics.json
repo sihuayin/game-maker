@@ -1,0 +1,439 @@
+{
+  "method": "240 plans compared to f5d10832; only two final waves differ. Four old live waves continue exactly, a new command restores exactly, deterministic fixed budgets and real range/departures.",
+  "budgets": [
+    {
+      "level": 17,
+      "seed": 1,
+      "strength": [
+        {
+          "type": "ram",
+          "hp": 2772,
+          "shield": 924,
+          "horn": 0,
+          "armor": 28,
+          "kind": "vehicle"
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "seed": 2,
+      "strength": [
+        {
+          "type": "ram",
+          "hp": 2772,
+          "shield": 924,
+          "horn": 0,
+          "armor": 28,
+          "kind": "vehicle"
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "seed": 3,
+      "strength": [
+        {
+          "type": "ram",
+          "hp": 2772,
+          "shield": 924,
+          "horn": 0,
+          "armor": 28,
+          "kind": "vehicle"
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "seed": 4,
+      "strength": [
+        {
+          "type": "ram",
+          "hp": 2772,
+          "shield": 924,
+          "horn": 0,
+          "armor": 28,
+          "kind": "vehicle"
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        },
+        {
+          "type": "supply",
+          "hp": 24000,
+          "shield": 520,
+          "horn": 3200,
+          "spawn": 1.6,
+          "spawnIn": 3,
+          "burst": 3,
+          "stop": 225,
+          "armor": 28,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 3000,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle",
+          "reinforcementLead": 100
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "seed": 1,
+      "strength": [
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 1320,
+          "horn": 0,
+          "armor": 32,
+          "kind": "vehicle",
+          "cannonHp": 4200,
+          "fire": 1.4,
+          "fireIn": 1.4,
+          "stop": 260,
+          "stoneDamage": 5
+        },
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 2100,
+          "horn": 0,
+          "fire": 1.4,
+          "stop": 260,
+          "armor": 32,
+          "cannonHp": 4200,
+          "kind": "vehicle",
+          "fireIn": 1.4,
+          "stoneDamage": 5
+        },
+        {
+          "type": "supply",
+          "hp": 20000,
+          "shield": 520,
+          "horn": 2600,
+          "spawn": 1.8,
+          "spawnIn": 3.6,
+          "burst": 3,
+          "stop": 225,
+          "armor": 32,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 2200,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "seed": 2,
+      "strength": [
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 1320,
+          "horn": 0,
+          "armor": 32,
+          "kind": "vehicle",
+          "cannonHp": 4200,
+          "fire": 1.4,
+          "fireIn": 1.4,
+          "stop": 260,
+          "stoneDamage": 5
+        },
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 2100,
+          "horn": 0,
+          "fire": 1.4,
+          "stop": 260,
+          "armor": 32,
+          "cannonHp": 4200,
+          "kind": "vehicle",
+          "fireIn": 1.4,
+          "stoneDamage": 5
+        },
+        {
+          "type": "supply",
+          "hp": 20000,
+          "shield": 520,
+          "horn": 2600,
+          "spawn": 1.8,
+          "spawnIn": 3.6,
+          "burst": 3,
+          "stop": 225,
+          "armor": 32,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 2200,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "seed": 3,
+      "strength": [
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 1320,
+          "horn": 0,
+          "armor": 32,
+          "kind": "vehicle",
+          "cannonHp": 4200,
+          "fire": 1.4,
+          "fireIn": 1.4,
+          "stop": 260,
+          "stoneDamage": 5
+        },
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 2100,
+          "horn": 0,
+          "fire": 1.4,
+          "stop": 260,
+          "armor": 32,
+          "cannonHp": 4200,
+          "kind": "vehicle",
+          "fireIn": 1.4,
+          "stoneDamage": 5
+        },
+        {
+          "type": "supply",
+          "hp": 20000,
+          "shield": 520,
+          "horn": 2600,
+          "spawn": 1.8,
+          "spawnIn": 3.6,
+          "burst": 3,
+          "stop": 225,
+          "armor": 32,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 2200,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "seed": 4,
+      "strength": [
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 1320,
+          "horn": 0,
+          "armor": 32,
+          "kind": "vehicle",
+          "cannonHp": 4200,
+          "fire": 1.4,
+          "fireIn": 1.4,
+          "stop": 260,
+          "stoneDamage": 5
+        },
+        {
+          "type": "siege",
+          "hp": 42000,
+          "shield": 2100,
+          "horn": 0,
+          "fire": 1.4,
+          "stop": 260,
+          "armor": 32,
+          "cannonHp": 4200,
+          "kind": "vehicle",
+          "fireIn": 1.4,
+          "stoneDamage": 5
+        },
+        {
+          "type": "supply",
+          "hp": 20000,
+          "shield": 520,
+          "horn": 2600,
+          "spawn": 1.8,
+          "spawnIn": 3.6,
+          "burst": 3,
+          "stop": 225,
+          "armor": 32,
+          "reinforcement": {
+            "type": "runner",
+            "hp": 2200,
+            "armor": 0,
+            "elite": true
+          },
+          "kind": "vehicle"
+        }
+      ]
+    }
+  ],
+  "legacy": [
+    {
+      "level": 17,
+      "wave": 1,
+      "frames": 900,
+      "exact": true
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "frames": 900,
+      "exact": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "frames": 900,
+      "exact": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "frames": 900,
+      "exact": true
+    }
+  ]
+}

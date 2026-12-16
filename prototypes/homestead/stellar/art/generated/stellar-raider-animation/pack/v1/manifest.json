@@ -1,0 +1,140 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-raider-animation",
+  "version": 1,
+  "createdAt": "2026-11-22T10:18:41.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "stellar-raider-walk"
+      ],
+      "checksum": "sha256:e050ee742c3d369753b0a50b4c4dcc8302d47d4a921c31800ed94b7941bd275e"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-raider-walk",
+      "kind": "animation",
+      "role": "机械敌人的步行动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "stellar-raider-walk.walk1"
+        },
+        {
+          "name": "stellar-raider-walk.walk2"
+        },
+        {
+          "name": "stellar-raider-walk.walk3"
+        },
+        {
+          "name": "stellar-raider-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "stellar-raider-walk.walk1",
+            "stellar-raider-walk.walk2",
+            "stellar-raider-walk.walk3",
+            "stellar-raider-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-raider-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-raider-walk.walk.png",
+      "bytes": 1968936,
+      "checksum": "sha256:d97517bbe361b6a9a9edac342bfdfd6f43c48c4ea5281930149d8490d484fe01"
+    },
+    {
+      "path": "authoring/generated/stellar-raider-walk.walk.prompt.txt",
+      "bytes": 3025,
+      "checksum": "sha256:15e217839b302899c9d8f48ef667fd74abc5090017881fe1b2b020bfeff97603"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 116,
+      "checksum": "sha256:b1315f11919a6dbe979e3a8a10f47d47c7ba429d9600e91ea2015f5709dd6b2c"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1875,
+      "checksum": "sha256:9258fdd44256fbef251aa0b484a79fe8052ae90b7351adc1742ba0f0c3090070"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 16531,
+      "checksum": "sha256:e050ee742c3d369753b0a50b4c4dcc8302d47d4a921c31800ed94b7941bd275e"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 638,
+      "checksum": "sha256:ea04e0c527311c8d53f172899175da0aed233dd0b9b37556407a1df60879f635"
+    }
+  ]
+}

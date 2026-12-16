@@ -1,0 +1,137 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-combat-motion",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T06:55:01.000Z",
+  "run": {
+    "wallClockMs": 381963,
+    "byStep": {
+      "image": {
+        "calls": 9,
+        "attempts": 9
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "soldier-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 124190,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1788,
+        "outputTokens": 1650,
+        "totalTokens": 3438
+      }
+    },
+    {
+      "step": "image",
+      "target": "soldier-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 110873,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1793,
+        "outputTokens": 1650,
+        "totalTokens": 3443
+      }
+    },
+    {
+      "step": "image",
+      "target": "soldier-hit",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 101971,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1790,
+        "outputTokens": 1650,
+        "totalTokens": 3440
+      }
+    },
+    {
+      "step": "image",
+      "target": "soldier-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 112951,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1792,
+        "outputTokens": 1650,
+        "totalTokens": 3442
+      }
+    },
+    {
+      "step": "image",
+      "target": "goblin-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 117349,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1833,
+        "outputTokens": 1650,
+        "totalTokens": 3483
+      }
+    },
+    {
+      "step": "image",
+      "target": "goblin-hit",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 106078,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1830,
+        "outputTokens": 1650,
+        "totalTokens": 3480
+      }
+    },
+    {
+      "step": "image",
+      "target": "goblin-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 165579,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1832,
+        "outputTokens": 3300,
+        "totalTokens": 5132
+      }
+    },
+    {
+      "step": "image",
+      "target": "raider-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 88557,
+      "requestedModel": "gpt-image-2.5"
+    },
+    {
+      "step": "image",
+      "target": "raider-hit",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 108475,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1809,
+        "outputTokens": 1650,
+        "totalTokens": 3459
+      }
+    }
+  ]
+}

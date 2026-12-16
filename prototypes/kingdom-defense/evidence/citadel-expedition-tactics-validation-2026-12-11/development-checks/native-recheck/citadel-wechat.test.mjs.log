@@ -1,0 +1,16 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: displayed 继续战斗; current labels: 城防进度暂时无法保存 / 城防存档不完整，原记录已保留 / 重新读取 / 恢复上次备份
+    at Object.tap (file:///private/var/folders/mh/325x9glj5mgbdhsnm0wnp7lw0000gn/T/kingdom-citadel-release-vQg4qp/kingdom-defense/tests/citadel-wechat.test.mjs:41:57)
+    at file:///private/var/folders/mh/325x9glj5mgbdhsnm0wnp7lw0000gn/T/kingdom-citadel-release-vQg4qp/kingdom-defense/tests/citadel-wechat.test.mjs:426:81 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

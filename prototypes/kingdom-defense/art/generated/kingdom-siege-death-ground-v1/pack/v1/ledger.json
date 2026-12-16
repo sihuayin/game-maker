@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-siege-death-ground-v1",
+  "packVersion": 1,
+  "createdAt": "2026-12-03T04:37:21.000Z",
+  "run": {
+    "wallClockMs": 61432,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "siege-warlord-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 59422,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6051,
+        "outputTokens": 1650,
+        "totalTokens": 7701
+      }
+    }
+  ]
+}

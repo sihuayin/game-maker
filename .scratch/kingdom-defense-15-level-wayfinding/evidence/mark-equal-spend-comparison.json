@@ -1,0 +1,119 @@
+{
+  "prototype": "seventh-level-four-wave",
+  "sourceHashes": {
+    "prototype": "c255035d1941534c424ee665ac059882e223448ee52b79abacc8fff751403ae5",
+    "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+    "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+    "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+    "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+    "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+    "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+    "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+  },
+  "parameters": {
+    "bannerRange": 100,
+    "bannerReduction": 0.3,
+    "markRange": 150,
+    "markDuration": 2,
+    "markInterval": 1,
+    "markMultiplier": 1.3
+  },
+  "results": [
+    {
+      "archerSlot": 2,
+      "otherSlot": 3,
+      "type": "marker",
+      "investment": 160,
+      "lives": 5,
+      "coins": 404,
+      "done": true,
+      "marks": 48,
+      "damageEvents": 82
+    },
+    {
+      "archerSlot": 2,
+      "otherSlot": 3,
+      "type": "ballista",
+      "investment": 160,
+      "lives": 10,
+      "coins": 479,
+      "done": true,
+      "marks": 0,
+      "damageEvents": 86
+    },
+    {
+      "archerSlot": 3,
+      "otherSlot": 2,
+      "type": "marker",
+      "investment": 160,
+      "lives": 7,
+      "coins": 422,
+      "done": true,
+      "marks": 50,
+      "damageEvents": 85
+    },
+    {
+      "archerSlot": 3,
+      "otherSlot": 2,
+      "type": "ballista",
+      "investment": 160,
+      "lives": 10,
+      "coins": 479,
+      "done": true,
+      "marks": 0,
+      "damageEvents": 80
+    },
+    {
+      "archerSlot": 1,
+      "otherSlot": 3,
+      "type": "marker",
+      "investment": 160,
+      "lives": 3,
+      "coins": 378,
+      "done": true,
+      "marks": 43,
+      "damageEvents": 83
+    },
+    {
+      "archerSlot": 1,
+      "otherSlot": 3,
+      "type": "ballista",
+      "investment": 160,
+      "lives": 9,
+      "coins": 466,
+      "done": true,
+      "marks": 0,
+      "damageEvents": 88
+    },
+    {
+      "archerSlot": 3,
+      "otherSlot": 1,
+      "type": "marker",
+      "investment": 160,
+      "lives": 7,
+      "coins": 422,
+      "done": true,
+      "marks": 50,
+      "damageEvents": 86
+    },
+    {
+      "archerSlot": 3,
+      "otherSlot": 1,
+      "type": "ballista",
+      "investment": 160,
+      "lives": 10,
+      "coins": 479,
+      "done": true,
+      "marks": 0,
+      "damageEvents": 80
+    }
+  ],
+  "method": "Headless browser, 0.05 s step, four preset waves, equal initial spend 160, no wave-intermission changes; not human playtest"
+}

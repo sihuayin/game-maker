@@ -1,0 +1,75 @@
+{
+  "method": "Deterministic ballistic comparisons and real storage transitions; frozen 3be97568 live battle checked frame by frame. Not human play or phone performance.",
+  "volleys": [
+    {
+      "battery": "bows",
+      "weapon": "pierce",
+      "core": "return",
+      "normalProjectiles": 6,
+      "bonusProjectiles": 1,
+      "normalHeadShots": 3
+    },
+    {
+      "battery": "bows",
+      "weapon": "fan",
+      "core": "split",
+      "normalProjectiles": 15,
+      "bonusProjectiles": 1,
+      "normalHeadShots": 3
+    },
+    {
+      "battery": "mixed",
+      "weapon": "pierce",
+      "core": "return",
+      "normalProjectiles": 5,
+      "bonusProjectiles": 1,
+      "normalHeadShots": 3
+    },
+    {
+      "battery": "mixed",
+      "weapon": "fan",
+      "core": "split",
+      "normalProjectiles": 11,
+      "bonusProjectiles": 1,
+      "normalHeadShots": 3
+    }
+  ],
+  "cadence": [
+    {
+      "level": 4,
+      "cap": 1,
+      "actualBoxes": 1
+    },
+    {
+      "level": 5,
+      "cap": 2,
+      "actualBoxes": 2
+    },
+    {
+      "level": 10,
+      "cap": 2,
+      "actualBoxes": 2
+    },
+    {
+      "level": 15,
+      "cap": 2,
+      "actualBoxes": 2
+    },
+    {
+      "level": 20,
+      "cap": 2,
+      "actualBoxes": 2
+    }
+  ],
+  "legacyFrames": 600,
+  "checks": [
+    "all ordinary bow patterns and cannon reload preserved",
+    "strict damage bonus against fixed surviving targets",
+    "three ordered bonus launches and exhaustion",
+    "one box ordinary/two chapter ending per attempt",
+    "24 combat seconds; no prep/approach/recovery countdown",
+    "cap and gap never advance RNG or pity",
+    "stock and gap survive formations, failures, maps and cold reload",
+    "v1 live exact; safe v2 migration with atomic rollback"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-10",
+  "method": "renderer-only synthetic crowd, depth, cache, vehicle, armour-tier and reduced-effect cases; no changes to combat or physical-device performance claims",
+  "crowd": 161,
+  "healthBars": 12,
+  "urgentVisible": true,
+  "sampling": {
+    "first": 186,
+    "repeat": 4
+  },
+  "vehicleForms": [
+    "ram",
+    "supply",
+    "siege"
+  ],
+  "armourTiers": [
+    {
+      "level": 7,
+      "infantry": 20,
+      "chassis": 21
+    },
+    {
+      "level": 12,
+      "infantry": 26,
+      "chassis": 26
+    },
+    {
+      "level": 20,
+      "infantry": 34,
+      "chassis": 32
+    }
+  ],
+  "checks": [
+    "bounded non-overlapping health bars preserve urgent units",
+    "all original combat units remain intact",
+    "keep/infantry depth follows ground position",
+    "cached road decoration avoids per-frame rebuilds",
+    "three vehicle silhouettes and effects leave combat state exact",
+    "three new armour tiers render without changing saved combat",
+    "reduced effects keep the same hits and damage"
+  ]
+}

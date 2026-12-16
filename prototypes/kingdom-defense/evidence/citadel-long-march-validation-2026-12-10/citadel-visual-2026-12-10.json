@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "method": "renderer-only synthetic crowd, depth, cache, vehicle and reduced-effect cases; no changes to combat or physical-device performance claims",
+  "crowd": 161,
+  "healthBars": 12,
+  "urgentVisible": true,
+  "sampling": {
+    "first": 186,
+    "repeat": 4
+  },
+  "vehicleForms": [
+    "ram",
+    "supply",
+    "siege"
+  ],
+  "checks": [
+    "bounded non-overlapping health bars preserve urgent units",
+    "all original combat units remain intact",
+    "keep/infantry depth follows ground position",
+    "cached road decoration avoids per-frame rebuilds",
+    "three vehicle silhouettes and effects leave combat state exact",
+    "reduced effects keep the same hits and damage"
+  ]
+}

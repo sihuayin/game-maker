@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const base=new URL('../',import.meta.url);
+const original=JSON.parse(await readFile(new URL('config/game.json',base),'utf8'));
+const nativeStore=new Map([['kingdom-defense-progress-v1','original']]);
+const world=vm.createContext({window:{fetch:async()=>({ok:true,json:async()=>structuredClone(original)}),localStorage:nativeStore}});
+vm.runInContext(await readFile(new URL('engineer-experiment.js',base),'utf8'),world);
+const experiment=await vm.runInContext("fetch('config/game.json').then(r=>r.json())",world);
+assert.equal(experiment.levels[7].name,'实验 · 工兵破障');
+assert.deepEqual(experiment.levels[7].waves.map(w=>w.spawns.filter(s=>s.enemy==='engineer').length),[1,0,1]);
+assert.ok(original.levels[7].waves.every(w=>w.spawns.every(s=>s.enemy!=='engineer')));
+vm.runInContext("localStorage.setItem('kingdom-defense-progress-v1','changed')",world);
+assert.equal(nativeStore.get('kingdom-defense-progress-v1'),'original','实验进度与正式存档隔离');
+const page=await readFile(new URL('engineer-experiment.html',base),'utf8');
+const main=await readFile(new URL('classic.html',base),'utf8');
+assert.equal(page.replace('<title>第八关工兵实验 · 临时存档</title>',`<title>${original.title}</title>`).replace('<script src="engineer-experiment.js"></script>\n',''),main,'实验入口与正式资源引用保持同步');
+console.log('可操作工兵实验的波次、存档隔离与入口资源通过');

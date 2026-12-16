@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-siege-animation",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T10:18:21.000Z",
+  "run": {
+    "wallClockMs": 134446,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-siege-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 132701,
+      "requestedSize": "1536x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1041,
+        "outputTokens": 1584,
+        "totalTokens": 2625
+      }
+    }
+  ]
+}

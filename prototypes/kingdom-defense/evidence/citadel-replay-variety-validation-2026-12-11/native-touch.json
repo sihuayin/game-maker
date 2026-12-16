@@ -1,0 +1,97 @@
+{
+  "method": "Actual generated wx bundle568/667; naturally earned post-clear pattern previews, cold exact pattern, context refit cards, actual15/20wins free gear -> atomic same-seed rematch and frozen actual result gear. No production user storage, phone or human claim.",
+  "rows": [
+    {
+      "width": 568,
+      "patterns": [
+        {
+          "level": 15,
+          "id": 0,
+          "preview": true,
+          "cold": true
+        },
+        {
+          "level": 15,
+          "id": 1,
+          "preview": true,
+          "cold": true
+        },
+        {
+          "level": 20,
+          "id": 0,
+          "preview": true,
+          "cold": true
+        },
+        {
+          "level": 20,
+          "id": 1,
+          "preview": true,
+          "cold": true
+        }
+      ],
+      "refitFacts": true,
+      "rematches": [
+        {
+          "level": 15,
+          "sameSeed": true,
+          "previousGear": "frost",
+          "gear": "breaker",
+          "atomic": true
+        },
+        {
+          "level": 20,
+          "sameSeed": true,
+          "previousGear": "frost",
+          "gear": "breaker",
+          "atomic": true
+        }
+      ]
+    },
+    {
+      "width": 667,
+      "patterns": [
+        {
+          "level": 15,
+          "id": 0,
+          "preview": true,
+          "cold": true
+        },
+        {
+          "level": 15,
+          "id": 1,
+          "preview": true,
+          "cold": true
+        },
+        {
+          "level": 20,
+          "id": 0,
+          "preview": true,
+          "cold": true
+        },
+        {
+          "level": 20,
+          "id": 1,
+          "preview": true,
+          "cold": true
+        }
+      ],
+      "refitFacts": true,
+      "rematches": [
+        {
+          "level": 15,
+          "sameSeed": true,
+          "previousGear": "frost",
+          "gear": "breaker",
+          "atomic": true
+        },
+        {
+          "level": 20,
+          "sameSeed": true,
+          "previousGear": "frost",
+          "gear": "breaker",
+          "atomic": true
+        }
+      ]
+    }
+  ]
+}

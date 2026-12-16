@@ -1,0 +1,14 @@
+{
+  "description": "王国边境微信小游戏体验工程",
+  "appid": "touristappid",
+  "projectname": "kingdom-defense",
+  "kingdomProtectedIgnoreFolders": [],
+  "compileType": "game",
+  "setting": {
+    "es6": true,
+    "minified": false
+  },
+  "packOptions": {
+    "ignore": []
+  }
+}

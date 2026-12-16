@@ -1,0 +1,73 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-towers",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T09:20:30.000Z",
+  "run": {
+    "wallClockMs": 255307,
+    "byStep": {
+      "image": {
+        "calls": 4,
+        "attempts": 4
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-pulse-base",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 112445,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 680,
+        "outputTokens": 1650,
+        "totalTokens": 2330
+      }
+    },
+    {
+      "step": "image",
+      "target": "stellar-nova-base",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 123857,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 682,
+        "outputTokens": 1650,
+        "totalTokens": 2332
+      }
+    },
+    {
+      "step": "image",
+      "target": "stellar-cryo-base",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 141702,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 681,
+        "outputTokens": 1650,
+        "totalTokens": 2331
+      }
+    },
+    {
+      "step": "image",
+      "target": "stellar-barrel",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 91186,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 678,
+        "outputTokens": 1650,
+        "totalTokens": 2328
+      }
+    }
+  ]
+}

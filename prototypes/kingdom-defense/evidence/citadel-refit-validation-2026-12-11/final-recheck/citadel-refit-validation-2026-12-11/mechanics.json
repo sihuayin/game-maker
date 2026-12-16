@@ -1,0 +1,21 @@
+{
+  "method": "Real deterministic combat, actual storage failure/cold restore, exact e1186623 live continuation. No human fun or device claims.",
+  "offerPatterns": 8,
+  "cards": [
+    "hammer",
+    "chisel",
+    "shards",
+    "sparks",
+    "chill",
+    "resin"
+  ],
+  "checks": [
+    "family offers independent of inventory",
+    "six gains and costs",
+    "splash cap, deduplication, shields and range",
+    "actual reload cost for bows/cannon",
+    "atomic selection, stale preparation, same-seed retry",
+    "legacy live continuation",
+    "training redistribution and automatic recovery"
+  ]
+}

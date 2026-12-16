@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "tool": "wechatide create_preview_qrcode",
+  "query": "playtest=1",
+  "success": true,
+  "cliExit": 0,
+  "toolReportedSize": {
+    "total": 1838667,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 1838667
+      },
+      {
+        "name": "main",
+        "size": 623917
+      },
+      {
+        "name": "/resources/",
+        "size": 1214750
+      }
+    ]
+  },
+  "qrcode": "citadel-balance-preview-2026-12-10.jpg",
+  "qrcodeSha256": "a6cee552798125a8af00a721c8fc0f06b65c79a8fd7c04400880964997344535",
+  "generatedBundleSha256": "57020f971dbbe9f38cc698e72a947b441c9d15bd75bcaa09a787a1229c79d1b3",
+  "limits": "Development preview generation only; no phone session or production upload. Buffer omitted."
+}

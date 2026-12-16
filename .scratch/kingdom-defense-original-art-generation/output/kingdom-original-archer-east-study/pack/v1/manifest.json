@@ -1,0 +1,139 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-original-archer-east-study",
+  "version": 1,
+  "createdAt": "2026-12-03T11:04:28.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "original-archer-east"
+      ],
+      "checksum": "sha256:ab51c7179f9e9f50d3044731e6b0ac6dcaf78d120c95f5833d1ad5548df9b668"
+    }
+  ],
+  "assets": [
+    {
+      "id": "original-archer-east",
+      "kind": "animation",
+      "role": "箭塔东向四帧动作",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "original-archer-east.attack1"
+        },
+        {
+          "name": "original-archer-east.attack2"
+        },
+        {
+          "name": "original-archer-east.attack3"
+        },
+        {
+          "name": "original-archer-east.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "original-archer-east.attack1",
+            "original-archer-east.attack2",
+            "original-archer-east.attack3",
+            "original-archer-east.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/original-archer-east.attack.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/original-archer-east.attack.png",
+      "bytes": 2573332,
+      "checksum": "sha256:b9f9701a89309eee58df0fdda1567238ef612c04c4d89d474839993ce346dbf0"
+    },
+    {
+      "path": "authoring/generated/original-archer-east.attack.prompt.txt",
+      "bytes": 3454,
+      "checksum": "sha256:10befffd9004688e1fae484a3a5e3543cf20b6187d40ee655ea990994ecdc4de"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 126,
+      "checksum": "sha256:50b118bbe86569abd7eb807207883fc1aa3197a00734db220c7acb5a8debb104"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1887,
+      "checksum": "sha256:0298997bc598b31cea66a6cd1c7859ae9c967cff6db7ffdf55140f68e87d6665"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 19671,
+      "checksum": "sha256:ab51c7179f9e9f50d3044731e6b0ac6dcaf78d120c95f5833d1ad5548df9b668"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 647,
+      "checksum": "sha256:c0307c3e42678f3291511b758a960edb30419b4ad2a5d1ec14ae9f8e75ded5c8"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-scene-details-v2",
+  "version": 1,
+  "createdAt": "2026-11-23T08:07:59.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 5,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 960
+      },
+      "frames": 5,
+      "assets": [
+        "bush-cluster",
+        "cottage",
+        "haystacks",
+        "rock-cluster",
+        "water-pond"
+      ],
+      "checksum": "sha256:7ea6d3667ce19423205abdb4fa1041b904c0fd87f1c04a748c401732d4732319"
+    }
+  ],
+  "assets": [
+    {
+      "id": "cottage",
+      "kind": "sprite",
+      "role": "村庄民居",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "cottage"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/cottage.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "bush-cluster",
+      "kind": "sprite",
+      "role": "草丛灌木",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "bush-cluster"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/bush-cluster.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "rock-cluster",
+      "kind": "sprite",
+      "role": "石头",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "rock-cluster"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/rock-cluster.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "water-pond",
+      "kind": "sprite",
+      "role": "水域",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "water-pond"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/water-pond.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "haystacks",
+      "kind": "sprite",
+      "role": "村庄草垛",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "haystacks"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/haystacks.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/bush-cluster.png",
+      "bytes": 2025897,
+      "checksum": "sha256:79267595414c9936ed71d4e5611e7d9af3acf1bbd819b3c733145e23c02d79fe"
+    },
+    {
+      "path": "authoring/generated/bush-cluster.prompt.txt",
+      "bytes": 1975,
+      "checksum": "sha256:30d1723883f7183242b16dbd2ceb5319432e03264916aa0dd12bcc836161c49f"
+    },
+    {
+      "path": "authoring/generated/cottage.png",
+      "bytes": 2147915,
+      "checksum": "sha256:f103399cf59769c0da5e852b59b869a52a16f3a6c737c0333d3ddbe7975b91fc"
+    },
+    {
+      "path": "authoring/generated/cottage.prompt.txt",
+      "bytes": 2066,
+      "checksum": "sha256:912ee78bf9584c007935b322d2c24e01e026855853b9d66b7eaf18c4f7ae8e3d"
+    },
+    {
+      "path": "authoring/generated/haystacks.png",
+      "bytes": 1921422,
+      "checksum": "sha256:0507017ec6680217debcd7a98874a718e9193405052cc64f57a8007b060ba052"
+    },
+    {
+      "path": "authoring/generated/haystacks.prompt.txt",
+      "bytes": 1989,
+      "checksum": "sha256:0d6186cc74e7db7232443b742ab8ca94e274fd46bff544eca2e4558154a941a6"
+    },
+    {
+      "path": "authoring/generated/rock-cluster.png",
+      "bytes": 1708502,
+      "checksum": "sha256:6b427029dc61cea5918a81be8d804534ae09d71b80864e0d7e4b432a7510f7a6"
+    },
+    {
+      "path": "authoring/generated/rock-cluster.prompt.txt",
+      "bytes": 1961,
+      "checksum": "sha256:5ab82485319374cef7d71c030c50453a04e8c5c4f79abb0985c464986dbb9506"
+    },
+    {
+      "path": "authoring/generated/water-pond.png",
+      "bytes": 2280460,
+      "checksum": "sha256:60f1ff3051a23eab82ba2478e9386cd26de7fd3361d460a14956d506dbd1fa38"
+    },
+    {
+      "path": "authoring/generated/water-pond.prompt.txt",
+      "bytes": 1985,
+      "checksum": "sha256:6ceceada5fc5cdcb381f107b892fb9cf1d4c5259076e35ffb2ddb4fc22a5a69a"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 116,
+      "checksum": "sha256:b4e7893ae9b7c776fbee485078b49b196cb35c2352619daf350195cd23e33857"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 2213,
+      "checksum": "sha256:a5d9b0d89ac118664fbe78e132c63a1dd7ce738206ca30ccbd04f6c4cab3446d"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 33684,
+      "checksum": "sha256:7ea6d3667ce19423205abdb4fa1041b904c0fd87f1c04a748c401732d4732319"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1985,
+      "checksum": "sha256:d9e42b396c2d16398024de472aafc6eb5c30d21b562089f8a5aa7da19ebaa1a5"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "status": "interrupted",
+  "reason": "Archive stage in prior audit revealed nested evidence directories need recursive copying. Stopped this incomplete run and reran the repaired runner from a fresh source copy. No complete-pass claim."
+}

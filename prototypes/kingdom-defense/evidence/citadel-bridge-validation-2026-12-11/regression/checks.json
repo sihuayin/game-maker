@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11T04:42:18.465Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "8ae522a37d7f6b7ae563d846692a8a6956977af5d7b83885b3429c17c77083c6",
+  "passed": 8,
+  "total": 9,
+  "checks": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.04
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "failed",
+      "exitCode": 1,
+      "seconds": 0.06
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.33
+    },
+    {
+      "test": "citadel-growth-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.07
+    },
+    {
+      "test": "citadel-battle-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 17.36
+    },
+    {
+      "test": "citadel-refit.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.74
+    },
+    {
+      "test": "citadel-refit-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 17.65
+    },
+    {
+      "test": "citadel-bridge-trial.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 15.73
+    },
+    {
+      "test": "citadel-loot-feedback.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.16
+    }
+  ],
+  "exportComplete": true
+}

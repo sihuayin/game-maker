@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "method": "Visible in-app browser DOM controls and rendered canvas screenshots, isolated earned trial progress. No production storage access or state injection.",
+  "checks": [
+    {
+      "scene": "lesson",
+      "width": 568,
+      "summary": "- application \"第14关 王城前哨，城防30/30，4座弩头，攻击12级，攻速12级，战前准备，放大视野，可拖动，工料250，长臂贯穿，回旋箭，寒霜箭囊，下一波投石架设，护送随后，60兵 · 钢甲护卫10名 · 南路投石车／西路盾车／南路号角车，守住第15关永久获得破城铁矢Ⅱ，拆部件使车架裂损，1门守城炮，3座弩，炮击范围清群\": 你的浏览器不支持游戏画布。\n- text: 独立试守 ·\n- link \"投石预演\":\n  - /url: http://127.0.0.1:4189/prototypes/kingdom-defense/finale-trial.html?scene=lesson&w=568\n- link \"双路决战\":\n  - /url: http://127.0.0.1:4189/prototypes/kingdom-defense/finale-trial.html?scene=finale&w=568\n- link \"守卫篇凯旋\":\n  - /url: http://127.0.0.1:4189/prototypes/kingdom-defense/finale-trial.html?scene=reward&w=568\n- link \"铁矢Ⅱ试阵\":\n  - /url: http://127.0.0.1:4189/prototypes/kingdom-defense/finale-trial.html?scene=fracture&w=568\n- navigation \"守城操作\":\n  - button \"暂停\" [disabled]\n  - button \"1×\"\n  - button \"音效\"\n  - button \"关卡\"\n  - button \"全图\"\n  - button \"战场小地图\"\n  - button \"迎击第3波\"\n  - button \"工坊\"\n- status: 独立投石预演试守，刷新可重试，不保存至正式进度。第14关 王城前哨，城防30/30，4座弩头，攻击12级，攻速12级，战前准备，放大视野，可拖动，工料250，长臂贯穿，回旋箭，寒霜箭囊，下一波投石架设，护送随后，60兵 · 钢甲护卫10名 · 南路投石车／西路盾车／南路号角车，守住第15关永久获得破城铁矢Ⅱ，拆部件使车架裂损，1门守城炮，3座弩，炮击范围清群"
+    },
+    {
+      "scene": "finale",
+      "width": 667,
+      "feedback": "西路集火 · 废炮，停止投石；其余道路减防",
+      "screenshot": "finale-command-667.jpg"
+    },
+    {
+      "scene": "reward",
+      "width": 568,
+      "feedback": "王城守住，守卫篇完成；装备破城铁矢Ⅱ；前往第16关成长上限18阶",
+      "screenshot": "reward-568.jpg"
+    },
+    {
+      "scene": "fracture",
+      "width": 667,
+      "feedback": "铁矢Ⅱ · 车架裂损",
+      "screenshot": "fracture-667.jpg"
+    }
+  ],
+  "limitations": [
+    "No physical phone or human enjoyment verification",
+    "Screenshots cropped offline to game canvas; full originals kept in temporary archive",
+    "Static preparation canvas screenshot from background capture was blank; not counted as a verified image. Preparation controls and reward preview verified via visible DOM and generated touch harness."
+  ]
+}

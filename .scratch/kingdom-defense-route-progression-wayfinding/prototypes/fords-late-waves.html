@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>双渡口 · 后两波对照原型</title>
+<style>
+html,body{width:100%;height:100%;margin:0;background:#101914;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;width:min(100vw,181.82dvh);height:auto;aspect-ratio:960/528;touch-action:manipulation}
+canvas:focus-visible{outline:2px solid #f0d593;outline-offset:-2px}
+@media (orientation:portrait) and (pointer:coarse){
+  canvas{position:absolute;left:50%;top:50%;width:min(100dvh,181.82vw);transform:translate(-50%,-50%) rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<canvas id="board" width="960" height="528" tabindex="0" aria-label="双渡口后两波对照。选择队形、布防和波次，播放后按时预览及拨闸。空格播放或暂停，P 预览，回车确认，R 重播。"></canvas>
+<script>
+const MODEL = (() => {
+    // Both legacy ID lists and configured groups produce the same timed spawn queue.
+function createWaveSchedule(wave, level) {
+  if (Array.isArray(wave)) {
+    return { reward: level.waveReward, queue: wave.map(id => ({ id, delay: level.spawnInterval })) };
+  }
+  if (wave.spawns) {
+    const spawns=wave.spawns.map((entry,index)=>({...entry,index})).sort((a,b)=>a.at-b.at || a.index-b.index);
+    return {reward:wave.reward,initialDelay:spawns[0]?.at??0,queue:spawns.map((entry,index)=>({
+      id:entry.enemy,...(entry.route===undefined?{}:{route:entry.route}),delay:index+1<spawns.length?spawns[index+1].at-entry.at:0
+    }))};
+  }
+  return {
+    reward: wave.reward,
+    queue: wave.groups.flatMap((group, index) => Array.from({ length: group.count }, (_, i) => ({
+      id: group.enemy,
+      ...(group.route === undefined ? {} : { route: group.route }),
+      delay: i === group.count - 1 && index < wave.groups.length - 1 ? group.after : group.interval
+    })))
+  };
+}
+
+function advanceWaveSchedule(state, dt, spawn) {
+  state.clock -= dt;
+  while (state.queue.length && state.clock <= 0) {
+    const entry = state.queue.shift();
+    spawn(entry.id, entry.route);
+    state.clock += entry.delay;
+  }
+}
+
+// Missing countdown settings preserve the legacy manual-start behavior.
+function waveCountdown(level, wave) {
+  const setting = level.countdown;
+  if (!setting || !setting.enabled) return null;
+  return wave === 0 ? setting.firstWaveSeconds : setting.betweenWavesSeconds;
+}
+
+function advanceWaveCountdown(state, elapsed) {
+  if (state.phase !== 'build' || state.done || state.countdown === null) return false;
+  state.countdown = Math.max(0, state.countdown - Math.max(0, elapsed));
+  return state.countdown <= 0;
+}
+
+// Enemy rewards are awarded once per kill and rounded to whole coins.
+function enemyKillReward(enemy, level) {
+  return Math.round(enemy.reward * (level.killRewardMultiplier ?? 1));
+}
+
+// Distances are measured along a polyline in the game's logical coordinates.
+const defensePathGeometries = new WeakMap();
+
+// A map owns its route arrays for its lifetime. A different map supplies new arrays.
+function defensePathGeometry(points) {
+  let geometry = defensePathGeometries.get(points);
+  if (!geometry) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      lengths.push(length);
+      total += length;
+    }
+    geometry = { lengths, total };
+    defensePathGeometries.set(points, geometry);
+  }
+  return geometry;
+}
+
+function pathSegmentsFor(points, start, end) {
+  const out = [];
+  const { lengths, total } = defensePathGeometry(points);
+  start = Math.max(0, Math.min(total, start));
+  end = Math.max(start, Math.min(total, end));
+  let offset = 0;
+  for (let i = 1; i < points.length && offset <= end; i++) {
+    const a = points[i - 1], b = points[i], len = lengths[i - 1];
+    const lo = Math.max(start, offset), hi = Math.min(end, offset + len);
+    if (lo <= hi && hi >= offset && lo <= offset + len) {
+      const point = d => ({ x: a[0] + (b[0] - a[0]) * (d - offset) / len, y: a[1] + (b[1] - a[1]) * (d - offset) / len });
+      out.push({ from: point(lo), to: point(hi), start: lo, end: hi });
+    }
+    offset += len;
+  }
+  return out;
+}
+
+function segmentHitsHome(from, to, end, tileSize, radius) {
+  const box = { left: end[0] - tileSize / 2 - radius, right: end[0] + tileSize / 2 + radius,
+    top: end[1] - tileSize / 2 - radius, bottom: end[1] + tileSize / 2 + radius };
+  let enter = 0, exit = 1;
+  for (const [a, b, min, max] of [[from.x, to.x, box.left, box.right], [from.y, to.y, box.top, box.bottom]]) {
+    const delta = b - a;
+    if (Math.abs(delta) < 1e-9) { if (a < min || a > max) return false; continue; }
+    let t1 = (min - a) / delta, t2 = (max - a) / delta;
+    if (t1 > t2) [t1, t2] = [t2, t1];
+    enter = Math.max(enter, t1);
+    exit = Math.min(exit, t2);
+    if (enter > exit) return false;
+  }
+  return exit >= 0 && enter <= 1;
+}
+
+function sweptCircleTime(shotStart, shotEnd, targetStart, targetEnd, radius) {
+  const rx = shotStart.x - targetStart.x, ry = shotStart.y - targetStart.y;
+  const vx = (shotEnd.x - shotStart.x) - (targetEnd.x - targetStart.x);
+  const vy = (shotEnd.y - shotStart.y) - (targetEnd.y - targetStart.y);
+  const a = vx * vx + vy * vy, b = 2 * (rx * vx + ry * vy), c = rx * rx + ry * ry - radius * radius;
+  if (c <= 0) return 0;
+  if (a === 0) return Infinity;
+  const disc = b * b - 4 * a * c;
+  if (disc < 0) return Infinity;
+  const t = (-b - Math.sqrt(disc)) / (2 * a);
+  return t >= 0 && t <= 1 ? t : Infinity;
+}
+
+// A missing walk definition preserves the existing single-image animation.
+function enemyWalkFrame(enemy, elapsed) {
+  const walk = enemy.walk;
+  if (!walk) return enemy.sprite;
+  return walk.frames[Math.floor(Math.max(0, elapsed) * walk.fps) % walk.frames.length];
+}
+
+// Keep the last horizontal direction while traveling vertically; process each
+// segment so a frame that crosses a bend uses the most recent movement.
+function enemyFacingAfterTravel(segments, previousFacing = 1) {
+  let facing = previousFacing === -1 ? -1 : 1;
+  for (const segment of segments) {
+    const dx = segment.to.x - segment.from.x;
+    if (Math.abs(dx) > 1e-9) facing = dx < 0 ? -1 : 1;
+  }
+  return facing;
+}
+
+function enemyInitialFacing(path) {
+  if (path.length < 2) return 1;
+  const dx = path[1][0] - path[0][0];
+  return dx < 0 ? -1 : 1;
+}
+
+// Damage visuals follow the proportion of health lost, regardless of level settings.
+function homeDamageStage(lives, initialLives) {
+  const ratio = Math.max(0, lives) / initialLives;
+  if (ratio <= 0.3) return 2;
+  if (ratio <= 0.6) return 1;
+  return 0;
+}
+
+// Legacy monster definitions omit homeDamage and retain the original one-life cost.
+function livesAfterEnemyContact(lives, enemy) {
+  return Math.max(0, lives - (enemy.homeDamage ?? 1));
+}
+
+// Shared combat rules. The caller supplies targeting eligibility and keeps presentation separate.
+function selectCombatTarget(focus, enemies, canAttack, mode = 'first', firstScore = enemy => enemy.d, attribute) {
+  if (canAttack(focus)) return focus;
+  const armored = mode === 'armored';
+  const armor = enemy => enemy.a?.damageReductionByAttribute?.[attribute] ?? enemy.a?.damageReduction ?? 0;
+  const score = armored ? armor : mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : firstScore;
+  let best, bestScore;
+  for (const enemy of enemies) {
+    if (!canAttack(enemy)) continue;
+    const value = score(enemy);
+    if (!best || value > bestScore || (armored && value === bestScore && enemy.hp > best.hp)) {
+      best = enemy;
+      bestScore = value;
+    }
+  }
+  return best;
+}
+
+function combatResistance(enemy, shot) {
+  return enemy?.damageReductionByTower?.[shot.type] ?? enemy?.damageReductionByAttribute?.[shot.attribute] ?? enemy?.damageReduction ?? 0;
+}
+
+function combatDamageAmount(enemy, shot) {
+  return shot.damage * (1 - combatResistance(enemy, shot) * (1 - (shot.armorPierce ?? 0)));
+}
+
+// A valid hit applies damage before slow; the caller handles deaths, rewards and presentation.
+function applyCombatDamage(target, shot, isEnemy) {
+  target.hp -= combatDamageAmount(isEnemy ? target.a : null, shot);
+  const slow = shot.attack === 'slow' ? { duration: shot.slowDuration, factor: shot.slowFactor } : shot.slowEffect;
+  const slowResistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
+  if (isEnemy && slow && slowResistance < 1) {
+    const factor = 1 - (1 - slow.factor) * (1 - slowResistance);
+    target.slow = Math.max(target.slow, slow.duration);
+    target.slowFactor = Math.min(target.slowFactor ?? 1, factor);
+  }
+  return target.hp <= 0;
+}
+
+// Use the same ground angle and range for the combat shape and its preview.
+function selectDirectTowerTargets(shot, enemies, positionOf, isValid) {
+  const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
+  const cone = shot.attack === 'cone';
+  const edge = cone ? Math.cos(shot.coneDegrees * Math.PI / 360) : 0;
+  const targets = [];
+  for (const enemy of enemies) {
+    if (!isValid(enemy)) continue;
+    const p = positionOf(enemy), dx = p.x - shot.x, dy = p.y - shot.y;
+    const distance = Math.hypot(dx, dy), forward = dx * ux + dy * uy;
+    if (distance > shot.range || forward < 0) continue;
+    if (cone ? forward >= distance * edge : Math.abs(dx * uy - dy * ux) <= shot.pierce.halfWidth) {
+      targets.push({ enemy, forward });
+    }
+  }
+  if (cone) return targets.map(({ enemy }) => enemy);
+  return targets.sort((a, b) => a.forward - b.forward).slice(0, shot.pierce.targets).map(({ enemy }) => enemy);
+}
+
+function spreadCombatSlow(primary, enemies, impact, effect, positionOf, isValid) {
+  const nearby = [];
+  for (const enemy of enemies) {
+    if (enemy === primary || !isValid(enemy) || (enemy.a.slowResistance ?? 0) >= 1) continue;
+    const p = positionOf(enemy), distance = Math.hypot(p.x - impact.x, p.y - impact.y);
+    if (distance <= effect.radius) nearby.push({ enemy, distance });
+  }
+  nearby.sort((a, b) => a.distance - b.distance);
+  for (const { enemy } of nearby.slice(0, effect.targets)) {
+    enemy.nearbySlow = effect.duration;
+    enemy.nearbySlowFactor = 1 - (1 - effect.factor) * (1 - (enemy.a.slowResistance ?? 0));
+  }
+}
+
+// Resolves one valid projectile hit; returned events let the presentation show feedback.
+function resolveCombatHit(state, target, shot, tileSize) {
+  if (!target || target.remove || target.removed) return null;
+  const isEnemy = Boolean(target.a);
+  const killed = applyCombatDamage(target, shot, isEnemy);
+  if (!killed) return { kind: 'hit' };
+  let result;
+  if (isEnemy) {
+    target.remove = true;
+    const reward = enemyKillReward(target.a, state.levelConfig);
+    state.coins += reward;
+    result = { kind: 'enemy-defeated', reward };
+  } else {
+    target.removed = true;
+    state.coins += target.reward;
+    const unlocked = [];
+    for (const [cx, cy] of target.cells) {
+      const build = target.buildCells.some(([bx, by]) => bx === cx && by === cy);
+      state.l.cells[cy][cx] = build ? 'build' : 'grass';
+      if (build) {
+        state.l.slots.push([cx * tileSize + tileSize / 2, cy * tileSize + tileSize / 2]);
+        unlocked.push([cx, cy]);
+      }
+    }
+    result = { kind: 'obstacle-cleared', reward: target.reward, unlocked };
+  }
+  if (state.focus === target) state.focus = null;
+  return result;
+}
+
+// Splash is centered at the impact: it affects the chosen obstacle and nearby enemies only.
+function selectSplashTargets(primary, enemies, impact, radius, positionOf, isValid) {
+  const targets = [];
+  if (!primary.a && isValid(primary)) targets.push(primary);
+  for (const enemy of enemies) {
+    const position = positionOf(enemy);
+    if (isValid(enemy) && position && (enemy === primary || Math.hypot(position.x - impact.x, position.y - impact.y) <= radius)) targets.push(enemy);
+  }
+  return targets;
+}
+
+// Tower actions mutate the game state only after all placement and economy checks pass.
+function buildTower(state, slot, towerId, towerTypes) {
+  if (!state || state.done || state.paused) return { ok: false, reason: 'inactive' };
+  if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return { ok: false, reason: 'invalid-slot' };
+  const spec = towerTypes[towerId];
+  if (!spec) return { ok: false, reason: 'unknown-tower' };
+  if (state.towers.some(t => t.slot === slot) || state.barracks?.some(b => b.slot === slot)) return { ok: false, reason: 'occupied' };
+  if (state.coins < spec.cost) return { ok: false, reason: 'insufficient-coins', cost: spec.cost };
+  const tower = { slot, type: towerId, cool: 0, level: 0, angle: 0, facing: 1 };
+  state.coins -= spec.cost;
+  state.towers.push(tower);
+  return { ok: true, tower };
+}
+
+function upgradeTower(state, tower, towerTypes) {
+  if (!state || state.done || state.paused || !tower || !state.towers.includes(tower)) return { ok: false, reason: 'inactive' };
+  const next = towerTypes[tower.type]?.levels[tower.level + 1];
+  if (!next) return { ok: false, reason: 'max-level' };
+  if (state.coins < next.upgradeCost) return { ok: false, reason: 'insufficient-coins', cost: next.upgradeCost };
+  state.coins -= next.upgradeCost;
+  tower.level++;
+  return { ok: true, tower };
+}
+
+function removeTower(state, tower) {
+  if (!state || state.done || state.paused || !tower || !state.towers.includes(tower)) return { ok: false, reason: 'inactive' };
+  state.towers = state.towers.filter(item => item !== tower);
+  return { ok: true };
+}
+
+// Orchestrates wave state; scheduling and countdown functions remain independent of the UI.
+function beginDefenseWave(state) {
+  if (!state || state.phase !== 'build' || state.done || state.paused) return false;
+  const wave = state.levelConfig.waves[state.wave];
+  const schedule = createWaveSchedule(wave, state.levelConfig);
+  if (state.routeGate) {
+    state.routeGate.route = wave.gateRoute;
+    state.routeGate.used = false;
+  }
+  state.countdown = null;
+  state.wave++;
+  state.phase = 'wave';
+  state.waveReward = schedule.reward;
+  state.waveStartLives = state.lives;
+  state.queue = schedule.queue;
+  state.clock = schedule.initialDelay ?? 0;
+  return true;
+}
+
+// Call after removing defeated enemies. An empty queue alone does not end a wave.
+function settleDefenseWave(state) {
+  if (!state || state.done || state.paused || state.phase !== 'wave' || state.queue.length || state.enemies.length) return null;
+  const baseReward = state.waveReward;
+  const bonus = state.lives === state.waveStartLives ? (state.levelConfig.cleanWaveBonus ?? 0) : 0;
+  const reward = baseReward + bonus;
+  state.coins += reward;
+  if (state.wave === state.l.waves) {
+    state.shots.length = 0;
+    state.phase = 'settling';
+    // The caller immediately runs the existing victory transition and its presentation.
+    return { kind: 'victory', reward, baseReward, bonus };
+  }
+  state.phase = 'build';
+  state.countdown = waveCountdown(state.levelConfig, state.wave);
+  return { kind: 'between-waves', reward, baseReward, bonus };
+}
+
+// Swept contact follows each segment when a moving enemy turns within a step.
+function projectileHitTime(shot, nx, ny, targetPosition, dt, path) {
+  const span = Math.min(dt, shot.life);
+  const fraction = dt > 0 ? span / dt : 0;
+  const target = shot.target;
+  const previous = target.previousDistance ?? target.d;
+  const parts = target.a && !shot.justFired
+    ? pathSegmentsFor(path, previous, previous + (target.d - previous) * fraction)
+    : [{ from: targetPosition, to: targetPosition, start: 0, end: 1 }];
+  const start = target.previousDistance ?? 0;
+  const total = target.a && !shot.justFired ? (target.d - start) * fraction : 0;
+  const radius = target.a ? 18 : 22;
+  if (!parts.length) return sweptCircleTime({ x: shot.x, y: shot.y }, { x: nx, y: ny }, targetPosition, targetPosition, radius);
+  for (const part of parts) {
+    const u0 = total > 0 ? (part.start - start) / total : 0;
+    const u1 = total > 0 ? (part.end - start) / total : 1;
+    if (u1 < u0) continue;
+    const a = { x: shot.x + (nx - shot.x) * u0, y: shot.y + (ny - shot.y) * u0 };
+    const b = { x: shot.x + (nx - shot.x) * u1, y: shot.y + (ny - shot.y) * u1 };
+    const t = sweptCircleTime(a, b, part.from, part.to, radius);
+    if (Number.isFinite(t)) return u0 + (u1 - u0) * t;
+  }
+  return Infinity;
+}
+
+// Returns the impact for rule settlement; invalid or expired shots never hit later.
+function advanceProjectile(shot, dt, targetPosition, path) {
+  if (shot.done) return { kind: 'inactive' };
+  if (!targetPosition || !shot.target || shot.target.remove || shot.target.removed) {
+    shot.done = true;
+    return { kind: 'invalid-target' };
+  }
+  const dx = targetPosition.x - shot.x, dy = targetPosition.y - shot.y;
+  const dist = Math.hypot(dx, dy);
+  const travel = Math.min(shot.speed * Math.min(dt, shot.life), dist);
+  const nx = dist ? shot.x + dx / dist * travel : shot.x;
+  const ny = dist ? shot.y + dy / dist * travel : shot.y;
+  const hitTime = projectileHitTime(shot, nx, ny, targetPosition, dt, path);
+  shot.justFired = false;
+  if (Number.isFinite(hitTime)) {
+    const impact = { x: shot.x + (nx - shot.x) * hitTime, y: shot.y + (ny - shot.y) * hitTime };
+    shot.x = impact.x;
+    shot.y = impact.y;
+    shot.done = true;
+    return { kind: 'hit', impact };
+  }
+  shot.x = nx;
+  shot.y = ny;
+  shot.life -= dt;
+  if (shot.life <= 0) {
+    shot.done = true;
+    return { kind: 'expired' };
+  }
+  return { kind: 'moving' };
+}
+
+// Enemy contact is settled once before presenting damage or a defeat screen.
+function resolveGoalContact(state, enemy) {
+  if (!state || state.done || !enemy || enemy.remove || enemy.removed) return null;
+  enemy.remove = true;
+  if (state.focus === enemy) state.focus = null;
+  state.lives = livesAfterEnemyContact(state.lives, enemy.a);
+  return { kind: state.lives <= 0 ? 'defeat' : 'goal-hit', lives: state.lives };
+}
+
+// Presentation chooses text and effects; the core owns the terminal state.
+function finishDefenseGame(state, win) {
+  if (!state || state.done) return null;
+  state.done = true;
+  state.phase = 'done';
+  return { kind: win ? 'victory' : 'defeat' };
+}
+
+// Distance and speeds use the current map's logical coordinates and seconds.
+function positionAlongPath(path, distance) {
+  const { lengths } = defensePathGeometry(path);
+  for (let i = 1; i < path.length; i++) {
+    const length = lengths[i - 1];
+    if (distance <= length) {
+      const a = path[i - 1], b = path[i];
+      return { x: a[0] + (b[0] - a[0]) * distance / length, y: a[1] + (b[1] - a[1]) * distance / length };
+    }
+    distance -= length;
+  }
+  return null;
+}
+
+function spawnDefenseEnemy(state, spec, route) {
+  const modifier = state.levelConfig.enemyModifiers?.[spec.sprite];
+  if (modifier) spec = { ...spec, ...modifier };
+  const gateControlled = Boolean(state.routeGate && route === undefined);
+  if (gateControlled) route = state.routeGate.route;
+  const hp = spec.hp * state.levelConfig.hpMultiplier;
+  const path = route === undefined ? state.l.path : state.l.paths?.[route];
+  if (!path) throw new Error(`未知敌人路线：${route}`);
+  const enemy = { a: spec, hp, max: hp, d: 0, slow: 0, facing: enemyInitialFacing(path), ...(route === undefined ? {} : { route }) };
+  if (gateControlled) enemy.gateControlled = true;
+  state.enemies.push(enemy);
+  return enemy;
+}
+
+// Both routes share the exact approach up to the fork, so a waiting enemy can
+// change route without changing its travel distance or ground position.
+function createDefenseRouteGate(level) {
+  if (!level.routeGate) return null;
+  const { forkIndex } = level.routeGate;
+  const routes = Object.keys(level.paths);
+  const approach = level.paths[routes[0]];
+  const { lengths } = defensePathGeometry(approach);
+  let forkDistance = 0;
+  for (let i = 0; i < forkIndex; i++) forkDistance += lengths[i];
+  return { routes, forkDistance, route: routes[0], used: false };
+}
+
+function enemyBeforeDefenseFork(enemy, gate) {
+  return enemy.gateControlled && !enemy.remove && enemy.d < gate.forkDistance;
+}
+
+function defenseGateAvailable(state) {
+  const gate = state.routeGate;
+  return !!gate && state.phase === 'wave' && !state.done && !state.paused && !gate.used &&
+    (state.queue.some(spawn => spawn.route === undefined) ||
+     state.enemies.some(enemy => enemyBeforeDefenseFork(enemy, gate)));
+}
+
+function switchDefenseRouteGate(state) {
+  if (!defenseGateAvailable(state)) return false;
+  const gate = state.routeGate;
+  gate.route = gate.routes.find(route => route !== gate.route);
+  gate.used = true;
+  for (const enemy of state.enemies) {
+    if (enemyBeforeDefenseFork(enemy, gate)) enemy.route = gate.route;
+  }
+  return true;
+}
+
+// Advances enemies in order; contact causes immediate defeat before later enemies act.
+function advanceDefenseEnemies(state, dt, tileSize) {
+  const contacts = [];
+  for (const enemy of state.enemies) {
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    const before = enemy.d;
+    enemy.previous = positionAlongPath(path, before);
+    enemy.previousDistance = before;
+    const factor = Math.min(enemy.slow > 0 ? (enemy.slowFactor ?? 1) : 1, enemy.nearbySlow > 0 ? enemy.nearbySlowFactor : 1);
+    enemy.walkTime = (enemy.walkTime || 0) + dt * factor;
+    if (!enemy.blockedBy) enemy.d += enemy.a.speed * dt * factor;
+    enemy.slow -= dt;
+    if (enemy.nearbySlow > 0) enemy.nearbySlow -= dt;
+    if (enemy.slow <= 0) enemy.slowFactor = 1;
+    enemy.hurt = Math.max(0, (enemy.hurt || 0) - dt);
+    const travelled = pathSegmentsFor(path, before, enemy.d);
+    enemy.facing = enemyFacingAfterTravel(travelled, enemy.facing);
+    const goal = state.levelConfig.goalContact;
+    const goalCenter = goal ? [goal.x, goal.y] : path.at(-1);
+    const goalRadius = goal?.radius ?? 28;
+    // Explicit contact points already describe their own extent; legacy homes
+    // still use the tile footprint plus the historical expansion radius.
+    if (!enemy.blockedBy && travelled.some(segment => segmentHitsHome(segment.from, segment.to, goalCenter, goal ? 0 : tileSize, goalRadius))) {
+      const contact = resolveGoalContact(state, enemy);
+      if (contact) {
+        contacts.push(enemy.route === undefined ? contact : {
+          ...contact, route: enemy.route,
+          ...(state.routeGate && !enemy.gateControlled ? { fixedRaid: true } : {})
+        });
+        if (contact.kind === 'defeat') break;
+      }
+    }
+  }
+  return contacts;
+}
+
+// Target eligibility and positions are provided by the map adapter.
+function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
+  const fired = [];
+  const firstScore = enemy => {
+    if (!state.l.paths) return enemy.d;
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    return enemy.d - defensePathGeometry(path).total;
+  };
+  for (const tower of state.towers) {
+    tower.cool -= dt * (state.towerAttackRate ?? 1);
+    tower.flash = Math.max(0, (tower.flash || 0) - dt);
+    const [x, y] = state.l.slots[tower.slot];
+    const spec = towerTypes[tower.type].levels[tower.level];
+    const target = selectCombatTarget(state.focus, state.enemies, candidate => canAttack(tower, candidate), spec.targetMode, firstScore, spec.attribute);
+    if (!target) continue;
+    const aim = positionOf(target);
+    tower.angle = Math.atan2(aim.y - (y - 7), aim.x - x);
+    if (Math.abs(aim.x - x) > 1) tower.facing = aim.x < x ? -1 : 1;
+    const direct = spec.attack === 'pierce' || spec.attack === 'cone';
+    if (tower.cool > (direct ? 1e-9 : 0)) continue;
+    tower.cool = spec.interval;
+    tower.flash = 0.12;
+    if (direct) tower.angle = Math.atan2(aim.y - y, aim.x - x);
+    const shot = {
+      x: direct ? x : x + Math.cos(tower.angle) * 27,
+      y: direct ? y : y - 7 + Math.sin(tower.angle) * 27,
+      target, type: tower.type, sourceSlot: tower.slot, damage: spec.damage, life: spec.projectileLifetime,
+      speed: spec.projectileSpeed, color: spec.color, attack: spec.attack,
+      splashRadius: spec.splashRadius, slowDuration: spec.slowDuration,
+      slowFactor: spec.slowFactor, slowEffect: spec.slowEffect ? { ...spec.slowEffect } : undefined,
+      attribute: spec.attribute, armorPierce: spec.armorPierce, nearbySlow: spec.nearbySlow,
+      level: tower.level, justFired: true
+    };
+    if (direct) Object.assign(shot, { direct, angle: tower.angle, range: spec.range, pierce: spec.pierce, coneDegrees: spec.coneDegrees });
+    else state.shots.push(shot);
+    fired.push({ tower, shot });
+  }
+  return fired;
+}
+
+// Barracks are part of the shared rule state; presentation only consumes the state.
+function buildBarracks(state, slot, spec) {
+  if (!state || state.done || state.paused) return {ok:false,reason:'inactive'};
+  if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return {ok:false,reason:'invalid-slot'};
+  if (state.towers.some(t => t.slot === slot) || state.barracks.some(b => b.slot === slot)) return {ok:false,reason:'occupied'};
+  if (state.coins < spec.cost) return {ok:false,reason:'insufficient-coins',cost:spec.cost};
+  const [x,y]=state.l.slots[slot];
+  const barracks={slot,level:0,rally:{x,y},soldiers:[],pending:[],spec:{...spec}};
+  for(let i=0;i<spec.count;i++) barracks.soldiers.push({index:i,x,y,hp:spec.hp,max:spec.hp,cool:0,target:null});
+  state.coins-=spec.cost;
+  state.barracks.push(barracks);
+  const nearest=nearestBarracksRoad(state,{x,y});
+  if(nearest && nearest.distance<=spec.rallyRange) barracks.rally=nearest.point;
+  return {ok:true,barracks};
+}
+
+function nearestBarracksRoad(state,point) {
+  let closest=null, distance=Infinity;
+  for(const path of state.l.paths ? Object.values(state.l.paths) : [state.l.path]) for(let i=1;i<path.length;i++) {
+    const [ax,ay]=path[i-1], [bx,by]=path[i], dx=bx-ax, dy=by-ay, len=dx*dx+dy*dy;
+    if(!len) continue;
+    const t=Math.max(0,Math.min(1,((point.x-ax)*dx+(point.y-ay)*dy)/len));
+    const p={x:ax+t*dx,y:ay+t*dy}, d=Math.hypot(point.x-p.x,point.y-p.y);
+    if(d<distance){distance=d;closest=p;}
+  }
+  return closest ? {point:closest,distance} : null;
+}
+
+function setBarracksRally(state,barracks,point,spec) {
+  if (!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  const [x,y]=state.l.slots[barracks.slot];
+  if (Math.hypot(point.x-x,point.y-y)>spec.rallyRange) return {ok:false,reason:'out-of-range'};
+  const nearest=nearestBarracksRoad(state,point);
+  if(!nearest || nearest.distance>20 || Math.hypot(nearest.point.x-x,nearest.point.y-y)>spec.rallyRange) return {ok:false,reason:'not-on-reachable-road'};
+  const closest=nearest.point;
+  const contact=state.levelConfig.goalContact, goal=contact?[contact.x,contact.y]:state.l.path.at(-1), safeDistance=(state.levelConfig.goalRallyExclusion ?? 0);
+  if(safeDistance && Math.hypot(closest.x-goal[0],closest.y-goal[1])<safeDistance) return {ok:false,reason:'too-close-to-goal'};
+  barracks.rally=closest;
+  return {ok:true,point:closest};
+}
+
+function removeBarracks(state,barracks) {
+  if(!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  for(const soldier of barracks.soldiers) if(soldier.target?.blockedBy===soldier) soldier.target.blockedBy=null;
+  state.barracks=state.barracks.filter(b=>b!==barracks);
+  return {ok:true};
+}
+
+function upgradeBarracks(state,barracks,next) {
+  if(!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  if(!next) return {ok:false,reason:'max-level'};
+  if(state.coins<next.upgradeCost) return {ok:false,reason:'insufficient-coins',cost:next.upgradeCost};
+  state.coins-=next.upgradeCost;
+  const fasterRespawn=next.respawnTime<barracks.spec.respawnTime;
+  if(fasterRespawn)for(const recruit of barracks.pending) recruit.remaining*=next.respawnTime/barracks.spec.respawnTime;
+  barracks.spec={...barracks.spec,...next};
+  barracks.level++;
+  for(const soldier of barracks.soldiers) soldier.max=barracks.spec.hp;
+  return {ok:true,barracks};
+}
+
+function advanceBarracks(state,dt,positionOf,emit) {
+  for(const barracks of state.barracks) {
+    const spec=barracks.spec;
+    for(let i=barracks.pending.length-1;i>=0;i--){
+      barracks.pending[i].remaining-=dt;
+      if(barracks.pending[i].remaining<=0){const [x,y]=state.l.slots[barracks.slot];barracks.soldiers.push({index:barracks.pending[i].index,x,y,hp:spec.hp,max:spec.hp,cool:0,target:null});barracks.pending.splice(i,1);}
+    }
+    for(const soldier of barracks.soldiers){
+      let enemy=soldier.target;
+      if(enemy && (enemy.remove || enemy.blockedBy!==soldier)){soldier.target=null;enemy=null;}
+      soldier.cool=Math.max(0,soldier.cool-dt);
+      if(!enemy){
+        const offset=(soldier.index-(spec.count-1)/2)*14;
+        const dx=barracks.rally.x-soldier.x,dy=barracks.rally.y+offset-soldier.y,dist=Math.hypot(dx,dy),move=Math.min(dist,spec.speed*dt);
+        soldier.moving=move>0;
+        if(dist>0){soldier.x+=dx/dist*move;soldier.y+=dy/dist*move;soldier.walkTime=(soldier.walkTime||0)+dt;if(Math.abs(dx)>1) soldier.facing=dx<0?-1:1;}
+        if(dist>spec.blockRange) continue;
+        enemy=state.enemies.filter(e=>!e.remove&&!e.blockedBy).map(e=>({e,p:positionOf(e)})).filter(v=>v.p && Math.hypot(v.p.x-soldier.x,v.p.y-soldier.y)<=spec.blockRange).sort((a,b)=>Math.hypot(a.p.x-soldier.x,a.p.y-soldier.y)-Math.hypot(b.p.x-soldier.x,b.p.y-soldier.y))[0]?.e;
+        if(enemy){soldier.target=enemy;enemy.blockedBy=soldier;enemy.meleeCool=0;}
+      }
+      if(!enemy) continue;
+      soldier.moving=false;
+      const enemyPosition=positionOf(enemy);
+      if(enemyPosition && Math.abs(enemyPosition.x-soldier.x)>1) {
+        soldier.facing=enemyPosition.x<soldier.x?-1:1;
+        enemy.facing=-soldier.facing;
+      }
+      enemy.meleeCool-=dt;
+      const enemyAttacks=enemy.meleeCool<=0;
+      if(soldier.cool<=0){soldier.cool=spec.attackInterval;const hit=resolveCombatHit(state,enemy,{damage:spec.damage,attack:'single'},0);emit({kind:'soldier-hit',soldier,target:enemy,hit});}
+      if(enemyAttacks){enemy.meleeCool=enemy.a.attackInterval??1;soldier.hp-=enemy.a.damage??5;emit({kind:'soldier-hurt',soldier,enemy});}
+      if(soldier.hp<=0){enemy.blockedBy=null;soldier.target=null;soldier.dead=true;barracks.pending.push({index:soldier.index,remaining:spec.respawnTime});emit({kind:'soldier-defeated',soldier});}
+      if(enemy.remove){enemy.blockedBy=null;soldier.target=null;}
+    }
+    barracks.soldiers=barracks.soldiers.filter(s=>!s.dead);
+  }
+}
+
+// Creates an independent runtime state from a validated, already-adapted level.
+function createDefenseState(index, base, levelConfig) {
+  const level = { ...base, cells: base.cells.map(row => row.slice()), slots: base.slots.map(slot => slot.slice()) };
+  return {
+    i: index, l: level, obstacles: base.obstacles.map(o => ({ ...o, max: o.hp, removed: false, hurt: 0 })),
+    focus: null, levelConfig, coins: levelConfig.initialCoins, lives: levelConfig.initialLives,
+    wave: 0, phase: 'build', towers: [], barracks: [], enemies: [], shots: [], deaths: [], queue: [], clock: 0,
+    speed: 1, done: false, homeHurt: 0, bursts: [], paused: false,
+    countdown: waveCountdown(levelConfig, 0),
+    ...(levelConfig.routeGate ? { routeGate: createDefenseRouteGate(levelConfig) } : {})
+  };
+}
+
+// A substep emits ordered events as rules change state. The caller handles only presentation.
+function stepDefenseGame(state, dt, rules, emit) {
+  if (!state || state.done) return;
+  emit({ kind: 'step-start', dt });
+  if (state.phase === 'wave') {
+    advanceWaveSchedule(state, dt, (id, route) => spawnDefenseEnemy(state, rules.enemies[id], route));
+    for (const contact of advanceDefenseEnemies(state, dt, rules.tileSize)) {
+      emit({ kind: 'goal-contact', contact });
+      if (contact.kind === 'defeat') {
+        finishDefenseGame(state, false);
+        state.shots.length = 0;
+        emit({ kind: 'finished', win: false });
+        return;
+      }
+    }
+  }
+  const positions = new Map();
+  const positionOf = target => {
+    if (!target.a) return { x: target.x * rules.tileSize + rules.tileSize / 2, y: target.y * rules.tileSize + rules.tileSize / 2 };
+    const path = target.route === undefined ? state.l.path : state.l.paths[target.route];
+    const cached = positions.get(target);
+    if (cached?.path === path && cached.distance === target.d) return cached.point;
+    const point = positionAlongPath(path, target.d);
+    positions.set(target, { path, distance: target.d, point });
+    return point;
+  };
+  if (state.barracks.length) advanceBarracks(state, dt, positionOf, emit);
+  const valid = target => Boolean(target && !target.remove && !target.removed && (!target.a || positionOf(target)));
+  const canAttack = (tower, target) => {
+    const spec = rules.towers[tower.type].levels[tower.level];
+    if (!valid(target) || (!target.a && !spec.canAttackObstacles)) return false;
+    const p = positionOf(target), [x, y] = state.l.slots[tower.slot];
+    return Math.hypot(p.x - x, p.y - y) <= spec.range;
+  };
+  for (const event of advanceTowerFire(state, dt, rules.towers, canAttack, positionOf)) {
+    emit({ kind: 'fired', ...event });
+    const { shot } = event;
+    if (!shot.direct) continue;
+    const targets = selectDirectTowerTargets(shot, state.enemies, positionOf, valid);
+    const secondary = shot.pierce ? { ...shot, damage: shot.damage * shot.pierce.secondaryDamage } : shot;
+    let defeated = 0, firstDefeat;
+    for (const [index, target] of targets.entries()) {
+      const impact = positionOf(target), strike = index === 0 ? shot : secondary;
+      const hit = resolveCombatHit(state, target, strike, rules.tileSize);
+      emit({ kind: 'direct-hit', shot: strike, impact, target, hit });
+      emit({ kind: 'hit', towerType: shot.type, target, hit });
+      if (hit?.kind === 'enemy-defeated') {
+        firstDefeat ??= impact;
+        defeated++;
+      }
+    }
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, sourceSlot: shot.sourceSlot, count: defeated, impact: firstDefeat });
+  }
+  for (const shot of state.shots) {
+    const path = shot.target?.route === undefined ? state.l.path : state.l.paths[shot.target.route];
+    const result = advanceProjectile(shot, dt, valid(shot.target) ? positionOf(shot.target) : null, path);
+    if (result.kind !== 'hit') continue;
+    emit({ kind: 'impact', shot, impact: result.impact });
+    const targets = shot.attack === 'splash'
+      ? selectSplashTargets(shot.target, state.enemies, result.impact, shot.splashRadius, positionOf, valid)
+      : [shot.target];
+    let defeated = 0;
+    for (const target of targets) {
+      if (!valid(target)) continue;
+      const hit = resolveCombatHit(state, target, shot, rules.tileSize);
+      emit({ kind: 'hit', towerType: shot.type, target, hit });
+      if (hit?.kind === 'enemy-defeated') defeated++;
+    }
+    if (defeated > 1) emit({ kind: 'multi-kill', towerType: shot.type, sourceSlot: shot.sourceSlot, count: defeated, impact: result.impact });
+    if (shot.nearbySlow) spreadCombatSlow(shot.target, state.enemies, result.impact, shot.nearbySlow, positionOf, valid);
+  }
+  state.shots = state.shots.filter(shot => !shot.done);
+  state.enemies = state.enemies.filter(enemy => !enemy.remove);
+  const wave = settleDefenseWave(state);
+  if (wave?.kind === 'victory') {
+    finishDefenseGame(state, true);
+    emit({ ...wave, kind: 'finished', win: true });
+  } else if (wave) emit({ ...wave, kind: 'wave-ended' });
+  emit({ kind: 'step-end', dt });
+}
+
+// Legacy countdowns use real time; games may opt into speed-scaled countdowns.
+function advanceDefenseGame(state, elapsed, rules, emit = () => {}) {
+  if (!state || state.done || state.paused) return;
+  const countdownElapsed = state.levelConfig.countdown?.scaleWithSpeed ? elapsed * state.speed : elapsed;
+  if (advanceWaveCountdown(state, countdownElapsed) && beginDefenseWave(state)) emit({ kind: 'wave-started' });
+  let remaining = Math.min(elapsed, 0.05) * (rules.speed ?? state.speed);
+  while (remaining > 1e-9 && !state.done) {
+    const dt = Math.min(1 / 60, remaining);
+    stepDefenseGame(state, dt, rules, emit);
+    remaining -= dt;
+  }
+}
+
+    const content = {"title":"王国边境","towers":{"archer":{"name":"箭塔","cost":60,"asset":"archer-tower","levels":[{"range":145,"damage":15,"interval":0.55,"projectileSpeed":280,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"},{"upgradeCost":50,"range":160,"damage":25,"interval":0.48,"projectileSpeed":320,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"},{"upgradeCost":80,"range":170,"damage":33,"interval":0.42,"projectileSpeed":340,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"}],"animation":{"frames":["animation/archer-tower-attack-1","animation/archer-tower-attack-2","animation/archer-tower-attack-3","animation/archer-tower-attack-4"],"fps":10},"directions":{"east":{"fps":10,"frames":["animation/archer-tower-east-1","animation/archer-tower-east-2","animation/archer-tower-east-3","animation/archer-tower-east-4"]},"west":{"fps":10,"frames":["animation/archer-tower-west-1","animation/archer-tower-west-2","animation/archer-tower-west-3","animation/archer-tower-west-4"]},"south":{"fps":10,"frames":["animation/archer-tower-south-1","animation/archer-tower-south-2","animation/archer-tower-south-3","animation/archer-tower-south-4"]},"north":{"fps":10,"frames":["animation/archer-tower-north-1","animation/archer-tower-north-2","animation/archer-tower-north-3","animation/archer-tower-north-4"]}}},"cannon":{"name":"火炮塔","cost":90,"asset":"cannon-tower","levels":[{"range":130,"damage":24,"interval":1.15,"projectileSpeed":230,"projectileLifetime":3,"attack":"splash","splashRadius":45,"color":"#f6b069","attribute":"blast"},{"upgradeCost":70,"range":145,"damage":38,"interval":1,"projectileSpeed":250,"projectileLifetime":3,"attack":"splash","splashRadius":55,"color":"#f6b069","attribute":"blast"},{"upgradeCost":110,"range":152,"damage":52,"interval":1,"projectileSpeed":250,"projectileLifetime":3,"attack":"splash","splashRadius":65,"color":"#f6b069","attribute":"blast"}],"animation":{"frames":["animation/cannon-tower-attack-1","animation/cannon-tower-attack-2","animation/cannon-tower-attack-3","animation/cannon-tower-attack-4"],"fps":10},"directions":{"east":{"fps":10,"frames":["animation/cannon-tower-east-1","animation/cannon-tower-east-2","animation/cannon-tower-east-3","animation/cannon-tower-east-4"]},"west":{"fps":10,"frames":["animation/cannon-tower-west-1","animation/cannon-tower-west-2","animation/cannon-tower-west-3","animation/cannon-tower-west-4"]},"south":{"fps":10,"frames":["animation/cannon-tower-south-1","animation/cannon-tower-south-2","animation/cannon-tower-south-3","animation/cannon-tower-south-4"]},"north":{"fps":10,"frames":["animation/cannon-tower-north-1","animation/cannon-tower-north-2","animation/cannon-tower-north-3","animation/cannon-tower-north-4"]}}},"mage":{"name":"法师塔","cost":75,"asset":"mage-tower","levels":[{"range":135,"damage":10,"interval":0.8,"projectileSpeed":220,"projectileLifetime":3,"attack":"slow","slowDuration":1.8,"slowFactor":0.55,"color":"#80e8ff","attribute":"frost"},{"upgradeCost":60,"range":150,"damage":18,"interval":0.7,"projectileSpeed":260,"projectileLifetime":3,"attack":"slow","slowDuration":2.3,"slowFactor":0.45,"color":"#80e8ff","attribute":"frost"},{"upgradeCost":90,"range":155,"damage":23,"interval":0.7,"projectileSpeed":260,"projectileLifetime":3,"attack":"slow","slowDuration":2.3,"slowFactor":0.45,"color":"#80e8ff","attribute":"frost","nearbySlow":{"radius":46,"targets":2,"duration":1.25,"factor":0.8}}],"animation":{"frames":["animation/mage-tower-attack-1","animation/mage-tower-attack-2","animation/mage-tower-attack-3","animation/mage-tower-attack-4"],"fps":10},"directions":{"east":{"fps":10,"frames":["animation/mage-tower-east-1","animation/mage-tower-east-2","animation/mage-tower-east-3","animation/mage-tower-east-4"]},"west":{"fps":10,"frames":["animation/mage-tower-west-1","animation/mage-tower-west-2","animation/mage-tower-west-3","animation/mage-tower-west-4"]},"south":{"fps":10,"frames":["animation/mage-tower-south-1","animation/mage-tower-south-2","animation/mage-tower-south-3","animation/mage-tower-south-4"]},"north":{"fps":10,"frames":["animation/mage-tower-north-1","animation/mage-tower-north-2","animation/mage-tower-north-3","animation/mage-tower-north-4"]}}},"ballista":{"name":"弩炮塔","cost":100,"asset":"ballista-tower","unlockAt":3,"levels":[{"range":168,"damage":34,"interval":1.38,"attack":"pierce","attribute":"piercing","color":"#ffd889","armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":13,"targets":2,"secondaryDamage":0.45}},{"range":180,"damage":48,"interval":1.32,"attack":"pierce","attribute":"piercing","color":"#ffd889","upgradeCost":80,"armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":14,"targets":2,"secondaryDamage":0.45}},{"range":188,"damage":62,"interval":1.26,"attack":"pierce","attribute":"piercing","color":"#ffd889","upgradeCost":115,"armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":16,"targets":3,"secondaryDamage":0.45}}],"animation":{"fps":10,"frames":["animation/ballista-tower-east-1","animation/ballista-tower-east-2","animation/ballista-tower-east-3","animation/ballista-tower-east-4"]},"directions":{"east":{"fps":10,"frames":["animation/ballista-tower-east-1","animation/ballista-tower-east-2","animation/ballista-tower-east-3","animation/ballista-tower-east-4"]},"west":{"fps":10,"frames":["animation/ballista-tower-west-1","animation/ballista-tower-west-2","animation/ballista-tower-west-3","animation/ballista-tower-west-4"]},"south":{"fps":10,"frames":["animation/ballista-tower-south-1","animation/ballista-tower-south-2","animation/ballista-tower-south-3","animation/ballista-tower-south-4"]},"north":{"fps":10,"frames":["animation/ballista-tower-north-1","animation/ballista-tower-north-2","animation/ballista-tower-north-3","animation/ballista-tower-north-4"]}}},"flame":{"name":"喷火塔","cost":95,"asset":"flame-tower","unlockAt":4,"levels":[{"range":108,"damage":8,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","coneDegrees":50},{"range":113,"damage":10,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","upgradeCost":75,"coneDegrees":56},{"range":118,"damage":13,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","upgradeCost":105,"coneDegrees":75}],"animation":{"fps":10,"frames":["animation/flame-tower-east-1","animation/flame-tower-east-2","animation/flame-tower-east-3","animation/flame-tower-east-4"]},"directions":{"east":{"fps":10,"frames":["animation/flame-tower-east-1","animation/flame-tower-east-2","animation/flame-tower-east-3","animation/flame-tower-east-4"]},"west":{"fps":10,"frames":["animation/flame-tower-west-1","animation/flame-tower-west-2","animation/flame-tower-west-3","animation/flame-tower-west-4"]},"south":{"fps":10,"frames":["animation/flame-tower-south-1","animation/flame-tower-south-2","animation/flame-tower-south-3","animation/flame-tower-south-4"]},"north":{"fps":10,"frames":["animation/flame-tower-north-1","animation/flame-tower-north-2","animation/flame-tower-north-3","animation/flame-tower-north-4"]}}}},"enemies":{"goblin":{"name":"哥布林","sprite":"goblin","hp":55,"speed":45,"reward":12,"walk":{"frames":["animation/goblin-walk-1","animation/goblin-walk-2","animation/goblin-walk-3","animation/goblin-walk-4"],"fps":6},"damage":8,"attackInterval":1},"raider":{"name":"掠夺者","sprite":"raider","hp":95,"speed":56,"reward":17,"walk":{"frames":["animation/raider-walk-1","animation/raider-walk-2","animation/raider-walk-3","animation/raider-walk-4"],"fps":6},"damage":8,"attackInterval":1},"brute":{"name":"重甲兽人","sprite":"brute","hp":190,"speed":32,"reward":25,"walk":{"frames":["animation/brute-walk-1","animation/brute-walk-2","animation/brute-walk-3","animation/brute-walk-4"],"fps":6},"damage":8,"attackInterval":1}},"fordTrial":{"mapId":"double-fords","name":"双渡口试守","sideRaidVariantRoute":"north","initialCoins":190,"hpMultiplier":1,"enemyModifiers":{"goblin":{"hp":39}},"countdown":{"enabled":true,"firstWaveSeconds":8,"betweenWavesSeconds":5,"scaleWithSpeed":false},"waves":[{"gateRoute":"north","reward":105,"spawns":[{"enemy":"goblin","at":0},{"enemy":"goblin","at":0.48},{"enemy":"goblin","at":1},{"enemy":"goblin","at":2},{"enemy":"goblin","at":2.8},{"enemy":"goblin","at":3.4},{"enemy":"goblin","at":4.1},{"enemy":"raider","at":5.4}]},{"gateRoute":"north","reward":48,"spawns":[{"enemy":"brute","at":0},{"enemy":"brute","at":0.62},{"enemy":"goblin","at":6.5},{"enemy":"goblin","at":6.76},{"enemy":"goblin","at":7.01},{"enemy":"goblin","at":7.27},{"enemy":"goblin","at":7.52},{"enemy":"goblin","at":7.78},{"enemy":"goblin","at":8.04},{"enemy":"goblin","at":8.29},{"enemy":"goblin","at":8.55},{"enemy":"goblin","at":8.8},{"enemy":"goblin","at":9.06}],"timing":{"front":"brute","rear":"goblin"}},{"gateRoute":"north","reward":55,"spawns":[{"enemy":"goblin","at":0},{"enemy":"goblin","at":0.37},{"enemy":"goblin","at":0.74},{"enemy":"goblin","at":1.11},{"enemy":"goblin","at":1.48},{"enemy":"raider","at":1.75,"route":"south"},{"enemy":"goblin","at":1.85},{"enemy":"goblin","at":2.22},{"enemy":"goblin","at":2.59},{"enemy":"goblin","at":2.87,"route":"south"},{"enemy":"raider","at":3.14},{"enemy":"raider","at":3.51},{"enemy":"raider","at":3.88},{"enemy":"raider","at":3.99,"route":"south"},{"enemy":"raider","at":4.25},{"enemy":"brute","at":4.89},{"enemy":"goblin","at":5.11,"route":"south"},{"enemy":"goblin","at":5.45},{"enemy":"goblin","at":5.87},{"enemy":"goblin","at":6.29},{"enemy":"goblin","at":6.71}]}],"openings":{"north":[{"slot":0,"type":"barracks"},{"slot":1,"type":"ballista"}],"south":[{"slot":3,"type":"barracks"},{"slot":4,"type":"flame"}]}},"barracks":{"name":"兵营","cost":75,"count":3,"hp":120,"damage":14,"attackInterval":0.8,"respawnTime":6,"rallyRange":160,"blockRange":27,"speed":95,"upgrades":[{"upgradeCost":60,"hp":160,"damage":19},{"upgradeCost":85,"hp":185,"damage":22,"respawnTime":4}]},"actions":{"soldier":{"walk":{"fps":6,"frames":["animation/soldier-walk-1","animation/soldier-walk-2","animation/soldier-walk-3","animation/soldier-walk-4"]},"attack":{"fps":6,"frames":["animation/soldier-attack-1","animation/soldier-attack-2","animation/soldier-attack-3","animation/soldier-attack-4"]},"hit":{"fps":8,"frames":["animation/soldier-hit-1","animation/soldier-hit-2","animation/soldier-hit-3","animation/soldier-hit-4"]},"death":{"fps":6,"frames":["animation/soldier-death-1","animation/soldier-death-2","animation/soldier-death-3","animation/soldier-death-4"]}},"goblin":{"attack":{"fps":6,"frames":["animation/goblin-attack-1","animation/goblin-attack-2","animation/goblin-attack-3","animation/goblin-attack-4"]},"hit":{"fps":8,"frames":["animation/goblin-hit-1","animation/goblin-hit-2","animation/goblin-hit-3","animation/goblin-hit-4"]},"death":{"fps":6,"frames":["animation/goblin-death-1","animation/goblin-death-2","animation/goblin-death-3","animation/goblin-death-4"]}},"raider":{"attack":{"fps":6,"frames":["animation/raider-attack-1","animation/raider-attack-2","animation/raider-attack-3","animation/raider-attack-4"]},"hit":{"fps":8,"frames":["animation/raider-hit-1","animation/raider-hit-2","animation/raider-hit-3","animation/raider-hit-4"]},"death":{"fps":6,"frames":["animation/raider-death-1","animation/raider-death-2","animation/raider-death-3","animation/raider-death-4"]}},"brute":{"attack":{"fps":6,"frames":["animation/brute-attack-1","animation/brute-attack-2","animation/brute-attack-3","animation/brute-attack-4"]},"hit":{"fps":8,"frames":["animation/brute-hit-1","animation/brute-hit-2","animation/brute-hit-3","animation/brute-hit-4"]},"death":{"fps":6,"frames":["animation/brute-death-1","animation/brute-death-2","animation/brute-death-3","animation/brute-death-4"]}}},"base":{"name":"双渡口","tacticalUpgrades":true,"theme":"valley","cameraStart":[475,255],"routeGate":{"forkIndex":3,"mergeIndex":8,"x":385,"y":261,"bridges":{"north":[490,150],"south":[506,353]}},"path":[[-20,253],[115,253],[220,253],[300,253],[379,150],[571,150],[665,127],[757,132],[826,235],[1020,235]],"paths":{"north":[[-20,253],[115,253],[220,253],[300,253],[379,150],[571,150],[665,127],[757,132],[826,235],[1020,235]],"south":[[-20,253],[115,253],[220,253],[300,253],[377,353],[571,353],[663,353],[753,310],[826,235],[1020,235]]},"slots":[[375,85],[608,81],[660,246],[282,409],[601,294],[672,462],[914,140],[887,388]],"initialCoins":210,"initialLives":10,"hpMultiplier":1.14,"enemyModifiers":{"brute":{"damageReductionByAttribute":{"piercing":0.25}},"goblin":{"hp":30}},"goalRallyExclusion":130,"goalContact":{"x":930,"y":235,"radius":12},"killRewardMultiplier":0.68,"cleanWaveBonus":6,"countdown":{"enabled":true,"firstWaveSeconds":8,"betweenWavesSeconds":5,"scaleWithSpeed":false},"battleArt":{"backdrop":{"asset":"twin-fords","left":-100,"top":-165,"width":1200,"height":840},"units":"highland-unit-poses","impacts":"highland-hit-poses","upgrades":"highland-upgrade-parts"},"waves":[{"gateRoute":"north","reward":52,"spawns":[{"enemy":"goblin","at":0},{"enemy":"goblin","at":0.79},{"enemy":"goblin","at":1.58},{"enemy":"goblin","at":2.26},{"enemy":"goblin","at":3.08},{"enemy":"goblin","at":3.87},{"enemy":"raider","at":5.37},{"enemy":"goblin","at":5.95},{"enemy":"brute","at":7.04}]},{"gateRoute":"south","reward":55,"spawns":[{"enemy":"raider","at":0},{"enemy":"goblin","at":0.88},{"enemy":"goblin","at":1.23},{"enemy":"goblin","at":1.94},{"enemy":"brute","at":3.52},{"enemy":"goblin","at":3.77},{"enemy":"raider","at":4.05},{"enemy":"goblin","at":4.58},{"enemy":"goblin","at":6.24},{"enemy":"brute","at":7.48},{"enemy":"raider","at":7.92}]},{"gateRoute":"north","reward":59,"timing":{"front":"brute","rear":"goblin"},"spawns":[{"enemy":"brute","at":0},{"enemy":"brute","at":0.62},{"enemy":"raider","route":"south","at":4.03},{"enemy":"raider","route":"south","at":5.34},{"enemy":"goblin","at":5.75},{"enemy":"goblin","at":5.96},{"enemy":"goblin","at":6.17},{"enemy":"goblin","at":6.38},{"enemy":"goblin","at":6.59},{"enemy":"goblin","at":6.8},{"enemy":"goblin","at":7.01},{"enemy":"raider","at":8},{"enemy":"raider","at":8.73}]},{"gateRoute":"south","reward":63,"spawns":[{"enemy":"raider","at":0},{"enemy":"goblin","at":0.4},{"enemy":"goblin","at":0.85},{"enemy":"goblin","at":1.05},{"enemy":"goblin","at":2.03},{"enemy":"raider","route":"north","at":2.55},{"enemy":"brute","at":3.1},{"enemy":"goblin","at":4.03},{"enemy":"goblin","at":4.64},{"enemy":"raider","route":"north","at":5.11},{"enemy":"raider","at":5.61},{"enemy":"goblin","at":6.26},{"enemy":"goblin","at":6.91},{"enemy":"brute","at":7.44},{"enemy":"raider","at":8.13}]},{"gateRoute":"north","reward":69,"spawns":[{"enemy":"raider","at":0},{"enemy":"goblin","at":0.7},{"enemy":"goblin","at":0.85},{"enemy":"goblin","at":1.29},{"enemy":"goblin","at":1.75},{"enemy":"brute","at":2.16},{"enemy":"raider","at":2.87},{"enemy":"raider","route":"south","at":3.26},{"enemy":"goblin","at":3.69},{"enemy":"raider","route":"south","at":4.26},{"enemy":"goblin","at":4.65},{"enemy":"brute","route":"south","at":5.11},{"enemy":"goblin","at":5.5},{"enemy":"raider","route":"south","at":5.61},{"enemy":"raider","at":6.5},{"enemy":"goblin","at":7.07},{"enemy":"brute","at":7.74},{"enemy":"goblin","at":8.18},{"enemy":"brute","at":8.68}]}],"id":"double-fords"}};
+    return (function createFordsReplay(engine, content, base) {
+  const spawns = (enemy, times, route) => times.map(at => ({ enemy, at, ...(route ? { route } : {}) }));
+  const newWave = (index, units) => ({
+    ...base.waves[index], timing: { front: 'brute', rear: 'goblin' },
+    spawns: units.flat().sort((a, b) => a.at - b.at)
+  });
+  const formations = {
+    current: base.waves.slice(3),
+    opposed: [
+      newWave(3, [
+        spawns('brute', [0, .8]),
+        spawns('raider', [.2, 1.05, 2.8]),
+        spawns('raider', [2.6, 3.45], 'north'),
+        spawns('goblin', [5.75, 6.11, 6.47, 6.83, 8.05, 8.41, 8.77, 9.13])
+      ]),
+      newWave(4, [
+        spawns('brute', [0, .68, 1.36]),
+        spawns('raider', [.45, 1.2, 2.05]),
+        spawns('raider', [2.65, 3.35, 4.05], 'south'),
+        spawns('brute', [1.85], 'south'),
+        spawns('goblin', [7.85, 8.02, 8.19, 8.36, 8.53, 9.48, 9.65, 9.82, 9.99])
+      ])
+    ]
+  };
+
+  // Preserve both waves' total enemy counts, with one wave-four raider reassigned to the fixed side.
+  formations.compact = [
+    newWave(3, [
+      spawns('brute', [0, .75]),
+      spawns('raider', [.1, .98]),
+      spawns('raider', [1.85, 2.18, 2.52], 'north'),
+      spawns('goblin', [5.45, 5.68, 5.91, 6.14, 7.65, 7.88, 8.11, 8.34])
+    ]),
+    newWave(4, [
+      spawns('brute', [0, .68, 1.36]),
+      spawns('raider', [.45, 1.2, 2.05]),
+      spawns('raider', [.55, 2.05, 3.45], 'south'),
+      spawns('brute', [.9], 'south'),
+      spawns('goblin', [7.72, 7.86, 8, 8.14, 8.28, 8.42, 9.40, 9.54, 9.68])
+    ])
+  ];
+
+  const dt = 1 / 60;
+  const rules = { tileSize: 60, towers: content.towers, enemies: content.enemies };
+  let capture = null;
+  engine.install({
+    spawn(enemy) {
+      if (capture) capture.units.set(enemy, {
+        id: capture.units.size, type: enemy.a.sprite, fixed: !enemy.gateControlled, at: capture.time, route: enemy.route
+      });
+    },
+    move(state) {
+      if (!capture) return;
+      for (const enemy of state.enemies) {
+        const unit = capture.units.get(enemy);
+        unit.route = enemy.route;
+        if (enemy.d >= state.routeGate.forkDistance) unit.fork ??= capture.time;
+        if (enemy.d >= bridgeDistances[enemy.route].bank && !enemy.remove) unit.bank ??= capture.time;
+        if (enemy.d >= bridgeDistances[enemy.route].mid && !enemy.remove) unit.bridge ??= capture.time;
+      if (enemy.blockedBy && enemy.d >= state.routeGate.forkDistance) unit.block ??= capture.time;
+      }
+    }
+  });
+
+  const bridgeDistances = Object.fromEntries(Object.entries(base.paths).map(([route,path]) => {
+    const bridge = base.routeGate.bridges[route];
+    const distanceToBank = path.slice(1,5).reduce((sum, point, i) =>
+      sum + Math.hypot(point[0] - path[i][0], point[1] - path[i][1]), 0);
+    return [route, { bank: distanceToBank, mid: distanceToBank + Math.hypot(bridge[0] - path[4][0], bridge[1] - path[4][1]) }];
+  }));
+
+  const initial = [
+    [[3, 'barracks'], [4, 'flame']],
+    [[0, 'barracks'], [1, 'ballista']]
+  ];
+  const plans = {
+    merge: { third: [[2,'cannon']], buys: [[],[]] },
+    north: { third: [[2,'archer']], buys: [[[1,'upgrade']],[[6,'ballista']]] },
+    south: { third: [[2,'archer']], buys: [[[4,'upgrade']],[[5,'cannon']]] },
+    both: { third: [[2,'archer']], buys: [[[1,'upgrade'],[4,'upgrade']],[]] },
+    lean: { third: [[2,'archer']], buys: [[],[]] },
+    repair: { third: [[2,'archer']], buys: [[],[[6,'archer']]] }
+  };
+
+  function setup(formation) {
+    const waves = [...base.waves.slice(0, 3), ...formations[formation]];
+    const level = { ...base, waves };
+    return engine.createDefenseState(3, { ...level, cells: [], obstacles: [], waves: waves.length }, level);
+  }
+
+  function buy(game, items) {
+    const before = game.coins;
+    const list = items.map(([slot, type]) => {
+      const owned = game.towers.find(tower => tower.slot === slot);
+      const coins = game.coins;
+      const result = type === 'barracks' ? engine.buildBarracks(game, slot, content.barracks)
+        : type === 'upgrade' ? engine.upgradeTower(game, owned, content.towers)
+        : engine.buildTower(game, slot, type, content.towers);
+      if (!result.ok) throw new Error(`第 ${game.wave + 1} 波 ${slot} ${type} ${result.reason}`);
+      return { slot, type: type === 'upgrade' ? owned.type : type, level: type === 'upgrade' ? owned.level + 1 : 1, cost: coins - game.coins };
+    });
+    return { before, spent: before - game.coins, list };
+  }
+
+  function play(game, choice, items, { frames = false, speed = 1, previewAt = Infinity } = {}) {
+    const budget = buy(game, items);
+    const wave = game.levelConfig.waves[game.wave];
+    const livesBefore = game.lives;
+    const prep = game.countdown;
+    const towers = [...game.barracks.map(b => ({ slot: b.slot, type: 'barracks', level: b.level + 1, rally: b.rally })),
+      ...game.towers.map(t => ({ slot: t.slot, type: t.type, level: t.level + 1 }))];
+    // The production countdown runs in real time. The battle simulation uses the shared 60-Hz substep.
+    while (game.countdown > dt + 1e-7) engine.advanceDefenseGame(game, dt, { ...rules, speed });
+    if (!engine.beginDefenseWave(game)) throw new Error('无法开波');
+    const info = { time: 0, units: new Map() };
+    const kills = [], multi = [], replay = [], leaks = { north: 0, south: 0 };
+    const windows = { split: [], ideal: [] };
+    const startRoute = game.routeGate.route;
+    let openThrough = null, turn = null, settled = null, stocks = [], attackers = [], nextFrame = 0, readyStart = null, bestUntil = null;
+    const frontCount = wave.spawns.filter(unit => !unit.route && unit.enemy === 'brute').length;
+    capture = info;
+
+    for (let tick = 0; game.phase === 'wave' && !game.done; tick++) {
+      if (tick > 60 * 160) throw new Error('回放超时');
+      const t = info.time;
+      const available = engine.defenseGateAvailable(game);
+      const previewing = Array.isArray(previewAt)
+        ? previewAt.some(([start, end]) => t + 1e-8 >= start && (end === null || t < end - 1e-8))
+        : t + 1e-8 >= previewAt;
+      const active = game.enemies.filter(unit => unit.gateControlled);
+      const movable = game.queue.filter(unit => !unit.route).length
+        + active.filter(unit => engine.enemyBeforeDefenseFork(unit, game.routeGate)).length;
+      const crossed = [...info.units.values()].filter(unit => !unit.fixed && unit.fork !== undefined);
+      const locked = active.length + game.queue.filter(unit => !unit.route).length - movable;
+      const ready = available && crossed.filter(unit => unit.type === 'brute').length === frontCount
+        && !crossed.some(unit => unit.type === 'goblin');
+      if (available) openThrough = t;
+      if (available && locked) windows.split.push(t);
+      if (ready) {
+        windows.ideal.push(t);
+        readyStart ??= t;
+        bestUntil = t;
+      }
+      if (!turn && (typeof choice === 'number' && t + 1e-8 >= choice
+          || choice === 'early' && t + 1e-8 >= 1
+          || choice === 'late' && available && locked > 0 && crossed.some(unit => unit.type === 'goblin')
+          || choice === 'split' && ready)) {
+        if (engine.switchDefenseRouteGate(game)) turn = { t, route: game.routeGate.route, locked, movable };
+        else if (typeof choice === 'number') turn = { t, rejected: true };
+      }
+      if (frames && t + 1e-8 >= nextFrame) {
+        nextFrame += .1;
+        replay.push([t, game.lives, game.coins, available && !game.routeGate.used ? locked : -1, movable, game.routeGate.route, ready, game.enemies.map(enemy => {
+          const point = engine.positionAlongPath(game.l.paths[enemy.route], enemy.d);
+          return [info.units.get(enemy).id, Math.round(point.x), Math.round(point.y), Math.round(100 * enemy.hp / enemy.max), Boolean(enemy.blockedBy)];
+        }), attackers, stocks]);
+        attackers = [];
+        stocks = [];
+      }
+      const step = available && !turn && previewing ? dt / 2 : dt;
+      info.time += step;
+      engine.stepDefenseGame(game, step, rules, event => {
+        if (event.kind === 'goal-contact') {
+          leaks[event.contact.route]++;
+          if (frames) stocks.push([event.contact.route, game.lives]);
+        }
+        if ((event.kind === 'hit' || event.kind === 'soldier-hit') && event.hit?.kind === 'enemy-defeated') {
+          const unit = info.units.get(event.target);
+          const type = event.towerType || 'barracks';
+          const point = engine.positionAlongPath(game.l.paths[event.target.route], event.target.d);
+          kills.push({ t: info.time, route: unit.route, type, enemy: unit.type });
+          if (frames) attackers.push([type, Math.round(point.x), Math.round(point.y), 1]);
+        }
+        if (event.kind === 'multi-kill') {
+          multi.push({ t: info.time, type: event.towerType, count: event.count, slot: event.sourceSlot });
+          if (frames) attackers.push([event.towerType, Math.round(event.impact.x), Math.round(event.impact.y), event.count]);
+        }
+        if (event.kind === 'wave-ended' || event.kind === 'finished') settled = event;
+      });
+    }
+    if (frames) replay.push([info.time, game.lives, game.coins, -1, 0, game.routeGate.route, false, [], attackers, stocks]);
+    capture = null;
+    const maxAttack = multi.reduce((best, event) => !best || event.count > best.count ? event : best, null);
+    const peak = Math.max(0, ...kills.map((kill, i) => kills.slice(i).filter(next => next.t - kill.t <= .8 + 1e-8).length));
+    const intervals = times => times.reduce((runs, t) => {
+      const last = runs.at(-1);
+      if (last && t - last[1] < dt * 1.5) last[1] = t;
+      else runs.push([t, t]);
+      return runs;
+    }, []);
+    return {
+      wave: game.wave, budget, prep, livesBefore, lives: game.lives, endCoins: game.coins, leaks, towers,
+      startRoute, turn, openThrough, ideal: intervals(windows.ideal), split: intervals(windows.split), duration: info.time, readyStart, bestUntil,
+      arrivals: [...info.units.values()], firstKill: kills[0]?.t, lastKill: kills.at(-1)?.t, kills: kills.length, peak,
+      maxAttack, multi, supply: settled?.baseReward ?? 0, clean: settled?.bonus ?? 0, won: settled?.win ?? false,
+      ...(frames ? { replay } : {})
+    };
+  }
+
+  function simulate(formation, plan, choices, { frames = false, speed = 1, debug = false, previews = [] } = {}) {
+    const layout = plans[plan], game = setup(formation);
+    const start = [
+      play(game, 1, initial[0], { speed }),
+      play(game, 'keep', initial[1], { speed }),
+      play(game, 11.75, layout.third, { speed })
+    ];
+    const fourth = play(game, choices[0], layout.buys[0], { frames, speed, previewAt: previews[0] });
+    const fifth = game.done ? null : play(game, choices[1], layout.buys[1], { frames, speed, previewAt: previews[1] });
+    return { ...(debug ? { start } : {}), fourth, fifth };
+  }
+  return { base, formations, plans, simulate };
+})( (function fordEngine() {
+  const originalSpawn = spawnDefenseEnemy;
+  const originalAdvanceEnemies = advanceDefenseEnemies;
+  return {
+    buildBarracks, buildTower, upgradeTower, createDefenseState, advanceDefenseGame,
+    beginDefenseWave, defenseGateAvailable, enemyBeforeDefenseFork, switchDefenseRouteGate,
+    positionAlongPath, stepDefenseGame,
+    install(instrument) {
+      spawnDefenseEnemy = (...args) => {
+        const enemy = originalSpawn(...args);
+        instrument.spawn(enemy);
+        return enemy;
+      };
+      advanceDefenseEnemies = (...args) => {
+        const contacts = originalAdvanceEnemies(...args);
+        instrument.move(args[0]);
+        return contacts;
+      };
+    }
+  };
+})(), content, content.base);
+  })();
+// Replay controls and the map are painted on the same stage.
+const { base, formations, simulate } = MODEL;
+const board = document.querySelector('#board');
+const ctx = board.getContext('2d');
+const colors = { ink:'#f2e8cd', dim:'#bcbaa3', gold:'#efc471', north:'#94d4ec', south:'#c0df8c', raid:'#ff966f' };
+const routes = { north:'北', south:'南' };
+const names = { archer:'箭', barracks:'兵', cannon:'炮', ballista:'弩', flame:'火' };
+const fullNames = { archer:'箭塔', barracks:'兵营', cannon:'火炮', ballista:'弩炮', flame:'喷火' };
+const formationOptions = { current:'现行队形', opposed:'双桥夹击', compact:'密队冲锋' };
+const planOptions = { merge:'合流火炮', north:'北桥重点', south:'南桥重点', both:'两桥覆盖', lean:'暂缓投资', repair:'漏后补防' };
+const guides = [
+  { name:'双桥接敌', title:'第 4 波 · 两桥接敌', copy:'看南桥主力与北侧红旗接近桥口。先保留原路，再试一次提早把主力拨到北桥。', plan:'south', wave:0 },
+  { name:'重甲过线', title:'第 5 波 · 拨轻兵、留重甲', copy:'北桥用弩炮打重甲，南桥兵营截队，喷火收密集轻兵。等重甲过线再拨闸，观察单次连杀。', plan:'north', wave:1 },
+  { name:'固定补给', title:'第 5 波 · 漏怪后补北桥', copy:'第 4 波保留原路，南桥漏 1 名。结算补给 63 金币，下一波花 60 在城堡北侧补箭塔。可切到「暂缓投资」对比。', plan:'repair', wave:1 }
+];
+
+const state = {
+  formation:'opposed', plan:'north', guide:1, wave:1, choices:['split','keep'], previews:[[],[]],
+  speed:1, playing:false, t:0, preview:false, message:'', model:null
+};
+const cache = new Map();
+const hitAreas = [];
+let last = 0;
+
+function recompute() {
+  const key = JSON.stringify([state.formation,state.plan,state.choices,state.previews]);
+  if (!cache.has(key)) {
+    if (cache.size >= 24) cache.delete(cache.keys().next().value);
+    cache.set(key,simulate(state.formation,state.plan,state.choices,{frames:true,previews:state.previews}));
+  }
+  state.model=cache.get(key);
+  if (state.wave && !state.model.fifth) state.wave=0;
+}
+function run() { return state.wave ? state.model.fifth : state.model.fourth; }
+function reset() {
+  state.choices=[state.guide===1 && state.formation!=='current' ? 'split' : 'keep','keep'];
+  state.previews=[[],[]]; state.t=0; state.playing=false; state.preview=false; state.message='';
+  recompute();
+}
+function selectGuide(index) {
+  Object.assign(state,{guide:index,formation:'opposed',plan:guides[index].plan,wave:guides[index].wave});
+  reset();
+}
+function changeWave(index) {
+  if (index===state.wave || (index===1&&!state.model.fifth)) return;
+  stopPreview(); state.wave=index; state.t=0; state.playing=false; state.message='';
+}
+function framesAt(result) {
+  const frames=result.replay;
+  let i=Math.min(Math.floor((state.t + 1e-7)*10),frames.length-1);
+  while (i>0 && frames[i][0]>state.t+1e-7) i--;
+  while (i+1<frames.length && frames[i+1][0]<state.t+1e-7) i++;
+  return [frames[i],frames[i+1]??frames[i],i];
+}
+function stopPreview() {
+  if (!state.preview) return;
+  state.previews[state.wave].at(-1)[1]=state.t;
+  state.preview=false;
+  recompute();
+}
+function togglePreview() {
+  if (state.preview) return stopPreview();
+  const [frame]=framesAt(run());
+  if (frame[3]<0) return;
+  state.choices[state.wave]='keep';
+  state.previews[state.wave].push([state.t,null]); state.preview=true;
+  recompute();
+}
+function confirm() {
+  if (!state.preview || framesAt(run())[0][3]<0) return;
+  state.choices[state.wave]=state.t;
+  state.previews[state.wave].at(-1)[1]=state.t;
+  state.preview=false;
+  recompute();
+  const turn=run().turn;
+  state.message=turn?.rejected
+    ? '主力已过岔口，拨闸窗口已关闭'
+    : `${routes[turn.route]}桥改道 ${turn.movable} · 原桥锁定 ${turn.locked} · 红旗侧袭照常`;
+}
+function cue(choice, playing = true) {
+  stopPreview();
+  state.choices[state.wave]=choice;
+  state.previews[state.wave]=[];
+  state.t=0; state.playing=playing; state.message='';
+  recompute();
+}
+function togglePlay() {
+  if (state.t>=run().duration) { state.t=0; state.message=''; }
+  state.playing=!state.playing;
+}
+
+function box(x,y,w,h,fill,stroke,r=10) {
+  ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fillStyle=fill; ctx.fill();
+  if (stroke) { ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke(); }
+}
+function label(value,x,y,size=15,color=colors.ink,align='left',weight=500) {
+  ctx.font=`${weight} ${size}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif`;
+  ctx.textAlign=align; ctx.textBaseline='middle'; ctx.fillStyle=color; ctx.fillText(value,x,y);
+}
+function wrap(value,x,y,maxWidth,size=14,line=19) {
+  ctx.font=`500 ${size}px "PingFang SC",sans-serif`;
+  let row='';
+  for (const char of value) {
+    if (ctx.measureText(row+char).width>maxWidth) { label(row,x,y,size,colors.dim); y+=line; row=''; }
+    row+=char;
+  }
+  if (row) label(row,x,y,size,colors.dim);
+}
+function button(value,x,y,w,h,action,{ active=false, disabled=false }={}) {
+  box(x,y,w,h,disabled?'#1e2a22':active?'#405341':'#26382d',active?'#aab780':'#425748',7);
+  label(value,x+w/2,y+h/2,14,disabled?'#7e877c':active?'#f6dea2':colors.ink,'center',650);
+  if (!disabled) hitAreas.push({x,y,w,h,action});
+}
+function buttons(items,x,y,w,h,gap=5) {
+  const width=(w-gap*(items.length-1))/items.length;
+  items.forEach(([caption,callback,style],index)=>button(caption,x+index*(width+gap),y,width,h,callback,style));
+}
+
+const px=x=>46+(x+20)*.59;
+const py=y=>122+(y-64)*.52;
+function routeLine(path) {
+  ctx.beginPath();
+  path.forEach(([x,y],i)=>i ? ctx.lineTo(px(x),py(y)) : ctx.moveTo(px(x),py(y)));
+}
+function drawMap(result,frame,next,index) {
+  const [frameTime,lives,coins,locked,movable,mainRoute,ready,units]=frame;
+  const wave=formations[state.formation][state.wave];
+  box(18,106,648,270,'#223629','#48604a',12);
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(19,107,646,268,11); ctx.clip();
+  ctx.beginPath();
+  ctx.moveTo(285,96); ctx.bezierCurveTo(340,143,295,201,343,229); ctx.bezierCurveTo(383,257,328,320,396,387);
+  ctx.strokeStyle='#284d4c'; ctx.lineWidth=48; ctx.stroke();
+  ctx.strokeStyle='#376468'; ctx.lineWidth=34; ctx.stroke();
+  ctx.strokeStyle='#4b7373'; ctx.lineWidth=1.5; ctx.stroke();
+  for(const [route,path] of Object.entries(base.paths)){
+    for (const [width,color] of [[18,'#20291e'],[13,'#9a8259'],[8,'#c5ad7c']]){
+      routeLine(path); ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+    }
+    if(mainRoute===route||wave.spawns.some(unit=>unit.route===route)){
+      ctx.setLineDash(mainRoute===route?[1,10]:[4,8]);routeLine(path);ctx.lineWidth=2;
+      ctx.strokeStyle=mainRoute===route?colors[route]:colors.raid;ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+  for (const [route,[x,y]] of Object.entries(base.routeGate.bridges)) {
+    box(px(x)-26,py(y)-10,52,20,'#534632','#b19563',3);
+    for(let offset=-21;offset<=21;offset+=7){
+      ctx.fillStyle='#866c47';ctx.fillRect(px(x)+offset,py(y)-8,2,16);
+    }
+    label(`${routes[route]}桥`,px(x),py(y)-24,14,colors[route],'center',700);
+  }
+  const gateX=px(base.paths.north[3][0]),gateY=py(base.paths.north[3][1]);
+  ctx.beginPath(); ctx.moveTo(gateX,gateY-17);ctx.lineTo(gateX,gateY+17);
+  ctx.strokeStyle=ready?'#fbe094':'#e8c984';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+  label('岔口线',gateX,gateY+29,13,colors.gold,'center',650);
+  box(px(945)-17,py(235)-19,33,33,'#544639','#b49a71',5);
+  label('城',px(945),py(235)-3,17,colors.ink,'center',700);
+
+  for (const [slot,[x,y]] of base.slots.entries()) {
+    const built=result.towers.find(tower=>tower.slot===slot);
+    box(px(x)-12,py(y)-12,24,24,built?'#354c37':'#344137',built?'#c5b58b':'#69765e',5);
+    if(built)label(names[built.type],px(x),py(y),15,colors.ink,'center',650);
+    if(built?.level>1)label(`↑${built.level}`,px(x)+17,py(y)+3,11,colors.gold);
+    if(built?.rally){
+      const {x:rx,y:ry}=built.rally;
+      ctx.fillStyle=colors.south;ctx.fillRect(px(rx)-3,py(ry)-3,6,6);
+    }
+  }
+
+  const types=result.arrivals;
+  const nextUnits=new Map(next[7].map(unit=>[unit[0],unit]));
+  const progress=Math.min(1,Math.max(0,(state.t-frameTime)/Math.max(.001,next[0]-frameTime)));
+  for(const [id,x,y,hp,blocked] of units){
+    const unit=types[id];
+    const [,futureX,futureY]=nextUnits.get(id)??[];
+    const screenX=px(x+(futureX===undefined?0:(futureX-x)*progress));
+    const screenY=py(y+(futureY===undefined?0:(futureY-y)*progress));
+    const radius=unit.type==='brute'?8:unit.type==='raider'?6:4.5;
+    const fill=unit.fixed?colors.raid:unit.type==='brute'?'#e2cfb9':'#f6dc8b';
+    ctx.beginPath();
+    if (unit.type==='brute') ctx.roundRect(screenX-radius,screenY-radius,2*radius,2*radius,3);
+    else ctx.arc(screenX,screenY,radius,0,Math.PI*2);
+    ctx.fillStyle=fill; ctx.fill();ctx.strokeStyle=blocked?'#f6f0dc':'#3b3125';ctx.lineWidth=blocked?2:1;ctx.stroke();
+    if (hp<100) { ctx.fillStyle='#3b2920';ctx.fillRect(screenX-6,screenY-radius-5,12,2);ctx.fillStyle='#a9d777';ctx.fillRect(screenX-6,screenY-radius-5,12*Math.max(0,hp)/100,2); }
+    if (unit.fixed) { ctx.fillStyle='#f37054';ctx.fillRect(screenX-1,screenY-radius-8,7,4); }
+  }
+
+  for (const sample of result.replay.slice(Math.max(0,index-4),index+1)) {
+    const age=state.t-sample[0];
+    for (const [type,x,y,count] of sample[8]) {
+      ctx.globalAlpha=Math.max(0,1-age/.48);
+      ctx.beginPath();ctx.arc(px(x),py(y),4+age*(count>1?37:16),0,Math.PI*2);
+      ctx.strokeStyle=type==='flame'?colors.raid:colors.gold;ctx.lineWidth=count>1?3:1.5;ctx.stroke();
+      if(count>1) label(`${fullNames[type]} ×${count}`,px(x),py(y)-18-age*12,14,colors.ink,'center',700);
+    }
+  }
+  ctx.globalAlpha=1;
+  const arrivalHint=wave.spawns.reduce((tally,unit)=>{
+    if(unit.route) tally.raid++;
+    else if(unit.enemy==='brute') tally.heavy++;
+    else if(unit.enemy==='goblin') tally.light++;
+    return tally;
+  },{ raid:0,heavy:0,light:0 });
+  label(`■ 重甲 ${arrivalHint.heavy}    ● 轻兵 ${arrivalHint.light}    ⚑ 固定侧袭 ${arrivalHint.raid}`,35,350,13,colors.ink);
+  label(`金币 ${coins}   ♥ ${lives}`,643,350,14,colors.ink,'right',680);
+  if(state.preview){
+    box(29,113,313,29,'#26372b','#ccb77a',6);
+    const target=mainRoute==='north'?'south':'north';
+    label(`0.5× 预览 · 锁定 ${Math.max(0,locked)} · ${movable} 可拨往${routes[target]}桥`,42,128,14,colors.gold);
+  }
+  ctx.restore();
+}
+
+function render() {
+  hitAreas.length=0;
+  ctx.fillStyle='#15221a';ctx.fillRect(0,0,960,528);
+  label('双渡口',18,27,26,colors.ink,'left',720);
+  label('后两波 · 队形与拨闸对照',112,29,15,colors.gold,'left',640);
+  label('规则回放原型',943,29,14,colors.dim,'right');
+  buttons(Object.entries(formationOptions).map(([key,value])=>[value,()=>{state.formation=key;reset();},{active:key===state.formation}]),18,54,312,43);
+  buttons(['第 4 波','第 5 波'].map((value,index)=>[value,()=>changeWave(index),{active:state.wave===index,disabled:index===1&&!state.model.fifth}]),342,54,175,43);
+  buttons(guides.map((guide,index)=>[guide.name,()=>selectGuide(index),{active:state.guide===index}]),677,54,265,43);
+
+  const result=run();
+  const [frame,next,index]=framesAt(result);
+  drawMap(result,frame,next,index);
+  const ended=state.t>=result.duration;
+  const locked=frame[3], ready=frame[6], turn=result.turn;
+  const confirmed=turn&&!turn.rejected&&state.t+1e-7>=turn.t;
+  const routeText=state.message||(confirmed
+    ? `${routes[turn.route]}桥改道 ${turn.movable} · 原桥锁定 ${turn.locked}`
+    : locked<0 ? '主力过线，拨闸窗口已关闭' : ready ? '重甲已过线 · 轻兵仍可改道'
+      : frame[3]>0 ? `岔口已锁定 ${locked} · 还有 ${frame[4]} 可改道`
+        : `主力默认走${routes[result.startRoute]}桥 · ${frame[4]} 可改道`);
+  label(routeText,21,395,15,ready?colors.gold:colors.dim);
+  label(`${state.t.toFixed(1)} / ${result.duration.toFixed(1)} 战斗秒`,663,395,13,colors.ink,'right');
+  box(21,409,642,7,'#334638',null,3);
+  if(state.t>0) box(21,409,Math.min(642,642*state.t/result.duration),7,colors.gold,null,3);
+  hitAreas.push({x:21,y:400,w:650,h:26,action:x=>{
+    stopPreview();
+    state.playing=false;
+    state.t=run().duration*Math.max(0,Math.min(1,(x-21)/642));
+    state.message='';
+  }});
+  buttons([
+    [state.playing?'暂停':ended?'再播':'播放',togglePlay,{active:state.playing}],
+    [state.speed===1?'速度 1×':'速度 2×',()=>{state.speed=state.speed===1?2:1;},{active:state.speed===2}],
+    [state.preview?'结束预览':'预览 0.5×',togglePreview,{active:state.preview,disabled:locked<0&&!state.preview}],
+    ['确认拨闸',confirm,{active:state.preview,disabled:!state.preview||locked<0}],
+    ['重置本波',()=>cue('keep',false),{}]
+  ],18,430,648,54,7);
+  buttons([
+    ['保留原路',()=>cue('keep'),{}],['提前拨闸',()=>cue('early'),{}],
+    ['重甲过线后拨',()=>cue('split'),{disabled:state.formation==='current'}],
+    ['轻兵过线后拨',()=>cue('late'),{}]
+  ],18,490,648,31,7);
+
+  box(677,106,265,415,'#1d2e23','#48604a',12);
+  label(guides[state.guide].title,691,126,16,colors.ink,'left',700);
+  wrap(guides[state.guide].copy,691,148,236);
+  label('布防对照',691,217,15,colors.dim,'left',650);
+  const plans=Object.entries(planOptions);
+  for(let row=0;row<2;row++) buttons(plans.slice(row*3,row*3+3).map(([key,value])=>
+    [value,()=>{state.plan=key;reset();},{active:key===state.plan}]),690,232+row*43,239,39);
+  label(`波前 ${result.budget.before} 金 · 本波花 ${result.budget.spent} 金`,692,335,14,colors.gold);
+  const buys=result.budget.list.map(item=>`${fullNames[item.type]} ${item.level>1?`↑${item.level}`:'+建'}`).join(' · ');
+  label(buys||'沿用前波布防',692,356,13,colors.dim);
+  if(state.wave && state.model.fourth.supply) label(`上一波固定补给 +${state.model.fourth.supply}`,692,378,13,colors.dim);
+
+  box(690,394,239,113,'#26392b','#536b53',8);
+  label(ended?'本波战果':'波末可比较',703,414,16,colors.ink,'left',700);
+  if(ended){
+    label(`北桥漏 ${result.leaks.north}  ·  南桥漏 ${result.leaks.south}  ·  余命 ${result.lives}`,703,440,14,colors.ink);
+    label(`0.8 秒内最多 ${result.peak} 击杀`,703,463,14,colors.gold);
+    label(result.maxAttack?`${fullNames[result.maxAttack.type]}单次 ${result.maxAttack.count} 杀`:`单次攻击最多 ${result.kills?1:0} 杀`,703,485,14,colors.dim);
+  }else{
+    label('各桥漏怪 · 城堡余命',703,445,14,colors.dim);
+    label('集中击杀 · 单次攻击连杀',703,471,14,colors.dim);
+  }
+}
+function animate(now) {
+  let dt=Math.min(.05,(now-last)/1000);
+  if(!last)dt=0;
+  last=now;
+  if(state.playing){
+    const result=run();
+    state.t=Math.min(result.duration,state.t+dt*(state.preview ? .5 : state.speed));
+    if(state.preview&&framesAt(result)[0][3]<0) stopPreview();
+    if(state.t>=run().duration) state.playing=false;
+    render();
+  }
+  requestAnimationFrame(animate);
+}
+board.addEventListener('pointerup', event=>{
+  const bounds=board.getBoundingClientRect();
+  const rotated=matchMedia('(orientation:portrait) and (pointer:coarse)').matches;
+  const x=(rotated?(event.clientY-bounds.top)/bounds.height:(event.clientX-bounds.left)/bounds.width)*960;
+  const y=(rotated?(bounds.right-event.clientX)/bounds.width:(event.clientY-bounds.top)/bounds.height)*528;
+  const control=hitAreas.find(area=>x>=area.x&&x<=area.x+area.w&&y>=area.y&&y<=area.y+area.h);
+  if(control){control.action(x,y);render();}
+});
+board.addEventListener('keydown',event=>{
+  const action={ ' ':togglePlay, p:togglePreview, Enter:confirm, r:reset }[event.key];
+  if(action){event.preventDefault();action();render();}
+});
+reset();
+render();
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>

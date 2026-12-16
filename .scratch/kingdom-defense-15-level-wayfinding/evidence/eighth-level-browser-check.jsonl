@@ -1,0 +1,2 @@
+{"repair":false,"waves":[{"wave":1,"lives":10,"coins":221,"barrier":0,"done":false},{"wave":2,"lives":10,"coins":315,"barrier":0,"done":false},{"wave":3,"lives":8,"coins":401,"barrier":0,"done":false},{"wave":4,"lives":5,"coins":496,"barrier":0,"done":true}],"errors":[]}
+{"repair":true,"waves":[{"wave":1,"lives":10,"coins":181,"barrier":120,"done":false},{"wave":2,"lives":10,"coins":275,"barrier":100,"done":false},{"wave":3,"lives":10,"coins":349,"barrier":40,"done":false},{"wave":4,"lives":8,"coins":423,"barrier":0,"done":true}],"errors":[]}

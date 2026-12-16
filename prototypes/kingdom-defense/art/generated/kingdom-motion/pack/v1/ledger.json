@@ -1,0 +1,101 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-motion",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T15:38:46.000Z",
+  "run": {
+    "wallClockMs": 275021,
+    "byStep": {
+      "image": {
+        "calls": 6,
+        "attempts": 6
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "goblin-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 128528,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1813,
+        "outputTokens": 1650,
+        "totalTokens": 3463
+      }
+    },
+    {
+      "step": "image",
+      "target": "raider-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 133579,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1792,
+        "outputTokens": 1650,
+        "totalTokens": 3442
+      }
+    },
+    {
+      "step": "image",
+      "target": "brute-walk",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 136521,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1773,
+        "outputTokens": 1650,
+        "totalTokens": 3423
+      }
+    },
+    {
+      "step": "image",
+      "target": "archer-tower-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 135267,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1732,
+        "outputTokens": 1650,
+        "totalTokens": 3382
+      }
+    },
+    {
+      "step": "image",
+      "target": "cannon-tower-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 121733,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1790,
+        "outputTokens": 1650,
+        "totalTokens": 3440
+      }
+    },
+    {
+      "step": "image",
+      "target": "mage-tower-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 137330,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1712,
+        "outputTokens": 1650,
+        "totalTokens": 3362
+      }
+    }
+  ]
+}

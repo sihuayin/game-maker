@@ -1,0 +1,1 @@
+Citadel phone timing: foreground stalls, hidden/closed time, bounded windows, cold restore and legacy gaps passed.

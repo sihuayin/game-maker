@@ -1,0 +1,281 @@
+{
+  "method": "Actual earned9/15/18/20 wave3 maximum-object snapshots. Exact canvas trace equality in normal/reduced/planning variants. Count calls deterministically; CPU timings use no-op canvas and exclude raster/GPU, not phone FPS. Source UI hide/cold resume.",
+  "renderRows": [
+    {
+      "updateP95": 0.6682079999991402,
+      "saveP95": 3.868416999999681,
+      "saveBytes": 49190,
+      "level": 9,
+      "enemies": 54,
+      "bullets": 21,
+      "effects": 94,
+      "rows": [
+        {
+          "reduced": false,
+          "planning": false,
+          "operations": 6069
+        },
+        {
+          "reduced": false,
+          "planning": true,
+          "operations": 4622
+        },
+        {
+          "reduced": true,
+          "planning": false,
+          "operations": 6324
+        },
+        {
+          "reduced": true,
+          "planning": true,
+          "operations": 4622
+        }
+      ],
+      "measurements": [
+        {
+          "name": "baseline",
+          "calls": {
+            "commandCoverage": 4,
+            "threats": 4
+          },
+          "p50": 0.7237920000006852,
+          "p95": 1.0375829999993584
+        },
+        {
+          "name": "current",
+          "calls": {
+            "commandCoverage": 1,
+            "threats": 1
+          },
+          "p50": 0.7264580000010028,
+          "p95": 1.0364580000004935
+        }
+      ]
+    },
+    {
+      "updateP95": 0.6262499999993452,
+      "saveP95": 3.954791000000114,
+      "saveBytes": 45169,
+      "level": 15,
+      "enemies": 24,
+      "bullets": 26,
+      "effects": 55,
+      "rows": [
+        {
+          "reduced": false,
+          "planning": false,
+          "operations": 6655
+        },
+        {
+          "reduced": false,
+          "planning": true,
+          "operations": 4603
+        },
+        {
+          "reduced": true,
+          "planning": false,
+          "operations": 6591
+        },
+        {
+          "reduced": true,
+          "planning": true,
+          "operations": 4603
+        }
+      ],
+      "measurements": [
+        {
+          "name": "baseline",
+          "calls": {
+            "commandCoverage": 4,
+            "threats": 4
+          },
+          "p50": 0.7023340000014286,
+          "p95": 1.0690420000009908
+        },
+        {
+          "name": "current",
+          "calls": {
+            "commandCoverage": 1,
+            "threats": 1
+          },
+          "p50": 0.6712920000009035,
+          "p95": 0.9277089999995951
+        }
+      ]
+    },
+    {
+      "updateP95": 1.780917000000045,
+      "saveP95": 4.666124999999738,
+      "saveBytes": 53551,
+      "level": 18,
+      "enemies": 75,
+      "bullets": 42,
+      "effects": 42,
+      "rows": [
+        {
+          "reduced": false,
+          "planning": false,
+          "operations": 6901
+        },
+        {
+          "reduced": false,
+          "planning": true,
+          "operations": 4618
+        },
+        {
+          "reduced": true,
+          "planning": false,
+          "operations": 7146
+        },
+        {
+          "reduced": true,
+          "planning": true,
+          "operations": 4618
+        }
+      ],
+      "measurements": [
+        {
+          "name": "baseline",
+          "calls": {
+            "commandCoverage": 4,
+            "threats": 4
+          },
+          "p50": 1.0360410000012052,
+          "p95": 1.3307920000006561
+        },
+        {
+          "name": "current",
+          "calls": {
+            "commandCoverage": 1,
+            "threats": 1
+          },
+          "p50": 0.9451250000001892,
+          "p95": 1.1784590000006574
+        }
+      ]
+    },
+    {
+      "updateP95": 1.2443339999990712,
+      "saveP95": 3.96404099999927,
+      "saveBytes": 49193,
+      "level": 20,
+      "enemies": 37,
+      "bullets": 40,
+      "effects": 38,
+      "rows": [
+        {
+          "reduced": false,
+          "planning": false,
+          "operations": 6523
+        },
+        {
+          "reduced": false,
+          "planning": true,
+          "operations": 4618
+        },
+        {
+          "reduced": true,
+          "planning": false,
+          "operations": 6783
+        },
+        {
+          "reduced": true,
+          "planning": true,
+          "operations": 4618
+        }
+      ],
+      "measurements": [
+        {
+          "name": "baseline",
+          "calls": {
+            "commandCoverage": 4,
+            "threats": 4
+          },
+          "p50": 1.0067500000004657,
+          "p95": 1.2520839999997406
+        },
+        {
+          "name": "current",
+          "calls": {
+            "commandCoverage": 1,
+            "threats": 1
+          },
+          "p50": 0.8273340000014286,
+          "p95": 1.0158339999998134
+        }
+      ]
+    }
+  ],
+  "lifecycle": [
+    {
+      "width": 568,
+      "name": "wave-reward-before-save",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 568,
+      "name": "active-command",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 568,
+      "name": "refit-awaits-choice",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 568,
+      "name": "rank-II-result",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 568,
+      "name": "rocket-collected",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 667,
+      "name": "wave-reward-before-save",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 667,
+      "name": "active-command",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 667,
+      "name": "refit-awaits-choice",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 667,
+      "name": "rank-II-result",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    },
+    {
+      "width": 667,
+      "name": "rocket-collected",
+      "failedWrite": true,
+      "hiddenFrozen": true,
+      "coldExact": true
+    }
+  ]
+}

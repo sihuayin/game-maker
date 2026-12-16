@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "method": "In-app browser, actual visible canvas/AX; real earned first-map result and UI next-map action in isolated memory. No production storage reads or game state injection.",
+  "widths": [
+    568,
+    667
+  ],
+  "result": "Attack1→3, speed1→3, heads1→2; arrow28→52; full-volley reload0.86→0.71; real48kills/4machines and next-map button retained.",
+  "next": "Actual next-map click leads to two free preset cards. Copy shortened after initial568 crop showed long detail text was truncated.",
+  "errors": [],
+  "screenshots": [
+    "result-568.jpg",
+    "result-667.jpg",
+    "choice-568.jpg",
+    "choice-667.jpg"
+  ],
+  "limits": [
+    "Desktop rendering only; human comprehension and physical device not established."
+  ]
+}

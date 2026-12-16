@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-siege-concept-v3",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T12:25:08.000Z",
+  "run": {
+    "wallClockMs": 47262,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "siege-warlord-concept",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 46009,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3159,
+        "outputTokens": 1650,
+        "totalTokens": 4809
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "full/citadel-difficulty-campaign-2026-12-10.json.gz",
+    "uncompressedSha256": "2271e8873ea9de7b4688ab5eed95ee738989ab05d535969dd3e59214ea190a12",
+    "uncompressedBytes": 3981990
+  },
+  {
+    "file": "full/citadel-rhythm-experience-2026-12-10.json.gz",
+    "uncompressedSha256": "e0086cb88f1beaf3feddf1a93021f772210e04f2b057c1e5f8643c2eef5cdf04",
+    "uncompressedBytes": 2857451
+  },
+  {
+    "file": "full/citadel-battery-completion-2026-12-10/formation-campaigns.json.gz",
+    "uncompressedSha256": "caf305d6e70789eb04251e91373af8160b97e4cb99966e5a1c1e6c0c37fa6832",
+    "uncompressedBytes": 509466
+  }
+]

@@ -1,0 +1,221 @@
+{
+  "method": "Post-run audit of current natural-profile campaign output; every earned box adds three and every actual first-head rocket shot removes one.",
+  "rows": [
+    {
+      "route": "pierce",
+      "seed": 1,
+      "boxes": 43,
+      "shots": 129,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 18
+    },
+    {
+      "route": "pierce",
+      "seed": 2,
+      "boxes": 42,
+      "shots": 126,
+      "remaining": 0,
+      "peakKills": 4,
+      "finalLives": 26
+    },
+    {
+      "route": "pierce",
+      "seed": 3,
+      "boxes": 39,
+      "shots": 117,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 26
+    },
+    {
+      "route": "pierce",
+      "seed": 4,
+      "boxes": 50,
+      "shots": 150,
+      "remaining": 0,
+      "peakKills": 7,
+      "finalLives": 20
+    },
+    {
+      "route": "pierce",
+      "seed": 5,
+      "boxes": 44,
+      "shots": 132,
+      "remaining": 0,
+      "peakKills": 4,
+      "finalLives": 22
+    },
+    {
+      "route": "pierce",
+      "seed": 6,
+      "boxes": 44,
+      "shots": 132,
+      "remaining": 0,
+      "peakKills": 6,
+      "finalLives": 28
+    },
+    {
+      "route": "pierce",
+      "seed": 7,
+      "boxes": 41,
+      "shots": 123,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 24
+    },
+    {
+      "route": "pierce",
+      "seed": 8,
+      "boxes": 46,
+      "shots": 138,
+      "remaining": 0,
+      "peakKills": 7,
+      "finalLives": 20
+    },
+    {
+      "route": "frost",
+      "seed": 1,
+      "boxes": 43,
+      "shots": 129,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 22
+    },
+    {
+      "route": "frost",
+      "seed": 2,
+      "boxes": 43,
+      "shots": 129,
+      "remaining": 0,
+      "peakKills": 6,
+      "finalLives": 30
+    },
+    {
+      "route": "frost",
+      "seed": 3,
+      "boxes": 39,
+      "shots": 117,
+      "remaining": 0,
+      "peakKills": 4,
+      "finalLives": 18
+    },
+    {
+      "route": "frost",
+      "seed": 4,
+      "boxes": 50,
+      "shots": 150,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 26
+    },
+    {
+      "route": "frost",
+      "seed": 5,
+      "boxes": 44,
+      "shots": 132,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 20
+    },
+    {
+      "route": "frost",
+      "seed": 6,
+      "boxes": 45,
+      "shots": 135,
+      "remaining": 0,
+      "peakKills": 6,
+      "finalLives": 28
+    },
+    {
+      "route": "frost",
+      "seed": 7,
+      "boxes": 41,
+      "shots": 123,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 18
+    },
+    {
+      "route": "frost",
+      "seed": 8,
+      "boxes": 46,
+      "shots": 138,
+      "remaining": 0,
+      "peakKills": 7,
+      "finalLives": 28
+    },
+    {
+      "route": "fan",
+      "seed": 1,
+      "boxes": 43,
+      "shots": 129,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 30
+    },
+    {
+      "route": "fan",
+      "seed": 2,
+      "boxes": 43,
+      "shots": 129,
+      "remaining": 0,
+      "peakKills": 6,
+      "finalLives": 28
+    },
+    {
+      "route": "fan",
+      "seed": 3,
+      "boxes": 39,
+      "shots": 117,
+      "remaining": 0,
+      "peakKills": 12,
+      "finalLives": 28
+    },
+    {
+      "route": "fan",
+      "seed": 4,
+      "boxes": 50,
+      "shots": 150,
+      "remaining": 0,
+      "peakKills": 4,
+      "finalLives": 24
+    },
+    {
+      "route": "fan",
+      "seed": 5,
+      "boxes": 44,
+      "shots": 132,
+      "remaining": 0,
+      "peakKills": 4,
+      "finalLives": 30
+    },
+    {
+      "route": "fan",
+      "seed": 6,
+      "boxes": 44,
+      "shots": 132,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 30
+    },
+    {
+      "route": "fan",
+      "seed": 7,
+      "boxes": 41,
+      "shots": 123,
+      "remaining": 0,
+      "peakKills": 12,
+      "finalLives": 28
+    },
+    {
+      "route": "fan",
+      "seed": 8,
+      "boxes": 46,
+      "shots": 138,
+      "remaining": 0,
+      "peakKills": 5,
+      "finalLives": 26
+    }
+  ]
+}

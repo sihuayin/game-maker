@@ -15,7 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  auditConfigPipeline, auditReferences, DEFAULT_HUD_LINE_HEIGHT, carryOnError, CommandError, DESIGN_ATTEMPTS_FILE, designAttemptsOfError, formatIssues, GameDesignSpecSchema, parseAssetPack,
+  auditConfigPipeline, auditReferences, DEFAULT_HUD_LINE_HEIGHT, carryOnError, CommandError, DESIGN_ATTEMPTS_FILE, designAttemptsOfError, formatIssues, GameDesignSpecSchema, ReferenceGameplaySchema, parseAssetPack,
   parseGameConfig, parseRecipe, QA_JUDGEMENTS, QAReportSchema, qaVerdict,
   buildMechanicCoverage, mechanicCoverageProblem, RUN_LEDGER_FORMAT, summarizeCalls, VISUAL_WORLD_ATTEMPTS_FILE, visualWorldAttemptsOfError,
   type AssetPackManifest, type AssetRecipe, type CharacterDNAFile, type GameConfig, type GameDesignSpec,
@@ -23,7 +23,7 @@ import {
   type CommandResult, type GameIntentSpec, type LedgerCall, type MasterRatio, type Observation,
   type QAReport, type QaRunner, type RunLedger, type RuntimeProfileRef, type VisualWorldSpec,
 } from "@game-maker/contracts";
-import { analyzeReference } from "@game-maker/vision";
+import { analyzeReference, gameplayBasisHashes } from "@game-maker/vision";
 import { analyzeIntent, compileCharacterDna, compileDesign } from "@game-maker/game-design";
 import { DEFAULT_VIEWPORT, compileRuntime, decodePNG, designCoverageGate, emptyPaletteProblem, encodePNG, inspectPack, nextPackVersion, packAssets, planAssets, runTemporalAudit, verifyPack, type ImageTransport, type InspectData } from "@game-maker/assets";
 // ⚠️ **合成器是这一层的默认值**（票 20 的 Q3）：`packages/qa` 的白名单只有 `contracts`，
@@ -49,6 +49,8 @@ export type UnderstandingInput = {
   outRoot: string;
   /** 原始需求文本（原样字节进 `intent.md`）。 */
   requirement: string;
+  /** 显式要求参考玩法时，不能静默走纯风格流程。 */
+  gameplayReference?: { mode: "required"; record?: unknown };
   /** 风格参考图登记。第一阶段恰好 1 项（R18 的 `maxItems` 由**调用方**执行，不写进 schema）。 */
   styleReferences: readonly { path: string }[];
   /** 文本上游（理解层那五发都要它）。 */
@@ -110,6 +112,18 @@ export type UnderstandingResult = {
   paths: UnderstandingPaths;
   ledger: LedgerCall[];
 };
+
+function assertGameplayAssets(record:ReturnType<typeof ReferenceGameplaySchema.parse>,recipe:AssetRecipe,ledger?:LedgerCall[]):void {
+  for(const item of record.hypotheses.filter(entry=>entry.status==='confirmed')) {
+    if(item.assetRefs===undefined) throw new CommandError('invalid',`已确认玩法「${item.id}」缺少资源对应清单。`,ledger?{ledger}:undefined);
+    for(const ref of item.assetRefs) {
+      const asset=recipe.assets.find(entry=>entry.spec.id===ref.id);
+      if(!asset) throw new CommandError('invalid',`已确认玩法「${item.id}」的资源 ${ref.id} 未进入资源清单。`,ledger?{ledger}:undefined);
+      for(const name of ref.animations) if(asset.spec.kind !== 'animation' || !asset.spec.animations.some(animation=>animation.name===name))
+        throw new CommandError('invalid',`已确认玩法「${item.id}」的资源 ${ref.id} 缺少动作 ${name}。`,ledger?{ledger}:undefined);
+    }
+  }
+}
 
 export type BuildInput = {
   outRoot: string;
@@ -298,6 +312,20 @@ export function styleIdOf(referencePath: string): string {
  */
 export async function runUnderstanding(input: UnderstandingInput): Promise<UnderstandingResult> {
   const cwd = input.cwd ?? process.cwd();
+  let gameplay: ReturnType<typeof ReferenceGameplaySchema.parse> | undefined;
+  if (input.gameplayReference?.mode === "required") {
+    if (!input.gameplayReference.record) throw new CommandError("invalid", "要求参考玩法，但缺少玩法分析记录。");
+    const parsed = ReferenceGameplaySchema.safeParse(input.gameplayReference.record);
+    if (!parsed.success) throw new CommandError("invalid", `玩法分析记录无效：${parsed.error.issues.map(issue=>issue.message).join("；")}`);
+    gameplay = parsed.data;
+    const confirmed = gameplay.hypotheses.filter(item=>item.status === "confirmed");
+    if (!confirmed.length) throw new CommandError("invalid", "玩法分析记录没有已确认的玩法方案。");
+    for (const item of confirmed) if (!item.intentRefs?.length) throw new CommandError("invalid", `已确认玩法「${item.id}」缺少意图对应项。`);
+    for (const item of confirmed) if (item.assetRefs === undefined) throw new CommandError("invalid", `已确认玩法「${item.id}」缺少资源对应清单；如确无资源请明确填写空数组。`);
+    for (const image of gameplay.images) if (!fs.existsSync(path.resolve(cwd,image.path))) throw new CommandError("invalid", `玩法参考图片不存在：${image.path}`);
+    const hashes=gameplayBasisHashes(gameplay,input.requirement,cwd);
+    for(const item of confirmed) if(!item.basisHash || item.basisHash!==hashes[item.id]) throw new CommandError("invalid",`玩法「${item.id}」的依据或需求已变化，需要重新确认。`);
+  }
   const t0 = Date.now();
   const run = openRun(input.outRoot);
   const ledger: LedgerCall[] = [];
@@ -309,6 +337,15 @@ export async function runUnderstanding(input: UnderstandingInput): Promise<Under
   try {
     // ⚠️ **输入先落地**（原样字节）：它是复现一次运行的前提，与任何上游调用无关。
     writeIntentMd(run.tmpDir, input.requirement);
+    if (gameplay) {
+      const images = gameplay.images.map((item,index)=>{
+        const source = path.resolve(cwd,item.path);
+        const name = `gameplay-reference-${index+1}${path.extname(source)}`;
+        fs.copyFileSync(source,path.join(run.tmpDir,name));
+        return {...item,path:name};
+      });
+      writeJson(path.join(run.tmpDir,"reference-gameplay.json"),{...gameplay,images});
+    }
 
     say("visual-world");
     // ── 票 04：确定性色板需要**已解码的参考图像素** ─────────────────────────────
@@ -347,13 +384,19 @@ export async function runUnderstanding(input: UnderstandingInput): Promise<Under
     if (emptyPalette !== null) throw new CommandError("invalid", emptyPalette, { ledger });
 
     say("intent");
+    const confirmed = gameplay?.hypotheses.filter(item=>item.status === "confirmed") ?? [];
+    const confirmedText = confirmed.map(item=>`- ${item.description}（对应意图：${item.intentRefs!.map(ref=>`${ref.kind}:${ref.id}`).join("、")}）`).join("\n");
     const intent = await analyzeIntent({
-      requirementText: input.requirement,
+      requirementText: confirmedText ? `${input.requirement}\n\n以下是用户确认的参考玩法（保留对应意图标识）：\n${confirmedText}` : input.requirement,
       transport: input.transport,
       ...(input.fetchImpl !== undefined ? { fetchImpl: input.fetchImpl } : {}),
     });
     ledger.push(...(intent.ledger ?? []));
     writeJson(path.join(run.tmpDir, RUN_ARTIFACT.gameIntent), intent.spec);
+    for(const item of confirmed) for(const ref of item.intentRefs!) {
+      const entries = ref.kind === "mechanic" ? intent.spec.mechanics : intent.spec.entities;
+      if(!entries.some(entry=>entry.id === ref.id)) throw new CommandError("invalid", `已确认玩法「${item.id}」在意图阶段缺少 ${ref.kind}:${ref.id}。`, {ledger});
+    }
 
     say("design");
     // ⚠️ 这一步可能抛 `DesignRejectedError`（R12：**那份设计做不出来**）——
@@ -411,6 +454,7 @@ export async function runUnderstanding(input: UnderstandingInput): Promise<Under
       throw new Error(
         `清单过不了契约（注入 \`characterRef\` 之后又验了一遍）：${checked.errors.slice(0, 4).join("；")}`,
       );
+    if(gameplay) assertGameplayAssets(gameplay,checked.value,ledger);
     gameId = checked.value.id;
     flattenPlannerOutput(run.tmpDir, gameId, recipeFile);
     writeJson(path.join(run.tmpDir, RUN_ARTIFACT.recipe), injected);
@@ -505,6 +549,12 @@ export async function runBuild(input: BuildInput): Promise<BuildResult> {
     throw new Error(
       `清单过不了契约（人改过的那一份也算）：${parsed.errors.slice(0, 4).join("；")}`,
     );
+  const gameplayPath=path.join(runDir,'reference-gameplay.json');
+  if(fs.existsSync(gameplayPath)) {
+    const record=ReferenceGameplaySchema.safeParse(readRunJson(runDir,'reference-gameplay.json'));
+    if(!record.success) throw new CommandError('invalid',`玩法分析记录无效：${record.error.issues.map(issue=>issue.message).join('；')}`);
+    assertGameplayAssets(record.data,parsed.value);
+  }
   // ⚠️ **invariant 1（Run 身份）**：目录名就是这次运行的身份，而 `pack`/`site` 都按清单的 `id`
   //   建自己的树 ⇒ 不一致会把**同一次运行的产物劈到两个 gameId 下**。
   if (parsed.value.id !== gameId)

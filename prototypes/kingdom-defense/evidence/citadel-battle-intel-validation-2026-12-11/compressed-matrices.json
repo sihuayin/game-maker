@@ -1,0 +1,19 @@
+{
+  "method": "Large regression JSON matrices losslessly gzip compressed with mtime=0; decompression checked. This batch mechanics and native-intel reports remain readable.",
+  "files": [
+    {
+      "file": "regression/citadel-expedition-tactics-validation-2026-12-11/campaigns.json",
+      "compressed": "regression/citadel-expedition-tactics-validation-2026-12-11/campaigns.json.gz",
+      "originalBytes": 1613609,
+      "compressedBytes": 68966,
+      "sha256": "03e2475e907b0c13ee499284985e89c1d2339ca7045291476efe6ba7943258e3"
+    },
+    {
+      "file": "regression/citadel-expedition-tactics-validation-2026-12-11/decisions.json",
+      "compressed": "regression/citadel-expedition-tactics-validation-2026-12-11/decisions.json.gz",
+      "originalBytes": 1981421,
+      "compressedBytes": 46028,
+      "sha256": "27574c6e56ab45af6049d739559d30cb04304ba98c750f2f741579fdca2eb79e"
+    }
+  ]
+}

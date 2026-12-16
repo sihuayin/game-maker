@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-10",
+  "method": "actual generated native bundle driven with touch through simulated wx APIs, fixed test clock; real-model campaign, optional final defeat/equipment retry and replay objectives; survey choices are synthetic, not human testimony; not a physical device",
+  "attackRange": 280,
+  "movingVehicles": true,
+  "turningVehicles": true,
+  "curvedRoadTouch": true,
+  "assaultStages": [
+    "escort",
+    "surge",
+    "advance"
+  ],
+  "loadoutTouch": true,
+  "vehicleTypes": [
+    "ram",
+    "supply",
+    "siege"
+  ],
+  "clears": [
+    {
+      "level": 1,
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20,
+      "lives": 30,
+      "explosions": 0,
+      "vehicles": 4,
+      "vehicleLeaks": 0,
+      "crossfires": 0,
+      "salvos": 0,
+      "peakEnemies": 22,
+      "maxBlastKills": 0
+    },
+    {
+      "level": 2,
+      "heads": 2,
+      "attack": 3,
+      "speed": 3,
+      "materials": 195,
+      "lives": 30,
+      "explosions": 24,
+      "vehicles": 6,
+      "vehicleLeaks": 0,
+      "crossfires": 0,
+      "salvos": 29,
+      "peakEnemies": 24,
+      "maxBlastKills": 5
+    },
+    {
+      "level": 3,
+      "heads": 3,
+      "attack": 4,
+      "speed": 4,
+      "materials": 75,
+      "lives": 30,
+      "explosions": 37,
+      "vehicles": 6,
+      "vehicleLeaks": 0,
+      "crossfires": 0,
+      "salvos": 73,
+      "peakEnemies": 31,
+      "maxBlastKills": 5
+    },
+    {
+      "level": 4,
+      "heads": 3,
+      "attack": 5,
+      "speed": 5,
+      "materials": 135,
+      "lives": 30,
+      "explosions": 35,
+      "vehicles": 6,
+      "vehicleLeaks": 0,
+      "crossfires": 6,
+      "salvos": 68,
+      "peakEnemies": 35,
+      "maxBlastKills": 8
+    },
+    {
+      "level": 5,
+      "heads": 3,
+      "attack": 6,
+      "speed": 6,
+      "materials": 175,
+      "lives": 30,
+      "explosions": 30,
+      "vehicles": 6,
+      "vehicleLeaks": 0,
+      "crossfires": 11,
+      "salvos": 110,
+      "peakEnemies": 28,
+      "maxBlastKills": 6
+    },
+    {
+      "level": 6,
+      "heads": 4,
+      "attack": 7,
+      "speed": 6,
+      "materials": 10,
+      "lives": 30,
+      "explosions": 60,
+      "vehicles": 7,
+      "vehicleLeaks": 0,
+      "crossfires": 15,
+      "salvos": 136,
+      "peakEnemies": 57,
+      "maxBlastKills": 7
+    },
+    {
+      "level": 7,
+      "heads": 4,
+      "attack": 7,
+      "speed": 7,
+      "materials": 195,
+      "lives": 30,
+      "explosions": 51,
+      "vehicles": 7,
+      "vehicleLeaks": 0,
+      "crossfires": 18,
+      "salvos": 250,
+      "peakEnemies": 38,
+      "maxBlastKills": 3
+    },
+    {
+      "level": 8,
+      "heads": 4,
+      "attack": 8,
+      "speed": 8,
+      "materials": 125,
+      "lives": 30,
+      "explosions": 50,
+      "vehicles": 9,
+      "vehicleLeaks": 0,
+      "crossfires": 9,
+      "salvos": 237,
+      "peakEnemies": 28,
+      "maxBlastKills": 6
+    },
+    {
+      "level": 9,
+      "heads": 4,
+      "attack": 9,
+      "speed": 8,
+      "materials": 235,
+      "lives": 30,
+      "explosions": 61,
+      "vehicles": 7,
+      "vehicleLeaks": 0,
+      "crossfires": 8,
+      "salvos": 247,
+      "peakEnemies": 71,
+      "maxBlastKills": 12
+    },
+    {
+      "level": 10,
+      "heads": 4,
+      "attack": 10,
+      "speed": 9,
+      "materials": 15,
+      "lives": 30,
+      "explosions": 49,
+      "vehicles": 8,
+      "vehicleLeaks": 0,
+      "crossfires": 39,
+      "salvos": 268,
+      "peakEnemies": 40,
+      "maxBlastKills": 8
+    },
+    {
+      "level": 11,
+      "heads": 4,
+      "attack": 10,
+      "speed": 10,
+      "materials": 95,
+      "lives": 30,
+      "explosions": 97,
+      "vehicles": 7,
+      "vehicleLeaks": 0,
+      "crossfires": 19,
+      "salvos": 281,
+      "peakEnemies": 75,
+      "maxBlastKills": 9
+    },
+    {
+      "level": 12,
+      "heads": 4,
+      "attack": 11,
+      "speed": 10,
+      "materials": 140,
+      "lives": 25,
+      "explosions": 53,
+      "vehicles": 6,
+      "vehicleLeaks": 1,
+      "crossfires": 43,
+      "salvos": 258,
+      "peakEnemies": 42,
+      "maxBlastKills": 3
+    },
+    {
+      "level": 13,
+      "heads": 4,
+      "attack": 11,
+      "speed": 11,
+      "materials": 185,
+      "lives": 30,
+      "explosions": 60,
+      "vehicles": 9,
+      "vehicleLeaks": 0,
+      "crossfires": 25,
+      "salvos": 354,
+      "peakEnemies": 49,
+      "maxBlastKills": 5
+    },
+    {
+      "level": 14,
+      "heads": 4,
+      "attack": 12,
+      "speed": 11,
+      "materials": 160,
+      "lives": 24,
+      "explosions": 64,
+      "vehicles": 7,
+      "vehicleLeaks": 0,
+      "crossfires": 33,
+      "salvos": 190,
+      "peakEnemies": 44,
+      "maxBlastKills": 4
+    },
+    {
+      "level": 15,
+      "heads": 4,
+      "attack": 12,
+      "speed": 12,
+      "materials": 165,
+      "lives": 14,
+      "explosions": 62,
+      "vehicles": 10,
+      "vehicleLeaks": 0,
+      "crossfires": 52,
+      "salvos": 240,
+      "peakEnemies": 50,
+      "maxBlastKills": 6
+    }
+  ],
+  "expeditionClears": [
+    {
+      "level": 16,
+      "lives": 30,
+      "seconds": 82.84,
+      "loadout": {
+        "attack": 13,
+        "speed": 12,
+        "heads": 4,
+        "weapon": "pierce",
+        "core": "return",
+        "item": "breaker",
+        "itemTier": 2
+      },
+      "fractures": 6,
+      "relays": 0,
+      "freezes": 0,
+      "rewards": []
+    },
+    {
+      "level": 17,
+      "lives": 30,
+      "seconds": 72.1,
+      "loadout": {
+        "attack": 13,
+        "speed": 13,
+        "heads": 4,
+        "weapon": "pierce",
+        "core": "return",
+        "item": "breaker",
+        "itemTier": 2
+      },
+      "fractures": 9,
+      "relays": 0,
+      "freezes": 0,
+      "rewards": [
+        {
+          "item": "bomb",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lives": 30,
+      "seconds": 67.46,
+      "loadout": {
+        "attack": 14,
+        "speed": 13,
+        "heads": 4,
+        "weapon": "fan",
+        "core": "split",
+        "item": "bomb",
+        "itemTier": 2
+      },
+      "fractures": 0,
+      "relays": 35,
+      "freezes": 0,
+      "rewards": []
+    },
+    {
+      "level": 19,
+      "lives": 30,
+      "seconds": 106.44,
+      "loadout": {
+        "attack": 14,
+        "speed": 13,
+        "heads": 4,
+        "weapon": "pierce",
+        "core": "return",
+        "item": "breaker",
+        "itemTier": 2
+      },
+      "fractures": 6,
+      "relays": 0,
+      "freezes": 0,
+      "rewards": [
+        {
+          "item": "frost",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lives": 24,
+      "seconds": 71.64,
+      "loadout": {
+        "attack": 14,
+        "speed": 14,
+        "heads": 4,
+        "weapon": "pierce",
+        "core": "return",
+        "item": "frost",
+        "itemTier": 2
+      },
+      "fractures": 0,
+      "relays": 0,
+      "freezes": 9,
+      "rewards": []
+    }
+  ],
+  "defeats": [],
+  "replayRecord": {
+    "last": {
+      "value": 89.02,
+      "limit": 105,
+      "encounterVersion": 2,
+      "runId": "citadel-16",
+      "seed": 3880707856,
+      "lives": 30,
+      "loadout": {
+        "attack": 12,
+        "speed": 12,
+        "heads": 4,
+        "weapon": "pierce",
+        "core": "split",
+        "item": "bomb"
+      }
+    },
+    "best": {
+      "value": 89.02,
+      "limit": 105,
+      "encounterVersion": 2,
+      "runId": "citadel-16",
+      "seed": 3880707856,
+      "lives": 30,
+      "loadout": {
+        "attack": 12,
+        "speed": 12,
+        "heads": 4,
+        "weapon": "pierce",
+        "core": "split",
+        "item": "bomb"
+      }
+    },
+    "advanced": {
+      "last": {
+        "value": 89.02,
+        "limit": 90,
+        "encounterVersion": 2,
+        "runId": "citadel-16",
+        "seed": 3880707856,
+        "lives": 30,
+        "loadout": {
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "weapon": "pierce",
+          "core": "split",
+          "item": "bomb"
+        }
+      },
+      "best": {
+        "value": 89.02,
+        "limit": 90,
+        "encounterVersion": 2,
+        "runId": "citadel-16",
+        "seed": 3880707856,
+        "lives": 30,
+        "loadout": {
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "weapon": "pierce",
+          "core": "split",
+          "item": "bomb"
+        }
+      }
+    }
+  },
+  "checks": [
+    "earned replay access and actual three-wave retry",
+    "20 maps and II-tier guarantees survive cold restore",
+    "earned iron fracture, bomb relay and frost freeze",
+    "guard ending and achievement retained",
+    "best/latest objective survives cold restore",
+    "locked targets and small-screen controls",
+    "voluntary synthetic feedback remains local",
+    "ordinary/playtest/published saves stay separate"
+  ]
+}

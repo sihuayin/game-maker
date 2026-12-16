@@ -1,0 +1,230 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-motion",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "goblin-walk",
+        "role": "goblin walk 动画",
+        "description": "The same exact subject as the provided reference image: four distinct sequential walking poses with visibly alternating left and right leg positions, moving to the right; stable body and facial identity, same armor and weapon, feet aligned. The same original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/goblin.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "raider-walk",
+        "role": "raider walk 动画",
+        "description": "The same exact subject as the provided reference image: four distinct sequential walking poses with visibly alternating left and right leg positions, moving to the right; stable body and facial identity, same armor and weapon, feet aligned. The same original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/raider.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "brute-walk",
+        "role": "brute walk 动画",
+        "description": "The same exact subject as the provided reference image: four distinct sequential walking poses with visibly alternating left and right leg positions, moving to the right; stable body and facial identity, same armor and weapon, feet aligned. The same original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/brute.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "archer-tower-attack",
+        "role": "archer-tower attack 动画",
+        "description": "The same exact subject as the provided reference image: four distinct sequential attack poses: ready, charging, firing, recovering; visibly changing weapon or glowing magical parts, consistent building silhouette, stationary foundation. The same original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/archer-tower.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "cannon-tower-attack",
+        "role": "cannon-tower attack 动画",
+        "description": "The same exact subject as the provided reference image: four distinct sequential attack poses: ready, charging, firing, recovering; visibly changing weapon or glowing magical parts, consistent building silhouette, stationary foundation. The same original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/cannon-tower.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "mage-tower-attack",
+        "role": "mage-tower attack 动画",
+        "description": "The same exact subject as the provided reference image: four distinct sequential attack poses: ready, charging, firing, recovering; visibly changing weapon or glowing magical parts, consistent building silhouette, stationary foundation. The same original hand-painted medieval fantasy tower defense game art, three-quarter overhead view, no text.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/mage-tower.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

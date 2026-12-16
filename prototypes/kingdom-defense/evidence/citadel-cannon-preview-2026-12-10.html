@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>王国边境 · 弩炮清群核对</title>
+<style>body{margin:0;background:#263d32;color:#fff0bf;font:14px "PingFang SC",system-ui}header{padding:14px 20px;background:#1c2d24}h1{margin:0;font:700 23px "Songti SC",serif}p{margin:7px 0 0;color:#cad0ae;font-size:12px}canvas{display:block;width:min(100%,1000px);height:auto;margin:auto}</style>
+<header><h1>首炮就位 · 一炮轰散敌群</h1><p>独立试炮场：真实碰撞与伤害模型，固定同一批敌兵、相同等级；仅切换第一座弩是否进化为炮。不读取玩家进度，不代表自然关卡。</p></header>
+<canvas id="battle" width="1000" height="460"></canvas>
+<script src="../kingdom-ui-skin.js"></script><script src="../siege/art.js"></script><script src="../citadel/config.js"></script><script src="../citadel/model.js"></script><script src="../citadel/progress.js"></script><script src="../citadel/art.js"></script>
+<script>
+(async()=>{const C=CitadelConfig,M=CitadelModel,P=CitadelProgress,A=CitadelArt,c=document.getElementById('battle').getContext('2d'),assets={};
+await Promise.all(Object.entries(C.assets).map(async([key,file])=>{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src='../assets/'+file;});assets[key]=img;}));A.setAssets(assets);
+const p={...P.empty(),attack:6,speed:5,heads:3,weapon:'base',core:'none',item:'none'},s=M.create(9,p,'cannon-field');s.phase='wave';s.wave=1;s.guardCooldown=999;s.queue=[{at:999,lane:'east',hp:1}];
+for(let i=0;i<24;i++)M.spawn(s,{lane:'east',d:M.route(s,'east').length-150-Math.floor(i/4)*16,hp:90,flank:(i%4-1.5)*10});
+const first=M.targets(s,'east')[0],angle=Math.atan2(first.y-s.home.y,first.x-s.home.x);s.heads.forEach(h=>{h.angle=angle;h.aim=angle;});
+const arrows=M.restore(JSON.parse(JSON.stringify(s)));delete arrows.loadout.artillery;
+for(let i=0;i<300;i++){M.advance(s,.02);M.advance(arrows,.02);if((s.stats.maxCannonKills??0)>=3)break;}
+for(const [i,state]of [arrows,s].entries()){
+const x=i*500,safe={x,y:0,w:500,h:460};c.save();c.beginPath();c.rect(x,0,500,460);c.clip();
+A.battle(c,state,safe,{view:{x:x+118-state.home.x*1.15,y:258-state.home.y*1.15,k:1.15,squash:1},safe,reduced:true});c.restore();
+drawKingdomBattlePanel(c,x+12,12,476,62);drawKingdomText(c,i?'1炮＋2弩 · 炮击范围清群':'3座弩 · 重箭点杀',x+28,34,18,KINGDOM_UI.gold,'left');
+drawKingdomText(c,`攻击 Lv.7 · ${state.clock.toFixed(2)}秒 · 击败${state.stats.kills}名${i?' · 一炮'+state.stats.maxCannonKills+'杀':''}`,x+28,58,13,KINGDOM_UI.cream,'left');
+drawKingdomBattlePanel(c,x+12,410,476,38);drawKingdomText(c,i?'炮击即时爆炸 · 其余弩头继续射击':'相同敌群与等级 · 同步推进至相同时刻',x+250,429,14,KINGDOM_UI.cream);
+}document.body.dataset.ready='1';})();
+</script></html>

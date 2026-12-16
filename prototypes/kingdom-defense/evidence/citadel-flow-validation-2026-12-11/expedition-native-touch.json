@@ -1,0 +1,51 @@
+{
+  "method": "Actual generated wx bundle at568/667, earned17/19 reward equip with failed-save retries and cold resumes, actual relay/freeze, convoy preview/dismantle, real20loss free loadout and same-seed retry. No gifted rank, formal player storage or physical-phone claim.",
+  "rows": [
+    {
+      "width": 568,
+      "rewards": [
+        {
+          "item": "bomb",
+          "rank": 2,
+          "atomic": true,
+          "realised": true
+        },
+        {
+          "item": "frost",
+          "rank": 2,
+          "atomic": true,
+          "realised": true
+        }
+      ],
+      "convoy": true,
+      "retry": {
+        "freeEquipment": true,
+        "sameSeed": true,
+        "growthAndAmmo": true
+      }
+    },
+    {
+      "width": 667,
+      "rewards": [
+        {
+          "item": "bomb",
+          "rank": 2,
+          "atomic": true,
+          "realised": true
+        },
+        {
+          "item": "frost",
+          "rank": 2,
+          "atomic": true,
+          "realised": true
+        }
+      ],
+      "convoy": true,
+      "retry": {
+        "freeEquipment": true,
+        "sameSeed": true,
+        "growthAndAmmo": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,2367 @@
+{
+  "date": "2026-12-10",
+  "method": "actual route/model assertions for all maps and 240 seeded waves; renderer operation check; legacy v4 queue replay. Not human comprehension or physical-device performance.",
+  "roads": [
+    {
+      "level": 1,
+      "lane": "west",
+      "entry": {
+        "x": 435.0078640286016,
+        "y": 327.67059709535226
+      },
+      "length": 364.72589792834975,
+      "removed": 419.05087348580065
+    },
+    {
+      "level": 1,
+      "lane": "north",
+      "entry": {
+        "x": 449.8106603780189,
+        "y": 230
+      },
+      "length": 410.4038183287534,
+      "removed": 424.8106603780189
+    },
+    {
+      "level": 2,
+      "lane": "west",
+      "entry": {
+        "x": 175.50958560421742,
+        "y": 291.25555043694237
+      },
+      "length": 389.6138013596153,
+      "removed": 165.32511537775534
+    },
+    {
+      "level": 2,
+      "lane": "north",
+      "entry": {
+        "x": 189.81066037801884,
+        "y": 210
+      },
+      "length": 410.40381832875346,
+      "removed": 164.81066037801884
+    },
+    {
+      "level": 2,
+      "lane": "east",
+      "entry": {
+        "x": 864.4904143957825,
+        "y": 328.74444956305763
+      },
+      "length": 389.6138013596153,
+      "removed": 165.32511537775534
+    },
+    {
+      "level": 3,
+      "lane": "north",
+      "entry": {
+        "x": 690.1893396219812,
+        "y": 260
+      },
+      "length": 410.40381832875346,
+      "removed": 324.81066037801884
+    },
+    {
+      "level": 3,
+      "lane": "east",
+      "entry": {
+        "x": 704.9178014703614,
+        "y": 352.4693805797688
+      },
+      "length": 389.6138013596147,
+      "removed": 322.2064382545465
+    },
+    {
+      "level": 3,
+      "lane": "south",
+      "entry": {
+        "x": 690.1893396219812,
+        "y": 460
+      },
+      "length": 410.40381832875346,
+      "removed": 324.81066037801884
+    },
+    {
+      "level": 4,
+      "lane": "west",
+      "entry": {
+        "x": 185.20600179850007,
+        "y": 288.0794796999438
+      },
+      "length": 389.6138013596152,
+      "removed": 174.7564644563281
+    },
+    {
+      "level": 4,
+      "lane": "north",
+      "entry": {
+        "x": 199.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 174.81066037801887
+    },
+    {
+      "level": 4,
+      "lane": "east",
+      "entry": {
+        "x": 874.0486350342524,
+        "y": 325.6034515459886
+      },
+      "length": 388.6569481372701,
+      "removed": 155.84690556402776
+    },
+    {
+      "level": 4,
+      "lane": "south",
+      "entry": {
+        "x": 860.1893396219812,
+        "y": 400
+      },
+      "length": 410.4038183287534,
+      "removed": 154.8106603780189
+    },
+    {
+      "level": 5,
+      "lane": "west",
+      "entry": {
+        "x": 190.2083216074912,
+        "y": 288.0125686122181
+      },
+      "length": 389.61380135961497,
+      "removed": 179.46525810762975
+    },
+    {
+      "level": 5,
+      "lane": "north",
+      "entry": {
+        "x": 204.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 179.81066037801887
+    },
+    {
+      "level": 5,
+      "lane": "east",
+      "entry": {
+        "x": 879.0611799057982,
+        "y": 325.434317011274
+      },
+      "length": 387.68742677604064,
+      "removed": 150.91947563288718
+    },
+    {
+      "level": 5,
+      "lane": "south",
+      "entry": {
+        "x": 865.1893396219812,
+        "y": 400
+      },
+      "length": 410.40381832875346,
+      "removed": 149.81066037801884
+    },
+    {
+      "level": 6,
+      "lane": "west",
+      "entry": {
+        "x": 405.8008700700614,
+        "y": 296.5061932528323
+      },
+      "length": 389.61380135961525,
+      "removed": 389.48472166421396
+    },
+    {
+      "level": 6,
+      "lane": "north",
+      "entry": {
+        "x": 419.81066037801884,
+        "y": 220
+      },
+      "length": 410.40381832875346,
+      "removed": 394.81066037801884
+    },
+    {
+      "level": 6,
+      "lane": "south",
+      "entry": {
+        "x": 419.81066037801884,
+        "y": 420
+      },
+      "length": 410.40381832875346,
+      "removed": 394.81066037801884
+    },
+    {
+      "level": 7,
+      "lane": "north",
+      "entry": {
+        "x": 680.1893396219812,
+        "y": 240
+      },
+      "length": 410.4038183287534,
+      "removed": 334.8106603780189
+    },
+    {
+      "level": 7,
+      "lane": "east",
+      "entry": {
+        "x": 694.985156561934,
+        "y": 343.200273728591
+      },
+      "length": 389.61380135961514,
+      "removed": 330.8468244927349
+    },
+    {
+      "level": 7,
+      "lane": "south",
+      "entry": {
+        "x": 680.1893396219812,
+        "y": 440
+      },
+      "length": 410.4038183287534,
+      "removed": 334.8106603780189
+    },
+    {
+      "level": 8,
+      "lane": "west",
+      "entry": {
+        "x": 175.95845958679465,
+        "y": 294.3013916698049
+      },
+      "length": 389.61380135961525,
+      "removed": 165.41881545754444
+    },
+    {
+      "level": 8,
+      "lane": "north",
+      "entry": {
+        "x": 189.81066037801884,
+        "y": 220
+      },
+      "length": 410.40381832875346,
+      "removed": 164.81066037801884
+    },
+    {
+      "level": 8,
+      "lane": "east",
+      "entry": {
+        "x": 864.7987374122315,
+        "y": 331.78264312160036
+      },
+      "length": 389.6138013596152,
+      "removed": 165.4188154575444
+    },
+    {
+      "level": 9,
+      "lane": "west",
+      "entry": {
+        "x": 185.20600179850007,
+        "y": 288.0794796999438
+      },
+      "length": 389.6138013596152,
+      "removed": 174.7564644563281
+    },
+    {
+      "level": 9,
+      "lane": "north",
+      "entry": {
+        "x": 199.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 174.81066037801887
+    },
+    {
+      "level": 9,
+      "lane": "east",
+      "entry": {
+        "x": 874.0486350342524,
+        "y": 325.6034515459886
+      },
+      "length": 388.6569481372701,
+      "removed": 155.84690556402776
+    },
+    {
+      "level": 9,
+      "lane": "south",
+      "entry": {
+        "x": 860.1893396219812,
+        "y": 400
+      },
+      "length": 410.4038183287534,
+      "removed": 154.8106603780189
+    },
+    {
+      "level": 10,
+      "lane": "north",
+      "entry": {
+        "x": 710.1893396219812,
+        "y": 230
+      },
+      "length": 410.4038183287534,
+      "removed": 304.8106603780189
+    },
+    {
+      "level": 10,
+      "lane": "east",
+      "entry": {
+        "x": 724.909757583859,
+        "y": 337.89044507259183
+      },
+      "length": 389.61380135961514,
+      "removed": 300.96389455727575
+    },
+    {
+      "level": 10,
+      "lane": "south",
+      "entry": {
+        "x": 710.1893396219812,
+        "y": 430
+      },
+      "length": 410.4038183287534,
+      "removed": 304.8106603780189
+    },
+    {
+      "level": 11,
+      "lane": "west",
+      "entry": {
+        "x": 415.79646807822866,
+        "y": 296.570774392266
+      },
+      "length": 389.61380135961514,
+      "removed": 399.3742593731378
+    },
+    {
+      "level": 11,
+      "lane": "north",
+      "entry": {
+        "x": 429.81066037801884,
+        "y": 220
+      },
+      "length": 410.40381832875346,
+      "removed": 404.81066037801884
+    },
+    {
+      "level": 11,
+      "lane": "south",
+      "entry": {
+        "x": 429.81066037801884,
+        "y": 420
+      },
+      "length": 410.40381832875346,
+      "removed": 404.81066037801884
+    },
+    {
+      "level": 12,
+      "lane": "west",
+      "entry": {
+        "x": 185.20600179850007,
+        "y": 288.0794796999438
+      },
+      "length": 389.6138013596152,
+      "removed": 174.7564644563281
+    },
+    {
+      "level": 12,
+      "lane": "north",
+      "entry": {
+        "x": 199.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 174.81066037801887
+    },
+    {
+      "level": 12,
+      "lane": "east",
+      "entry": {
+        "x": 874.0486350342524,
+        "y": 325.6034515459886
+      },
+      "length": 388.6569481372701,
+      "removed": 155.84690556402776
+    },
+    {
+      "level": 12,
+      "lane": "south",
+      "entry": {
+        "x": 860.1893396219812,
+        "y": 400
+      },
+      "length": 410.4038183287534,
+      "removed": 154.8106603780189
+    },
+    {
+      "level": 13,
+      "lane": "north",
+      "entry": {
+        "x": 690.1893396219812,
+        "y": 240
+      },
+      "length": 410.40381832875346,
+      "removed": 324.81066037801884
+    },
+    {
+      "level": 13,
+      "lane": "east",
+      "entry": {
+        "x": 704.9872747001716,
+        "y": 342.9631562477134
+      },
+      "length": 389.6138013596151,
+      "removed": 321.00606343982304
+    },
+    {
+      "level": 13,
+      "lane": "south",
+      "entry": {
+        "x": 690.1893396219812,
+        "y": 440
+      },
+      "length": 410.40381832875346,
+      "removed": 324.81066037801884
+    },
+    {
+      "level": 14,
+      "lane": "west",
+      "entry": {
+        "x": 185.20600179850007,
+        "y": 288.0794796999438
+      },
+      "length": 389.6138013596152,
+      "removed": 174.7564644563281
+    },
+    {
+      "level": 14,
+      "lane": "north",
+      "entry": {
+        "x": 199.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 174.81066037801887
+    },
+    {
+      "level": 14,
+      "lane": "east",
+      "entry": {
+        "x": 874.0486350342524,
+        "y": 325.6034515459886
+      },
+      "length": 388.6569481372701,
+      "removed": 155.84690556402776
+    },
+    {
+      "level": 14,
+      "lane": "south",
+      "entry": {
+        "x": 860.1893396219812,
+        "y": 400
+      },
+      "length": 410.4038183287534,
+      "removed": 154.8106603780189
+    },
+    {
+      "level": 15,
+      "lane": "west",
+      "entry": {
+        "x": 190.2083216074912,
+        "y": 288.0125686122181
+      },
+      "length": 389.61380135961497,
+      "removed": 179.46525810762975
+    },
+    {
+      "level": 15,
+      "lane": "north",
+      "entry": {
+        "x": 204.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 179.81066037801887
+    },
+    {
+      "level": 15,
+      "lane": "east",
+      "entry": {
+        "x": 879.0611799057982,
+        "y": 325.434317011274
+      },
+      "length": 387.68742677604064,
+      "removed": 150.91947563288718
+    },
+    {
+      "level": 15,
+      "lane": "south",
+      "entry": {
+        "x": 865.1893396219812,
+        "y": 400
+      },
+      "length": 410.40381832875346,
+      "removed": 149.81066037801884
+    },
+    {
+      "level": 16,
+      "lane": "north",
+      "entry": {
+        "x": 690.1893396219812,
+        "y": 240
+      },
+      "length": 410.40381832875346,
+      "removed": 324.81066037801884
+    },
+    {
+      "level": 16,
+      "lane": "east",
+      "entry": {
+        "x": 704.9872747001716,
+        "y": 342.9631562477134
+      },
+      "length": 389.6138013596151,
+      "removed": 321.00606343982304
+    },
+    {
+      "level": 16,
+      "lane": "south",
+      "entry": {
+        "x": 690.1893396219812,
+        "y": 440
+      },
+      "length": 410.40381832875346,
+      "removed": 324.81066037801884
+    },
+    {
+      "level": 17,
+      "lane": "west",
+      "entry": {
+        "x": 175.95845958679465,
+        "y": 294.3013916698049
+      },
+      "length": 389.61380135961525,
+      "removed": 165.41881545754444
+    },
+    {
+      "level": 17,
+      "lane": "north",
+      "entry": {
+        "x": 189.81066037801884,
+        "y": 220
+      },
+      "length": 410.40381832875346,
+      "removed": 164.81066037801884
+    },
+    {
+      "level": 17,
+      "lane": "east",
+      "entry": {
+        "x": 864.7987374122315,
+        "y": 331.78264312160036
+      },
+      "length": 389.6138013596152,
+      "removed": 165.4188154575444
+    },
+    {
+      "level": 18,
+      "lane": "west",
+      "entry": {
+        "x": 185.20600179850007,
+        "y": 288.0794796999438
+      },
+      "length": 389.6138013596152,
+      "removed": 174.7564644563281
+    },
+    {
+      "level": 18,
+      "lane": "north",
+      "entry": {
+        "x": 199.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 174.81066037801887
+    },
+    {
+      "level": 18,
+      "lane": "east",
+      "entry": {
+        "x": 874.0486350342524,
+        "y": 325.6034515459886
+      },
+      "length": 388.6569481372701,
+      "removed": 155.84690556402776
+    },
+    {
+      "level": 18,
+      "lane": "south",
+      "entry": {
+        "x": 860.1893396219812,
+        "y": 400
+      },
+      "length": 410.4038183287534,
+      "removed": 154.8106603780189
+    },
+    {
+      "level": 19,
+      "lane": "west",
+      "entry": {
+        "x": 405.8008700700614,
+        "y": 296.5061932528323
+      },
+      "length": 389.61380135961525,
+      "removed": 389.48472166421396
+    },
+    {
+      "level": 19,
+      "lane": "north",
+      "entry": {
+        "x": 419.81066037801884,
+        "y": 220
+      },
+      "length": 410.40381832875346,
+      "removed": 394.81066037801884
+    },
+    {
+      "level": 19,
+      "lane": "south",
+      "entry": {
+        "x": 419.81066037801884,
+        "y": 420
+      },
+      "length": 410.40381832875346,
+      "removed": 394.81066037801884
+    },
+    {
+      "level": 20,
+      "lane": "west",
+      "entry": {
+        "x": 185.20600179850007,
+        "y": 288.0794796999438
+      },
+      "length": 389.6138013596152,
+      "removed": 174.7564644563281
+    },
+    {
+      "level": 20,
+      "lane": "north",
+      "entry": {
+        "x": 199.81066037801887,
+        "y": 200
+      },
+      "length": 410.40381832875346,
+      "removed": 174.81066037801887
+    },
+    {
+      "level": 20,
+      "lane": "east",
+      "entry": {
+        "x": 874.0486350342524,
+        "y": 325.6034515459886
+      },
+      "length": 388.6569481372701,
+      "removed": 155.84690556402776
+    },
+    {
+      "level": 20,
+      "lane": "south",
+      "entry": {
+        "x": 860.1893396219812,
+        "y": 400
+      },
+      "length": 410.4038183287534,
+      "removed": 154.8106603780189
+    }
+  ],
+  "waves": [
+    {
+      "level": 1,
+      "wave": 1,
+      "seed": 1,
+      "queued": 11,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 1,
+      "seed": 2,
+      "queued": 11,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 1,
+      "seed": 3,
+      "queued": 11,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 1,
+      "seed": 4,
+      "queued": 11,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 2,
+      "seed": 1,
+      "queued": 17,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 2,
+      "seed": 2,
+      "queued": 17,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 2,
+      "seed": 3,
+      "queued": 17,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 2,
+      "seed": 4,
+      "queued": 17,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 3,
+      "seed": 1,
+      "queued": 24,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 3,
+      "seed": 2,
+      "queued": 24,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 3,
+      "seed": 3,
+      "queued": 24,
+      "endpointArrivals": true
+    },
+    {
+      "level": 1,
+      "wave": 3,
+      "seed": 4,
+      "queued": 24,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 1,
+      "seed": 1,
+      "queued": 22,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 1,
+      "seed": 2,
+      "queued": 22,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 1,
+      "seed": 3,
+      "queued": 22,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 1,
+      "seed": 4,
+      "queued": 22,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 2,
+      "seed": 1,
+      "queued": 28,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 2,
+      "seed": 2,
+      "queued": 28,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 2,
+      "seed": 3,
+      "queued": 28,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 2,
+      "seed": 4,
+      "queued": 28,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 3,
+      "seed": 1,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 3,
+      "seed": 2,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 3,
+      "seed": 3,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 2,
+      "wave": 3,
+      "seed": 4,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 1,
+      "seed": 1,
+      "queued": 26,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 1,
+      "seed": 2,
+      "queued": 26,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 1,
+      "seed": 3,
+      "queued": 26,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 1,
+      "seed": 4,
+      "queued": 26,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 2,
+      "seed": 1,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 2,
+      "seed": 2,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 2,
+      "seed": 3,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 2,
+      "seed": 4,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 3,
+      "seed": 1,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 3,
+      "seed": 2,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 3,
+      "seed": 3,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 3,
+      "wave": 3,
+      "seed": 4,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 1,
+      "seed": 1,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 1,
+      "seed": 2,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 1,
+      "seed": 3,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 1,
+      "seed": 4,
+      "queued": 34,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 2,
+      "seed": 1,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 2,
+      "seed": 2,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 2,
+      "seed": 3,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 2,
+      "seed": 4,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 3,
+      "seed": 1,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 3,
+      "seed": 2,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 3,
+      "seed": 3,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 4,
+      "wave": 3,
+      "seed": 4,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 1,
+      "seed": 1,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 1,
+      "seed": 2,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 1,
+      "seed": 3,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 1,
+      "seed": 4,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 2,
+      "seed": 1,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 2,
+      "seed": 2,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 2,
+      "seed": 3,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 2,
+      "seed": 4,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 3,
+      "seed": 1,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 3,
+      "seed": 2,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 3,
+      "seed": 3,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 5,
+      "wave": 3,
+      "seed": 4,
+      "queued": 44,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 1,
+      "seed": 1,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 1,
+      "seed": 2,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 1,
+      "seed": 3,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 1,
+      "seed": 4,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 2,
+      "seed": 1,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 2,
+      "seed": 2,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 2,
+      "seed": 3,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 2,
+      "seed": 4,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 3,
+      "seed": 1,
+      "queued": 76,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 3,
+      "seed": 2,
+      "queued": 76,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 3,
+      "seed": 3,
+      "queued": 76,
+      "endpointArrivals": true
+    },
+    {
+      "level": 6,
+      "wave": 3,
+      "seed": 4,
+      "queued": 76,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 1,
+      "seed": 1,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 1,
+      "seed": 2,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 1,
+      "seed": 3,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 1,
+      "seed": 4,
+      "queued": 32,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 2,
+      "seed": 1,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 2,
+      "seed": 2,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 2,
+      "seed": 3,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 2,
+      "seed": 4,
+      "queued": 38,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 3,
+      "seed": 1,
+      "queued": 45,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 3,
+      "seed": 2,
+      "queued": 45,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 3,
+      "seed": 3,
+      "queued": 45,
+      "endpointArrivals": true
+    },
+    {
+      "level": 7,
+      "wave": 3,
+      "seed": 4,
+      "queued": 45,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 1,
+      "seed": 1,
+      "queued": 41,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 1,
+      "seed": 2,
+      "queued": 41,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 1,
+      "seed": 3,
+      "queued": 41,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 1,
+      "seed": 4,
+      "queued": 41,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 2,
+      "seed": 1,
+      "queued": 47,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 2,
+      "seed": 2,
+      "queued": 47,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 2,
+      "seed": 3,
+      "queued": 47,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 2,
+      "seed": 4,
+      "queued": 47,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 3,
+      "seed": 1,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 3,
+      "seed": 2,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 3,
+      "seed": 3,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 8,
+      "wave": 3,
+      "seed": 4,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 1,
+      "seed": 1,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 1,
+      "seed": 2,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 1,
+      "seed": 3,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 1,
+      "seed": 4,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 2,
+      "seed": 1,
+      "queued": 98,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 2,
+      "seed": 2,
+      "queued": 98,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 2,
+      "seed": 3,
+      "queued": 98,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 2,
+      "seed": 4,
+      "queued": 98,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 3,
+      "seed": 1,
+      "queued": 115,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 3,
+      "seed": 2,
+      "queued": 115,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 3,
+      "seed": 3,
+      "queued": 115,
+      "endpointArrivals": true
+    },
+    {
+      "level": 9,
+      "wave": 3,
+      "seed": 4,
+      "queued": 115,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 1,
+      "seed": 1,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 1,
+      "seed": 2,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 1,
+      "seed": 3,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 1,
+      "seed": 4,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 2,
+      "seed": 1,
+      "queued": 49,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 2,
+      "seed": 2,
+      "queued": 49,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 2,
+      "seed": 3,
+      "queued": 49,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 2,
+      "seed": 4,
+      "queued": 49,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 3,
+      "seed": 1,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 3,
+      "seed": 2,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 3,
+      "seed": 3,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 10,
+      "wave": 3,
+      "seed": 4,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 1,
+      "seed": 1,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 1,
+      "seed": 2,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 1,
+      "seed": 3,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 1,
+      "seed": 4,
+      "queued": 81,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 2,
+      "seed": 1,
+      "queued": 92,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 2,
+      "seed": 2,
+      "queued": 92,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 2,
+      "seed": 3,
+      "queued": 92,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 2,
+      "seed": 4,
+      "queued": 92,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 3,
+      "seed": 1,
+      "queued": 104,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 3,
+      "seed": 2,
+      "queued": 104,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 3,
+      "seed": 3,
+      "queued": 104,
+      "endpointArrivals": true
+    },
+    {
+      "level": 11,
+      "wave": 3,
+      "seed": 4,
+      "queued": 104,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 1,
+      "seed": 1,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 1,
+      "seed": 2,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 1,
+      "seed": 3,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 1,
+      "seed": 4,
+      "queued": 42,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 2,
+      "seed": 1,
+      "queued": 48,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 2,
+      "seed": 2,
+      "queued": 48,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 2,
+      "seed": 3,
+      "queued": 48,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 2,
+      "seed": 4,
+      "queued": 48,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 3,
+      "seed": 1,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 3,
+      "seed": 2,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 3,
+      "seed": 3,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 12,
+      "wave": 3,
+      "seed": 4,
+      "queued": 55,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 1,
+      "seed": 1,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 1,
+      "seed": 2,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 1,
+      "seed": 3,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 1,
+      "seed": 4,
+      "queued": 53,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 2,
+      "seed": 1,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 2,
+      "seed": 2,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 2,
+      "seed": 3,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 2,
+      "seed": 4,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 3,
+      "seed": 1,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 3,
+      "seed": 2,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 3,
+      "seed": 3,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 13,
+      "wave": 3,
+      "seed": 4,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 1,
+      "seed": 1,
+      "queued": 50,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 1,
+      "seed": 2,
+      "queued": 50,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 1,
+      "seed": 3,
+      "queued": 50,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 1,
+      "seed": 4,
+      "queued": 50,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 2,
+      "seed": 1,
+      "queued": 56,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 2,
+      "seed": 2,
+      "queued": 56,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 2,
+      "seed": 3,
+      "queued": 56,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 2,
+      "seed": 4,
+      "queued": 56,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 3,
+      "seed": 1,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 3,
+      "seed": 2,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 3,
+      "seed": 3,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 14,
+      "wave": 3,
+      "seed": 4,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 1,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 2,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 3,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 1,
+      "seed": 4,
+      "queued": 59,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 1,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 2,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 3,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 2,
+      "seed": 4,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 1,
+      "queued": 72,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 2,
+      "queued": 72,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 3,
+      "queued": 72,
+      "endpointArrivals": true
+    },
+    {
+      "level": 15,
+      "wave": 3,
+      "seed": 4,
+      "queued": 72,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 1,
+      "seed": 1,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 1,
+      "seed": 2,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 1,
+      "seed": 3,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 1,
+      "seed": 4,
+      "queued": 54,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 2,
+      "seed": 1,
+      "queued": 60,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 2,
+      "seed": 2,
+      "queued": 60,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 2,
+      "seed": 3,
+      "queued": 60,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 2,
+      "seed": 4,
+      "queued": 60,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 3,
+      "seed": 1,
+      "queued": 66,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 3,
+      "seed": 2,
+      "queued": 66,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 3,
+      "seed": 3,
+      "queued": 66,
+      "endpointArrivals": true
+    },
+    {
+      "level": 16,
+      "wave": 3,
+      "seed": 4,
+      "queued": 66,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 1,
+      "queued": 57,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 2,
+      "queued": 57,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 3,
+      "queued": 57,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 4,
+      "queued": 57,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 1,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 2,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 3,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 4,
+      "queued": 63,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 1,
+      "queued": 69,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 2,
+      "queued": 69,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 3,
+      "queued": 69,
+      "endpointArrivals": true
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 4,
+      "queued": 69,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 1,
+      "seed": 1,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 1,
+      "seed": 2,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 1,
+      "seed": 3,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 1,
+      "seed": 4,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 2,
+      "seed": 1,
+      "queued": 120,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 2,
+      "seed": 2,
+      "queued": 120,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 2,
+      "seed": 3,
+      "queued": 120,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 2,
+      "seed": 4,
+      "queued": 120,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 3,
+      "seed": 1,
+      "queued": 130,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 3,
+      "seed": 2,
+      "queued": 130,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 3,
+      "seed": 3,
+      "queued": 130,
+      "endpointArrivals": true
+    },
+    {
+      "level": 18,
+      "wave": 3,
+      "seed": 4,
+      "queued": 130,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 1,
+      "queued": 88,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 2,
+      "queued": 88,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 3,
+      "queued": 88,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 4,
+      "queued": 88,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 1,
+      "queued": 99,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 2,
+      "queued": 99,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 3,
+      "queued": 99,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 4,
+      "queued": 99,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 1,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 2,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 3,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 4,
+      "queued": 110,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 1,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 2,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 3,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 4,
+      "queued": 65,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 1,
+      "queued": 71,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 2,
+      "queued": 71,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 3,
+      "queued": 71,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 4,
+      "queued": 71,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 1,
+      "queued": 77,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 2,
+      "queued": 77,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 3,
+      "queued": 77,
+      "endpointArrivals": true
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 4,
+      "queued": 77,
+      "endpointArrivals": true
+    }
+  ],
+  "checks": [
+    "all queued troops and vehicles start at road distance zero",
+    "shared flagged endpoint and first-frame walk",
+    "playable bends preserved by route suffix",
+    "future queue and movement restore exactly",
+    "in-flight v4 positions remain on saved road until workshop",
+    "one entrance label per route in normal/reduced renderer",
+    "drawing leaves real combat unchanged"
+  ]
+}

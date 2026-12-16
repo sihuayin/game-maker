@@ -1,0 +1,118 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-goal",
+  "version": 1,
+  "createdAt": "2026-11-22T09:09:56.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "frames": 1,
+      "assets": [
+        "stellar-energy-core"
+      ],
+      "checksum": "sha256:1bf147040fbfc3a600daf787c4c12025091277c9df2844c96ce97fff954b7755"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-energy-core",
+      "kind": "sprite",
+      "role": "塔防路径终点的能源核心守护目标",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-energy-core"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-energy-core.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-energy-core.png",
+      "bytes": 1629546,
+      "checksum": "sha256:f776781ec743de4a70fa90e424b506842f50484f6ce7941c72b15950349ba131"
+    },
+    {
+      "path": "authoring/generated/stellar-energy-core.prompt.txt",
+      "bytes": 1971,
+      "checksum": "sha256:f54c8dc38344ca880428a77cadfb79d514a6cd7b88ff50da8d3e6c4b1ad6f258"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 104,
+      "checksum": "sha256:3956597cf8c1b2503ac8b577bbd99d20aec52c2a64cf233450236d602297f3ca"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 618,
+      "checksum": "sha256:b7ffa56e1d95a864ad11bcc41c5893259654857ef78714274f0427f0823d752c"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 3712,
+      "checksum": "sha256:1bf147040fbfc3a600daf787c4c12025091277c9df2844c96ce97fff954b7755"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 610,
+      "checksum": "sha256:00091214f579f8acc46072c187e0c2c6532b51d295d2685b05f44ee02ab1a4cb"
+    }
+  ]
+}

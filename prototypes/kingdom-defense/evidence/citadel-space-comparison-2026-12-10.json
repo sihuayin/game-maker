@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-10",
+  "baseline": "0556e56",
+  "method": "same fixed world and shared HUD, previous and current viewport projection only; not a combat change or human preference test",
+  "rows": [
+    {
+      "width": 568,
+      "height": 375,
+      "level": 1,
+      "before": {
+        "x": 334,
+        "y": 210.5
+      },
+      "after": {
+        "x": 479,
+        "y": 195
+      }
+    },
+    {
+      "width": 568,
+      "height": 375,
+      "level": 2,
+      "before": {
+        "x": 284,
+        "y": 210.5
+      },
+      "after": {
+        "x": 284,
+        "y": 191.175
+      }
+    },
+    {
+      "width": 568,
+      "height": 375,
+      "level": 3,
+      "before": {
+        "x": 284,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 568,
+      "height": 375,
+      "level": 4,
+      "before": {
+        "x": 284,
+        "y": 210.5
+      },
+      "after": {
+        "x": 284,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 568,
+      "height": 375,
+      "level": 6,
+      "before": {
+        "x": 307,
+        "y": 210.5
+      },
+      "after": {
+        "x": 479,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 568,
+      "height": 375,
+      "level": 7,
+      "before": {
+        "x": 284,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 568,
+      "height": 375,
+      "level": 10,
+      "before": {
+        "x": 284,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 1,
+      "before": {
+        "x": 433,
+        "y": 210.5
+      },
+      "after": {
+        "x": 578,
+        "y": 191
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 2,
+      "before": {
+        "x": 333.5,
+        "y": 210.5
+      },
+      "after": {
+        "x": 333.5,
+        "y": 187.175
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 3,
+      "before": {
+        "x": 324,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 4,
+      "before": {
+        "x": 333.5,
+        "y": 210.5
+      },
+      "after": {
+        "x": 333.5,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 6,
+      "before": {
+        "x": 406,
+        "y": 210.5
+      },
+      "after": {
+        "x": 578,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 7,
+      "before": {
+        "x": 315,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "level": 10,
+      "before": {
+        "x": 333.5,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 1,
+      "before": {
+        "x": 662,
+        "y": 210.5
+      },
+      "after": {
+        "x": 807,
+        "y": 191
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 2,
+      "before": {
+        "x": 448,
+        "y": 210.5
+      },
+      "after": {
+        "x": 448,
+        "y": 187.175
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 3,
+      "before": {
+        "x": 324,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 4,
+      "before": {
+        "x": 448,
+        "y": 210.5
+      },
+      "after": {
+        "x": 448,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 6,
+      "before": {
+        "x": 635,
+        "y": 210.5
+      },
+      "after": {
+        "x": 807,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 7,
+      "before": {
+        "x": 315,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 896,
+      "height": 375,
+      "level": 10,
+      "before": {
+        "x": 342,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 1,
+      "before": {
+        "x": 874,
+        "y": 210.5
+      },
+      "after": {
+        "x": 1191,
+        "y": 191
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 2,
+      "before": {
+        "x": 640,
+        "y": 210.5
+      },
+      "after": {
+        "x": 640,
+        "y": 187.175
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 3,
+      "before": {
+        "x": 496,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 4,
+      "before": {
+        "x": 649,
+        "y": 210.5
+      },
+      "after": {
+        "x": 649,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 6,
+      "before": {
+        "x": 847,
+        "y": 210.5
+      },
+      "after": {
+        "x": 1191,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 7,
+      "before": {
+        "x": 487,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    },
+    {
+      "width": 1280,
+      "height": 375,
+      "level": 10,
+      "before": {
+        "x": 514,
+        "y": 210.5
+      },
+      "after": {
+        "x": 89,
+        "y": 210.5
+      }
+    }
+  ]
+}

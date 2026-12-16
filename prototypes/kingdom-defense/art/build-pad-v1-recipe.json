@@ -1,0 +1,32 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-build-pad-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "build-pad",
+        "role": "防御塔建造地基",
+        "description": "One small empty building foundation on grass for a fantasy tower defense game, viewed from three-quarter overhead. Irregular oval packed-earth clearing edged with hand-painted rough stones, subtle cracks and tufts of grass, earthy warm ochre and gray, flat central ground where a tower will stand. Fully isolated object, no tower, no sign, no plus symbol, no characters, no text. Clean bold dark outlines, rich hand-painted fantasy style matching reference, recognizable at small game scale.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

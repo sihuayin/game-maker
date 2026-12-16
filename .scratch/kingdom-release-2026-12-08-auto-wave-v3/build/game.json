@@ -1,0 +1,21 @@
+{
+  "deviceOrientation": "landscape",
+  "subpackages": [
+    {
+      "name": "battle-assets",
+      "root": "resources/"
+    },
+    {
+      "name": "chapter-1",
+      "root": "chapter-1/"
+    },
+    {
+      "name": "chapter-2",
+      "root": "chapter-2/"
+    },
+    {
+      "name": "chapter-3",
+      "root": "chapter-3/"
+    }
+  ]
+}

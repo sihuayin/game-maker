@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><base href="/prototypes/kingdom-defense/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#243827">
+  <title>王国边境</title>
+  <link rel="stylesheet" href="style.css?v=3">
+<style>#sample-label{position:fixed;inset:0;z-index:99;display:grid;place-content:center;text-align:center;background:#172819;color:#fff2ce;font:16px sans-serif}#sample-label button{font:inherit;margin:8px;padding:10px;color:#291e12;background:#edcf82;border:0;border-radius:5px}</style></head>
+<body>
+<div id="sample-label"><strong>双渡口试守 · 临时进度</strong><p>刷新重置，正式存档不变。</p><button onclick="document.getElementById('sample-label').remove()">进入试玩</button></div>
+<script src="/.scratch/kingdom-defense-tactical-sample-wayfinding/prototype/isolation.js?v=3"></script>
+<script>window.kingdomTrial=()=>true;</script>
+  <canvas id="game" tabindex="0" aria-label="王国边境塔防游戏。拖动战场查看地图，点击空地建造防御建筑。" role="application">你的浏览器不支持游戏画布。</canvas>
+<script src="../homestead/wave-schedule.js"></script><script src="../homestead/collision-geometry.js?v=3"></script><script src="../homestead/enemy-animation.js"></script><script src="../homestead/home-damage.js"></script><script src="../homestead/core/combat-rules.js?v=12"></script><script src="../homestead/core/tower-actions.js"></script><script src="../homestead/core/wave-rules.js?v=3"></script><script src="../homestead/core/projectile-rules.js"></script><script src="../homestead/core/outcome-rules.js?v=2"></script><script src="../homestead/core/enemy-rules.js?v=14"></script><script src="../homestead/core/tower-fire.js?v=6"></script><script src="../homestead/core/barracks-rules.js?v=5"></script><script src="../homestead/core/game-runtime.js?v=12"></script><script src="../homestead/canvas-hud.js"></script><script src="touch-controls.js?v=6"></script><script src="scene-details.js?v=19"></script><script src="kingdom-ui-skin.js?v=13"></script><script src="kingdom-hud.js?v=131"></script><script src="kingdom-loot-motion.js?v=3"></script><script src="kingdom-assets.js?v=8"></script><script src="ford-decision-rules.js?v=2"></script><script>
+if(window.kingdomSampleIsolationReady===true){const script=document.createElement('script');script.src='game.js?v=183';document.body.appendChild(script);}
+else{document.getElementById('sample-label').textContent='临时存档未能启动，试玩已停止。请刷新重试。';}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "stellar-scout-animation",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "stellar-scout-walk",
+        "role": "机械敌人的步行动画",
+        "description": "The same small compact scout robot with cyan sensor and articulated legs as the reference image, facing right, four sequential walking poses with visibly alternating legs, fixed body shape and identity, stable position and size, top-down three-quarter view, no text",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "walk",
+            "frames": 4,
+            "sheet": {
+              "columns": 4,
+              "rows": 1
+            },
+            "fps": 6,
+            "loop": true
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "references-v1/scout.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

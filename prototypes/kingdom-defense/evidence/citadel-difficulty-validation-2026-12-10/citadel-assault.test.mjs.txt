@@ -1,0 +1,1 @@
+Citadel assaults: 45 wave budgets, 36 representative runs, actual multi-kills, tactical tradeoffs, deterministic resume and atomic presets passed.

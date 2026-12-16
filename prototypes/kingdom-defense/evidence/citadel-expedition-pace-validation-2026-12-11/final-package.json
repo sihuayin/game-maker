@@ -1,0 +1,20 @@
+{
+  "format": "kingdom-wechat-size/v1",
+  "method": "clean generated files, uncompressed; excludes project.config.json",
+  "buildHash": "e50ca83a70fb537d4f29da5712c82807624806e6c7480e9d4787f23063eb30d0",
+  "packages": [
+    {
+      "name": "main",
+      "bytes": 404123,
+      "fileCount": 2,
+      "assetCount": 0
+    },
+    {
+      "name": "battle-assets",
+      "bytes": 1214750,
+      "fileCount": 21,
+      "assetCount": 11
+    }
+  ],
+  "totalBytes": 1618873
+}

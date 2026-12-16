@@ -1,0 +1,325 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-royal-actions-candidate-v1",
+  "version": 1,
+  "createdAt": "2026-12-02T13:35:53.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 4,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 2048
+      },
+      "frames": 16,
+      "assets": [
+        "royal-commander-attack",
+        "royal-commander-death",
+        "royal-commander-hit",
+        "royal-commander-walk"
+      ],
+      "checksum": "sha256:b5020ffd051e42d6543d36c016948114f44d29a113cedd111fee6fd5b9852ab0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "royal-commander-walk",
+      "kind": "animation",
+      "role": "王城统帅 walk 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "royal-commander-walk.walk1"
+        },
+        {
+          "name": "royal-commander-walk.walk2"
+        },
+        {
+          "name": "royal-commander-walk.walk3"
+        },
+        {
+          "name": "royal-commander-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "royal-commander-walk.walk1",
+            "royal-commander-walk.walk2",
+            "royal-commander-walk.walk3",
+            "royal-commander-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/royal-commander-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "royal-commander-attack",
+      "kind": "animation",
+      "role": "王城统帅 attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "royal-commander-attack.attack1"
+        },
+        {
+          "name": "royal-commander-attack.attack2"
+        },
+        {
+          "name": "royal-commander-attack.attack3"
+        },
+        {
+          "name": "royal-commander-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "royal-commander-attack.attack1",
+            "royal-commander-attack.attack2",
+            "royal-commander-attack.attack3",
+            "royal-commander-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/royal-commander-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "royal-commander-hit",
+      "kind": "animation",
+      "role": "王城统帅 hit 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "royal-commander-hit.hit1"
+        },
+        {
+          "name": "royal-commander-hit.hit2"
+        },
+        {
+          "name": "royal-commander-hit.hit3"
+        },
+        {
+          "name": "royal-commander-hit.hit4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "hit",
+          "frames": [
+            "royal-commander-hit.hit1",
+            "royal-commander-hit.hit2",
+            "royal-commander-hit.hit3",
+            "royal-commander-hit.hit4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/royal-commander-hit.hit.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "royal-commander-death",
+      "kind": "animation",
+      "role": "王城统帅 death 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "royal-commander-death.death1"
+        },
+        {
+          "name": "royal-commander-death.death2"
+        },
+        {
+          "name": "royal-commander-death.death3"
+        },
+        {
+          "name": "royal-commander-death.death4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "death",
+          "frames": [
+            "royal-commander-death.death1",
+            "royal-commander-death.death2",
+            "royal-commander-death.death3",
+            "royal-commander-death.death4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/royal-commander-death.death.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/royal-commander-attack.attack.png",
+      "bytes": 2102389,
+      "checksum": "sha256:a081d26c57e99afea46ecffdf74adc2b9c4c2e13811f7db18b0f1310e0917f6b"
+    },
+    {
+      "path": "authoring/generated/royal-commander-attack.attack.prompt.txt",
+      "bytes": 3416,
+      "checksum": "sha256:1a3bd2b78ddc7778aa2fc4de5746306b3acd158e4ccd928f3b2e9dd39f2f6a05"
+    },
+    {
+      "path": "authoring/generated/royal-commander-death.death.png",
+      "bytes": 2065659,
+      "checksum": "sha256:90364af05b04a756c34276cbbb9b83aee84e61693e260e3588122cc2db91414b"
+    },
+    {
+      "path": "authoring/generated/royal-commander-death.death.prompt.txt",
+      "bytes": 3400,
+      "checksum": "sha256:091da9863579d4b677d66173e1d2d9d8c189e07ba80ab292cbc31d70416e4a0f"
+    },
+    {
+      "path": "authoring/generated/royal-commander-hit.hit.png",
+      "bytes": 2319519,
+      "checksum": "sha256:8db357dd79b630d483ed9c7689c26d70f6d9d65e22b8524548f253f87ebad75b"
+    },
+    {
+      "path": "authoring/generated/royal-commander-hit.hit.prompt.txt",
+      "bytes": 3399,
+      "checksum": "sha256:38f90c6d82a936042b0ff86dd51e09cb85ae27a858b4cda9c38e7e9686262c12"
+    },
+    {
+      "path": "authoring/generated/royal-commander-walk.walk.png",
+      "bytes": 2255112,
+      "checksum": "sha256:9127f9bd2f34a0379ee8071c9aa522928c5ed36476844f520f33c943809c14fd"
+    },
+    {
+      "path": "authoring/generated/royal-commander-walk.walk.prompt.txt",
+      "bytes": 3393,
+      "checksum": "sha256:081b65aafc49d02890ff657577ac72eefb6000adc55a1a62a5455f6e1ce26dfb"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 126,
+      "checksum": "sha256:c0f98b005e2dedecbf68c9b5b4e60c2d0c2c52c3fa94ed18941c4eae289d7c82"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 6908,
+      "checksum": "sha256:2aed5ed70337585f9823f844ae3d3d73d7e752d738344637fc10ea0e0e8ecc5b"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 62988,
+      "checksum": "sha256:b5020ffd051e42d6543d36c016948114f44d29a113cedd111fee6fd5b9852ab0"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1694,
+      "checksum": "sha256:1cb97e5727538326e41a940cde2c4921dc6ca7587d08c0daa7b638b210b152e6"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-castle-damage-v1",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T08:32:38.000Z",
+  "run": {
+    "wallClockMs": 115559,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "castle-damage",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 114334,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3814,
+        "outputTokens": 1650,
+        "totalTokens": 5464
+      }
+    }
+  ]
+}

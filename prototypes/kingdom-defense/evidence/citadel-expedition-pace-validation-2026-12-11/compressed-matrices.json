@@ -1,0 +1,26 @@
+{
+  "method": "Lossless gzip, mtime=0; decompression checked against original SHA-256. New expedition matrices remain readable JSON.",
+  "files": [
+    {
+      "file": "full/citadel-difficulty-campaign-2026-12-10.json",
+      "compressed": "full/citadel-difficulty-campaign-2026-12-10.json.gz",
+      "originalBytes": 3983618,
+      "compressedBytes": 186543,
+      "sha256": "9ca96293701bf066e5d776783f4bba8ab2e76b6a5de9450c00ec45718a8fbb88"
+    },
+    {
+      "file": "full/citadel-rhythm-experience-2026-12-10.json",
+      "compressed": "full/citadel-rhythm-experience-2026-12-10.json.gz",
+      "originalBytes": 2857825,
+      "compressedBytes": 135760,
+      "sha256": "7ad5c473c0babc5344aaad212e293c896dfd5ca77de508d362534531686715f0"
+    },
+    {
+      "file": "full/citadel-battery-completion-2026-12-10/formation-campaigns.json",
+      "compressed": "full/citadel-battery-completion-2026-12-10/formation-campaigns.json.gz",
+      "originalBytes": 510256,
+      "compressedBytes": 29716,
+      "sha256": "97c9e0450eae33f59c94039d6969218dc1117af30fc72c365da744a4de41a925"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Citadel battery: rotation, independent multi-road fire, surplus salvos, nearest targets, physical projectiles, automatic head growth, save/resume and v2 migration passed.

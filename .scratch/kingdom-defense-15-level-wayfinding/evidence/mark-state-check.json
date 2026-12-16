@@ -1,0 +1,54 @@
+{
+  "notice": "只检查候选标记函数，不代表运行时与界面集成。",
+  "testbedSha256": "a3802cf206f07ff2b008000b5a31569b30264ec5db4999553c6a34ad9b00b759",
+  "checks": [
+    "两个标记来源不叠加",
+    "倒计时结束解除",
+    "重新标记刷新时长",
+    "移除敌人不可再标记"
+  ],
+  "events": [
+    {
+      "time": 0,
+      "kind": "mark",
+      "target": "goblin",
+      "d": 50
+    },
+    {
+      "time": 0,
+      "kind": "mark",
+      "target": "goblin",
+      "d": 50
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 10,
+      "protected": false,
+      "marked": true,
+      "damage": 13,
+      "hpBefore": 100,
+      "hpAfter": 87
+    },
+    {
+      "time": 0,
+      "kind": "damage",
+      "target": "goblin",
+      "source": "archer",
+      "base": 10,
+      "protected": false,
+      "marked": false,
+      "damage": 10,
+      "hpBefore": 100,
+      "hpAfter": 90
+    },
+    {
+      "time": 0,
+      "kind": "mark",
+      "target": "goblin",
+      "d": 50
+    }
+  ]
+}

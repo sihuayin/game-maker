@@ -1,0 +1,44 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-original-archer-north-study",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "original-archer-north",
+        "role": "箭塔 north 向四帧动作",
+        "description": "Four separate images arranged in a strict 2 by 2 sprite sheet of the exact same complete stone watchtower and archer from the provided reference. All four views show archer clearly aiming north (away from viewer), four phases: ready, draw, release, recover. Tower, masonry, base, scale and placement must stay identical in every cell. Only hands, archer and bow move. Entire building inside each cell with generous solid magenta margin, no projectile outside the tower, no neighboring cell overlap. No grid, no arrows drawn in background, no text, logos or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "archer-static-candidate.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

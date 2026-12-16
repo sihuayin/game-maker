@@ -1,0 +1,140 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-scout-animation",
+  "version": 1,
+  "createdAt": "2026-11-22T10:18:01.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "stellar-scout-walk"
+      ],
+      "checksum": "sha256:d2a9fa48d0bcce1c1221aec2edb91e28d13b6318eddf44cbfdc5936bec87b1ae"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-scout-walk",
+      "kind": "animation",
+      "role": "机械敌人的步行动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "stellar-scout-walk.walk1"
+        },
+        {
+          "name": "stellar-scout-walk.walk2"
+        },
+        {
+          "name": "stellar-scout-walk.walk3"
+        },
+        {
+          "name": "stellar-scout-walk.walk4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "walk",
+          "frames": [
+            "stellar-scout-walk.walk1",
+            "stellar-scout-walk.walk2",
+            "stellar-scout-walk.walk3",
+            "stellar-scout-walk.walk4"
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-scout-walk.walk.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-scout-walk.walk.png",
+      "bytes": 1475349,
+      "checksum": "sha256:dbf8cd085654d13141802a9c93a25f1f3f6f08aa82d0134c8067c28b3c61ffb5"
+    },
+    {
+      "path": "authoring/generated/stellar-scout-walk.walk.prompt.txt",
+      "bytes": 3034,
+      "checksum": "sha256:2588711a54021772bef4bffbcc238eb16131a3b018fbf8aa20021f8b616961de"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 115,
+      "checksum": "sha256:a6e9d19027933a3227bd65c9246d722dda986033bb2c96579d51c2a9b2cfc51f"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 1871,
+      "checksum": "sha256:73cc556ddbda2137415dbd80f321ecbc6ef2e8e4e3950459e1836cf39023bf6e"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 13661,
+      "checksum": "sha256:d2a9fa48d0bcce1c1221aec2edb91e28d13b6318eddf44cbfdc5936bec87b1ae"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 636,
+      "checksum": "sha256:82f370778a0b3183bff5a0b26166555eb846d5e31cbc7d4475a952f9cb609c98"
+    }
+  ]
+}

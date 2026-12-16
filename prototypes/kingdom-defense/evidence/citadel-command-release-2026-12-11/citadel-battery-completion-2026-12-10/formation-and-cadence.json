@@ -1,0 +1,14 @@
+{
+  "method": "Synthetic earned-capability profile, real model mechanics and frozen prior-model continuation; not human or phone evidence",
+  "checks": [
+    "free formation choice preserves attributes, currency and equipment",
+    "cold reload, defeat and retries retain choice",
+    "cannot switch a live battle",
+    "locked choice and failed save cannot mutate progress",
+    "independent cannon fires while bows rotate",
+    "landing burst after target death",
+    "exact current mid-flight reload",
+    "exact prior cannon-version continuation",
+    "first mode storage untouched"
+  ]
+}

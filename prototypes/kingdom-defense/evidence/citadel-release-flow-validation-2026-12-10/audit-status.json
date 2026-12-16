@@ -1,0 +1,12 @@
+{
+  "status": "audit-failed",
+  "runnerExitCode": 1,
+  "reason": "Nested evidence directory export lacked recursive cp. All 45 test logs exist; this is not the final validation. Five checks failed during audit and were repaired before final run. Source copy removed by runner finally block.",
+  "failedTests": [
+    "citadel-assault.test.mjs",
+    "citadel-wechat.test.mjs",
+    "citadel-difficulty-campaign.test.mjs",
+    "citadel-release.test.mjs",
+    "citadel-tempo.test.mjs"
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "method": "12 memory-only states; actual full20 campaign rewards followed by post-clear pattern launch, existing refit and same-pattern rematch. No gifted stats, real storage or render claim.",
+  "rows": [
+    {
+      "scene": "cannon15",
+      "moment": "prepare",
+      "level": 15,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 0,
+      "pattern": {
+        "version": 1,
+        "id": 0
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "resin",
+          "shards",
+          "hammer"
+        ],
+        "selected": null
+      },
+      "clears": 20
+    },
+    {
+      "scene": "cannon15",
+      "moment": "result",
+      "level": 15,
+      "valid": true,
+      "phase": "won",
+      "wave": 3,
+      "pattern": {
+        "version": 1,
+        "id": 0
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "resin",
+          "shards",
+          "hammer"
+        ],
+        "selected": "stock"
+      },
+      "clears": 20
+    },
+    {
+      "scene": "horn15",
+      "moment": "prepare",
+      "level": 15,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 0,
+      "pattern": {
+        "version": 1,
+        "id": 1
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "chill",
+          "sparks",
+          "hammer"
+        ],
+        "selected": null
+      },
+      "clears": 20
+    },
+    {
+      "scene": "horn15",
+      "moment": "result",
+      "level": 15,
+      "valid": true,
+      "phase": "won",
+      "wave": 3,
+      "pattern": {
+        "version": 1,
+        "id": 1
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "chill",
+          "sparks",
+          "hammer"
+        ],
+        "selected": "stock"
+      },
+      "clears": 20
+    },
+    {
+      "scene": "cannon20",
+      "moment": "prepare",
+      "level": 20,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 0,
+      "pattern": {
+        "version": 1,
+        "id": 0
+      },
+      "clears": 20
+    },
+    {
+      "scene": "cannon20",
+      "moment": "result",
+      "level": 20,
+      "valid": true,
+      "phase": "won",
+      "wave": 3,
+      "pattern": {
+        "version": 1,
+        "id": 0
+      },
+      "clears": 20
+    },
+    {
+      "scene": "horn20",
+      "moment": "prepare",
+      "level": 20,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 0,
+      "pattern": {
+        "version": 1,
+        "id": 1
+      },
+      "clears": 20
+    },
+    {
+      "scene": "horn20",
+      "moment": "result",
+      "level": 20,
+      "valid": true,
+      "phase": "won",
+      "wave": 3,
+      "pattern": {
+        "version": 1,
+        "id": 1
+      },
+      "clears": 20
+    },
+    {
+      "scene": "refit",
+      "moment": "prepare",
+      "level": 15,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 1,
+      "pattern": {
+        "version": 1,
+        "id": 1
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "chill",
+          "sparks",
+          "hammer"
+        ],
+        "selected": null
+      },
+      "clears": 20
+    },
+    {
+      "scene": "refit",
+      "moment": "result",
+      "level": 15,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 1,
+      "pattern": {
+        "version": 1,
+        "id": 1
+      },
+      "refit": {
+        "version": 2,
+        "offer": [
+          "chill",
+          "sparks",
+          "hammer"
+        ],
+        "selected": null
+      },
+      "clears": 20
+    },
+    {
+      "scene": "rematch",
+      "moment": "prepare",
+      "level": 20,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 0,
+      "pattern": {
+        "version": 1,
+        "id": 0
+      },
+      "previous": {
+        "version": 1,
+        "level": 19,
+        "seed": 2563011896,
+        "runId": "citadel-22",
+        "result": "won",
+        "lives": 5,
+        "loadout": {
+          "attack": 15,
+          "speed": 14,
+          "heads": 4,
+          "weapon": "pierce",
+          "core": "return",
+          "item": "frost",
+          "itemTier": 2,
+          "battery": "mixed",
+          "artillery": 1,
+          "batteryVersion": 2
+        },
+        "ammo": 0,
+        "seconds": 73.28,
+        "reinforcements": 6,
+        "stoneHits": 5,
+        "losses": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 25
+        },
+        "pattern": {
+          "version": 1,
+          "id": 0
+        }
+      },
+      "clears": 20
+    },
+    {
+      "scene": "rematch",
+      "moment": "result",
+      "level": 20,
+      "valid": true,
+      "phase": "workshop",
+      "wave": 0,
+      "pattern": {
+        "version": 1,
+        "id": 0
+      },
+      "previous": {
+        "version": 1,
+        "level": 19,
+        "seed": 2563011896,
+        "runId": "citadel-22",
+        "result": "won",
+        "lives": 5,
+        "loadout": {
+          "attack": 15,
+          "speed": 14,
+          "heads": 4,
+          "weapon": "pierce",
+          "core": "return",
+          "item": "frost",
+          "itemTier": 2,
+          "battery": "mixed",
+          "artillery": 1,
+          "batteryVersion": 2
+        },
+        "ammo": 0,
+        "seconds": 73.28,
+        "reinforcements": 6,
+        "stoneHits": 5,
+        "losses": {
+          "infantry": 0,
+          "vehicle": 0,
+          "stone": 25
+        },
+        "pattern": {
+          "version": 1,
+          "id": 0
+        }
+      },
+      "clears": 20
+    }
+  ]
+}

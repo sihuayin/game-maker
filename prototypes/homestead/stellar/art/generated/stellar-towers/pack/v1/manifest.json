@@ -1,0 +1,238 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-towers",
+  "version": 1,
+  "createdAt": "2026-11-22T09:20:30.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 4,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 512
+      },
+      "frames": 4,
+      "assets": [
+        "stellar-barrel",
+        "stellar-cryo-base",
+        "stellar-nova-base",
+        "stellar-pulse-base"
+      ],
+      "checksum": "sha256:5407a17dc1a1715fe4555bb1b305c81c368352d2c31826d8ca13fb584cbafbcc"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-pulse-base",
+      "kind": "sprite",
+      "role": "脉冲炮底座",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-pulse-base"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-pulse-base.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "stellar-nova-base",
+      "kind": "sprite",
+      "role": "爆裂炮底座",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-nova-base"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-nova-base.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "stellar-cryo-base",
+      "kind": "sprite",
+      "role": "冷却炮底座",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-cryo-base"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-cryo-base.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "stellar-barrel",
+      "kind": "sprite",
+      "role": "防御塔炮口",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-barrel"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-barrel.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-barrel.png",
+      "bytes": 1272819,
+      "checksum": "sha256:3c0c9c786e66e55fb672e491ba46fb2742e2bdd122f9453f9aa49823d2423504"
+    },
+    {
+      "path": "authoring/generated/stellar-barrel.prompt.txt",
+      "bytes": 1931,
+      "checksum": "sha256:9bfc93b68f242464a2093df4b5adb82653ce7b313f46c2f2ceda77e9d70f78e8"
+    },
+    {
+      "path": "authoring/generated/stellar-cryo-base.png",
+      "bytes": 1652858,
+      "checksum": "sha256:84a38671e1e0563b614e0dea9a06fb7e8ddcafe010d22b4c354c7335f69699dc"
+    },
+    {
+      "path": "authoring/generated/stellar-cryo-base.prompt.txt",
+      "bytes": 1922,
+      "checksum": "sha256:cee2881aee5ce50bc4edd5e6fd8b42074a24f31eaaded3847c3604179594dfbb"
+    },
+    {
+      "path": "authoring/generated/stellar-nova-base.png",
+      "bytes": 1649028,
+      "checksum": "sha256:4a0c53d626ad75cd2616a301f88e9519d8cf62c3d16df92b4949060acf5228a2"
+    },
+    {
+      "path": "authoring/generated/stellar-nova-base.prompt.txt",
+      "bytes": 1936,
+      "checksum": "sha256:ee2b1b8fa8570eb7048836766f168e19de3b61e91393d34af40c93620779663c"
+    },
+    {
+      "path": "authoring/generated/stellar-pulse-base.png",
+      "bytes": 1564022,
+      "checksum": "sha256:b003f9c625bc56ad7107798483ccb8c1528c197cb171c590a87e2789778b0021"
+    },
+    {
+      "path": "authoring/generated/stellar-pulse-base.prompt.txt",
+      "bytes": 1913,
+      "checksum": "sha256:e8e59f4fd1bbb2128884aeb128603848fe074d038e0c763c59208a7300b7ce6f"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 106,
+      "checksum": "sha256:24e8bd167d756e665f8edde36fc80ec0c1674e5760e8452853e205a1396860d6"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 1838,
+      "checksum": "sha256:82030455b2dcd4415ac67980e3882c8e762cd904cdb81a7ffba4d02928c1877d"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 11955,
+      "checksum": "sha256:5407a17dc1a1715fe4555bb1b305c81c368352d2c31826d8ca13fb584cbafbcc"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1597,
+      "checksum": "sha256:6556e092cb0dcb636f3701927d43bfb018cea606256decacc00eb17d5c61f975"
+    }
+  ]
+}

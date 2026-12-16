@@ -1,0 +1,37 @@
+{
+  "method": "Generated wx build; two real parked batteries, actual touch target/order/drag/cancel, real projectile break and saved result/loss review, simulated platform only.",
+  "intelTouch": [
+    {
+      "width": 568,
+      "timers": [
+        {
+          "lane": "north",
+          "brief": "投石2秒"
+        },
+        {
+          "lane": "south",
+          "brief": "投石3秒"
+        }
+      ],
+      "recap": "末波集火 · 废炮1处",
+      "controls": true,
+      "coldRestore": true
+    },
+    {
+      "width": 667,
+      "timers": [
+        {
+          "lane": "north",
+          "brief": "投石2秒"
+        },
+        {
+          "lane": "south",
+          "brief": "投石3秒"
+        }
+      ],
+      "recap": "末波集火 · 废炮1处",
+      "controls": true,
+      "coldRestore": true
+    }
+  ]
+}

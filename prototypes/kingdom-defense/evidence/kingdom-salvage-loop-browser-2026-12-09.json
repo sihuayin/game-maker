@@ -1,0 +1,389 @@
+{
+  "format": "kingdom-salvage-loop-browser-observation/1",
+  "date": "2026-12-09",
+  "sourceSha256": "7c8ae8b9ce036f8cdcdec1d9ffac8486659f15f1869733787253e12aab8c0bab",
+  "method": "Real in-app browser clicks, screenshots, DOM-backed layout reads and parsed downloaded records; no hidden page-state access.",
+  "campaigns": [
+    {
+      "label": "fan-final",
+      "file": "kingdom-salvage-loop-browser-fan-2026-12-09.json",
+      "barrel": "fan",
+      "core": "split",
+      "phase": "won",
+      "lives": 11,
+      "clock": 42.74,
+      "stats": {
+        "kills": 62,
+        "leaks": 0,
+        "damage": 6876,
+        "shots": 54,
+        "projectiles": 305,
+        "hits": 355,
+        "returnHits": 0,
+        "fragmentHits": 126,
+        "pierceExtraHits": 0,
+        "maxShotKills": 21,
+        "helperKills": 11,
+        "helperDamage": 893,
+        "castleHits": 3,
+        "partsBroken": 13,
+        "podsBroken": 9,
+        "machinesKilled": 4,
+        "summoned": 6,
+        "shieldDamage": 710,
+        "hullDamage": 2410,
+        "podDamage": 1144,
+        "multiPartShots": 11,
+        "backHullHits": 8,
+        "fragmentPartHits": 69,
+        "blastTargetDamage": 152,
+        "powderBroken": 2,
+        "blastDamage": 1815,
+        "chainExplosions": 2
+      },
+      "installedLoot": [
+        {
+          "wave": 1,
+          "machineId": "m1",
+          "machine": "机括辎重车",
+          "name": "敌军机括箱",
+          "items": [
+            "重型机括",
+            "联动弩架"
+          ],
+          "selected": "三联弩架",
+          "installed": true,
+          "selectionId": "fan"
+        },
+        {
+          "wave": 2,
+          "machineId": "m3",
+          "machine": "木盾攻城车",
+          "name": "盾后符文匣",
+          "items": [
+            "回旋符文",
+            "裂箭符文"
+          ],
+          "selected": "裂箭符文",
+          "installed": true,
+          "selectionId": "split"
+        },
+        {
+          "wave": 3,
+          "machineId": "m14",
+          "machine": "符文军车",
+          "name": "联动绞盘",
+          "items": [
+            "进化弩台"
+          ],
+          "selected": "五联裂箭弩阵",
+          "installed": true,
+          "selectionId": "evolution"
+        }
+      ],
+      "chain": [
+        {
+          "at": 35.38,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m37-ammo0",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m37-hull",
+            "m37-shield",
+            "m37-pod0",
+            "m37-pod1",
+            "m37-pod2",
+            "m37-ammo1",
+            "e39",
+            "e41",
+            "e42",
+            "e44",
+            "e45",
+            "e47",
+            "e48",
+            "e50",
+            "e51",
+            "e55",
+            "e58"
+          ]
+        },
+        {
+          "at": 35.8,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m37-ammo1",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m37-hull",
+            "e40",
+            "e43",
+            "e46",
+            "e49",
+            "e52",
+            "e56",
+            "e57",
+            "e59",
+            "e60",
+            "e63"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pierce",
+      "file": "kingdom-salvage-loop-browser-pierce-2026-12-09.json",
+      "barrel": "pierce",
+      "core": "return",
+      "phase": "won",
+      "lives": 5,
+      "clock": 44.7,
+      "stats": {
+        "kills": 70,
+        "leaks": 6,
+        "damage": 7040,
+        "shots": 55,
+        "projectiles": 68,
+        "hits": 271,
+        "returnHits": 47,
+        "fragmentHits": 0,
+        "pierceExtraHits": 93,
+        "maxShotKills": 17,
+        "helperKills": 18,
+        "helperDamage": 1156,
+        "castleHits": 3,
+        "partsBroken": 8,
+        "podsBroken": 4,
+        "machinesKilled": 4,
+        "summoned": 20,
+        "shieldDamage": 710,
+        "hullDamage": 2410,
+        "podDamage": 740,
+        "multiPartShots": 14,
+        "backHullHits": 23,
+        "fragmentPartHits": 0,
+        "blastTargetDamage": 152,
+        "powderBroken": 2,
+        "blastDamage": 1942,
+        "chainExplosions": 2
+      },
+      "installedLoot": [
+        {
+          "wave": 1,
+          "machineId": "m1",
+          "machine": "机括辎重车",
+          "name": "敌军机括箱",
+          "items": [
+            "重型机括",
+            "联动弩架"
+          ],
+          "selected": "长臂弩架",
+          "installed": true,
+          "selectionId": "pierce"
+        },
+        {
+          "wave": 2,
+          "machineId": "m4",
+          "machine": "木盾攻城车",
+          "name": "盾后符文匣",
+          "items": [
+            "回旋符文",
+            "裂箭符文"
+          ],
+          "selected": "回旋符文",
+          "installed": true,
+          "selectionId": "return"
+        },
+        {
+          "wave": 3,
+          "machineId": "m21",
+          "machine": "符文军车",
+          "name": "联动绞盘",
+          "items": [
+            "进化弩台"
+          ],
+          "selected": "双轨回旋重弩",
+          "installed": true,
+          "selectionId": "evolution"
+        }
+      ],
+      "chain": [
+        {
+          "at": 35.86,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m49-ammo0",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m49-hull",
+            "m49-shield",
+            "m49-pod0",
+            "m49-pod1",
+            "m49-pod2",
+            "m49-ammo1",
+            "e59",
+            "e60",
+            "e62",
+            "e63",
+            "e67",
+            "e68",
+            "e70"
+          ]
+        },
+        {
+          "at": 36.28,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m49-ammo1",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m49-hull",
+            "e52",
+            "e55",
+            "e58",
+            "e61",
+            "e64",
+            "e69",
+            "e71",
+            "e72",
+            "e74",
+            "e75"
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "recoveryAndAutomaticInstallObserved": true,
+    "partPreviewsUseActualModel": true,
+    "powderTargetAndTwoControlsObserved": true,
+    "targetResetObserved": true,
+    "pauseDuringInstallResumes": true,
+    "sameBuildFinalContainsPowder": true,
+    "finalEntryLoads": true,
+    "consoleErrors": []
+  },
+  "responsive": {
+    "667x375": {
+      "gameWidth": 649,
+      "gameHeight": 357,
+      "finalGameTop": 5,
+      "horizontalOverflow": false,
+      "targetHeight": 44,
+      "cardHeight": 291.14
+    },
+    "568x320": {
+      "gameWidth": 550,
+      "gameHeight": 302,
+      "horizontalOverflow": false,
+      "targetHeight": 44,
+      "cardHeight": 255.19
+    },
+    "390x844": {
+      "gameWidth": 372,
+      "gameHeight": 521,
+      "horizontalOverflow": false,
+      "targetHeight": 44
+    }
+  },
+  "scope": "The exported campaigns precede final pause-resume/scroll restoration edits, which do not change combat model. Final source reloaded and horizontal viewport first-wave game top verified at5px. Probe hash matches delivered source.",
+  "limits": [
+    "Canvas concept art, not final game assets.",
+    "Four builds not human-balanced; powder target has substantial advantage.",
+    "No WeChat physical-device, retention or ad-conversion study."
+  ],
+  "probeSummary": {
+    "wins": 14,
+    "losses": 2,
+    "unfinished": 0,
+    "allRewardsEarnedFromMachines": true,
+    "allInstalledExactlyThree": true,
+    "ammoRuns": [
+      {
+        "build": "pierce-return",
+        "priority": "hull",
+        "phase": "won",
+        "lives": 5,
+        "explosions": 2,
+        "blastDamage": 2093,
+        "final": 11.28
+      },
+      {
+        "build": "pierce-return",
+        "priority": "pods",
+        "phase": "won",
+        "lives": 3,
+        "explosions": 2,
+        "blastDamage": 2093,
+        "final": 11.28
+      },
+      {
+        "build": "fan-split",
+        "priority": "hull",
+        "phase": "won",
+        "lives": 7,
+        "explosions": 2,
+        "blastDamage": 1940,
+        "final": 8.26
+      },
+      {
+        "build": "fan-split",
+        "priority": "pods",
+        "phase": "won",
+        "lives": 11,
+        "explosions": 2,
+        "blastDamage": 1940,
+        "final": 8.26
+      },
+      {
+        "build": "pierce-split",
+        "priority": "hull",
+        "phase": "won",
+        "lives": 3,
+        "explosions": 2,
+        "blastDamage": 1922,
+        "final": 12.72
+      },
+      {
+        "build": "pierce-split",
+        "priority": "pods",
+        "phase": "won",
+        "lives": 2,
+        "explosions": 2,
+        "blastDamage": 1922,
+        "final": 12.72
+      },
+      {
+        "build": "fan-return",
+        "priority": "hull",
+        "phase": "won",
+        "lives": 8,
+        "explosions": 2,
+        "blastDamage": 2007,
+        "final": 8.26
+      },
+      {
+        "build": "fan-return",
+        "priority": "pods",
+        "phase": "won",
+        "lives": 12,
+        "explosions": 2,
+        "blastDamage": 2007,
+        "final": 8.26
+      }
+    ],
+    "chainIgnitedByBlast": true
+  }
+}

@@ -1,0 +1,1363 @@
+{
+  "notice": "隔离内存补丁，参数和敌人均为测试占位；没有正式视觉与触控。标记优先最高行进距离；伤害先算现有抗性，再计算旗手减伤及标记倍率，仅作候选。",
+  "parameters": {
+    "bannerRange": 100,
+    "bannerReduction": 0.3,
+    "markRange": 150,
+    "markDuration": 2,
+    "markInterval": 1,
+    "markMultiplier": 1.3,
+    "engineerDamage": 25
+  },
+  "hashes": {
+    "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+    "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+    "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+    "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+    "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+    "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+    "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394",
+    "testbed": "0584ae01a1dd23dc3d96228991be35b1f30020ff18a247b705311c671344ad99"
+  },
+  "results": [
+    {
+      "scenario": "archer-marker",
+      "lives": 10,
+      "coins": 266,
+      "barrier": 60,
+      "events": [
+        {
+          "time": 0.05,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 0.35,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 29,
+          "hpAfter": 18.5
+        },
+        {
+          "time": 0.6,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 0.8500000000000002,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 18.5,
+          "hpAfter": 8
+        },
+        {
+          "time": 1.1500000000000004,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 1.3500000000000005,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 95,
+          "hpAfter": 80
+        },
+        {
+          "time": 1.5500000000000007,
+          "kind": "mark",
+          "target": "banner",
+          "d": 73.73333333333326
+        },
+        {
+          "time": 1.7500000000000009,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 1.900000000000001,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 80,
+          "hpAfter": 60.5
+        },
+        {
+          "time": 2.3,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 2.4499999999999993,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 60.5,
+          "hpAfter": 41
+        },
+        {
+          "time": 2.549999999999999,
+          "kind": "mark",
+          "target": "banner",
+          "d": 129.7333333333335
+        },
+        {
+          "time": 2.849999999999998,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 3.049999999999997,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 41,
+          "hpAfter": 21.5
+        },
+        {
+          "time": 3.4499999999999957,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 3.5499999999999954,
+          "kind": "mark",
+          "target": "banner",
+          "d": 185.73333333333372
+        },
+        {
+          "time": 3.599999999999995,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 21.5,
+          "hpAfter": 2
+        },
+        {
+          "time": 3.999999999999994,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 100,
+          "barrier": 120
+        },
+        {
+          "time": 4.199999999999993,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 2,
+          "hpAfter": -17.5
+        },
+        {
+          "time": 4.549999999999992,
+          "kind": "mark",
+          "target": "goblin",
+          "d": 203.25
+        },
+        {
+          "time": 4.549999999999992,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 113,
+          "barrier": 120
+        },
+        {
+          "time": 4.749999999999991,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 8,
+          "hpAfter": -11.5
+        },
+        {
+          "time": 5.14999999999999,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 122,
+          "barrier": 120
+        },
+        {
+          "time": 5.349999999999989,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 29,
+          "hpAfter": 14
+        },
+        {
+          "time": 5.699999999999988,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 122,
+          "barrier": 120
+        },
+        {
+          "time": 5.999999999999987,
+          "kind": "barrier-hit",
+          "enemy": "goblin",
+          "old": 120,
+          "hp": 110
+        },
+        {
+          "time": 5.999999999999987,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 14,
+          "hpAfter": -1
+        },
+        {
+          "time": 5.999999999999987,
+          "wave": 1,
+          "kind": "wave-ended",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 6.249999999999986,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 6.549999999999985,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 29,
+          "hpAfter": 18.5
+        },
+        {
+          "time": 6.849999999999984,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 7.049999999999983,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 18.5,
+          "hpAfter": 8
+        },
+        {
+          "time": 7.399999999999982,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 7.549999999999981,
+          "kind": "mark",
+          "target": "banner",
+          "d": 73.73333333333326
+        },
+        {
+          "time": 7.599999999999981,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 95,
+          "hpAfter": 75.5
+        },
+        {
+          "time": 7.94999999999998,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 8.14999999999998,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 75.5,
+          "hpAfter": 56
+        },
+        {
+          "time": 8.549999999999986,
+          "kind": "mark",
+          "target": "banner",
+          "d": 129.7333333333335
+        },
+        {
+          "time": 8.549999999999986,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 8.699999999999989,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 56,
+          "hpAfter": 36.5
+        },
+        {
+          "time": 9.099999999999994,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 9.249999999999996,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 36.5,
+          "hpAfter": 17
+        },
+        {
+          "time": 9.55,
+          "kind": "mark",
+          "target": "banner",
+          "d": 185.73333333333372
+        },
+        {
+          "time": 9.650000000000002,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 181,
+          "barrier": 110
+        },
+        {
+          "time": 9.850000000000005,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 17,
+          "hpAfter": -2.5
+        },
+        {
+          "time": 10.25000000000001,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 194,
+          "barrier": 110
+        },
+        {
+          "time": 10.450000000000014,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 95,
+          "hpAfter": 80
+        },
+        {
+          "time": 10.550000000000015,
+          "kind": "mark",
+          "target": "goblin",
+          "d": 203.25
+        },
+        {
+          "time": 10.800000000000018,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 194,
+          "barrier": 110
+        },
+        {
+          "time": 10.90000000000002,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 110,
+          "hp": 100
+        },
+        {
+          "time": 11.100000000000023,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 80,
+          "hpAfter": 65
+        },
+        {
+          "time": 11.350000000000026,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 194,
+          "barrier": 100
+        },
+        {
+          "time": 11.60000000000003,
+          "kind": "barrier-hit",
+          "enemy": "goblin",
+          "old": 100,
+          "hp": 90
+        },
+        {
+          "time": 11.65000000000003,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 65,
+          "hpAfter": 50
+        },
+        {
+          "time": 11.900000000000034,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 90,
+          "hp": 80
+        },
+        {
+          "time": 11.950000000000035,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 194,
+          "barrier": 80
+        },
+        {
+          "time": 12.250000000000039,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": true,
+          "damage": 19.5,
+          "hpBefore": 8,
+          "hpAfter": -11.5
+        },
+        {
+          "time": 12.500000000000043,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 203,
+          "barrier": 80
+        },
+        {
+          "time": 12.800000000000047,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 50,
+          "hpAfter": 35
+        },
+        {
+          "time": 12.900000000000048,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 80,
+          "hp": 70
+        },
+        {
+          "time": 13.05000000000005,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 203,
+          "barrier": 70
+        },
+        {
+          "time": 13.350000000000055,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 35,
+          "hpAfter": 20
+        },
+        {
+          "time": 13.650000000000059,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 203,
+          "barrier": 70
+        },
+        {
+          "time": 13.900000000000063,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 70,
+          "hp": 60
+        },
+        {
+          "time": 13.950000000000063,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 20,
+          "hpAfter": 5
+        },
+        {
+          "time": 14.200000000000067,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 203,
+          "barrier": 60
+        },
+        {
+          "time": 14.500000000000071,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 5,
+          "hpAfter": -10
+        },
+        {
+          "time": 14.500000000000071,
+          "wave": 2,
+          "kind": "finished",
+          "lives": 10,
+          "coins": 266,
+          "barrier": 60
+        }
+      ]
+    },
+    {
+      "scenario": "archer-pair",
+      "lives": 10,
+      "coins": 306,
+      "barrier": 90,
+      "events": [
+        {
+          "time": 0.05,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 0.35,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 29,
+          "hpAfter": 18.5
+        },
+        {
+          "time": 0.6,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 0.8500000000000002,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 18.5,
+          "hpAfter": 8
+        },
+        {
+          "time": 1.1500000000000004,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 1.3500000000000005,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 95,
+          "hpAfter": 80
+        },
+        {
+          "time": 1.6500000000000008,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 1.7500000000000009,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 1.900000000000001,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 80,
+          "hpAfter": 65
+        },
+        {
+          "time": 1.950000000000001,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 65,
+          "hpAfter": 50
+        },
+        {
+          "time": 2.2,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 2.3,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 2.4499999999999993,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 50,
+          "hpAfter": 35
+        },
+        {
+          "time": 2.4499999999999993,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 35,
+          "hpAfter": 20
+        },
+        {
+          "time": 2.799999999999998,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 2.849999999999998,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 140,
+          "barrier": 120
+        },
+        {
+          "time": 2.9999999999999973,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 20,
+          "hpAfter": 5
+        },
+        {
+          "time": 3.049999999999997,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 5,
+          "hpAfter": -10
+        },
+        {
+          "time": 3.349999999999996,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 153,
+          "barrier": 120
+        },
+        {
+          "time": 3.4499999999999957,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 153,
+          "barrier": 120
+        },
+        {
+          "time": 3.5499999999999954,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 8,
+          "hpAfter": -7
+        },
+        {
+          "time": 3.899999999999994,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 162,
+          "barrier": 120
+        },
+        {
+          "time": 3.999999999999994,
+          "wave": 1,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 162,
+          "barrier": 120
+        },
+        {
+          "time": 4.149999999999993,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 29,
+          "hpAfter": 14
+        },
+        {
+          "time": 4.149999999999993,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 14,
+          "hpAfter": -1
+        },
+        {
+          "time": 4.149999999999993,
+          "wave": 1,
+          "kind": "wave-ended",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 4.549999999999992,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 4.849999999999991,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 29,
+          "hpAfter": 18.5
+        },
+        {
+          "time": 5.14999999999999,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 5.349999999999989,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": true,
+          "marked": false,
+          "damage": 10.5,
+          "hpBefore": 18.5,
+          "hpAfter": 8
+        },
+        {
+          "time": 5.699999999999988,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 5.799999999999987,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 5.849999999999987,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 95,
+          "hpAfter": 80
+        },
+        {
+          "time": 6.099999999999986,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 80,
+          "hpAfter": 65
+        },
+        {
+          "time": 6.249999999999986,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 6.349999999999985,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 6.449999999999985,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 65,
+          "hpAfter": 50
+        },
+        {
+          "time": 6.5999999999999845,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 50,
+          "hpAfter": 35
+        },
+        {
+          "time": 6.849999999999984,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 6.949999999999983,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 6.999999999999983,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 35,
+          "hpAfter": 20
+        },
+        {
+          "time": 7.149999999999983,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 20,
+          "hpAfter": 5
+        },
+        {
+          "time": 7.399999999999982,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 7.499999999999981,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 221,
+          "barrier": 120
+        },
+        {
+          "time": 7.549999999999981,
+          "kind": "damage",
+          "target": "banner",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 5,
+          "hpAfter": -10
+        },
+        {
+          "time": 7.94999999999998,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 234,
+          "barrier": 120
+        },
+        {
+          "time": 8.04999999999998,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 234,
+          "barrier": 120
+        },
+        {
+          "time": 8.14999999999998,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 95,
+          "hpAfter": 80
+        },
+        {
+          "time": 8.399999999999984,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 80,
+          "hpAfter": 65
+        },
+        {
+          "time": 8.549999999999986,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 234,
+          "barrier": 120
+        },
+        {
+          "time": 8.649999999999988,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 234,
+          "barrier": 120
+        },
+        {
+          "time": 8.79999999999999,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 65,
+          "hpAfter": 50
+        },
+        {
+          "time": 8.949999999999992,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 8,
+          "hpAfter": -7
+        },
+        {
+          "time": 9.049999999999994,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 120,
+          "hp": 110
+        },
+        {
+          "time": 9.099999999999994,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 243,
+          "barrier": 110
+        },
+        {
+          "time": 9.399999999999999,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 50,
+          "hpAfter": 35
+        },
+        {
+          "time": 9.650000000000002,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 243,
+          "barrier": 110
+        },
+        {
+          "time": 9.950000000000006,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 35,
+          "hpAfter": 20
+        },
+        {
+          "time": 10.050000000000008,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 110,
+          "hp": 100
+        },
+        {
+          "time": 10.25000000000001,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 243,
+          "barrier": 100
+        },
+        {
+          "time": 10.550000000000015,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 20,
+          "hpAfter": 5
+        },
+        {
+          "time": 10.800000000000018,
+          "wave": 2,
+          "kind": "fired",
+          "source": "archer",
+          "lives": 10,
+          "coins": 243,
+          "barrier": 100
+        },
+        {
+          "time": 11.050000000000022,
+          "kind": "barrier-hit",
+          "enemy": "raider",
+          "old": 100,
+          "hp": 90
+        },
+        {
+          "time": 11.100000000000023,
+          "kind": "damage",
+          "target": "raider",
+          "source": "archer",
+          "base": 15,
+          "protected": false,
+          "marked": false,
+          "damage": 15,
+          "hpBefore": 5,
+          "hpAfter": -10
+        },
+        {
+          "time": 11.100000000000023,
+          "wave": 2,
+          "kind": "finished",
+          "lives": 10,
+          "coins": 306,
+          "barrier": 90
+        }
+      ]
+    }
+  ]
+}

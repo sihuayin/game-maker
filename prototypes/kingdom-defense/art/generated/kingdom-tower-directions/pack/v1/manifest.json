@@ -1,0 +1,407 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-tower-directions",
+  "version": 1,
+  "createdAt": "2026-11-23T07:05:03.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 3,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 256,
+        "h": 3072
+      },
+      "frames": 48,
+      "assets": [
+        "archer-tower-aim",
+        "cannon-tower-aim",
+        "mage-tower-aim"
+      ],
+      "checksum": "sha256:a6d4a0a1ff0b9a11d5f00ce90d85702cd26752ecdd8e7a983d9ac49bb0aeff88"
+    }
+  ],
+  "assets": [
+    {
+      "id": "archer-tower-aim",
+      "kind": "animation",
+      "role": "archer-tower 四向攻击动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "archer-tower-aim.attack1"
+        },
+        {
+          "name": "archer-tower-aim.attack2"
+        },
+        {
+          "name": "archer-tower-aim.attack3"
+        },
+        {
+          "name": "archer-tower-aim.attack4"
+        },
+        {
+          "name": "archer-tower-aim.attack5"
+        },
+        {
+          "name": "archer-tower-aim.attack6"
+        },
+        {
+          "name": "archer-tower-aim.attack7"
+        },
+        {
+          "name": "archer-tower-aim.attack8"
+        },
+        {
+          "name": "archer-tower-aim.attack9"
+        },
+        {
+          "name": "archer-tower-aim.attack10"
+        },
+        {
+          "name": "archer-tower-aim.attack11"
+        },
+        {
+          "name": "archer-tower-aim.attack12"
+        },
+        {
+          "name": "archer-tower-aim.attack13"
+        },
+        {
+          "name": "archer-tower-aim.attack14"
+        },
+        {
+          "name": "archer-tower-aim.attack15"
+        },
+        {
+          "name": "archer-tower-aim.attack16"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "archer-tower-aim.attack1",
+            "archer-tower-aim.attack2",
+            "archer-tower-aim.attack3",
+            "archer-tower-aim.attack4",
+            "archer-tower-aim.attack5",
+            "archer-tower-aim.attack6",
+            "archer-tower-aim.attack7",
+            "archer-tower-aim.attack8",
+            "archer-tower-aim.attack9",
+            "archer-tower-aim.attack10",
+            "archer-tower-aim.attack11",
+            "archer-tower-aim.attack12",
+            "archer-tower-aim.attack13",
+            "archer-tower-aim.attack14",
+            "archer-tower-aim.attack15",
+            "archer-tower-aim.attack16"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/archer-tower-aim.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "cannon-tower-aim",
+      "kind": "animation",
+      "role": "cannon-tower 四向攻击动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "cannon-tower-aim.attack1"
+        },
+        {
+          "name": "cannon-tower-aim.attack2"
+        },
+        {
+          "name": "cannon-tower-aim.attack3"
+        },
+        {
+          "name": "cannon-tower-aim.attack4"
+        },
+        {
+          "name": "cannon-tower-aim.attack5"
+        },
+        {
+          "name": "cannon-tower-aim.attack6"
+        },
+        {
+          "name": "cannon-tower-aim.attack7"
+        },
+        {
+          "name": "cannon-tower-aim.attack8"
+        },
+        {
+          "name": "cannon-tower-aim.attack9"
+        },
+        {
+          "name": "cannon-tower-aim.attack10"
+        },
+        {
+          "name": "cannon-tower-aim.attack11"
+        },
+        {
+          "name": "cannon-tower-aim.attack12"
+        },
+        {
+          "name": "cannon-tower-aim.attack13"
+        },
+        {
+          "name": "cannon-tower-aim.attack14"
+        },
+        {
+          "name": "cannon-tower-aim.attack15"
+        },
+        {
+          "name": "cannon-tower-aim.attack16"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "cannon-tower-aim.attack1",
+            "cannon-tower-aim.attack2",
+            "cannon-tower-aim.attack3",
+            "cannon-tower-aim.attack4",
+            "cannon-tower-aim.attack5",
+            "cannon-tower-aim.attack6",
+            "cannon-tower-aim.attack7",
+            "cannon-tower-aim.attack8",
+            "cannon-tower-aim.attack9",
+            "cannon-tower-aim.attack10",
+            "cannon-tower-aim.attack11",
+            "cannon-tower-aim.attack12",
+            "cannon-tower-aim.attack13",
+            "cannon-tower-aim.attack14",
+            "cannon-tower-aim.attack15",
+            "cannon-tower-aim.attack16"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/cannon-tower-aim.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "mage-tower-aim",
+      "kind": "animation",
+      "role": "mage-tower 四向攻击动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "mage-tower-aim.attack1"
+        },
+        {
+          "name": "mage-tower-aim.attack2"
+        },
+        {
+          "name": "mage-tower-aim.attack3"
+        },
+        {
+          "name": "mage-tower-aim.attack4"
+        },
+        {
+          "name": "mage-tower-aim.attack5"
+        },
+        {
+          "name": "mage-tower-aim.attack6"
+        },
+        {
+          "name": "mage-tower-aim.attack7"
+        },
+        {
+          "name": "mage-tower-aim.attack8"
+        },
+        {
+          "name": "mage-tower-aim.attack9"
+        },
+        {
+          "name": "mage-tower-aim.attack10"
+        },
+        {
+          "name": "mage-tower-aim.attack11"
+        },
+        {
+          "name": "mage-tower-aim.attack12"
+        },
+        {
+          "name": "mage-tower-aim.attack13"
+        },
+        {
+          "name": "mage-tower-aim.attack14"
+        },
+        {
+          "name": "mage-tower-aim.attack15"
+        },
+        {
+          "name": "mage-tower-aim.attack16"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "mage-tower-aim.attack1",
+            "mage-tower-aim.attack2",
+            "mage-tower-aim.attack3",
+            "mage-tower-aim.attack4",
+            "mage-tower-aim.attack5",
+            "mage-tower-aim.attack6",
+            "mage-tower-aim.attack7",
+            "mage-tower-aim.attack8",
+            "mage-tower-aim.attack9",
+            "mage-tower-aim.attack10",
+            "mage-tower-aim.attack11",
+            "mage-tower-aim.attack12",
+            "mage-tower-aim.attack13",
+            "mage-tower-aim.attack14",
+            "mage-tower-aim.attack15",
+            "mage-tower-aim.attack16"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/mage-tower-aim.attack.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/archer-tower-aim.attack.png",
+      "bytes": 2607560,
+      "checksum": "sha256:6805319c39c5c8e99538f7ed3ea46b90ea844a4927b50948c118e2dab32c33da"
+    },
+    {
+      "path": "authoring/generated/archer-tower-aim.attack.prompt.txt",
+      "bytes": 3500,
+      "checksum": "sha256:cbd85d27121b3d78d465bb467419ab474f5b19898dd9c5b20ae948473fb9cb6d"
+    },
+    {
+      "path": "authoring/generated/cannon-tower-aim.attack.png",
+      "bytes": 2482361,
+      "checksum": "sha256:9a8871dab241c0331fca081b11e283f6629cb7a8d976dcdfb7075c54be0c1473"
+    },
+    {
+      "path": "authoring/generated/cannon-tower-aim.attack.prompt.txt",
+      "bytes": 3500,
+      "checksum": "sha256:5828f04e167de34862bcf2593dad3a8f05c48277166c7e51b4aad6a4b8a09e60"
+    },
+    {
+      "path": "authoring/generated/mage-tower-aim.attack.png",
+      "bytes": 2404638,
+      "checksum": "sha256:e0fec8d3957eb2b4414725e6ce7b3828cdf6edc442cb200612c5e6656e426670"
+    },
+    {
+      "path": "authoring/generated/mage-tower-aim.attack.prompt.txt",
+      "bytes": 3498,
+      "checksum": "sha256:d0709768063a5a506db559a5eb65255d3287cfb8fb2ac4b88c6cdc524bd53061"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 116,
+      "checksum": "sha256:27ddde5bb7fb8b75ae88b3c369173dea200543dfe68ea971372fbb2adffa1595"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 20199,
+      "checksum": "sha256:2467ec08f09953c587d2dfc9ce795c9a7463561d5f062da1197cdb3b981c1ef2"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 126182,
+      "checksum": "sha256:a6d4a0a1ff0b9a11d5f00ce90d85702cd26752ecdd8e7a983d9ac49bb0aeff88"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1323,
+      "checksum": "sha256:0dd897d485d2efdec6d17217c7a480cd0ddebfca60945b843b21d9759bc3100f"
+    }
+  ]
+}

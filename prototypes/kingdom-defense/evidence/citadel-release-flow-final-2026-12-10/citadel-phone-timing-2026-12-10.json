@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "method": "synthetic timing, visibility and storage cases; no physical iPhone/Android session and no human interpretation",
+  "initialFramesMs": [
+    16,
+    17,
+    20,
+    251,
+    1000
+  ],
+  "initialHealth": {
+    "count": 5,
+    "over250": 2,
+    "maxMs": 1000
+  },
+  "checks": [
+    "foreground intervals over 250ms remain in percentiles",
+    "background and closed time excluded explicitly",
+    "rolling window bounded to 300",
+    "session stall totals and max survive window rollover",
+    "cold restart preserves counters",
+    "old filtered reports marked incomplete",
+    "corrupted counters cannot certify a clean report",
+    "failed diagnostic writes never block gameplay",
+    "confirmed fresh trial clears measurements"
+  ]
+}

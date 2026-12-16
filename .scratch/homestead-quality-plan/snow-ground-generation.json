@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a seamless top-down snowy ground texture for a cute polished cartoon tower-defense game, matching the illustrated reference style. Pale ice-blue snow with subtle small snow details, consistent overhead lighting and uniform surface, edge-to-edge, no objects, no paths, no buildings, no grid, no text, no watermark. Designed as a repeatable game background.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 46635,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2520,
+      "outputTokens": 1584,
+      "totalTokens": 4104
+    }
+  }
+}

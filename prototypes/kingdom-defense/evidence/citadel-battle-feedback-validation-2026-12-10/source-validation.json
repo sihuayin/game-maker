@@ -1,0 +1,16 @@
+{
+  "base": "5bc5c440f21aff32f74726679c30980523ff50cd",
+  "testsPassed": 17,
+  "sourceHashes": {
+    "citadel/model.js": "a55a7d728ef072302c211303900bb3a153d6711ea4fa671e3203d75a6d637261",
+    "citadel/art.js": "c5ec454655efb5e53015c0267c1ca1f96d7add3dec89e023124649bb5ce98591",
+    "citadel/app.js": "8fab742ce1e039ce198cd65a821c9c3c08e6e88637f24e2d2a886f53d46bc9ef",
+    "battle-trial.html": "ecb25859ef147d22d7e56c328cf33a34f7416c6552eaead9c2f38da47707ea6f",
+    "cannon-trial.html": "62eb48f59cf124b22f21d4d8e55b15e1ed658fb0ab2d0e4ee3e51bdc65defb7e",
+    "index.html": "b6a1ee3c2590c044c026aa6c74f47eed8326d3ffaa8d988033345056e9d1918c",
+    "tests/citadel-battle-feedback.test.mjs": "50c53b7123150517a4e80e91584c942d1cb6352fd46b22ea10024b5e53ee4c32",
+    "tests/citadel-scene-choice.test.mjs": "790a6102021219adf23e6d0151795decccdf92006f3e9deb16ae1b2dbf6f68a6",
+    "tests/citadel-battle-trial.test.mjs": "3bcd775c1fe90cd7d50bc26846b7202579f21ed61ba5ed2a3885c995afd7fc79",
+    "tests/citadel-wechat.test.mjs": "8deb6948d8c648af24c4f71eff922c0a4ab0eeee3b2475badd1a58194065cd7c"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-pulse-upgrade",
+  "version": 1,
+  "createdAt": "2026-11-22T10:20:26.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "frames": 1,
+      "assets": [
+        "stellar-pulse-base-level2"
+      ],
+      "checksum": "sha256:64299a2a4b0bb3b3b66e53b17da830d8189da47b3166ecd97dec68a9167561ff"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-pulse-base-level2",
+      "kind": "sprite",
+      "role": "二级防御塔底座",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-pulse-base-level2"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-pulse-base-level2.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-pulse-base-level2.png",
+      "bytes": 1809280,
+      "checksum": "sha256:000521f8ef0b6fa08dc53f6b9022bdbe2738c8137c8ba5d7019002201821a37f"
+    },
+    {
+      "path": "authoring/generated/stellar-pulse-base-level2.prompt.txt",
+      "bytes": 1967,
+      "checksum": "sha256:5c9bf230f5b09da5cb63e226304d85fe3a7b6c202d36925cdc9fb188006f6db1"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 113,
+      "checksum": "sha256:f9167374c614204b649f01ea15ee1772b67f503a118e44e12f310cc582f00b90"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 624,
+      "checksum": "sha256:0e2e3b2fe08fc3152d8430f6034e8dd23d82f5a6342441fb2a3045ff367af3b4"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 7125,
+      "checksum": "sha256:64299a2a4b0bb3b3b66e53b17da830d8189da47b3166ecd97dec68a9167561ff"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 640,
+      "checksum": "sha256:a04891d079724f8f0a8cab4261fe92c65265f8d5d9d6e1ef7bc8e37e35117fec"
+    }
+  ]
+}

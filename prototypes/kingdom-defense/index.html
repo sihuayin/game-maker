@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#344f40">
+  <title>王国边境 · 我的城防</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#263d32}
+    #game{display:block;width:100%;height:100%;touch-action:none;outline:none}
+    #game-controls{position:fixed;inset:0;pointer-events:none}
+    #game-controls button{position:absolute;margin:0;padding:0;border:0;background:transparent;color:transparent;pointer-events:auto;cursor:pointer;touch-action:manipulation;font-size:14px}
+    #game-controls button:focus-visible{outline:3px solid #fff0c6;outline-offset:-4px;border-radius:7px}
+    #game-controls button:disabled{pointer-events:none;cursor:default}
+    #game-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  </style>
+</head>
+<body>
+  <canvas id="game" role="application" aria-label="王国边境。永久升级城防，旋转弩台迎击多路敌人。">你的浏览器不支持游戏画布。</canvas>
+  <nav id="game-controls" aria-label="守城操作"></nav>
+  <p id="game-status" role="status" aria-live="polite"></p>
+  <script src="audio-cues.js"></script>
+  <script src="kingdom-ui-skin.js"></script>
+  <script src="kingdom-hud.js"></script>
+  <script src="siege/art.js"></script>
+  <script src="citadel/config.js?v=20261215-wings"></script>
+  <script src="citadel/model.js?v=20261215-wings"></script>
+  <script src="citadel/progress.js?v=20261215-wings"></script>
+  <script src="citadel/playtest.js?v=20261210-expedition"></script>
+  <script src="citadel/view.js?v=20261210-first-roads4"></script>
+  <script src="citadel/art.js?v=20261215-wings"></script>
+  <script src="citadel/app.js?v=20261215-wings"></script>
+  <script src="citadel/main.js?v=20261212-siege-growth"></script>
+</body>
+</html>

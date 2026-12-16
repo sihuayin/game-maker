@@ -1,0 +1,59 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-siege-actions-candidate-v1",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T12:32:01.000Z",
+  "run": {
+    "wallClockMs": 154904,
+    "byStep": {
+      "image": {
+        "calls": 3,
+        "attempts": 3
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "siege-warlord-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 51012,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6027,
+        "outputTokens": 1650,
+        "totalTokens": 7677
+      }
+    },
+    {
+      "step": "image",
+      "target": "siege-warlord-hit",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 44279,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6025,
+        "outputTokens": 1650,
+        "totalTokens": 7675
+      }
+    },
+    {
+      "step": "image",
+      "target": "siege-warlord-death",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 58235,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6024,
+        "outputTokens": 1650,
+        "totalTokens": 7674
+      }
+    }
+  ]
+}

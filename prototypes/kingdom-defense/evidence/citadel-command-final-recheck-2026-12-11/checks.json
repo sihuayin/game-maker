@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10T16:31:15.808Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "b3b09045d2f8322816d18a497234ab2da480313a8f9cead0b28a118bb999a2a6",
+  "passed": 3,
+  "total": 3,
+  "checks": [
+    {
+      "test": "citadel-replay.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 182.42
+    },
+    {
+      "test": "citadel-scene-choice.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 154.63
+    },
+    {
+      "test": "citadel-command.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 155.41
+    }
+  ],
+  "exportComplete": true
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-10",
+  "method": "After the full-suite source snapshot, changed replay ranking across old/new limits, added its regression assertions and clarified legacy tempo report metadata. Reran all five affected suites to completion against final production sources; full suite preserved separately.",
+  "productionHash": "3fad5cef3b5973f54ca8a4142c80f52796650043d9bead32f7d41ad3aa09da82",
+  "productionHashFiles": [
+    "citadel/app.js",
+    "citadel/art.js",
+    "citadel/config.js",
+    "citadel/main.js",
+    "citadel/model.js",
+    "citadel/playtest.js",
+    "citadel/progress.js",
+    "citadel/view.js",
+    "index.html"
+  ],
+  "checks": [
+    {
+      "test": "citadel-long-march.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-replay.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-progression.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-tempo.test.mjs",
+      "status": "passed"
+    }
+  ],
+  "reports": [
+    "citadel-long-march-2026-12-10.json",
+    "citadel-replay-objectives-2026-12-10.json",
+    "citadel-replay-wechat-2026-12-10.json",
+    "citadel-progression-2026-12-10.json",
+    "citadel-tempo-2026-12-10.json"
+  ],
+  "physicalDevice": false,
+  "uploaded": false
+}

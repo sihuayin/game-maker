@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/ambush-chain-prototype.html",
+  "sourceSha256": "b63613e1cf2e7c59c7e3b9c8663e8f36bd17dc6d610e6cd67712d38df8d55966",
+  "method": "Same post-wave-one snapshot; fixed 0.025s model steps; no player-interest inference.",
+  "current": [
+    {
+      "split": false,
+      "upgrades": true,
+      "chain": true,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "seconds": 17.6,
+      "shots": {
+        "cannon:before-fork": 6,
+        "ballista:north": 7,
+        "cannon:north": 1
+      },
+      "kills": {
+        "cannon:before-fork": 3,
+        "chain:before-fork": 2,
+        "ballista:north": 4,
+        "chain:north": 5
+      },
+      "firstCannonShots": [
+        {
+          "kind": "shot",
+          "at": 5.300000000000008,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 227.89999999999918
+        },
+        {
+          "kind": "shot",
+          "at": 6.700000000000028,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 288.09999999999854
+        },
+        {
+          "kind": "shot",
+          "at": 8.100000000000048,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 310.6749999999983
+        }
+      ]
+    },
+    {
+      "split": true,
+      "upgrades": true,
+      "chain": true,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "seconds": 16.7,
+      "shots": {
+        "cannon:before-fork": 6,
+        "ballista:north": 6,
+        "cannon:south": 3
+      },
+      "kills": {
+        "cannon:before-fork": 3,
+        "chain:before-fork": 2,
+        "ballista:north": 2,
+        "cannon:south": 5,
+        "chain:south": 2
+      },
+      "firstCannonShots": [
+        {
+          "kind": "shot",
+          "at": 5.300000000000008,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 227.89999999999918
+        },
+        {
+          "kind": "shot",
+          "at": 6.700000000000028,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 288.09999999999854
+        },
+        {
+          "kind": "shot",
+          "at": 8.100000000000048,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 310.6749999999983
+        }
+      ]
+    },
+    {
+      "split": false,
+      "upgrades": false,
+      "chain": true,
+      "lives": 7,
+      "leaks": {
+        "north": 3,
+        "south": 0
+      },
+      "seconds": 27.75,
+      "shots": {
+        "cannon:before-fork": 4,
+        "ballista:north": 10,
+        "cannon:north": 1
+      },
+      "kills": {
+        "cannon:north": 2,
+        "chain:north": 2,
+        "chain:before-fork": 4,
+        "ballista:north": 3
+      },
+      "firstCannonShots": [
+        {
+          "kind": "shot",
+          "at": 6.200000000000021,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 266.5999999999988
+        },
+        {
+          "kind": "shot",
+          "at": 7.875000000000044,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 300.9999999999984
+        },
+        {
+          "kind": "shot",
+          "at": 10.275000000000079,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 266.7999999999991
+        }
+      ]
+    },
+    {
+      "split": true,
+      "upgrades": false,
+      "chain": true,
+      "lives": 9,
+      "leaks": {
+        "north": 1,
+        "south": 0
+      },
+      "seconds": 27.6,
+      "shots": {
+        "cannon:before-fork": 3,
+        "ballista:north": 8,
+        "cannon:south": 4,
+        "ice:south": 4
+      },
+      "kills": {
+        "cannon:south": 6,
+        "chain:south": 4,
+        "chain:before-fork": 1,
+        "ballista:north": 1,
+        "ice:south": 1
+      },
+      "firstCannonShots": [
+        {
+          "kind": "shot",
+          "at": 6.200000000000021,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 266.5999999999988
+        },
+        {
+          "kind": "shot",
+          "at": 7.875000000000044,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 300.9999999999984
+        },
+        {
+          "kind": "shot",
+          "at": 10.275000000000079,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "south",
+          "d": 266.7999999999991
+        }
+      ]
+    },
+    {
+      "split": false,
+      "upgrades": true,
+      "chain": false,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "seconds": 21.4,
+      "shots": {
+        "cannon:before-fork": 5,
+        "ballista:north": 11,
+        "cannon:north": 2
+      },
+      "kills": {
+        "cannon:before-fork": 3,
+        "ballista:north": 11
+      },
+      "firstCannonShots": [
+        {
+          "kind": "shot",
+          "at": 5.300000000000008,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 227.89999999999918
+        },
+        {
+          "kind": "shot",
+          "at": 6.700000000000028,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 288.09999999999854
+        },
+        {
+          "kind": "shot",
+          "at": 8.100000000000048,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 310.6749999999983
+        }
+      ]
+    },
+    {
+      "split": true,
+      "upgrades": true,
+      "chain": false,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "seconds": 24.875,
+      "shots": {
+        "cannon:before-fork": 5,
+        "ballista:north": 6,
+        "cannon:south": 4,
+        "ice:south": 8
+      },
+      "kills": {
+        "cannon:before-fork": 3,
+        "ballista:north": 2,
+        "cannon:south": 5,
+        "ice:south": 4
+      },
+      "firstCannonShots": [
+        {
+          "kind": "shot",
+          "at": 5.300000000000008,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 227.89999999999918
+        },
+        {
+          "kind": "shot",
+          "at": 6.700000000000028,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 288.09999999999854
+        },
+        {
+          "kind": "shot",
+          "at": 8.100000000000048,
+          "slot": 3,
+          "weapon": "cannon",
+          "route": "north",
+          "d": 310.6749999999983
+        }
+      ]
+    }
+  ],
+  "counterfactual": {
+    "note": "Only changes target eligibility in memory: towers may target only after the fork, on their side of the map. This is a causal probe, not an implemented or recommended invisible gameplay restriction.",
+    "runs": [
+      {
+        "split": false,
+        "upgrades": true,
+        "chain": true,
+        "lives": 3,
+        "leaks": {
+          "north": 7,
+          "south": 0
+        },
+        "seconds": 27.75,
+        "shots": {
+          "ballista:north": 12
+        },
+        "kills": {
+          "ballista:north": 7
+        },
+        "firstCannonShots": []
+      },
+      {
+        "split": true,
+        "upgrades": true,
+        "chain": true,
+        "lives": 10,
+        "leaks": {
+          "north": 0,
+          "south": 0
+        },
+        "seconds": 19.175,
+        "shots": {
+          "cannon:south": 5,
+          "ballista:north": 8,
+          "ice:south": 2
+        },
+        "kills": {
+          "cannon:south": 6,
+          "chain:south": 5,
+          "ballista:north": 2,
+          "ice:south": 1
+        },
+        "firstCannonShots": [
+          {
+            "kind": "shot",
+            "at": 11.200000000000092,
+            "slot": 3,
+            "weapon": "cannon",
+            "route": "south",
+            "d": 320.4499999999987
+          },
+          {
+            "kind": "shot",
+            "at": 12.600000000000112,
+            "slot": 3,
+            "weapon": "cannon",
+            "route": "south",
+            "d": 401.64999999999804
+          },
+          {
+            "kind": "shot",
+            "at": 14.000000000000131,
+            "slot": 3,
+            "weapon": "cannon",
+            "route": "south",
+            "d": 410.349999999998
+          }
+        ]
+      }
+    ]
+  }
+}

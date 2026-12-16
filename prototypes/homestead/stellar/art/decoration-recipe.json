@@ -1,0 +1,55 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "stellar-decorations",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "stellar-beacon",
+        "role": "星际信标设施",
+        "description": "A compact upright sci-fi beacon or antenna station with a dark metallic base, short mast and cyan glowing lamp, broad stable base, isolated complete object, recognizable small silhouette, top-down three-quarter view, no letters or watermark",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "stellar-supply",
+        "role": "星际补给箱设施",
+        "description": "A compact closed futuristic supply crate with dark blue armored panels and orange luminous latch, low wide silhouette distinct from a beacon, isolated complete object, top-down three-quarter view, no letters or watermark",
+        "styleId": "stellar-cartoon",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,800 @@
+{
+  "format": "kingdom-archer-study-evidence/v1",
+  "snapshot_date": "2026-12-03",
+  "scope": "Local scratch archer experiments only; not the shipping build",
+  "limitations": [
+    "Snapshot records current bytes; it does not establish what was actually transmitted in historic requests.",
+    "A protocol label and model name do not identify the commercial service operator or establish applicable license terms.",
+    "The generation outputs and experimental derived assets remain unverified for distribution.",
+    "Static candidate cutout and initial east-frame extraction are not reproduced by a retained script in this snapshot.",
+    "The text style configuration has not been established as independently authored or licensed.",
+    "Failed WebP response from the first north-person attempt was not retained and is not present in this snapshot.",
+    "Scratch evidence is local and may be deleted; archive it explicitly before relying on long-term access."
+  ],
+  "files": [
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-directions-recipe.json",
+      "bytes": 1550,
+      "sha256": "50ded5d71a459e6ef788c06e045e6d15fa0d25363745065152b4b2df1e72e15f",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-frames/archer-tower-east-1.png",
+      "bytes": 47823,
+      "sha256": "663ffa5c8e699211f5f17ec82eefc55bbf7d8dd261eeb3df919f94caa760b2cf",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-frames/archer-tower-east-2.png",
+      "bytes": 47854,
+      "sha256": "c9881781efa8b838f444c49983f342193539820e34a82684ec8f74b0c9395dd2",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-frames/archer-tower-east-3.png",
+      "bytes": 48459,
+      "sha256": "b3fd8d379b7734cfac0a1e9b275d32f1c6286448ad40965beb917336b9cbca4d",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-frames/archer-tower-east-4.png",
+      "bytes": 48423,
+      "sha256": "5b01703bfc3d4239b96ff0c9ab93ac2478060e8ef470edf1eec0092182233656",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-recipe.json",
+      "bytes": 1473,
+      "sha256": "252533eef2ad3618cb4edff89dd5aed1d3f49681a6bbe989fcd5262eaf42ec0f",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-stable/archer-tower-east-1.png",
+      "bytes": 47823,
+      "sha256": "663ffa5c8e699211f5f17ec82eefc55bbf7d8dd261eeb3df919f94caa760b2cf",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-stable/archer-tower-east-2.png",
+      "bytes": 47763,
+      "sha256": "836b6c199be61dc1ad7e0b3f992eba275cb33ef1814ef90617e960065b626ce3",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-stable/archer-tower-east-3.png",
+      "bytes": 48119,
+      "sha256": "15cd294217fdba57968c8df6c97ba2210c8cc0d9474f02cb20675474bec5623b",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-east-stable/archer-tower-east-4.png",
+      "bytes": 48084,
+      "sha256": "156ddd1206931228446a5200cd4cb447934a88715a77522bb31ab781fe61f696",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-east-1.png",
+      "bytes": 47824,
+      "sha256": "aa02bf6b012ffc0a567063f7bfddfef8ae2e6c15d82afcd2bd42a378c97812f0",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-east-2.png",
+      "bytes": 47977,
+      "sha256": "794c0056e0b6588992c841aed7a4f425b569b8b8558b8e3887fd7448ea781db3",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-east-3.png",
+      "bytes": 47987,
+      "sha256": "11ba08b66cd8cfd49aeb69cfc583254a6ebf4d978d3478fe6fc421f5ffdeaf25",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-east-4.png",
+      "bytes": 47872,
+      "sha256": "e251deecbaa4f9c4d68bca2633df1c0824356c8a88f6b357fe4ece176d1434fd",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-north-1.png",
+      "bytes": 47358,
+      "sha256": "395cd8ff972c007f3d20420115c77415ea9d183e99e648c306346e2e660d9299",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-north-2.png",
+      "bytes": 47447,
+      "sha256": "9ddd334782b865ce5bfde410adb6085f889d149e5c0f66452c2bebbf0bd1a134",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-north-3.png",
+      "bytes": 47441,
+      "sha256": "1e21cf4f5c2b0f99720efd88489ac67f409b63d7c148440a350eab0ebe80b569",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-north-4.png",
+      "bytes": 47418,
+      "sha256": "1e8c7d643e5bbabf0515ae44af06884b28506fe579d11e7a7a9c80f83f6cabdf",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-south-1.png",
+      "bytes": 47591,
+      "sha256": "f96f2a726316854403b99bc6a5460b84010bc9a030a7f941700164f456d3a0fd",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-south-2.png",
+      "bytes": 47730,
+      "sha256": "275c2c8b507525943398b0f6c22d962c444718e3dc243959edee6043150b9389",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-south-3.png",
+      "bytes": 47779,
+      "sha256": "1d707c9c16c276a62e939d88391c718114218df342f5943033fddf4ca95ecaab",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-south-4.png",
+      "bytes": 47627,
+      "sha256": "ce46c1c96ab8bf1e57c263ee46ba131784533592d3647825d4074bd2fd45782f",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-west-1.png",
+      "bytes": 47627,
+      "sha256": "b0055428f3c8f0285342c081741214d3ca66d8822ac6731299c8d0a411fff725",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-west-2.png",
+      "bytes": 47695,
+      "sha256": "adecfea67b6c1f8d52cf388b285fb4de2f31142b3b80e42aac1650b7a4cdafe4",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-west-3.png",
+      "bytes": 47742,
+      "sha256": "c81c01088d20830da075d907f08eda49074c3df0107d22d7d477f41fc57cb49b",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-calibrated-v2/archer-tower-west-4.png",
+      "bytes": 47667,
+      "sha256": "8668a808844b373e69bbe5e6fbbf68266f477d173506674a9765f88f6410d88d",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-east-1.png",
+      "bytes": 48039,
+      "sha256": "4a37154b451a09f1eb804c2da414a1d636099ab9508be457313af974ac8b2d90",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-east-2.png",
+      "bytes": 48190,
+      "sha256": "aea1255c0372b05687b1dc5aafe2b2f57d37ac28b5113147d519fb5ab8b9885a",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-east-3.png",
+      "bytes": 48199,
+      "sha256": "88094017f949ce8a59c34469ae1b467dd63244c99302bda43d0abd5195d965ed",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-east-4.png",
+      "bytes": 48087,
+      "sha256": "da74e8fb32e8629e45be2bd4173b45ab84e86bf3fd1bb1c51afc91bbf10147ab",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-north-1.png",
+      "bytes": 47588,
+      "sha256": "8737499b7c1490347bfc5dc9a27219ff5383ebbd409d3ab7128b59fde2ae05ad",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-north-2.png",
+      "bytes": 47679,
+      "sha256": "ec41ccf99a5c21028c4cc2b86a80112832cc8f3207c625ff4319b3cbc6ed90d4",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-north-3.png",
+      "bytes": 47663,
+      "sha256": "7c4817f03e044ec926dea20521ef4eeb2e412b5dc8718f7ff46b5958f513363d",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-north-4.png",
+      "bytes": 47645,
+      "sha256": "9d8a97831a3f4ae3d14cbb7dcc64fd50ba4e547c445cfc1411979575f046a6d1",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-south-1.png",
+      "bytes": 47821,
+      "sha256": "354c7b85d1166c6ed37114c3fc508d121dbb3261700f7938ba84f6a33a5c168a",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-south-2.png",
+      "bytes": 47951,
+      "sha256": "b71630541f867d41f9c93564bbb228921ddbfa34b4d886f5117e4914ba7336c8",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-south-3.png",
+      "bytes": 47997,
+      "sha256": "0d5b0e527364636a000e1c4f3839185392b470bc44fa9255f9303e8694ac3e0d",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-south-4.png",
+      "bytes": 47852,
+      "sha256": "632f279aefbc4c7f6491894b4aea8ca9dc82359d230d3b975aeeefdc6b55b27d",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-west-1.png",
+      "bytes": 47842,
+      "sha256": "48bd51254f31eb239210920df1a11d8faee5edc8b86897505287ba1fb33da2cd",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-west-2.png",
+      "bytes": 47915,
+      "sha256": "92cc3568a300850990c1165883a5e479aaf0493a5f4d434a80a592b483850953",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-west-3.png",
+      "bytes": 47956,
+      "sha256": "03ceece31befff780c100e343153d1612693a4c2e4b5d7fa4e6d87a083fb632f",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-layered-study-v2/archer-tower-west-4.png",
+      "bytes": 47887,
+      "sha256": "d9448ddf5b09f2d528611b8077f26a3cdb53f9f9ebb8ed4ed1da8712d3e0552a",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-north-recipe.json",
+      "bytes": 1495,
+      "sha256": "fcb178c358e6304f432a19c64b9eecc419a4d3a1c03d0329202ef768cfeba179",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-person-north-recipe.json",
+      "bytes": 1433,
+      "sha256": "46d164f79b57bf344626d024e31f3609835e1ae62f6268746f57250a542499b1",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-person-south-recipe.json",
+      "bytes": 1401,
+      "sha256": "2ac431b3f4d67e1b288fa41ab4f933625a77b0a1a74e5d8d30c64baa47a703e1",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-recipe.json",
+      "bytes": 1063,
+      "sha256": "9fe19930adee5d00e5a5ce609ebd2051f107280610294df09546e20635b73b3c",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-south-recipe.json",
+      "bytes": 1492,
+      "sha256": "8b2a4305517d5629e85bcd0bef1daaa88b3a10fef3a818411b391d6e8166ba55",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-static-candidate.png",
+      "bytes": 45793,
+      "sha256": "f45fb52cb3e10770ef7bd9b96b14b1bcd77f4c45d6d314147b9627b59a03629c",
+      "roles": [
+        "intermediate_or_transform"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-west-derived/archer-tower-west-1.png",
+      "bytes": 47811,
+      "sha256": "9db34448ff18b5fd81493612e8d016ba891de05144f4d44b605c293ff37ecba8",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-west-derived/archer-tower-west-2.png",
+      "bytes": 47792,
+      "sha256": "36ae14b69a1cd1ad320702a86109cea788ce1066218cd05ec92ba85209ede257",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-west-derived/archer-tower-west-3.png",
+      "bytes": 48113,
+      "sha256": "ec159516afb06e4c4ebdbfd12f543f80e44617d189b31dac468bd865ca035f60",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-west-derived/archer-tower-west-4.png",
+      "bytes": 48111,
+      "sha256": "0dbc66550d64be68e27628818ad78f9d4b5c55f91c70e21ca15cae7f0f7b731d",
+      "roles": [
+        "exploratory_frame"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/archer-west-recipe.json",
+      "bytes": 1479,
+      "sha256": "2a93ee48dc62853d0c09de0b65b628e44a0406445b9c1cf88b4eee7b4ccf5177",
+      "roles": [
+        "local_recipe"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/calibrate-layered-study-v2.py",
+      "bytes": 1707,
+      "sha256": "a86a15b1b4e97d78146586f364febe9c32c867272d18186924bc829d0d001f86",
+      "roles": [
+        "intermediate_or_transform"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/derive-west.py",
+      "bytes": 699,
+      "sha256": "610565b27a6f0ce4dfe3128e372861f51b2ec4936b10dbee3f747dc6db3e53e6",
+      "roles": [
+        "intermediate_or_transform"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/layered-archer-study-v2.py",
+      "bytes": 3850,
+      "sha256": "c6fb5a0b85196f6194513eba6d4cf898e43b9b6438a09697fea002ead935eda3",
+      "roles": [
+        "intermediate_or_transform"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-north/pack/v1/authoring/generated/archer-person-north.attack.png",
+      "bytes": 1663144,
+      "sha256": "c457972ecf6cac40688020f578be9b88e740df92cc5796b28586b28b86276abb",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-north/pack/v1/authoring/generated/archer-person-north.attack.prompt.txt",
+      "bytes": 3462,
+      "sha256": "25e40ef105a36e8cc76f5df40d0293e82ebb95f02b0c125a40ab9f9a7422ec23",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-north/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-north/pack/v1/ledger.json",
+      "bytes": 636,
+      "sha256": "77cee03d4cf934ab9d7dc965c1e1a4e98aaa85d237cceb6435e269e31dd74e55",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-north/pack/v1/manifest.json",
+      "bytes": 3422,
+      "sha256": "b44aa0ddf1514f3855cd205afbf81c78c5a4f87e68a718a8469731d72addfefa",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-south/pack/v1/authoring/generated/archer-person-south.attack.png",
+      "bytes": 1788110,
+      "sha256": "2a3b5c9847fafb901efceb4e073ef2e2387d7c4b74c011c182a85ea2a3dafcd2",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-south/pack/v1/authoring/generated/archer-person-south.attack.prompt.txt",
+      "bytes": 3430,
+      "sha256": "d17b90120ae4f3d11b8bb3f077d2a64a47324d793542624bc5e76d304079d0f8",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-south/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-south/pack/v1/ledger.json",
+      "bytes": 636,
+      "sha256": "e162ccc423256b7cbbe53c6b05b328f6f7da95c0e30c819a5a4be29f9b5f380a",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-independent-archer-person-south/pack/v1/manifest.json",
+      "bytes": 3422,
+      "sha256": "a032fa9e119381eb90978380dfdb72dfd60c36e02f5ebc35b8615343f4933092",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-directions-study/pack/v1/authoring/generated/original-archer-directions.attack.png",
+      "bytes": 2547599,
+      "sha256": "eea6e17d2d40cb5c0f4a4ca52c2247c6a3b3ce0c4b416d2230dd1b738aa264e5",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-directions-study/pack/v1/authoring/generated/original-archer-directions.attack.prompt.txt",
+      "bytes": 3526,
+      "sha256": "bafcae21980c3ab46387b7b180d2b64a317cb697cb79ee025280e8ad9e52b10f",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-directions-study/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-directions-study/pack/v1/ledger.json",
+      "bytes": 659,
+      "sha256": "84f7678f80bcf72bf6ab7a692b0c8db3445a473f9a014a325a9dde0cebf69a8f",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-directions-study/pack/v1/manifest.json",
+      "bytes": 5054,
+      "sha256": "bff3dbdef0f017f54340c058026d0dd28489a9c3013b858be9b7da5b57c229cf",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-east-study/pack/v1/authoring/generated/original-archer-east.attack.png",
+      "bytes": 2573332,
+      "sha256": "b9f9701a89309eee58df0fdda1567238ef612c04c4d89d474839993ce346dbf0",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-east-study/pack/v1/authoring/generated/original-archer-east.attack.prompt.txt",
+      "bytes": 3454,
+      "sha256": "10befffd9004688e1fae484a3a5e3543cf20b6187d40ee655ea990994ecdc4de",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-east-study/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-east-study/pack/v1/ledger.json",
+      "bytes": 647,
+      "sha256": "c0307c3e42678f3291511b758a960edb30419b4ad2a5d1ec14ae9f8e75ded5c8",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-east-study/pack/v1/manifest.json",
+      "bytes": 3435,
+      "sha256": "aba946c07d2117fb41b6c182865a145406fa78ff6dd5e40e5d883ad175579bdf",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-exploration/pack/v1/authoring/generated/original-archer-study.png",
+      "bytes": 2157645,
+      "sha256": "3ef873d346275366d00fc3b1356b861b5262a63e22556f87247cd215be5063d6",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-exploration/pack/v1/authoring/generated/original-archer-study.prompt.txt",
+      "bytes": 2123,
+      "sha256": "7bd6791ae6e87d96969e1d37b1c9d474ad82dc46cbce5971a510cad4f665765b",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-exploration/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-exploration/pack/v1/ledger.json",
+      "bytes": 633,
+      "sha256": "2bd222ea20af66f2fe19700daa8295bcb7d9b05f0efd783dc340585a0daf2f34",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-exploration/pack/v1/manifest.json",
+      "bytes": 2826,
+      "sha256": "c04a84f3ea953bf0c977f71710e9f67610ac8c51a1f4add00de965f2cb52197c",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-north-study/pack/v1/authoring/generated/original-archer-north.attack.png",
+      "bytes": 2513867,
+      "sha256": "b4fb1ec9bd01e2a07d9956c2b4faf1c8bd985ce38d6ad72e9299de35ef53c8c6",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-north-study/pack/v1/authoring/generated/original-archer-north.attack.prompt.txt",
+      "bytes": 3474,
+      "sha256": "77ca8896d81271376572d2a057b0cd7734e289e4400e40d114dae34bb349d91d",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-north-study/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-north-study/pack/v1/ledger.json",
+      "bytes": 649,
+      "sha256": "dc1ca0bf13f739d55be2ab5e2f59b6d195e05f283ecf07593e9471b200bbb785",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-north-study/pack/v1/manifest.json",
+      "bytes": 3453,
+      "sha256": "60ca448974dd8c9d310529e326ca7d50b930fff343b92dca1ddc575ce268040e",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-south-study/pack/v1/authoring/generated/original-archer-south.attack.png",
+      "bytes": 2631707,
+      "sha256": "1fd15abd7d62fa48f6bf7f3b5a5d51e7880c4503997fd555ed556f2417a6b233",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-south-study/pack/v1/authoring/generated/original-archer-south.attack.prompt.txt",
+      "bytes": 3471,
+      "sha256": "129140293d8ee987f383b987d9c1b38351d3d23a08636213395ea9c0cdf191ad",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-south-study/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-south-study/pack/v1/ledger.json",
+      "bytes": 649,
+      "sha256": "e1cea2eb3b2f257890a53fea458bd3a6196935d774d732d606916dde684f33f9",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-south-study/pack/v1/manifest.json",
+      "bytes": 3453,
+      "sha256": "88477f17a0646ab667e01a6cfcd41d1d347ec764f12d5a7c06f1284b5755e5fd",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-west-study/pack/v1/authoring/generated/original-archer-west.attack.png",
+      "bytes": 2377109,
+      "sha256": "f0afc78e50ddee8c4a281cd158b9cc0503203d8e67dea63c65991e7ae48b92a4",
+      "roles": [
+        "raw_generated_output"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-west-study/pack/v1/authoring/generated/original-archer-west.attack.prompt.txt",
+      "bytes": 3460,
+      "sha256": "b78c9ca0158d8dbf9388adfc2e0e78ab3d12db5c43b94f6126803bdf0bb98019",
+      "roles": [
+        "generated_prompt"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-west-study/pack/v1/authoring/stylespec.json",
+      "bytes": 1067,
+      "sha256": "ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f",
+      "roles": [
+        "generated_style_snapshot"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-west-study/pack/v1/ledger.json",
+      "bytes": 647,
+      "sha256": "3ef8ab73951f8cf7232dca19dc3b60596763dfb4e6f2b86f6cba55940771a40d",
+      "roles": [
+        "pack_ledger"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/output/kingdom-original-archer-west-study/pack/v1/manifest.json",
+      "bytes": 3438,
+      "sha256": "6a56e19434c5d7fdc98f3c301ec5a5b71f0c26c936db2ba75b9226e0d9ba1915",
+      "roles": [
+        "pack_manifest"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/stabilize-east.py",
+      "bytes": 879,
+      "sha256": "ac354e31c5896ec2d24266545ce2a5bc3155c0d30ca2761cc6f4cf5a2050570b",
+      "roles": [
+        "intermediate_or_transform"
+      ]
+    },
+    {
+      "path": ".scratch/kingdom-defense-original-art-generation/style.json",
+      "bytes": 1066,
+      "sha256": "520b5dd39a2668a268ecb281e22ec4294ee78a73c71a2d6392505092693a202b",
+      "roles": [
+        "text_style_configuration"
+      ]
+    }
+  ]
+}

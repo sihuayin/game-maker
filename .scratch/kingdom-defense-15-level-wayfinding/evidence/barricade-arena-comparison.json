@@ -1,0 +1,2695 @@
+{
+  "note": "Node 模拟 DOM 驱动场景；非真实浏览器、触屏或玩家试玩。",
+  "arenaSha256": "72acf27f2ab81b723a445d28b5bd9d2ee0505326b7c19dd8660581e2e81c639e",
+  "results": [
+    {
+      "name": "地基1箭塔加修障",
+      "setup": {
+        "build": [
+          [
+            0,
+            "archer"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 100,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 181,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 141,
+            "lives": 9,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 226,
+            "lives": 9,
+            "barrier": 120,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基1 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "raider 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 100,
+          "detail": "raider 110→100"
+        },
+        {
+          "kind": "路障受击",
+          "time": 13.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 90,
+          "detail": "raider 100→90"
+        },
+        {
+          "kind": "路障受击",
+          "time": 14.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 80,
+          "detail": "raider 90→80"
+        },
+        {
+          "kind": "路障受击",
+          "time": 15.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 70,
+          "detail": "raider 80→70"
+        },
+        {
+          "kind": "路障受击",
+          "time": 16.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 60,
+          "detail": "raider 70→60"
+        },
+        {
+          "kind": "路障受击",
+          "time": 17.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 50,
+          "detail": "raider 60→50"
+        },
+        {
+          "kind": "路障受击",
+          "time": 18.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 40,
+          "detail": "raider 50→40"
+        },
+        {
+          "kind": "路障受击",
+          "time": 19.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 30,
+          "detail": "raider 40→30"
+        },
+        {
+          "kind": "路障受击",
+          "time": 20.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 20,
+          "detail": "raider 30→20"
+        },
+        {
+          "kind": "路障受击",
+          "time": 21.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 10,
+          "detail": "raider 20→10"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 22.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "raider 10→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 28.75,
+          "wave": 1,
+          "coins": 131,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 28.75,
+          "wave": 1,
+          "coins": 181,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "修复路障",
+          "time": 28.75,
+          "wave": 1,
+          "coins": 141,
+          "lives": 9,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 28.75,
+          "wave": 2,
+          "coins": 141,
+          "lives": 9,
+          "barrier": 120
+        },
+        {
+          "kind": "战斗结束",
+          "time": 37.7,
+          "wave": 2,
+          "coins": 226,
+          "lives": 9,
+          "barrier": 120
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基1仅箭塔",
+      "setup": {
+        "build": [
+          [
+            0,
+            "archer"
+          ]
+        ],
+        "repair": false
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 140,
+            "lives": 10,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 306,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基1 "
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 171,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "开战",
+          "time": 17.75,
+          "wave": 2,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 26.7,
+          "wave": 2,
+          "coins": 306,
+          "lives": 9,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基2箭塔加修障",
+      "setup": {
+        "build": [
+          [
+            1,
+            "archer"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 100,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 194,
+            "lives": 10,
+            "barrier": 100,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 0
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 154,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 239,
+            "lives": 10,
+            "barrier": 110,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基2 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "raider 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 100,
+          "detail": "raider 110→100"
+        },
+        {
+          "kind": "波次结束",
+          "time": 12.45,
+          "wave": 1,
+          "coins": 194,
+          "lives": 10,
+          "barrier": 100
+        },
+        {
+          "kind": "修复路障",
+          "time": 12.45,
+          "wave": 1,
+          "coins": 154,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 12.45,
+          "wave": 2,
+          "coins": 154,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 22.5,
+          "wave": 2,
+          "coins": 167,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "raider 120→110"
+        },
+        {
+          "kind": "战斗结束",
+          "time": 23.25,
+          "wave": 2,
+          "coins": 239,
+          "lives": 10,
+          "barrier": 110
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基2仅箭塔",
+      "setup": {
+        "build": [
+          [
+            1,
+            "archer"
+          ]
+        ],
+        "repair": false
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 140,
+            "lives": 10,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 306,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基2 "
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 171,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "开战",
+          "time": 17.75,
+          "wave": 2,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 28.55,
+          "wave": 2,
+          "coins": 306,
+          "lives": 9,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基3箭塔加修障",
+      "setup": {
+        "build": [
+          [
+            2,
+            "archer"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 100,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 194,
+            "lives": 10,
+            "barrier": 90,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 0
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 154,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 239,
+            "lives": 10,
+            "barrier": 100,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基3 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "raider 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 100,
+          "detail": "raider 110→100"
+        },
+        {
+          "kind": "路障受击",
+          "time": 13.05,
+          "wave": 1,
+          "coins": 131,
+          "lives": 10,
+          "barrier": 90,
+          "detail": "raider 100→90"
+        },
+        {
+          "kind": "波次结束",
+          "time": 13.45,
+          "wave": 1,
+          "coins": 194,
+          "lives": 10,
+          "barrier": 90
+        },
+        {
+          "kind": "修复路障",
+          "time": 13.45,
+          "wave": 1,
+          "coins": 154,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 13.45,
+          "wave": 2,
+          "coins": 154,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 23.5,
+          "wave": 2,
+          "coins": 167,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "raider 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 24.45,
+          "wave": 2,
+          "coins": 180,
+          "lives": 10,
+          "barrier": 100,
+          "detail": "goblin 110→100"
+        },
+        {
+          "kind": "战斗结束",
+          "time": 25.05,
+          "wave": 2,
+          "coins": 239,
+          "lives": 10,
+          "barrier": 100
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基3仅箭塔",
+      "setup": {
+        "build": [
+          [
+            2,
+            "archer"
+          ]
+        ],
+        "repair": false
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 140,
+            "lives": 10,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 306,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基3 "
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 171,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "开战",
+          "time": 17.75,
+          "wave": 2,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 29.45,
+          "wave": 2,
+          "coins": 306,
+          "lives": 9,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基4箭塔加修障",
+      "setup": {
+        "build": [
+          [
+            3,
+            "archer"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 100,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 181,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 141,
+            "lives": 9,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 226,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基4 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 10.05,
+          "wave": 1,
+          "coins": 109,
+          "lives": 10,
+          "barrier": 95,
+          "detail": "engineer 120→95"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 109,
+          "lives": 10,
+          "barrier": 85,
+          "detail": "goblin 95→85"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 109,
+          "lives": 10,
+          "barrier": 60,
+          "detail": "engineer 85→60"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 109,
+          "lives": 10,
+          "barrier": 50,
+          "detail": "raider 60→50"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 118,
+          "lives": 10,
+          "barrier": 25,
+          "detail": "engineer 50→25"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 118,
+          "lives": 10,
+          "barrier": 15,
+          "detail": "raider 25→15"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 13.05,
+          "wave": 1,
+          "coins": 118,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "engineer 15→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 19.75,
+          "wave": 1,
+          "coins": 131,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 19.75,
+          "wave": 1,
+          "coins": 181,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "修复路障",
+          "time": 19.75,
+          "wave": 1,
+          "coins": 141,
+          "lives": 9,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 19.75,
+          "wave": 2,
+          "coins": 141,
+          "lives": 9,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 27.8,
+          "wave": 2,
+          "coins": 141,
+          "lives": 9,
+          "barrier": 95,
+          "detail": "engineer 120→95"
+        },
+        {
+          "kind": "路障受击",
+          "time": 28.8,
+          "wave": 2,
+          "coins": 141,
+          "lives": 9,
+          "barrier": 70,
+          "detail": "engineer 95→70"
+        },
+        {
+          "kind": "路障受击",
+          "time": 29.8,
+          "wave": 2,
+          "coins": 154,
+          "lives": 9,
+          "barrier": 60,
+          "detail": "raider 70→60"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.75,
+          "wave": 2,
+          "coins": 154,
+          "lives": 9,
+          "barrier": 50,
+          "detail": "goblin 60→50"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.8,
+          "wave": 2,
+          "coins": 154,
+          "lives": 9,
+          "barrier": 40,
+          "detail": "raider 50→40"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.75,
+          "wave": 2,
+          "coins": 154,
+          "lives": 9,
+          "barrier": 30,
+          "detail": "goblin 40→30"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.8,
+          "wave": 2,
+          "coins": 154,
+          "lives": 9,
+          "barrier": 20,
+          "detail": "raider 30→20"
+        },
+        {
+          "kind": "路障受击",
+          "time": 32.8,
+          "wave": 2,
+          "coins": 163,
+          "lives": 9,
+          "barrier": 10,
+          "detail": "raider 20→10"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 33.8,
+          "wave": 2,
+          "coins": 163,
+          "lives": 9,
+          "barrier": 0,
+          "detail": "raider 10→0"
+        },
+        {
+          "kind": "战斗结束",
+          "time": 34.65,
+          "wave": 2,
+          "coins": 226,
+          "lives": 9,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基4仅箭塔",
+      "setup": {
+        "build": [
+          [
+            3,
+            "archer"
+          ]
+        ],
+        "repair": false
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 140,
+            "lives": 10,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 293,
+            "lives": 8,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 1
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基4 "
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 171,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "开战",
+          "time": 17.75,
+          "wave": 2,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 34.5,
+          "wave": 2,
+          "coins": 243,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 34.5,
+          "wave": 2,
+          "coins": 293,
+          "lives": 8,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基5箭塔加修障",
+      "setup": {
+        "build": [
+          [
+            4,
+            "archer"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 100,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 172,
+            "lives": 8,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 2
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 132,
+            "lives": 8,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 204,
+            "lives": 7,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 1
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基5 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 10,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "goblin 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 10.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 85,
+          "detail": "engineer 110→85"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 75,
+          "detail": "goblin 85→75"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 65,
+          "detail": "goblin 75→65"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 40,
+          "detail": "engineer 65→40"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 30,
+          "detail": "raider 40→30"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 20,
+          "detail": "goblin 30→20"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 10,
+          "detail": "goblin 20→10"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "engineer 10→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 18.75,
+          "wave": 1,
+          "coins": 113,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 122,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 172,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "修复路障",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 20.4,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 28.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 95,
+          "detail": "engineer 120→95"
+        },
+        {
+          "kind": "路障受击",
+          "time": 29.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 70,
+          "detail": "engineer 95→70"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 60,
+          "detail": "raider 70→60"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 35,
+          "detail": "engineer 60→35"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.4,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 25,
+          "detail": "goblin 35→25"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 15,
+          "detail": "raider 25→15"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 31.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 0,
+          "detail": "engineer 15→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 38.15,
+          "wave": 2,
+          "coins": 145,
+          "lives": 7,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 38.6,
+          "wave": 2,
+          "coins": 204,
+          "lives": 7,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基5仅箭塔",
+      "setup": {
+        "build": [
+          [
+            4,
+            "archer"
+          ]
+        ],
+        "repair": false
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 140,
+            "lives": 10,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 1
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 221,
+            "lives": 9,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 306,
+            "lives": 9,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基5 "
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 162,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 18.35,
+          "wave": 1,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "开战",
+          "time": 18.35,
+          "wave": 2,
+          "coins": 221,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 35.05,
+          "wave": 2,
+          "coins": 306,
+          "lives": 9,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基6箭塔加修障",
+      "setup": {
+        "build": [
+          [
+            5,
+            "archer"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 100,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 172,
+            "lives": 8,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 2
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 132,
+            "lives": 8,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 204,
+            "lives": 7,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 1
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基6 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 10,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "goblin 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 10.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 85,
+          "detail": "engineer 110→85"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 75,
+          "detail": "goblin 85→75"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 65,
+          "detail": "goblin 75→65"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 40,
+          "detail": "engineer 65→40"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 30,
+          "detail": "raider 40→30"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 20,
+          "detail": "goblin 30→20"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 10,
+          "detail": "goblin 20→10"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 100,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "engineer 10→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 18.75,
+          "wave": 1,
+          "coins": 113,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 122,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 172,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "修复路障",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 20.4,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 28.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 95,
+          "detail": "engineer 120→95"
+        },
+        {
+          "kind": "路障受击",
+          "time": 29.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 70,
+          "detail": "engineer 95→70"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 60,
+          "detail": "raider 70→60"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 35,
+          "detail": "engineer 60→35"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.4,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 25,
+          "detail": "goblin 35→25"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 15,
+          "detail": "raider 25→15"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 31.45,
+          "wave": 2,
+          "coins": 132,
+          "lives": 8,
+          "barrier": 0,
+          "detail": "engineer 15→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 38.15,
+          "wave": 2,
+          "coins": 145,
+          "lives": 7,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 39.3,
+          "wave": 2,
+          "coins": 204,
+          "lives": 7,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "地基6仅箭塔",
+      "setup": {
+        "build": [
+          [
+            5,
+            "archer"
+          ]
+        ],
+        "repair": false
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 140,
+            "lives": 10,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 203,
+            "lives": 7,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 3
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 203,
+            "lives": 7,
+            "barrier": 0
+          },
+          "after": {
+            "coins": 275,
+            "lives": 6,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 1
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "archer 地基6 "
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 140,
+          "lives": 10,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 17.75,
+          "wave": 1,
+          "coins": 153,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 18.35,
+          "wave": 1,
+          "coins": 153,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 19.35,
+          "wave": 1,
+          "coins": 153,
+          "lives": 7,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 19.35,
+          "wave": 1,
+          "coins": 203,
+          "lives": 7,
+          "barrier": 0
+        },
+        {
+          "kind": "开战",
+          "time": 19.35,
+          "wave": 2,
+          "coins": 203,
+          "lives": 7,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 36.1,
+          "wave": 2,
+          "coins": 216,
+          "lives": 6,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 36.8,
+          "wave": 2,
+          "coins": 275,
+          "lives": 6,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "兵营加修障",
+      "setup": {
+        "build": [
+          [
+            0,
+            "barracks"
+          ]
+        ],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 85,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 179,
+            "lives": 10,
+            "barrier": 120,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 0
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 179,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 264,
+            "lives": 10,
+            "barrier": 120,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "建造成功",
+          "time": 0,
+          "wave": 0,
+          "coins": 125,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "barracks 地基1 "
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 85,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 85,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "波次结束",
+          "time": 9.65,
+          "wave": 1,
+          "coins": 179,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "无需修复",
+          "time": 9.65,
+          "wave": 1,
+          "coins": 179,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "开战",
+          "time": 9.65,
+          "wave": 2,
+          "coins": 179,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "战斗结束",
+          "time": 18.3,
+          "wave": 2,
+          "coins": 264,
+          "lives": 10,
+          "barrier": 120
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    },
+    {
+      "name": "仅修障",
+      "setup": {
+        "build": [],
+        "repair": true,
+        "repairAgain": true
+      },
+      "output": [
+        {
+          "wave": 1,
+          "before": {
+            "coins": 160,
+            "lives": 10,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 210,
+            "lives": 6,
+            "barrier": 0,
+            "phase": "build",
+            "done": false
+          },
+          "leaks": 4
+        },
+        {
+          "wave": 2,
+          "before": {
+            "coins": 170,
+            "lives": 6,
+            "barrier": 120
+          },
+          "after": {
+            "coins": 220,
+            "lives": 3,
+            "barrier": 0,
+            "phase": "done",
+            "done": true
+          },
+          "leaks": 3
+        }
+      ],
+      "events": [
+        {
+          "kind": "重置",
+          "time": 0,
+          "wave": 0,
+          "coins": 200,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "测试参数：修复40，耐久120，工兵破障25"
+        },
+        {
+          "kind": "修复路障",
+          "time": 0,
+          "wave": 0,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 0,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 10,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 110,
+          "detail": "goblin 120→110"
+        },
+        {
+          "kind": "路障受击",
+          "time": 10.05,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 85,
+          "detail": "engineer 110→85"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 75,
+          "detail": "goblin 85→75"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 65,
+          "detail": "goblin 75→65"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 40,
+          "detail": "engineer 65→40"
+        },
+        {
+          "kind": "路障受击",
+          "time": 11.05,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 30,
+          "detail": "raider 40→30"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 20,
+          "detail": "goblin 30→20"
+        },
+        {
+          "kind": "路障受击",
+          "time": 12,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 10,
+          "detail": "goblin 20→10"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 12.05,
+          "wave": 1,
+          "coins": 160,
+          "lives": 10,
+          "barrier": 0,
+          "detail": "engineer 10→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 18.75,
+          "wave": 1,
+          "coins": 160,
+          "lives": 9,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 18.75,
+          "wave": 1,
+          "coins": 160,
+          "lives": 8,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 160,
+          "lives": 6,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 160,
+          "lives": 6,
+          "barrier": 0
+        },
+        {
+          "kind": "波次结束",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 210,
+          "lives": 6,
+          "barrier": 0
+        },
+        {
+          "kind": "修复路障",
+          "time": 20.4,
+          "wave": 1,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 120,
+          "detail": "费用 40"
+        },
+        {
+          "kind": "开战",
+          "time": 20.4,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 120
+        },
+        {
+          "kind": "路障受击",
+          "time": 28.45,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 95,
+          "detail": "engineer 120→95"
+        },
+        {
+          "kind": "路障受击",
+          "time": 29.45,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 70,
+          "detail": "engineer 95→70"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.45,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 60,
+          "detail": "raider 70→60"
+        },
+        {
+          "kind": "路障受击",
+          "time": 30.45,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 35,
+          "detail": "engineer 60→35"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.4,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 25,
+          "detail": "goblin 35→25"
+        },
+        {
+          "kind": "路障受击",
+          "time": 31.45,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 15,
+          "detail": "raider 25→15"
+        },
+        {
+          "kind": "路障损坏",
+          "time": 31.45,
+          "wave": 2,
+          "coins": 170,
+          "lives": 6,
+          "barrier": 0,
+          "detail": "engineer 15→0"
+        },
+        {
+          "kind": "漏怪",
+          "time": 38.15,
+          "wave": 2,
+          "coins": 170,
+          "lives": 5,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 38.15,
+          "wave": 2,
+          "coins": 170,
+          "lives": 4,
+          "barrier": 0
+        },
+        {
+          "kind": "漏怪",
+          "time": 39.8,
+          "wave": 2,
+          "coins": 170,
+          "lives": 3,
+          "barrier": 0
+        },
+        {
+          "kind": "战斗结束",
+          "time": 39.8,
+          "wave": 2,
+          "coins": 220,
+          "lives": 3,
+          "barrier": 0
+        }
+      ],
+      "hashes": {
+        "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+        "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+        "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+        "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+        "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+        "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+        "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+        "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+        "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+        "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+        "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+        "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+        "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+        "config": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394"
+      }
+    }
+  ]
+}

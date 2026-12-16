@@ -1,0 +1,1 @@
+Citadel rewarded flow: opt-in build, cancellation/error, completion, duplicate prevention and disk-error retry passed.

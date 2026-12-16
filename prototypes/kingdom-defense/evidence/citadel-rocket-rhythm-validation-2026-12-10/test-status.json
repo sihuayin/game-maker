@@ -1,0 +1,91 @@
+[
+  {
+    "name": "citadel-rockets",
+    "code": 0
+  },
+  {
+    "name": "citadel-rocket-rhythm",
+    "code": 0
+  },
+  {
+    "name": "citadel-auto-growth",
+    "code": 0
+  },
+  {
+    "name": "citadel-battery-choice",
+    "code": 0
+  },
+  {
+    "name": "citadel-cannon-lesson",
+    "code": 0
+  },
+  {
+    "name": "citadel-cannon",
+    "code": 0
+  },
+  {
+    "name": "citadel-growth-feedback",
+    "code": 0
+  },
+  {
+    "name": "citadel-onboarding",
+    "code": 0
+  },
+  {
+    "name": "citadel-view",
+    "code": 0
+  },
+  {
+    "name": "citadel-visual",
+    "code": 0
+  },
+  {
+    "name": "citadel-vehicles",
+    "code": 0
+  },
+  {
+    "name": "citadel-rewarded",
+    "code": 0
+  },
+  {
+    "name": "citadel-shared-assets",
+    "code": 0
+  },
+  {
+    "name": "citadel-battery",
+    "code": 0
+  },
+  {
+    "name": "citadel-wechat",
+    "code": 0
+  },
+  {
+    "name": "citadel-rocket-campaign",
+    "code": 0
+  },
+  {
+    "name": "citadel-experience",
+    "code": 0
+  },
+  {
+    "name": "citadel-formation-campaign",
+    "code": 0
+  },
+  {
+    "name": "citadel-progression",
+    "code": 0
+  },
+  {
+    "name": "citadel-replay",
+    "code": 0
+  },
+  {
+    "name": "citadel-expedition",
+    "code": 0,
+    "note": "Initial assertion expected pre-cannon form names; corrected to baseline cannon milestone names. Rerun exit 0."
+  },
+  {
+    "name": "citadel-campaign-loop",
+    "code": 0
+  }
+]

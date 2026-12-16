@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+const context = vm.createContext({});
+for (const file of ['../collision-geometry.js', '../core/projectile-rules.js']) {
+  vm.runInContext(await readFile(new URL(file, import.meta.url), 'utf8'), context);
+}
+const { advanceProjectile } = context;
+const path = [[0, 0], [100, 0], [100, 100]];
+const enemy = { a: {}, previousDistance: 100, d: 100 };
+const makeShot = (overrides = {}) => ({ target: enemy, x: 0, y: 0, speed: 100, life: 3, justFired: true, ...overrides });
+const shot = makeShot();
+assert.equal(advanceProjectile(shot, 0.5, { x: 100, y: 0 }, path).kind, 'moving');
+assert.equal(shot.x, 50);
+assert.equal(advanceProjectile(shot, 0.5, { x: 100, y: 0 }, path).kind, 'hit');
+assert.equal(shot.x, 82);
+assert.equal(advanceProjectile(shot, 0.5, { x: 100, y: 0 }, path).kind, 'inactive', '已命中弹体不可再结算');
+const lost = makeShot();
+enemy.remove = true;
+assert.equal(advanceProjectile(lost, 1, { x: 100, y: 0 }, path).kind, 'invalid-target');
+assert.equal(lost.done, true);
+enemy.remove = false;
+const expired = makeShot({ life: 0.1, speed: 10 });
+assert.equal(advanceProjectile(expired, 1, { x: 100, y: 0 }, path).kind, 'expired');
+assert.equal(expired.x, 1, '弹体不会在寿命耗尽后继续前进');
+const turning = { a: {}, previousDistance: 90, d: 130 };
+const across = makeShot({ target: turning, x: 100, y: 40, speed: 0, justFired: false });
+assert.equal(advanceProjectile(across, 1, { x: 100, y: 30 }, path).kind, 'hit', '拐角处沿实际路径检测移动目标');
+const obstacle = { x: 2, y: 0 };
+const objectShot = makeShot({ target: obstacle, x: 0, speed: 100 });
+assert.equal(advanceProjectile(objectShot, 1, { x: 100, y: 0 }, path).kind, 'hit');
+assert.equal(objectShot.x, 78, '障碍使用既有碰撞半径');
+console.log('追踪弹体命中、拐角、失效及寿命检查通过');

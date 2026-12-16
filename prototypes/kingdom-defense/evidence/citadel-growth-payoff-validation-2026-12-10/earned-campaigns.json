@@ -1,0 +1,3908 @@
+{
+  "method": "12 real-model fresh earned campaigns, three equipment routes, both formations, normal/low-loot seeds. Each earned head/evolution/equipped II-tier trial must actually take effect. No grants, ads, phone or human enjoyment claim.",
+  "runs": [
+    {
+      "gear": "siege",
+      "formation": "bows",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.96,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.8,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 66.64,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 68.98,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 82.68,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 89.88,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.32,
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.14,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 83.32,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 83.34,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 68.76,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.46,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.84,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 68.92,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.2,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.46,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.84,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.24,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 69.2,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.12
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 2,
+          "fulfilled": true,
+          "seconds": 17.68
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 27.98
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 30.28
+        },
+        {
+          "id": "breaker-2",
+          "level": 16,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 27.96
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "done",
+        "bomb-2": "pending",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "siege",
+      "formation": "bows",
+      "seed": 1997,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.88,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.72,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 66.14,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 68.24,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 28,
+          "seconds": 82.84,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 91.36,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 75.04,
+          "growth": {
+            "attack": 8,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 77.02,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 83.38,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 83.02,
+          "growth": {
+            "attack": 10,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.12,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.22,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 69.66,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 15,
+          "lives": 24,
+          "seconds": 68.02,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.2,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.02,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.72,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.44,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 70.04,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.22
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 18.16
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.54
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 30.9
+        },
+        {
+          "id": "breaker-2",
+          "level": 16,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 27.96
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "done",
+        "bomb-2": "pending",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "siege",
+      "formation": "mixed",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.96,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.8,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 66.64,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 68.76,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 27,
+          "seconds": 82.94,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 89.82,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.22,
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.28,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 83.04,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 82.02,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.58,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.28,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.7,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 15,
+          "lives": 28,
+          "seconds": 68,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.06,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.34,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.52,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.26,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 69.1,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.12
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 2,
+          "fulfilled": true,
+          "seconds": 17.68
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 27.98
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 30.68
+        },
+        {
+          "id": "breaker-2",
+          "level": 16,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 28
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "done",
+        "bomb-2": "pending",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "siege",
+      "formation": "mixed",
+      "seed": 1997,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 53.88,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.72,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 66.14,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 67.52,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 25,
+          "seconds": 83.48,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 91.06,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.4,
+          "growth": {
+            "attack": 8,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.12,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 83.38,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 82.66,
+          "growth": {
+            "attack": 10,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 69.4,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.26,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 28,
+          "seconds": 68.44,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 24,
+          "seconds": 69.42,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.06,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.24,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.54,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.16,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 24,
+          "seconds": 68.72,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": null
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.22
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 18.16
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.54
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 30.76
+        },
+        {
+          "id": "breaker-2",
+          "level": 16,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 28
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "done",
+        "bomb-2": "pending",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "swarm",
+      "formation": "bows",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.84,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.6,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 65.4,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 68.44,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 83.02,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 94.62,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.6,
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 73.72,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 84,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 82.58,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 25,
+          "seconds": 74.08,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.6,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 67.76,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 15,
+          "lives": 22,
+          "seconds": 73.2,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.62,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.76,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 66.44,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 105.6,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 28,
+          "seconds": 70.44,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": null
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 17.52
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 2,
+          "fulfilled": true,
+          "seconds": 17.06
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.58
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 33.84
+        },
+        {
+          "id": "bomb-2",
+          "level": 18,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 23.9
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "done",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "swarm",
+      "formation": "bows",
+      "seed": 1997,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.66,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.36,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 63.36,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 69.04,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 82.98,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 95.52,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 75.2,
+          "growth": {
+            "attack": 8,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.1,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 84.16,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 82.6,
+          "growth": {
+            "attack": 10,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 20,
+          "seconds": 74.64,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 87.6,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 30,
+          "seconds": 68.82,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 15,
+          "lives": 24,
+          "seconds": 73.46,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.58,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 71.8,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 65.24,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.74,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 68.3,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 17.1
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 18.26
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 27.92
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 33.74
+        },
+        {
+          "id": "bomb-2",
+          "level": 18,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 22.14
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "done",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "swarm",
+      "formation": "mixed",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.84,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.6,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 65.4,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 68.6,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 83.78,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 25,
+          "seconds": 96.66,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.04,
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 74.92,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 84.22,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 82.58,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 20,
+          "seconds": 76.12,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.36,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 28,
+          "seconds": 68.52,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 18,
+          "seconds": 74.66,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.92,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 73.38,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 69.36,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 105.34,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 70.72,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 17.52
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 2,
+          "fulfilled": true,
+          "seconds": 17.06
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.58
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 34.94
+        },
+        {
+          "id": "bomb-2",
+          "level": 18,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 23.88
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "done",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "swarm",
+      "formation": "mixed",
+      "seed": 1997,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 85,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 52.66,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 84.36,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 63.36,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 69.02,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 83.12,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 25,
+          "seconds": 97.6,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 74.98,
+          "growth": {
+            "attack": 8,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.14,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 84.68,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 82.86,
+          "growth": {
+            "attack": 10,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 20,
+          "seconds": 77.88,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 90.22,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 26,
+          "seconds": 68.84,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 20,
+          "seconds": 73.76,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 83.22,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.54,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.68,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.52,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 69.38,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 17.1
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 18.26
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 27.92
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 34.74
+        },
+        {
+          "id": "bomb-2",
+          "level": 18,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 25.24
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "done",
+        "frost-2": "pending"
+      }
+    },
+    {
+      "gear": "control",
+      "formation": "bows",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 54.78,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.46,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 66.9,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 69.18,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 82.9,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 90.26,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.18,
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.46,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 84.56,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 83.46,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 72.88,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.24,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 24,
+          "seconds": 67.78,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 30,
+          "seconds": 73.34,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.96,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.1,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 71.82,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.52,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 26,
+          "seconds": 71.54,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": null
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.12
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 2,
+          "fulfilled": true,
+          "seconds": 17.68
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.56
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 30.42
+        },
+        {
+          "id": "frost-2",
+          "level": 20,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 23.08
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "pending",
+        "frost-2": "done"
+      }
+    },
+    {
+      "gear": "control",
+      "formation": "bows",
+      "seed": 1997,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 55.46,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.82,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 67.48,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 67.82,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 82.82,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 91.38,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 75.12,
+          "growth": {
+            "attack": 8,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 77.06,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 83.92,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 84.06,
+          "growth": {
+            "attack": 10,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 72.22,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.68,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 24,
+          "seconds": 68.6,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 20,
+          "seconds": 74.66,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.96,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.46,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 72,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.16,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 18,
+          "seconds": 70.32,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": null
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.22
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 18.98
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.56
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 31.02
+        },
+        {
+          "id": "frost-2",
+          "level": 20,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 23.16
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "pending",
+        "frost-2": "done"
+      }
+    },
+    {
+      "gear": "control",
+      "formation": "mixed",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 54.78,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.46,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 66.9,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 69.3,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 83.36,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 91.14,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 75.3,
+          "growth": {
+            "attack": 8,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.44,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 85.28,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 83.8,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 74.16,
+          "growth": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.48,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 26,
+          "seconds": 69,
+          "growth": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 28,
+          "seconds": 74.46,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.8,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.18,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 70.96,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.32,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 30,
+          "seconds": 70.72,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.12
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 2,
+          "fulfilled": true,
+          "seconds": 17.68
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.56
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 30.96
+        },
+        {
+          "id": "frost-2",
+          "level": 20,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 22.94
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "pending",
+        "frost-2": "done"
+      }
+    },
+    {
+      "gear": "control",
+      "formation": "mixed",
+      "seed": 1997,
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "seconds": 82.54,
+          "growth": {
+            "attack": 2,
+            "speed": 2,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "seconds": 55.46,
+          "growth": {
+            "attack": 3,
+            "speed": 3,
+            "heads": 2
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "seconds": 85.82,
+          "growth": {
+            "attack": 4,
+            "speed": 4,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 4,
+          "lives": 30,
+          "seconds": 67.48,
+          "growth": {
+            "attack": 5,
+            "speed": 5,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 5,
+          "lives": 30,
+          "seconds": 68.12,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 3
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 6,
+          "lives": 30,
+          "seconds": 82.84,
+          "growth": {
+            "attack": 6,
+            "speed": 6,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 7,
+          "lives": 30,
+          "seconds": 92.18,
+          "growth": {
+            "attack": 7,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 8,
+          "lives": 30,
+          "seconds": 76.42,
+          "growth": {
+            "attack": 8,
+            "speed": 7,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 9,
+          "lives": 30,
+          "seconds": 76.08,
+          "growth": {
+            "attack": 9,
+            "speed": 8,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 10,
+          "lives": 30,
+          "seconds": 85.98,
+          "growth": {
+            "attack": 9,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 11,
+          "lives": 30,
+          "seconds": 84.2,
+          "growth": {
+            "attack": 10,
+            "speed": 9,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 12,
+          "lives": 30,
+          "seconds": 73.64,
+          "growth": {
+            "attack": 10,
+            "speed": 10,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 13,
+          "lives": 30,
+          "seconds": 88.9,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 14,
+          "lives": 26,
+          "seconds": 68.6,
+          "growth": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 15,
+          "lives": 24,
+          "seconds": 74.54,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": null
+        },
+        {
+          "level": 16,
+          "lives": 30,
+          "seconds": 82.82,
+          "growth": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 17,
+          "lives": 30,
+          "seconds": 72.68,
+          "growth": {
+            "attack": 13,
+            "speed": 12,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 18,
+          "lives": 30,
+          "seconds": 70.34,
+          "growth": {
+            "attack": 13,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 19,
+          "lives": 30,
+          "seconds": 106.22,
+          "growth": {
+            "attack": 14,
+            "speed": 13,
+            "heads": 4
+          },
+          "highlight": {
+            "title": "首次完美守城",
+            "detail": "30城防完整守住"
+          }
+        },
+        {
+          "level": 20,
+          "lives": 20,
+          "seconds": 69.8,
+          "growth": {
+            "attack": 14,
+            "speed": 14,
+            "heads": 4
+          },
+          "highlight": null
+        }
+      ],
+      "trials": [
+        {
+          "id": "heads-2",
+          "level": 2,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 18.22
+        },
+        {
+          "id": "evolution",
+          "level": 2,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 18.98
+        },
+        {
+          "id": "heads-3",
+          "level": 3,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 28.56
+        },
+        {
+          "id": "heads-4",
+          "level": 7,
+          "wave": 3,
+          "fulfilled": true,
+          "seconds": 31.82
+        },
+        {
+          "id": "frost-2",
+          "level": 20,
+          "wave": 1,
+          "fulfilled": true,
+          "seconds": 22.96
+        }
+      ],
+      "showcases": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "pending",
+        "frost-2": "done"
+      }
+    }
+  ]
+}

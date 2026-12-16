@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-10",
+  "method": "Node model and simulated wx interface regression checks; not physical devices",
+  "results": [
+    {
+      "test": "citadel-auto-growth.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-battery.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-campaign-loop.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-curved-roads.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-fifteen-levels.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-growth.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-onboarding.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-rewarded.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-chapter-balance.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-shared-assets.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-vehicles.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-view.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-rhythm.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-experience.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-growth-cadence.test.mjs",
+      "status": "passed"
+    }
+  ]
+}

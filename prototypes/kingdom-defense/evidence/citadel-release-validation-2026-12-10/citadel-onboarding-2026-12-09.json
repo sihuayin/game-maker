@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-09",
+  "method": "real first-two-map earned growth plus synthetic density/restore/error cases; not human comprehension or phone FPS",
+  "growth": [
+    {
+      "title": "装填加快 0.86 → 0.74秒",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    },
+    {
+      "title": "装填加快 0.86 → 0.74秒",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    },
+    {
+      "title": "箭力提升 40 → 52",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    },
+    {
+      "title": "箭力提升 40 → 52",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    },
+    {
+      "title": "装填加快 0.74 → 0.64秒",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    },
+    {
+      "title": "新增第2座弩头 · 可分守更多道路",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": true
+    },
+    {
+      "title": "弩台进化 · 贯穿双轨／散射五联",
+      "detail": "箭力提升 52 → 64",
+      "major": true
+    },
+    {
+      "title": "弩台进化 · 贯穿双轨／散射五联",
+      "detail": "箭力提升 52 → 64",
+      "major": true
+    },
+    {
+      "title": "装填加快 0.71 → 0.61秒",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    },
+    {
+      "title": "装填加快 0.71 → 0.61秒",
+      "detail": "自动成长已保存，下一波直接生效",
+      "major": false
+    }
+  ],
+  "feedback": {
+    "input": 302,
+    "normal": 8,
+    "reduced": 4
+  },
+  "checks": [
+    "initial attack delta",
+    "new head and evolution from earned waves",
+    "growth card cold resume and dismissal",
+    "atomic write failure",
+    "first dismantle facts persisted",
+    "bounded effects preserve combat",
+    "actual renderer leaves targets and damage intact",
+    "local counters restore without blocking storage"
+  ]
+}

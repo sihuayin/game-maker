@@ -1,0 +1,16 @@
+{
+  "prompt": "Create a top-down green grass ground texture for a polished cute cartoon tower defense game, consistent with the reference. Fine, subtle tiny leaves and specks only, low contrast and evenly distributed, intended to serve as background below gameplay objects. Completely filled rectangle without roads, big leaves, trees, flowers, shadows, text, border or watermark. No visible grid.",
+  "reference": "demo.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 40782,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 2522,
+      "outputTokens": 1584,
+      "totalTokens": 4106
+    }
+  }
+}

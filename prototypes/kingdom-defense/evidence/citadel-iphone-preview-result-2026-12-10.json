@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "tool": "wechatide auto_preview",
+  "query": "playtest=1",
+  "mobileAutoPreview": {
+    "success": true,
+    "cliExit": 0,
+    "toolReportedSize": {
+      "total": 1872103,
+      "main": 657353,
+      "resources": 1214750
+    }
+  },
+  "qrcode": "citadel-iphone-preview-2026-12-10.jpg",
+  "qrcodeArtifactExists": true,
+  "qrcodeSha256": "416ec2458b487df68b65522e3a549fcabedb4feecdffe5ca736ac076ac6baf3a",
+  "generatedBundleSha256": "734303b9103b6b6d0772282721018e6046bf82dcf2139a4ecb86b639c2773b9e",
+  "notes": "QR CLI completed and produced a JPEG; its returned byte-array output was truncated so full JSON could not be parsed. No preview request was repeated.",
+  "limits": "Development preview artifact and mobile dispatch only. No physical iPhone session, human feedback, real ad fill or production upload."
+}

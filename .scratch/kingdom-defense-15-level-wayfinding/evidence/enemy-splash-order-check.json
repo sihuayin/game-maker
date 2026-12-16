@@ -1,0 +1,68 @@
+{
+  "notice": "单次范围爆炸在同一共享引擎子步中，按敌人数组顺序结算；此试验使用占位敌人与候选补丁，不能视作正式设计。",
+  "testbedSha256": "289a9d0e7be9674d1bba6880d56b25a8e1e9fdaf69b017353ab936e96d775ad2",
+  "cases": [
+    {
+      "flagFirst": true,
+      "flagRemoved": true,
+      "allyHp": 90,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 100,
+          "hpAfter": 90
+        }
+      ]
+    },
+    {
+      "flagFirst": false,
+      "flagRemoved": true,
+      "allyHp": 93,
+      "damage": [
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "goblin",
+          "source": "cannon",
+          "base": 10,
+          "protected": true,
+          "marked": false,
+          "damage": 7,
+          "hpBefore": 100,
+          "hpAfter": 93
+        },
+        {
+          "time": 0,
+          "kind": "damage",
+          "target": "banner",
+          "source": "cannon",
+          "base": 10,
+          "protected": false,
+          "marked": false,
+          "damage": 10,
+          "hpBefore": 5,
+          "hpAfter": -5
+        }
+      ]
+    }
+  ]
+}

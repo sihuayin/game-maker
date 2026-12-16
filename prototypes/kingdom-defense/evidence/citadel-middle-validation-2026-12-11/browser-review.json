@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-11",
+  "method": "In-app browser with actual DOM buttons, screenshots of the rendered game. Earned in-memory trial progression; no hidden state or storage edits. Full viewport screenshots cropped offline to the game canvas.",
+  "checks": [
+    {
+      "scene": "growth",
+      "width": 568,
+      "actions": [
+        "工坊",
+        "军械配装",
+        "城防成长"
+      ],
+      "observed": "Current cannon and future 包铁重炮 preview; 1190 materials remaining for this earned checkpoint; return control visible.",
+      "screenshot": "growth-568.jpg"
+    },
+    {
+      "scene": "heavy",
+      "width": 667,
+      "actions": [
+        "继续战斗"
+      ],
+      "observed": "Actual 炮击8杀 and 重炮清群已兑现 in rendered game.",
+      "screenshot": "heavy-payoff-667.jpg"
+    },
+    {
+      "scene": "exam",
+      "width": 667,
+      "moment": "result",
+      "observed": "Earned command-result trial inspected; horn silence payoff shown.",
+      "screenshot": "exam-result-667.jpg"
+    },
+    {
+      "scene": "crowd",
+      "width": 667,
+      "moment": "battle",
+      "actions": [
+        "继续战斗"
+      ],
+      "observed": "Main-lane escort crowd visible at actual contact; no extra manual battle button.",
+      "screenshot": "crowd-667.jpg"
+    }
+  ],
+  "limits": "Desktop browser observations and generated wx simulated touch do not establish physical phone performance or human enjoyment."
+}

@@ -1,0 +1,53 @@
+{
+  "method": "Real generated wx bundle, synthetic earned-capability checkpoints, touch controls/storage failures/background/cold resume. Not a physical phone or human result.",
+  "commandTouch": [
+    {
+      "width": 568,
+      "level": 7,
+      "lane": "east",
+      "charges": 1,
+      "coldResume": true,
+      "failedWriteRetry": true
+    },
+    {
+      "width": 568,
+      "level": 10,
+      "lane": "north",
+      "charges": 1,
+      "coldResume": true,
+      "failedWriteRetry": true
+    },
+    {
+      "width": 568,
+      "level": 15,
+      "lane": "north",
+      "charges": 1,
+      "coldResume": true,
+      "failedWriteRetry": true
+    },
+    {
+      "width": 667,
+      "level": 7,
+      "lane": "east",
+      "charges": 1,
+      "coldResume": true,
+      "failedWriteRetry": true
+    },
+    {
+      "width": 667,
+      "level": 10,
+      "lane": "north",
+      "charges": 1,
+      "coldResume": true,
+      "failedWriteRetry": true
+    },
+    {
+      "width": 667,
+      "level": 15,
+      "lane": "north",
+      "charges": 1,
+      "coldResume": true,
+      "failedWriteRetry": true
+    }
+  ]
+}

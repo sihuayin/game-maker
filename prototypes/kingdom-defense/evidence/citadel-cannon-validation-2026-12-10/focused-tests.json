@@ -1,0 +1,38 @@
+[
+  {
+    "test": "citadel-cannon",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-auto-growth",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-growth-feedback",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-onboarding",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-view",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-visual",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-vehicles",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-rewarded",
+    "exitCode": 0
+  },
+  {
+    "test": "citadel-shared-assets",
+    "exitCode": 0
+  }
+]

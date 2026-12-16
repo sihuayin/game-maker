@@ -1,0 +1,16 @@
+{
+  "prompt": "A sprite sheet for a 2D tower defense game, matching the provided reference rabbit character exactly: round beige rabbit, cream belly, large brown eyes, pink inner ears, friendly cartoon with dark green outlines. Four sequential WALK animation poses of THE SAME rabbit, moving toward the right in profile / three-quarter view, arranged evenly in four equal columns on one horizontal row. Each full rabbit entirely inside its own column, same size and aligned feet, clearly different leg positions but identical face, markings, outline and proportions. No camera movement, no overlapping, no extra characters. Solid flat pure magenta #ff00ff background, no shadows on background, no text, no grid, no watermark.",
+  "reference": "prototypes/homestead/assets/rabbit.png",
+  "call": {
+    "protocol": "openai",
+    "ms": 43811,
+    "attempts": 1,
+    "requestedSize": "1536x1024 · edits 1 图",
+    "requestedModel": "gpt-image-2.5",
+    "usage": {
+      "inputTokens": 392,
+      "outputTokens": 1584,
+      "totalTokens": 1976
+    }
+  }
+}

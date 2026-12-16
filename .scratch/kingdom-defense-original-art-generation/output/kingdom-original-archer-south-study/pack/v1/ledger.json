@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-original-archer-south-study",
+  "packVersion": 1,
+  "createdAt": "2026-12-03T11:09:55.000Z",
+  "run": {
+    "wallClockMs": 46340,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "original-archer-south",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 45263,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1191,
+        "outputTokens": 1650,
+        "totalTokens": 2841
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "method": "generated native bundle, wx rewarded-video mock; synthetic won-screen fixture only for ad-flow assertions; not real ad fill/revenue",
+  "checks": [
+    "explicit build config required",
+    "lazy ad creation only after tap",
+    "skip grants nothing",
+    "load/show error grants nothing",
+    "completed video grants 60 once",
+    "failed reward save retries without rewatch",
+    "bonus button disappears after grant",
+    "invalid enabled config fails build",
+    "disabled config ships no ad"
+  ]
+}

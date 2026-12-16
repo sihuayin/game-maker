@@ -1,0 +1,45 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-siege-death-ground-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "siege-warlord-death",
+        "role": "攻城督军 death 动画",
+        "description": "The exact same red horned siege warlord in the character reference, holding his heavy hammer. Four distinct successive defeat poses, arranged in a strict 2 by 2 grid of equal square cells, each complete figure entirely within its cell with generous margins: standing, stumbling, kneeling, fully collapsed lying flat. All four poses share the same ground line at the same height in every cell. In the final pose the body, head, arms, legs and hammer rest together directly on that ground line; no floating body and no weapon below ground. Consistent character, size and equipment. Hand-painted fantasy tower defense sprite, no text, markings or borders.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "death",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-siege-concept-v3/pack/v1/authoring/generated/siege-warlord-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

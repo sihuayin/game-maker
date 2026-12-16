@@ -1,0 +1,1 @@
+Citadel battle feedback: factual aim/occlusion, physical arrows, target switches and six frozen live continuations passed.

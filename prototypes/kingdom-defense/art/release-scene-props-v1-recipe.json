@@ -1,0 +1,56 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-release-scene-props-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "canyon-rock-v1",
+        "role": "荒原峡谷岩壁",
+        "description": "Single layered arid canyon rock outcrop, reddish brown weathered sandstone, jagged stratified boulders with sparse dry grass, compact isolated scenery prop, no path. Three-quarter overhead view, hand-painted original fantasy tower defense game art, clear silhouette, dark outline, consistent with reference. Entire object centered with padding. No characters, no text, no logo, no watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "royal-wall-v1",
+        "role": "王城外墙",
+        "description": "Single imposing royal city outer wall segment, intact grey stone crenellations, blue and gold heraldic shield, compact isolated scenery prop, no gate or road. Three-quarter overhead view, hand-painted original fantasy tower defense game art, clear silhouette, dark outline, consistent with reference. Entire object centered with padding. No characters, no text, no logo, no watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "format": "kingdom-archer-person-study/v1",
+  "scope": "experimental generated-person composite, not release art",
+  "builder_sha256": "0b2abfbe8d72e397cc783782362b6993e506b4aa839d6b5c436a1515a952c142",
+  "outputs": [
+    {
+      "name": "archer-tower-east-1.png",
+      "bytes": 48009,
+      "sha256": "f582256f9688a9a78fbc1cd0acca4e49bd910ce476013458aefd86d35a95246b"
+    },
+    {
+      "name": "archer-tower-east-2.png",
+      "bytes": 48441,
+      "sha256": "ba2f0a50a144df9b8914512324b3b7e183977cc64cc5229db2033ab4a3401555"
+    },
+    {
+      "name": "archer-tower-east-3.png",
+      "bytes": 48439,
+      "sha256": "83147637c329592b379f8a278ec950c7313470d4ea72705b010ae1e802a083ba"
+    },
+    {
+      "name": "archer-tower-east-4.png",
+      "bytes": 48397,
+      "sha256": "b1befb9bfd90c8d7206bec70cf61580847e1e0c6ebfa11ecc2425fde71e26c6c"
+    },
+    {
+      "name": "archer-tower-north-1.png",
+      "bytes": 47779,
+      "sha256": "594e0bc23dfc19962eb9b78587ff4204ca786f0e5d6592b8730aaeb7dcc19001"
+    },
+    {
+      "name": "archer-tower-north-2.png",
+      "bytes": 47974,
+      "sha256": "285252b4117c3ad8aec00a71ffd72ddd6822a793b2999477d938d4e7e805a197"
+    },
+    {
+      "name": "archer-tower-north-3.png",
+      "bytes": 48059,
+      "sha256": "ad4860cacd66acd5ba8db735bb11a349ac7c825036f824addc04cf7f0de2090d"
+    },
+    {
+      "name": "archer-tower-north-4.png",
+      "bytes": 47836,
+      "sha256": "574bf1124a4f98f31116b2cc5d2b4ecd21856d21a0e3f3059496ccbe30d76112"
+    },
+    {
+      "name": "archer-tower-south-1.png",
+      "bytes": 47850,
+      "sha256": "40efc39d4618e473f0f353de40ac81f62426e673bce1fa3a514b099541850722"
+    },
+    {
+      "name": "archer-tower-south-2.png",
+      "bytes": 48276,
+      "sha256": "79b5be9364b85d628881a0e9630f1429664c01ab7bf874fde9c2dfac7d5cf5af"
+    },
+    {
+      "name": "archer-tower-south-3.png",
+      "bytes": 48282,
+      "sha256": "3940bca8ed1ad5c13104cdcadecd3d3f1eff9d395050371566f8a6d1b699d0b9"
+    },
+    {
+      "name": "archer-tower-south-4.png",
+      "bytes": 48240,
+      "sha256": "b2a0428d2150670f862376ecc0637c78a3a209bf3bae57b4c84dda11cc975caa"
+    },
+    {
+      "name": "archer-tower-west-1.png",
+      "bytes": 48107,
+      "sha256": "4ce0e42e7339fea9124deb1a864d1b43e7dadc825f7246ce2a95f9371b91f578"
+    },
+    {
+      "name": "archer-tower-west-2.png",
+      "bytes": 48487,
+      "sha256": "07721209ea2f1436781b53c3c34c68441f085ad3a0d3e317aea1d1885e73f4cd"
+    },
+    {
+      "name": "archer-tower-west-3.png",
+      "bytes": 48476,
+      "sha256": "84c820ab41667c38f0748d4a83709b9a5f2b1ea63bcdbd5579414b4998b55295"
+    },
+    {
+      "name": "archer-tower-west-4.png",
+      "bytes": 48447,
+      "sha256": "f86cdaa853fdc2c4fae38e8452b2b6afa32c0d11cdd4b1b23ee5923f14fe7961"
+    }
+  ],
+  "limitations": [
+    "South and north bow direction does not match target.",
+    "East and west derived from the same front-facing character.",
+    "Global magenta key can remove foreground details.",
+    "Generated input rights and provider terms remain unverified."
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-10",
+  "baseline": "1c5b073",
+  "method": "Eight matched-seed fresh profiles before/after. Actual natural wave earnings, no ads; not human play. First map encounters are fixed, seeds vary loot.",
+  "runs": [
+    {
+      "version": "before",
+      "seed": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "before",
+      "seed": 2,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "before",
+      "seed": 3,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "before",
+      "seed": 4,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "before",
+      "seed": 5,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "before",
+      "seed": 6,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "before",
+      "seed": 7,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "before",
+      "seed": 8,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.52,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 9.22,
+        "firstVehicle": 9.22
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "after",
+      "seed": 1,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "after",
+      "seed": 2,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "after",
+      "seed": 3,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "after",
+      "seed": 4,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "after",
+      "seed": 5,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    },
+    {
+      "version": "after",
+      "seed": 6,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "after",
+      "seed": 7,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 35
+    },
+    {
+      "version": "after",
+      "seed": 8,
+      "result": "won",
+      "lives": 30,
+      "seconds": 38.5,
+      "first": {
+        "firstShot": 2.04,
+        "firstKill": 2.54,
+        "firstPart": 8.38,
+        "firstVehicle": 8.38
+      },
+      "heads": 2,
+      "attack": 2,
+      "speed": 2,
+      "materials": 20
+    }
+  ]
+}

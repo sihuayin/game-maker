@@ -191,3 +191,5 @@ export * from "./playtest-attribution.js";
 export * from "./playtest-baseline.js";
 
 export * from "./asset-plan.js";
+
+export * from "./reference-gameplay.js";

@@ -1,0 +1,19 @@
+{
+  "method": "Real generated wx bundle and earned opening checkpoints, simulated touch/storage/hide/show at 568 and 667 widths. Not physical-device or human testing.",
+  "openingNative": [
+    {
+      "width": 568,
+      "freeChoice": true,
+      "failedWrite": true,
+      "coldResume": true,
+      "firstOrder": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "width": 667,
+      "freeChoice": true,
+      "failedWrite": true,
+      "coldResume": true,
+      "firstOrder": "东路集火 · 断援，停止出兵"
+    }
+  ]
+}

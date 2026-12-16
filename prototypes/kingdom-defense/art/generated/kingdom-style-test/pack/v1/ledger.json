@@ -1,0 +1,45 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-style-test",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T15:05:04.000Z",
+  "run": {
+    "wallClockMs": 114736,
+    "byStep": {
+      "image": {
+        "calls": 2,
+        "attempts": 2
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "archer-tower",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 107704,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1183,
+        "outputTokens": 1650,
+        "totalTokens": 2833
+      }
+    },
+    {
+      "step": "image",
+      "target": "tree",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 113552,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1170,
+        "outputTokens": 1650,
+        "totalTokens": 2820
+      }
+    }
+  ]
+}

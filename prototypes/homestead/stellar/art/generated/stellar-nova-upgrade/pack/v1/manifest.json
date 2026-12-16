@@ -1,0 +1,118 @@
+{
+  "format": "assetpack/v4",
+  "id": "stellar-nova-upgrade",
+  "version": 1,
+  "createdAt": "2026-11-22T10:20:53.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 8,
+    "values": [
+      "#14253a",
+      "#31546b",
+      "#55e7f0",
+      "#a5f6fa",
+      "#e5faff",
+      "#b950d7",
+      "#f3a94a",
+      "#0c1524"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "frames": 1,
+      "assets": [
+        "stellar-nova-base-level2"
+      ],
+      "checksum": "sha256:593b32587e33c213bcd10260a025a336a7be65a824f16be4c89a2dc0f4177582"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stellar-nova-base-level2",
+      "kind": "sprite",
+      "role": "二级防御塔底座",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "stellar-nova-base-level2"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/stellar-nova-base-level2.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/stellar-nova-base-level2.png",
+      "bytes": 1903304,
+      "checksum": "sha256:d9e3a98de89828898ef1386180fa6d40ce7f13cfeb46deb7ce307df76d86c605"
+    },
+    {
+      "path": "authoring/generated/stellar-nova-base-level2.prompt.txt",
+      "bytes": 1969,
+      "checksum": "sha256:e3dba22e9bbb83a2cab945c0d07c3923dcf4f5e0b41ef720d16fe7f62867d6c8"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 980,
+      "checksum": "sha256:05e5c3ab8415dcedf53fd7e891d5c570a570d38b2136fee03cfc8b0101c66548"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 112,
+      "checksum": "sha256:8e350317409d4ac30505db5b95ea57adb9a138c4a601ebc6648b08a2bf0af9b9"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 623,
+      "checksum": "sha256:08f071be418012d6f06468899f2e5f42abe15e1f25718e689632cfa44a17bd55"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 3793,
+      "checksum": "sha256:593b32587e33c213bcd10260a025a336a7be65a824f16be4c89a2dc0f4177582"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 638,
+      "checksum": "sha256:8b08cf0ad0aefabd76493fd843ccd92d39f758262a587c89c503591df1656013"
+    }
+  ]
+}

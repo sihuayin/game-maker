@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "baseline": "5317484",
+  "method": "byte-for-byte deterministic battle report comparison after renderer-only changes; not physical-device or human playability results",
+  "reports": [
+    {
+      "file": "citadel-rhythm-experience-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "fd0431c6e9e8afb6f1b6111b8a98a7b48d5601e1c27227a8fc5a326d14fa438c",
+      "currentSha256": "fd0431c6e9e8afb6f1b6111b8a98a7b48d5601e1c27227a8fc5a326d14fa438c"
+    },
+    {
+      "file": "citadel-rhythm-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "a834b7af8e10d690ca9a76f7a5cfa55f0aac7bac8a9106dcb90a5875b9cb5782",
+      "currentSha256": "a834b7af8e10d690ca9a76f7a5cfa55f0aac7bac8a9106dcb90a5875b9cb5782"
+    },
+    {
+      "file": "citadel-rhythm-loadouts-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "790e8fca6f600c3ad0c3008ee7e16cb49b4b506e7f7012a4f006006e3af3ae8c",
+      "currentSha256": "790e8fca6f600c3ad0c3008ee7e16cb49b4b506e7f7012a4f006006e3af3ae8c"
+    },
+    {
+      "file": "citadel-replay-objectives-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "b1c8167c6e1389eca87425528895d06958f8df48b4006e478ead4d7488301160",
+      "currentSha256": "b1c8167c6e1389eca87425528895d06958f8df48b4006e478ead4d7488301160"
+    },
+    {
+      "file": "citadel-replay-wechat-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "765f2107a25781aeb4f057b214d9090ba012620234fa1c4b575a90696d82027f",
+      "currentSha256": "765f2107a25781aeb4f057b214d9090ba012620234fa1c4b575a90696d82027f"
+    },
+    {
+      "file": "citadel-release-playability-2026-12-10.json",
+      "identical": true,
+      "baselineSha256": "815e305ff95ed7abec621f3a04a99a63667f2df4889196e768e11aceec3081ba",
+      "currentSha256": "815e305ff95ed7abec621f3a04a99a63667f2df4889196e768e11aceec3081ba"
+    },
+    {
+      "file": "citadel-campaign-loop-2026-12-09.json",
+      "identical": true,
+      "baselineSha256": "3f761c502fad66e1be5d48415324bb3e1cc8fb3d70066bc52dba261708131533",
+      "currentSha256": "3f761c502fad66e1be5d48415324bb3e1cc8fb3d70066bc52dba261708131533"
+    }
+  ]
+}

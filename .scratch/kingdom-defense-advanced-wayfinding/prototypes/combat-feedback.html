@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>双渡口第三波 · 战斗反馈原型</title>
+  <base href="../../../prototypes/kingdom-defense/">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <canvas id="game" tabindex="0" role="application" aria-label="双渡口战斗反馈原型。同一场交战可切换现版、战场标记和行动简报，并重放拨闸与清场。"></canvas>
+  <script>
+  // Let the stock game load its assets after the replay adapter isolates progress and scheduling.
+  const startFeedbackPrototype = (() => {
+    const fetchGame = window.fetch.bind(window);
+    let start;
+    const ready = new Promise(resolve => { start = resolve; });
+    window.fetch = (...args) => ready.then(() => fetchGame(...args));
+    return () => { window.fetch = fetchGame; start(); };
+  })();
+  </script>
+  <script src="../homestead/wave-schedule.js"></script>
+  <script src="../homestead/collision-geometry.js?v=2"></script>
+  <script src="../homestead/enemy-animation.js"></script>
+  <script src="../homestead/home-damage.js"></script>
+  <script src="../homestead/core/combat-rules.js?v=4"></script>
+  <script src="../homestead/core/tower-actions.js"></script>
+  <script src="../homestead/core/wave-rules.js?v=3"></script>
+  <script src="../homestead/core/projectile-rules.js"></script>
+  <script src="../homestead/core/outcome-rules.js"></script>
+  <script src="../homestead/core/enemy-rules.js?v=9"></script>
+  <script src="../homestead/core/tower-fire.js?v=4"></script>
+  <script src="../homestead/core/barracks-rules.js?v=2"></script>
+  <script src="../homestead/core/game-runtime.js?v=6"></script>
+  <script src="../homestead/canvas-hud.js"></script>
+  <script src="touch-controls.js?v=5"></script>
+  <script src="scene-details.js?v=9"></script>
+  <script src="kingdom-ui-skin.js?v=9"></script>
+  <script src="kingdom-hud.js?v=36"></script>
+  <script src="kingdom-loot-motion.js?v=2"></script>
+  <script src="kingdom-assets.js?v=4"></script>
+  <script src="game.js?v=51"></script>
+  <script src="../../.scratch/kingdom-defense-advanced-wayfinding/prototypes/combat-feedback.js?v=2"></script>
+</body>
+</html>

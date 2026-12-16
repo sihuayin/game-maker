@@ -1,0 +1,59 @@
+{
+  "method": "Actual generated wx bundle and naturally earned map11/12/13 final-wave checkpoints at 568/667. Existing controls, real command projectiles, unchanged growth and cold saved charges. No phone or human claim.",
+  "royalNative": [
+    {
+      "width": 568,
+      "level": 11,
+      "earnedItem": "frost",
+      "result": "北路集火 · 击破金标疾跑兵",
+      "firstCharges": 1,
+      "remainingCharges": 1,
+      "coldResume": true
+    },
+    {
+      "width": 568,
+      "level": 12,
+      "earnedItem": "breaker",
+      "result": "西路集火 · 破盾，冲锋已止",
+      "firstCharges": 1,
+      "remainingCharges": 1,
+      "coldResume": true
+    },
+    {
+      "width": 568,
+      "level": 13,
+      "earnedItem": "frost",
+      "result": "东路集火 · 断援，停止出兵",
+      "firstCharges": 1,
+      "remainingCharges": 1,
+      "coldResume": true
+    },
+    {
+      "width": 667,
+      "level": 11,
+      "earnedItem": "frost",
+      "result": "北路集火 · 击破金标疾跑兵",
+      "firstCharges": 1,
+      "remainingCharges": 1,
+      "coldResume": true
+    },
+    {
+      "width": 667,
+      "level": 12,
+      "earnedItem": "breaker",
+      "result": "西路集火 · 破盾，冲锋已止",
+      "firstCharges": 1,
+      "remainingCharges": 1,
+      "coldResume": true
+    },
+    {
+      "width": 667,
+      "level": 13,
+      "earnedItem": "frost",
+      "result": "东路集火 · 断援，停止出兵",
+      "firstCharges": 1,
+      "remainingCharges": 1,
+      "coldResume": true
+    }
+  ]
+}

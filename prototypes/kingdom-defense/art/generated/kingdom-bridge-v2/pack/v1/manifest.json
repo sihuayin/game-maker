@@ -1,0 +1,117 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-bridge-v2",
+  "version": 1,
+  "createdAt": "2026-11-23T08:08:32.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "sprites",
+      "kind": "sprite",
+      "meta": "delivery/atlas.sprites.json",
+      "image": "delivery/atlas.sprites.png",
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "frames": 1,
+      "assets": [
+        "bridge-crossing"
+      ],
+      "checksum": "sha256:8177be7dd3eaf0a72d8815948dbfb3376262d80d45399339b956aa47423f5dd5"
+    }
+  ],
+  "assets": [
+    {
+      "id": "bridge-crossing",
+      "kind": "sprite",
+      "role": "木桥与溪流",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "sprites",
+      "frames": [
+        {
+          "name": "bridge-crossing"
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/bridge-crossing.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/bridge-crossing.png",
+      "bytes": 2202311,
+      "checksum": "sha256:ecb5b537ae99540d1e4cada862c30293e2f1e37b1546119e0fa6db5396b7bbd0"
+    },
+    {
+      "path": "authoring/generated/bridge-crossing.prompt.txt",
+      "bytes": 2130,
+      "checksum": "sha256:aea9788d9552d3547f4dbf754c852e52b6474e3ba3c11628220ba48ae1ebaeea"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 109,
+      "checksum": "sha256:645ced8095f67007ef13d26f22292c1a76ae6bedfc3994d421717c8c98bb7c34"
+    },
+    {
+      "path": "delivery/atlas.sprites.json",
+      "bytes": 614,
+      "checksum": "sha256:7a2154ec096059c4104274ad05cd803ac43dfbc99e6640eabdbcf926ea496aa9"
+    },
+    {
+      "path": "delivery/atlas.sprites.png",
+      "bytes": 6592,
+      "checksum": "sha256:8177be7dd3eaf0a72d8815948dbfb3376262d80d45399339b956aa47423f5dd5"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 625,
+      "checksum": "sha256:d909b8289717e7df19f96e26c33b05e057e34c76e785524eb58a4933f6153709"
+    }
+  ]
+}

@@ -1,0 +1,3107 @@
+{
+  "plain": [
+    {
+      "level": 13,
+      "replay": false,
+      "result": "won",
+      "lives": 30,
+      "seconds": 88.6,
+      "growth": [
+        {
+          "wave": 3,
+          "from": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "to": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          }
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "entry": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 6.98,
+          "firstShot": 7.44,
+          "peakMarching": 40,
+          "peakInRange": 3,
+          "peakRoads": 2,
+          "overlapSeconds": 3.3,
+          "quietAfterContact": 10,
+          "vehicleTail": 0,
+          "firstLane": {
+            "north": 6.98,
+            "east": 10.78
+          },
+          "seconds": 29.46,
+          "materials": 20,
+          "budget": {
+            "level": 13,
+            "wave": 1,
+            "version": 2,
+            "roads": [
+              "north",
+              "east"
+            ],
+            "troops": 50,
+            "types": {
+              "foot": 33,
+              "runner": 9,
+              "heavy": 8
+            },
+            "elites": 0,
+            "troopHp": 12447,
+            "heavyArmor": [
+              26
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 9,
+                "lanes": [
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "辎重增援",
+                "at": 4,
+                "count": 16,
+                "lanes": [
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 25,
+                "lanes": [
+                  "east",
+                  "north"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "supply",
+                "at": 4.2,
+                "hp": 13687,
+                "shield": 999,
+                "horn": 240,
+                "cannonHp": 0,
+                "armor": 26,
+                "fire": 0,
+                "spawn": 2.2,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 218,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "supply",
+                "at": 5.6,
+                "hp": 6571,
+                "shield": 0,
+                "horn": 240,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 218,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 2264,
+                "shield": 500,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 50,
+            "shots": 38,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 22,
+            "damage": 36948,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 4
+        },
+        {
+          "wave": 2,
+          "entry": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 6.98,
+          "firstShot": 6.96,
+          "peakMarching": 45,
+          "peakInRange": 6,
+          "peakRoads": 2,
+          "overlapSeconds": 2.7,
+          "quietAfterContact": 10.7,
+          "vehicleTail": 0,
+          "firstLane": {
+            "east": 6.98,
+            "north": 8.08
+          },
+          "seconds": 30.52,
+          "materials": 110,
+          "budget": {
+            "level": 13,
+            "wave": 2,
+            "version": 2,
+            "roads": [
+              "north",
+              "east"
+            ],
+            "troops": 56,
+            "types": {
+              "foot": 37,
+              "runner": 10,
+              "heavy": 9
+            },
+            "elites": 0,
+            "troopHp": 15621,
+            "heavyArmor": [
+              26
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 10,
+                "lanes": [
+                  "east",
+                  "north"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "辎重增援",
+                "at": 4,
+                "count": 17,
+                "lanes": [
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 29,
+                "lanes": [
+                  "east",
+                  "north"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "supply",
+                "at": 4.2,
+                "hp": 16973,
+                "shield": 1239,
+                "horn": 300,
+                "cannonHp": 0,
+                "armor": 26,
+                "fire": 0,
+                "spawn": 2.2,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 244,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "supply",
+                "at": 5.6,
+                "hp": 8145,
+                "shield": 0,
+                "horn": 300,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 244,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 2808,
+                "shield": 620,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 56,
+            "shots": 42,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 21,
+            "damage": 46006.000000000655,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 4
+        },
+        {
+          "wave": 3,
+          "entry": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 6.58,
+          "firstShot": 6.58,
+          "peakMarching": 52,
+          "peakInRange": 6,
+          "peakRoads": 3,
+          "overlapSeconds": 7.5,
+          "quietAfterContact": 7.7,
+          "vehicleTail": 0,
+          "firstLane": {
+            "south": 6.58,
+            "east": 7.38,
+            "north": 10.78
+          },
+          "seconds": 28.62,
+          "materials": 215,
+          "budget": {
+            "level": 13,
+            "wave": 3,
+            "version": 2,
+            "roads": [
+              "north",
+              "east",
+              "south"
+            ],
+            "troops": 62,
+            "types": {
+              "foot": 42,
+              "runner": 10,
+              "heavy": 10
+            },
+            "elites": 0,
+            "troopHp": 19220,
+            "heavyArmor": [
+              26
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 11,
+                "lanes": [
+                  "east",
+                  "south",
+                  "north"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "辎重增援",
+                "at": 4,
+                "count": 19,
+                "lanes": [
+                  "east",
+                  "south",
+                  "north"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 32,
+                "lanes": [
+                  "north",
+                  "south",
+                  "east"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 4.2,
+                "hp": 20257,
+                "shield": 1479,
+                "horn": 360,
+                "cannonHp": 0,
+                "armor": 26,
+                "fire": 0,
+                "spawn": 2.2,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 270,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 5.6,
+                "hp": 9722,
+                "shield": 0,
+                "horn": 360,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 270,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 3351,
+                "shield": 740,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 62,
+            "shots": 43,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 29,
+            "damage": 55489.00000000028,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        }
+      ],
+      "stats": {
+        "kills": 168,
+        "runnerKills": 29,
+        "shieldBreaks": 6,
+        "hornBreaks": 6,
+        "reinforcements": 0,
+        "peakRoads": 3,
+        "leaks": 0,
+        "castleHits": 0,
+        "shots": 123,
+        "headShots": 492,
+        "crossfires": 21,
+        "salvos": 347,
+        "parts": 21,
+        "machines": 9,
+        "vehicleLeaks": 0,
+        "guardKills": 0,
+        "slowed": 0,
+        "marked": 194,
+        "explosions": 72,
+        "blastDamage": 31547.314,
+        "turns": 0,
+        "damage": 138443.00000000093,
+        "peakEnemies": 49,
+        "maxBlastKills": 5
+      },
+      "unlocks": [
+        "base",
+        "none",
+        "pierce",
+        "fan",
+        "frost",
+        "return",
+        "split",
+        "bomb",
+        "breaker"
+      ],
+      "end": {
+        "attack": 11,
+        "speed": 11,
+        "heads": 4,
+        "materials": 65
+      },
+      "seed": 147926527,
+      "formation": "bows",
+      "lesson": "pending"
+    },
+    {
+      "level": 14,
+      "replay": false,
+      "result": "won",
+      "lives": 30,
+      "seconds": 67.76,
+      "growth": [
+        {
+          "wave": 3,
+          "from": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "to": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          }
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "entry": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.48,
+          "firstShot": 4.48,
+          "peakMarching": 30,
+          "peakInRange": 4,
+          "peakRoads": 3,
+          "overlapSeconds": 3.7,
+          "quietAfterContact": 6.3,
+          "vehicleTail": 0,
+          "firstLane": {
+            "north": 4.48,
+            "east": 7.48,
+            "west": 7.48
+          },
+          "seconds": 21.98,
+          "materials": 65,
+          "budget": {
+            "level": 14,
+            "wave": 1,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 48,
+            "types": {
+              "foot": 32,
+              "runner": 8,
+              "heavy": 8
+            },
+            "elites": 0,
+            "troopHp": 13176,
+            "heavyArmor": [
+              28
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 8,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 15,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 25,
+                "lanes": [
+                  "east",
+                  "north",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "siege",
+                "at": 4.2,
+                "hp": 6216,
+                "shield": 1134,
+                "horn": 149,
+                "cannonHp": 1740,
+                "armor": 28,
+                "fire": 2.4,
+                "spawn": 3.4,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 238,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 2797,
+                "shield": 567,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 48,
+            "shots": 28,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 21,
+            "damage": 24198.49999999995,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        },
+        {
+          "wave": 2,
+          "entry": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.58,
+          "firstShot": 4.56,
+          "peakMarching": 33,
+          "peakInRange": 8,
+          "peakRoads": 3,
+          "overlapSeconds": 6.2,
+          "quietAfterContact": 5.4,
+          "vehicleTail": 0,
+          "firstLane": {
+            "east": 4.58,
+            "west": 7.48,
+            "north": 7.58
+          },
+          "seconds": 22.34,
+          "materials": 150,
+          "budget": {
+            "level": 14,
+            "wave": 2,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 54,
+            "types": {
+              "foot": 36,
+              "runner": 9,
+              "heavy": 9
+            },
+            "elites": 0,
+            "troopHp": 16623,
+            "heavyArmor": [
+              28
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 9,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 17,
+                "lanes": [
+                  "west",
+                  "east",
+                  "north"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 28,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "west",
+                "type": "siege",
+                "at": 4.2,
+                "hp": 7708,
+                "shield": 1406,
+                "horn": 159,
+                "cannonHp": 2158,
+                "armor": 28,
+                "fire": 1.7999999999999998,
+                "spawn": 3.15,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 267,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 3469,
+                "shield": 703,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 54,
+            "shots": 28,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 23,
+            "damage": 32226.000000000313,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        },
+        {
+          "wave": 3,
+          "entry": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.78,
+          "firstShot": 5.2,
+          "peakMarching": 37,
+          "peakInRange": 8,
+          "peakRoads": 4,
+          "overlapSeconds": 11,
+          "quietAfterContact": 1.6,
+          "vehicleTail": 0,
+          "firstLane": {
+            "west": 4.78,
+            "south": 4.78,
+            "east": 7.38,
+            "north": 7.58
+          },
+          "seconds": 23.44,
+          "materials": 245,
+          "budget": {
+            "level": 14,
+            "wave": 3,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east",
+              "south"
+            ],
+            "troops": 60,
+            "types": {
+              "foot": 40,
+              "runner": 10,
+              "heavy": 10
+            },
+            "elites": 0,
+            "troopHp": 20410,
+            "heavyArmor": [
+              28
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 10,
+                "lanes": [
+                  "south",
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 19,
+                "lanes": [
+                  "south",
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 31,
+                "lanes": [
+                  "east",
+                  "north",
+                  "west",
+                  "south"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "south",
+                "type": "siege",
+                "at": 4.2,
+                "hp": 9200,
+                "shield": 1678,
+                "horn": 169,
+                "cannonHp": 2576,
+                "armor": 28,
+                "fire": 1.2,
+                "spawn": 2.9,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 295,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 4140,
+                "shield": 839,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 10.8,
+                "hp": 4416,
+                "shield": 0,
+                "horn": 117,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3.5,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 295,
+                  "armor": 0
+                }
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 60,
+            "shots": 27,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 23,
+            "damage": 40969.00000000057,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        }
+      ],
+      "stats": {
+        "kills": 162,
+        "runnerKills": 27,
+        "shieldBreaks": 6,
+        "hornBreaks": 4,
+        "reinforcements": 0,
+        "peakRoads": 4,
+        "leaks": 0,
+        "castleHits": 0,
+        "shots": 83,
+        "headShots": 332,
+        "crossfires": 19,
+        "salvos": 226,
+        "parts": 18,
+        "machines": 7,
+        "vehicleLeaks": 0,
+        "guardKills": 0,
+        "slowed": 0,
+        "marked": 134,
+        "explosions": 67,
+        "blastDamage": 34759.496,
+        "turns": 0,
+        "damage": 97393.50000000083,
+        "peakEnemies": 36,
+        "maxBlastKills": 5
+      },
+      "unlocks": [
+        "base",
+        "none",
+        "pierce",
+        "fan",
+        "frost",
+        "return",
+        "split",
+        "bomb",
+        "breaker"
+      ],
+      "end": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "materials": 40
+      },
+      "seed": 2802362288,
+      "formation": "bows",
+      "lesson": "pending"
+    },
+    {
+      "level": 15,
+      "replay": false,
+      "result": "won",
+      "lives": 24,
+      "seconds": 74.12,
+      "growth": [
+        {
+          "wave": 3,
+          "from": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "to": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          }
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "entry": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.48,
+          "firstShot": 4.54,
+          "peakMarching": 40,
+          "peakInRange": 7,
+          "peakRoads": 3,
+          "overlapSeconds": 10.3,
+          "quietAfterContact": 2.8,
+          "vehicleTail": 0.5,
+          "firstLane": {
+            "north": 4.48,
+            "west": 5.28,
+            "east": 7.68
+          },
+          "seconds": 24.28,
+          "materials": 40,
+          "budget": {
+            "level": 15,
+            "wave": 1,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 56,
+            "types": {
+              "foot": 37,
+              "runner": 10,
+              "heavy": 9
+            },
+            "elites": 0,
+            "troopHp": 17276,
+            "heavyArmor": [
+              30
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 10,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 17,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "最后总攻",
+                "at": 9,
+                "count": 29,
+                "lanes": [
+                  "east",
+                  "north",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "west",
+                "type": "ram",
+                "at": 4.6,
+                "hp": 4608,
+                "shield": 864,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "east",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 8704,
+                "shield": 1728,
+                "horn": 157,
+                "cannonHp": 2765,
+                "armor": 28,
+                "fire": 2.2,
+                "spawn": 3.4,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 270,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 7834,
+                "shield": 1728,
+                "horn": 0,
+                "cannonHp": 2488,
+                "armor": 28,
+                "fire": 2.2,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 28,
+          "stats": {
+            "kills": 56,
+            "shots": 32,
+            "reinforcements": 0,
+            "castleHits": 1,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 23,
+            "damage": 48152.00000000002,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 4
+        },
+        {
+          "wave": 2,
+          "entry": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.78,
+          "firstShot": 5.34,
+          "peakMarching": 43,
+          "peakInRange": 7,
+          "peakRoads": 3,
+          "overlapSeconds": 11,
+          "quietAfterContact": 1.2,
+          "vehicleTail": 1.4,
+          "firstLane": {
+            "east": 4.78,
+            "north": 5.38,
+            "west": 7.68
+          },
+          "seconds": 24.06,
+          "materials": 130,
+          "budget": {
+            "level": 15,
+            "wave": 2,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 62,
+            "types": {
+              "foot": 42,
+              "runner": 10,
+              "heavy": 10
+            },
+            "elites": 0,
+            "troopHp": 21494,
+            "heavyArmor": [
+              30
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 11,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 19,
+                "lanes": [
+                  "west",
+                  "east",
+                  "north"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "最后总攻",
+                "at": 9,
+                "count": 32,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "east",
+                "type": "ram",
+                "at": 4.6,
+                "hp": 5714,
+                "shield": 1072,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "north",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 10793,
+                "shield": 2143,
+                "horn": 167,
+                "cannonHp": 3428,
+                "armor": 28,
+                "fire": 1.6,
+                "spawn": 3.15,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 302,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 9713,
+                "shield": 2143,
+                "horn": 0,
+                "cannonHp": 3085,
+                "armor": 28,
+                "fire": 1.6,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 28,
+          "stats": {
+            "kills": 62,
+            "shots": 31,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 25,
+            "damage": 59751.999999999585,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 4
+        },
+        {
+          "wave": 3,
+          "entry": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.38,
+          "firstShot": 4.36,
+          "peakMarching": 46,
+          "peakInRange": 7,
+          "peakRoads": 4,
+          "overlapSeconds": 13.2,
+          "quietAfterContact": 4.1,
+          "vehicleTail": 3.1,
+          "firstLane": {
+            "west": 4.38,
+            "north": 4.88,
+            "south": 7.48,
+            "east": 7.68
+          },
+          "seconds": 25.78,
+          "materials": 235,
+          "budget": {
+            "level": 15,
+            "wave": 3,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east",
+              "south"
+            ],
+            "troops": 68,
+            "types": {
+              "foot": 46,
+              "runner": 11,
+              "heavy": 11
+            },
+            "elites": 0,
+            "troopHp": 26168,
+            "heavyArmor": [
+              30
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 12,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east",
+                  "south"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 21,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east",
+                  "south"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "最后总攻",
+                "at": 9,
+                "count": 35,
+                "lanes": [
+                  "south",
+                  "east",
+                  "north",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "ram",
+                "at": 4.6,
+                "hp": 6819,
+                "shield": 1279,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 5,
+                "hp": 7275,
+                "shield": 0,
+                "horn": 121,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3.5,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 335,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 12882,
+                "shield": 2557,
+                "horn": 177,
+                "cannonHp": 4092,
+                "armor": 28,
+                "fire": 1.0000000000000002,
+                "spawn": 2.9,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 335,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 11594,
+                "shield": 2557,
+                "horn": 0,
+                "cannonHp": 3683,
+                "armor": 28,
+                "fire": 1.0000000000000002,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 24,
+          "stats": {
+            "kills": 69,
+            "shots": 33,
+            "reinforcements": 1,
+            "castleHits": 2,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 24,
+            "damage": 79381.18879999492,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        }
+      ],
+      "stats": {
+        "kills": 187,
+        "runnerKills": 31,
+        "shieldBreaks": 9,
+        "hornBreaks": 4,
+        "reinforcements": 1,
+        "peakRoads": 4,
+        "leaks": 0,
+        "castleHits": 3,
+        "shots": 96,
+        "headShots": 384,
+        "crossfires": 42,
+        "salvos": 231,
+        "parts": 28,
+        "machines": 10,
+        "vehicleLeaks": 0,
+        "guardKills": 0,
+        "slowed": 0,
+        "marked": 229,
+        "explosions": 72,
+        "blastDamage": 41332.206400000134,
+        "turns": 0,
+        "damage": 187285.18879999453,
+        "peakEnemies": 45,
+        "maxBlastKills": 5
+      },
+      "unlocks": [
+        "base",
+        "none",
+        "pierce",
+        "fan",
+        "frost",
+        "return",
+        "split",
+        "bomb",
+        "breaker"
+      ],
+      "end": {
+        "attack": 12,
+        "speed": 12,
+        "heads": 4,
+        "materials": 45
+      },
+      "seed": 1161830753,
+      "formation": "bows",
+      "lesson": "pending"
+    }
+  ],
+  "rockets": [
+    {
+      "level": 13,
+      "replay": false,
+      "result": "won",
+      "lives": 30,
+      "seconds": 88.6,
+      "growth": [
+        {
+          "wave": 3,
+          "from": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4
+          },
+          "to": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          }
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "entry": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 6.98,
+          "firstShot": 7.44,
+          "peakMarching": 40,
+          "peakInRange": 4,
+          "peakRoads": 2,
+          "overlapSeconds": 3.4,
+          "quietAfterContact": 10.2,
+          "vehicleTail": 0,
+          "firstLane": {
+            "north": 6.98,
+            "east": 10.78
+          },
+          "seconds": 29.46,
+          "materials": 20,
+          "budget": {
+            "level": 13,
+            "wave": 1,
+            "version": 2,
+            "roads": [
+              "north",
+              "east"
+            ],
+            "troops": 50,
+            "types": {
+              "foot": 33,
+              "runner": 9,
+              "heavy": 8
+            },
+            "elites": 0,
+            "troopHp": 12447,
+            "heavyArmor": [
+              26
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 9,
+                "lanes": [
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "辎重增援",
+                "at": 4,
+                "count": 16,
+                "lanes": [
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 25,
+                "lanes": [
+                  "east",
+                  "north"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "supply",
+                "at": 4.2,
+                "hp": 13687,
+                "shield": 999,
+                "horn": 240,
+                "cannonHp": 0,
+                "armor": 26,
+                "fire": 0,
+                "spawn": 2.2,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 218,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "supply",
+                "at": 5.6,
+                "hp": 6571,
+                "shield": 0,
+                "horn": 240,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 218,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 2264,
+                "shield": 500,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 50,
+            "shots": 39,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 20,
+            "damage": 36947.999999999985,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 3,
+            "rocketBursts": 3,
+            "rocketBoxes": 1,
+            "rocketKills": 2
+          },
+          "maxBlastKills": 5
+        },
+        {
+          "wave": 2,
+          "entry": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 6.98,
+          "firstShot": 6.96,
+          "peakMarching": 45,
+          "peakInRange": 6,
+          "peakRoads": 2,
+          "overlapSeconds": 2.7,
+          "quietAfterContact": 10.7,
+          "vehicleTail": 0,
+          "firstLane": {
+            "east": 6.98,
+            "north": 8.08
+          },
+          "seconds": 30.52,
+          "materials": 110,
+          "budget": {
+            "level": 13,
+            "wave": 2,
+            "version": 2,
+            "roads": [
+              "north",
+              "east"
+            ],
+            "troops": 56,
+            "types": {
+              "foot": 37,
+              "runner": 10,
+              "heavy": 9
+            },
+            "elites": 0,
+            "troopHp": 15621,
+            "heavyArmor": [
+              26
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 10,
+                "lanes": [
+                  "east",
+                  "north"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "辎重增援",
+                "at": 4,
+                "count": 17,
+                "lanes": [
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 29,
+                "lanes": [
+                  "east",
+                  "north"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "supply",
+                "at": 4.2,
+                "hp": 16973,
+                "shield": 1239,
+                "horn": 300,
+                "cannonHp": 0,
+                "armor": 26,
+                "fire": 0,
+                "spawn": 2.2,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 244,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "supply",
+                "at": 5.6,
+                "hp": 8145,
+                "shield": 0,
+                "horn": 300,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 244,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 2808,
+                "shield": 620,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 56,
+            "shots": 42,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 21,
+            "damage": 46006.000000000655,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        },
+        {
+          "wave": 3,
+          "entry": {
+            "attack": 11,
+            "speed": 10,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 6.58,
+          "firstShot": 6.58,
+          "peakMarching": 52,
+          "peakInRange": 6,
+          "peakRoads": 3,
+          "overlapSeconds": 7.5,
+          "quietAfterContact": 7.7,
+          "vehicleTail": 0,
+          "firstLane": {
+            "south": 6.58,
+            "east": 7.38,
+            "north": 10.78
+          },
+          "seconds": 28.62,
+          "materials": 215,
+          "budget": {
+            "level": 13,
+            "wave": 3,
+            "version": 2,
+            "roads": [
+              "north",
+              "east",
+              "south"
+            ],
+            "troops": 62,
+            "types": {
+              "foot": 42,
+              "runner": 10,
+              "heavy": 10
+            },
+            "elites": 0,
+            "troopHp": 19220,
+            "heavyArmor": [
+              26
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 11,
+                "lanes": [
+                  "east",
+                  "south",
+                  "north"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "辎重增援",
+                "at": 4,
+                "count": 19,
+                "lanes": [
+                  "east",
+                  "south",
+                  "north"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 32,
+                "lanes": [
+                  "north",
+                  "south",
+                  "east"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 4.2,
+                "hp": 20257,
+                "shield": 1479,
+                "horn": 360,
+                "cannonHp": 0,
+                "armor": 26,
+                "fire": 0,
+                "spawn": 2.2,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 270,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 5.6,
+                "hp": 9722,
+                "shield": 0,
+                "horn": 360,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3,
+                "reinforcement": {
+                  "type": "runner",
+                  "hp": 270,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 3351,
+                "shield": 740,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 62,
+            "shots": 43,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 29,
+            "damage": 55489.00000000029,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        }
+      ],
+      "stats": {
+        "kills": 168,
+        "runnerKills": 29,
+        "shieldBreaks": 6,
+        "hornBreaks": 6,
+        "reinforcements": 0,
+        "peakRoads": 3,
+        "leaks": 0,
+        "castleHits": 0,
+        "shots": 124,
+        "headShots": 496,
+        "crossfires": 22,
+        "salvos": 349,
+        "parts": 21,
+        "machines": 9,
+        "vehicleLeaks": 0,
+        "guardKills": 0,
+        "slowed": 0,
+        "marked": 194,
+        "explosions": 70,
+        "blastDamage": 29832.780000000002,
+        "turns": 0,
+        "damage": 138443.00000000093,
+        "peakEnemies": 49,
+        "maxBlastKills": 5,
+        "rocketBoxes": 1,
+        "rocketShots": 3,
+        "rocketRetargets": 3,
+        "rocketDamage": 1025.5,
+        "rocketKills": 2,
+        "rocketBursts": 3,
+        "maxRocketKills": 1
+      },
+      "unlocks": [
+        "base",
+        "none",
+        "pierce",
+        "fan",
+        "frost",
+        "return",
+        "split",
+        "bomb",
+        "breaker"
+      ],
+      "end": {
+        "attack": 11,
+        "speed": 11,
+        "heads": 4,
+        "materials": 65
+      },
+      "seed": 147926527,
+      "formation": "bows",
+      "lesson": "pending"
+    },
+    {
+      "level": 14,
+      "replay": false,
+      "result": "won",
+      "lives": 30,
+      "seconds": 67.76,
+      "growth": [
+        {
+          "wave": 3,
+          "from": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4
+          },
+          "to": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          }
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "entry": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.48,
+          "firstShot": 4.48,
+          "peakMarching": 30,
+          "peakInRange": 4,
+          "peakRoads": 3,
+          "overlapSeconds": 3.7,
+          "quietAfterContact": 6.3,
+          "vehicleTail": 0,
+          "firstLane": {
+            "north": 4.48,
+            "east": 7.48,
+            "west": 7.48
+          },
+          "seconds": 21.98,
+          "materials": 65,
+          "budget": {
+            "level": 14,
+            "wave": 1,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 48,
+            "types": {
+              "foot": 32,
+              "runner": 8,
+              "heavy": 8
+            },
+            "elites": 0,
+            "troopHp": 13176,
+            "heavyArmor": [
+              28
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 8,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 15,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 25,
+                "lanes": [
+                  "east",
+                  "north",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "siege",
+                "at": 4.2,
+                "hp": 6216,
+                "shield": 1134,
+                "horn": 149,
+                "cannonHp": 1740,
+                "armor": 28,
+                "fire": 2.4,
+                "spawn": 3.4,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 238,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 2797,
+                "shield": 567,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 48,
+            "shots": 28,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 21,
+            "damage": 24198.49999999995,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        },
+        {
+          "wave": 2,
+          "entry": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.58,
+          "firstShot": 4.56,
+          "peakMarching": 33,
+          "peakInRange": 8,
+          "peakRoads": 3,
+          "overlapSeconds": 6.2,
+          "quietAfterContact": 5.8,
+          "vehicleTail": 0,
+          "firstLane": {
+            "east": 4.58,
+            "west": 7.48,
+            "north": 7.58
+          },
+          "seconds": 22.34,
+          "materials": 150,
+          "budget": {
+            "level": 14,
+            "wave": 2,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 54,
+            "types": {
+              "foot": 36,
+              "runner": 9,
+              "heavy": 9
+            },
+            "elites": 0,
+            "troopHp": 16623,
+            "heavyArmor": [
+              28
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 9,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 17,
+                "lanes": [
+                  "west",
+                  "east",
+                  "north"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 28,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "west",
+                "type": "siege",
+                "at": 4.2,
+                "hp": 7708,
+                "shield": 1406,
+                "horn": 159,
+                "cannonHp": 2158,
+                "armor": 28,
+                "fire": 1.7999999999999998,
+                "spawn": 3.15,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 267,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 3469,
+                "shield": 703,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 54,
+            "shots": 27,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 23,
+            "damage": 32226.000000000306,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 3,
+            "rocketBursts": 3,
+            "rocketBoxes": 1,
+            "rocketKills": 1
+          },
+          "maxBlastKills": 5
+        },
+        {
+          "wave": 3,
+          "entry": {
+            "attack": 11,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.78,
+          "firstShot": 5.2,
+          "peakMarching": 37,
+          "peakInRange": 8,
+          "peakRoads": 4,
+          "overlapSeconds": 11,
+          "quietAfterContact": 1.6,
+          "vehicleTail": 0,
+          "firstLane": {
+            "west": 4.78,
+            "south": 4.78,
+            "east": 7.38,
+            "north": 7.58
+          },
+          "seconds": 23.44,
+          "materials": 245,
+          "budget": {
+            "level": 14,
+            "wave": 3,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east",
+              "south"
+            ],
+            "troops": 60,
+            "types": {
+              "foot": 40,
+              "runner": 10,
+              "heavy": 10
+            },
+            "elites": 0,
+            "troopHp": 20410,
+            "heavyArmor": [
+              28
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 10,
+                "lanes": [
+                  "south",
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 19,
+                "lanes": [
+                  "south",
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "侧翼总攻",
+                "at": 10,
+                "count": 31,
+                "lanes": [
+                  "east",
+                  "north",
+                  "west",
+                  "south"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "south",
+                "type": "siege",
+                "at": 4.2,
+                "hp": 9200,
+                "shield": 1678,
+                "horn": 169,
+                "cannonHp": 2576,
+                "armor": 28,
+                "fire": 1.2,
+                "spawn": 2.9,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 295,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "ram",
+                "at": 10.2,
+                "hp": 4140,
+                "shield": 839,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 10.8,
+                "hp": 4416,
+                "shield": 0,
+                "horn": 117,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3.5,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 295,
+                  "armor": 0
+                }
+              }
+            ]
+          },
+          "lives": 30,
+          "stats": {
+            "kills": 60,
+            "shots": 27,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 23,
+            "damage": 40969.00000000056,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        }
+      ],
+      "stats": {
+        "kills": 162,
+        "runnerKills": 27,
+        "shieldBreaks": 6,
+        "hornBreaks": 4,
+        "reinforcements": 0,
+        "peakRoads": 4,
+        "leaks": 0,
+        "castleHits": 0,
+        "shots": 82,
+        "headShots": 328,
+        "crossfires": 19,
+        "salvos": 223,
+        "parts": 18,
+        "machines": 7,
+        "vehicleLeaks": 0,
+        "guardKills": 0,
+        "slowed": 0,
+        "marked": 134,
+        "explosions": 67,
+        "blastDamage": 34866.996,
+        "turns": 0,
+        "damage": 97393.50000000081,
+        "peakEnemies": 36,
+        "maxBlastKills": 5,
+        "rocketBoxes": 1,
+        "rocketShots": 3,
+        "rocketRetargets": 5,
+        "rocketBursts": 3,
+        "maxRocketKills": 1,
+        "rocketDamage": 687.0339999999991,
+        "rocketKills": 1
+      },
+      "unlocks": [
+        "base",
+        "none",
+        "pierce",
+        "fan",
+        "frost",
+        "return",
+        "split",
+        "bomb",
+        "breaker"
+      ],
+      "end": {
+        "attack": 12,
+        "speed": 11,
+        "heads": 4,
+        "materials": 40
+      },
+      "seed": 2802362288,
+      "formation": "bows",
+      "lesson": "pending"
+    },
+    {
+      "level": 15,
+      "replay": false,
+      "result": "won",
+      "lives": 22,
+      "seconds": 73.2,
+      "growth": [
+        {
+          "wave": 3,
+          "from": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4
+          },
+          "to": {
+            "attack": 12,
+            "speed": 12,
+            "heads": 4
+          }
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "entry": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.48,
+          "firstShot": 4.54,
+          "peakMarching": 40,
+          "peakInRange": 7,
+          "peakRoads": 3,
+          "overlapSeconds": 9.1,
+          "quietAfterContact": 2.9,
+          "vehicleTail": 0.4,
+          "firstLane": {
+            "north": 4.48,
+            "west": 5.28,
+            "east": 7.68
+          },
+          "seconds": 23.66,
+          "materials": 40,
+          "budget": {
+            "level": 15,
+            "wave": 1,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 56,
+            "types": {
+              "foot": 37,
+              "runner": 10,
+              "heavy": 9
+            },
+            "elites": 0,
+            "troopHp": 17276,
+            "heavyArmor": [
+              30
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 10,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 17,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "最后总攻",
+                "at": 9,
+                "count": 29,
+                "lanes": [
+                  "east",
+                  "north",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "west",
+                "type": "ram",
+                "at": 4.6,
+                "hp": 4608,
+                "shield": 864,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "east",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 8704,
+                "shield": 1728,
+                "horn": 157,
+                "cannonHp": 2765,
+                "armor": 28,
+                "fire": 2.2,
+                "spawn": 3.4,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 270,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 7834,
+                "shield": 1728,
+                "horn": 0,
+                "cannonHp": 2488,
+                "armor": 28,
+                "fire": 2.2,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 28,
+          "stats": {
+            "kills": 56,
+            "shots": 32,
+            "reinforcements": 0,
+            "castleHits": 1,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 23,
+            "damage": 48152,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 3,
+            "rocketBursts": 3,
+            "rocketBoxes": 1,
+            "rocketKills": 1
+          },
+          "maxBlastKills": 4
+        },
+        {
+          "wave": 2,
+          "entry": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.78,
+          "firstShot": 5.34,
+          "peakMarching": 43,
+          "peakInRange": 7,
+          "peakRoads": 3,
+          "overlapSeconds": 9.9,
+          "quietAfterContact": 1.2,
+          "vehicleTail": 1.3,
+          "firstLane": {
+            "east": 4.78,
+            "north": 5.38,
+            "west": 7.68
+          },
+          "seconds": 23.7,
+          "materials": 130,
+          "budget": {
+            "level": 15,
+            "wave": 2,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east"
+            ],
+            "troops": 62,
+            "types": {
+              "foot": 42,
+              "runner": 10,
+              "heavy": 10
+            },
+            "elites": 0,
+            "troopHp": 21494,
+            "heavyArmor": [
+              30
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 11,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 19,
+                "lanes": [
+                  "west",
+                  "east",
+                  "north"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "最后总攻",
+                "at": 9,
+                "count": 32,
+                "lanes": [
+                  "north",
+                  "east",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "east",
+                "type": "ram",
+                "at": 4.6,
+                "hp": 5714,
+                "shield": 1072,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "north",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 10793,
+                "shield": 2143,
+                "horn": 167,
+                "cannonHp": 3428,
+                "armor": 28,
+                "fire": 1.6,
+                "spawn": 3.15,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 302,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "east",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 9713,
+                "shield": 2143,
+                "horn": 0,
+                "cannonHp": 3085,
+                "armor": 28,
+                "fire": 1.6,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 28,
+          "stats": {
+            "kills": 62,
+            "shots": 30,
+            "reinforcements": 0,
+            "castleHits": 0,
+            "leaks": 0,
+            "hornBreaks": 1,
+            "explosions": 25,
+            "damage": 59751.99999999958,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 3,
+            "rocketBursts": 3,
+            "rocketBoxes": 1,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 4
+        },
+        {
+          "wave": 3,
+          "entry": {
+            "attack": 12,
+            "speed": 11,
+            "heads": 4,
+            "weapon": "fan",
+            "core": "split",
+            "item": "bomb",
+            "battery": "bows"
+          },
+          "firstContact": 4.38,
+          "firstShot": 4.36,
+          "peakMarching": 46,
+          "peakInRange": 8,
+          "peakRoads": 4,
+          "overlapSeconds": 13.3,
+          "quietAfterContact": 4.1,
+          "vehicleTail": 3,
+          "firstLane": {
+            "west": 4.38,
+            "north": 4.88,
+            "south": 7.48,
+            "east": 7.68
+          },
+          "seconds": 25.84,
+          "materials": 235,
+          "budget": {
+            "level": 15,
+            "wave": 3,
+            "version": 2,
+            "roads": [
+              "west",
+              "north",
+              "east",
+              "south"
+            ],
+            "troops": 68,
+            "types": {
+              "foot": 46,
+              "runner": 11,
+              "heavy": 11
+            },
+            "elites": 0,
+            "troopHp": 26168,
+            "heavyArmor": [
+              30
+            ],
+            "groups": [
+              {
+                "id": "advance",
+                "title": "先遣接敌",
+                "at": 0,
+                "count": 12,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east",
+                  "south"
+                ]
+              },
+              {
+                "id": "escort",
+                "title": "兵车护送",
+                "at": 4,
+                "count": 21,
+                "lanes": [
+                  "west",
+                  "north",
+                  "east",
+                  "south"
+                ]
+              },
+              {
+                "id": "surge",
+                "title": "最后总攻",
+                "at": 9,
+                "count": 35,
+                "lanes": [
+                  "south",
+                  "east",
+                  "north",
+                  "west"
+                ]
+              }
+            ],
+            "vehicles": [
+              {
+                "lane": "north",
+                "type": "ram",
+                "at": 4.6,
+                "hp": 6819,
+                "shield": 1279,
+                "horn": 0,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 0,
+                "reinforcement": null
+              },
+              {
+                "lane": "south",
+                "type": "supply",
+                "at": 5,
+                "hp": 7275,
+                "shield": 0,
+                "horn": 121,
+                "cannonHp": 0,
+                "armor": 0,
+                "fire": 0,
+                "spawn": 3.5,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 335,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "west",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 12882,
+                "shield": 2557,
+                "horn": 177,
+                "cannonHp": 4092,
+                "armor": 28,
+                "fire": 1.0000000000000002,
+                "spawn": 2.9,
+                "reinforcement": {
+                  "type": "foot",
+                  "hp": 335,
+                  "armor": 0
+                }
+              },
+              {
+                "lane": "north",
+                "type": "siege",
+                "at": 9.2,
+                "hp": 11594,
+                "shield": 2557,
+                "horn": 0,
+                "cannonHp": 3683,
+                "armor": 28,
+                "fire": 1.0000000000000002,
+                "spawn": 0,
+                "reinforcement": null
+              }
+            ]
+          },
+          "lives": 22,
+          "stats": {
+            "kills": 69,
+            "shots": 33,
+            "reinforcements": 1,
+            "castleHits": 3,
+            "leaks": 0,
+            "hornBreaks": 2,
+            "explosions": 23,
+            "damage": 79381.18879999495,
+            "fractures": 0,
+            "relays": 0,
+            "freezes": 0,
+            "rocketShots": 0,
+            "rocketBursts": 0,
+            "rocketBoxes": 0,
+            "rocketKills": 0
+          },
+          "maxBlastKills": 5
+        }
+      ],
+      "stats": {
+        "kills": 187,
+        "runnerKills": 31,
+        "shieldBreaks": 9,
+        "hornBreaks": 4,
+        "reinforcements": 1,
+        "peakRoads": 4,
+        "leaks": 0,
+        "castleHits": 4,
+        "shots": 95,
+        "headShots": 380,
+        "crossfires": 38,
+        "salvos": 232,
+        "parts": 28,
+        "machines": 10,
+        "vehicleLeaks": 0,
+        "guardKills": 0,
+        "slowed": 0,
+        "marked": 228,
+        "explosions": 71,
+        "blastDamage": 41432.286400000135,
+        "turns": 0,
+        "damage": 187285.18879999453,
+        "peakEnemies": 45,
+        "maxBlastKills": 5,
+        "rocketBoxes": 2,
+        "rocketShots": 6,
+        "rocketRetargets": 7,
+        "rocketDamage": 2821.7360000000076,
+        "rocketBursts": 6,
+        "maxRocketKills": 1,
+        "rocketKills": 1
+      },
+      "unlocks": [
+        "base",
+        "none",
+        "pierce",
+        "fan",
+        "frost",
+        "return",
+        "split",
+        "bomb",
+        "breaker"
+      ],
+      "end": {
+        "attack": 12,
+        "speed": 12,
+        "heads": 4,
+        "materials": 45
+      },
+      "seed": 1161830753,
+      "formation": "bows",
+      "lesson": "pending"
+    }
+  ]
+}

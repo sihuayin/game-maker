@@ -546,7 +546,13 @@ function imageFromOpenAI(res: unknown): RasterImage {
   // 那是另一种形态（要另一次下载、要处理临时链接），静默当成失败比猜错好。
   if (typeof first?.b64_json !== "string" || !first.b64_json)
     throw new Error(`回应里没有 b64_json：${JSON.stringify(d).slice(0, 250)}`);
-  return decodePNG(Buffer.from(first.b64_json, "base64"));
+  const bytes = Buffer.from(first.b64_json, "base64");
+  if (!bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
+    // 只报告已知图片签名，不输出上游正文或原始字节；OpenAI 路径仍只接受 PNG。
+    const format = isJPEG(bytes) ? "JPEG" : bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP" ? "WebP" : "未知格式";
+    throw new Error(`不是 PNG（签名不匹配；检测到 ${format}）`);
+  }
+  return decodePNG(bytes);
 }
 
 /**
@@ -606,34 +612,33 @@ export function createOpenAIGenerator(opts: OpenAIOptions): ImageGenerator {
       try {
         const ac = new AbortController();
         const timer = setTimeout(() => ac.abort(), opts.timeoutMs ?? 300_000);
-        let res: Response;
         try {
-          res = await doFetch(endpoint, {
+          const res = await doFetch(endpoint, {
             method: "POST",
             headers: { ...payload.headers, authorization: `Bearer ${opts.apiKey}` },
             body: payload.body,
             signal: ac.signal,
           });
+          if (!res.ok) throw new Error(`上游返回 HTTP ${res.status}：${(await res.text()).slice(0, 200)}`);
+          const body = (await res.json()) as { usage?: { input_tokens?: number; output_tokens?: number; total_tokens?: number } };
+          const image = imageFromOpenAI(body);
+          return {
+            image,
+            call: {
+              protocol: "openai", ms: Date.now() - t0, attempts: i,
+              requestedSize: inputs.length > 0 ? `${requestedSize} · edits ${inputs.length} 图` : requestedSize,
+              // `gpt-image` 系会把用量带回来 —— 那是**上游给的事实**，不是我们的折算，该记（票 19 Q7 的例外）
+              ...(opts.model ? { requestedModel: opts.model } : {}),
+              ...(body.usage
+                ? { usage: {
+                    ...(body.usage.input_tokens !== undefined ? { inputTokens: body.usage.input_tokens } : {}),
+                    ...(body.usage.output_tokens !== undefined ? { outputTokens: body.usage.output_tokens } : {}),
+                    ...(body.usage.total_tokens !== undefined ? { totalTokens: body.usage.total_tokens } : {}),
+                  } }
+                : {}),
+            },
+          };
         } finally { clearTimeout(timer); }
-        if (!res.ok) throw new Error(`上游返回 HTTP ${res.status}：${(await res.text()).slice(0, 200)}`);
-        const body = (await res.json()) as { usage?: { input_tokens?: number; output_tokens?: number; total_tokens?: number } };
-        const image = imageFromOpenAI(body);
-        return {
-          image,
-          call: {
-            protocol: "openai", ms: Date.now() - t0, attempts: i,
-            requestedSize: inputs.length > 0 ? `${requestedSize} · edits ${inputs.length} 图` : requestedSize,
-            // `gpt-image` 系会把用量带回来 —— 那是**上游给的事实**，不是我们的折算，该记（票 19 Q7 的例外）
-            ...(opts.model ? { requestedModel: opts.model } : {}),
-            ...(body.usage
-              ? { usage: {
-                  ...(body.usage.input_tokens !== undefined ? { inputTokens: body.usage.input_tokens } : {}),
-                  ...(body.usage.output_tokens !== undefined ? { outputTokens: body.usage.output_tokens } : {}),
-                  ...(body.usage.total_tokens !== undefined ? { totalTokens: body.usage.total_tokens } : {}),
-                } }
-              : {}),
-          },
-        };
       } catch (e) {
         lastErr = e;
         const msg = (e as Error).message ?? "";

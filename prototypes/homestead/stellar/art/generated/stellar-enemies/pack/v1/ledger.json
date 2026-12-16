@@ -1,0 +1,59 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-enemies",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T09:19:39.000Z",
+  "run": {
+    "wallClockMs": 243534,
+    "byStep": {
+      "image": {
+        "calls": 3,
+        "attempts": 3
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-scout",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 137382,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 738,
+        "outputTokens": 1650,
+        "totalTokens": 2388
+      }
+    },
+    {
+      "step": "image",
+      "target": "stellar-raider",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 197920,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 738,
+        "outputTokens": 1650,
+        "totalTokens": 2388
+      }
+    },
+    {
+      "step": "image",
+      "target": "stellar-siege",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 104653,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 739,
+        "outputTokens": 1650,
+        "totalTokens": 2389
+      }
+    }
+  ]
+}

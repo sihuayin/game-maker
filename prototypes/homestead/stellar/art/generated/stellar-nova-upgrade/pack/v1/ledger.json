@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-nova-upgrade",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T10:20:53.000Z",
+  "run": {
+    "wallClockMs": 136178,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-nova-base-level2",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 135410,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 711,
+        "outputTokens": 1650,
+        "totalTokens": 2361
+      }
+    }
+  ]
+}

@@ -1,0 +1,2170 @@
+{
+  "format": "kingdom-tactics-loop/1",
+  "createdAt": "2026-12-09T07:14:47.321Z",
+  "sessions": [
+    {
+      "version": "kingdom-tactics-loop/1",
+      "session": 2,
+      "reason": "same-build-final",
+      "startedAt": "2026-12-09T07:10:38.513Z",
+      "at": "2026-12-09T07:12:13.065Z",
+      "mode": "range",
+      "wallGuard": true,
+      "guardConfig": {
+        "x": 946,
+        "y": 250,
+        "range": 170,
+        "power": 12,
+        "interval": 1.25,
+        "posts": [
+          {
+            "x": 946,
+            "y": 196
+          },
+          {
+            "x": 946,
+            "y": 304
+          }
+        ]
+      },
+      "tacticalDuel": true,
+      "firstDetonation": {
+        "site": "axis",
+        "at": 0.9
+      },
+      "tacticalResults": [
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "hull",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 8.56,
+          "limited": false
+        }
+      ],
+      "firstPlay": true,
+      "scenario": "同车装配拆法",
+      "barrel": "pierce",
+      "core": "return",
+      "evolved": true,
+      "investment": "helper",
+      "materials": 0,
+      "priority": "hull",
+      "phase": "range-done",
+      "loot": [],
+      "pendingLoot": null,
+      "lives": 14,
+      "clock": 8.56,
+      "rangeStopReason": null,
+      "machine": {
+        "name": "铁脊火药攻城车",
+        "hp": 0,
+        "dead": true,
+        "parts": [
+          {
+            "id": "m1-hull",
+            "kind": "hull",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": null
+          },
+          {
+            "id": "m1-shield",
+            "kind": "shield",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 1.48
+          },
+          {
+            "id": "m1-pod0",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": 0.34,
+            "destroyedAt": 1.06
+          },
+          {
+            "id": "m1-pod2",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": 1.94,
+            "destroyedAt": 1.06
+          },
+          {
+            "id": "m1-spine",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 0.9
+          },
+          {
+            "id": "m1-north",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 1.06
+          },
+          {
+            "id": "m1-south",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 1.06
+          }
+        ]
+      },
+      "stats": {
+        "kills": 27,
+        "leaks": 0,
+        "damage": 4200,
+        "shots": 10,
+        "projectiles": 20,
+        "hits": 99,
+        "returnHits": 22,
+        "fragmentHits": 0,
+        "pierceExtraHits": 28,
+        "maxShotKills": 14,
+        "helperKills": 7,
+        "helperDamage": 386,
+        "castleHits": 1,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 0,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 2,
+        "backHullHits": 9,
+        "fragmentPartHits": 0,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 2560,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "results": [
+        {
+          "wave": 4,
+          "name": "双轨回旋重弩",
+          "barrel": "pierce",
+          "core": "return",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "hull",
+          "lives": 14,
+          "seconds": 8.56,
+          "stats": {
+            "kills": 27,
+            "leaks": 0,
+            "damage": 4200,
+            "shots": 10,
+            "projectiles": 20,
+            "hits": 99,
+            "returnHits": 22,
+            "fragmentHits": 0,
+            "pierceExtraHits": 28,
+            "maxShotKills": 14,
+            "helperKills": 7,
+            "helperDamage": 386,
+            "castleHits": 1,
+            "partsBroken": 6,
+            "podsBroken": 2,
+            "machinesKilled": 1,
+            "summoned": 0,
+            "shieldDamage": 950,
+            "hullDamage": 1600,
+            "podDamage": 240,
+            "multiPartShots": 2,
+            "backHullHits": 9,
+            "fragmentPartHits": 0,
+            "axisPowder": 1,
+            "wingPowder": 2,
+            "blastTargetDamage": 270,
+            "powderBroken": 3,
+            "blastDamage": 2560,
+            "chainExplosions": 3,
+            "guardShots": 0,
+            "guardKills": 0,
+            "guardDamage": 0
+          },
+          "machine": {
+            "name": "铁脊火药攻城车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m1-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m1-shield",
+                "kind": "shield",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 1.48
+              },
+              {
+                "id": "m1-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 0.34,
+                "destroyedAt": 1.06
+              },
+              {
+                "id": "m1-pod2",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 1.94,
+                "destroyedAt": 1.06
+              },
+              {
+                "id": "m1-spine",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 0.9
+              },
+              {
+                "id": "m1-north",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 1.06
+              },
+              {
+                "id": "m1-south",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 1.06
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "wave-start",
+          "text": "终局 · 火药连锁破阵：2座号角台独立呼援",
+          "barrel": "pierce",
+          "core": "return",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "tactics-comparison",
+          "text": "同一台攻城车、同一批步兵、相同守军，可先选目标再开战",
+          "build": "pierce-return",
+          "priority": "hull"
+        },
+        {
+          "at": 0.9,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "盾后火药被击燃",
+          "id": "m1-spine",
+          "site": "axis",
+          "by": "main"
+        },
+        {
+          "at": 1.06,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod0",
+          "position": {
+            "x": 525,
+            "y": 130
+          },
+          "summoned": 0
+        },
+        {
+          "at": 1.06,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台3击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod2",
+          "position": {
+            "x": 525,
+            "y": 370
+          },
+          "summoned": 0
+        },
+        {
+          "at": 1.06,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-north",
+          "site": "wing",
+          "by": "blast"
+        },
+        {
+          "at": 1.06,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-south",
+          "site": "wing",
+          "by": "blast"
+        },
+        {
+          "at": 1.06,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m1-spine",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "m1-pod0",
+            "m1-pod2",
+            "m1-north",
+            "m1-south",
+            "e4",
+            "e5",
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "at": 1.48,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-north",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "at": 1.48,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "木盾击碎：正面箭路已打开",
+          "part": "shield",
+          "id": "m1-shield",
+          "position": {
+            "x": 602,
+            "y": 250
+          },
+          "summoned": 0
+        },
+        {
+          "at": 1.48,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-south",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "e16"
+          ]
+        },
+        {
+          "at": 4.52,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 5.04,
+          "wave": 4,
+          "kind": "machine-defeated",
+          "text": "铁脊火药攻城车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 8.56,
+          "wave": 4,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石1"
+        }
+      ],
+      "actions": [
+        {
+          "id": "pause",
+          "at": "2026-12-09T07:10:55.389Z",
+          "clock": 0,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "same-build",
+          "at": "2026-12-09T07:12:13.065Z",
+          "clock": 8.56,
+          "phase": "range-done",
+          "wave": 4
+        }
+      ],
+      "answers": {
+        "choice": "",
+        "next": ""
+      }
+    },
+    {
+      "version": "kingdom-tactics-loop/1",
+      "session": 3,
+      "reason": "switch-same-machine",
+      "startedAt": "2026-12-09T07:12:13.065Z",
+      "at": "2026-12-09T07:12:56.436Z",
+      "mode": "range",
+      "wallGuard": true,
+      "guardConfig": {
+        "x": 946,
+        "y": 250,
+        "range": 170,
+        "power": 12,
+        "interval": 1.25,
+        "posts": [
+          {
+            "x": 946,
+            "y": 196
+          },
+          {
+            "x": 946,
+            "y": 304
+          }
+        ]
+      },
+      "tacticalDuel": true,
+      "firstDetonation": {
+        "site": "wing",
+        "at": 1.44
+      },
+      "tacticalResults": [
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "hull",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 8.56,
+          "limited": false
+        },
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "pods",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 10.44,
+          "limited": false
+        }
+      ],
+      "firstPlay": true,
+      "scenario": "同车装配拆法",
+      "barrel": "pierce",
+      "core": "return",
+      "evolved": true,
+      "investment": "helper",
+      "materials": 0,
+      "priority": "pods",
+      "phase": "range-done",
+      "loot": [],
+      "pendingLoot": null,
+      "lives": 14,
+      "clock": 10.44,
+      "rangeStopReason": null,
+      "machine": {
+        "name": "铁脊火药攻城车",
+        "hp": 0,
+        "dead": true,
+        "parts": [
+          {
+            "id": "m1-hull",
+            "kind": "hull",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": null
+          },
+          {
+            "id": "m1-shield",
+            "kind": "shield",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.44
+          },
+          {
+            "id": "m1-pod0",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 2,
+            "spawnIn": 3.14,
+            "destroyedAt": 1.46
+          },
+          {
+            "id": "m1-pod2",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": 0.98,
+            "destroyedAt": 2.02
+          },
+          {
+            "id": "m1-spine",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 1.6
+          },
+          {
+            "id": "m1-north",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 1.44
+          },
+          {
+            "id": "m1-south",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.02
+          }
+        ]
+      },
+      "stats": {
+        "kills": 29,
+        "leaks": 0,
+        "damage": 4420,
+        "shots": 12,
+        "projectiles": 24,
+        "hits": 102,
+        "returnHits": 20,
+        "fragmentHits": 0,
+        "pierceExtraHits": 13,
+        "maxShotKills": 22,
+        "helperKills": 4,
+        "helperDamage": 462,
+        "castleHits": 1,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 2,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 1,
+        "backHullHits": 9,
+        "fragmentPartHits": 0,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 2858,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "results": [
+        {
+          "wave": 4,
+          "name": "双轨回旋重弩",
+          "barrel": "pierce",
+          "core": "return",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "pods",
+          "lives": 14,
+          "seconds": 10.44,
+          "stats": {
+            "kills": 29,
+            "leaks": 0,
+            "damage": 4420,
+            "shots": 12,
+            "projectiles": 24,
+            "hits": 102,
+            "returnHits": 20,
+            "fragmentHits": 0,
+            "pierceExtraHits": 13,
+            "maxShotKills": 22,
+            "helperKills": 4,
+            "helperDamage": 462,
+            "castleHits": 1,
+            "partsBroken": 6,
+            "podsBroken": 2,
+            "machinesKilled": 1,
+            "summoned": 2,
+            "shieldDamage": 950,
+            "hullDamage": 1600,
+            "podDamage": 240,
+            "multiPartShots": 1,
+            "backHullHits": 9,
+            "fragmentPartHits": 0,
+            "axisPowder": 1,
+            "wingPowder": 2,
+            "blastTargetDamage": 270,
+            "powderBroken": 3,
+            "blastDamage": 2858,
+            "chainExplosions": 3,
+            "guardShots": 0,
+            "guardKills": 0,
+            "guardDamage": 0
+          },
+          "machine": {
+            "name": "铁脊火药攻城车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m1-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m1-shield",
+                "kind": "shield",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.44
+              },
+              {
+                "id": "m1-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 2,
+                "spawnIn": 3.14,
+                "destroyedAt": 1.46
+              },
+              {
+                "id": "m1-pod2",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 0.98,
+                "destroyedAt": 2.02
+              },
+              {
+                "id": "m1-spine",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 1.6
+              },
+              {
+                "id": "m1-north",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 1.44
+              },
+              {
+                "id": "m1-south",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.02
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "wave-start",
+          "text": "终局 · 火药连锁破阵：2座号角台独立呼援",
+          "barrel": "pierce",
+          "core": "return",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "tactics-comparison",
+          "text": "同一台攻城车、同一批步兵、相同守军，可先选目标再开战",
+          "build": "pierce-return",
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "priority",
+          "text": "优先瞄准：号角台",
+          "id": "pods"
+        },
+        {
+          "at": 1.4,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台1吹响号角，援兵到场",
+          "id": "m1-pod0",
+          "spawned": 2
+        },
+        {
+          "at": 1.44,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-north",
+          "site": "wing",
+          "by": "main"
+        },
+        {
+          "at": 1.46,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod0",
+          "position": {
+            "x": 525,
+            "y": 130
+          },
+          "summoned": 2
+        },
+        {
+          "at": 1.6,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "盾后火药被击燃",
+          "id": "m1-spine",
+          "site": "axis",
+          "by": "blast"
+        },
+        {
+          "at": 1.6,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m1-north",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "m1-spine",
+            "e3",
+            "e5",
+            "e6",
+            "e8",
+            "e9",
+            "e11",
+            "e12",
+            "e14",
+            "e15",
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "at": 2.02,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台3击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod2",
+          "position": {
+            "x": 525,
+            "y": 370
+          },
+          "summoned": 2
+        },
+        {
+          "at": 2.02,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-south",
+          "site": "wing",
+          "by": "blast"
+        },
+        {
+          "at": 2.02,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-spine",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "m1-pod2",
+            "m1-south",
+            "e4",
+            "e7",
+            "e10",
+            "e13",
+            "e16",
+            "e21",
+            "e22",
+            "e23",
+            "e24"
+          ]
+        },
+        {
+          "at": 2.44,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "木盾击碎：正面箭路已打开",
+          "part": "shield",
+          "id": "m1-shield",
+          "position": {
+            "x": 602,
+            "y": 250
+          },
+          "summoned": 2
+        },
+        {
+          "at": 2.44,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-south",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "e26",
+            "e27"
+          ]
+        },
+        {
+          "at": 4.52,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 7.74,
+          "wave": 4,
+          "kind": "machine-defeated",
+          "text": "铁脊火药攻城车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 10.44,
+          "wave": 4,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石1"
+        }
+      ],
+      "actions": [
+        {
+          "id": "target:pods",
+          "at": "2026-12-09T07:12:13.122Z",
+          "clock": 0,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T07:12:13.404Z",
+          "clock": 0,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "switch-build",
+          "at": "2026-12-09T07:12:56.436Z",
+          "clock": 10.44,
+          "phase": "range-done",
+          "wave": 4
+        }
+      ],
+      "answers": {
+        "choice": "",
+        "next": ""
+      }
+    },
+    {
+      "version": "kingdom-tactics-loop/1",
+      "session": 4,
+      "reason": "same-build-final",
+      "startedAt": "2026-12-09T07:12:56.436Z",
+      "at": "2026-12-09T07:13:53.455Z",
+      "mode": "range",
+      "wallGuard": true,
+      "guardConfig": {
+        "x": 946,
+        "y": 250,
+        "range": 170,
+        "power": 12,
+        "interval": 1.25,
+        "posts": [
+          {
+            "x": 946,
+            "y": 196
+          },
+          {
+            "x": 946,
+            "y": 304
+          }
+        ]
+      },
+      "tacticalDuel": true,
+      "firstDetonation": {
+        "site": "axis",
+        "at": 11.36
+      },
+      "tacticalResults": [
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "hull",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 8.56,
+          "limited": false
+        },
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "pods",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 10.44,
+          "limited": false
+        },
+        {
+          "weapon": "五联裂箭弩阵",
+          "build": "fan-split",
+          "priority": "hull",
+          "switches": 0,
+          "cost": 2,
+          "seconds": 13.44,
+          "limited": false
+        }
+      ],
+      "firstPlay": true,
+      "scenario": "同车装配拆法",
+      "barrel": "fan",
+      "core": "split",
+      "evolved": true,
+      "investment": "helper",
+      "materials": 0,
+      "priority": "hull",
+      "phase": "range-done",
+      "loot": [],
+      "pendingLoot": null,
+      "lives": 14,
+      "clock": 13.44,
+      "rangeStopReason": null,
+      "machine": {
+        "name": "铁脊火药攻城车",
+        "hp": 0,
+        "dead": true,
+        "parts": [
+          {
+            "id": "m1-hull",
+            "kind": "hull",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": null
+          },
+          {
+            "id": "m1-shield",
+            "kind": "shield",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.68
+          },
+          {
+            "id": "m1-pod0",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 6,
+            "spawnIn": 1.18,
+            "destroyedAt": 9.82
+          },
+          {
+            "id": "m1-pod2",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 6,
+            "spawnIn": 1.06,
+            "destroyedAt": 11.54
+          },
+          {
+            "id": "m1-spine",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 11.36
+          },
+          {
+            "id": "m1-north",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 11.54
+          },
+          {
+            "id": "m1-south",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 11.54
+          }
+        ]
+      },
+      "stats": {
+        "kills": 39,
+        "leaks": 0,
+        "damage": 5520,
+        "shots": 17,
+        "projectiles": 302,
+        "hits": 327,
+        "returnHits": 0,
+        "fragmentHits": 196,
+        "pierceExtraHits": 0,
+        "maxShotKills": 7,
+        "helperKills": 13,
+        "helperDamage": 739,
+        "castleHits": 2,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 12,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 8,
+        "backHullHits": 0,
+        "fragmentPartHits": 78,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 941,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "results": [
+        {
+          "wave": 4,
+          "name": "五联裂箭弩阵",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "hull",
+          "lives": 14,
+          "seconds": 13.44,
+          "stats": {
+            "kills": 39,
+            "leaks": 0,
+            "damage": 5520,
+            "shots": 17,
+            "projectiles": 302,
+            "hits": 327,
+            "returnHits": 0,
+            "fragmentHits": 196,
+            "pierceExtraHits": 0,
+            "maxShotKills": 7,
+            "helperKills": 13,
+            "helperDamage": 739,
+            "castleHits": 2,
+            "partsBroken": 6,
+            "podsBroken": 2,
+            "machinesKilled": 1,
+            "summoned": 12,
+            "shieldDamage": 950,
+            "hullDamage": 1600,
+            "podDamage": 240,
+            "multiPartShots": 8,
+            "backHullHits": 0,
+            "fragmentPartHits": 78,
+            "axisPowder": 1,
+            "wingPowder": 2,
+            "blastTargetDamage": 270,
+            "powderBroken": 3,
+            "blastDamage": 941,
+            "chainExplosions": 3,
+            "guardShots": 0,
+            "guardKills": 0,
+            "guardDamage": 0
+          },
+          "machine": {
+            "name": "铁脊火药攻城车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m1-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m1-shield",
+                "kind": "shield",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.68
+              },
+              {
+                "id": "m1-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 6,
+                "spawnIn": 1.18,
+                "destroyedAt": 9.82
+              },
+              {
+                "id": "m1-pod2",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 6,
+                "spawnIn": 1.06,
+                "destroyedAt": 11.54
+              },
+              {
+                "id": "m1-spine",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 11.36
+              },
+              {
+                "id": "m1-north",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 11.54
+              },
+              {
+                "id": "m1-south",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 11.54
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "wave-start",
+          "text": "终局 · 火药连锁破阵：2座号角台独立呼援",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "tactics-comparison",
+          "text": "同一台攻城车、同一批步兵、相同守军，可先选目标再开战",
+          "build": "fan-split",
+          "priority": "hull"
+        },
+        {
+          "at": 1.4,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台1吹响号角，援兵到场",
+          "id": "m1-pod0",
+          "spawned": 2
+        },
+        {
+          "at": 2.68,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "木盾击碎：正面箭路已打开",
+          "part": "shield",
+          "id": "m1-shield",
+          "position": {
+            "x": 602,
+            "y": 250
+          },
+          "summoned": 2
+        },
+        {
+          "at": 3,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台3吹响号角，援兵到场",
+          "id": "m1-pod2",
+          "spawned": 2
+        },
+        {
+          "at": 4.52,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 4.6,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台1吹响号角，援兵到场",
+          "id": "m1-pod0",
+          "spawned": 4
+        },
+        {
+          "at": 6.2,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台3吹响号角，援兵到场",
+          "id": "m1-pod2",
+          "spawned": 4
+        },
+        {
+          "at": 7.8,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台1吹响号角，援兵到场",
+          "id": "m1-pod0",
+          "spawned": 6
+        },
+        {
+          "at": 9.04,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 9.4,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台3吹响号角，援兵到场",
+          "id": "m1-pod2",
+          "spawned": 6
+        },
+        {
+          "at": 9.82,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod0",
+          "position": {
+            "x": 525,
+            "y": 130
+          },
+          "summoned": 12
+        },
+        {
+          "at": 11.36,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "盾后火药被击燃",
+          "id": "m1-spine",
+          "site": "axis",
+          "by": "fragment"
+        },
+        {
+          "at": 11.54,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台3击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod2",
+          "position": {
+            "x": 525,
+            "y": 370
+          },
+          "summoned": 12
+        },
+        {
+          "at": 11.54,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-north",
+          "site": "wing",
+          "by": "blast"
+        },
+        {
+          "at": 11.54,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-south",
+          "site": "wing",
+          "by": "blast"
+        },
+        {
+          "at": 11.54,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m1-spine",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-pod2",
+            "m1-north",
+            "m1-south",
+            "e32"
+          ]
+        },
+        {
+          "at": 11.98,
+          "wave": 4,
+          "kind": "machine-defeated",
+          "text": "铁脊火药攻城车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 11.98,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-north",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull"
+          ]
+        },
+        {
+          "at": 11.98,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-south",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": []
+        },
+        {
+          "at": 13.44,
+          "wave": 4,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石2"
+        }
+      ],
+      "actions": [
+        {
+          "id": "pause",
+          "at": "2026-12-09T07:13:06.689Z",
+          "clock": 0,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "same-build",
+          "at": "2026-12-09T07:13:53.455Z",
+          "clock": 13.44,
+          "phase": "range-done",
+          "wave": 4
+        }
+      ],
+      "answers": {
+        "choice": "",
+        "next": ""
+      }
+    },
+    {
+      "version": "kingdom-tactics-loop/1",
+      "session": 5,
+      "reason": "export",
+      "startedAt": "2026-12-09T07:13:53.455Z",
+      "at": "2026-12-09T07:14:47.321Z",
+      "mode": "range",
+      "wallGuard": true,
+      "guardConfig": {
+        "x": 946,
+        "y": 250,
+        "range": 170,
+        "power": 12,
+        "interval": 1.25,
+        "posts": [
+          {
+            "x": 946,
+            "y": 196
+          },
+          {
+            "x": 946,
+            "y": 304
+          }
+        ]
+      },
+      "tacticalDuel": true,
+      "firstDetonation": {
+        "site": "wing",
+        "at": 2.12
+      },
+      "tacticalResults": [
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "hull",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 8.56,
+          "limited": false
+        },
+        {
+          "weapon": "双轨回旋重弩",
+          "build": "pierce-return",
+          "priority": "pods",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 10.44,
+          "limited": false
+        },
+        {
+          "weapon": "五联裂箭弩阵",
+          "build": "fan-split",
+          "priority": "hull",
+          "switches": 0,
+          "cost": 2,
+          "seconds": 13.44,
+          "limited": false
+        },
+        {
+          "weapon": "五联裂箭弩阵",
+          "build": "fan-split",
+          "priority": "pods",
+          "switches": 0,
+          "cost": 1,
+          "seconds": 8.98,
+          "limited": false
+        }
+      ],
+      "firstPlay": true,
+      "scenario": "同车装配拆法",
+      "barrel": "fan",
+      "core": "split",
+      "evolved": true,
+      "investment": "helper",
+      "materials": 0,
+      "priority": "pods",
+      "phase": "range-done",
+      "loot": [],
+      "pendingLoot": null,
+      "lives": 14,
+      "clock": 8.98,
+      "rangeStopReason": null,
+      "machine": {
+        "name": "铁脊火药攻城车",
+        "hp": 0,
+        "dead": true,
+        "parts": [
+          {
+            "id": "m1-hull",
+            "kind": "hull",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": null
+          },
+          {
+            "id": "m1-shield",
+            "kind": "shield",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.7
+          },
+          {
+            "id": "m1-pod0",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 2,
+            "spawnIn": 2.56,
+            "destroyedAt": 2.04
+          },
+          {
+            "id": "m1-pod2",
+            "kind": "pod",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": 0.68,
+            "destroyedAt": 2.32
+          },
+          {
+            "id": "m1-spine",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.28
+          },
+          {
+            "id": "m1-north",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.12
+          },
+          {
+            "id": "m1-south",
+            "kind": "ammo",
+            "hp": 0,
+            "dead": true,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": 2.16
+          }
+        ]
+      },
+      "stats": {
+        "kills": 29,
+        "leaks": 0,
+        "damage": 4420,
+        "shots": 12,
+        "projectiles": 118,
+        "hits": 149,
+        "returnHits": 0,
+        "fragmentHits": 51,
+        "pierceExtraHits": 0,
+        "maxShotKills": 23,
+        "helperKills": 2,
+        "helperDamage": 452,
+        "castleHits": 1,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 2,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 3,
+        "backHullHits": 0,
+        "fragmentPartHits": 36,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 2531,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "results": [
+        {
+          "wave": 4,
+          "name": "五联裂箭弩阵",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "pods",
+          "lives": 14,
+          "seconds": 8.98,
+          "stats": {
+            "kills": 29,
+            "leaks": 0,
+            "damage": 4420,
+            "shots": 12,
+            "projectiles": 118,
+            "hits": 149,
+            "returnHits": 0,
+            "fragmentHits": 51,
+            "pierceExtraHits": 0,
+            "maxShotKills": 23,
+            "helperKills": 2,
+            "helperDamage": 452,
+            "castleHits": 1,
+            "partsBroken": 6,
+            "podsBroken": 2,
+            "machinesKilled": 1,
+            "summoned": 2,
+            "shieldDamage": 950,
+            "hullDamage": 1600,
+            "podDamage": 240,
+            "multiPartShots": 3,
+            "backHullHits": 0,
+            "fragmentPartHits": 36,
+            "axisPowder": 1,
+            "wingPowder": 2,
+            "blastTargetDamage": 270,
+            "powderBroken": 3,
+            "blastDamage": 2531,
+            "chainExplosions": 3,
+            "guardShots": 0,
+            "guardKills": 0,
+            "guardDamage": 0
+          },
+          "machine": {
+            "name": "铁脊火药攻城车",
+            "hp": 0,
+            "dead": true,
+            "parts": [
+              {
+                "id": "m1-hull",
+                "kind": "hull",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": null
+              },
+              {
+                "id": "m1-shield",
+                "kind": "shield",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.7
+              },
+              {
+                "id": "m1-pod0",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 2,
+                "spawnIn": 2.56,
+                "destroyedAt": 2.04
+              },
+              {
+                "id": "m1-pod2",
+                "kind": "pod",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": 0.68,
+                "destroyedAt": 2.32
+              },
+              {
+                "id": "m1-spine",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.28
+              },
+              {
+                "id": "m1-north",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.12
+              },
+              {
+                "id": "m1-south",
+                "kind": "ammo",
+                "hp": 0,
+                "dead": true,
+                "spawned": 0,
+                "spawnIn": null,
+                "destroyedAt": 2.16
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "wave-start",
+          "text": "终局 · 火药连锁破阵：2座号角台独立呼援",
+          "barrel": "fan",
+          "core": "split",
+          "evolved": true,
+          "investment": "helper",
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "tactics-comparison",
+          "text": "同一台攻城车、同一批步兵、相同守军，可先选目标再开战",
+          "build": "fan-split",
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 4,
+          "kind": "priority",
+          "text": "优先瞄准：号角台",
+          "id": "pods"
+        },
+        {
+          "at": 1.4,
+          "wave": 4,
+          "kind": "summon",
+          "text": "号角台1吹响号角，援兵到场",
+          "id": "m1-pod0",
+          "spawned": 2
+        },
+        {
+          "at": 2.04,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台1击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod0",
+          "position": {
+            "x": 525,
+            "y": 130
+          },
+          "summoned": 2
+        },
+        {
+          "at": 2.12,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-north",
+          "site": "wing",
+          "by": "main"
+        },
+        {
+          "at": 2.16,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "侧翼火药被击燃",
+          "id": "m1-south",
+          "site": "wing",
+          "by": "fragment"
+        },
+        {
+          "at": 2.28,
+          "wave": 4,
+          "kind": "powder-ignited",
+          "text": "盾后火药被击燃",
+          "id": "m1-spine",
+          "site": "axis",
+          "by": "blast"
+        },
+        {
+          "at": 2.28,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m1-north",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "m1-spine",
+            "e3",
+            "e6",
+            "e9",
+            "e11",
+            "e12",
+            "e14",
+            "e15",
+            "e19",
+            "e20",
+            "e22",
+            "e23",
+            "e25",
+            "e26"
+          ]
+        },
+        {
+          "at": 2.32,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "号角台3击毁：此号角台停止呼援",
+          "part": "pod",
+          "id": "m1-pod2",
+          "position": {
+            "x": 525,
+            "y": 370
+          },
+          "summoned": 2
+        },
+        {
+          "at": 2.32,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药炸开，伤及邻近结构",
+          "id": "m1-south",
+          "chain": false,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield",
+            "m1-pod2",
+            "e4",
+            "e7",
+            "e10",
+            "e13",
+            "e16",
+            "e21",
+            "e24",
+            "e27"
+          ]
+        },
+        {
+          "at": 2.7,
+          "wave": 4,
+          "kind": "part-destroyed",
+          "text": "木盾击碎：正面箭路已打开",
+          "part": "shield",
+          "id": "m1-shield",
+          "position": {
+            "x": 602,
+            "y": 250
+          },
+          "summoned": 2
+        },
+        {
+          "at": 2.7,
+          "wave": 4,
+          "kind": "powder-explosion",
+          "text": "火药殉爆，周围结构继续崩解",
+          "id": "m1-spine",
+          "chain": true,
+          "radius": 195,
+          "damage": 360,
+          "targets": [
+            "m1-hull",
+            "m1-shield"
+          ]
+        },
+        {
+          "at": 4.52,
+          "wave": 4,
+          "kind": "castle-hit",
+          "text": "攻城车投石城堡：受损1点"
+        },
+        {
+          "at": 6.54,
+          "wave": 4,
+          "kind": "machine-defeated",
+          "text": "铁脊火药攻城车解体，全部号角台停止工作",
+          "remainingPods": 0
+        },
+        {
+          "at": 8.98,
+          "wave": 4,
+          "kind": "wave-end",
+          "text": "本波结束：漏怪0、受投石1"
+        }
+      ],
+      "actions": [
+        {
+          "id": "target:pods",
+          "at": "2026-12-09T07:13:53.538Z",
+          "clock": 0,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "pause",
+          "at": "2026-12-09T07:13:54.453Z",
+          "clock": 0,
+          "phase": "wave",
+          "wave": 4
+        },
+        {
+          "id": "export",
+          "at": "2026-12-09T07:14:47.321Z",
+          "clock": 8.98,
+          "phase": "range-done",
+          "wave": 4
+        }
+      ],
+      "answers": {
+        "choice": "",
+        "next": ""
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario": "同车装配拆法",
+      "build": "pierce-return",
+      "investment": "helper",
+      "priority": "hull",
+      "stopped": false,
+      "stats": {
+        "kills": 27,
+        "leaks": 0,
+        "damage": 4200,
+        "shots": 10,
+        "projectiles": 20,
+        "hits": 99,
+        "returnHits": 22,
+        "fragmentHits": 0,
+        "pierceExtraHits": 28,
+        "maxShotKills": 14,
+        "helperKills": 7,
+        "helperDamage": 386,
+        "castleHits": 1,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 0,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 2,
+        "backHullHits": 9,
+        "fragmentPartHits": 0,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 2560,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "seconds": 8.56
+    },
+    {
+      "scenario": "同车装配拆法",
+      "build": "pierce-return",
+      "investment": "helper",
+      "priority": "pods",
+      "stopped": false,
+      "stats": {
+        "kills": 29,
+        "leaks": 0,
+        "damage": 4420,
+        "shots": 12,
+        "projectiles": 24,
+        "hits": 102,
+        "returnHits": 20,
+        "fragmentHits": 0,
+        "pierceExtraHits": 13,
+        "maxShotKills": 22,
+        "helperKills": 4,
+        "helperDamage": 462,
+        "castleHits": 1,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 2,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 1,
+        "backHullHits": 9,
+        "fragmentPartHits": 0,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 2858,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "seconds": 10.44
+    },
+    {
+      "scenario": "同车装配拆法",
+      "build": "fan-split",
+      "investment": "helper",
+      "priority": "hull",
+      "stopped": false,
+      "stats": {
+        "kills": 39,
+        "leaks": 0,
+        "damage": 5520,
+        "shots": 17,
+        "projectiles": 302,
+        "hits": 327,
+        "returnHits": 0,
+        "fragmentHits": 196,
+        "pierceExtraHits": 0,
+        "maxShotKills": 7,
+        "helperKills": 13,
+        "helperDamage": 739,
+        "castleHits": 2,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 12,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 8,
+        "backHullHits": 0,
+        "fragmentPartHits": 78,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 941,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "seconds": 13.44
+    },
+    {
+      "scenario": "同车装配拆法",
+      "build": "fan-split",
+      "investment": "helper",
+      "priority": "pods",
+      "stopped": false,
+      "stats": {
+        "kills": 29,
+        "leaks": 0,
+        "damage": 4420,
+        "shots": 12,
+        "projectiles": 118,
+        "hits": 149,
+        "returnHits": 0,
+        "fragmentHits": 51,
+        "pierceExtraHits": 0,
+        "maxShotKills": 23,
+        "helperKills": 2,
+        "helperDamage": 452,
+        "castleHits": 1,
+        "partsBroken": 6,
+        "podsBroken": 2,
+        "machinesKilled": 1,
+        "summoned": 2,
+        "shieldDamage": 950,
+        "hullDamage": 1600,
+        "podDamage": 240,
+        "multiPartShots": 3,
+        "backHullHits": 0,
+        "fragmentPartHits": 36,
+        "axisPowder": 1,
+        "wingPowder": 2,
+        "blastTargetDamage": 270,
+        "powderBroken": 3,
+        "blastDamage": 2531,
+        "chainExplosions": 3,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "seconds": 8.98
+    }
+  ]
+}

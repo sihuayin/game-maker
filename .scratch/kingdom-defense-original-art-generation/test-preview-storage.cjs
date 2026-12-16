@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('.scratch/kingdom-defense-release-art-preview/isolation.js','utf8');
+let touched=0;const window={};Object.defineProperty(window,'localStorage',{get(){touched++;throw Error('formal browser storage access')}});
+const ctx={window,URLSearchParams,location:{search:'?level=10'}};vm.createContext(ctx);vm.runInContext(source,ctx);
+assert.equal(ctx.window.kingdomSampleIsolationReady,true);
+const initial=JSON.parse(vm.runInContext("localStorage.getItem('kingdom-defense-progress-v1')",ctx));assert.equal(initial.level,9);
+vm.runInContext("localStorage.setItem('kingdom-defense-progress-v1','trial'); localStorage.setItem('other','data')",ctx);
+assert.equal(vm.runInContext("localStorage.getItem('kingdom-defense-progress-v1')",ctx),'trial');
+assert.equal(touched,0,'preview must not access window.localStorage');
+const ctx2={window:{},URLSearchParams,location:{search:'?level=10'}};vm.createContext(ctx2);vm.runInContext(source,ctx2);
+assert.equal(JSON.parse(vm.runInContext("localStorage.getItem('kingdom-defense-progress-v1')",ctx2)).level,9,'new preview resets trial data');
+console.log('preview uses a separate in-memory store and resets in a new context');

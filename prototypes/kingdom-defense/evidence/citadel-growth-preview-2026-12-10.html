@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>王国边境 · 武器成长对照</title>
+<style>body{margin:0;background:#263d32;color:#fff0bf;font:14px "PingFang SC",system-ui}header{padding:16px 22px;background:#1c2d24}h1{margin:0;font:700 23px "Songti SC",serif}p{margin:7px 0 0;color:#c9c9a5;font-size:12px}canvas{display:block;width:min(100%,960px);height:auto;margin:auto}</style>
+<header><h1>从木弩到王国重弩</h1><p>静态外观核对 · 使用游戏原渲染器与实际属性；不读取玩家存档，不代表真实通关。上排统一单弩对比材质，下排展示弩头扩建。</p></header>
+<canvas id="growth" width="960" height="486"></canvas>
+<script src="../kingdom-ui-skin.js"></script><script src="../siege/art.js"></script><script src="../citadel/config.js"></script><script src="../citadel/model.js"></script><script src="../citadel/progress.js"></script><script src="../citadel/art.js"></script>
+<script>
+(async()=>{const C=CitadelConfig,M=CitadelModel,P=CitadelProgress,A=CitadelArt,c=document.getElementById('growth').getContext('2d'),assets={};
+await Promise.all(Object.entries(C.assets).map(async([key,file])=>{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src='../assets/'+file;});assets[key]=img;}));A.setAssets(assets);
+const forms=[0,3,6,10].map(attack=>({attack,speed:attack,heads:1,weapon:'pierce'})),heads=[{attack:0,speed:0,heads:1,weapon:'base'},{attack:2,speed:2,heads:2,weapon:'pierce'},{attack:3,speed:3,heads:3,weapon:'pierce'},{attack:6,speed:6,heads:4,weapon:'pierce'}];
+for(const [row,list]of [forms,heads].entries())for(const [i,stats]of list.entries()){
+const x=i*240,y=row*243,p={...P.empty(),...stats},s=M.create(0,p,'appearance-fixture');s.home={x:0,y:0};s.angle=-.9;s.heads.forEach((h,j)=>h.angle=-.9+(j-(s.heads.length-1)/2)*.38);
+c.fillStyle=i%2?'#3e5438':'#354c33';c.fillRect(x,y,240,243);c.fillStyle='#f8d36f';c.textAlign='center';c.font='bold 16px "PingFang SC",sans-serif';c.fillText(row?`${stats.heads}座弩头 · ${C.weaponPattern(p)}`:C.appearance(p).name,x+120,y+26);
+c.font='12px "PingFang SC",sans-serif';c.fillStyle='#d6dbb6';c.fillText(`攻击 Lv.${p.attack+1} · 攻速 Lv.${p.speed+1}`,x+120,y+48);
+c.save();c.translate(x+120,y+133);A.home(c,s,1,true,{reduced:true});c.restore();
+}document.body.dataset.ready='1';})();
+</script></html>

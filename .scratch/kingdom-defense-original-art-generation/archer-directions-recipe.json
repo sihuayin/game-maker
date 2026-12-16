@@ -1,0 +1,44 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-original-archer-directions-study",
+  "styleRef": "style.json",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "original-archer-directions",
+        "role": "archer-tower 四向攻击动画",
+        "description": "Strict 4 by 4 animation sprite sheet of the exact same original stone archer tower from the supplied image, isolated on solid magenta background. Each of the sixteen cells shows the entire identical tower with generous empty margins; constant building, position, scale and silhouette. Rows top to bottom: aim east, west, south, north. Columns left to right: ready, draw bow, release arrow, recovery. Move only archer, bow and arrow; no overlap or parts crossing cell boundaries; no grid lines, labels, text, logos or watermark. Hand-painted medieval fantasy tower defense sprite, three-quarter overhead view.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 16,
+            "sheet": {
+              "columns": 4,
+              "rows": 4
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "archer-static-candidate.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

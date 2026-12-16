@@ -1,0 +1,4137 @@
+{
+  "date": "2026-12-10",
+  "method": "Read-only growth previews, synthetic legacy/transaction fixtures, and 24 real-model natural campaigns from this same validation pass. Not human enjoyment or phone results.",
+  "previews": {
+    "early": {
+      "next": {
+        "kind": "speed",
+        "rank": 1,
+        "cost": 40,
+        "name": "攻速",
+        "effect": "装填 0.86 → 0.74秒",
+        "remaining": 40,
+        "materials": 0
+      },
+      "steps": [
+        {
+          "kind": "speed",
+          "rank": 1,
+          "cost": 40,
+          "name": "攻速",
+          "effect": "装填 0.86 → 0.74秒"
+        },
+        {
+          "kind": "attack",
+          "rank": 2,
+          "cost": 65,
+          "name": "攻击",
+          "effect": "箭力 40 → 52"
+        },
+        {
+          "kind": "speed",
+          "rank": 2,
+          "cost": 65,
+          "name": "攻速",
+          "effect": "装填 0.74 → 0.64秒"
+        }
+      ],
+      "milestone": {
+        "title": "第2座弩头",
+        "remaining": 280,
+        "cost": 280
+      }
+    },
+    "evolved": {
+      "next": {
+        "kind": "attack",
+        "rank": 3,
+        "cost": 90,
+        "name": "攻击",
+        "effect": "箭力 52 → 64",
+        "remaining": 70,
+        "materials": 20
+      },
+      "steps": [
+        {
+          "kind": "attack",
+          "rank": 3,
+          "cost": 90,
+          "name": "攻击",
+          "effect": "箭力 52 → 64"
+        }
+      ],
+      "milestone": {
+        "title": "弩台进化",
+        "remaining": 70,
+        "cost": 90
+      }
+    },
+    "fourth": {
+      "next": {
+        "kind": "attack",
+        "rank": 4,
+        "cost": 115,
+        "name": "攻击",
+        "effect": "箭力 64 → 76",
+        "remaining": 115,
+        "materials": 0
+      },
+      "steps": [
+        {
+          "kind": "attack",
+          "rank": 4,
+          "cost": 115,
+          "name": "攻击",
+          "effect": "箭力 64 → 76"
+        },
+        {
+          "kind": "speed",
+          "rank": 4,
+          "cost": 115,
+          "name": "攻速",
+          "effect": "装填 0.68 → 0.58秒"
+        },
+        {
+          "kind": "attack",
+          "rank": 5,
+          "cost": 140,
+          "name": "攻击",
+          "effect": "箭力 76 → 88"
+        }
+      ],
+      "milestone": {
+        "title": "第4座弩头",
+        "remaining": 1190,
+        "cost": 1190
+      }
+    },
+    "late": {
+      "next": {
+        "kind": "attack",
+        "rank": 12,
+        "cost": 415,
+        "name": "攻击",
+        "effect": "箭力 190 → 208",
+        "remaining": 315,
+        "materials": 100
+      },
+      "steps": [
+        {
+          "kind": "attack",
+          "rank": 12,
+          "cost": 415,
+          "name": "攻击",
+          "effect": "箭力 190 → 208"
+        },
+        {
+          "kind": "speed",
+          "rank": 12,
+          "cost": 415,
+          "name": "攻速",
+          "effect": "装填 0.37 → 0.35秒"
+        }
+      ],
+      "milestone": {
+        "title": "城防满级",
+        "remaining": 730,
+        "cost": 830
+      }
+    }
+  },
+  "progression": [
+    {
+      "route": "pierce",
+      "seed": 1,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 14
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 20
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 22
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 0,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 24
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 3,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 22
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 16
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 26
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 4,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 2,
+          "attack": 7,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 1,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 24
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 5,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 22
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 16
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 18
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 6,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 24
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 7,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 16
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 24
+        }
+      ]
+    },
+    {
+      "route": "pierce",
+      "seed": 8,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 26
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 1,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 16
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 0,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 26
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 3,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 18
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 22
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 4,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 2,
+          "attack": 7,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 1,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 22
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 5,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 18
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 6,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 22
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 24
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 7,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 20
+        }
+      ]
+    },
+    {
+      "route": "frost",
+      "seed": 8,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 26
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 1,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 22
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 2,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 0,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 28
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 3,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 28
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 4,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 2,
+          "attack": 7,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 1,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 18
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 5,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 0,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 6,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 26
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 22
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 28
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 7,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 2,
+          "attack": 10,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 1,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 20
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 28
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 28
+        }
+      ]
+    },
+    {
+      "route": "fan",
+      "seed": 8,
+      "levels": [
+        {
+          "level": 1,
+          "growth": 4,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 2,
+          "growth": 2,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "lives": 30
+        },
+        {
+          "level": 3,
+          "growth": 3,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 4,
+          "growth": 2,
+          "attack": 5,
+          "speed": 5,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 5,
+          "growth": 2,
+          "attack": 6,
+          "speed": 6,
+          "heads": 3,
+          "lives": 30
+        },
+        {
+          "level": 6,
+          "growth": 1,
+          "attack": 6,
+          "speed": 6,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 7,
+          "growth": 2,
+          "attack": 7,
+          "speed": 7,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 8,
+          "growth": 2,
+          "attack": 8,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 9,
+          "growth": 1,
+          "attack": 9,
+          "speed": 8,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 10,
+          "growth": 1,
+          "attack": 9,
+          "speed": 9,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 11,
+          "growth": 2,
+          "attack": 10,
+          "speed": 10,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 12,
+          "growth": 1,
+          "attack": 11,
+          "speed": 10,
+          "heads": 4,
+          "lives": 25
+        },
+        {
+          "level": 13,
+          "growth": 1,
+          "attack": 11,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 14,
+          "growth": 1,
+          "attack": 12,
+          "speed": 11,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 15,
+          "growth": 1,
+          "attack": 12,
+          "speed": 12,
+          "heads": 4,
+          "lives": 24
+        },
+        {
+          "level": 16,
+          "growth": 1,
+          "attack": 13,
+          "speed": 12,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 17,
+          "growth": 1,
+          "attack": 13,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 18,
+          "growth": 1,
+          "attack": 14,
+          "speed": 13,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 19,
+          "growth": 1,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        },
+        {
+          "level": 20,
+          "growth": 0,
+          "attack": 14,
+          "speed": 14,
+          "heads": 4,
+          "lives": 30
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "exact next benefit and cumulative milestone budget",
+    "previewing never spends or upgrades",
+    "same reward/fee curve preserves natural growth",
+    "old scores and live goals do not invent advanced achievements",
+    "new basic and advanced records settle atomically",
+    "failed saves, duplicate checkpoints, cold resume and defeats preserve results",
+    "later legacy checkpoints retain advanced history",
+    "all-perfect campaign points to an earned unfinished tier"
+  ]
+}

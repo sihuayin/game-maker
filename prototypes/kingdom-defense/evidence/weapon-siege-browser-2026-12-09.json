@@ -1,0 +1,101 @@
+{
+  "format": "weapon-siege-browser-observation/1",
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/weapon-siege-prototype.html",
+  "sourceSha256": "06af656d287fa3559297517061446490999accd2e950694698e620a566318505",
+  "modelSha256": "df364277e421d498f61c6842283d6dae181b7aa4c8bea6c6f969ab597d2f8162",
+  "method": "Real in-app browser UI only. Full campaign at 2x; replay includes visible pause and 0.5-second step buttons. DOM reads for layout, actual rendered screenshots inspected. No hidden model access or browser-side state injection.",
+  "fullCampaign": {
+    "variant": "armor",
+    "build": "pierce-return-evolved",
+    "investment": "helper",
+    "phase": "won",
+    "lives": 6,
+    "kills": 89,
+    "leaks": 0,
+    "castleHits": 4,
+    "bossKills": 1,
+    "partsBroken": 1,
+    "helperKills": 22,
+    "seconds": 64.16
+  },
+  "replay": {
+    "variant": "swarm",
+    "build": "fan-return-evolved",
+    "investment": "main",
+    "priorityChangedAt": 6.6,
+    "priorityChangedTo": "factory",
+    "shieldBrokenAt": 7.0,
+    "factoryBrokenAt": 9.2,
+    "bossKilledAt": 14.0,
+    "phase": "lost",
+    "lives": 0,
+    "kills": 48,
+    "leaks": 9,
+    "castleHits": 1,
+    "partsBroken": 2,
+    "seconds": 14.2,
+    "note": "In-flight shield shots still struck shield after factory priority was selected; auto fallback then targeted hull. Loss is retained despite boss kill."
+  },
+  "viewportChecks": [
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "finalArenaHeight": 146,
+      "finalGameRect": {
+        "x": 9,
+        "y": 6,
+        "width": 550,
+        "height": 290.5
+      },
+      "bossButtonsVisible": true,
+      "priorityPressedVerified": true,
+      "note": "Final CSS hides masthead and growth strip while boss is alive in small landscape; game fits the viewport."
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "finalArenaHeight": 201,
+      "bossButtonsVisible": true,
+      "investmentAndEvolutionPanelsInspected": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bossTargetButtonWidth": 113.3,
+      "bossTargetButtonHeight": 42,
+      "portraitCombatAndPriorityInspected": true
+    }
+  ],
+  "otherChecks": {
+    "materials100To0": true,
+    "otherSiegeReplay": true,
+    "destroyedTargetDisabled": true,
+    "autoFallbackToHull": true,
+    "pauseResume": true,
+    "rangeSelectAndStart": true,
+    "rangeBudgetModeVisible": true,
+    "saveFromResultModal": true,
+    "jsonDownloadEvent": true,
+    "downloadFileParsed": true,
+    "consoleErrors": [],
+    "viewportOverrideReset": true,
+    "deliveryTabResetToEntry": true,
+    "previousAssemblyUnchanged": true
+  },
+  "export": {
+    "path": "prototypes/kingdom-defense/evidence/weapon-siege-browser-export-2026-12-09.json",
+    "sha256": "d637a9b57667327c6b51ea4ef04647700bea05bc8b0fc1df1fff7ac6043c31a9",
+    "sessionCount": 3,
+    "note": "Multiple snapshots of the same session are distinguished by reason. Export includes full win and failed replay."
+  },
+  "scope": "Full-flow win/loss and export were observed before final wording and small-landscape layout adjustments; same model hash. Final source was reloaded and range controls, responsive layout, priority buttons and console were checked after those UI adjustments.",
+  "limits": [
+    "No human playtest verdict about fun or replay intent.",
+    "No real WeChat device performance, advertising, retention or long-term progression validation.",
+    "Fixed scenario queues and limited builds; no claim of overall balance."
+  ]
+}

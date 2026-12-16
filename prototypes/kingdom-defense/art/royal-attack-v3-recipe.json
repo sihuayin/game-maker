@@ -1,0 +1,45 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-royal-attack-v3",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "royal-commander-attack",
+        "role": "王城统帅 attack 动画",
+        "description": "Four successive attack poses of the exact same royal commander and the SAME LONG-HAFTED POLEARM from the character reference: indigo and gold armor, teal plumed helmet and teal cape. Keep the long dark shaft and gold axe blade in all four frames, never shorten or replace the polearm. Strict 2 by 2 sprite sheet with four equal square cells, one complete full-body character in each cell; make each character SMALL enough that the entire polearm stays well inside its own cell with generous empty margin on every edge, no crossing between cells. Poses: resting with polearm vertical like reference, lift polearm, thrust polearm diagonally, return to vertical rest. Aligned feet, consistent character proportions and equipment. Original hand-painted fantasy tower defense art. No text, symbols, watermark or cell borders.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 128,
+          "h": 128
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "attack",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 6,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "generated/kingdom-royal-concept-v1/pack/v1/authoring/generated/royal-commander-concept.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

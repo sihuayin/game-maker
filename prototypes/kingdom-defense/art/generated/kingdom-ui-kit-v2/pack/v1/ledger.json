@@ -1,0 +1,59 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-ui-kit-v2",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T08:14:13.000Z",
+  "run": {
+    "wallClockMs": 133218,
+    "byStep": {
+      "image": {
+        "calls": 3,
+        "attempts": 3
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "ui-frame",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 93162,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3153,
+        "outputTokens": 1650,
+        "totalTokens": 4803
+      }
+    },
+    {
+      "step": "image",
+      "target": "ui-plaque",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 130722,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3146,
+        "outputTokens": 1650,
+        "totalTokens": 4796
+      }
+    },
+    {
+      "step": "image",
+      "target": "ui-parchment",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 102613,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3152,
+        "outputTokens": 1650,
+        "totalTokens": 4802
+      }
+    }
+  ]
+}

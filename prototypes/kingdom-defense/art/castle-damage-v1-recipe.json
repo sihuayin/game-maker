@@ -1,0 +1,45 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-castle-damage-v1",
+  "styleRef": "style.json",
+  "referenceImage": "battle-reference-v2.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "animation",
+        "id": "castle-damage",
+        "role": "城堡生命值损坏状态",
+        "description": "Four separate sequential damage states of the exact same castle in the provided castle reference, arranged in a strict 2 by 2 sprite sheet, each cell complete and centered, same camera, footprint, blue flag, door and fixed position: top left intact; top right lightly damaged with subtle cracks and missing stone chips; bottom left seriously damaged with broken battlements and fractured masonry; bottom right devastated with partially collapsed walls and rubble, still identifiable as same castle. Each cell must contain one single castle, no overlap between cells, no smoke or fire obscuring it, no text. Detailed original hand-painted medieval fantasy tower defense game art.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true,
+        "animations": [
+          {
+            "name": "damage",
+            "frames": 4,
+            "sheet": {
+              "columns": 2,
+              "rows": 2
+            },
+            "fps": 1,
+            "loop": false
+          }
+        ]
+      },
+      "source": {
+        "kind": "image",
+        "reference": "../assets/castle.png",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "method": "Rotated collision fixtures, actual arrows, focus/urgent-target transitions, read-only rendering and framewise comparison to 5bc5c440. No human comprehension or phone claim.",
+  "continuations": [
+    {
+      "formation": "bows",
+      "level": 9,
+      "frames": 1800
+    },
+    {
+      "formation": "bows",
+      "level": 7,
+      "frames": 1800
+    },
+    {
+      "formation": "bows",
+      "level": 15,
+      "frames": 1800
+    },
+    {
+      "formation": "mixed",
+      "level": 9,
+      "frames": 1800
+    },
+    {
+      "formation": "mixed",
+      "level": 7,
+      "frames": 1800
+    },
+    {
+      "formation": "mixed",
+      "level": 15,
+      "frames": 1800
+    }
+  ],
+  "checks": [
+    "only current head targets receive aim markers",
+    "same-kind unassigned machine is unmarked",
+    "block marker intersects actual rotated shield geometry",
+    "ordinary versus piercing collision agrees with real damage",
+    "cannon and v1 missile never inherit piercing",
+    "target change and turn omit stale aim, destroyed horn falls back",
+    "urgent infantry retake weapons without misleading part highlight",
+    "markers, notices and reduced-effects renderer never mutate battle",
+    "six prior-release continuations remain framewise exact"
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翡翠谷守卫战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+<header class="topbar">
+  <div class="brand"><span class="crest">✦</span><div><span class="eyebrow">EMERALD VALLEY</span><h1>翡翠谷守卫战</h1></div></div>
+  <div class="stats"><div class="stat"><span class="stat-icon heart">♥</span><div><small>家园生命</small><strong id="lives">10</strong></div></div><div class="stat"><span class="stat-icon coin">●</span><div><small>金币</small><strong id="gold">180</strong></div></div><div class="stat"><span class="stat-icon wave">⚔</span><div><small>当前波次</small><strong id="wave">0 / 4</strong></div></div></div>
+  <div class="top-actions"><button id="pause" class="icon-button" title="暂停" aria-label="暂停">Ⅱ</button><button id="speed" class="icon-button" title="切换速度">1×</button></div>
+</header>
+<main>
+  <div class="scene-heading"><div><div class="chapter" id="chapter">第一关 · 林间小径</div><p id="subtitle">在林地的弯道布防，守住通往家园的道路。</p></div><div class="level-tabs"><button class="level active" data-level="0">Ⅰ <span>林间小径</span></button><button class="level" data-level="1">Ⅱ <span>幽影山道</span></button></div></div>
+  <div class="board-wrap"><canvas id="board" width="1000" height="600" aria-label="塔防地图，点击发光的建造位选择防御塔"></canvas><div class="map-caption"><span class="caption-icon">✦</span><span id="hint">点击地图上的空地，建造你的第一座防御塔</span></div><div id="overlay" class="overlay hidden"><div class="result-card"><div class="result-emblem" id="result-icon">✦</div><h2 id="result-title"></h2><p id="result-text"></p><div class="result-actions"><button id="retry" class="secondary">再试一次</button><button id="next" class="primary">前往下一关 →</button></div></div></div></div>
+  <div class="bottom-bar"><div class="wave-info"><span class="wave-seal">⚔</span><div><small id="wave-label">整装待发</small><strong id="wave-description">建造防御塔，准备迎战第一波</strong></div></div><div class="bottom-actions"><button id="start" class="primary">开始第 1 波 <span>➜</span></button></div></div>
+</main>
+<aside class="sidebar"><div class="side-header"><span class="side-kicker">YOUR DEFENSE</span><h2>防御工坊</h2><p>选择空地后建造防御塔</p></div><div id="selection" class="selection"><div class="empty-selection"><div class="plus-mark">＋</div><strong>选择一块空地</strong><span>点击地图上的金色标记</span></div></div><div class="side-divider"><span>防御图鉴</span></div><div class="tower-guide"><div class="guide-icon seed">✹</div><div><strong>箭塔</strong><p>远程快速射击</p></div><b>60</b></div><div class="tower-guide"><div class="guide-icon berry">✺</div><div><strong>火炮塔</strong><p>炮弹伤害附近敌人</p></div><b>85</b></div><div class="tower-guide"><div class="guide-icon ice">❄</div><div><strong>法师塔</strong><p>魔法攻击并减速敌人</p></div><b>75</b></div><div class="tip"><b>✦ 守卫小贴士</b><p>在道路转弯处建塔，可以让防御塔攻击更长时间。</p></div></aside>
+<footer><span>✦ 守护家园，守护每一片森林</span><span>点击空地建塔 · 击败敌人获取金币</span></footer>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>

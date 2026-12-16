@@ -1,0 +1,31 @@
+{
+  "method": "Generated wx bundle with synthetic saved losses, touch/storage/visibility stubs and actual frame loop. No physical device or human testimony.",
+  "retryNative": [
+    {
+      "width": 568,
+      "adjust": false,
+      "seed": 9876,
+      "ammo": 1
+    },
+    {
+      "width": 568,
+      "adjust": true,
+      "seed": 9876,
+      "ammo": 1
+    },
+    {
+      "width": 667,
+      "adjust": false,
+      "seed": 9876,
+      "ammo": 1
+    },
+    {
+      "width": 667,
+      "adjust": true,
+      "seed": 9876,
+      "ammo": 1
+    }
+  ],
+  "firstShotWall": 9.58,
+  "sawFastMarch": true
+}

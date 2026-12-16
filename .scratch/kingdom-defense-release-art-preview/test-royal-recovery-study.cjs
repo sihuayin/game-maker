@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+let button;const calls=[];
+const world=vm.createContext({document:{createElement:()=>({style:{}}),body:{appendChild:x=>button=x}},drawKingdomUnit:(...args)=>calls.push(args)});
+vm.runInContext(fs.readFileSync(__dirname+'/royal-recovery-study.js','utf8'),world);
+world.drawKingdomUnit('animation/royalunique-attack-4',1,2,-1,96);
+button.onclick();world.drawKingdomUnit('animation/royalunique-attack-4',1,2,-1,96);
+world.drawKingdomUnit('animation/royalunique-attack-3',1,2,1,96);
+world.drawKingdomUnit('animation/siegeunique-attack-4',1,2,-1,96);
+button.onclick();world.drawKingdomUnit('animation/royalunique-attack-4',1,2,-1,96);
+assert.deepEqual(calls.map(c=>c[0]),['animation/royalunique-attack-4','animation/royalunique-attack-2','animation/royalunique-attack-3','animation/siegeunique-attack-4','animation/royalunique-attack-4']);
+assert.deepEqual(calls[1].slice(1),[1,2,-1,96]);
+console.log('Recovery experiment switches only the royal fourth visual pose.');

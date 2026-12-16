@@ -15,7 +15,7 @@ import { masterRatioNotes } from "@game-maker/assets";
 // ⚠️ **图单元的那把尺子**（票 40）：检查点报的数与 `pack` 真发出去的次数**共用它** ——
 //   两处以前各切各的，检查点因此报小了 2.2 倍（11 个 image 源资产 vs 真发的 24 次）。
 import { imageCallsOf, VisualReviewRecordSchema, type AssetRecipe, type ImageCalls } from "@game-maker/contracts";
-import { assertPublishableQa, buildMechanicCoverageReport, buildSiteFailureDelivery, buildSiteSuccessDelivery, deliverySummaryOf, mechanicCoverageSubjectFor, promotePlaytestBaseline, reviewRun, runBuild, runUnderstanding, styleRefOf, tryWriteDelivery, writeMechanicCoverageReport, writeReviewVerdictError, writeVisualReviewRecordToReport, type CreateStep } from "@game-maker/pipeline";
+import { analyzeGameplay, AnalyzeGameplayError, assertPublishableQa, buildMechanicCoverageReport, buildSiteFailureDelivery, buildSiteSuccessDelivery, deliverySummaryOf, mechanicCoverageSubjectFor, promotePlaytestBaseline, reviewRun, runBuild, runUnderstanding, styleRefOf, tryWriteDelivery, writeMechanicCoverageReport, writeReviewVerdictError, writeVisualReviewRecordToReport, type CreateStep } from "@game-maker/pipeline";
 import { inspectDigestLines, inspectObservationOf } from "./inspect-digest.js";
 import { runPlaytestCommand } from "./playtest.js";
 import { runVerifyDeliveryCommand } from "./evidence.js";
@@ -25,7 +25,8 @@ import { runBuildEvidenceManifestCommand } from "./manifest.js";
 const USAGE = `game-maker —— 图片驱动的游戏资源工具链
 
 用法：
-  game-maker create --style <一张参考图> --intent <需求文本 | 需求.md> [--yes] [--style-id <slug>] [--out <目录>] [--concurrency <n>] [--concurrency-image <n>] [--json]
+  game-maker create --style <一张参考图> --intent <需求文本 | 需求.md> [--gameplay-reference <玩法记录.json>] [--yes] [--style-id <slug>] [--out <目录>] [--concurrency <n>] [--concurrency-image <n>] [--json]
+  game-maker analyze-gameplay --gameplay-images <图片清单.json> --intent <需求文本 | 需求.md> [--out <目录>]
   game-maker build  <run 目录> [--reuse-from <packDir>] [--reuse-config <config>] [--out <目录>] [--concurrency <n>] [--concurrency-image <n>] [--json]
   game-maker plan   --design <game-design.json> --visual-world <visual-world.json> [--out <目录>] [--json]
   game-maker pack   --recipe <清单.json> [--reuse-from <packDir>] [--visual-world <visual-world.json>] [--version <n>] [--out <目录>] [--concurrency <n>] [--concurrency-image <n>] [--json]
@@ -122,7 +123,7 @@ export function parseArgs(argv: readonly string[]): Parsed {
   const takesValue = new Set([
     "design", "visual-world", "out", "recipe", "config", "shell", "game-id", "pack", "concurrency", "concurrency-image", "level",
     // 票 16：`create` / `build` 的那几个
-    "style", "intent", "style-id", "version",
+    "style", "intent", "style-id", "version", "gameplay-reference", "gameplay-images",
     // 票 06：`accept` 的可选冻结基准
     "baseline",
     // 票 09（P0-02b）：`site` 的显式 QA 报告（外部包 / 非规范 out 树）
@@ -594,14 +595,48 @@ export async function run(argv: readonly string[], io: CliIo = REAL_IO, deps: Cl
     //   不是异常 —— 打印完之后按这里返回，别的命令保持 0。
     let exitCode: number = EXIT.ok;
     switch (command) {
+      case "analyze-gameplay": {
+        if(typeof flags["gameplay-images"] !== "string" || typeof flags.intent !== "string")
+          throw new CommandError("usage", "analyze-gameplay 需要 --gameplay-images <图片清单.json> 和 --intent <需求>");
+        const file=path.resolve(cwd,flags["gameplay-images"]);
+        let images: Parameters<typeof analyzeGameplay>[0]["images"];
+        try { images=JSON.parse(fs.readFileSync(file,"utf8")); }
+        catch(e) { throw new CommandError("invalid",`读不出玩法图片清单：${file}（${e instanceof Error ? e.message : String(e)}）`); }
+        if(!Array.isArray(images)) throw new CommandError("invalid","玩法图片清单必须是数组。");
+        let analyzed:Awaited<ReturnType<typeof analyzeGameplay>>;
+        try {analyzed=await analyzeGameplay({images,requirement:readRequirement(cwd,flags.intent),transport,cwd,...up});}
+        catch(e) {if(e instanceof AnalyzeGameplayError)throw new CommandError(e.kind,e.message,{ledger:ledgerOfError(e)});throw e;}
+        const parent=path.join(outRoot,"reference-gameplay");fs.mkdirSync(parent,{recursive:true});
+        const staging=fs.mkdtempSync(path.join(parent,'.building-'));
+        fs.writeFileSync(path.join(staging,"reference-gameplay.json"),JSON.stringify(analyzed.record,null,2)+"\n");
+        fs.writeFileSync(path.join(staging,"ledger.json"),JSON.stringify(analyzed.ledger,null,2)+"\n");
+        let index=1,dir='';
+        while(true){
+          dir=path.join(parent,`v${index++}`);
+          try {fs.mkdirSync(dir);break;} catch(e) {if((e as NodeJS.ErrnoException).code!=='EEXIST')throw e;}
+        }
+        // Replace the empty reservation with the complete directory in one rename.
+        try {fs.renameSync(staging,dir);}
+        catch(e) {throw new CommandError('invalid',`玩法分析输出未完成；现场保留在 ${staging} 和 ${dir}：${e instanceof Error?e.message:String(e)}`);}
+        const record=path.join(dir,"reference-gameplay.json"),ledger=path.join(dir,"ledger.json");
+        result={command:"analyze-gameplay",summary:["玩法分析已生成；假设均待用户确认。",`记录：${path.relative(outRoot,record)}`,`调用记录：${path.relative(outRoot,ledger)}`],data:{record:path.relative(outRoot,record),ledger:path.relative(outRoot,ledger)},artifacts:[{path:path.relative(outRoot,record),kind:"reference-gameplay"},{path:path.relative(outRoot,ledger),kind:"ledger"}]};
+        break;
+      }
       case "create": {
         // ⚠️ **两段的第一段**（票 16 的 Q1/Q2/Q6/Q8）：跑到清单为止就停（除非 `--yes`）。
         if (typeof flags.style !== "string") throw new CommandError("usage", "create 需要 --style <一张参考图>");
         if (typeof flags.intent !== "string") throw new CommandError("usage", "create 需要 --intent <需求文本 | 需求.md>");
         const requirement = readRequirement(cwd, flags.intent);
+        let gameplayReference: {mode:"required";record:unknown} | undefined;
+        if(typeof flags["gameplay-reference"] === "string") {
+          const file = path.resolve(cwd,flags["gameplay-reference"]);
+          try { gameplayReference={mode:"required",record:JSON.parse(fs.readFileSync(file,"utf8"))}; }
+          catch(e) { throw new CommandError("invalid",`读不出玩法分析记录：${file}（${e instanceof Error ? e.message : String(e)}）`); }
+        }
         const imgForPlan = resolveImageTransport({ env, cwd });
         const understanding = await runUnderstanding({
           outRoot, requirement, transport, cwd, ...up,
+          ...(gameplayReference ? {gameplayReference} : {}),
           ...(imgForPlan.transport ? { imageTransport: imgForPlan.transport } : {}),
           // ⚠️ 恰好一张（票 16 的 Q4）：契约是复数、而**实现推到第一阶段之后**（票 26）——
           //   多张会被 `parseArgs` 当「同一个选项给两次」拒掉。

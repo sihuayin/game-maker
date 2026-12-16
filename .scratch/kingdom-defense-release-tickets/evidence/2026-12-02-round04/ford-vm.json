@@ -1,0 +1,2491 @@
+{
+  "historicGameRevision": "61ec241fe5a757d712516ed95aece8394bfe892d",
+  "currentHead": "7b50bd0a633f872464268a1287429922a183e15e",
+  "sourceSha256": {
+    "prototypes/homestead/wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "prototypes/homestead/collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "prototypes/homestead/enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "prototypes/homestead/home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "prototypes/homestead/core/combat-rules.js": "237ee1413571d4dd9b23876538d1c65c5e972e158cd606c38a4a07589f646d9d",
+    "prototypes/homestead/core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "prototypes/homestead/core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "prototypes/homestead/core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "prototypes/homestead/core/outcome-rules.js": "ff6e3b1cfdb6cdb1c4317bc941cd2ef33bfc8f57d5adc7784a4ab637034271e5",
+    "prototypes/homestead/core/enemy-rules.js": "020cda34734e4e541117cd617f8d0327795f6da2bc5df73861806b8427c531ad",
+    "prototypes/homestead/core/tower-fire.js": "cd334babd156718f8fe7cfc695f00b368c94d5e9fbc5cbd499f89bded1a93f96",
+    "prototypes/homestead/core/barracks-rules.js": "1feb7e4b227a386a02c186c4037b2c7b98c9f9c068691b5a0b14762b7deed623",
+    "prototypes/homestead/core/game-runtime.js": "d767010ba83cfa4595d76b66b4f5ab906f2fd9aa19262f008369199704a6254e",
+    "prototypes/homestead/canvas-hud.js": "cfdb653aaf58f4d56c50a06d4b6caa65c284562929ba36ca7486ce26268d274c",
+    "prototypes/kingdom-defense/touch-controls.js": "d502313fb8d2b9ce7036624a05a3133bc0acd61b1b9d0b1b9cb4e9f1cac684ca",
+    "prototypes/kingdom-defense/scene-details.js": "42a274773fa795fc8dbba17463bf499d31eaffb09e9911c8be2c8711f64ac29e",
+    "prototypes/kingdom-defense/kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84",
+    "prototypes/kingdom-defense/kingdom-hud.js": "43aa3ab4be5955ff80c3f8a6ae4f502b4e6ac38751b4c966377b981dc2bf823f",
+    "prototypes/kingdom-defense/kingdom-loot-motion.js": "cda60cca30a3bd21ba6709cea2ef00bbd6bc88b5571bf02348b95808a4ad678a",
+    "prototypes/kingdom-defense/kingdom-assets.js": "0d000e16342eade139bf98e038dae01fbc23e338e15ede29ef6821934e26a6be",
+    "prototypes/kingdom-defense/ford-decision-rules.js": "2e32123d56cef52801609808bba0271dcee525ecf047186efec83593be04910a",
+    "prototypes/kingdom-defense/game.js": "bec63915b3475fc35ab1163669629d79ab84c1932a8dee027b1b7663016562b3"
+  },
+  "scriptSha256": "acd6c433930372cb6c1743b783877151f7c4a7226611b48b1f05bbf7a3cfecaf",
+  "configSha256": "d67e6a4fd91f196e5341a3fda36bf16818258f10d187bebb33530a3f6a554d32",
+  "limitations": "历史 game.js 与当前共享引擎、HUD 和配置；程序模拟画布指针，非真人或真机；查看墙钟模拟 0.5 秒。",
+  "rows": [
+    {
+      "speed": 1,
+      "timing": "early",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "early",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "ready",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "ready",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "late",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 9,
+        "locked": {
+          "north": 4,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 9
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "north": 4
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "late",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 10
+        }
+      },
+      "kills": 10,
+      "lives": 7,
+      "leaks": {
+        "north": 3
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "none",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "none",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "return",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.300000000000033,
+      "reopenedAt": 9.800000000000058,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 1,
+      "timing": "return",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.05000000000003,
+      "reopenedAt": 9.550000000000054,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "early",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "early",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 0,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 13,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 13
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "south": 4
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "ready",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "ready",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "late",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 9,
+        "locked": {
+          "north": 4,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 9
+        }
+      },
+      "kills": 9,
+      "lives": 6,
+      "leaks": {
+        "north": 4
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "late",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 11.250000000000139,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 10,
+        "locked": {
+          "north": 3,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 10
+        }
+      },
+      "kills": 10,
+      "lives": 7,
+      "leaks": {
+        "north": 3
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "none",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "none",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": null,
+      "returnedAt": null,
+      "reopenedAt": null,
+      "viewingSimulationSeconds": 0,
+      "opening": null,
+      "confirmation": null,
+      "result": {
+        "route": "north",
+        "used": false,
+        "result": null
+      },
+      "kills": 0,
+      "lives": 0,
+      "leaks": {
+        "north": 10
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "return",
+      "version": "historic",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.300000000000033,
+      "reopenedAt": 9.800000000000058,
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    },
+    {
+      "speed": 2,
+      "timing": "return",
+      "version": "current",
+      "before": "{\"queue\":[{\"id\":\"brute\",\"delay\":0.62},{\"id\":\"brute\",\"delay\":5.92},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.1800000000000006},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0.17999999999999972},{\"id\":\"goblin\",\"delay\":0}],\"coins\":210,\"lives\":10,\"route\":\"north\",\"clock\":0}",
+      "openedAt": 9.05000000000003,
+      "returnedAt": 9.05000000000003,
+      "reopenedAt": 9.550000000000054,
+      "viewingSimulationSeconds": 0,
+      "opening": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "confirmation": {
+        "movable": 11,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        }
+      },
+      "result": {
+        "route": "south",
+        "used": true,
+        "result": {
+          "route": "south",
+          "count": 11
+        }
+      },
+      "kills": 11,
+      "lives": 8,
+      "leaks": {
+        "north": 2
+      }
+    }
+  ],
+  "thirdRows": [
+    {
+      "speed": 1,
+      "version": "historic",
+      "before": {
+        "coins": 357,
+        "lives": 8,
+        "queue": [
+          {
+            "id": "goblin",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "goblin",
+            "delay": 0.28000000000000025
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.27
+          },
+          {
+            "id": "raider",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "raider",
+            "delay": 0.3700000000000001
+          },
+          {
+            "id": "raider",
+            "delay": 0.11000000000000032
+          },
+          {
+            "id": "raider",
+            "route": "south",
+            "delay": 0.2599999999999998
+          },
+          {
+            "id": "raider",
+            "delay": 0.6399999999999997
+          },
+          {
+            "id": "brute",
+            "delay": 0.22000000000000064
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.33999999999999986
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0
+          }
+        ],
+        "enemies": [
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 94.5,
+            "slow": -2.0999999999999974,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 73.75,
+              "y": 253
+            },
+            "previousDistance": 93.75,
+            "walkTime": 2.0999999999999974,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 78,
+            "slow": -1.733333333333332,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 57.25,
+              "y": 253
+            },
+            "previousDistance": 77.25,
+            "walkTime": 1.733333333333332,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 61.5,
+            "slow": -1.3666666666666667,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 40.75,
+              "y": 253
+            },
+            "previousDistance": 60.75,
+            "walkTime": 1.3666666666666667,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 45,
+            "slow": -1.0000000000000013,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 24.25,
+              "y": 253
+            },
+            "previousDistance": 44.25,
+            "walkTime": 1.0000000000000013,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 28.5,
+            "slow": -0.6333333333333336,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 7.75,
+              "y": 253
+            },
+            "previousDistance": 27.75,
+            "walkTime": 0.6333333333333336,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "掠夺者",
+              "sprite": "raider",
+              "hp": 95,
+              "speed": 56,
+              "reward": 17,
+              "walk": {
+                "frames": [
+                  "animation/raider-walk-1",
+                  "animation/raider-walk-2",
+                  "animation/raider-walk-3",
+                  "animation/raider-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 95,
+            "max": 95,
+            "d": 19.6,
+            "slow": -0.35,
+            "facing": 1,
+            "route": "south",
+            "previous": {
+              "x": -1.3333333333333321,
+              "y": 253
+            },
+            "previousDistance": 18.666666666666668,
+            "walkTime": 0.35,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 11.25,
+            "slow": -0.24999999999999997,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": -9.5,
+              "y": 253
+            },
+            "previousDistance": 10.5,
+            "walkTime": 0.24999999999999997,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          }
+        ],
+        "view": {
+          "route": "north",
+          "next": "south",
+          "available": true,
+          "preparing": false,
+          "fixed": {
+            "north": 0,
+            "south": 4
+          },
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "movable": 17,
+          "repairTarget": null,
+          "result": null,
+          "used": false,
+          "timing": null,
+          "campaignTiming": false,
+          "training": true,
+          "guided": false,
+          "intro": false,
+          "introSecondWave": false,
+          "timingLesson": false,
+          "choosing": false,
+          "keptOriginal": false,
+          "waitingForHeavy": false,
+          "introWaiting": false,
+          "trialStage": null,
+          "trialFinal": false,
+          "preview": false,
+          "first": null,
+          "heavy": 0,
+          "armor": 0
+        }
+      },
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "confirmation": {
+        "route": "north",
+        "next": "south",
+        "available": true,
+        "preparing": false,
+        "fixed": {
+          "north": 0,
+          "south": 4
+        },
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "movable": 17,
+        "repairTarget": null,
+        "result": null,
+        "used": false,
+        "timing": null,
+        "campaignTiming": false,
+        "training": true,
+        "guided": false,
+        "intro": false,
+        "introSecondWave": false,
+        "timingLesson": false,
+        "choosing": false,
+        "keptOriginal": false,
+        "waitingForHeavy": false,
+        "introWaiting": false,
+        "trialStage": null,
+        "trialFinal": false,
+        "preview": true,
+        "first": null,
+        "heavy": 0,
+        "armor": 0
+      },
+      "after": {
+        "result": {
+          "route": "south",
+          "count": 17
+        },
+        "active": [
+          "south"
+        ],
+        "queued": [
+          "south",
+          "south",
+          "south"
+        ]
+      },
+      "kills": 10,
+      "lives": 0,
+      "leaks": {
+        "south": 8
+      }
+    },
+    {
+      "speed": 1,
+      "version": "current",
+      "before": {
+        "coins": 357,
+        "lives": 8,
+        "queue": [
+          {
+            "id": "goblin",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "goblin",
+            "delay": 0.28000000000000025
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.27
+          },
+          {
+            "id": "raider",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "raider",
+            "delay": 0.3700000000000001
+          },
+          {
+            "id": "raider",
+            "delay": 0.11000000000000032
+          },
+          {
+            "id": "raider",
+            "route": "south",
+            "delay": 0.2599999999999998
+          },
+          {
+            "id": "raider",
+            "delay": 0.6399999999999997
+          },
+          {
+            "id": "brute",
+            "delay": 0.22000000000000064
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.33999999999999986
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0
+          }
+        ],
+        "enemies": [
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 94.5,
+            "slow": -2.0999999999999974,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 73.75,
+              "y": 253
+            },
+            "previousDistance": 93.75,
+            "walkTime": 2.0999999999999974,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 78,
+            "slow": -1.733333333333332,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 57.25,
+              "y": 253
+            },
+            "previousDistance": 77.25,
+            "walkTime": 1.733333333333332,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 61.5,
+            "slow": -1.3666666666666667,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 40.75,
+              "y": 253
+            },
+            "previousDistance": 60.75,
+            "walkTime": 1.3666666666666667,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 45,
+            "slow": -1.0000000000000013,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 24.25,
+              "y": 253
+            },
+            "previousDistance": 44.25,
+            "walkTime": 1.0000000000000013,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 28.5,
+            "slow": -0.6333333333333336,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 7.75,
+              "y": 253
+            },
+            "previousDistance": 27.75,
+            "walkTime": 0.6333333333333336,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "掠夺者",
+              "sprite": "raider",
+              "hp": 95,
+              "speed": 56,
+              "reward": 17,
+              "walk": {
+                "frames": [
+                  "animation/raider-walk-1",
+                  "animation/raider-walk-2",
+                  "animation/raider-walk-3",
+                  "animation/raider-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 95,
+            "max": 95,
+            "d": 19.6,
+            "slow": -0.35,
+            "facing": 1,
+            "route": "south",
+            "previous": {
+              "x": -1.3333333333333321,
+              "y": 253
+            },
+            "previousDistance": 18.666666666666668,
+            "walkTime": 0.35,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 11.25,
+            "slow": -0.24999999999999997,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": -9.5,
+              "y": 253
+            },
+            "previousDistance": 10.5,
+            "walkTime": 0.24999999999999997,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          }
+        ],
+        "view": {
+          "route": "north",
+          "next": "south",
+          "available": true,
+          "preparing": false,
+          "fixed": {
+            "north": 0,
+            "south": 4
+          },
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "movable": 17,
+          "repairTarget": null,
+          "result": null,
+          "used": false,
+          "timing": null,
+          "campaignTiming": false,
+          "training": true,
+          "guided": false,
+          "intro": false,
+          "introSecondWave": false,
+          "timingLesson": false,
+          "choosing": false,
+          "keptOriginal": false,
+          "waitingForHeavy": false,
+          "introWaiting": false,
+          "trialStage": null,
+          "trialFinal": false,
+          "preview": false,
+          "first": null,
+          "heavy": 0,
+          "armor": 0
+        }
+      },
+      "viewingSimulationSeconds": 0,
+      "confirmation": {
+        "route": "north",
+        "next": "south",
+        "available": true,
+        "preparing": false,
+        "fixed": {
+          "north": 0,
+          "south": 4
+        },
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "movable": 17,
+        "repairTarget": null,
+        "result": null,
+        "used": false,
+        "timing": null,
+        "campaignTiming": false,
+        "training": true,
+        "guided": false,
+        "intro": false,
+        "introSecondWave": false,
+        "timingLesson": false,
+        "choosing": false,
+        "keptOriginal": false,
+        "waitingForHeavy": false,
+        "introWaiting": false,
+        "trialStage": null,
+        "trialFinal": false,
+        "preview": false,
+        "first": null,
+        "heavy": 0,
+        "armor": 0
+      },
+      "after": {
+        "result": {
+          "route": "south",
+          "count": 17
+        },
+        "active": [
+          "south"
+        ],
+        "queued": [
+          "south",
+          "south",
+          "south"
+        ]
+      },
+      "kills": 10,
+      "lives": 0,
+      "leaks": {
+        "south": 8
+      }
+    },
+    {
+      "speed": 2,
+      "version": "historic",
+      "before": {
+        "coins": 357,
+        "lives": 8,
+        "queue": [
+          {
+            "id": "goblin",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "goblin",
+            "delay": 0.28000000000000025
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.27
+          },
+          {
+            "id": "raider",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "raider",
+            "delay": 0.3700000000000001
+          },
+          {
+            "id": "raider",
+            "delay": 0.11000000000000032
+          },
+          {
+            "id": "raider",
+            "route": "south",
+            "delay": 0.2599999999999998
+          },
+          {
+            "id": "raider",
+            "delay": 0.6399999999999997
+          },
+          {
+            "id": "brute",
+            "delay": 0.22000000000000064
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.33999999999999986
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0
+          }
+        ],
+        "enemies": [
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 94.5,
+            "slow": -2.0999999999999974,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 73.75,
+              "y": 253
+            },
+            "previousDistance": 93.75,
+            "walkTime": 2.0999999999999974,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 78,
+            "slow": -1.733333333333332,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 57.25,
+              "y": 253
+            },
+            "previousDistance": 77.25,
+            "walkTime": 1.733333333333332,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 61.5,
+            "slow": -1.3666666666666667,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 40.75,
+              "y": 253
+            },
+            "previousDistance": 60.75,
+            "walkTime": 1.3666666666666667,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 45,
+            "slow": -1.0000000000000013,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 24.25,
+              "y": 253
+            },
+            "previousDistance": 44.25,
+            "walkTime": 1.0000000000000013,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 28.5,
+            "slow": -0.6333333333333336,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 7.75,
+              "y": 253
+            },
+            "previousDistance": 27.75,
+            "walkTime": 0.6333333333333336,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "掠夺者",
+              "sprite": "raider",
+              "hp": 95,
+              "speed": 56,
+              "reward": 17,
+              "walk": {
+                "frames": [
+                  "animation/raider-walk-1",
+                  "animation/raider-walk-2",
+                  "animation/raider-walk-3",
+                  "animation/raider-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 95,
+            "max": 95,
+            "d": 19.6,
+            "slow": -0.35,
+            "facing": 1,
+            "route": "south",
+            "previous": {
+              "x": -1.3333333333333321,
+              "y": 253
+            },
+            "previousDistance": 18.666666666666668,
+            "walkTime": 0.35,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 11.25,
+            "slow": -0.24999999999999997,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": -9.5,
+              "y": 253
+            },
+            "previousDistance": 10.5,
+            "walkTime": 0.24999999999999997,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          }
+        ],
+        "view": {
+          "route": "north",
+          "next": "south",
+          "available": true,
+          "preparing": false,
+          "fixed": {
+            "north": 0,
+            "south": 4
+          },
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "movable": 17,
+          "repairTarget": null,
+          "result": null,
+          "used": false,
+          "timing": null,
+          "campaignTiming": false,
+          "training": true,
+          "guided": false,
+          "intro": false,
+          "introSecondWave": false,
+          "timingLesson": false,
+          "choosing": false,
+          "keptOriginal": false,
+          "waitingForHeavy": false,
+          "introWaiting": false,
+          "trialStage": null,
+          "trialFinal": false,
+          "preview": false,
+          "first": null,
+          "heavy": 0,
+          "armor": 0
+        }
+      },
+      "viewingSimulationSeconds": 0.24999999999999997,
+      "confirmation": {
+        "route": "north",
+        "next": "south",
+        "available": true,
+        "preparing": false,
+        "fixed": {
+          "north": 0,
+          "south": 4
+        },
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "movable": 17,
+        "repairTarget": null,
+        "result": null,
+        "used": false,
+        "timing": null,
+        "campaignTiming": false,
+        "training": true,
+        "guided": false,
+        "intro": false,
+        "introSecondWave": false,
+        "timingLesson": false,
+        "choosing": false,
+        "keptOriginal": false,
+        "waitingForHeavy": false,
+        "introWaiting": false,
+        "trialStage": null,
+        "trialFinal": false,
+        "preview": true,
+        "first": null,
+        "heavy": 0,
+        "armor": 0
+      },
+      "after": {
+        "result": {
+          "route": "south",
+          "count": 17
+        },
+        "active": [
+          "south"
+        ],
+        "queued": [
+          "south",
+          "south",
+          "south"
+        ]
+      },
+      "kills": 10,
+      "lives": 0,
+      "leaks": {
+        "south": 8
+      }
+    },
+    {
+      "speed": 2,
+      "version": "current",
+      "before": {
+        "coins": 357,
+        "lives": 8,
+        "queue": [
+          {
+            "id": "goblin",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "goblin",
+            "delay": 0.28000000000000025
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.27
+          },
+          {
+            "id": "raider",
+            "delay": 0.36999999999999966
+          },
+          {
+            "id": "raider",
+            "delay": 0.3700000000000001
+          },
+          {
+            "id": "raider",
+            "delay": 0.11000000000000032
+          },
+          {
+            "id": "raider",
+            "route": "south",
+            "delay": 0.2599999999999998
+          },
+          {
+            "id": "raider",
+            "delay": 0.6399999999999997
+          },
+          {
+            "id": "brute",
+            "delay": 0.22000000000000064
+          },
+          {
+            "id": "goblin",
+            "route": "south",
+            "delay": 0.33999999999999986
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0.41999999999999993
+          },
+          {
+            "id": "goblin",
+            "delay": 0
+          }
+        ],
+        "enemies": [
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 94.5,
+            "slow": -2.0999999999999974,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 73.75,
+              "y": 253
+            },
+            "previousDistance": 93.75,
+            "walkTime": 2.0999999999999974,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 78,
+            "slow": -1.733333333333332,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 57.25,
+              "y": 253
+            },
+            "previousDistance": 77.25,
+            "walkTime": 1.733333333333332,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 61.5,
+            "slow": -1.3666666666666667,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 40.75,
+              "y": 253
+            },
+            "previousDistance": 60.75,
+            "walkTime": 1.3666666666666667,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 45,
+            "slow": -1.0000000000000013,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 24.25,
+              "y": 253
+            },
+            "previousDistance": 44.25,
+            "walkTime": 1.0000000000000013,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 28.5,
+            "slow": -0.6333333333333336,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": 7.75,
+              "y": 253
+            },
+            "previousDistance": 27.75,
+            "walkTime": 0.6333333333333336,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "掠夺者",
+              "sprite": "raider",
+              "hp": 95,
+              "speed": 56,
+              "reward": 17,
+              "walk": {
+                "frames": [
+                  "animation/raider-walk-1",
+                  "animation/raider-walk-2",
+                  "animation/raider-walk-3",
+                  "animation/raider-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 95,
+            "max": 95,
+            "d": 19.6,
+            "slow": -0.35,
+            "facing": 1,
+            "route": "south",
+            "previous": {
+              "x": -1.3333333333333321,
+              "y": 253
+            },
+            "previousDistance": 18.666666666666668,
+            "walkTime": 0.35,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          },
+          {
+            "a": {
+              "name": "哥布林",
+              "sprite": "goblin",
+              "hp": 39,
+              "speed": 45,
+              "reward": 12,
+              "walk": {
+                "frames": [
+                  "animation/goblin-walk-1",
+                  "animation/goblin-walk-2",
+                  "animation/goblin-walk-3",
+                  "animation/goblin-walk-4"
+                ],
+                "fps": 6
+              },
+              "damage": 8,
+              "attackInterval": 1
+            },
+            "hp": 39,
+            "max": 39,
+            "d": 11.25,
+            "slow": -0.24999999999999997,
+            "facing": 1,
+            "route": "north",
+            "gateControlled": true,
+            "previous": {
+              "x": -9.5,
+              "y": 253
+            },
+            "previousDistance": 10.5,
+            "walkTime": 0.24999999999999997,
+            "slowFactor": 1,
+            "hurt": 0,
+            "attackTime": 0
+          }
+        ],
+        "view": {
+          "route": "north",
+          "next": "south",
+          "available": true,
+          "preparing": false,
+          "fixed": {
+            "north": 0,
+            "south": 4
+          },
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "movable": 17,
+          "repairTarget": null,
+          "result": null,
+          "used": false,
+          "timing": null,
+          "campaignTiming": false,
+          "training": true,
+          "guided": false,
+          "intro": false,
+          "introSecondWave": false,
+          "timingLesson": false,
+          "choosing": false,
+          "keptOriginal": false,
+          "waitingForHeavy": false,
+          "introWaiting": false,
+          "trialStage": null,
+          "trialFinal": false,
+          "preview": false,
+          "first": null,
+          "heavy": 0,
+          "armor": 0
+        }
+      },
+      "viewingSimulationSeconds": 0,
+      "confirmation": {
+        "route": "north",
+        "next": "south",
+        "available": true,
+        "preparing": false,
+        "fixed": {
+          "north": 0,
+          "south": 4
+        },
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "movable": 17,
+        "repairTarget": null,
+        "result": null,
+        "used": false,
+        "timing": null,
+        "campaignTiming": false,
+        "training": true,
+        "guided": false,
+        "intro": false,
+        "introSecondWave": false,
+        "timingLesson": false,
+        "choosing": false,
+        "keptOriginal": false,
+        "waitingForHeavy": false,
+        "introWaiting": false,
+        "trialStage": null,
+        "trialFinal": false,
+        "preview": false,
+        "first": null,
+        "heavy": 0,
+        "armor": 0
+      },
+      "after": {
+        "result": {
+          "route": "south",
+          "count": 17
+        },
+        "active": [
+          "south"
+        ],
+        "queued": [
+          "south",
+          "south",
+          "south"
+        ]
+      },
+      "kills": 10,
+      "lives": 0,
+      "leaks": {
+        "south": 8
+      }
+    }
+  ]
+}

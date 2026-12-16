@@ -1,0 +1,469 @@
+{
+  "format": "machine-duel-feedback-browser-observation/1",
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/machine-duel-feedback-prototype.html",
+  "sourceSha256": "b7492f61b657c7936829481fe4b3b93fdf4821eac8bfbd6d6a0fb9676d5b8e02",
+  "modelSha256": "dfb658182e0a14d1cca9c9736365afceaa4866e46a814e1c302353b3c63b8c1a",
+  "method": "Real in-app browser UI. Visible clicks, preparation, target switches, pause/resume, 0.5-second stepping, actual rendered screenshots and DOM-backed layout reads. No hidden game-state access or browser-side state injection.",
+  "dilemma": {
+    "initialConditionsVisible": {
+      "hull": 360,
+      "hullMax": 1400,
+      "lastPodHp": 66,
+      "spawnIn": 1.8,
+      "fireIn": 4.8,
+      "otherPartsDestroyed": true
+    },
+    "holdHull": {
+      "seconds": 4.06,
+      "leaks": 0,
+      "castleHits": 0,
+      "summoned": 2,
+      "podsBroken": 0,
+      "machinesKilled": 1
+    },
+    "podsFirst": {
+      "seconds": 5.86,
+      "leaks": 0,
+      "castleHits": 1,
+      "summoned": 0,
+      "podsBroken": 1,
+      "machinesKilled": 1
+    },
+    "sameBuildRetryPreservesScenario": true,
+    "outcomesObservedAndDownloaded": true
+  },
+  "fullSiege": {
+    "build": "fan-split",
+    "investment": "helper",
+    "initialPriority": "pods",
+    "seconds": 17.94,
+    "leaks": 0,
+    "castleHits": 3,
+    "summoned": 14,
+    "podsBroken": 3,
+    "machinesKilled": 1,
+    "factsObserved": [
+      "One pod destroyed while two remained alive.",
+      "Destroyed pod readout changed to stopped and its visual socket became a wreck.",
+      "Live pods showed independent HP and decreasing next-spawn times.",
+      "Shield shards remained after destruction.",
+      "Projectile traces and split paths were visually inspected at paused steps."
+    ]
+  },
+  "responsive": [
+    {
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "gameRect": {
+        "x": 9,
+        "y": 6,
+        "width": 649,
+        "height": 355
+      },
+      "arenaHeight": 198,
+      "podReadoutHeight": 37,
+      "preparationVisible": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "gameRect": {
+        "x": 9,
+        "y": 6,
+        "width": 550,
+        "height": 300
+      },
+      "targetButtonWidth": 82,
+      "targetButtonHeight": 39,
+      "stoppedAndLivePodsVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "gameRect": {
+        "x": 9,
+        "y": 81.390625,
+        "width": 372,
+        "height": 605
+      },
+      "targetButtonWidth": 172.5,
+      "targetButtonHeight": 42,
+      "stoppedAndLivePodsVisible": true
+    }
+  ],
+  "notes": [
+    "The two dilemma outcomes were played from preparation with target chosen before first shot.",
+    "The scenario is explicitly labeled as a preset, not presented as a naturally reached campaign state.",
+    "Exact full-siege numeric equivalence to the previous page was established by the standalone probe, not inferred from screenshots.",
+    "Additional audio cues were added after the dilemma/full-siege screenshot observations and are included in the later four-wave browser smoke run."
+  ],
+  "limits": [
+    "No human judgment yet on whether feedback is clearer or more enjoyable.",
+    "This preset favors direct hull attack on castle damage when helper can catch the two spawned soldiers; no claim of two equally optimal strategies.",
+    "No real WeChat device performance, ads or retention validation."
+  ],
+  "campaign": {
+    "version": "machine-duel-feedback/1",
+    "barrel": "fan",
+    "core": "split",
+    "evolved": true,
+    "investment": "helper",
+    "phase": "won",
+    "lives": 8,
+    "clock": 54.22,
+    "stats": {
+      "kills": 77,
+      "leaks": 1,
+      "damage": 8232,
+      "shots": 77,
+      "projectiles": 515,
+      "hits": 553,
+      "returnHits": 0,
+      "fragmentHits": 264,
+      "pierceExtraHits": 0,
+      "maxShotKills": 5,
+      "helperKills": 14,
+      "helperDamage": 1142,
+      "castleHits": 5,
+      "partsBroken": 11,
+      "podsBroken": 9,
+      "machinesKilled": 4,
+      "summoned": 18,
+      "shieldDamage": 710,
+      "hullDamage": 2470,
+      "podDamage": 1162,
+      "multiPartShots": 22,
+      "backHullHits": 25,
+      "fragmentPartHits": 119
+    },
+    "results": [
+      {
+        "wave": 1,
+        "name": "单管机炮",
+        "barrel": null,
+        "core": null,
+        "evolved": false,
+        "investment": null,
+        "priority": "pods",
+        "lives": 13,
+        "seconds": 12.74,
+        "stats": {
+          "kills": 4,
+          "leaks": 1,
+          "damage": 378,
+          "shots": 21,
+          "projectiles": 21,
+          "hits": 21,
+          "returnHits": 0,
+          "fragmentHits": 0,
+          "pierceExtraHits": 0,
+          "maxShotKills": 1,
+          "helperKills": 0,
+          "helperDamage": 0,
+          "castleHits": 0,
+          "partsBroken": 1,
+          "podsBroken": 1,
+          "machinesKilled": 1,
+          "summoned": 1,
+          "shieldDamage": 0,
+          "hullDamage": 180,
+          "podDamage": 58,
+          "multiPartShots": 0,
+          "backHullHits": 0,
+          "fragmentPartHits": 0
+        },
+        "machine": {
+          "name": "投兵小车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m1-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m1-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 1,
+              "spawnIn": 2.28,
+              "destroyedAt": 2.32
+            }
+          ]
+        }
+      },
+      {
+        "wave": 2,
+        "name": "三联散射炮",
+        "barrel": "fan",
+        "core": null,
+        "evolved": false,
+        "investment": null,
+        "priority": "pods",
+        "lives": 12,
+        "seconds": 15.26,
+        "stats": {
+          "kills": 10,
+          "leaks": 0,
+          "damage": 994,
+          "shots": 21,
+          "projectiles": 63,
+          "hits": 59,
+          "returnHits": 0,
+          "fragmentHits": 0,
+          "pierceExtraHits": 0,
+          "maxShotKills": 2,
+          "helperKills": 0,
+          "helperDamage": 0,
+          "castleHits": 1,
+          "partsBroken": 3,
+          "podsBroken": 2,
+          "machinesKilled": 1,
+          "summoned": 0,
+          "shieldDamage": 210,
+          "hullDamage": 340,
+          "podDamage": 144,
+          "multiPartShots": 2,
+          "backHullHits": 0,
+          "fragmentPartHits": 0
+        },
+        "machine": {
+          "name": "盾板运输车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m7-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m7-shield",
+              "kind": "shield",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 17.66
+            },
+            {
+              "id": "m7-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.1,
+              "destroyedAt": 14.04
+            },
+            {
+              "id": "m7-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.14,
+              "destroyedAt": 14.8
+            }
+          ]
+        }
+      },
+      {
+        "wave": 3,
+        "name": "蜂群三联炮",
+        "barrel": "fan",
+        "core": "split",
+        "evolved": false,
+        "investment": "helper",
+        "priority": "pods",
+        "lives": 11,
+        "seconds": 8.28,
+        "stats": {
+          "kills": 22,
+          "leaks": 0,
+          "damage": 1650,
+          "shots": 11,
+          "projectiles": 93,
+          "hits": 115,
+          "returnHits": 0,
+          "fragmentHits": 57,
+          "pierceExtraHits": 0,
+          "maxShotKills": 4,
+          "helperKills": 10,
+          "helperDamage": 423,
+          "castleHits": 1,
+          "partsBroken": 3,
+          "podsBroken": 3,
+          "machinesKilled": 1,
+          "summoned": 3,
+          "shieldDamage": 0,
+          "hullDamage": 550,
+          "podDamage": 330,
+          "multiPartShots": 7,
+          "backHullHits": 7,
+          "fragmentPartHits": 26
+        },
+        "machine": {
+          "name": "三舱运兵车",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m18-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m18-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 1,
+              "spawnIn": 1.54,
+              "destroyedAt": 30.86
+            },
+            {
+              "id": "m18-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 2,
+              "spawnIn": 0.64,
+              "destroyedAt": 35.56
+            },
+            {
+              "id": "m18-pod2",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": 0.14,
+              "destroyedAt": 30.86
+            }
+          ]
+        }
+      },
+      {
+        "wave": 4,
+        "name": "五联蜂群堡垒",
+        "barrel": "fan",
+        "core": "split",
+        "evolved": true,
+        "investment": "helper",
+        "priority": "pods",
+        "lives": 8,
+        "seconds": 17.94,
+        "stats": {
+          "kills": 41,
+          "leaks": 0,
+          "damage": 5210,
+          "shots": 24,
+          "projectiles": 338,
+          "hits": 358,
+          "returnHits": 0,
+          "fragmentHits": 207,
+          "pierceExtraHits": 0,
+          "maxShotKills": 5,
+          "helperKills": 4,
+          "helperDamage": 719,
+          "castleHits": 3,
+          "partsBroken": 4,
+          "podsBroken": 3,
+          "machinesKilled": 1,
+          "summoned": 14,
+          "shieldDamage": 500,
+          "hullDamage": 1400,
+          "podDamage": 630,
+          "multiPartShots": 13,
+          "backHullHits": 18,
+          "fragmentPartHits": 93
+        },
+        "machine": {
+          "name": "铁脊攻城机",
+          "hp": 0,
+          "dead": true,
+          "parts": [
+            {
+              "id": "m41-hull",
+              "kind": "hull",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": null
+            },
+            {
+              "id": "m41-shield",
+              "kind": "shield",
+              "hp": 0,
+              "dead": true,
+              "spawned": 0,
+              "spawnIn": null,
+              "destroyedAt": 41.24
+            },
+            {
+              "id": "m41-pod0",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 2,
+              "spawnIn": 0.22,
+              "destroyedAt": 40.66
+            },
+            {
+              "id": "m41-pod1",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 8,
+              "spawnIn": 1.36,
+              "destroyedAt": 49.92
+            },
+            {
+              "id": "m41-pod2",
+              "kind": "pod",
+              "hp": 0,
+              "dead": true,
+              "spawned": 4,
+              "spawnIn": 1.12,
+              "destroyedAt": 44.56
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "checks": {
+    "pauseResumeAndStepping": true,
+    "preparationAndTargetChoiceBeforeFire": true,
+    "dilemmaRetryPreservesPreset": true,
+    "coreInvestmentEvolutionFourWaves": true,
+    "resultModalExportDownloadedAndParsed": true,
+    "consoleErrors": [],
+    "oldPrototypeUnchanged": true,
+    "viewportResetForDelivery": true,
+    "deliveryAtIntro": true
+  },
+  "export": {
+    "path": "prototypes/kingdom-defense/evidence/machine-duel-feedback-browser-export-2026-12-09.json",
+    "sha256": "4bc6721eae791207d94f2ff8fae8411db9b85888c5ac83b0151a30704c71d56f",
+    "payloads": 2
+  }
+}

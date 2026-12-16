@@ -1,0 +1,80 @@
+[
+  {
+    "id": "outpost",
+    "countdown": {
+      "enabled": true,
+      "firstWaveSeconds": 30,
+      "betweenWavesSeconds": 20
+    },
+    "ui": {
+      "waveIcon": "▶",
+      "battleLabel": "⚔ 战斗中",
+      "buildHint": "验证版：布置防御，守护能源核心。"
+    },
+    "map": "maps/outpost.json",
+    "initialCoins": 150,
+    "initialLives": 10,
+    "hpMultiplier": 1.35,
+    "spawnInterval": 0.8,
+    "waveReward": 35,
+    "waves": [
+      [
+        "probe",
+        "probe",
+        "probe",
+        "probe",
+        "probe",
+        "probe",
+        "probe",
+        "probe",
+        "probe"
+      ],
+      [
+        "probe",
+        "probe",
+        "raider",
+        "probe",
+        "probe",
+        "raider",
+        "probe",
+        "probe",
+        "raider",
+        "probe",
+        "probe"
+      ],
+      [
+        "probe",
+        "probe",
+        "raider",
+        "probe",
+        "siege",
+        "raider",
+        "probe",
+        "probe",
+        "raider",
+        "siege",
+        "probe",
+        "raider",
+        "probe"
+      ],
+      [
+        "probe",
+        "probe",
+        "raider",
+        "probe",
+        "siege",
+        "raider",
+        "probe",
+        "probe",
+        "raider",
+        "siege",
+        "probe",
+        "raider",
+        "probe",
+        "probe",
+        "siege"
+      ]
+    ],
+    "name": "星际基地 · 验证关"
+  }
+]

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const config=JSON.parse(await readFile(new URL('../config/game.json',import.meta.url),'utf8'));
+const engine=vm.createContext({});const root=new URL('../../homestead/',import.meta.url);
+for(const file of ['wave-schedule.js','collision-geometry.js','enemy-animation.js','home-damage.js','core/combat-rules.js','core/tower-actions.js','core/wave-rules.js','core/projectile-rules.js','core/outcome-rules.js','core/enemy-rules.js','core/tower-fire.js','core/barracks-rules.js','core/game-runtime.js'])vm.runInContext(await readFile(new URL(file,root),'utf8'),engine);
+const {banner,engineer,siege_boss,final_boss}=config.enemies,marker=config.towers.marker;
+assert.deepEqual(banner.bannerProtection,{range:100,reduction:.3});assert.equal(engineer.barricadeDamage,25);assert.equal(final_boss.bossSpeedMultiplier,1.2);assert.ok(siege_boss.boss&&final_boss.boss);
+assert.equal(marker.unlockAt,7);assert.equal(marker.cost,100);assert.deepEqual(marker.levels.map(l=>l.markMultiplier),[1.3,1.4,1.5]);
+const level={path:[[0,0],[300,0]],slots:[[60,50],[130,50]],initialCoins:200,initialLives:10,hpMultiplier:1,waves:[{reward:0,spawns:[]}],countdown:{enabled:false},barricade:{distance:100,maxHp:120,initialHp:120,repairCost:40,normalDamage:10}};
+const state=engine.createDefenseState(6,{path:level.path,slots:level.slots,cells:[],obstacles:[],waves:1},level);
+state.levelConfig.enemyModifiers={raider:{hp:1},brute:{hp:2}};const protectedBoss=engine.spawnDefenseEnemy(state,final_boss);assert.equal(protectedBoss.max,850,'visual alias must not inherit brute modifier');protectedBoss.remove=true;
+const f=engine.spawnDefenseEnemy(state,banner),e=engine.spawnDefenseEnemy(state,engineer);f.d=40;e.d=45;assert.equal(f.max,banner.hp,'flag bearer does not inherit raider modifier');
+assert.equal(engine.buildTower(state,0,'marker',config.towers).ok,true);
+const events=[];engine.advanceDefenseGame(state,.05,{tileSize:60,towers:config.towers,enemies:config.enemies},event=>events.push(event.kind));assert.ok(events.includes('marked'));
+assert.equal(state.shots.length,0,'mark tower never creates damaging projectiles');
+const reduction=engine.defenseProtectionSnapshot(state,[e],u=>engine.positionAlongPath(state.l.path,u.d));assert.equal(reduction.get(e),.3);
+console.log('新单位候选配置与标记塔引擎接线通过，资源为占位');

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-11",
+  "method": "Visible in-app browser DOM controls and rendered canvas screenshots of isolated, naturally earned memory campaigns. No browser-storage inspection or injected state. Screenshots cropped offline to game canvas; originals under /tmp/citadel-expedition-finish-20261211.",
+  "checks": [
+    {
+      "scene": "relay",
+      "width": 667,
+      "image": "relay-667.jpg",
+      "visibleFeedback": "殉爆Ⅱ · 接力击败4名",
+      "observed": "Actual secondary explosion in map18, UI resume then screenshot."
+    },
+    {
+      "scene": "freeze",
+      "width": 667,
+      "image": "freeze-667.jpg",
+      "visibleFeedback": "寒霜Ⅱ · 敌车冻结0.6秒",
+      "observed": "Actual frozen vehicle in map20, existing ice-cross effect."
+    },
+    {
+      "scene": "loss",
+      "width": 667,
+      "image": "retry-667.jpg",
+      "visibleFeedback": "投石损失30点，占本局最多 · 免费换装后可重守原编队；穿盾拆车 · Ⅱ阶 · 可试",
+      "observed": "Actual unattended map20loss, click调整配装 then快捷配装."
+    },
+    {
+      "scene": "horns",
+      "width": 568,
+      "visibleSummary": "守住第17关永久获得殉爆印记Ⅱ；本波2次集火",
+      "observed": "Prepared map17 DOM accessibility and native touch verification."
+    },
+    {
+      "scene": "reward19",
+      "width": 568,
+      "visibleControls": [
+        "工坊 · 前往第20关",
+        "查看永久城防",
+        "装备寒霜箭囊Ⅱ"
+      ],
+      "observed": "Real map19won DOM. Background static screenshot blank, discarded; not counted as verified image."
+    }
+  ],
+  "limitations": [
+    "No physical-phone performance, human enjoyment or real ad validation",
+    "Battle screenshots and generated-touch checks verify rendering; static background capture did not always render canvas"
+  ]
+}

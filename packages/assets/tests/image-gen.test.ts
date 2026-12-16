@@ -488,6 +488,18 @@ describe("OpenAI 形态客户端", () => {
     }
   });
 
+  it("非 PNG 回应只报告图片类型，不接入素材或泄露回应内容", async () => {
+    const webp = Buffer.concat([Buffer.from('RIFF0000WEBP', 'ascii'), Buffer.from('private-data')]);
+    for (const [bytes, label] of [[JPEG, 'JPEG'], [webp, 'WebP'], [Buffer.from('private-data'), '未知格式']] as const) {
+      const up = fakeOpenAI(() => new Response(JSON.stringify({ data: [{ b64_json: bytes.toString('base64') }] }), { status: 200 }));
+      const e = await g(up.impl)({ prompt: 'x', size: { w: 16, h: 16 } }).catch((x: Error) => x);
+      expect(e).toBeInstanceOf(ImageGenerationError);
+      expect((e as Error).message).toContain(`检测到 ${label}`);
+      expect((e as Error).message).not.toContain('private-data');
+      expect(up.seen).toHaveLength(1);
+    }
+  });
+
   it("网络抖动重试、5xx 重试，4xx 不重试", async () => {
     let n = 0;
     const flaky = (async () => { if (++n === 1) throw new Error("fetch failed"); return ok(); }) as unknown as typeof fetch;
@@ -500,5 +512,22 @@ describe("OpenAI 形态客户端", () => {
     const up400 = fakeOpenAI(() => new Response("bad", { status: 400 }));
     await expect(g(up400.impl)({ prompt: "x", size: { w: 16, h: 16 } })).rejects.toThrow(ImageGenerationError);
     expect(up400.seen.length).toBe(1);
+  });
+
+  it("响应头到达后正文停滞也会超时并记录失败", async () => {
+    let calls = 0;
+    const stalled = (async (_url: unknown, init?: RequestInit) => {
+      calls++;
+      return new Response(new ReadableStream({
+        start(controller) {
+          init?.signal?.addEventListener('abort', () => controller.error(new Error('aborted')));
+        },
+      }), {status: 200});
+    }) as unknown as typeof fetch;
+    const generator = createOpenAIGenerator({baseUrl:'https://api.example/v1', apiKey:SECRET, timeoutMs:30, attempts:1, fetchImpl:stalled});
+    let failure: unknown;
+    await expect(generator({prompt:'x',size:{w:16,h:16}}, {onFailure: info => { failure = info; }})).rejects.toThrow(ImageGenerationError);
+    expect(calls).toBe(1);
+    expect(failure).toMatchObject({attempts:1, upstream:'openai'});
   });
 });

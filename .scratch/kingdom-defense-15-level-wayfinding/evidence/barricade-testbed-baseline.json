@@ -1,0 +1,295 @@
+{
+  "note": "隔离试验：共享战斗代码 + 试验性路障移动补丁；地图采用现有绿谷路径，不是第八关正式地图，工兵为掠夺者参数变体。",
+  "parameters": {
+    "distance": 250,
+    "hp": 120,
+    "normalDamage": 10,
+    "engineerDamage": 25,
+    "repairCost": 40
+  },
+  "fingerprints": {
+    "wave-schedule.js": "de27278b693ccb21c9ea0e3e6c512898ead262b19a0058660af92bfe7c859cd3",
+    "collision-geometry.js": "c5bbc26083dae14748140410758008f72d7512f215cb5ebbe8b67743cff3bd7a",
+    "enemy-animation.js": "0f8539079aefc47c8075041c7e614ca3aa63a4688e4c340891b9e8d4105b46c2",
+    "home-damage.js": "6ce74361dd761d090dff132085fd1efd65da1543577ad59b53475306fc3454ab",
+    "core/combat-rules.js": "76507308e8fbd103493fbb58e6e728273bbec2e97f01323b57e5548436e7b526",
+    "core/tower-actions.js": "f052ce45ba8c45fe789a4b6e98dd5be31fc1e49cf40d48f18efedcd6104b396b",
+    "core/wave-rules.js": "c62a6866b3c0acb71de07220bc9c296add4f9cfee0e3e9b6d82d59c694f30181",
+    "core/projectile-rules.js": "d76c52f57912a0e91e6c597e2709098c85dc9ecd791ba7124eab53310d4a934b",
+    "core/outcome-rules.js": "7bbb84727efb366e219685ea23cc64830f717e57b02ac2620bc7dd4f028a704c",
+    "core/enemy-rules.js": "a6bc6e27022556ed533d342bc238865962dfe6be9ae693dec633a257191c412b",
+    "core/tower-fire.js": "7f9dbea76109945897ce9aacfe256afcebdbaf47714d44345a15980e0816a943",
+    "core/barracks-rules.js": "3e9f5cb0119030a4b944cfb33d34faa8c3915732023815ab0257249aa899ea56",
+    "core/game-runtime.js": "fbf7849122d499fb7cb3f0beec4c1d62a3a68746c186371d83952620344f8bc0",
+    "game.json": "7682836c2eb9095f1d5b2f43b6e654cb6f7d8749377884180ea57beb95608394",
+    "testbed.mjs": "ef8d1ca4a0d4e18570d9f7573db6448be7467b2de19ea8713637e2404472c921"
+  },
+  "results": [
+    {
+      "scenario": "archer-repair",
+      "log": [
+        {
+          "kind": "wave-end",
+          "wave": 1,
+          "lives": 10,
+          "leaks": 0,
+          "coins": 194,
+          "barrier": 90,
+          "done": false
+        },
+        {
+          "kind": "repair",
+          "wave": 2,
+          "ok": true,
+          "coins": 154,
+          "hp": 120
+        },
+        {
+          "kind": "wave-end",
+          "wave": 2,
+          "lives": 10,
+          "leaks": 0,
+          "coins": 239,
+          "barrier": 90,
+          "done": true
+        }
+      ],
+      "barrierEvents": [
+        {
+          "time": -4.449999999999994,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 120,
+          "after": 110
+        },
+        {
+          "time": -5.44999999999999,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 110,
+          "after": 100
+        },
+        {
+          "time": -6.449999999999987,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 100,
+          "after": 90
+        },
+        {
+          "time": -4.449999999999992,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 120,
+          "after": 110
+        },
+        {
+          "time": -5.449999999999989,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 110,
+          "after": 100
+        },
+        {
+          "time": -6.449999999999985,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 100,
+          "after": 90
+        }
+      ]
+    },
+    {
+      "scenario": "archer-only",
+      "log": [
+        {
+          "kind": "wave-end",
+          "wave": 1,
+          "lives": 9,
+          "leaks": 1,
+          "coins": 221,
+          "barrier": 0,
+          "done": false
+        },
+        {
+          "kind": "wave-end",
+          "wave": 2,
+          "lives": 8,
+          "leaks": 1,
+          "coins": 293,
+          "barrier": 0,
+          "done": true
+        }
+      ],
+      "barrierEvents": []
+    },
+    {
+      "scenario": "barracks-repair",
+      "log": [
+        {
+          "kind": "wave-end",
+          "wave": 1,
+          "lives": 10,
+          "leaks": 0,
+          "coins": 179,
+          "barrier": 120,
+          "done": false
+        },
+        {
+          "kind": "wave-end",
+          "wave": 2,
+          "lives": 10,
+          "leaks": 0,
+          "coins": 264,
+          "barrier": 120,
+          "done": true
+        }
+      ],
+      "barrierEvents": []
+    },
+    {
+      "scenario": "engineer-break",
+      "log": [
+        {
+          "kind": "wave-end",
+          "wave": 1,
+          "lives": 6,
+          "leaks": 4,
+          "coins": 210,
+          "barrier": 0,
+          "done": false
+        },
+        {
+          "kind": "repair",
+          "wave": 2,
+          "ok": true,
+          "coins": 170,
+          "hp": 120
+        },
+        {
+          "kind": "wave-end",
+          "wave": 2,
+          "lives": 3,
+          "leaks": 3,
+          "coins": 220,
+          "barrier": 0,
+          "done": true
+        }
+      ],
+      "barrierEvents": [
+        {
+          "time": -2.566666666666667,
+          "kind": "hit",
+          "enemy": "goblin",
+          "before": 120,
+          "after": 110
+        },
+        {
+          "time": -3.449999999999997,
+          "kind": "hit",
+          "enemy": "engineer",
+          "before": 110,
+          "after": 85
+        },
+        {
+          "time": -3.5499999999999967,
+          "kind": "hit",
+          "enemy": "goblin",
+          "before": 85,
+          "after": 75
+        },
+        {
+          "time": -3.5666666666666633,
+          "kind": "hit",
+          "enemy": "goblin",
+          "before": 75,
+          "after": 65
+        },
+        {
+          "time": -4.449999999999994,
+          "kind": "hit",
+          "enemy": "engineer",
+          "before": 65,
+          "after": 40
+        },
+        {
+          "time": -4.449999999999994,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 40,
+          "after": 30
+        },
+        {
+          "time": -4.549999999999994,
+          "kind": "hit",
+          "enemy": "goblin",
+          "before": 30,
+          "after": 20
+        },
+        {
+          "time": -4.56666666666666,
+          "kind": "hit",
+          "enemy": "goblin",
+          "before": 20,
+          "after": 10
+        },
+        {
+          "time": -5.44999999999999,
+          "kind": "broken",
+          "enemy": "engineer",
+          "before": 10,
+          "after": 0
+        },
+        {
+          "time": -2.466666666666666,
+          "kind": "hit",
+          "enemy": "engineer",
+          "before": 120,
+          "after": 95
+        },
+        {
+          "time": -3.4666666666666623,
+          "kind": "hit",
+          "enemy": "engineer",
+          "before": 95,
+          "after": 70
+        },
+        {
+          "time": -4.449999999999992,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 70,
+          "after": 60
+        },
+        {
+          "time": -4.466666666666659,
+          "kind": "hit",
+          "enemy": "engineer",
+          "before": 60,
+          "after": 35
+        },
+        {
+          "time": -4.549999999999992,
+          "kind": "hit",
+          "enemy": "goblin",
+          "before": 35,
+          "after": 25
+        },
+        {
+          "time": -5.449999999999989,
+          "kind": "hit",
+          "enemy": "raider",
+          "before": 25,
+          "after": 15
+        },
+        {
+          "time": -5.466666666666655,
+          "kind": "broken",
+          "enemy": "engineer",
+          "before": 15,
+          "after": 0
+        }
+      ]
+    }
+  ]
+}

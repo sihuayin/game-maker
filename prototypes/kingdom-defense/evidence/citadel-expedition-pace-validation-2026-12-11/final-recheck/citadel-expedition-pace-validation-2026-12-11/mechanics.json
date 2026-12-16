@@ -1,0 +1,1426 @@
+{
+  "method": "Current versus frozen ce4fb8e7 armies: all 240 wave/seed budgets, 36 authored schedules, 3 exact old live continuations and actual contact/resume fixtures. No human or device claim.",
+  "budgets": [
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 9,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 28,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 9,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 28,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 9,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 28,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 1,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 9,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 28,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 10,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 10,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 10,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 2,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 10,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "east",
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 21,
+          "lanes": [
+            "east",
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 34,
+          "lanes": [
+            "west",
+            "east",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "east",
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 21,
+          "lanes": [
+            "west",
+            "east",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 34,
+          "lanes": [
+            "east",
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "west",
+            "east",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 21,
+          "lanes": [
+            "west",
+            "east",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 34,
+          "lanes": [
+            "east",
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "wave": 3,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "前锋接敌",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "east",
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "双角错峰",
+          "at": 14.5,
+          "count": 21,
+          "lanes": [
+            "west",
+            "east",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "清剿营地",
+          "at": 18.5,
+          "count": 34,
+          "lanes": [
+            "east",
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.88,
+          "count": 15,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 27,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 44,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.5,
+          "count": 15,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 27,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 44,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.88,
+          "count": 15,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 27,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 44,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 1,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.5,
+          "count": 15,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 27,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 44,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.5,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 49,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.88,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 49,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.5,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 49,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 2,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.88,
+          "count": 17,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 31,
+          "lanes": [
+            "west",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 49,
+          "lanes": [
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 12.26,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 34,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 55,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.5,
+          "count": 19,
+          "lanes": [
+            "west",
+            "south",
+            "north"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 34,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 55,
+          "lanes": [
+            "south",
+            "north",
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 11.88,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 34,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 55,
+          "lanes": [
+            "south",
+            "west",
+            "north"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "wave": 3,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "疾跑侦察",
+          "at": 12.26,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "兵车合击",
+          "at": 18.8,
+          "count": 34,
+          "lanes": [
+            "west",
+            "south",
+            "north"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "截住追兵",
+          "at": 22,
+          "count": 55,
+          "lanes": [
+            "north",
+            "west",
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 32,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 32,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 32,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 1,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 11,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 19,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 32,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 12,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 21,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 35,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 12,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 21,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 35,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 12,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 21,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 35,
+          "lanes": [
+            "north",
+            "west",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 2,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 12,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 21,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 35,
+          "lanes": [
+            "west",
+            "north",
+            "east"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 1,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 13,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 23,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 38,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 2,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 13,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 23,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 38,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 3,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 13,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 23,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 38,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "wave": 3,
+      "seed": 4,
+      "groups": [
+        {
+          "id": "advance",
+          "title": "投石压境",
+          "at": 8,
+          "count": 13,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "escort",
+          "title": "号角接援",
+          "at": 13.8,
+          "count": 23,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        },
+        {
+          "id": "surge",
+          "title": "破阵清剿",
+          "at": 20,
+          "count": 38,
+          "lanes": [
+            "west",
+            "north",
+            "east",
+            "south"
+          ]
+        }
+      ]
+    }
+  ],
+  "continuations": [
+    {
+      "level": 17,
+      "frames": 900,
+      "exact": true
+    },
+    {
+      "level": 19,
+      "frames": 900,
+      "exact": true
+    },
+    {
+      "level": 20,
+      "frames": 900,
+      "exact": true
+    }
+  ]
+}

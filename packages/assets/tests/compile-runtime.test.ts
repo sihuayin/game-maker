@@ -6,9 +6,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { DEFAULT_PLAYER_MOVE, auditScreenSpace, entityBox, jumpSpan, maxJumpHeight, parseGameConfig, STRUCTURED_CALL_ATTEMPTS, type GameDesignSpec } from "@game-maker/contracts";
 import { CommandError, DEFAULT_VIEWPORT, compileRuntime, compileTdGame, gameConfigExample } from "../src/index.js";
+
+// The synchronous audits can keep this long integration file busy for over a minute.
+// Give the runner a turn between tests to acknowledge task updates.
+afterEach(() => new Promise<void>(resolve => setImmediate(resolve)));
 
 const ROOT = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 /** ⚠️ 真产物：票 40 的包 + 票 33 的配置（那份配置**本身就是**一份合法正例）。 */

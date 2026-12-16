@@ -1,0 +1,13 @@
+{
+  "base": "836106a",
+  "method": "Source and generated assault equality; no new balance simulation claimed",
+  "identicalNonPresentationConfigExports": 42,
+  "identicalAssaults": 480,
+  "unchanged": {
+    "citadel/model.js": "61ddbdd2ec4d47d7b110a75725ad16d8a00238f672804b417a621467f2c72cc4",
+    "citadel/progress.js": "ce1a509a6467f7904e1fb99807bb426924d1431fbe31f6f4a3d5ef2d785c21b6",
+    "siege/art.js": "b0c61694bfd19de4ff7659912ec8a8411bdd54af7f8f4184408ba2ab4a96d72e",
+    "kingdom-hud.js": "ff2199edc4f6da7c0d54d436f0b270490a31b1f7e9670be16397a3c038f9c1f0",
+    "kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84"
+  }
+}

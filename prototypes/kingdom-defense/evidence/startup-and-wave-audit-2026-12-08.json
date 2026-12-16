@@ -1,0 +1,861 @@
+{
+  "date": "2026-12-08",
+  "gameName": "面向兴趣的游戏",
+  "configSha256": "0a173f53285e4c562e56e226ac89debe2fa31d31c1450ee0bdb93d2e5d058a46",
+  "entry": "首次第一关；之后继续保存的关卡，并从该关第一波布防",
+  "totalLevels": 15,
+  "totalWaves": 66,
+  "totalEnemies": 701,
+  "levels": [
+    {
+      "level": 1,
+      "name": "绿谷边境",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 11,
+          "enemies": {
+            "goblin": 11
+          },
+          "spawnSpanSeconds": 4.6,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 2,
+          "count": 11,
+          "enemies": {
+            "goblin": 8,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 4.6,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 3,
+          "count": 13,
+          "enemies": {
+            "goblin": 8,
+            "raider": 3,
+            "brute": 2
+          },
+          "spawnSpanSeconds": 5.52,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 13,
+          "enemies": {
+            "raider": 4,
+            "goblin": 6,
+            "brute": 3
+          },
+          "spawnSpanSeconds": 5.52,
+          "maxEnemiesInOneSecond": 3
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "暮影山道",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 9,
+          "enemies": {
+            "goblin": 7,
+            "raider": 2
+          },
+          "spawnSpanSeconds": 4.27,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 2,
+          "count": 11,
+          "enemies": {
+            "raider": 3,
+            "goblin": 7,
+            "brute": 1
+          },
+          "spawnSpanSeconds": 4.27,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 3,
+          "count": 12,
+          "enemies": {
+            "brute": 2,
+            "raider": 4,
+            "goblin": 6
+          },
+          "spawnSpanSeconds": 4.27,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 4,
+          "count": 14,
+          "enemies": {
+            "brute": 4,
+            "raider": 4,
+            "goblin": 6
+          },
+          "spawnSpanSeconds": 5.7,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "石门隘口",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 12,
+          "enemies": {
+            "goblin": 10,
+            "raider": 2
+          },
+          "spawnSpanSeconds": 6.12,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 2,
+          "count": 13,
+          "enemies": {
+            "raider": 4,
+            "goblin": 8,
+            "brute": 1
+          },
+          "spawnSpanSeconds": 6.44,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 3,
+          "count": 15,
+          "enemies": {
+            "goblin": 10,
+            "raider": 3,
+            "brute": 2
+          },
+          "spawnSpanSeconds": 5.61,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 4,
+          "count": 16,
+          "enemies": {
+            "raider": 4,
+            "goblin": 10,
+            "brute": 2
+          },
+          "spawnSpanSeconds": 5.35,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 5,
+          "count": 19,
+          "enemies": {
+            "brute": 4,
+            "goblin": 10,
+            "raider": 5
+          },
+          "spawnSpanSeconds": 6.41,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "双渡口",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 9,
+          "enemies": {
+            "goblin": 7,
+            "raider": 1,
+            "brute": 1
+          },
+          "spawnSpanSeconds": 7.04,
+          "maxEnemiesInOneSecond": 2
+        },
+        {
+          "wave": 2,
+          "count": 11,
+          "enemies": {
+            "raider": 3,
+            "goblin": 6,
+            "brute": 2
+          },
+          "spawnSpanSeconds": 7.92,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 3,
+          "count": 13,
+          "enemies": {
+            "brute": 2,
+            "raider": 4,
+            "goblin": 7
+          },
+          "spawnSpanSeconds": 8.73,
+          "maxEnemiesInOneSecond": 5
+        },
+        {
+          "wave": 4,
+          "count": 15,
+          "enemies": {
+            "brute": 2,
+            "raider": 5,
+            "goblin": 8
+          },
+          "spawnSpanSeconds": 9.13,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 5,
+          "count": 19,
+          "enemies": {
+            "brute": 4,
+            "raider": 6,
+            "goblin": 9
+          },
+          "spawnSpanSeconds": 9.99,
+          "maxEnemiesInOneSecond": 5
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "王城守卫",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 16,
+          "enemies": {
+            "raider": 7,
+            "goblin": 8,
+            "brute": 1
+          },
+          "spawnSpanSeconds": 7.05,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 2,
+          "count": 16,
+          "enemies": {
+            "raider": 6,
+            "goblin": 7,
+            "brute": 3
+          },
+          "spawnSpanSeconds": 5.87,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 3,
+          "count": 19,
+          "enemies": {
+            "brute": 5,
+            "raider": 8,
+            "goblin": 6
+          },
+          "spawnSpanSeconds": 5.99,
+          "maxEnemiesInOneSecond": 5
+        },
+        {
+          "wave": 4,
+          "count": 23,
+          "enemies": {
+            "brute": 4,
+            "goblin": 8,
+            "raider": 11
+          },
+          "spawnSpanSeconds": 3.56,
+          "maxEnemiesInOneSecond": 8
+        },
+        {
+          "wave": 5,
+          "count": 29,
+          "enemies": {
+            "brute": 5,
+            "goblin": 15,
+            "raider": 9
+          },
+          "spawnSpanSeconds": 3.95,
+          "maxEnemiesInOneSecond": 11
+        },
+        {
+          "wave": 6,
+          "count": 36,
+          "enemies": {
+            "brute": 10,
+            "goblin": 12,
+            "raider": 14
+          },
+          "spawnSpanSeconds": 1.99,
+          "maxEnemiesInOneSecond": 23
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "旗手初现",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 13,
+          "enemies": {
+            "goblin": 8,
+            "banner": 1,
+            "raider": 4
+          },
+          "spawnSpanSeconds": 3.96,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 3,
+          "count": 13,
+          "enemies": {
+            "brute": 3,
+            "goblin": 6,
+            "banner": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 4.64,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 4,
+          "count": 16,
+          "enemies": {
+            "goblin": 6,
+            "raider": 6,
+            "banner": 1,
+            "brute": 3
+          },
+          "spawnSpanSeconds": 5.64,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "name": "标记协同",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 4,
+          "enemies": {
+            "goblin": 2,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 3,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 3,
+          "count": 5,
+          "enemies": {
+            "brute": 1,
+            "goblin": 2,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 4,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 4,
+          "count": 6,
+          "enemies": {
+            "goblin": 2,
+            "raider": 2,
+            "brute": 1,
+            "banner": 1
+          },
+          "spawnSpanSeconds": 5,
+          "maxEnemiesInOneSecond": 1
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "name": "守住路障",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 16,
+          "enemies": {
+            "goblin": 12,
+            "raider": 4
+          },
+          "spawnSpanSeconds": 7.78,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 3,
+          "count": 16,
+          "enemies": {
+            "brute": 4,
+            "goblin": 8,
+            "raider": 4
+          },
+          "spawnSpanSeconds": 7.78,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 20,
+          "enemies": {
+            "goblin": 8,
+            "brute": 8,
+            "raider": 4
+          },
+          "spawnSpanSeconds": 8.78,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "name": "工兵逼近",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "engineer": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 4,
+          "enemies": {
+            "raider": 2,
+            "goblin": 1,
+            "engineer": 1
+          },
+          "spawnSpanSeconds": 3,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 3,
+          "count": 7,
+          "enemies": {
+            "brute": 3,
+            "banner": 1,
+            "goblin": 1,
+            "engineer": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 4,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 8,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 2,
+            "brute": 3,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 5,
+          "maxEnemiesInOneSecond": 3
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "name": "废弃要塞",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 1,
+            "engineer": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 5,
+          "enemies": {
+            "brute": 2,
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 3,
+          "maxEnemiesInOneSecond": 2
+        },
+        {
+          "wave": 3,
+          "count": 7,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 2,
+            "brute": 3,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 4,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 7,
+          "enemies": {
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1,
+            "engineer": 1,
+            "brute": 3
+          },
+          "spawnSpanSeconds": 5.3,
+          "maxEnemiesInOneSecond": 2
+        },
+        {
+          "wave": 5,
+          "count": 5,
+          "enemies": {
+            "siege_boss": 1,
+            "goblin": 2,
+            "raider": 1,
+            "engineer": 1
+          },
+          "spawnSpanSeconds": 6,
+          "maxEnemiesInOneSecond": 1
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "name": "旧路新防",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 9,
+          "enemies": {
+            "brute": 3,
+            "goblin": 3,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 2.64,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 3,
+          "count": 10,
+          "enemies": {
+            "goblin": 6,
+            "banner": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 3.64,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 13,
+          "enemies": {
+            "brute": 6,
+            "goblin": 3,
+            "banner": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 4.64,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "name": "荒原峡谷",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 9,
+          "enemies": {
+            "brute": 3,
+            "goblin": 3,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 2.64,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 3,
+          "count": 10,
+          "enemies": {
+            "banner": 1,
+            "goblin": 3,
+            "raider": 3,
+            "brute": 3
+          },
+          "spawnSpanSeconds": 3.64,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 4,
+          "count": 13,
+          "enemies": {
+            "raider": 6,
+            "goblin": 3,
+            "brute": 3,
+            "banner": 1
+          },
+          "spawnSpanSeconds": 4.64,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "name": "双威胁",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 7,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 3,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 2.64,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 3,
+          "count": 11,
+          "enemies": {
+            "brute": 3,
+            "banner": 1,
+            "goblin": 3,
+            "engineer": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 4.64,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 14,
+          "enemies": {
+            "goblin": 6,
+            "engineer": 1,
+            "brute": 3,
+            "banner": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 5.64,
+          "maxEnemiesInOneSecond": 3
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "name": "终战预演",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 2,
+          "enemies": {
+            "goblin": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 1,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 7,
+          "enemies": {
+            "engineer": 1,
+            "goblin": 3,
+            "brute": 3
+          },
+          "spawnSpanSeconds": 2.64,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 3,
+          "count": 8,
+          "enemies": {
+            "banner": 1,
+            "raider": 3,
+            "goblin": 3,
+            "engineer": 1
+          },
+          "spawnSpanSeconds": 3,
+          "maxEnemiesInOneSecond": 4
+        },
+        {
+          "wave": 4,
+          "count": 11,
+          "enemies": {
+            "engineer": 1,
+            "brute": 3,
+            "goblin": 3,
+            "banner": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 4.64,
+          "maxEnemiesInOneSecond": 4
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "name": "王城外壁",
+      "waves": [
+        {
+          "wave": 1,
+          "count": 3,
+          "enemies": {
+            "goblin": 2,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 1
+        },
+        {
+          "wave": 2,
+          "count": 4,
+          "enemies": {
+            "engineer": 1,
+            "brute": 2,
+            "goblin": 1
+          },
+          "spawnSpanSeconds": 2,
+          "maxEnemiesInOneSecond": 2
+        },
+        {
+          "wave": 3,
+          "count": 6,
+          "enemies": {
+            "goblin": 1,
+            "banner": 1,
+            "engineer": 1,
+            "raider": 3
+          },
+          "spawnSpanSeconds": 3.65,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 4,
+          "count": 7,
+          "enemies": {
+            "brute": 2,
+            "goblin": 3,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 3.65,
+          "maxEnemiesInOneSecond": 3
+        },
+        {
+          "wave": 5,
+          "count": 6,
+          "enemies": {
+            "engineer": 1,
+            "brute": 2,
+            "final_boss": 1,
+            "banner": 1,
+            "raider": 1
+          },
+          "spawnSpanSeconds": 4,
+          "maxEnemiesInOneSecond": 2
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "campaignBaseline": "passed",
+    "blueprintScan": {
+      "combinations": 48,
+      "allFoundWinningSample": true
+    },
+    "additionalBlueprintCases": {
+      "levels": [
+        8,
+        15
+      ],
+      "cases": 8,
+      "allPassed": true
+    }
+  },
+  "limitations": [
+    "引擎模拟不能证明真人难度、真机性能或整体平衡",
+    "第5关末波36敌在1.99秒内出场，峰值23敌/秒，明显偏密",
+    "第15关标记塔组合的本次通关样本仅余1命",
+    "未修改敌人数量或出场节奏"
+  ]
+}

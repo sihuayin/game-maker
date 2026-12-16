@@ -1,0 +1,19 @@
+{
+  "size": {
+    "total": 10566446,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 10566446
+      },
+      {
+        "name": "main",
+        "size": 646579
+      },
+      {
+        "name": "/resources/",
+        "size": 9919867
+      }
+    ]
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "method": "Four actual earned first-three-map campaigns, same-entry preset/order comparisons, 240 frozen-plan comparisons, six frame-exact legacy continuations, current command cold resume and failed equipment writes. Two-second reaction allowance. Model checks only; no human or physical-device claim.",
+  "campaigns": [
+    {
+      "seed": 2,
+      "gear": "control",
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "reinforcements": 2,
+          "blast": 0
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "gear": "swarm",
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 9
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "reinforcements": 0,
+          "blast": 9
+        }
+      ]
+    },
+    {
+      "seed": 1997,
+      "gear": "control",
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 0
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "reinforcements": 2,
+          "blast": 0
+        }
+      ]
+    },
+    {
+      "seed": 1997,
+      "gear": "swarm",
+      "levels": [
+        {
+          "level": 1,
+          "lives": 30,
+          "attack": 2,
+          "speed": 2,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 0
+        },
+        {
+          "level": 2,
+          "lives": 30,
+          "attack": 3,
+          "speed": 3,
+          "heads": 2,
+          "reinforcements": 0,
+          "blast": 6
+        },
+        {
+          "level": 3,
+          "lives": 30,
+          "attack": 4,
+          "speed": 4,
+          "heads": 3,
+          "reinforcements": 0,
+          "blast": 9
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "level": 2,
+      "seed": 2,
+      "gear": "control",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 18.12,
+      "reinforcements": 0,
+      "slowed": 37,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "control",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 28.6,
+      "reinforcements": 2,
+      "slowed": 170,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "control",
+      "policy": "orders",
+      "lives": 30,
+      "seconds": 28.24,
+      "reinforcements": 0,
+      "slowed": 182,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "control",
+      "policy": "delayed",
+      "lives": 30,
+      "seconds": 28.26,
+      "reinforcements": 0,
+      "slowed": 183,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "control",
+      "policy": "late",
+      "lives": 30,
+      "seconds": 28.24,
+      "reinforcements": 2,
+      "slowed": 186,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 2,
+      "seed": 2,
+      "gear": "swarm",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 17.52,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 6,
+      "blast": 5,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "swarm",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 27.74,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 10,
+      "blast": 4,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "swarm",
+      "policy": "orders",
+      "lives": 30,
+      "seconds": 27.76,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 10,
+      "blast": 4,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "swarm",
+      "policy": "delayed",
+      "lives": 30,
+      "seconds": 27.74,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 10,
+      "blast": 4,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "gear": "swarm",
+      "policy": "late",
+      "lives": 30,
+      "seconds": 27.74,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 10,
+      "blast": 4,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 2,
+      "seed": 1997,
+      "gear": "control",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 18.22,
+      "reinforcements": 0,
+      "slowed": 38,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "control",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 28.76,
+      "reinforcements": 2,
+      "slowed": 172,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "control",
+      "policy": "orders",
+      "lives": 30,
+      "seconds": 29.18,
+      "reinforcements": 0,
+      "slowed": 186,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "control",
+      "policy": "delayed",
+      "lives": 30,
+      "seconds": 29.24,
+      "reinforcements": 0,
+      "slowed": 187,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "control",
+      "policy": "late",
+      "lives": 30,
+      "seconds": 29.8,
+      "reinforcements": 2,
+      "slowed": 190,
+      "explosions": 0,
+      "blast": 0,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 2,
+      "seed": 1997,
+      "gear": "swarm",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 17.1,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 6,
+      "blast": 5,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "swarm",
+      "policy": "idle",
+      "lives": 30,
+      "seconds": 27.7,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 11,
+      "blast": 4,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "swarm",
+      "policy": "orders",
+      "lives": 30,
+      "seconds": 28.86,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 11,
+      "blast": 4,
+      "commands": 1,
+      "result": "东路集火 · 断援，停止出兵"
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "swarm",
+      "policy": "delayed",
+      "lives": 30,
+      "seconds": 27.7,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 11,
+      "blast": 4,
+      "commands": 0,
+      "result": null
+    },
+    {
+      "level": 3,
+      "seed": 1997,
+      "gear": "swarm",
+      "policy": "late",
+      "lives": 30,
+      "seconds": 27.7,
+      "reinforcements": 0,
+      "slowed": 0,
+      "explosions": 11,
+      "blast": 4,
+      "commands": 0,
+      "result": null
+    }
+  ],
+  "legacy": [
+    {
+      "level": 2,
+      "wave": 1,
+      "frames": 750,
+      "exact": true
+    },
+    {
+      "level": 2,
+      "wave": 2,
+      "frames": 750,
+      "exact": true
+    },
+    {
+      "level": 2,
+      "wave": 3,
+      "frames": 750,
+      "exact": true
+    },
+    {
+      "level": 3,
+      "wave": 1,
+      "frames": 750,
+      "exact": true
+    },
+    {
+      "level": 3,
+      "wave": 2,
+      "frames": 750,
+      "exact": true
+    },
+    {
+      "level": 3,
+      "wave": 3,
+      "frames": 750,
+      "exact": true
+    }
+  ]
+}

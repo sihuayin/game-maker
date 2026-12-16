@@ -648,3 +648,23 @@ describe("§v3 09 · plan 退出码与 sidecar", () => {
     expect(r.code).toBe(EXIT.upstream);
   });
 });
+
+describe('玩法分析命令', () => {
+  it('分析截图并保存待确认记录与调用账', async () => {
+    const s=stage();
+    const list=path.join(s.cwd,'gameplay-images.json');
+    fs.writeFileSync(list,JSON.stringify([{id:'ref',path:s.style,purpose:'gameplay',kind:'screenshot'}]));
+    const fake=(async (_url:unknown,init:RequestInit)=>{
+      const body=JSON.parse(String(init.body));
+      expect(body.tool_choice.name).toBe('emit_reference_gameplay');
+      const input={observations:[{id:'road',imageId:'ref',description:'道路',evidence:'画面中'}],hypotheses:[{id:'guard',description:'守住道路',observationIds:['road'],uncertainty:'操作未显示'}],questions:[]};
+      return {ok:true,json:async()=>({content:[{type:'tool_use',name:'emit_reference_gameplay',input}],stop_reason:'tool_use'})} as Response;
+    }) as typeof fetch;
+    const result=await runC(['analyze-gameplay','--gameplay-images',list,'--intent','参考玩法','--out',s.outRoot],{...s.deps,fetchImpl:fake});
+    expect(result.code,result.text()).toBe(0);
+    const record=jread(path.join(s.outRoot,'reference-gameplay/v1/reference-gameplay.json')) as {hypotheses:{status:string;basisHash:string}[]};
+    expect(record.hypotheses[0]?.status).toBe('pending');
+    expect(record.hypotheses[0]?.basisHash).toMatch(/^sha256:/);
+    expect(fs.existsSync(path.join(s.outRoot,'reference-gameplay/v1/ledger.json'))).toBe(true);
+  });
+});

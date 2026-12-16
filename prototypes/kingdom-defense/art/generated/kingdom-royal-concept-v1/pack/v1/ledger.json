@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-royal-concept-v1",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T12:45:17.000Z",
+  "run": {
+    "wallClockMs": 53172,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "royal-commander-concept",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 51389,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3158,
+        "outputTokens": 1650,
+        "totalTokens": 4808
+      }
+    }
+  ]
+}

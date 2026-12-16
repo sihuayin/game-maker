@@ -1,0 +1,187 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-original-archer-directions-study",
+  "version": 1,
+  "createdAt": "2026-12-03T11:03:14.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 1,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 2048
+      },
+      "frames": 16,
+      "assets": [
+        "original-archer-directions"
+      ],
+      "checksum": "sha256:1e178c7ba8f7ab784c96a35c4a1479a839aa7106bf1e71523c0a1ea5ac989d2f"
+    }
+  ],
+  "assets": [
+    {
+      "id": "original-archer-directions",
+      "kind": "animation",
+      "role": "archer-tower 四向攻击动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "original-archer-directions.attack1"
+        },
+        {
+          "name": "original-archer-directions.attack2"
+        },
+        {
+          "name": "original-archer-directions.attack3"
+        },
+        {
+          "name": "original-archer-directions.attack4"
+        },
+        {
+          "name": "original-archer-directions.attack5"
+        },
+        {
+          "name": "original-archer-directions.attack6"
+        },
+        {
+          "name": "original-archer-directions.attack7"
+        },
+        {
+          "name": "original-archer-directions.attack8"
+        },
+        {
+          "name": "original-archer-directions.attack9"
+        },
+        {
+          "name": "original-archer-directions.attack10"
+        },
+        {
+          "name": "original-archer-directions.attack11"
+        },
+        {
+          "name": "original-archer-directions.attack12"
+        },
+        {
+          "name": "original-archer-directions.attack13"
+        },
+        {
+          "name": "original-archer-directions.attack14"
+        },
+        {
+          "name": "original-archer-directions.attack15"
+        },
+        {
+          "name": "original-archer-directions.attack16"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "original-archer-directions.attack1",
+            "original-archer-directions.attack2",
+            "original-archer-directions.attack3",
+            "original-archer-directions.attack4",
+            "original-archer-directions.attack5",
+            "original-archer-directions.attack6",
+            "original-archer-directions.attack7",
+            "original-archer-directions.attack8",
+            "original-archer-directions.attack9",
+            "original-archer-directions.attack10",
+            "original-archer-directions.attack11",
+            "original-archer-directions.attack12",
+            "original-archer-directions.attack13",
+            "original-archer-directions.attack14",
+            "original-archer-directions.attack15",
+            "original-archer-directions.attack16"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/original-archer-directions.attack.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/original-archer-directions.attack.png",
+      "bytes": 2547599,
+      "checksum": "sha256:eea6e17d2d40cb5c0f4a4ca52c2247c6a3b3ce0c4b416d2230dd1b738aa264e5"
+    },
+    {
+      "path": "authoring/generated/original-archer-directions.attack.prompt.txt",
+      "bytes": 3526,
+      "checksum": "sha256:bafcae21980c3ab46387b7b180d2b64a317cb697cb79ee025280e8ad9e52b10f"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 132,
+      "checksum": "sha256:e59fd3d9948cc597259addc5b0d397c56f41b808f566a5a9c64b1f6595f5f07b"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 7027,
+      "checksum": "sha256:366705e796fd5c9cc1caaa54f5603e22ba61504d268229a4e4a553812476d4fc"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 60887,
+      "checksum": "sha256:1e178c7ba8f7ab784c96a35c4a1479a839aa7106bf1e71523c0a1ea5ac989d2f"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 659,
+      "checksum": "sha256:84f7678f80bcf72bf6ab7a692b0c8db3445a473f9a014a325a9dde0cebf69a8f"
+    }
+  ]
+}

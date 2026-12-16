@@ -1,0 +1,96 @@
+{
+  "method": "Actual growth-trial inline bootstraps with real model/earned in-memory progression, DOM stub, no player storage or human claims.",
+  "rows": [
+    {
+      "moment": "heads-2",
+      "found": true,
+      "valid": true,
+      "level": 2,
+      "phase": "workshop",
+      "highlight": null,
+      "pending": {
+        "heads-2": "pending"
+      },
+      "rank": 1
+    },
+    {
+      "moment": "evolution",
+      "found": true,
+      "valid": true,
+      "level": 2,
+      "phase": "workshop",
+      "highlight": null,
+      "pending": {
+        "heads-2": "done",
+        "evolution": "pending"
+      },
+      "rank": 1
+    },
+    {
+      "moment": "breaker-2",
+      "found": true,
+      "valid": true,
+      "level": 16,
+      "phase": "workshop",
+      "highlight": null,
+      "pending": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending"
+      },
+      "rank": 2
+    },
+    {
+      "moment": "bomb-2",
+      "found": true,
+      "valid": true,
+      "level": 18,
+      "phase": "workshop",
+      "highlight": null,
+      "pending": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "pending"
+      },
+      "rank": 2
+    },
+    {
+      "moment": "frost-2",
+      "found": true,
+      "valid": true,
+      "level": 20,
+      "phase": "workshop",
+      "highlight": null,
+      "pending": {
+        "heads-2": "done",
+        "evolution": "done",
+        "heads-3": "done",
+        "heads-4": "done",
+        "breaker-2": "pending",
+        "bomb-2": "pending",
+        "frost-2": "pending"
+      },
+      "rank": 2
+    },
+    {
+      "moment": "result",
+      "found": true,
+      "valid": true,
+      "level": 1,
+      "phase": "won",
+      "highlight": {
+        "title": "首次完美守城",
+        "detail": "30城防完整守住"
+      },
+      "pending": {
+        "heads-2": "pending"
+      },
+      "rank": 1
+    }
+  ]
+}

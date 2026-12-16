@@ -1,0 +1,337 @@
+{
+  "format": "weapon-assembly-playtest/1",
+  "createdAt": "2026-12-09T01:51:51.347Z",
+  "sessions": [
+    {
+      "session": 1,
+      "reason": "choose-replay",
+      "at": "2026-12-09T01:50:46.832Z",
+      "mode": "campaign",
+      "formation": "line",
+      "barrel": "pierce",
+      "core": "return",
+      "mount": "front",
+      "phase": "won",
+      "lives": 10,
+      "clock": 47.38,
+      "stats": {
+        "kills": 72,
+        "leaks": 0,
+        "heavyKills": 6,
+        "damage": 3540,
+        "shots": 49,
+        "projectiles": 49,
+        "hits": 174,
+        "returnHits": 51,
+        "fragmentHits": 0,
+        "pierceExtraHits": 106,
+        "maxShotKills": 7,
+        "firstKill": 1.18
+      },
+      "results": [
+        {
+          "wave": 1,
+          "name": "单管机炮",
+          "barrel": null,
+          "core": null,
+          "mount": "front",
+          "lives": 10,
+          "seconds": 7.14,
+          "stats": {
+            "kills": 6,
+            "leaks": 0,
+            "heavyKills": 0,
+            "damage": 180,
+            "shots": 12,
+            "projectiles": 12,
+            "hits": 12,
+            "returnHits": 0,
+            "fragmentHits": 0,
+            "pierceExtraHits": 0,
+            "maxShotKills": 1,
+            "firstKill": 1.18
+          }
+        },
+        {
+          "wave": 2,
+          "name": "贯穿长炮",
+          "barrel": "pierce",
+          "core": null,
+          "mount": "front",
+          "lives": 10,
+          "seconds": 15.22,
+          "stats": {
+            "kills": 24,
+            "leaks": 0,
+            "heavyKills": 0,
+            "damage": 912,
+            "shots": 14,
+            "projectiles": 14,
+            "hits": 48,
+            "returnHits": 0,
+            "fragmentHits": 0,
+            "pierceExtraHits": 34,
+            "maxShotKills": 4,
+            "firstKill": 3.74
+          }
+        },
+        {
+          "wave": 3,
+          "name": "回旋贯穿炮",
+          "barrel": "pierce",
+          "core": "return",
+          "mount": "front",
+          "lives": 10,
+          "seconds": 25.02,
+          "stats": {
+            "kills": 42,
+            "leaks": 0,
+            "heavyKills": 6,
+            "damage": 2448,
+            "shots": 23,
+            "projectiles": 23,
+            "hits": 114,
+            "returnHits": 51,
+            "fragmentHits": 0,
+            "pierceExtraHits": 72,
+            "maxShotKills": 7,
+            "firstKill": 3.92
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "wave-start",
+          "text": "单管试射开始",
+          "barrel": null,
+          "core": null,
+          "mount": "front"
+        },
+        {
+          "at": 7.14,
+          "wave": 1,
+          "kind": "wave-end",
+          "text": "本波击败 6、漏过 0",
+          "name": "单管机炮",
+          "barrel": null,
+          "core": null,
+          "mount": "front",
+          "lives": 10,
+          "seconds": 7.14,
+          "stats": {
+            "kills": 6,
+            "leaks": 0,
+            "heavyKills": 0,
+            "damage": 180,
+            "shots": 12,
+            "projectiles": 12,
+            "hits": 12,
+            "returnHits": 0,
+            "fragmentHits": 0,
+            "pierceExtraHits": 0,
+            "maxShotKills": 1,
+            "firstKill": 1.18
+          }
+        },
+        {
+          "at": 7.14,
+          "wave": 1,
+          "kind": "equip",
+          "text": "装上贯穿长管",
+          "id": "pierce"
+        },
+        {
+          "at": 7.14,
+          "wave": 2,
+          "kind": "wave-start",
+          "text": "密集队列与侧翼开始",
+          "barrel": "pierce",
+          "core": null,
+          "mount": "front"
+        },
+        {
+          "at": 22.36,
+          "wave": 2,
+          "kind": "wave-end",
+          "text": "本波击败 24、漏过 0",
+          "name": "贯穿长炮",
+          "barrel": "pierce",
+          "core": null,
+          "mount": "front",
+          "lives": 10,
+          "seconds": 15.22,
+          "stats": {
+            "kills": 24,
+            "leaks": 0,
+            "heavyKills": 0,
+            "damage": 912,
+            "shots": 14,
+            "projectiles": 14,
+            "hits": 48,
+            "returnHits": 0,
+            "fragmentHits": 0,
+            "pierceExtraHits": 34,
+            "maxShotKills": 4,
+            "firstKill": 3.74
+          }
+        },
+        {
+          "at": 22.36,
+          "wave": 2,
+          "kind": "equip",
+          "text": "装上回旋轴",
+          "id": "return"
+        },
+        {
+          "at": 22.36,
+          "wave": 3,
+          "kind": "wave-start",
+          "text": "重甲带队 · 三路来袭开始",
+          "barrel": "pierce",
+          "core": "return",
+          "mount": "front"
+        },
+        {
+          "at": 47.38,
+          "wave": 3,
+          "kind": "wave-end",
+          "text": "本波击败 42、漏过 0",
+          "name": "回旋贯穿炮",
+          "barrel": "pierce",
+          "core": "return",
+          "mount": "front",
+          "lives": 10,
+          "seconds": 25.02,
+          "stats": {
+            "kills": 42,
+            "leaks": 0,
+            "heavyKills": 6,
+            "damage": 2448,
+            "shots": 23,
+            "projectiles": 23,
+            "hits": 114,
+            "returnHits": 51,
+            "fragmentHits": 0,
+            "pierceExtraHits": 72,
+            "maxShotKills": 7,
+            "firstKill": 3.92
+          }
+        }
+      ],
+      "answers": {
+        "remember": "",
+        "next": ""
+      }
+    },
+    {
+      "session": 2,
+      "reason": "export",
+      "at": "2026-12-09T01:51:51.347Z",
+      "mode": "campaign",
+      "formation": "line",
+      "barrel": "fan",
+      "core": "split",
+      "mount": "front",
+      "phase": "won",
+      "lives": 10,
+      "clock": 18.36,
+      "stats": {
+        "kills": 42,
+        "leaks": 0,
+        "heavyKills": 6,
+        "damage": 2448,
+        "shots": 22,
+        "projectiles": 180,
+        "hits": 176,
+        "returnHits": 0,
+        "fragmentHits": 113,
+        "pierceExtraHits": 0,
+        "maxShotKills": 5,
+        "firstKill": 3.8
+      },
+      "results": [
+        {
+          "wave": 3,
+          "name": "蜂群三联炮",
+          "barrel": "fan",
+          "core": "split",
+          "mount": "front",
+          "lives": 10,
+          "seconds": 18.36,
+          "stats": {
+            "kills": 42,
+            "leaks": 0,
+            "heavyKills": 6,
+            "damage": 2448,
+            "shots": 22,
+            "projectiles": 180,
+            "hits": 176,
+            "returnHits": 0,
+            "fragmentHits": 113,
+            "pierceExtraHits": 0,
+            "maxShotKills": 5,
+            "firstKill": 3.8
+          }
+        }
+      ],
+      "events": [
+        {
+          "at": 0,
+          "wave": 2,
+          "kind": "equip",
+          "text": "装上三联枪口",
+          "id": "fan"
+        },
+        {
+          "at": 0,
+          "wave": 2,
+          "kind": "equip",
+          "text": "装上分裂弹芯",
+          "id": "split"
+        },
+        {
+          "at": 0,
+          "wave": 3,
+          "kind": "wave-start",
+          "text": "重甲带队 · 三路来袭开始",
+          "barrel": "fan",
+          "core": "split",
+          "mount": "front"
+        },
+        {
+          "at": 18.36,
+          "wave": 3,
+          "kind": "wave-end",
+          "text": "本波击败 42、漏过 0",
+          "name": "蜂群三联炮",
+          "barrel": "fan",
+          "core": "split",
+          "mount": "front",
+          "lives": 10,
+          "seconds": 18.36,
+          "stats": {
+            "kills": 42,
+            "leaks": 0,
+            "heavyKills": 6,
+            "damage": 2448,
+            "shots": 22,
+            "projectiles": 180,
+            "hits": 176,
+            "returnHits": 0,
+            "fragmentHits": 113,
+            "pierceExtraHits": 0,
+            "maxShotKills": 5,
+            "firstKill": 3.8
+          }
+        }
+      ],
+      "answers": {
+        "remember": "",
+        "next": ""
+      }
+    }
+  ],
+  "comparisons": []
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "baseline": "22f50b47",
+  "branch": "codex/kingdom-assembly-chapter-one",
+  "method": "All80 suites in one final disposable-copy run with frozen source. Actual earned model campaigns, source canvas, generated WeChat bundle and simulated wx; desktop browser rendering. Human enjoyment, retention, physical device and actual advertising not established.",
+  "passed": 80,
+  "total": 80,
+  "singleFullFinalSourceRun": true,
+  "validationSnapshotHash": "f27702c37094b3179bb0c7ed395668dc5bd4ca5ea07d5694bbf4bad0b58a96c7",
+  "frozenFiles": "frozen-files.json",
+  "frozenFileCount": 224,
+  "frozenFilesUnchangedAfterValidation": true,
+  "checks": "checks.json",
+  "logs": "full-checks/",
+  "coverage": {
+    "earnedCampaigns": 6,
+    "sameEntryPolicies": 144,
+    "lossesByPolicy": {
+      "idle": 3,
+      "prompt": 0,
+      "delay2": 0,
+      "delay5": 2
+    },
+    "firstKillEstimatedSeconds": 10.05,
+    "firstWaveGrowthEstimatedSeconds": 23.78,
+    "plansExactToBaseline": 240,
+    "legacyCombatFramesExactToBaseline": 1000,
+    "widths": [
+      568,
+      667
+    ],
+    "wholeRunGrowthFrozen": true,
+    "bonusNotCountedAsCombatGrowth": true,
+    "lossKeepsGrowthRetryResetsEntry": true,
+    "legacyEntryNotInvented": true,
+    "atomicAndColdRestore": true
+  },
+  "delivery": {
+    "rawBytes": 1667866,
+    "baselineRawBytes": 1665624,
+    "increaseBytes": 2242,
+    "mediaBytes": 1214750,
+    "images": 11,
+    "sounds": 9,
+    "newMediaBytes": 0,
+    "adsEnabled": false,
+    "uploaded": false,
+    "published": false,
+    "buildHash": "d2b3de19442310cf60ac603ec2f3ad7b6740328d093409fb321b2f04c5592c46",
+    "buildMatchesFinalCodeAndMeasuredHash": true
+  },
+  "limits": [
+    "Model controllers are not human success rates.",
+    "Opening times estimate wall time with march acceleration but exclude player thinking/render cost.",
+    "Physical phone and real player enjoyment deferred; numerical balance retained based on current evidence.",
+    "Dual-mode entry and actual ad configuration remain future release work."
+  ],
+  "postValidationCleanup": {
+    "path": "tests/citadel-playability.test.mjs",
+    "change": "Remove trailing whitespace only; tokens unchanged. Frozen manifest records the executed test version.",
+    "finalSha256": "53dfc0ffe9e40a524425d7148ad2b5bfa5e1bf53905f74b4873c124e5d3f4561"
+  }
+}

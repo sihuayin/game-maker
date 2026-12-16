@@ -1,0 +1,364 @@
+{
+  "scope": "229 张 PNG；来源线索与本地记录，不构成完整输入或发行授权证明",
+  "inventory_sha256": "5437ffd6df5a303e1a753ae02ce87bafaf689bda06e245d9ab2a71df9e49b403",
+  "groups": [
+    {
+      "script": "tools/prepare-assets.py",
+      "asset_count": 7,
+      "assets": [
+        "assets/archer-tower.png",
+        "assets/cannon-tower.png",
+        "assets/ground-highlands.png",
+        "assets/ground-valley.png",
+        "assets/mage-tower.png",
+        "assets/road-texture.png",
+        "assets/tree.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-campaign-scenes.py",
+      "asset_count": 3,
+      "assets": [
+        "assets/royal-keep.png",
+        "assets/stone-gate.png",
+        "assets/twin-fords.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-castle-damage.py",
+      "asset_count": 7,
+      "assets": [
+        "assets/animation/castle-impact-1.png",
+        "assets/animation/castle-impact-2.png",
+        "assets/animation/castle-impact-3.png",
+        "assets/castle-damage-0.png",
+        "assets/castle-damage-1.png",
+        "assets/castle-damage-2.png",
+        "assets/castle-damage-3.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-combat-motion.py",
+      "asset_count": 52,
+      "assets": [
+        "assets/animation/brute-attack-1.png",
+        "assets/animation/brute-attack-2.png",
+        "assets/animation/brute-attack-3.png",
+        "assets/animation/brute-attack-4.png",
+        "assets/animation/brute-death-1.png",
+        "assets/animation/brute-death-2.png",
+        "assets/animation/brute-death-3.png",
+        "assets/animation/brute-death-4.png",
+        "assets/animation/brute-hit-1.png",
+        "assets/animation/brute-hit-2.png",
+        "assets/animation/brute-hit-3.png",
+        "assets/animation/brute-hit-4.png",
+        "assets/animation/goblin-attack-1.png",
+        "assets/animation/goblin-attack-2.png",
+        "assets/animation/goblin-attack-3.png",
+        "assets/animation/goblin-attack-4.png",
+        "assets/animation/goblin-death-1.png",
+        "assets/animation/goblin-death-2.png",
+        "assets/animation/goblin-death-3.png",
+        "assets/animation/goblin-death-4.png",
+        "assets/animation/goblin-hit-1.png",
+        "assets/animation/goblin-hit-2.png",
+        "assets/animation/goblin-hit-3.png",
+        "assets/animation/goblin-hit-4.png",
+        "assets/animation/raider-attack-1.png",
+        "assets/animation/raider-attack-2.png",
+        "assets/animation/raider-attack-3.png",
+        "assets/animation/raider-attack-4.png",
+        "assets/animation/raider-death-1.png",
+        "assets/animation/raider-death-2.png",
+        "assets/animation/raider-death-3.png",
+        "assets/animation/raider-death-4.png",
+        "assets/animation/raider-hit-1.png",
+        "assets/animation/raider-hit-2.png",
+        "assets/animation/raider-hit-3.png",
+        "assets/animation/raider-hit-4.png",
+        "assets/animation/soldier-attack-1.png",
+        "assets/animation/soldier-attack-2.png",
+        "assets/animation/soldier-attack-3.png",
+        "assets/animation/soldier-attack-4.png",
+        "assets/animation/soldier-death-1.png",
+        "assets/animation/soldier-death-2.png",
+        "assets/animation/soldier-death-3.png",
+        "assets/animation/soldier-death-4.png",
+        "assets/animation/soldier-hit-1.png",
+        "assets/animation/soldier-hit-2.png",
+        "assets/animation/soldier-hit-3.png",
+        "assets/animation/soldier-hit-4.png",
+        "assets/animation/soldier-walk-1.png",
+        "assets/animation/soldier-walk-2.png",
+        "assets/animation/soldier-walk-3.png",
+        "assets/animation/soldier-walk-4.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-ford-sprites.py",
+      "asset_count": 2,
+      "assets": [
+        "assets/ford-bridge.png",
+        "assets/ford-signal.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-highland-pass.py",
+      "asset_count": 4,
+      "assets": [
+        "assets/highland-hit-poses.png",
+        "assets/highland-pass.png",
+        "assets/highland-unit-poses.png",
+        "assets/highland-upgrade-parts.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-motion.py",
+      "asset_count": 12,
+      "assets": [
+        "assets/animation/brute-walk-1.png",
+        "assets/animation/brute-walk-2.png",
+        "assets/animation/brute-walk-3.png",
+        "assets/animation/brute-walk-4.png",
+        "assets/animation/goblin-walk-1.png",
+        "assets/animation/goblin-walk-2.png",
+        "assets/animation/goblin-walk-3.png",
+        "assets/animation/goblin-walk-4.png",
+        "assets/animation/raider-walk-1.png",
+        "assets/animation/raider-walk-2.png",
+        "assets/animation/raider-walk-3.png",
+        "assets/animation/raider-walk-4.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-scene-details-v2.py",
+      "asset_count": 6,
+      "assets": [
+        "assets/bridge-crossing.png",
+        "assets/bush-cluster.png",
+        "assets/cottage.png",
+        "assets/haystacks.png",
+        "assets/rock-cluster.png",
+        "assets/water-pond.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-specialist-towers.py",
+      "asset_count": 34,
+      "assets": [
+        "assets/animation/ballista-tower-east-1.png",
+        "assets/animation/ballista-tower-east-2.png",
+        "assets/animation/ballista-tower-east-3.png",
+        "assets/animation/ballista-tower-east-4.png",
+        "assets/animation/ballista-tower-north-1.png",
+        "assets/animation/ballista-tower-north-2.png",
+        "assets/animation/ballista-tower-north-3.png",
+        "assets/animation/ballista-tower-north-4.png",
+        "assets/animation/ballista-tower-south-1.png",
+        "assets/animation/ballista-tower-south-2.png",
+        "assets/animation/ballista-tower-south-3.png",
+        "assets/animation/ballista-tower-south-4.png",
+        "assets/animation/ballista-tower-west-1.png",
+        "assets/animation/ballista-tower-west-2.png",
+        "assets/animation/ballista-tower-west-3.png",
+        "assets/animation/ballista-tower-west-4.png",
+        "assets/animation/flame-tower-east-1.png",
+        "assets/animation/flame-tower-east-2.png",
+        "assets/animation/flame-tower-east-3.png",
+        "assets/animation/flame-tower-east-4.png",
+        "assets/animation/flame-tower-north-1.png",
+        "assets/animation/flame-tower-north-2.png",
+        "assets/animation/flame-tower-north-3.png",
+        "assets/animation/flame-tower-north-4.png",
+        "assets/animation/flame-tower-south-1.png",
+        "assets/animation/flame-tower-south-2.png",
+        "assets/animation/flame-tower-south-3.png",
+        "assets/animation/flame-tower-south-4.png",
+        "assets/animation/flame-tower-west-1.png",
+        "assets/animation/flame-tower-west-2.png",
+        "assets/animation/flame-tower-west-3.png",
+        "assets/animation/flame-tower-west-4.png",
+        "assets/ballista-tower.png",
+        "assets/flame-tower.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-tower-directions.py",
+      "asset_count": 48,
+      "assets": [
+        "assets/animation/archer-tower-east-1.png",
+        "assets/animation/archer-tower-east-2.png",
+        "assets/animation/archer-tower-east-3.png",
+        "assets/animation/archer-tower-east-4.png",
+        "assets/animation/archer-tower-north-1.png",
+        "assets/animation/archer-tower-north-2.png",
+        "assets/animation/archer-tower-north-3.png",
+        "assets/animation/archer-tower-north-4.png",
+        "assets/animation/archer-tower-south-1.png",
+        "assets/animation/archer-tower-south-2.png",
+        "assets/animation/archer-tower-south-3.png",
+        "assets/animation/archer-tower-south-4.png",
+        "assets/animation/archer-tower-west-1.png",
+        "assets/animation/archer-tower-west-2.png",
+        "assets/animation/archer-tower-west-3.png",
+        "assets/animation/archer-tower-west-4.png",
+        "assets/animation/cannon-tower-east-1.png",
+        "assets/animation/cannon-tower-east-2.png",
+        "assets/animation/cannon-tower-east-3.png",
+        "assets/animation/cannon-tower-east-4.png",
+        "assets/animation/cannon-tower-north-1.png",
+        "assets/animation/cannon-tower-north-2.png",
+        "assets/animation/cannon-tower-north-3.png",
+        "assets/animation/cannon-tower-north-4.png",
+        "assets/animation/cannon-tower-south-1.png",
+        "assets/animation/cannon-tower-south-2.png",
+        "assets/animation/cannon-tower-south-3.png",
+        "assets/animation/cannon-tower-south-4.png",
+        "assets/animation/cannon-tower-west-1.png",
+        "assets/animation/cannon-tower-west-2.png",
+        "assets/animation/cannon-tower-west-3.png",
+        "assets/animation/cannon-tower-west-4.png",
+        "assets/animation/mage-tower-east-1.png",
+        "assets/animation/mage-tower-east-2.png",
+        "assets/animation/mage-tower-east-3.png",
+        "assets/animation/mage-tower-east-4.png",
+        "assets/animation/mage-tower-north-1.png",
+        "assets/animation/mage-tower-north-2.png",
+        "assets/animation/mage-tower-north-3.png",
+        "assets/animation/mage-tower-north-4.png",
+        "assets/animation/mage-tower-south-1.png",
+        "assets/animation/mage-tower-south-2.png",
+        "assets/animation/mage-tower-south-3.png",
+        "assets/animation/mage-tower-south-4.png",
+        "assets/animation/mage-tower-west-1.png",
+        "assets/animation/mage-tower-west-2.png",
+        "assets/animation/mage-tower-west-3.png",
+        "assets/animation/mage-tower-west-4.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-ui-kit-v2.py",
+      "asset_count": 3,
+      "assets": [
+        "assets/ui-frame.png",
+        "assets/ui-parchment.png",
+        "assets/ui-plaque.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-unit-views.py",
+      "asset_count": 7,
+      "assets": [
+        "assets/animation/brute-idle.png",
+        "assets/animation/goblin-idle.png",
+        "assets/animation/raider-idle.png",
+        "assets/animation/soldier-idle.png",
+        "assets/portrait-brute.png",
+        "assets/portrait-goblin.png",
+        "assets/portrait-raider.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "tools/prepare-upgrade-standards.py",
+      "asset_count": 1,
+      "assets": [
+        "assets/upgrade-standards.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    },
+    {
+      "script": "未定位脚本",
+      "asset_count": 1,
+      "assets": [
+        "assets/barracks.png"
+      ],
+      "note": "组级候选，实际输入和历史环境仍需核查"
+    }
+  ],
+  "ledger_files": [
+    "art/generated/kingdom-ui-kit-v2/pack/v1/ledger.json",
+    "art/generated/kingdom-tower-directions/pack/v1/ledger.json",
+    "art/generated/kingdom-style-test/pack/v1/ledger.json",
+    "art/generated/kingdom-siege-walk-candidate-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-siege-death-ground-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-siege-concept-v3/pack/v1/ledger.json",
+    "art/generated/kingdom-siege-actions-candidate-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-scene-details-v2/pack/v1/ledger.json",
+    "art/generated/kingdom-royal-concept-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-royal-attack-v3/pack/v1/ledger.json",
+    "art/generated/kingdom-royal-attack-v2/pack/v1/ledger.json",
+    "art/generated/kingdom-royal-actions-candidate-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-road/failed-2026-11-22T15-07-32-667Z/ledger.json",
+    "art/generated/kingdom-release-scene-props-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-new-units/pack/v1/ledger.json",
+    "art/generated/kingdom-motion/pack/v1/ledger.json",
+    "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/ledger.json",
+    "art/generated/kingdom-impact-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-fortress-ruin-candidate-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-combat-motion-remaining/pack/v1/ledger.json",
+    "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/ledger.json",
+    "art/generated/kingdom-castle-damage-v2/pack/v1/ledger.json",
+    "art/generated/kingdom-castle-damage-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-build-pad-v1/pack/v1/ledger.json",
+    "art/generated/kingdom-bridge-v2/pack/v1/ledger.json"
+  ],
+  "recipe_files": [
+    "art/boss-concepts-v1-recipe.json",
+    "art/bridge-crossing-v2-recipe.json",
+    "art/build-pad-v1-recipe.json",
+    "art/castle-damage-v1-recipe.json",
+    "art/castle-damage-v2-recipe.json",
+    "art/fortress-ruin-candidate-recipe.json",
+    "art/impact-v1-recipe.json",
+    "art/kingdom-combat-motion-recipe.json",
+    "art/kingdom-combat-motion-remaining-recipe.json",
+    "art/kingdom-new-units-recipe.json",
+    "art/kingdom-tower-directions-recipe.json",
+    "art/main-recipe.json",
+    "art/motion-recipe.json",
+    "art/release-scene-props-v1-recipe.json",
+    "art/road-recipe.json",
+    "art/royal-actions-candidate-v1-recipe.json",
+    "art/royal-attack-v2-recipe.json",
+    "art/royal-attack-v3-recipe.json",
+    "art/royal-concept-v1-recipe.json",
+    "art/scene-details-v2-recipe.json",
+    "art/siege-actions-candidate-v1-recipe.json",
+    "art/siege-concept-v2-recipe.json",
+    "art/siege-concept-v3-recipe.json",
+    "art/siege-death-ground-v1-recipe.json",
+    "art/siege-walk-candidate-v1-recipe.json",
+    "art/style-test-recipe.json",
+    "art/ui-kit-v2-recipe.json"
+  ],
+  "references": [
+    {
+      "file": "art/style-reference.png",
+      "sha256": "e878826452073f57db2c168b7c5fb421f48fdc6ecb173a48861c507149f70154",
+      "source_and_license": "未核实"
+    },
+    {
+      "file": "art/battle-reference-v2.png",
+      "sha256": "cd7e4544a6ce53b6422929196cb1a1386b94e556cc20f0796a097ed860d4ed62",
+      "source_and_license": "未核实"
+    }
+  ],
+  "exceptions": {
+    "assets/barracks.png": "原图、配方及账本存在；当前图 364×384，交付图集切片为 192×192，输出加工链未定位",
+    "assets/highland-unit-poses.png": "当前脚本重建像素差异限 brute attack-4，需确认图集版本与源帧历史"
+  },
+  "license_status": "未核实"
+}

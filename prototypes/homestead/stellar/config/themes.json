@@ -1,0 +1,21 @@
+{
+  "outpost": {
+    "ground": "stellar-ground-v1",
+    "paving": "stellar-paving-v1",
+    "decorations": {
+      "beacon": "stellar-beacon-v1",
+      "supply": "stellar-supply-v1"
+    },
+    "objects": {
+      "tree": [
+        "stellar-beacon-v1"
+      ],
+      "rock": [
+        "stellar-supply-v1"
+      ]
+    },
+    "tileAtlas": "stellar-playable-tileset-v1",
+    "legacyTileAtlas": "snow-tiled",
+    "goal": "stellar-energy-core-v1"
+  }
+}

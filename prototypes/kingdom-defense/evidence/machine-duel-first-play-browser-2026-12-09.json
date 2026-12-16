@@ -1,0 +1,221 @@
+{
+  "format": "machine-duel-first-play-browser-observation/1",
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/machine-duel-first-play-prototype.html",
+  "sourceSha256": "2fcc5d17a8b1d28f4330c0e0f90bcbbd5f29444da423987d4266f21f4cbb4cfd",
+  "method": "Actual in-app browser clicks, visible target switching, auto-start after choices, rendered screenshots, DOM-backed geometry and real downloads. No hidden game access or browser-side state injection.",
+  "entry": {
+    "primaryActions": [
+      "开始"
+    ],
+    "experimentEntryCollapsed": true,
+    "instruction": "火炮自动开火，点选部件改变目标。"
+  },
+  "campaignFanSplit": {
+    "phase": "won",
+    "lives": 9,
+    "seconds": 47.4,
+    "firstWaveSeconds": 5.92,
+    "firstPodStopAt": 2.94,
+    "firstPodSpawnedBeforeStop": 1,
+    "barrelChoice": "fan",
+    "coreChoice": "split",
+    "autoStartAfterBarrel": true,
+    "autoStartAfterCore": true,
+    "helperAutoDeployed": true,
+    "investmentModalSkipped": true,
+    "materialSpend": 100,
+    "demoDamageExcludedFromCampaignStats": true,
+    "mainResultActions": [
+      "换门炮再战",
+      "从小炮再来"
+    ],
+    "resultDetailsDefaultCollapsed": true,
+    "downloadFromResultDetails": true,
+    "stats": {
+      "kills": 74,
+      "leaks": 0,
+      "damage": 8044,
+      "shots": 66,
+      "projectiles": 504,
+      "hits": 542,
+      "returnHits": 0,
+      "fragmentHits": 264,
+      "pierceExtraHits": 0,
+      "maxShotKills": 5,
+      "helperKills": 14,
+      "helperDamage": 1142,
+      "castleHits": 5,
+      "partsBroken": 11,
+      "podsBroken": 9,
+      "machinesKilled": 4,
+      "summoned": 18,
+      "shieldDamage": 710,
+      "hullDamage": 2410,
+      "podDamage": 1144,
+      "multiPartShots": 22,
+      "backHullHits": 25,
+      "fragmentPartHits": 119
+    }
+  },
+  "responsive": [
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "gameRect": {
+        "x": 9,
+        "y": 5,
+        "width": 550,
+        "height": 302
+      },
+      "targetButtonWidth": 80,
+      "targetButtonHeight": 44,
+      "finalPauseEnabledVerified": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "gameRect": {
+        "x": 9,
+        "y": 66.390625,
+        "width": 372,
+        "height": 521
+      },
+      "targetButtonWidth": 174,
+      "targetButtonHeight": 44,
+      "targetSummaryCount": 1,
+      "threatSummaryCount": 1,
+      "inspectorDefaultCollapsed": true,
+      "choiceCardWidth": 164,
+      "choiceCardHeight": 180.5,
+      "choicePanelInsideViewport": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "scrollWidth": 667,
+      "choicePanelRect": {
+        "x": 23.5,
+        "y": 41.625,
+        "width": 620,
+        "height": 291.75
+      },
+      "twoAnimatedChoicesVisible": true,
+      "finalGameRect": {
+        "x": 9,
+        "y": 5,
+        "width": 649,
+        "height": 357
+      },
+      "targetButtonHeight": 44
+    }
+  ],
+  "demoObservations": [
+    "Barrel cards show the actual shield/body/pod arrangement and a firing turret.",
+    "Both barrel demonstrations and both core demonstrations were visually inspected.",
+    "Reduced descriptions fit on mobile cards; no attack multipliers or long rule paragraphs in primary choices."
+  ],
+  "scope": "The first complete campaign was observed before UI-only fixes to pause availability, fallback wording, aggregate pod health display, horizontal layout height and export action de-duplication. Combat model is unchanged by those fixes. Final behavior is checked by later smoke actions and appended below.",
+  "limits": [
+    "No naive human playtest; automated success does not prove understanding, natural replay intent or enjoyment.",
+    "The opening permits direct hull kills without a pod selection; no false first-pod achievement is logged.",
+    "First-play uses a simpler first enemy and automatic helper investment, distinct from the advanced comparison mode.",
+    "No WeChat real-device performance, retention or advertising validation."
+  ],
+  "campaignPierceReturn": {
+    "phase": "won",
+    "lives": 4,
+    "seconds": 52.04,
+    "leaks": 6,
+    "castleHits": 4,
+    "podsBroken": 3,
+    "machinesKilled": 4,
+    "pauseResumeVerified": true,
+    "automaticCoreHelperVerified": true,
+    "stats": {
+      "kills": 84,
+      "leaks": 6,
+      "damage": 8076,
+      "shots": 64,
+      "projectiles": 85,
+      "hits": 388,
+      "returnHits": 81,
+      "fragmentHits": 0,
+      "pierceExtraHits": 158,
+      "maxShotKills": 4,
+      "helperKills": 34,
+      "helperDamage": 1902,
+      "castleHits": 4,
+      "partsBroken": 5,
+      "podsBroken": 3,
+      "machinesKilled": 4,
+      "summoned": 34,
+      "shieldDamage": 710,
+      "hullDamage": 2410,
+      "podDamage": 388,
+      "multiPartShots": 17,
+      "backHullHits": 38,
+      "fragmentPartHits": 0
+    }
+  },
+  "followup": {
+    "switchBuildFromResult": true,
+    "sameFinalMachine": true,
+    "newBuild": "fan-split",
+    "investment": "helper",
+    "targetChoiceBeforeFire": true,
+    "startAndPauseEnabled": true,
+    "freeComparisonStillAccessible": true
+  },
+  "modelSha256": "1103772344c5fa8fd937db26d4435f7cc6a501a99eabb4c0960919f5417d493f",
+  "freeComparison": {
+    "scenario": "dilemma",
+    "initialTarget": "hull",
+    "stats": {
+      "kills": 2,
+      "leaks": 0,
+      "damage": 580,
+      "shots": 5,
+      "projectiles": 10,
+      "hits": 25,
+      "returnHits": 6,
+      "fragmentHits": 0,
+      "pierceExtraHits": 1,
+      "maxShotKills": 2,
+      "helperKills": 2,
+      "helperDamage": 164,
+      "castleHits": 0,
+      "partsBroken": 0,
+      "podsBroken": 0,
+      "machinesKilled": 1,
+      "summoned": 2,
+      "shieldDamage": 0,
+      "hullDamage": 360,
+      "podDamage": 0,
+      "multiPartShots": 0,
+      "backHullHits": 6,
+      "fragmentPartHits": 0
+    },
+    "seconds": 4.06,
+    "singleExportAction": true
+  },
+  "checks": {
+    "consoleErrors": [],
+    "finalPauseAndResumeEnabled": true,
+    "coreAutoHelperAndNextWave": true,
+    "finalTargetButtonsMin44High": true,
+    "resultTwoMainActions": true,
+    "resultDetailsCollapsedByDefault": true,
+    "downloadedAndParsed": true,
+    "viewportResetForDelivery": true,
+    "deliveryAtStartEntry": true,
+    "originalPageUnchanged": true
+  },
+  "export": {
+    "path": "prototypes/kingdom-defense/evidence/machine-duel-first-play-browser-export-2026-12-09.json",
+    "sha256": "2594c59818ebd34a78b482c63535d0c39aa48803341428440f231a9d988d9e6c",
+    "payloadCount": 3
+  }
+}

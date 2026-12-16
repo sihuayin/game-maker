@@ -1,0 +1,45 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-release-scene-props-v1",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T13:42:06.000Z",
+  "run": {
+    "wallClockMs": 102912,
+    "byStep": {
+      "image": {
+        "calls": 2,
+        "attempts": 2
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "canyon-rock-v1",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 56370,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3149,
+        "outputTokens": 1650,
+        "totalTokens": 4799
+      }
+    },
+    {
+      "step": "image",
+      "target": "royal-wall-v1",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 44955,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3144,
+        "outputTokens": 1650,
+        "totalTokens": 4794
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-royal-attack-v2",
+  "packVersion": 1,
+  "createdAt": "2026-12-02T14:14:58.000Z",
+  "run": {
+    "wallClockMs": 65009,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "royal-commander-attack",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 63136,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 6040,
+        "outputTokens": 1650,
+        "totalTokens": 7690
+      }
+    }
+  ]
+}

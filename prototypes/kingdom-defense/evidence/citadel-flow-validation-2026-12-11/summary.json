@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-11",
+  "baseline": "8218b4cd",
+  "branch": "codex/kingdom-assembly-chapter-one",
+  "method": "One complete run of all78 suites using the same frozen source in a disposable copy. Real battle model/source canvas UI/generated WeChat bundle with simulated wx. Desktop browser screenshots. No physical device, human enjoyment/retention or actual ad-fill validation.",
+  "singleFullFinalSourceRun": true,
+  "passed": 78,
+  "total": 78,
+  "validationSnapshotHash": "faaea40df109692cefd887d3e9c344461892dd798b73642535509514b216825a",
+  "checks": "checks.json",
+  "logs": "full-checks/",
+  "frozenFiles": "frozen-files.json",
+  "frozenFileCount": 222,
+  "frozenFilesUnchangedAfterValidation": true,
+  "coverage": {
+    "firstSessionNaturalClears": 3,
+    "firstFacts": [
+      "growth",
+      "heads",
+      "dismantle",
+      "command"
+    ],
+    "widths": [
+      568,
+      667
+    ],
+    "directTargetChargeCost": 0,
+    "commandChargeCost": 1,
+    "commandTargetLocked": true,
+    "freeLossLoadout": "result → presets → equip → same-seed retry",
+    "saveFailureRetry": true,
+    "coldRestore": true,
+    "dragAndCancel": true,
+    "twentyMapNativeCampaign": true
+  },
+  "delivery": {
+    "rawBytes": 1665624,
+    "baselineRawBytes": 1659522,
+    "increaseBytes": 6102,
+    "mediaBytes": 1214750,
+    "images": 11,
+    "sounds": 9,
+    "newMediaBytes": 0,
+    "adsEnabled": false,
+    "uploaded": false,
+    "published": false,
+    "buildHash": "b02be1c6a6e8dffc4755fc423f559dff8184932583166122000a5770a22f9f41",
+    "buildMatchesFinalCodeAndMeasuredHash": true
+  },
+  "evidence": {
+    "sourceUI": "flow-model-and-ui.json",
+    "nativeDirectFlow": "native-touch.json",
+    "nativeRewardsAndLoss": "expedition-native-touch.json",
+    "nativeCampaign": "full-native-campaign.json",
+    "rewardedMock": "rewarded.json",
+    "browser": "browser-review.json"
+  },
+  "limits": [
+    "Physical phone testing deferred by user.",
+    "No claim that automatic tests establish human understanding, enjoyment or retention.",
+    "Real advertising and final dual-mode entry/release remain future batches."
+  ]
+}

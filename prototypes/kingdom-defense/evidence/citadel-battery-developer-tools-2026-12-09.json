@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "method": "Actual WeChat Developer Tools simulator. Existing save retained. Canvas taps bought two heads with existing earned currency; combat and profile checkpoints were inspected read-only. No injected resources, loadout or victory.",
+  "initial": {"level": 2, "phase": "won", "heads": 1, "materials": 345, "attackRank": 3, "speedRank": 2},
+  "purchase": {"level": 3, "heads": 3, "costs": [60,125], "materials": 160, "snapshotVersion": 3, "attackRank": 3, "speedRank": 2},
+  "reload": "After recompiling, the three purchased heads and 160 remaining materials were retained, and the next wave could start normally.",
+  "completedFirstWave": {"level": 3, "wave": 1, "phase": "recovery", "lives": 30, "materials": 225, "volleys": 8, "headShots": 24, "extraSalvoHeadShots": 16, "multiRoadVolleys": 0, "vehiclesDestroyed": 2, "deathExplosions": 9, "blastDamage": 1434.75},
+  "lastCheckpoint": {"level": 3, "wave": 2, "phase": "wave", "lives": 30, "materials": 225, "heads": 3, "volleys": 25, "headShots": 75, "extraSalvoHeadShots": 50, "multiRoadVolleys": 0},
+  "console": "grep -i error returned no matching lines.",
+  "screenshots": ["citadel-battery-wechat-initial-2026-12-09.jpg", "citadel-battery-wechat-workshop-2026-12-09.jpg", "citadel-battery-wechat-three-heads-2026-12-09.jpg", "citadel-battery-wechat-battle-2026-12-09.jpg"],
+  "browser": {"sizes": ["568x320","667x375"], "purchasedHeads": 4, "cost": 375, "refreshPreservesHeads": true, "completedLevel": 4, "lives": 30, "consoleErrors": []},
+  "limits": "This actual simulator session verifies purchase, persistence and real surplus-head firing. Multi-road volleys and shortage rotation were verified separately by combat-model assertions and the generated native bundle with simulated wx touch APIs; the actual simulator checkpoints above contained staggered single-road contacts. Physical-phone performance and human difficulty balance remain unmeasured."
+}

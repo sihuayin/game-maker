@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-11",
+  "method": "Visible in-app browser DOM and rendered canvas screenshots of memory-only campaigns. No browser storage reads or hidden state injection. Game-only crops made offline.",
+  "checks": [
+    {
+      "scene": "horn20",
+      "width": 667,
+      "image": "escort-667.jpg",
+      "observed": "Actual separate horn on west road, cannon/infantry present, stage follows actual contact. Captured after resume."
+    },
+    {
+      "scene": "rematch",
+      "width": 667,
+      "image": "previous-gear-667.jpg",
+      "observed": "Quick loadout row shows previous frostII and current ironII, end-wave power/ammo/drop continuity. Recorded real prior lives5/recruits6/stone5 in workshop accessibility."
+    },
+    {
+      "scene": "refit",
+      "width": 568,
+      "observed": "DOM controls expose three contextual gain/cost cards and unchanged stock/return controls; chose frost refit and began actual wave2."
+    },
+    {
+      "scene": "refit",
+      "width": 667,
+      "observed": "Current enemy plan, shield/splash/slow context verified via DOM and native generated bundle."
+    }
+  ],
+  "limitations": [
+    "Several static preparation screenshots blank in background capture; discarded and not counted as image proof. Actual full native touch validates displayed strings/coordinates.",
+    "Old battle screenshot may show stage name号角抢阵: semantic pattern name subsequently narrowed to护送抢阵 because map15 has combined horn/cannon vehicles. Final new preview checked in generated bundle.",
+    "No physical phone, human enjoyment or actual advertisement validation."
+  ]
+}

@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>王城守卫 · 第四至六波布防对照</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#16271f}
+body{display:grid;place-items:center}
+canvas{display:block;width:min(100vw,177.78dvh);height:auto;aspect-ratio:16/9;touch-action:none;user-select:none}
+@media (orientation:portrait) and (pointer:coarse){
+ canvas{position:absolute;left:50%;top:50%;width:min(100dvh,177.78vw);transform:translate(-50%,-50%) rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<canvas id="royal" width="800" height="450" tabindex="0" role="application" aria-label="王城守卫第四至六波布防对照，可比较现版与分路队形草案的金币、投资和漏怪。"></canvas>
+<script>
+// 共享塔防规则快照
+// Both legacy ID lists and configured groups produce the same timed spawn queue.
+function createWaveSchedule(wave, level) {
+  if (Array.isArray(wave)) {
+    return { reward: level.waveReward, queue: wave.map(id => ({ id, delay: level.spawnInterval })) };
+  }
+  if (wave.spawns) {
+    const spawns=wave.spawns.map((entry,index)=>({...entry,index})).sort((a,b)=>a.at-b.at || a.index-b.index);
+    return {reward:wave.reward,initialDelay:spawns[0]?.at??0,queue:spawns.map((entry,index)=>({
+      id:entry.enemy,...(entry.route===undefined?{}:{route:entry.route}),delay:index+1<spawns.length?spawns[index+1].at-entry.at:0
+    }))};
+  }
+  return {
+    reward: wave.reward,
+    queue: wave.groups.flatMap((group, index) => Array.from({ length: group.count }, (_, i) => ({
+      id: group.enemy,
+      ...(group.route === undefined ? {} : { route: group.route }),
+      delay: i === group.count - 1 && index < wave.groups.length - 1 ? group.after : group.interval
+    })))
+  };
+}
+
+function advanceWaveSchedule(state, dt, spawn) {
+  state.clock -= dt;
+  while (state.queue.length && state.clock <= 0) {
+    const entry = state.queue.shift();
+    spawn(entry.id, entry.route);
+    state.clock += entry.delay;
+  }
+}
+
+// Missing countdown settings preserve the legacy manual-start behavior.
+function waveCountdown(level, wave) {
+  const setting = level.countdown;
+  if (!setting || !setting.enabled) return null;
+  return wave === 0 ? setting.firstWaveSeconds : setting.betweenWavesSeconds;
+}
+
+function advanceWaveCountdown(state, elapsed) {
+  if (state.phase !== 'build' || state.done || state.countdown === null) return false;
+  state.countdown = Math.max(0, state.countdown - Math.max(0, elapsed));
+  return state.countdown <= 0;
+}
+
+// Enemy rewards are awarded once per kill and rounded to whole coins.
+function enemyKillReward(enemy, level) {
+  return Math.round(enemy.reward * (level.killRewardMultiplier ?? 1));
+}
+
+// Distances are measured along a polyline in the game's logical coordinates.
+const defensePathGeometries = new WeakMap();
+
+// A map owns its route arrays for its lifetime. A different map supplies new arrays.
+function defensePathGeometry(points) {
+  let geometry = defensePathGeometries.get(points);
+  if (!geometry) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      lengths.push(length);
+      total += length;
+    }
+    geometry = { lengths, total };
+    defensePathGeometries.set(points, geometry);
+  }
+  return geometry;
+}
+
+function pathSegmentsFor(points, start, end) {
+  const out = [];
+  const { lengths, total } = defensePathGeometry(points);
+  start = Math.max(0, Math.min(total, start));
+  end = Math.max(start, Math.min(total, end));
+  let offset = 0;
+  for (let i = 1; i < points.length && offset <= end; i++) {
+    const a = points[i - 1], b = points[i], len = lengths[i - 1];
+    const lo = Math.max(start, offset), hi = Math.min(end, offset + len);
+    if (lo <= hi && hi >= offset && lo <= offset + len) {
+      const point = d => ({ x: a[0] + (b[0] - a[0]) * (d - offset) / len, y: a[1] + (b[1] - a[1]) * (d - offset) / len });
+      out.push({ from: point(lo), to: point(hi), start: lo, end: hi });
+    }
+    offset += len;
+  }
+  return out;
+}
+
+function segmentHitsHome(from, to, end, tileSize, radius) {
+  const box = { left: end[0] - tileSize / 2 - radius, right: end[0] + tileSize / 2 + radius,
+    top: end[1] - tileSize / 2 - radius, bottom: end[1] + tileSize / 2 + radius };
+  let enter = 0, exit = 1;
+  for (const [a, b, min, max] of [[from.x, to.x, box.left, box.right], [from.y, to.y, box.top, box.bottom]]) {
+    const delta = b - a;
+    if (Math.abs(delta) < 1e-9) { if (a < min || a > max) return false; continue; }
+    let t1 = (min - a) / delta, t2 = (max - a) / delta;
+    if (t1 > t2) [t1, t2] = [t2, t1];
+    enter = Math.max(enter, t1);
+    exit = Math.min(exit, t2);
+    if (enter > exit) return false;
+  }
+  return exit >= 0 && enter <= 1;
+}
+
+function sweptCircleTime(shotStart, shotEnd, targetStart, targetEnd, radius) {
+  const rx = shotStart.x - targetStart.x, ry = shotStart.y - targetStart.y;
+  const vx = (shotEnd.x - shotStart.x) - (targetEnd.x - targetStart.x);
+  const vy = (shotEnd.y - shotStart.y) - (targetEnd.y - targetStart.y);
+  const a = vx * vx + vy * vy, b = 2 * (rx * vx + ry * vy), c = rx * rx + ry * ry - radius * radius;
+  if (c <= 0) return 0;
+  if (a === 0) return Infinity;
+  const disc = b * b - 4 * a * c;
+  if (disc < 0) return Infinity;
+  const t = (-b - Math.sqrt(disc)) / (2 * a);
+  return t >= 0 && t <= 1 ? t : Infinity;
+}
+
+// A missing walk definition preserves the existing single-image animation.
+function enemyWalkFrame(enemy, elapsed) {
+  const walk = enemy.walk;
+  if (!walk) return enemy.sprite;
+  return walk.frames[Math.floor(Math.max(0, elapsed) * walk.fps) % walk.frames.length];
+}
+
+// Keep the last horizontal direction while traveling vertically; process each
+// segment so a frame that crosses a bend uses the most recent movement.
+function enemyFacingAfterTravel(segments, previousFacing = 1) {
+  let facing = previousFacing === -1 ? -1 : 1;
+  for (const segment of segments) {
+    const dx = segment.to.x - segment.from.x;
+    if (Math.abs(dx) > 1e-9) facing = dx < 0 ? -1 : 1;
+  }
+  return facing;
+}
+
+function enemyInitialFacing(path) {
+  if (path.length < 2) return 1;
+  const dx = path[1][0] - path[0][0];
+  return dx < 0 ? -1 : 1;
+}
+
+// Damage visuals follow the proportion of health lost, regardless of level settings.
+function homeDamageStage(lives, initialLives) {
+  const ratio = Math.max(0, lives) / initialLives;
+  if (ratio <= 0.3) return 2;
+  if (ratio <= 0.6) return 1;
+  return 0;
+}
+
+// Legacy monster definitions omit homeDamage and retain the original one-life cost.
+function livesAfterEnemyContact(lives, enemy) {
+  return Math.max(0, lives - (enemy.homeDamage ?? 1));
+}
+
+// Shared combat rules. The caller supplies targeting eligibility and keeps presentation separate.
+function selectCombatTarget(focus, enemies, canAttack, mode = 'first', firstScore = enemy => enemy.d, attribute) {
+  if (canAttack(focus)) return focus;
+  const armored = mode === 'armored';
+  const armor = enemy => enemy.a?.damageReductionByAttribute?.[attribute] ?? enemy.a?.damageReduction ?? 0;
+  const score = armored ? armor : mode === 'strongest' ? enemy => enemy.hp : mode === 'fastest' ? enemy => enemy.a.speed : firstScore;
+  let best, bestScore;
+  for (const enemy of enemies) {
+    if (!canAttack(enemy)) continue;
+    const value = score(enemy);
+    if (!best || value > bestScore || (armored && value === bestScore && enemy.hp > best.hp)) {
+      best = enemy;
+      bestScore = value;
+    }
+  }
+  return best;
+}
+
+// A valid hit applies damage before slow; the caller handles deaths, rewards and presentation.
+function applyCombatDamage(target, shot, isEnemy) {
+  const resistance = isEnemy ? (target.a?.damageReductionByTower?.[shot.type] ?? target.a?.damageReductionByAttribute?.[shot.attribute] ?? target.a?.damageReduction ?? 0) : 0;
+  const reduction = resistance * (1 - (shot.armorPierce ?? 0));
+  target.hp -= shot.damage * (1 - reduction);
+  const slow = shot.attack === 'slow' ? { duration: shot.slowDuration, factor: shot.slowFactor } : shot.slowEffect;
+  const slowResistance = isEnemy ? (target.a?.slowResistance ?? 0) : 0;
+  if (isEnemy && slow && slowResistance < 1) {
+    const factor = 1 - (1 - slow.factor) * (1 - slowResistance);
+    target.slow = Math.max(target.slow, slow.duration);
+    target.slowFactor = Math.min(target.slowFactor ?? 1, factor);
+  }
+  return target.hp <= 0;
+}
+
+// Use the same ground angle and range for the combat shape and its preview.
+function selectDirectTowerTargets(shot, enemies, positionOf, isValid) {
+  const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
+  const cone = shot.attack === 'cone';
+  const edge = cone ? Math.cos(shot.coneDegrees * Math.PI / 360) : 0;
+  const targets = [];
+  for (const enemy of enemies) {
+    if (!isValid(enemy)) continue;
+    const p = positionOf(enemy), dx = p.x - shot.x, dy = p.y - shot.y;
+    const distance = Math.hypot(dx, dy), forward = dx * ux + dy * uy;
+    if (distance > shot.range || forward < 0) continue;
+    if (cone ? forward >= distance * edge : Math.abs(dx * uy - dy * ux) <= shot.pierce.halfWidth) {
+      targets.push({ enemy, forward });
+    }
+  }
+  if (cone) return targets.map(({ enemy }) => enemy);
+  return targets.sort((a, b) => a.forward - b.forward).slice(0, shot.pierce.targets).map(({ enemy }) => enemy);
+}
+
+function spreadCombatSlow(primary, enemies, impact, effect, positionOf, isValid) {
+  const nearby = [];
+  for (const enemy of enemies) {
+    if (enemy === primary || !isValid(enemy) || (enemy.a.slowResistance ?? 0) >= 1) continue;
+    const p = positionOf(enemy), distance = Math.hypot(p.x - impact.x, p.y - impact.y);
+    if (distance <= effect.radius) nearby.push({ enemy, distance });
+  }
+  nearby.sort((a, b) => a.distance - b.distance);
+  for (const { enemy } of nearby.slice(0, effect.targets)) {
+    enemy.nearbySlow = effect.duration;
+    enemy.nearbySlowFactor = 1 - (1 - effect.factor) * (1 - (enemy.a.slowResistance ?? 0));
+  }
+}
+
+// Resolves one valid projectile hit; returned events let the presentation show feedback.
+function resolveCombatHit(state, target, shot, tileSize) {
+  if (!target || target.remove || target.removed) return null;
+  const isEnemy = Boolean(target.a);
+  const killed = applyCombatDamage(target, shot, isEnemy);
+  if (!killed) return { kind: 'hit' };
+  let result;
+  if (isEnemy) {
+    target.remove = true;
+    const reward = enemyKillReward(target.a, state.levelConfig);
+    state.coins += reward;
+    result = { kind: 'enemy-defeated', reward };
+  } else {
+    target.removed = true;
+    state.coins += target.reward;
+    const unlocked = [];
+    for (const [cx, cy] of target.cells) {
+      const build = target.buildCells.some(([bx, by]) => bx === cx && by === cy);
+      state.l.cells[cy][cx] = build ? 'build' : 'grass';
+      if (build) {
+        state.l.slots.push([cx * tileSize + tileSize / 2, cy * tileSize + tileSize / 2]);
+        unlocked.push([cx, cy]);
+      }
+    }
+    result = { kind: 'obstacle-cleared', reward: target.reward, unlocked };
+  }
+  if (state.focus === target) state.focus = null;
+  return result;
+}
+
+// Splash is centered at the impact: it affects the chosen obstacle and nearby enemies only.
+function selectSplashTargets(primary, enemies, impact, radius, positionOf, isValid) {
+  const targets = [];
+  if (!primary.a && isValid(primary)) targets.push(primary);
+  for (const enemy of enemies) {
+    const position = positionOf(enemy);
+    if (isValid(enemy) && position && (enemy === primary || Math.hypot(position.x - impact.x, position.y - impact.y) <= radius)) targets.push(enemy);
+  }
+  return targets;
+}
+
+// Tower actions mutate the game state only after all placement and economy checks pass.
+function buildTower(state, slot, towerId, towerTypes) {
+  if (!state || state.done || state.paused) return { ok: false, reason: 'inactive' };
+  if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return { ok: false, reason: 'invalid-slot' };
+  const spec = towerTypes[towerId];
+  if (!spec) return { ok: false, reason: 'unknown-tower' };
+  if (state.towers.some(t => t.slot === slot) || state.barracks?.some(b => b.slot === slot)) return { ok: false, reason: 'occupied' };
+  if (state.coins < spec.cost) return { ok: false, reason: 'insufficient-coins', cost: spec.cost };
+  const tower = { slot, type: towerId, cool: 0, level: 0, angle: 0, facing: 1 };
+  state.coins -= spec.cost;
+  state.towers.push(tower);
+  return { ok: true, tower };
+}
+
+function upgradeTower(state, tower, towerTypes) {
+  if (!state || state.done || state.paused || !tower || !state.towers.includes(tower)) return { ok: false, reason: 'inactive' };
+  const next = towerTypes[tower.type]?.levels[tower.level + 1];
+  if (!next) return { ok: false, reason: 'max-level' };
+  if (state.coins < next.upgradeCost) return { ok: false, reason: 'insufficient-coins', cost: next.upgradeCost };
+  state.coins -= next.upgradeCost;
+  tower.level++;
+  return { ok: true, tower };
+}
+
+function removeTower(state, tower) {
+  if (!state || state.done || state.paused || !tower || !state.towers.includes(tower)) return { ok: false, reason: 'inactive' };
+  state.towers = state.towers.filter(item => item !== tower);
+  return { ok: true };
+}
+
+// Orchestrates wave state; scheduling and countdown functions remain independent of the UI.
+function beginDefenseWave(state) {
+  if (!state || state.phase !== 'build' || state.done || state.paused) return false;
+  const wave = state.levelConfig.waves[state.wave];
+  const schedule = createWaveSchedule(wave, state.levelConfig);
+  if (state.routeGate) {
+    state.routeGate.route = wave.gateRoute;
+    state.routeGate.used = false;
+  }
+  state.countdown = null;
+  state.wave++;
+  state.phase = 'wave';
+  state.waveReward = schedule.reward;
+  state.waveStartLives = state.lives;
+  state.queue = schedule.queue;
+  state.clock = schedule.initialDelay ?? 0;
+  return true;
+}
+
+// Call after removing defeated enemies. An empty queue alone does not end a wave.
+function settleDefenseWave(state) {
+  if (!state || state.done || state.paused || state.phase !== 'wave' || state.queue.length || state.enemies.length) return null;
+  const baseReward = state.waveReward;
+  const bonus = state.lives === state.waveStartLives ? (state.levelConfig.cleanWaveBonus ?? 0) : 0;
+  const reward = baseReward + bonus;
+  state.coins += reward;
+  if (state.wave === state.l.waves) {
+    state.shots.length = 0;
+    state.phase = 'settling';
+    // The caller immediately runs the existing victory transition and its presentation.
+    return { kind: 'victory', reward, baseReward, bonus };
+  }
+  state.phase = 'build';
+  state.countdown = waveCountdown(state.levelConfig, state.wave);
+  return { kind: 'between-waves', reward, baseReward, bonus };
+}
+
+// Swept contact follows each segment when a moving enemy turns within a step.
+function projectileHitTime(shot, nx, ny, targetPosition, dt, path) {
+  const span = Math.min(dt, shot.life);
+  const fraction = dt > 0 ? span / dt : 0;
+  const target = shot.target;
+  const previous = target.previousDistance ?? target.d;
+  const parts = target.a && !shot.justFired
+    ? pathSegmentsFor(path, previous, previous + (target.d - previous) * fraction)
+    : [{ from: targetPosition, to: targetPosition, start: 0, end: 1 }];
+  const start = target.previousDistance ?? 0;
+  const total = target.a && !shot.justFired ? (target.d - start) * fraction : 0;
+  const radius = target.a ? 18 : 22;
+  if (!parts.length) return sweptCircleTime({ x: shot.x, y: shot.y }, { x: nx, y: ny }, targetPosition, targetPosition, radius);
+  for (const part of parts) {
+    const u0 = total > 0 ? (part.start - start) / total : 0;
+    const u1 = total > 0 ? (part.end - start) / total : 1;
+    if (u1 < u0) continue;
+    const a = { x: shot.x + (nx - shot.x) * u0, y: shot.y + (ny - shot.y) * u0 };
+    const b = { x: shot.x + (nx - shot.x) * u1, y: shot.y + (ny - shot.y) * u1 };
+    const t = sweptCircleTime(a, b, part.from, part.to, radius);
+    if (Number.isFinite(t)) return u0 + (u1 - u0) * t;
+  }
+  return Infinity;
+}
+
+// Returns the impact for rule settlement; invalid or expired shots never hit later.
+function advanceProjectile(shot, dt, targetPosition, path) {
+  if (shot.done) return { kind: 'inactive' };
+  if (!targetPosition || !shot.target || shot.target.remove || shot.target.removed) {
+    shot.done = true;
+    return { kind: 'invalid-target' };
+  }
+  const dx = targetPosition.x - shot.x, dy = targetPosition.y - shot.y;
+  const dist = Math.hypot(dx, dy);
+  const travel = Math.min(shot.speed * Math.min(dt, shot.life), dist);
+  const nx = dist ? shot.x + dx / dist * travel : shot.x;
+  const ny = dist ? shot.y + dy / dist * travel : shot.y;
+  const hitTime = projectileHitTime(shot, nx, ny, targetPosition, dt, path);
+  shot.justFired = false;
+  if (Number.isFinite(hitTime)) {
+    const impact = { x: shot.x + (nx - shot.x) * hitTime, y: shot.y + (ny - shot.y) * hitTime };
+    shot.x = impact.x;
+    shot.y = impact.y;
+    shot.done = true;
+    return { kind: 'hit', impact };
+  }
+  shot.x = nx;
+  shot.y = ny;
+  shot.life -= dt;
+  if (shot.life <= 0) {
+    shot.done = true;
+    return { kind: 'expired' };
+  }
+  return { kind: 'moving' };
+}
+
+// Enemy contact is settled once before presenting damage or a defeat screen.
+function resolveGoalContact(state, enemy) {
+  if (!state || state.done || !enemy || enemy.remove || enemy.removed) return null;
+  enemy.remove = true;
+  if (state.focus === enemy) state.focus = null;
+  state.lives = livesAfterEnemyContact(state.lives, enemy.a);
+  return { kind: state.lives <= 0 ? 'defeat' : 'goal-hit', lives: state.lives };
+}
+
+// Presentation chooses text and effects; the core owns the terminal state.
+function finishDefenseGame(state, win) {
+  if (!state || state.done) return null;
+  state.done = true;
+  state.phase = 'done';
+  return { kind: win ? 'victory' : 'defeat' };
+}
+
+// Distance and speeds use the current map's logical coordinates and seconds.
+function positionAlongPath(path, distance) {
+  const { lengths } = defensePathGeometry(path);
+  for (let i = 1; i < path.length; i++) {
+    const length = lengths[i - 1];
+    if (distance <= length) {
+      const a = path[i - 1], b = path[i];
+      return { x: a[0] + (b[0] - a[0]) * distance / length, y: a[1] + (b[1] - a[1]) * distance / length };
+    }
+    distance -= length;
+  }
+  return null;
+}
+
+function spawnDefenseEnemy(state, spec, route) {
+  const modifier = state.levelConfig.enemyModifiers?.[spec.sprite];
+  if (modifier) spec = { ...spec, ...modifier };
+  const gateControlled = Boolean(state.routeGate && route === undefined);
+  if (gateControlled) route = state.routeGate.route;
+  const hp = spec.hp * state.levelConfig.hpMultiplier;
+  const path = route === undefined ? state.l.path : state.l.paths?.[route];
+  if (!path) throw new Error(`未知敌人路线：${route}`);
+  const enemy = { a: spec, hp, max: hp, d: 0, slow: 0, facing: enemyInitialFacing(path), ...(route === undefined ? {} : { route }) };
+  if (gateControlled) enemy.gateControlled = true;
+  state.enemies.push(enemy);
+  return enemy;
+}
+
+// Both routes share the exact approach up to the fork, so a waiting enemy can
+// change route without changing its travel distance or ground position.
+function createDefenseRouteGate(level) {
+  if (!level.routeGate) return null;
+  const { forkIndex } = level.routeGate;
+  const routes = Object.keys(level.paths);
+  const approach = level.paths[routes[0]];
+  const { lengths } = defensePathGeometry(approach);
+  let forkDistance = 0;
+  for (let i = 0; i < forkIndex; i++) forkDistance += lengths[i];
+  return { routes, forkDistance, route: routes[0], used: false };
+}
+
+function enemyBeforeDefenseFork(enemy, gate) {
+  return enemy.gateControlled && !enemy.remove && enemy.d < gate.forkDistance;
+}
+
+function defenseGateAvailable(state) {
+  const gate = state.routeGate;
+  return !!gate && state.phase === 'wave' && !state.done && !state.paused && !gate.used &&
+    (state.queue.some(spawn => spawn.route === undefined) ||
+     state.enemies.some(enemy => enemyBeforeDefenseFork(enemy, gate)));
+}
+
+function switchDefenseRouteGate(state) {
+  if (!defenseGateAvailable(state)) return false;
+  const gate = state.routeGate;
+  gate.route = gate.routes.find(route => route !== gate.route);
+  gate.used = true;
+  for (const enemy of state.enemies) {
+    if (enemyBeforeDefenseFork(enemy, gate)) enemy.route = gate.route;
+  }
+  return true;
+}
+
+// Advances enemies in order; contact causes immediate defeat before later enemies act.
+function advanceDefenseEnemies(state, dt, tileSize) {
+  const contacts = [];
+  for (const enemy of state.enemies) {
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    const before = enemy.d;
+    enemy.previous = positionAlongPath(path, before);
+    enemy.previousDistance = before;
+    const factor = Math.min(enemy.slow > 0 ? (enemy.slowFactor ?? 1) : 1, enemy.nearbySlow > 0 ? enemy.nearbySlowFactor : 1);
+    enemy.walkTime = (enemy.walkTime || 0) + dt * factor;
+    if (!enemy.blockedBy) enemy.d += enemy.a.speed * dt * factor;
+    enemy.slow -= dt;
+    if (enemy.nearbySlow > 0) enemy.nearbySlow -= dt;
+    if (enemy.slow <= 0) enemy.slowFactor = 1;
+    enemy.hurt = Math.max(0, (enemy.hurt || 0) - dt);
+    const travelled = pathSegmentsFor(path, before, enemy.d);
+    enemy.facing = enemyFacingAfterTravel(travelled, enemy.facing);
+    const goal = state.levelConfig.goalContact;
+    const goalCenter = goal ? [goal.x, goal.y] : path.at(-1);
+    const goalRadius = goal?.radius ?? 28;
+    // Explicit contact points already describe their own extent; legacy homes
+    // still use the tile footprint plus the historical expansion radius.
+    if (!enemy.blockedBy && travelled.some(segment => segmentHitsHome(segment.from, segment.to, goalCenter, goal ? 0 : tileSize, goalRadius))) {
+      const contact = resolveGoalContact(state, enemy);
+      if (contact) {
+        contacts.push(enemy.route === undefined ? contact : {
+          ...contact, route: enemy.route,
+          ...(state.routeGate && !enemy.gateControlled ? { fixedRaid: true } : {})
+        });
+        if (contact.kind === 'defeat') break;
+      }
+    }
+  }
+  return contacts;
+}
+
+// Target eligibility and positions are provided by the map adapter.
+function advanceTowerFire(state, dt, towerTypes, canAttack, positionOf) {
+  const fired = [];
+  const firstScore = enemy => {
+    if (!state.l.paths) return enemy.d;
+    const path = enemy.route === undefined ? state.l.path : state.l.paths[enemy.route];
+    return enemy.d - defensePathGeometry(path).total;
+  };
+  for (const tower of state.towers) {
+    tower.cool -= dt * (state.towerAttackRate ?? 1);
+    tower.flash = Math.max(0, (tower.flash || 0) - dt);
+    const [x, y] = state.l.slots[tower.slot];
+    const spec = towerTypes[tower.type].levels[tower.level];
+    const target = selectCombatTarget(state.focus, state.enemies, candidate => canAttack(tower, candidate), spec.targetMode, firstScore, spec.attribute);
+    if (!target) continue;
+    const aim = positionOf(target);
+    tower.angle = Math.atan2(aim.y - (y - 7), aim.x - x);
+    if (Math.abs(aim.x - x) > 1) tower.facing = aim.x < x ? -1 : 1;
+    const direct = spec.attack === 'pierce' || spec.attack === 'cone';
+    if (tower.cool > (direct ? 1e-9 : 0)) continue;
+    tower.cool = spec.interval;
+    tower.flash = 0.12;
+    if (direct) tower.angle = Math.atan2(aim.y - y, aim.x - x);
+    const shot = {
+      x: direct ? x : x + Math.cos(tower.angle) * 27,
+      y: direct ? y : y - 7 + Math.sin(tower.angle) * 27,
+      target, type: tower.type, damage: spec.damage, life: spec.projectileLifetime,
+      speed: spec.projectileSpeed, color: spec.color, attack: spec.attack,
+      splashRadius: spec.splashRadius, slowDuration: spec.slowDuration,
+      slowFactor: spec.slowFactor, slowEffect: spec.slowEffect ? { ...spec.slowEffect } : undefined,
+      attribute: spec.attribute, armorPierce: spec.armorPierce, nearbySlow: spec.nearbySlow,
+      level: tower.level, justFired: true
+    };
+    if (direct) Object.assign(shot, { direct, angle: tower.angle, range: spec.range, pierce: spec.pierce, coneDegrees: spec.coneDegrees });
+    else state.shots.push(shot);
+    fired.push({ tower, shot });
+  }
+  return fired;
+}
+
+// Barracks are part of the shared rule state; presentation only consumes the state.
+function buildBarracks(state, slot, spec) {
+  if (!state || state.done || state.paused) return {ok:false,reason:'inactive'};
+  if (!Number.isInteger(slot) || slot < 0 || slot >= state.l.slots.length) return {ok:false,reason:'invalid-slot'};
+  if (state.towers.some(t => t.slot === slot) || state.barracks.some(b => b.slot === slot)) return {ok:false,reason:'occupied'};
+  if (state.coins < spec.cost) return {ok:false,reason:'insufficient-coins',cost:spec.cost};
+  const [x,y]=state.l.slots[slot];
+  const barracks={slot,level:0,rally:{x,y},soldiers:[],pending:[],spec:{...spec}};
+  for(let i=0;i<spec.count;i++) barracks.soldiers.push({index:i,x,y,hp:spec.hp,max:spec.hp,cool:0,target:null});
+  state.coins-=spec.cost;
+  state.barracks.push(barracks);
+  const nearest=nearestBarracksRoad(state,{x,y});
+  if(nearest && nearest.distance<=spec.rallyRange) barracks.rally=nearest.point;
+  return {ok:true,barracks};
+}
+
+function nearestBarracksRoad(state,point) {
+  let closest=null, distance=Infinity;
+  for(const path of state.l.paths ? Object.values(state.l.paths) : [state.l.path]) for(let i=1;i<path.length;i++) {
+    const [ax,ay]=path[i-1], [bx,by]=path[i], dx=bx-ax, dy=by-ay, len=dx*dx+dy*dy;
+    if(!len) continue;
+    const t=Math.max(0,Math.min(1,((point.x-ax)*dx+(point.y-ay)*dy)/len));
+    const p={x:ax+t*dx,y:ay+t*dy}, d=Math.hypot(point.x-p.x,point.y-p.y);
+    if(d<distance){distance=d;closest=p;}
+  }
+  return closest ? {point:closest,distance} : null;
+}
+
+function setBarracksRally(state,barracks,point,spec) {
+  if (!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  const [x,y]=state.l.slots[barracks.slot];
+  if (Math.hypot(point.x-x,point.y-y)>spec.rallyRange) return {ok:false,reason:'out-of-range'};
+  const nearest=nearestBarracksRoad(state,point);
+  if(!nearest || nearest.distance>20 || Math.hypot(nearest.point.x-x,nearest.point.y-y)>spec.rallyRange) return {ok:false,reason:'not-on-reachable-road'};
+  const closest=nearest.point;
+  const contact=state.levelConfig.goalContact, goal=contact?[contact.x,contact.y]:state.l.path.at(-1), safeDistance=(state.levelConfig.goalRallyExclusion ?? 0);
+  if(safeDistance && Math.hypot(closest.x-goal[0],closest.y-goal[1])<safeDistance) return {ok:false,reason:'too-close-to-goal'};
+  barracks.rally=closest;
+  return {ok:true,point:closest};
+}
+
+function removeBarracks(state,barracks) {
+  if(!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  for(const soldier of barracks.soldiers) if(soldier.target?.blockedBy===soldier) soldier.target.blockedBy=null;
+  state.barracks=state.barracks.filter(b=>b!==barracks);
+  return {ok:true};
+}
+
+function upgradeBarracks(state,barracks,next) {
+  if(!state || state.done || state.paused || !state.barracks.includes(barracks)) return {ok:false,reason:'inactive'};
+  if(!next) return {ok:false,reason:'max-level'};
+  if(state.coins<next.upgradeCost) return {ok:false,reason:'insufficient-coins',cost:next.upgradeCost};
+  state.coins-=next.upgradeCost;
+  const fasterRespawn=next.respawnTime<barracks.spec.respawnTime;
+  if(fasterRespawn)for(const recruit of barracks.pending) recruit.remaining*=next.respawnTime/barracks.spec.respawnTime;
+  barracks.spec={...barracks.spec,...next};
+  barracks.level++;
+  for(const soldier of barracks.soldiers) soldier.max=barracks.spec.hp;
+  return {ok:true,barracks};
+}
+
+function advanceBarracks(state,dt,positionOf,emit) {
+  for(const barracks of state.barracks) {
+    const spec=barracks.spec;
+    for(let i=barracks.pending.length-1;i>=0;i--){
+      barracks.pending[i].remaining-=dt;
+      if(barracks.pending[i].remaining<=0){const [x,y]=state.l.slots[barracks.slot];barracks.soldiers.push({index:barracks.pending[i].index,x,y,hp:spec.hp,max:spec.hp,cool:0,target:null});barracks.pending.splice(i,1);}
+    }
+    for(const soldier of barracks.soldiers){
+      let enemy=soldier.target;
+      if(enemy && (enemy.remove || enemy.blockedBy!==soldier)){soldier.target=null;enemy=null;}
+      soldier.cool=Math.max(0,soldier.cool-dt);
+      if(!enemy){
+        const offset=(soldier.index-(spec.count-1)/2)*14;
+        const dx=barracks.rally.x-soldier.x,dy=barracks.rally.y+offset-soldier.y,dist=Math.hypot(dx,dy),move=Math.min(dist,spec.speed*dt);
+        soldier.moving=move>0;
+        if(dist>0){soldier.x+=dx/dist*move;soldier.y+=dy/dist*move;soldier.walkTime=(soldier.walkTime||0)+dt;if(Math.abs(dx)>1) soldier.facing=dx<0?-1:1;}
+        if(dist>spec.blockRange) continue;
+        enemy=state.enemies.filter(e=>!e.remove&&!e.blockedBy).map(e=>({e,p:positionOf(e)})).filter(v=>v.p && Math.hypot(v.p.x-soldier.x,v.p.y-soldier.y)<=spec.blockRange).sort((a,b)=>Math.hypot(a.p.x-soldier.x,a.p.y-soldier.y)-Math.hypot(b.p.x-soldier.x,b.p.y-soldier.y))[0]?.e;
+        if(enemy){soldier.target=enemy;enemy.blockedBy=soldier;enemy.meleeCool=0;}
+      }
+      if(!enemy) continue;
+      soldier.moving=false;
+      const enemyPosition=positionOf(enemy);
+      if(enemyPosition && Math.abs(enemyPosition.x-soldier.x)>1) {
+        soldier.facing=enemyPosition.x<soldier.x?-1:1;
+        enemy.facing=-soldier.facing;
+      }
+      enemy.meleeCool-=dt;
+      const enemyAttacks=enemy.meleeCool<=0;
+      if(soldier.cool<=0){soldier.cool=spec.attackInterval;const hit=resolveCombatHit(state,enemy,{damage:spec.damage,attack:'single'},0);emit({kind:'soldier-hit',soldier,target:enemy,hit});}
+      if(enemyAttacks){enemy.meleeCool=enemy.a.attackInterval??1;soldier.hp-=enemy.a.damage??5;emit({kind:'soldier-hurt',soldier,enemy});}
+      if(soldier.hp<=0){enemy.blockedBy=null;soldier.target=null;soldier.dead=true;barracks.pending.push({index:soldier.index,remaining:spec.respawnTime});emit({kind:'soldier-defeated',soldier});}
+      if(enemy.remove){enemy.blockedBy=null;soldier.target=null;}
+    }
+    barracks.soldiers=barracks.soldiers.filter(s=>!s.dead);
+  }
+}
+
+// Creates an independent runtime state from a validated, already-adapted level.
+function createDefenseState(index, base, levelConfig) {
+  const level = { ...base, cells: base.cells.map(row => row.slice()), slots: base.slots.map(slot => slot.slice()) };
+  return {
+    i: index, l: level, obstacles: base.obstacles.map(o => ({ ...o, max: o.hp, removed: false, hurt: 0 })),
+    focus: null, levelConfig, coins: levelConfig.initialCoins, lives: levelConfig.initialLives,
+    wave: 0, phase: 'build', towers: [], barracks: [], enemies: [], shots: [], deaths: [], queue: [], clock: 0,
+    speed: 1, done: false, homeHurt: 0, bursts: [], paused: false,
+    countdown: waveCountdown(levelConfig, 0),
+    ...(levelConfig.routeGate ? { routeGate: createDefenseRouteGate(levelConfig) } : {})
+  };
+}
+
+// A substep emits ordered events as rules change state. The caller handles only presentation.
+function stepDefenseGame(state, dt, rules, emit) {
+  if (!state || state.done) return;
+  emit({ kind: 'step-start', dt });
+  if (state.phase === 'wave') {
+    advanceWaveSchedule(state, dt, (id, route) => spawnDefenseEnemy(state, rules.enemies[id], route));
+    for (const contact of advanceDefenseEnemies(state, dt, rules.tileSize)) {
+      emit({ kind: 'goal-contact', contact });
+      if (contact.kind === 'defeat') {
+        finishDefenseGame(state, false);
+        state.shots.length = 0;
+        emit({ kind: 'finished', win: false });
+        return;
+      }
+    }
+  }
+  const positions = new Map();
+  const positionOf = target => {
+    if (!target.a) return { x: target.x * rules.tileSize + rules.tileSize / 2, y: target.y * rules.tileSize + rules.tileSize / 2 };
+    const path = target.route === undefined ? state.l.path : state.l.paths[target.route];
+    const cached = positions.get(target);
+    if (cached?.path === path && cached.distance === target.d) return cached.point;
+    const point = positionAlongPath(path, target.d);
+    positions.set(target, { path, distance: target.d, point });
+    return point;
+  };
+  if (state.barracks.length) advanceBarracks(state, dt, positionOf, emit);
+  const valid = target => Boolean(target && !target.remove && !target.removed && (!target.a || positionOf(target)));
+  const canAttack = (tower, target) => {
+    const spec = rules.towers[tower.type].levels[tower.level];
+    if (!valid(target) || (!target.a && !spec.canAttackObstacles)) return false;
+    const p = positionOf(target), [x, y] = state.l.slots[tower.slot];
+    return Math.hypot(p.x - x, p.y - y) <= spec.range;
+  };
+  for (const event of advanceTowerFire(state, dt, rules.towers, canAttack, positionOf)) {
+    emit({ kind: 'fired', ...event });
+    const { shot } = event;
+    if (!shot.direct) continue;
+    const targets = selectDirectTowerTargets(shot, state.enemies, positionOf, valid);
+    const secondary = shot.pierce ? { ...shot, damage: shot.damage * shot.pierce.secondaryDamage } : shot;
+    for (const [index, target] of targets.entries()) {
+      const impact = positionOf(target), strike = index === 0 ? shot : secondary;
+      const hit = resolveCombatHit(state, target, strike, rules.tileSize);
+      emit({ kind: 'direct-hit', shot: strike, impact });
+      emit({ kind: 'hit', target, hit });
+    }
+  }
+  for (const shot of state.shots) {
+    const path = shot.target?.route === undefined ? state.l.path : state.l.paths[shot.target.route];
+    const result = advanceProjectile(shot, dt, valid(shot.target) ? positionOf(shot.target) : null, path);
+    if (result.kind !== 'hit') continue;
+    emit({ kind: 'impact', shot, impact: result.impact });
+    const targets = shot.attack === 'splash'
+      ? selectSplashTargets(shot.target, state.enemies, result.impact, shot.splashRadius, positionOf, valid)
+      : [shot.target];
+    for (const target of targets) {
+      if (!valid(target)) continue;
+      const hit = resolveCombatHit(state, target, shot, rules.tileSize);
+      emit({ kind: 'hit', target, hit });
+    }
+    if (shot.nearbySlow) spreadCombatSlow(shot.target, state.enemies, result.impact, shot.nearbySlow, positionOf, valid);
+  }
+  state.shots = state.shots.filter(shot => !shot.done);
+  state.enemies = state.enemies.filter(enemy => !enemy.remove);
+  const wave = settleDefenseWave(state);
+  if (wave?.kind === 'victory') {
+    finishDefenseGame(state, true);
+    emit({ ...wave, kind: 'finished', win: true });
+  } else if (wave) emit({ ...wave, kind: 'wave-ended' });
+  emit({ kind: 'step-end', dt });
+}
+
+// Legacy countdowns use real time; games may opt into speed-scaled countdowns.
+function advanceDefenseGame(state, elapsed, rules, emit = () => {}) {
+  if (!state || state.done || state.paused) return;
+  const countdownElapsed = state.levelConfig.countdown?.scaleWithSpeed ? elapsed * state.speed : elapsed;
+  if (advanceWaveCountdown(state, countdownElapsed) && beginDefenseWave(state)) emit({ kind: 'wave-started' });
+  let remaining = Math.min(elapsed, 0.05) * (rules.speed ?? state.speed);
+  while (remaining > 1e-9 && !state.done) {
+    const dt = Math.min(1 / 60, remaining);
+    stepDefenseGame(state, dt, rules, emit);
+    remaining -= dt;
+  }
+}
+
+</script>
+<script>
+const CONFIG={"towers":{"archer":{"name":"箭塔","cost":60,"asset":"archer-tower","levels":[{"range":145,"damage":15,"interval":0.55,"projectileSpeed":280,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"},{"upgradeCost":50,"range":160,"damage":25,"interval":0.48,"projectileSpeed":320,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"},{"upgradeCost":80,"range":170,"damage":33,"interval":0.42,"projectileSpeed":340,"projectileLifetime":3,"attack":"single","color":"#ffdf8b","attribute":"piercing"}],"animation":{"frames":["animation/archer-tower-attack-1","animation/archer-tower-attack-2","animation/archer-tower-attack-3","animation/archer-tower-attack-4"],"fps":10},"directions":{"east":{"fps":10,"frames":["animation/archer-tower-east-1","animation/archer-tower-east-2","animation/archer-tower-east-3","animation/archer-tower-east-4"]},"west":{"fps":10,"frames":["animation/archer-tower-west-1","animation/archer-tower-west-2","animation/archer-tower-west-3","animation/archer-tower-west-4"]},"south":{"fps":10,"frames":["animation/archer-tower-south-1","animation/archer-tower-south-2","animation/archer-tower-south-3","animation/archer-tower-south-4"]},"north":{"fps":10,"frames":["animation/archer-tower-north-1","animation/archer-tower-north-2","animation/archer-tower-north-3","animation/archer-tower-north-4"]}}},"cannon":{"name":"火炮塔","cost":90,"asset":"cannon-tower","levels":[{"range":130,"damage":24,"interval":1.15,"projectileSpeed":230,"projectileLifetime":3,"attack":"splash","splashRadius":45,"color":"#f6b069","attribute":"blast"},{"upgradeCost":70,"range":145,"damage":38,"interval":1,"projectileSpeed":250,"projectileLifetime":3,"attack":"splash","splashRadius":55,"color":"#f6b069","attribute":"blast"},{"upgradeCost":110,"range":152,"damage":52,"interval":1,"projectileSpeed":250,"projectileLifetime":3,"attack":"splash","splashRadius":65,"color":"#f6b069","attribute":"blast"}],"animation":{"frames":["animation/cannon-tower-attack-1","animation/cannon-tower-attack-2","animation/cannon-tower-attack-3","animation/cannon-tower-attack-4"],"fps":10},"directions":{"east":{"fps":10,"frames":["animation/cannon-tower-east-1","animation/cannon-tower-east-2","animation/cannon-tower-east-3","animation/cannon-tower-east-4"]},"west":{"fps":10,"frames":["animation/cannon-tower-west-1","animation/cannon-tower-west-2","animation/cannon-tower-west-3","animation/cannon-tower-west-4"]},"south":{"fps":10,"frames":["animation/cannon-tower-south-1","animation/cannon-tower-south-2","animation/cannon-tower-south-3","animation/cannon-tower-south-4"]},"north":{"fps":10,"frames":["animation/cannon-tower-north-1","animation/cannon-tower-north-2","animation/cannon-tower-north-3","animation/cannon-tower-north-4"]}}},"mage":{"name":"法师塔","cost":75,"asset":"mage-tower","levels":[{"range":135,"damage":10,"interval":0.8,"projectileSpeed":220,"projectileLifetime":3,"attack":"slow","slowDuration":1.8,"slowFactor":0.55,"color":"#80e8ff","attribute":"frost"},{"upgradeCost":60,"range":150,"damage":18,"interval":0.7,"projectileSpeed":260,"projectileLifetime":3,"attack":"slow","slowDuration":2.3,"slowFactor":0.45,"color":"#80e8ff","attribute":"frost"},{"upgradeCost":90,"range":155,"damage":23,"interval":0.7,"projectileSpeed":260,"projectileLifetime":3,"attack":"slow","slowDuration":2.3,"slowFactor":0.45,"color":"#80e8ff","attribute":"frost","nearbySlow":{"radius":46,"targets":2,"duration":1.25,"factor":0.8}}],"animation":{"frames":["animation/mage-tower-attack-1","animation/mage-tower-attack-2","animation/mage-tower-attack-3","animation/mage-tower-attack-4"],"fps":10},"directions":{"east":{"fps":10,"frames":["animation/mage-tower-east-1","animation/mage-tower-east-2","animation/mage-tower-east-3","animation/mage-tower-east-4"]},"west":{"fps":10,"frames":["animation/mage-tower-west-1","animation/mage-tower-west-2","animation/mage-tower-west-3","animation/mage-tower-west-4"]},"south":{"fps":10,"frames":["animation/mage-tower-south-1","animation/mage-tower-south-2","animation/mage-tower-south-3","animation/mage-tower-south-4"]},"north":{"fps":10,"frames":["animation/mage-tower-north-1","animation/mage-tower-north-2","animation/mage-tower-north-3","animation/mage-tower-north-4"]}}},"ballista":{"name":"弩炮塔","cost":100,"asset":"ballista-tower","unlockAt":3,"levels":[{"range":168,"damage":34,"interval":1.38,"attack":"pierce","attribute":"piercing","color":"#ffd889","armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":13,"targets":2,"secondaryDamage":0.45}},{"range":180,"damage":48,"interval":1.32,"attack":"pierce","attribute":"piercing","color":"#ffd889","upgradeCost":80,"armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":14,"targets":2,"secondaryDamage":0.45}},{"range":188,"damage":62,"interval":1.26,"attack":"pierce","attribute":"piercing","color":"#ffd889","upgradeCost":115,"armorPierce":0.65,"targetMode":"armored","pierce":{"halfWidth":16,"targets":3,"secondaryDamage":0.45}}],"animation":{"fps":10,"frames":["animation/ballista-tower-east-1","animation/ballista-tower-east-2","animation/ballista-tower-east-3","animation/ballista-tower-east-4"]},"directions":{"east":{"fps":10,"frames":["animation/ballista-tower-east-1","animation/ballista-tower-east-2","animation/ballista-tower-east-3","animation/ballista-tower-east-4"]},"west":{"fps":10,"frames":["animation/ballista-tower-west-1","animation/ballista-tower-west-2","animation/ballista-tower-west-3","animation/ballista-tower-west-4"]},"south":{"fps":10,"frames":["animation/ballista-tower-south-1","animation/ballista-tower-south-2","animation/ballista-tower-south-3","animation/ballista-tower-south-4"]},"north":{"fps":10,"frames":["animation/ballista-tower-north-1","animation/ballista-tower-north-2","animation/ballista-tower-north-3","animation/ballista-tower-north-4"]}}},"flame":{"name":"喷火塔","cost":95,"asset":"flame-tower","unlockAt":4,"levels":[{"range":108,"damage":8,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","coneDegrees":50},{"range":113,"damage":10,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","upgradeCost":75,"coneDegrees":56},{"range":118,"damage":13,"interval":0.4,"attack":"cone","attribute":"fire","color":"#ffad62","upgradeCost":105,"coneDegrees":75}],"animation":{"fps":10,"frames":["animation/flame-tower-east-1","animation/flame-tower-east-2","animation/flame-tower-east-3","animation/flame-tower-east-4"]},"directions":{"east":{"fps":10,"frames":["animation/flame-tower-east-1","animation/flame-tower-east-2","animation/flame-tower-east-3","animation/flame-tower-east-4"]},"west":{"fps":10,"frames":["animation/flame-tower-west-1","animation/flame-tower-west-2","animation/flame-tower-west-3","animation/flame-tower-west-4"]},"south":{"fps":10,"frames":["animation/flame-tower-south-1","animation/flame-tower-south-2","animation/flame-tower-south-3","animation/flame-tower-south-4"]},"north":{"fps":10,"frames":["animation/flame-tower-north-1","animation/flame-tower-north-2","animation/flame-tower-north-3","animation/flame-tower-north-4"]}}}},"levels":[null,null,null,null,{"name":"王城守卫","theme":"highlands","cameraStart":[605,270],"path":[[-20,395],[117,395],[198,318],[300,318],[390,383],[525,383],[608,335],[640,257],[735,257],[794,209],[1020,209]],"slots":[[336,271],[477,236],[511,500],[688,398],[745,121],[218,59],[152,258],[812,354],[372,37],[84,507]],"initialCoins":265,"initialLives":10,"hpMultiplier":1.32,"enemyModifiers":{"brute":{"damageReductionByAttribute":{"piercing":0.3}},"goblin":{"hp":30},"raider":{"hp":83}},"spawnInterval":0.8,"waveReward":45,"waves":[{"reward":57,"spawns":[{"enemy":"raider","route":"north","at":0},{"enemy":"goblin","route":"south","at":0},{"enemy":"goblin","route":"south","at":0.63},{"enemy":"goblin","route":"north","at":1.17},{"enemy":"raider","route":"south","at":1.17},{"enemy":"goblin","route":"north","at":1.7},{"enemy":"raider","route":"north","at":2.35},{"enemy":"goblin","route":"south","at":2.35},{"enemy":"brute","route":"north","at":3.52},{"enemy":"raider","route":"south","at":3.52},{"enemy":"raider","route":"south","at":4.09},{"enemy":"raider","route":"north","at":4.7},{"enemy":"goblin","route":"north","at":5.5},{"enemy":"goblin","route":"south","at":5.87},{"enemy":"goblin","route":"south","at":6.91},{"enemy":"raider","route":"north","at":7.05}]},{"reward":59,"spawns":[{"enemy":"raider","route":"south","at":0},{"enemy":"goblin","route":"north","at":0},{"enemy":"goblin","route":"south","at":0.65},{"enemy":"raider","route":"south","at":1.17},{"enemy":"raider","route":"north","at":1.17},{"enemy":"goblin","route":"north","at":1.82},{"enemy":"brute","route":"south","at":2.35},{"enemy":"goblin","route":"north","at":2.35},{"enemy":"raider","route":"south","at":2.99},{"enemy":"goblin","route":"south","at":3.52},{"enemy":"raider","route":"north","at":3.52},{"enemy":"goblin","route":"north","at":4.17},{"enemy":"raider","route":"south","at":4.7},{"enemy":"brute","route":"north","at":4.7},{"enemy":"goblin","route":"south","at":5.34},{"enemy":"brute","route":"south","at":5.87}]},{"reward":61,"spawns":[{"enemy":"brute","route":"north","at":0},{"enemy":"raider","route":"south","at":0},{"enemy":"goblin","route":"south","at":0.55},{"enemy":"raider","route":"north","at":1},{"enemy":"brute","route":"south","at":1},{"enemy":"goblin","route":"north","at":1.55},{"enemy":"raider","route":"north","at":2},{"enemy":"goblin","route":"south","at":2},{"enemy":"raider","route":"south","at":2.55},{"enemy":"brute","route":"north","at":3},{"enemy":"raider","route":"south","at":3},{"enemy":"goblin","route":"north","at":3.54},{"enemy":"goblin","route":"north","at":3.99},{"enemy":"brute","route":"south","at":3.99},{"enemy":"goblin","route":"south","at":4.54},{"enemy":"raider","route":"north","at":4.99},{"enemy":"raider","route":"south","at":4.99},{"enemy":"raider","route":"north","at":5.54},{"enemy":"brute","route":"north","at":5.99}]},{"reward":63,"spawns":[{"enemy":"raider","route":"south","at":0},{"enemy":"raider","route":"north","at":0},{"enemy":"goblin","route":"south","at":0.55},{"enemy":"brute","route":"south","at":1.01},{"enemy":"brute","route":"north","at":1.01},{"enemy":"raider","route":"south","at":2.01},{"enemy":"goblin","route":"south","at":2.01},{"enemy":"goblin","route":"north","at":2.05},{"enemy":"raider","route":"south","at":2.57},{"enemy":"brute","route":"north","at":3.02},{"enemy":"brute","route":"south","at":3.02},{"enemy":"goblin","route":"north","at":3.57},{"enemy":"raider","route":"north","at":4.03},{"enemy":"raider","route":"south","at":4.03},{"enemy":"goblin","route":"south","at":4.58},{"enemy":"raider","route":"north","at":5.04},{"enemy":"brute","route":"south","at":5.04},{"enemy":"raider","route":"north","at":5.59},{"enemy":"brute","route":"north","at":6.04}]},{"reward":65,"spawns":[{"enemy":"brute","route":"north","at":0},{"enemy":"raider","route":"south","at":0},{"enemy":"goblin","route":"south","at":0.45},{"enemy":"brute","route":"north","at":0.96},{"enemy":"brute","route":"south","at":0.96},{"enemy":"goblin","route":"north","at":1.42},{"enemy":"raider","route":"north","at":1.91},{"enemy":"brute","route":"south","at":1.91},{"enemy":"raider","route":"south","at":2.4},{"enemy":"goblin","route":"north","at":2.41},{"enemy":"goblin","route":"north","at":2.86},{"enemy":"raider","route":"south","at":2.86},{"enemy":"goblin","route":"south","at":3.4},{"enemy":"brute","route":"north","at":3.81},{"enemy":"brute","route":"south","at":3.81},{"enemy":"raider","route":"north","at":4.22},{"enemy":"raider","route":"north","at":4.77},{"enemy":"raider","route":"south","at":4.77},{"enemy":"goblin","route":"south","at":5.2},{"enemy":"brute","route":"south","at":5.72},{"enemy":"raider","route":"north","at":5.72}]},{"reward":74,"spawns":[{"enemy":"brute","route":"north","at":0},{"enemy":"brute","route":"south","at":0},{"enemy":"goblin","route":"south","at":0.52},{"enemy":"brute","route":"north","at":0.94},{"enemy":"raider","route":"south","at":0.94},{"enemy":"goblin","route":"north","at":1.47},{"enemy":"raider","route":"north","at":1.88},{"enemy":"brute","route":"south","at":1.88},{"enemy":"raider","route":"south","at":2.41},{"enemy":"brute","route":"north","at":2.82},{"enemy":"brute","route":"south","at":2.82},{"enemy":"raider","route":"south","at":3.15},{"enemy":"goblin","route":"north","at":3.36},{"enemy":"raider","route":"north","at":3.76},{"enemy":"raider","route":"south","at":3.76},{"enemy":"goblin","route":"south","at":4.16},{"enemy":"brute","route":"north","at":4.69},{"enemy":"brute","route":"south","at":4.69},{"enemy":"raider","route":"north","at":5.1},{"enemy":"brute","route":"north","at":5.63},{"enemy":"raider","route":"north","at":5.63},{"enemy":"goblin","route":"south","at":5.71},{"enemy":"brute","route":"south","at":6.57},{"enemy":"brute","route":"north","at":6.57},{"enemy":"goblin","route":"north","at":7.46},{"enemy":"brute","route":"south","at":7.57}]}],"countdown":{"enabled":true,"firstWaveSeconds":8,"betweenWavesSeconds":5,"scaleWithSpeed":false},"goalRallyExclusion":130,"scenery":[],"goalContact":{"x":930,"y":209,"radius":12},"killRewardMultiplier":0.63,"cleanWaveBonus":6,"paths":{"north":[[-20,96],[124,96],[212,164],[330,164],[390,108],[523,108],[591,157],[640,257],[735,257],[794,209],[1020,209]],"south":[[-20,395],[117,395],[198,318],[300,318],[390,383],[525,383],[608,335],[640,257],[735,257],[794,209],[1020,209]]},"battleArt":{"backdrop":{"asset":"royal-keep","left":-100,"top":-165,"width":1200,"height":840},"units":"highland-unit-poses","impacts":"highland-hit-poses","upgrades":"highland-upgrade-parts"}}],"enemies":{"goblin":{"name":"哥布林","sprite":"goblin","hp":55,"speed":45,"reward":12,"walk":{"frames":["animation/goblin-walk-1","animation/goblin-walk-2","animation/goblin-walk-3","animation/goblin-walk-4"],"fps":6},"damage":8,"attackInterval":1},"raider":{"name":"掠夺者","sprite":"raider","hp":95,"speed":56,"reward":17,"walk":{"frames":["animation/raider-walk-1","animation/raider-walk-2","animation/raider-walk-3","animation/raider-walk-4"],"fps":6},"damage":8,"attackInterval":1},"brute":{"name":"重甲兽人","sprite":"brute","hp":190,"speed":32,"reward":25,"walk":{"frames":["animation/brute-walk-1","animation/brute-walk-2","animation/brute-walk-3","animation/brute-walk-4"],"fps":6},"damage":8,"attackInterval":1}},"barracks":{"name":"兵营","cost":75,"count":3,"hp":120,"damage":14,"attackInterval":0.8,"respawnTime":6,"rallyRange":160,"blockRange":27,"speed":95,"upgrades":[{"upgradeCost":60,"hp":160,"damage":19},{"upgradeCost":85,"hp":185,"damage":22,"respawnTime":4}]}};
+const ROYAL = CONFIG.levels[4];
+const ROYAL_RULES = { tileSize: 60, towers: CONFIG.towers, enemies: CONFIG.enemies };
+const ROYAL_BASELINES = {
+  arrows: { slots:[2,3,8,4,7,1,5,6,9,0], types:['barracks','archer'] },
+  cannons: { slots:[5,6,4,0,9,2,8,7,3,1], types:['barracks','cannon'] }
+};
+const ROYAL_START = [[5,'barracks'],[6,'cannon'],[4,'barracks'],[0,'cannon'],[2,'barracks'],[3,'cannon'],[8,'ballista']];
+function royalGroup(route, enemy, count, start, every) {
+  return Array.from({length:count}, (_,index)=>({route,enemy,at:Number((start+index*every).toFixed(2))}));
+}
+function royalLevel(variant) {
+  if (variant==='current') return ROYAL;
+  const g=royalGroup;
+  const formations=[
+    [...g('north','brute',4,0,.7),...g('north','raider',8,1.6,.28),...g('south','goblin',8,0,.22),...g('south','raider',3,2,.58)],
+    [...g('south','brute',2,0,.38),...g('south','goblin',15,0,.19),...g('south','raider',5,1.35,.65),...g('north','brute',3,0,.78),...g('north','raider',4,1.26,.5)],
+    [...g('north','brute',6,0,.32),...g('south','brute',6,0,.32),...g('north','goblin',5,0,.18),...g('south','goblin',5,.15,.18),...g('north','raider',8,.45,.22),...g('south','raider',6,.60,.22)]
+  ];
+  return {...ROYAL,waves:ROYAL.waves.map((wave,i)=>i<3?wave:{...wave,spawns:formations[i-3]})};
+}
+function royalCreate(variant) {
+  const level=royalLevel(variant);
+  return createDefenseState(4,{path:level.path,paths:level.paths,slots:level.slots,cells:[],obstacles:[],waves:level.waves.length},level);
+}
+function royalBuy(game, slot, type) {
+  if(type==='up') {
+    const tower=game.towers.find(unit=>unit.slot===slot);
+    if(tower)return upgradeTower(game,tower,CONFIG.towers);
+    const barracks=game.barracks.find(unit=>unit.slot===slot);
+    return barracks ? upgradeBarracks(game,barracks,CONFIG.barracks.upgrades[barracks.level]) : {ok:false,reason:'empty'};
+  }
+  return type==='barracks'?buildBarracks(game,slot,CONFIG.barracks):buildTower(game,slot,type,CONFIG.towers);
+}
+function royalBuyAll(game, orders) {
+  for(const [slot,type] of orders) {
+    const result=royalBuy(game,slot,type);
+    if(!result.ok) throw Error([game.wave,slot,type,result.reason,game.coins].join(' '));
+  }
+}
+function royalFight(game) {
+  const result={north:0,south:0,reward:0,bonus:0,bounty:0,ticks:0};
+  if(!beginDefenseWave(game))throw Error('not in build phase');
+  while(game.phase==='wave'&&!game.done&&result.ticks<2000) {
+    advanceDefenseGame(game,.05,ROYAL_RULES,event=>{
+      if(event.kind==='goal-contact')result[event.contact.route]++;
+      if(event.hit?.kind==='enemy-defeated')result.bounty+=event.hit.reward;
+      if(event.kind==='wave-ended'||event.kind==='finished'){
+        result.reward=event.baseReward??0;
+        result.bonus=event.bonus??0;
+      }
+    });
+    result.ticks++;
+  }
+  if(game.phase==='wave'&&!game.done)throw Error('wave timeout');
+  return {...result,lives:game.lives,coins:game.coins};
+}
+function royalBaseline(variant,plan) {
+  const game=royalCreate(variant),{slots,types}=ROYAL_BASELINES[plan];
+  let placed=0;
+  const rows=[];
+  while(game.wave<6&&!game.done){
+    const bank=game.coins;
+    while(placed<slots.length&&royalBuy(game,slots[placed],types[placed%types.length]).ok)placed++;
+    const cost=bank-game.coins;
+    rows.push({bank,cost,placed,...royalFight(game)});
+  }
+  return rows;
+}
+function royalOpening(variant, order=ROYAL_START) {
+  const game=royalCreate(variant),rows=[];
+  let next=0;
+  while(game.wave<3&&!game.done){
+    const bank=game.coins;
+    while(next<order.length&&royalBuy(game,...order[next]).ok)next++;
+    const cost=bank-game.coins;
+    rows.push({bank,cost,...royalFight(game)});
+  }
+  return {game,rows};
+}
+const ENEMY_NAMES={goblin:'轻兵',raider:'掠夺',brute:'重甲'};
+const TOWER_MARKS={archer:'箭',cannon:'炮',ballista:'弩',barracks:'营'};
+const HOLD={id:'hold',label:'留钱',hint:'本波不花钱',orders:[]};
+function royalChoices(game){
+  const at=slot=>game.towers.find(tower=>tower.slot===slot);
+  const south=at(3),north=at(8);
+  const pick=(id,label,hint,orders)=>({id,label,hint,orders});
+  const up=(id,slot,label,hint)=>pick(id,label,hint,[[slot,'up']]);
+  let choices;
+  if(game.wave===3){
+    choices=[
+      up('center',0,'路口火炮 ↑','扩大覆盖'),
+      pick('cannon','中段 +火炮','补北路覆盖',[[1,'cannon']]),
+      pick('ballista','中段 +弩炮','优先打重甲',[[1,'ballista']]),
+      up('south',3,'南侧火炮 ↑','新覆盖合流段'),
+    ];
+  }else if(game.wave===4){
+    choices=[
+      south.level<2&&up('south',3,'南侧火炮 ↑',south.level===0?'扩到合流段':'轻兵 2→1 炮'),
+      pick('archer','城前 +箭塔','补刀',[[7,'archer']]),
+      up('north',8,'北路弩炮 ↑','重甲 9→6 弩'),
+      at(0).level<2&&up('center',0,'路口火炮 ↑','扩大爆炸'),
+    ];
+  }else{
+    const toThree=Array.from({length:2-south.level},()=>[3,'up']);
+    const withArrow=[...(south.level===0?[[3,'up']]:[]),...(at(7)?[]:[[7,'archer']])];
+    choices=[
+      toThree.length&&pick('third','南侧火炮 Ⅲ','轻兵 2→1 炮',toThree),
+      withArrow.length&&pick('combo',south.level<2?'二级炮配箭塔':'城前 +箭塔','城前补刀',withArrow),
+      north.level<2&&up('north',8,'北路弩炮 ↑',north.level===0?'重甲 9→6 弩':'重甲 6→5 弩'),
+      !at(1)&&pick('ballista','中段 +弩炮','补破甲火力',[[1,'ballista']]),
+    ];
+  }
+  return [...choices.filter(Boolean),HOLD].map(option=>{
+    const sample=structuredClone(game);
+    royalBuyAll(sample,option.orders);
+    return {...option,cost:game.coins-sample.coins};
+  });
+}
+function royalEnemySlate(game,index){
+  const slate={north:{},south:{}};
+  for(const {enemy,route} of game.levelConfig.waves[index].spawns){
+    const units=slate[route];
+    units[enemy]=(units[enemy]??0)+1;
+  }
+  return slate;
+}
+
+</script>
+<script>
+const PREVIEW_ART={"royal-keep":"data:image/webp;base64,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","castle-damage-0":"data:image/webp;base64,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","archer":"data:image/webp;base64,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","cannon":"data:image/webp;base64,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","ballista":"data:image/webp;base64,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","barracks":"data:image/webp;base64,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","portrait-brute":"data:image/webp;base64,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","portrait-raider":"data:image/webp;base64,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","portrait-goblin":"data:image/webp;base64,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"};
+const canvas=document.getElementById('royal'),ctx=canvas.getContext('2d');
+const routes={north:{name:'北路',color:'#aad9e8'},south:{name:'南路',color:'#ffc78a'}};
+const art=Object.fromEntries(Object.entries(PREVIEW_ART).map(([name,data])=>{
+  const image=new Image();
+  image.src=data;
+  return [name,image];
+}));
+const cache=new Map(),baselineCache=new Map();
+let model,variant='draft',selected='center',comparison=false,buttons=[],press=null;
+const ink={green:'#16271f',panel:'#293e31',gold:'#ffda97',cream:'#fff1d4',muted:'#c1cdbb',rust:'#f6b191'};
+function begin(formation=variant){
+  variant=formation;
+  if(!cache.has(variant))cache.set(variant,royalOpening(variant));
+  model={game:structuredClone(cache.get(variant).game),rows:[]};
+  selected='center';comparison=false;draw();
+}
+function box(x,y,w,h,fill=ink.panel,stroke='#58755b'){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,9);ctx.fillStyle=fill;ctx.fill();
+  ctx.lineWidth=1;ctx.strokeStyle=stroke;ctx.stroke();
+}
+function text(value,x,y,size=16,color=ink.cream,align='left',maxWidth){
+  ctx.font='700 '+size+'px system-ui,sans-serif';ctx.textBaseline='middle';
+  ctx.textAlign=align;ctx.fillStyle=color;
+  if(maxWidth===undefined)ctx.fillText(value,x,y);
+  else ctx.fillText(value,x,y,maxWidth);
+}
+function tip(value,x,y,size,color,align='center'){
+  ctx.font='800 '+size+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign=align;
+  ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#15221b';ctx.strokeText(value,x,y);
+  ctx.fillStyle=color;ctx.fillText(value,x,y);
+}
+function button(id,x,y,w,h,label,detail='',active=false){
+  buttons.push({id,x,y,w,h});
+  box(x,y,w,h,active?'#62482d':'#243b2e',active?'#efbf7c':'#638268');
+  text(label,x+w/2,y+h/2-(detail?9:0),16,ink.cream,'center',w-10);
+  if(detail)text(detail,x+w/2,y+h/2+12,14,active?ink.gold:ink.muted,'center',w-8);
+}
+function picture(id,x,y,w,h){
+  const image=art[id];
+  if(image?.naturalWidth)ctx.drawImage(image,x,y,w,h);
+}
+const px=x=>14+(x+20)*.512,py=y=>101+y*.34;
+function pathLine(path,color,width){
+  ctx.beginPath();
+  path.forEach(([x,y],i)=>i?ctx.lineTo(px(x),py(y)):ctx.moveTo(px(x),py(y)));
+  ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+}
+function paintArena(game,option,last){
+  box(12,71,538,217,'#354d34');
+  ctx.save();ctx.beginPath();ctx.roundRect(13,72,536,215,8);ctx.clip();
+  ctx.globalAlpha=.67;
+  picture('royal-keep',px(-100),py(-165),1200*.512,840*.34);
+  ctx.globalAlpha=1;
+  for(const [lane,path] of Object.entries(game.l.paths)){
+    pathLine(path,'#514933',22);
+    pathLine(path,lane==='north'?'#a7b4a0':'#bc9c6e',17);
+    pathLine(path.slice(0,8),routes[lane].color,2.5);
+  }
+  picture('castle-damage-0',px(930)-23,py(209)-38,46,43);
+  const buildings=new Map([
+    ...game.barracks.map(unit=>[unit.slot,{...unit,type:'barracks'}]),
+    ...game.towers.map(unit=>[unit.slot,unit]),
+  ]);
+  const chosen=new Map(option?.orders??[]);
+  for(const [slot,[x,y]] of game.l.slots.entries()){
+    const p=px(x),q=py(y),building=buildings.get(slot),preview=chosen.get(slot);
+    ctx.beginPath();ctx.ellipse(p,q,18,7,0,0,2*Math.PI);
+    ctx.fillStyle=preview?'#706039':'#293427';ctx.fill();
+    ctx.strokeStyle=preview?ink.gold:'#929169';ctx.lineWidth=preview?2.5:1;ctx.stroke();
+    const kind=building?.type??preview;
+    if(kind){
+      ctx.globalAlpha=building?1:.65;
+      const {naturalWidth=1,naturalHeight=1}=art[kind]??{};
+      const h=35,w=h*naturalWidth/Math.max(naturalHeight,1);
+      picture(kind,p-w/2,q-h+4,w,h);
+      ctx.globalAlpha=1;
+      if(building)tip(TOWER_MARKS[kind]+(building.level+1),p,q+1,12,preview?ink.gold:ink.cream);
+    }else tip('+',p,q,13,'#e4dbb5');
+  }
+  tip(last?.north?'北路漏 '+last.north:'北路',27,91,15,routes.north.color,'left');
+  tip(last?.south?'南路漏 '+last.south:'南路',27,272,15,routes.south.color,'left');
+  ctx.restore();
+}
+function paintScout(game,done){
+  const index=done?game.wave-1:game.wave,scout=royalEnemySlate(game,index);
+  box(560,71,228,217);
+  text(done?'刚结束的敌情':'第 '+(index+1)+' 波 · 敌情',573,88,17,ink.gold);
+  for(const [lane,meta] of Object.entries(routes)){
+    const y=lane==='north'?113:177;
+    text(meta.name,573,y,15,meta.color);
+    for(const [col,enemy] of ['brute','goblin','raider'].entries()){
+      const x=598+col*71;
+      picture('portrait-'+enemy,x-13,y+7,26,24);
+      text(ENEMY_NAMES[enemy]+' '+(scout[lane][enemy]??0),x,y+41,14,ink.cream,'center',66);
+    }
+  }
+  text('重甲 · 穿刺抗性 30%',573,254,13,ink.muted);
+  text('金币来自击杀和过波补给',573,274,13,ink.muted);
+}
+function paintLedger(){
+  const {game,rows}=model;
+  for(let column=0;column<3;column++){
+    const result=rows[column],wave=column+4,x=12+column*260;
+    const active=!game.done&&game.wave+1===wave;
+    box(x,299,256,58,active?'#324638':'#203228',active?'#8aa676':'#4c6b53');
+    text('第 '+wave+' 波',x+12,315,15,active?ink.gold:ink.cream);
+    if(result){
+      text('波前 '+result.bank+' · 花 '+result.spend+' · 波后 '+result.coins,x+248,315,14,ink.gold,'right');
+      text('北漏 '+result.north+'   南漏 '+result.south+'   余命 '+result.lives,x+12,340,15,result.north||result.south?ink.rust:ink.muted);
+    }else text(active?'选择投资，再演算本波':'待演算',x+12,340,14,ink.muted);
+  }
+}
+function paintComparison(){
+  ctx.fillStyle='#122017ef';ctx.fillRect(0,0,800,450);
+  box(46,32,708,387,'#203429','#a1a779');
+  text('只用一级建筑 · 基线对照',70,63,23,ink.gold);
+  text('同样的起始金币与固定补给。按既有顺序铺塔。',70,95,16,ink.muted);
+  const rows=[];
+  for(const formation of ['current','draft'])for(const type of ['arrows','cannons']){
+    const key=formation+'/'+type;
+    if(!baselineCache.has(key))baselineCache.set(key,royalBaseline(formation,type));
+    rows.push({formation,type,waves:baselineCache.get(key)});
+  }
+  for(const [i,{formation,type,waves}] of rows.entries()){
+    const result=waves.at(-1),y=113+i*56;
+    box(66,y,668,50,i>1?'#314738':'#263d2f');
+    text(formation==='current'?'现版':'分路草案',77,y+17,15,i>1?ink.gold:ink.cream);
+    text((type==='arrows'?'箭塔':'火炮')+'＋兵营',77,y+35,14,ink.muted);
+    const beforeFinal=waves.length===6?waves[5].bank-waves[5].cost:null;
+    for(const wave of [4,5,6]){
+      const x=223+(wave-4)*100;
+      text('第 '+wave+' 波',x,y+15,13,ink.muted,'center');
+      text('北 '+(waves[wave-1]?.north??'–')+' / 南 '+(waves[wave-1]?.south??'–'),x,y+35,14,ink.cream,'center');
+    }
+    text('末波开打前 '+(beforeFinal??'—')+' 金币',720,y+16,14,ink.gold,'right');
+    text('余 '+result.lives+' 命',720,y+35,15,result.lives===10?ink.muted:ink.rust,'right');
+  }
+  button('close',329,348,142,57,'返回演算');
+}
+let choiceCache;
+function availableChoices(game){
+  if(choiceCache?.game===game&&choiceCache.wave===game.wave)return choiceCache.choices;
+  const choices=royalChoices(game);
+  choiceCache={game,wave:game.wave,choices};
+  return choices;
+}
+function draw(){
+  buttons=[];
+  ctx.fillStyle=ink.green;ctx.fillRect(0,0,800,450);
+  const {game,rows}=model,done=game.done;
+  text('王城守卫',15,19,24,ink.cream);
+  text('补塔、升级或等一波，哪笔钱能守住两路？',15,46,14,ink.muted);
+  button('current',396,5,110,60,'现版','',variant==='current');
+  button('draft',512,5,128,60,'分路草案','',variant==='draft');
+  button('baselines',647,5,141,60,'查看一级基线');
+  const options=done?[]:availableChoices(game);
+  const option=options.find(option=>option.id===selected)??options[0];
+  paintArena(game,option,rows.at(-1));paintScout(game,done);paintLedger();
+  if(done){
+    text('战斗结束 · '+(game.lives>0?'守住王城':'城堡失守')+' · 余 '+game.lives+' 命 · '+game.coins+' 金币',16,380,17,ink.gold);
+    button('restart',596,371,192,64,'重回第三波结束');
+  }else{
+    const width=options.length<=4?154:125,y=383;
+    text('♥ '+game.lives+' 命    ◉ '+game.coins+' 金币    购买后余 '+(game.coins-option.cost),16,370,15,ink.gold);
+    if(option.id==='north')text('按重甲满血、首目标命中计算',787,370,13,ink.muted,'right');
+    options.forEach((item,index)=>button('choice:'+item.id,12+index*(width+4),y,width,63,item.label,
+      item.cost?item.cost+' 金 · '+item.hint:item.hint,item===option));
+    button('next',666,y,122,63,'演算第 '+(game.wave+1)+' 波','',true);
+  }
+  if(comparison){buttons=[];paintComparison();}
+}
+function act(id){
+  if(id==='current'||id==='draft')return begin(id);
+  if(id==='restart')return begin();
+  if(id==='baselines')comparison=true;
+  else if(id==='close')comparison=false;
+  else if(id.startsWith('choice:'))selected=id.slice(7);
+  else if(id==='next'&&!model.game.done){
+    const game=model.game,options=availableChoices(game);
+    const choice=options.find(option=>option.id===selected)??options[0],bank=game.coins;
+    royalBuyAll(game,choice.orders);
+    const spend=bank-game.coins;
+    model.rows.push({bank,spend,...royalFight(game)});
+    selected=game.wave===4?'south':game.wave===5?'third':null;
+  }
+  draw();
+}
+function hit(event){
+  const rect=canvas.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+  const rotate=matchMedia('(orientation:portrait) and (pointer:coarse)').matches;
+  const u=(rotate?y:x)*800,v=(rotate?1-x:y)*450;
+  return buttons.find(b=>u>=b.x&&u<=b.x+b.w&&v>=b.y&&v<=b.y+b.h)?.id;
+}
+canvas.addEventListener('pointerdown',event=>{
+  press={id:event.pointerId,choice:hit(event)};canvas.setPointerCapture?.(event.pointerId);
+});
+canvas.addEventListener('pointerup',event=>{
+  const id=hit(event);
+  if(id&&press?.id===event.pointerId&&press.choice===id)act(id);
+  press=null;
+});
+canvas.addEventListener('pointercancel',()=>{press=null;});
+canvas.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!comparison&&!model.game.done){event.preventDefault();act('next');}
+  if(event.key==='Escape'&&comparison){event.preventDefault();act('close');}
+});
+for(const image of Object.values(art))image.addEventListener('load',draw);
+begin();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>王国支援 · 规则试验</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;margin:auto;padding:24px;max-width:920px;color:#243026;background:#f5f3e9}h1,h2{line-height:1.2}p{margin:.6em 0}section{background:white;border:1px solid #ddd9c9;border-radius:12px;padding:18px;margin:14px 0}button{font:inherit;border:1px solid #a9b5a2;border-radius:8px;padding:10px 14px;margin:4px;background:#eef5e9;color:#243b25;cursor:pointer}button:hover{background:#dbead3}.state{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.state div{padding:8px;background:#f5f6ef;border-radius:6px}.note{color:#536456}.road{display:flex;gap:8px;flex-wrap:wrap}.road button{flex:1;min-width:120px}.active{border-color:#487447;background:#d5e7cb}.message{font-weight:600;color:#315f34}small{color:#586459}
+</style>
+<h1>王国支援 · 规则试验</h1>
+<p>这是独立的简化原型，帮助比较“道路选点召唤援军”“战令”和“临时弩车”何时有用，并检查暂停、无效选点、士兵与路障的边界。数字均为演示假设，不接入正式游戏，不代表平衡或真实战斗手感。</p>
+<section><h2>当前战况</h2><div class="state" id="state"></div><p class="message" id="message" aria-live="polite"></p></section>
+<section><h2>自由尝试</h2><p class="note">先开始战斗，再点“召唤援军”并选位置；“推进 1 秒”模拟战斗时间。</p><div id="actions"></div><div class="road" id="road"></div><small>兵营区假设已有士兵拦截 1 人；路障区假设剩余敌人可攻击路障；集中火力区用来观察拦截与塔火力配合。这是抽象演示，不模拟真实路径、伤害或战斗胜负。</small></section>
+<section><h2>引导体验</h2><div id="tabs"></div><p id="guide"></p><div id="steps"></div></section>
+<script>
+// Pure, intentionally simplified state machine for comparing interaction choices.
+const start=()=>({phase:'准备',paused:false,background:false,charges:2,cooldown:0,selecting:false,location:null,remaining:0,order:1,orderTime:0,ballista:1,ballistaTime:0,freeSlot:true,enemyCount:3,barracksBlocked:1,barrierHp:120,seconds:0,message:'可开始战斗，或先选一个引导场景。'});
+function reduce(s,a){s=structuredClone(s);const blocked=s.paused||s.background;const say=m=>(s.message=m,s);
+ if(a==='reset')return start();
+ if(a==='pause'){if(s.background)return say('后台期间请先返回前台。');s.paused=!s.paused;return say(s.paused?'已暂停，战斗时间不会推进。':'继续战斗。');}
+ if(a==='background'){s.background=!s.background;if(s.background)s.selecting=false;return say(s.background?'进入后台，战斗时间冻结，选点已取消。':'返回前台，请检查战况。');}
+ if(a==='wave'){if(blocked)return say('暂停或后台期间不能切换阶段。');s.phase=s.phase==='准备'?'战斗':'波间';s.selecting=false;return say(s.phase==='战斗'?'战斗开始。':'进入波间，剩余效果冻结。');}
+ if(a==='next'){if(blocked||s.phase!=='波间')return say('请在波间开始下一波。');s.phase='战斗';return say('下一波开始。');}
+ if(a==='support'){if(blocked||s.phase!=='战斗')return say('只能在未暂停的战斗中选点。');if(s.selecting){s.selecting=false;return say('已取消选点，不消耗次数。');}if(!s.charges||s.cooldown||s.remaining)return say('援军尚不可用：检查次数、冷却或已有援军。');s.selecting=true;return say('选择道路位置；再次点召唤可取消。');}
+ if(a.startsWith('place:')){if(!s.selecting||blocked)return say('请先在战斗中选择召唤援军。');const pos=a.slice(6);if(pos==='无效区域')return say('此处不是道路，请重新选点或取消。');s.selecting=false;s.location=pos;s.remaining=3;s.charges--;s.cooldown=5;return say(`援军到达${pos}，持续 3 战斗秒；演示参数可调整。`);}
+ if(a==='order'){if(blocked||s.phase!=='战斗'||!s.order||s.orderTime)return say('战令当前不可用。');s.order--;s.orderTime=6;return say('战令：塔攻击频率提高，持续 6 战斗秒。');}
+ if(a==='slot'){s.freeSlot=!s.freeSlot;return say(s.freeSlot?'出现空地基。':'所有地基已占用。');}
+ if(a==='ballista'){if(blocked||s.phase!=='战斗'||!s.ballista||!s.freeSlot||s.ballistaTime)return say('弩车不可用：需要战斗中、有道具且有空地基。');s.ballista--;s.ballistaTime=12;s.freeSlot=false;return say('演示中直接部署弩车；正式游戏须选择空地基。');}
+ if(a==='tick'){if(blocked||s.phase!=='战斗')return say('当前没有推进战斗时间。');s.seconds++;s.cooldown=Math.max(0,s.cooldown-1);s.orderTime=Math.max(0,s.orderTime-1);if(s.ballistaTime&&!--s.ballistaTime)s.freeSlot=true;
+ let result='塔持续攻击。';if(s.remaining){s.remaining--;if(s.location==='兵营区')result='已有兵营士兵拦截 1 人；援军尝试拦截其余敌人，不抢占现有交战。';if(s.location==='路障区')result='援军拦截 1 名未被士兵拦截的敌人；其余敌人可攻击路障。';if(s.location==='集中火力区')result='援军拦截敌人，为塔提供输出时间。';if(!s.remaining){s.location=null;result+=' 援军撤离。';}}
+ if(s.barrierHp>0&&s.enemyCount>s.barracksBlocked+(s.location==='路障区'?1:0)){s.barrierHp=Math.max(0,s.barrierHp-10);result+=' 模拟路障受到 10 点伤害。';}return say(result);}
+ return s;}
+</script>
+<script>
+let s=start(),scenario=0,step=0;const $=id=>document.getElementById(id);
+const buttons=[['开始战斗／结束本波','wave'],['下一波','next'],['召唤援军／取消选点','support'],['使用战令','order'],['部署弩车','ballista'],['切换空地基','slot'],['推进 1 秒','tick'],['暂停／继续','pause'],['进入后台／返回','background'],['重新开始','reset']];
+const guides=[{name:'关键位置拦截',desc:'比较援军选在集中火力区，是否更容易理解与塔的配合。',steps:[['开始战斗','wave'],['选择召唤','support'],['选集中火力区','place:集中火力区'],['推进 1 秒','tick']]},{name:'无效选点与取消',desc:'检查无效位置是否保留次数，以及取消能否退出选点。',steps:[['开始战斗','wave'],['选择召唤','support'],['点无效区域','place:无效区域'],['取消选点','support']]},{name:'兵营与路障',desc:'已有士兵不被援军抢走目标，未拦截敌人仍可能伤害路障；这是候选规则。',steps:[['开始战斗','wave'],['选择召唤','support'],['选路障区','place:路障区'],['推进 1 秒','tick']]},{name:'暂停与波间',desc:'暂停与波间不消耗持续时间；恢复后再推进。',steps:[['开始战斗','wave'],['选择召唤','support'],['选集中火力区','place:集中火力区'],['暂停','pause'],['尝试推进','tick'],['继续','pause'],['结束本波','wave'],['尝试推进','tick'],['下一波','next'],['推进','tick']]}];
+function act(a){s=reduce(s,a);render()}function render(){const vals=[['阶段',s.phase],['暂停 / 后台',`${s.paused?'是':'否'} / ${s.background?'是':'否'}`],['援军次数 / 冷却',`${s.charges} 次 / ${s.cooldown} 秒`],['选点',s.selecting?'等待选择':'未选择'],['援军位置 / 剩余',`${s.location||'无'} / ${s.remaining} 秒`],['战令 / 持续',`${s.order} 枚 / ${s.orderTime} 秒`],['弩车 / 持续',`${s.ballista} 枚 / ${s.ballistaTime} 秒`],['空地基',s.freeSlot?'有':'无'],['敌人 / 兵营拦截',`${s.enemyCount} / ${s.barracksBlocked}`],['路障耐久',s.barrierHp],['战斗时间',`${s.seconds} 秒`]];$('state').innerHTML=vals.map(([k,v])=>`<div><small>${k}</small><br><strong>${v}</strong></div>`).join('');$('message').textContent=s.message;
+ $('actions').replaceChildren(...buttons.map(([label,a])=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>act(a);return b}));$('road').replaceChildren(...['兵营区','路障区','集中火力区','无效区域'].map(pos=>{let b=document.createElement('button');b.textContent=pos;b.onclick=()=>act('place:'+pos);return b}));$('tabs').replaceChildren(...guides.map((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.className=i===scenario?'active':'';b.onclick=()=>{scenario=i;step=0;s=start();render()};return b}));$('guide').textContent=guides[scenario].desc;$('steps').replaceChildren(...guides[scenario].steps.map(([label,a],i)=>{let b=document.createElement('button');b.textContent=`${i+1}. ${label}`;b.disabled=i!==step;b.onclick=()=>{s=reduce(s,a);step++;render()};return b}));}
+render();
+</script></html>

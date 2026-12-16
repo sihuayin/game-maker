@@ -1,0 +1,20 @@
+TRACE {
+  overlay: 'treasure',
+  wave: 2,
+  phase: 'build',
+  done: false,
+  lives: 10,
+  treasureWave: 2,
+  paused: false
+}
+{"repair":true,"seed":20261131,"viewport":"568x320","plan":[[2,"cannon"],[3,"cannon"],[0,"archer"],[1,"archer"],[4,"archer"],[5,"archer"]],"treasure":"金币补给","states":[{"wave":1,"lives":10,"coins":111,"barricade":120,"phase":"build","done":false,"clockAtAcceleration":0,"steps":230},{"wave":2,"lives":10,"coins":353,"barricade":0,"phase":"build","done":false,"clockAtAcceleration":0,"steps":410},{"wave":3,"lives":10,"coins":460,"barricade":0,"phase":"build","done":false,"clockAtAcceleration":0,"steps":544},{"wave":4,"lives":10,"coins":846,"barricade":0,"phase":"done","done":true,"clockAtAcceleration":0,"steps":738}],"errors":[]}
+TRACE {
+  overlay: 'treasure',
+  wave: 2,
+  phase: 'build',
+  done: false,
+  lives: 8,
+  treasureWave: 2,
+  paused: false
+}
+{"repair":false,"seed":20261131,"viewport":"568x320","plan":[[4,"archer"],[0,"mage"],[1,"ballista"],[2,"archer"],[3,"archer"],[5,"archer"]],"treasure":"金币补给","states":[{"wave":1,"lives":10,"coins":96,"barricade":0,"phase":"build","done":false,"clockAtAcceleration":0,"steps":160},{"wave":2,"lives":8,"coins":314,"barricade":0,"phase":"build","done":false,"clockAtAcceleration":0,"steps":666},{"wave":3,"lives":8,"coins":521,"barricade":0,"phase":"build","done":false,"clockAtAcceleration":0,"steps":745},{"wave":4,"lives":5,"coins":872,"barricade":0,"phase":"done","done":true,"clockAtAcceleration":0,"steps":845}],"errors":[]}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "method": "Actual WeChat Developer Tools simulator and in-app browser; existing game profiles, UI interactions and read-only inspection of this game's save only. No injected currency, equipment, kills or victories.",
+  "wechat": {
+    "initial": {"level": 3,"wave": 2,"phase": "paused","heads": 3,"attackRank": 3,"speedRank": 2,"snapshotBeforeMigration": 3},
+    "completed": {"level": 3,"wave": 3,"phase": "won","heads": 3,"attackRank": 3,"speedRank": 2,"snapshot": 4,"lives": 30,"materials": 500,"runnerKillsAfterMigration": 6,"peakRoadsAfterMigration": 3,"crossfireVolleysCumulative": 6,"vehiclesDestroyedCumulative": 6,"deathExplosionsCumulative": 44},
+    "challengeScreen": {"waves": "1/1 completed","shields": "3/4","kills": "60/60 completed","recentReward": "清剿卫士 · 殉爆印记"},
+    "console": "grep -i error returned no matching lines",
+    "screenshots": ["citadel-loop-wechat-initial-2026-12-09.jpg","citadel-loop-wechat-workshop-2026-12-09.jpg","citadel-loop-wechat-battle-2026-12-09.jpg","citadel-loop-wechat-challenges-2026-12-09.jpg"]
+  },
+  "browser": {
+    "viewport": "568x320",
+    "checked": ["workshop upgrade controls and smaller multi-head preview","challenge page and return to workshop","new finale with retained profile","saved unlocks and completed challenge feedback"],
+    "finale": {"heads": 4,"attackRank": 3,"speedRank": 3,"weapon": "fan","core": "split","item": "frost","phase": "won","lives": 20},
+    "consoleErrors": []
+  },
+  "limits": "The WeChat session continued a legacy in-flight wave across local development iterations; cumulative kills and challenge values on this profile are not fresh-run objective-count evidence. Fresh profiles, migration baselines, challenge deltas and idempotent rewards were verified separately in model/native-harness tests. Real ads were disabled. These observations do not establish physical-phone performance, human win rates, retention or revenue."
+}

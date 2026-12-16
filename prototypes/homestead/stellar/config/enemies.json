@@ -1,0 +1,53 @@
+{
+  "probe": {
+    "name": "侦察机",
+    "sprite": "stellar-scout-v1",
+    "hp": 48,
+    "speed": 48,
+    "reward": 14,
+    "homeDamage": 1,
+    "walk": {
+      "frames": [
+        "stellar-scout-walk-1-v1",
+        "stellar-scout-walk-2-v1",
+        "stellar-scout-walk-3-v1",
+        "stellar-scout-walk-4-v1"
+      ],
+      "fps": 6
+    }
+  },
+  "raider": {
+    "name": "突袭机",
+    "sprite": "stellar-raider-v1",
+    "hp": 75,
+    "speed": 57,
+    "reward": 20,
+    "homeDamage": 1,
+    "walk": {
+      "frames": [
+        "stellar-raider-walk-1-v1",
+        "stellar-raider-walk-2-v1",
+        "stellar-raider-walk-3-v1",
+        "stellar-raider-walk-4-v1"
+      ],
+      "fps": 6
+    }
+  },
+  "siege": {
+    "name": "重装机",
+    "sprite": "stellar-siege-v1",
+    "hp": 140,
+    "speed": 35,
+    "reward": 27,
+    "homeDamage": 1,
+    "walk": {
+      "frames": [
+        "stellar-siege-walk-1-v1",
+        "stellar-siege-walk-2-v1",
+        "stellar-siege-walk-3-v1",
+        "stellar-siege-walk-4-v1"
+      ],
+      "fps": 6
+    }
+  }
+}

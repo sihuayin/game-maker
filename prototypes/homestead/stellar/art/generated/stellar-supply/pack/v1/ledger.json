@@ -1,0 +1,31 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "stellar-supply",
+  "packVersion": 1,
+  "createdAt": "2026-11-22T10:05:31.000Z",
+  "run": {
+    "wallClockMs": 185635,
+    "byStep": {
+      "image": {
+        "calls": 1,
+        "attempts": 1
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "stellar-supply",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 183909,
+      "requestedSize": "1024x1024",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 675,
+        "outputTokens": 1650,
+        "totalTokens": 2325
+      }
+    }
+  ]
+}

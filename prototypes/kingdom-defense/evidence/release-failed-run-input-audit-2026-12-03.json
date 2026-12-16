@@ -1,0 +1,114 @@
+{
+  "status": "文件存在核查，无法替代生成时清单或授权",
+  "groups": [
+    {
+      "ledger": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/ledger.json",
+      "targets": {
+        "goblin-attack": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-attack.attack.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-attack.attack.prompt.txt",
+          "input_sha256": "b88253b972d77ecfa8ad64fd3f4845f6267a0b3abc9f225581fee6d0de88b89d",
+          "prompt_sha256": "b977c20b4ee2a4f8afbec2d4792b3f81384463c3cd3f26e86775e6e89a7c1c6e"
+        },
+        "goblin-death": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-death.death.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-death.death.prompt.txt",
+          "input_sha256": "140ff04460b2a77dc0686c012fc827fad3003d3c578975421518e04f5d28df76",
+          "prompt_sha256": "7a4e48545f782795ad1f8c7e51c0ca4358fb537756b4675578db310cb55f1778"
+        },
+        "goblin-hit": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-hit.hit.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/goblin-hit.hit.prompt.txt",
+          "input_sha256": "31be8ae4badcd6ca829b9351cb7efd5e6dd87664e7d628b5466404f3d1a11a1c",
+          "prompt_sha256": "8c2bab668a44781757a1936e6bfa34a3943692b4a849a553376f6156ff14f66a"
+        },
+        "raider-hit": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/raider-hit.hit.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/raider-hit.hit.prompt.txt",
+          "input_sha256": "3d5b26f29d83a2b5ca10e0b126cae78eb9a07adf4060a3b5008a59e114327d9e",
+          "prompt_sha256": "3a9d2067f61657e8577723c4596025b41685fae0becb4caae76663715d528bd0"
+        },
+        "soldier-attack": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-attack.attack.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-attack.attack.prompt.txt",
+          "input_sha256": "f3746816492cd9f7ac39f928b37959ba2a25013aff8dcfe7937ef97e0a2cf1a0",
+          "prompt_sha256": "cb4218eadaa191a954e240e948ba2e8667f1bb6db1035df2d92c06356c03aeda"
+        },
+        "soldier-death": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-death.death.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-death.death.prompt.txt",
+          "input_sha256": "3dd09d3bbb6bb6eff8b69c4dbebaf28f2732259f2aeb02f7d919ac87d7c7c43c",
+          "prompt_sha256": "af0be5a397bc9fba3441add5f4f52203af2ca61ad202cee1aa2879f21f2a3d71"
+        },
+        "soldier-hit": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-hit.hit.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-hit.hit.prompt.txt",
+          "input_sha256": "860c067e4f904026ed16c58344ced11ba4270ee62a71d30a1bcdc3a7b55ea76c",
+          "prompt_sha256": "3d7b9a42d5441922745b357bba761298fe01bb34ca70807ef30ca48d2ac7078e"
+        },
+        "soldier-walk": {
+          "input": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-walk.walk.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-combat-motion/failed-2026-11-23T06-55-01-748Z/authoring/generated/soldier-walk.walk.prompt.txt",
+          "input_sha256": "0b3cf832a8fb64478f3801ed2d0df3d73f0872b25eb5896f2a61b48a20a1480b",
+          "prompt_sha256": "a48ed87e79992407a891051641f592d3b7e4f051900c83040cbe117fddcb82b2"
+        }
+      },
+      "note": "失败运行目录保留生成原图与账本；未发现完整包 manifest，哈希为当前快照"
+    },
+    {
+      "ledger": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/ledger.json",
+      "targets": {
+        "cannon-tower": {
+          "input": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/cannon-tower.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/cannon-tower.prompt.txt",
+          "input_sha256": "1e9db60ee6c0b0c8a52ceb570e086d32ae1decf8220b318ab74bb872a635f600",
+          "prompt_sha256": "9ab529cac96742e93a2630f36e88439976d8f2fbcf8168e0b5c8f85a6d6f78bc"
+        },
+        "ground-highlands": {
+          "input": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/ground-highlands.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/ground-highlands.prompt.txt",
+          "input_sha256": "b8d8cd0c10554923ec33a1a21e6ded7afbfe7fd09e97992ceb474b86e660be31",
+          "prompt_sha256": "df55da2d96ce3d9d34c5098d28b0e27e71427be85a83f6b52a1f91e47a256159"
+        },
+        "ground-valley": {
+          "input": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/ground-valley.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/ground-valley.prompt.txt",
+          "input_sha256": "536d6fd9e29e224616dfde43f02d483b45cde79eaa7deddf480adc7bce7d247c",
+          "prompt_sha256": "7e5a52d17e92be914d1e995f66dfd93a862404c13951e4ddce16e53f60274743"
+        },
+        "mage-tower": {
+          "input": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/mage-tower.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-main/failed-2026-11-22T15-11-45-181Z/authoring/generated/mage-tower.prompt.txt",
+          "input_sha256": "9096fa168e5027bbebafaa2d5a0441c1fac5e6946612afe55682b65928db680c",
+          "prompt_sha256": "7414d9422737e1d027d53419b8a1c434b9693443e41cb98c13fe33167bacb51c"
+        }
+      },
+      "note": "失败运行目录保留生成原图与账本；未发现完整包 manifest，哈希为当前快照"
+    },
+    {
+      "ledger": "art/generated/kingdom-road/failed-2026-11-22T15-07-32-667Z/ledger.json",
+      "targets": {
+        "road-texture": {
+          "input": "art/generated/kingdom-road/failed-2026-11-22T15-07-32-667Z/authoring/generated/road-texture.png",
+          "input_exists": true,
+          "prompt": "art/generated/kingdom-road/failed-2026-11-22T15-07-32-667Z/authoring/generated/road-texture.prompt.txt",
+          "input_sha256": "37de1cf9cbd85538528ba5274e3d611ae5aacdbf9e6d356fb0709826f52b93ce",
+          "prompt_sha256": "27a26c0580e22d6a91a2932fde5d01715dd93890fc01b51d78950fb4de715f3a"
+        }
+      },
+      "note": "失败运行目录保留生成原图与账本；未发现完整包 manifest，哈希为当前快照"
+    }
+  ]
+}

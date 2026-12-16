@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-10",
+  "baseline": "1c5b073",
+  "method": "12 saved v4 battles created with original rules, restored and advanced side by side with updated rules; full state deep comparisons, not human testing.",
+  "cases": [
+    {
+      "level": 1,
+      "gear": "siege",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 10.4,
+      "lives": 30
+    },
+    {
+      "level": 1,
+      "gear": "swarm",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 9.14,
+      "lives": 30
+    },
+    {
+      "level": 1,
+      "gear": "control",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 10.4,
+      "lives": 30
+    },
+    {
+      "level": 10,
+      "gear": "siege",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 15.58,
+      "lives": 30
+    },
+    {
+      "level": 10,
+      "gear": "swarm",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 16.08,
+      "lives": 30
+    },
+    {
+      "level": 10,
+      "gear": "control",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 15.32,
+      "lives": 30
+    },
+    {
+      "level": 14,
+      "gear": "siege",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 16.9,
+      "lives": 30
+    },
+    {
+      "level": 14,
+      "gear": "swarm",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 15.22,
+      "lives": 30
+    },
+    {
+      "level": 14,
+      "gear": "control",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 16.76,
+      "lives": 30
+    },
+    {
+      "level": 15,
+      "gear": "siege",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 16.02,
+      "lives": 30
+    },
+    {
+      "level": 15,
+      "gear": "swarm",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 16.88,
+      "lives": 30
+    },
+    {
+      "level": 15,
+      "gear": "control",
+      "routeVersion": 4,
+      "phase": "workshop",
+      "seconds": 16.86,
+      "lives": 30
+    }
+  ]
+}

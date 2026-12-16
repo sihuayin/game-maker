@@ -1,0 +1,6348 @@
+{
+  "adsEnabled": false,
+  "title": "王国边境",
+  "towers": {
+    "archer": {
+      "name": "箭塔",
+      "cost": 60,
+      "asset": "archer-tower",
+      "levels": [
+        {
+          "range": 145,
+          "damage": 15,
+          "interval": 0.55,
+          "projectileSpeed": 280,
+          "projectileLifetime": 3,
+          "attack": "single",
+          "color": "#ffdf8b",
+          "attribute": "piercing"
+        },
+        {
+          "upgradeCost": 50,
+          "range": 160,
+          "damage": 25,
+          "interval": 0.48,
+          "projectileSpeed": 320,
+          "projectileLifetime": 3,
+          "attack": "single",
+          "color": "#ffdf8b",
+          "attribute": "piercing"
+        },
+        {
+          "upgradeCost": 80,
+          "range": 170,
+          "damage": 33,
+          "interval": 0.42,
+          "projectileSpeed": 340,
+          "projectileLifetime": 3,
+          "attack": "single",
+          "color": "#ffdf8b",
+          "attribute": "piercing"
+        }
+      ],
+      "animation": {
+        "frames": [
+          "animation/archer-tower-attack-1",
+          "animation/archer-tower-attack-2",
+          "animation/archer-tower-attack-3",
+          "animation/archer-tower-attack-4"
+        ],
+        "fps": 10
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/archer-tower-east-1",
+            "animation/archer-tower-east-2",
+            "animation/archer-tower-east-3",
+            "animation/archer-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/archer-tower-west-1",
+            "animation/archer-tower-west-2",
+            "animation/archer-tower-west-3",
+            "animation/archer-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/archer-tower-south-1",
+            "animation/archer-tower-south-2",
+            "animation/archer-tower-south-3",
+            "animation/archer-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/archer-tower-north-1",
+            "animation/archer-tower-north-2",
+            "animation/archer-tower-north-3",
+            "animation/archer-tower-north-4"
+          ]
+        }
+      }
+    },
+    "cannon": {
+      "name": "火炮塔",
+      "cost": 90,
+      "asset": "cannon-tower",
+      "levels": [
+        {
+          "range": 130,
+          "damage": 24,
+          "interval": 1.15,
+          "projectileSpeed": 230,
+          "projectileLifetime": 3,
+          "attack": "splash",
+          "splashRadius": 45,
+          "color": "#f6b069",
+          "attribute": "blast"
+        },
+        {
+          "upgradeCost": 70,
+          "range": 145,
+          "damage": 38,
+          "interval": 1,
+          "projectileSpeed": 250,
+          "projectileLifetime": 3,
+          "attack": "splash",
+          "splashRadius": 55,
+          "color": "#f6b069",
+          "attribute": "blast"
+        },
+        {
+          "upgradeCost": 110,
+          "range": 152,
+          "damage": 52,
+          "interval": 1,
+          "projectileSpeed": 250,
+          "projectileLifetime": 3,
+          "attack": "splash",
+          "splashRadius": 65,
+          "color": "#f6b069",
+          "attribute": "blast"
+        }
+      ],
+      "animation": {
+        "frames": [
+          "animation/cannon-tower-attack-1",
+          "animation/cannon-tower-attack-2",
+          "animation/cannon-tower-attack-3",
+          "animation/cannon-tower-attack-4"
+        ],
+        "fps": 10
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/cannon-tower-east-1",
+            "animation/cannon-tower-east-2",
+            "animation/cannon-tower-east-3",
+            "animation/cannon-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/cannon-tower-west-1",
+            "animation/cannon-tower-west-2",
+            "animation/cannon-tower-west-3",
+            "animation/cannon-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/cannon-tower-south-1",
+            "animation/cannon-tower-south-2",
+            "animation/cannon-tower-south-3",
+            "animation/cannon-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/cannon-tower-north-1",
+            "animation/cannon-tower-north-2",
+            "animation/cannon-tower-north-3",
+            "animation/cannon-tower-north-4"
+          ]
+        }
+      }
+    },
+    "mage": {
+      "name": "法师塔",
+      "cost": 75,
+      "asset": "mage-tower",
+      "levels": [
+        {
+          "range": 135,
+          "damage": 10,
+          "interval": 0.8,
+          "projectileSpeed": 220,
+          "projectileLifetime": 3,
+          "attack": "slow",
+          "slowDuration": 1.8,
+          "slowFactor": 0.55,
+          "color": "#80e8ff",
+          "attribute": "frost"
+        },
+        {
+          "upgradeCost": 60,
+          "range": 150,
+          "damage": 18,
+          "interval": 0.7,
+          "projectileSpeed": 260,
+          "projectileLifetime": 3,
+          "attack": "slow",
+          "slowDuration": 2.3,
+          "slowFactor": 0.45,
+          "color": "#80e8ff",
+          "attribute": "frost"
+        },
+        {
+          "upgradeCost": 90,
+          "range": 155,
+          "damage": 23,
+          "interval": 0.7,
+          "projectileSpeed": 260,
+          "projectileLifetime": 3,
+          "attack": "slow",
+          "slowDuration": 2.3,
+          "slowFactor": 0.45,
+          "color": "#80e8ff",
+          "attribute": "frost",
+          "nearbySlow": {
+            "radius": 46,
+            "targets": 2,
+            "duration": 1.25,
+            "factor": 0.8
+          }
+        }
+      ],
+      "animation": {
+        "frames": [
+          "animation/mage-tower-attack-1",
+          "animation/mage-tower-attack-2",
+          "animation/mage-tower-attack-3",
+          "animation/mage-tower-attack-4"
+        ],
+        "fps": 10
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-east-1",
+            "animation/mage-tower-east-2",
+            "animation/mage-tower-east-3",
+            "animation/mage-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-west-1",
+            "animation/mage-tower-west-2",
+            "animation/mage-tower-west-3",
+            "animation/mage-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-south-1",
+            "animation/mage-tower-south-2",
+            "animation/mage-tower-south-3",
+            "animation/mage-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-north-1",
+            "animation/mage-tower-north-2",
+            "animation/mage-tower-north-3",
+            "animation/mage-tower-north-4"
+          ]
+        }
+      }
+    },
+    "ballista": {
+      "name": "弩炮塔",
+      "cost": 100,
+      "asset": "ballista-tower",
+      "unlockAt": 3,
+      "levels": [
+        {
+          "range": 168,
+          "damage": 34,
+          "interval": 1.38,
+          "attack": "pierce",
+          "attribute": "piercing",
+          "color": "#ffd889",
+          "armorPierce": 0.65,
+          "targetMode": "armored",
+          "pierce": {
+            "halfWidth": 13,
+            "targets": 2,
+            "secondaryDamage": 0.45
+          }
+        },
+        {
+          "range": 180,
+          "damage": 48,
+          "interval": 1.32,
+          "attack": "pierce",
+          "attribute": "piercing",
+          "color": "#ffd889",
+          "upgradeCost": 80,
+          "armorPierce": 0.65,
+          "targetMode": "armored",
+          "pierce": {
+            "halfWidth": 14,
+            "targets": 2,
+            "secondaryDamage": 0.45
+          }
+        },
+        {
+          "range": 188,
+          "damage": 62,
+          "interval": 1.26,
+          "attack": "pierce",
+          "attribute": "piercing",
+          "color": "#ffd889",
+          "upgradeCost": 115,
+          "armorPierce": 0.65,
+          "targetMode": "armored",
+          "pierce": {
+            "halfWidth": 16,
+            "targets": 3,
+            "secondaryDamage": 0.45
+          }
+        }
+      ],
+      "animation": {
+        "fps": 10,
+        "frames": [
+          "animation/ballista-tower-east-1",
+          "animation/ballista-tower-east-2",
+          "animation/ballista-tower-east-3",
+          "animation/ballista-tower-east-4"
+        ]
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/ballista-tower-east-1",
+            "animation/ballista-tower-east-2",
+            "animation/ballista-tower-east-3",
+            "animation/ballista-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/ballista-tower-west-1",
+            "animation/ballista-tower-west-2",
+            "animation/ballista-tower-west-3",
+            "animation/ballista-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/ballista-tower-south-1",
+            "animation/ballista-tower-south-2",
+            "animation/ballista-tower-south-3",
+            "animation/ballista-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/ballista-tower-north-1",
+            "animation/ballista-tower-north-2",
+            "animation/ballista-tower-north-3",
+            "animation/ballista-tower-north-4"
+          ]
+        }
+      }
+    },
+    "flame": {
+      "name": "喷火塔",
+      "cost": 95,
+      "asset": "flame-tower",
+      "unlockAt": 4,
+      "levels": [
+        {
+          "range": 108,
+          "damage": 8,
+          "interval": 0.4,
+          "attack": "cone",
+          "attribute": "fire",
+          "color": "#ffad62",
+          "coneDegrees": 50
+        },
+        {
+          "range": 113,
+          "damage": 10,
+          "interval": 0.4,
+          "attack": "cone",
+          "attribute": "fire",
+          "color": "#ffad62",
+          "upgradeCost": 75,
+          "coneDegrees": 56
+        },
+        {
+          "range": 118,
+          "damage": 13,
+          "interval": 0.4,
+          "attack": "cone",
+          "attribute": "fire",
+          "color": "#ffad62",
+          "upgradeCost": 105,
+          "coneDegrees": 75
+        }
+      ],
+      "animation": {
+        "fps": 10,
+        "frames": [
+          "animation/flame-tower-east-1",
+          "animation/flame-tower-east-2",
+          "animation/flame-tower-east-3",
+          "animation/flame-tower-east-4"
+        ]
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/flame-tower-east-1",
+            "animation/flame-tower-east-2",
+            "animation/flame-tower-east-3",
+            "animation/flame-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/flame-tower-west-1",
+            "animation/flame-tower-west-2",
+            "animation/flame-tower-west-3",
+            "animation/flame-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/flame-tower-south-1",
+            "animation/flame-tower-south-2",
+            "animation/flame-tower-south-3",
+            "animation/flame-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/flame-tower-north-1",
+            "animation/flame-tower-north-2",
+            "animation/flame-tower-north-3",
+            "animation/flame-tower-north-4"
+          ]
+        }
+      }
+    },
+    "marker": {
+      "name": "标记塔",
+      "cost": 100,
+      "unlockAt": 7,
+      "asset": "mage-tower",
+      "animation": {
+        "frames": [
+          "animation/mage-tower-attack-1",
+          "animation/mage-tower-attack-2",
+          "animation/mage-tower-attack-3",
+          "animation/mage-tower-attack-4"
+        ],
+        "fps": 10
+      },
+      "directions": {
+        "east": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-east-1",
+            "animation/mage-tower-east-2",
+            "animation/mage-tower-east-3",
+            "animation/mage-tower-east-4"
+          ]
+        },
+        "west": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-west-1",
+            "animation/mage-tower-west-2",
+            "animation/mage-tower-west-3",
+            "animation/mage-tower-west-4"
+          ]
+        },
+        "south": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-south-1",
+            "animation/mage-tower-south-2",
+            "animation/mage-tower-south-3",
+            "animation/mage-tower-south-4"
+          ]
+        },
+        "north": {
+          "fps": 10,
+          "frames": [
+            "animation/mage-tower-north-1",
+            "animation/mage-tower-north-2",
+            "animation/mage-tower-north-3",
+            "animation/mage-tower-north-4"
+          ]
+        }
+      },
+      "levels": [
+        {
+          "attack": "mark",
+          "range": 150,
+          "interval": 1,
+          "markDuration": 2,
+          "markMultiplier": 1.3,
+          "color": "#d8afff"
+        },
+        {
+          "attack": "mark",
+          "range": 160,
+          "interval": 1,
+          "markDuration": 2,
+          "markMultiplier": 1.4,
+          "upgradeCost": 60,
+          "color": "#d8afff"
+        },
+        {
+          "attack": "mark",
+          "range": 170,
+          "interval": 1,
+          "markDuration": 2,
+          "markMultiplier": 1.5,
+          "upgradeCost": 90,
+          "color": "#d8afff"
+        }
+      ]
+    }
+  },
+  "enemies": {
+    "goblin": {
+      "name": "哥布林",
+      "sprite": "goblin",
+      "hp": 55,
+      "speed": 45,
+      "reward": 12,
+      "walk": {
+        "frames": [
+          "animation/goblin-walk-1",
+          "animation/goblin-walk-2",
+          "animation/goblin-walk-3",
+          "animation/goblin-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1
+    },
+    "raider": {
+      "name": "掠夺者",
+      "sprite": "raider",
+      "hp": 95,
+      "speed": 56,
+      "reward": 17,
+      "walk": {
+        "frames": [
+          "animation/raider-walk-1",
+          "animation/raider-walk-2",
+          "animation/raider-walk-3",
+          "animation/raider-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1
+    },
+    "brute": {
+      "name": "重甲兽人",
+      "sprite": "brute",
+      "hp": 190,
+      "speed": 32,
+      "reward": 25,
+      "walk": {
+        "frames": [
+          "animation/brute-walk-1",
+          "animation/brute-walk-2",
+          "animation/brute-walk-3",
+          "animation/brute-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1
+    },
+    "banner": {
+      "name": "旗手",
+      "sprite": "raider",
+      "hp": 95,
+      "speed": 56,
+      "reward": 17,
+      "walk": {
+        "frames": [
+          "animation/raider-walk-1",
+          "animation/raider-walk-2",
+          "animation/raider-walk-3",
+          "animation/raider-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "bannerProtection": {
+        "range": 100,
+        "reduction": 0.3
+      },
+      "combatId": "banner"
+    },
+    "engineer": {
+      "name": "工兵",
+      "sprite": "raider",
+      "hp": 95,
+      "speed": 56,
+      "reward": 17,
+      "walk": {
+        "frames": [
+          "animation/raider-walk-1",
+          "animation/raider-walk-2",
+          "animation/raider-walk-3",
+          "animation/raider-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "barricadeDamage": 25,
+      "combatId": "engineer"
+    },
+    "siege_boss": {
+      "name": "攻城督军",
+      "sprite": "brute",
+      "hp": 600,
+      "speed": 25,
+      "reward": 60,
+      "walk": {
+        "frames": [
+          "animation/brute-walk-1",
+          "animation/brute-walk-2",
+          "animation/brute-walk-3",
+          "animation/brute-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "boss": true,
+      "combatId": "siege_boss"
+    },
+    "final_boss": {
+      "name": "王城统帅",
+      "sprite": "brute",
+      "hp": 850,
+      "speed": 26,
+      "reward": 80,
+      "walk": {
+        "frames": [
+          "animation/brute-walk-1",
+          "animation/brute-walk-2",
+          "animation/brute-walk-3",
+          "animation/brute-walk-4"
+        ],
+        "fps": 6
+      },
+      "damage": 8,
+      "attackInterval": 1,
+      "boss": true,
+      "bossSpeedMultiplier": 1.2,
+      "combatId": "final_boss"
+    }
+  },
+  "fordTrial": {
+    "mapId": "double-fords",
+    "name": "双渡口试守",
+    "sideRaidVariantRoute": "north",
+    "sideRaidInitialCoins": 420,
+    "armoredRaid": {
+      "route": "south",
+      "gateRoute": "south",
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.25 } }
+      },
+      "spawns": [
+        { "enemy": "brute", "at": 1.75 },
+        { "enemy": "brute", "at": 2.87 },
+        { "enemy": "raider", "at": 3.99 },
+        { "enemy": "goblin", "at": 5.11 }
+      ]
+    },
+    "initialCoins": 190,
+    "hpMultiplier": 1,
+    "enemyModifiers": {
+      "goblin": {
+        "hp": 39
+      }
+    },
+    "guidedOpening": {
+      "approachGap": 86,
+      "confirmGap": 65,
+      "spacing": 12,
+      "speed": 92,
+      "goblinHp": 24,
+      "barracksSlot": 7
+    },
+    "countdown": {
+      "enabled": true,
+      "firstWaveSeconds": 8,
+      "betweenWavesSeconds": 5,
+      "scaleWithSpeed": false
+    },
+    "waves": [
+      {
+        "gateRoute": "north",
+        "reward": 105,
+        "spawns": [
+          {
+            "enemy": "goblin",
+            "at": 0
+          },
+          {
+            "enemy": "goblin",
+            "at": 0.48
+          },
+          {
+            "enemy": "goblin",
+            "at": 1
+          },
+          {
+            "enemy": "goblin",
+            "at": 2
+          },
+          {
+            "enemy": "goblin",
+            "at": 2.8
+          },
+          {
+            "enemy": "goblin",
+            "at": 3.4
+          },
+          {
+            "enemy": "goblin",
+            "at": 4.1
+          },
+          {
+            "enemy": "raider",
+            "at": 5.4
+          }
+        ]
+      },
+      {
+        "gateRoute": "north",
+        "reward": 48,
+        "enemyModifiers": {
+          "brute": {
+            "speed": 38
+          },
+          "goblin": {
+            "speed": 68,
+            "hp": 31
+          }
+        },
+        "spawns": [
+          {
+            "enemy": "brute",
+            "at": 0
+          },
+          {
+            "enemy": "brute",
+            "at": 0.62
+          },
+          {
+            "enemy": "goblin",
+            "at": 6.54
+          },
+          {
+            "enemy": "goblin",
+            "at": 6.72
+          },
+          {
+            "enemy": "goblin",
+            "at": 6.9
+          },
+          {
+            "enemy": "goblin",
+            "at": 7.08
+          },
+          {
+            "enemy": "goblin",
+            "at": 7.26
+          },
+          {
+            "enemy": "goblin",
+            "at": 7.44
+          },
+          {
+            "enemy": "goblin",
+            "at": 7.62
+          },
+          {
+            "enemy": "goblin",
+            "at": 7.8
+          },
+          {
+            "enemy": "goblin",
+            "at": 7.98
+          },
+          {
+            "enemy": "goblin",
+            "at": 8.16
+          },
+          {
+            "enemy": "goblin",
+            "at": 8.34
+          }
+        ],
+        "timing": {
+          "front": "brute",
+          "rear": "goblin"
+        }
+      },
+      {
+        "gateRoute": "north",
+        "reward": 55,
+        "spawns": [
+          {
+            "enemy": "goblin",
+            "at": 0
+          },
+          {
+            "enemy": "goblin",
+            "at": 0.37
+          },
+          {
+            "enemy": "goblin",
+            "at": 0.74
+          },
+          {
+            "enemy": "goblin",
+            "at": 1.11
+          },
+          {
+            "enemy": "goblin",
+            "at": 1.48
+          },
+          {
+            "enemy": "raider",
+            "at": 1.75,
+            "route": "south"
+          },
+          {
+            "enemy": "goblin",
+            "at": 1.85
+          },
+          {
+            "enemy": "goblin",
+            "at": 2.22
+          },
+          {
+            "enemy": "goblin",
+            "at": 2.59
+          },
+          {
+            "enemy": "goblin",
+            "at": 2.87,
+            "route": "south"
+          },
+          {
+            "enemy": "raider",
+            "at": 3.14
+          },
+          {
+            "enemy": "raider",
+            "at": 3.51
+          },
+          {
+            "enemy": "raider",
+            "at": 3.88
+          },
+          {
+            "enemy": "raider",
+            "at": 3.99,
+            "route": "south"
+          },
+          {
+            "enemy": "raider",
+            "at": 4.25
+          },
+          {
+            "enemy": "brute",
+            "at": 4.89
+          },
+          {
+            "enemy": "goblin",
+            "at": 5.11,
+            "route": "south"
+          },
+          {
+            "enemy": "goblin",
+            "at": 5.45
+          },
+          {
+            "enemy": "goblin",
+            "at": 5.87
+          },
+          {
+            "enemy": "goblin",
+            "at": 6.29
+          },
+          {
+            "enemy": "goblin",
+            "at": 6.71
+          }
+        ]
+      }
+    ],
+    "openings": {
+      "north": [
+        {
+          "slot": 0,
+          "type": "barracks"
+        },
+        {
+          "slot": 1,
+          "type": "ballista"
+        }
+      ],
+      "south": [
+        {
+          "slot": 3,
+          "type": "barracks"
+        },
+        {
+          "slot": 4,
+          "type": "flame"
+        }
+      ]
+    }
+  },
+  "levels": [
+    {
+      "name": "绿谷边境",
+      "theme": "valley",
+      "cameraStart": [
+        430,
+        260
+      ],
+      "path": [
+        [
+          -20,
+          200
+        ],
+        [
+          125,
+          200
+        ],
+        [
+          195,
+          150
+        ],
+        [
+          275,
+          150
+        ],
+        [
+          335,
+          205
+        ],
+        [
+          335,
+          300
+        ],
+        [
+          400,
+          350
+        ],
+        [
+          530,
+          350
+        ],
+        [
+          590,
+          300
+        ],
+        [
+          590,
+          185
+        ],
+        [
+          675,
+          145
+        ],
+        [
+          790,
+          145
+        ],
+        [
+          845,
+          210
+        ],
+        [
+          1020,
+          210
+        ]
+      ],
+      "slots": [
+        [
+          90,
+          115
+        ],
+        [
+          160,
+          305
+        ],
+        [
+          230,
+          260
+        ],
+        [
+          315,
+          75
+        ],
+        [
+          440,
+          260
+        ],
+        [
+          430,
+          455
+        ],
+        [
+          525,
+          245
+        ],
+        [
+          675,
+          265
+        ],
+        [
+          735,
+          75
+        ],
+        [
+          820,
+          315
+        ]
+      ],
+      "initialCoins": 180,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "spawnInterval": 0.46,
+      "waveReward": 35,
+      "waves": [
+        [
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin",
+          "goblin"
+        ],
+        [
+          "goblin",
+          "goblin",
+          "goblin",
+          "raider",
+          "goblin",
+          "goblin",
+          "raider",
+          "goblin",
+          "goblin",
+          "goblin",
+          "raider"
+        ],
+        [
+          "goblin",
+          "goblin",
+          "raider",
+          "goblin",
+          "goblin",
+          "brute",
+          "goblin",
+          "raider",
+          "goblin",
+          "goblin",
+          "brute",
+          "goblin",
+          "raider"
+        ],
+        [
+          "raider",
+          "goblin",
+          "raider",
+          "brute",
+          "goblin",
+          "goblin",
+          "goblin",
+          "raider",
+          "brute",
+          "goblin",
+          "raider",
+          "goblin",
+          "brute"
+        ]
+      ],
+      "countdown": {
+        "enabled": true,
+        "firstWaveSeconds": 8,
+        "betweenWavesSeconds": 5,
+        "scaleWithSpeed": false
+      },
+      "goalRallyExclusion": 130,
+      "scenery": [
+        {
+          "asset": "bridge-crossing",
+          "x": 335,
+          "y": 250,
+          "width": 145,
+          "height": 110
+        }
+      ],
+      "goalContact": {
+        "x": 930,
+        "y": 210,
+        "radius": 12
+      },
+      "killRewardMultiplier": 0.75,
+      "cleanWaveBonus": 6,
+      "enemyModifiers": {
+        "goblin": {
+          "hp": 29
+        }
+      }
+    },
+    {
+      "name": "暮影山道",
+      "transitionHint": "两路来敌，守住合流口",
+      "theme": "highlands",
+      "cameraStart": [
+        420,
+        295
+      ],
+      "battleArt": {
+        "backdrop": {
+          "asset": "highland-pass",
+          "left": -100,
+          "top": -165,
+          "width": 1200,
+          "height": 840
+        },
+        "units": "highland-unit-poses",
+        "impacts": "highland-hit-poses",
+        "upgrades": "highland-upgrade-parts"
+      },
+      "path": [
+        [
+          -20,
+          370
+        ],
+        [
+          140,
+          370
+        ],
+        [
+          210,
+          310
+        ],
+        [
+          260,
+          220
+        ],
+        [
+          355,
+          210
+        ],
+        [
+          435,
+          280
+        ],
+        [
+          510,
+          350
+        ],
+        [
+          615,
+          350
+        ],
+        [
+          680,
+          280
+        ],
+        [
+          735,
+          185
+        ],
+        [
+          840,
+          155
+        ],
+        [
+          1020,
+          155
+        ]
+      ],
+      "slots": [
+        [
+          80,
+          270
+        ],
+        [
+          160,
+          475
+        ],
+        [
+          255,
+          410
+        ],
+        [
+          295,
+          95
+        ],
+        [
+          320,
+          320
+        ],
+        [
+          440,
+          170
+        ],
+        [
+          510,
+          250
+        ],
+        [
+          590,
+          455
+        ],
+        [
+          655,
+          190
+        ],
+        [
+          800,
+          280
+        ]
+      ],
+      "initialCoins": 190,
+      "initialLives": 10,
+      "hpMultiplier": 1.15,
+      "spawnInterval": 0.8,
+      "waveReward": 40,
+      "waves": [
+        {
+          "reward": 40,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.68
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.42
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.42
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 2.85
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.85
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 3.63
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 4.27
+            }
+          ]
+        },
+        {
+          "reward": 40,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.74
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.42
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.42
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 2.14
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.23
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 2.85
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.85
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 3.64
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 4.27
+            }
+          ]
+        },
+        {
+          "reward": 40,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.74
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 1.42
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.42
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 2.14
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.23
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 2.85
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.85
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 3.64
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 4.27
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 4.27
+            }
+          ]
+        },
+        {
+          "reward": 40,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.78
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.42
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.42
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 2.09
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.85
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 2.85
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 3.4
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 3.56
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 4.27
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 4.27
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 5.68
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 5.7
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": true,
+        "firstWaveSeconds": 8,
+        "betweenWavesSeconds": 5,
+        "scaleWithSpeed": false
+      },
+      "paths": {
+        "north": [
+          [
+            -20,
+            65
+          ],
+          [
+            110,
+            65
+          ],
+          [
+            195,
+            115
+          ],
+          [
+            275,
+            150
+          ],
+          [
+            355,
+            210
+          ],
+          [
+            435,
+            280
+          ],
+          [
+            510,
+            350
+          ],
+          [
+            615,
+            350
+          ],
+          [
+            680,
+            280
+          ],
+          [
+            735,
+            185
+          ],
+          [
+            840,
+            155
+          ],
+          [
+            1020,
+            155
+          ]
+        ],
+        "south": [
+          [
+            -20,
+            370
+          ],
+          [
+            140,
+            370
+          ],
+          [
+            210,
+            310
+          ],
+          [
+            260,
+            220
+          ],
+          [
+            355,
+            210
+          ],
+          [
+            435,
+            280
+          ],
+          [
+            510,
+            350
+          ],
+          [
+            615,
+            350
+          ],
+          [
+            680,
+            280
+          ],
+          [
+            735,
+            185
+          ],
+          [
+            840,
+            155
+          ],
+          [
+            1020,
+            155
+          ]
+        ]
+      },
+      "goalRallyExclusion": 130,
+      "scenery": [],
+      "goalContact": {
+        "x": 930,
+        "y": 155,
+        "radius": 12
+      },
+      "killRewardMultiplier": 0.75,
+      "cleanWaveBonus": 6,
+      "enemyModifiers": {
+        "goblin": {
+          "hp": 34
+        }
+      }
+    },
+    {
+      "name": "石门隘口",
+      "support": { "charges": 2 },
+      "theme": "highlands",
+      "cameraStart": [
+        420,
+        260
+      ],
+      "path": [
+        [
+          -20,
+          335
+        ],
+        [
+          120,
+          335
+        ],
+        [
+          228,
+          295
+        ],
+        [
+          290,
+          208
+        ],
+        [
+          410,
+          208
+        ],
+        [
+          500,
+          291
+        ],
+        [
+          615,
+          323
+        ],
+        [
+          700,
+          315
+        ],
+        [
+          776,
+          239
+        ],
+        [
+          1020,
+          239
+        ]
+      ],
+      "slots": [
+        [
+          380,
+          325
+        ],
+        [
+          205,
+          139
+        ],
+        [
+          460,
+          127
+        ],
+        [
+          652,
+          201
+        ],
+        [
+          580,
+          442
+        ],
+        [
+          758,
+          120
+        ],
+        [
+          320,
+          414
+        ],
+        [
+          795,
+          395
+        ],
+        [
+          100,
+          468
+        ],
+        [
+          850,
+          118
+        ]
+      ],
+      "initialCoins": 195,
+      "initialLives": 10,
+      "hpMultiplier": 1.18,
+      "enemyModifiers": {
+        "brute": {
+          "damageReductionByAttribute": {
+            "piercing": 0.2
+          }
+        },
+        "goblin": {
+          "hp": 25
+        }
+      },
+      "spawnInterval": 0.8,
+      "waveReward": 45,
+      "waves": [
+        {
+          "reward": 49,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.87
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.33
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.75
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.22
+            },
+            {
+              "enemy": "raider",
+              "at": 2.62
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.9
+            },
+            {
+              "enemy": "raider",
+              "at": 4.37
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.24
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.75
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.12
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.39
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.92
+            },
+            {
+              "enemy": "raider",
+              "at": 1.84
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.76
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.68
+            },
+            {
+              "enemy": "raider",
+              "at": 4.6
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.06
+            },
+            {
+              "enemy": "raider",
+              "at": 5.52
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.01
+            },
+            {
+              "enemy": "brute",
+              "at": 6.44
+            }
+          ]
+        },
+        {
+          "reward": 53,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.47
+            },
+            {
+              "enemy": "raider",
+              "at": 0.8
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.25
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.6
+            },
+            {
+              "enemy": "brute",
+              "at": 2.4
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.86
+            },
+            {
+              "enemy": "raider",
+              "at": 3.21
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.66
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.01
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.01
+            },
+            {
+              "enemy": "raider",
+              "at": 4.81
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.26
+            },
+            {
+              "enemy": "brute",
+              "at": 5.61
+            }
+          ]
+        },
+        {
+          "reward": 54,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.34
+            },
+            {
+              "enemy": "raider",
+              "at": 0.76
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.53
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.53
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.87
+            },
+            {
+              "enemy": "raider",
+              "at": 2.29
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.59
+            },
+            {
+              "enemy": "brute",
+              "at": 3.05
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.49
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.82
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.82
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.21
+            },
+            {
+              "enemy": "brute",
+              "at": 4.58
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.95
+            },
+            {
+              "enemy": "raider",
+              "at": 5.35
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.44
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.8
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.8
+            },
+            {
+              "enemy": "raider",
+              "at": 1.6
+            },
+            {
+              "enemy": "raider",
+              "at": 1.6
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.98
+            },
+            {
+              "enemy": "brute",
+              "at": 2.4
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.87
+            },
+            {
+              "enemy": "raider",
+              "at": 3.21
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.01
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.01
+            },
+            {
+              "enemy": "brute",
+              "at": 4.81
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.18
+            },
+            {
+              "enemy": "raider",
+              "at": 5.61
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.08
+            },
+            {
+              "enemy": "brute",
+              "at": 6.41
+            },
+            {
+              "enemy": "raider",
+              "at": 6.41
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": true,
+        "firstWaveSeconds": 8,
+        "betweenWavesSeconds": 5,
+        "scaleWithSpeed": false
+      },
+      "goalRallyExclusion": 130,
+      "scenery": [],
+      "goalContact": {
+        "x": 930,
+        "y": 239,
+        "radius": 12
+      },
+      "killRewardMultiplier": 0.7,
+      "cleanWaveBonus": 6,
+      "battleArt": {
+        "backdrop": {
+          "asset": "stone-gate",
+          "left": -100,
+          "top": -165,
+          "width": 1200,
+          "height": 840
+        },
+        "units": "highland-unit-poses",
+        "impacts": "highland-hit-poses",
+        "upgrades": "highland-upgrade-parts"
+      }
+    },
+    {
+      "name": "双渡口",
+      "support": { "charges": 2 },
+      "tacticalUpgrades": true,
+      "theme": "valley",
+      "cameraStart": [
+        475,
+        255
+      ],
+      "routeGate": {
+        "forkIndex": 3,
+        "mergeIndex": 8,
+        "x": 385,
+        "y": 261,
+        "bridges": {
+          "north": [
+            490,
+            150
+          ],
+          "south": [
+            506,
+            353
+          ]
+        }
+      },
+      "path": [
+        [
+          -20,
+          253
+        ],
+        [
+          115,
+          253
+        ],
+        [
+          220,
+          253
+        ],
+        [
+          300,
+          253
+        ],
+        [
+          379,
+          150
+        ],
+        [
+          571,
+          150
+        ],
+        [
+          665,
+          127
+        ],
+        [
+          757,
+          132
+        ],
+        [
+          826,
+          235
+        ],
+        [
+          1020,
+          235
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            -20,
+            253
+          ],
+          [
+            115,
+            253
+          ],
+          [
+            220,
+            253
+          ],
+          [
+            300,
+            253
+          ],
+          [
+            379,
+            150
+          ],
+          [
+            571,
+            150
+          ],
+          [
+            665,
+            127
+          ],
+          [
+            757,
+            132
+          ],
+          [
+            826,
+            235
+          ],
+          [
+            1020,
+            235
+          ]
+        ],
+        "south": [
+          [
+            -20,
+            253
+          ],
+          [
+            115,
+            253
+          ],
+          [
+            220,
+            253
+          ],
+          [
+            300,
+            253
+          ],
+          [
+            377,
+            353
+          ],
+          [
+            571,
+            353
+          ],
+          [
+            663,
+            353
+          ],
+          [
+            753,
+            310
+          ],
+          [
+            826,
+            235
+          ],
+          [
+            1020,
+            235
+          ]
+        ]
+      },
+      "slots": [
+        [
+          375,
+          85
+        ],
+        [
+          608,
+          81
+        ],
+        [
+          660,
+          246
+        ],
+        [
+          282,
+          409
+        ],
+        [
+          601,
+          294
+        ],
+        [
+          672,
+          462
+        ],
+        [
+          914,
+          140
+        ],
+        [
+          887,
+          388
+        ]
+      ],
+      "initialCoins": 210,
+      "initialLives": 10,
+      "hpMultiplier": 1.14,
+      "enemyModifiers": {
+        "brute": {
+          "damageReductionByAttribute": {
+            "piercing": 0.25
+          }
+        },
+        "goblin": {
+          "hp": 30
+        }
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 930,
+        "y": 235,
+        "radius": 12
+      },
+      "killRewardMultiplier": 0.68,
+      "cleanWaveBonus": 6,
+      "countdown": {
+        "enabled": true,
+        "firstWaveSeconds": 8,
+        "betweenWavesSeconds": 5,
+        "scaleWithSpeed": false
+      },
+      "battleArt": {
+        "backdrop": {
+          "asset": "twin-fords",
+          "left": -100,
+          "top": -165,
+          "width": 1200,
+          "height": 840
+        },
+        "units": "highland-unit-poses",
+        "impacts": "highland-hit-poses",
+        "upgrades": "highland-upgrade-parts"
+      },
+      "waves": [
+        {
+          "gateRoute": "north",
+          "reward": 52,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.79
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.58
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.26
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.08
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.87
+            },
+            {
+              "enemy": "raider",
+              "at": 5.37
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.95
+            },
+            {
+              "enemy": "brute",
+              "at": 7.04
+            }
+          ]
+        },
+        {
+          "gateRoute": "south",
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.88
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.23
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.94
+            },
+            {
+              "enemy": "brute",
+              "at": 3.52
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.77
+            },
+            {
+              "enemy": "raider",
+              "at": 4.05
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.58
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.24
+            },
+            {
+              "enemy": "brute",
+              "at": 7.48
+            },
+            {
+              "enemy": "raider",
+              "at": 7.92
+            }
+          ]
+        },
+        {
+          "gateRoute": "north",
+          "reward": 59,
+          "timing": {
+            "front": "brute",
+            "rear": "goblin"
+          },
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.62
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 4.03
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 5.34
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.75
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.96
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.17
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.38
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.59
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.8
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.01
+            },
+            {
+              "enemy": "raider",
+              "at": 8
+            },
+            {
+              "enemy": "raider",
+              "at": 8.73
+            }
+          ]
+        },
+        {
+          "gateRoute": "south",
+          "reward": 63,
+          "timing": {
+            "front": "brute",
+            "rear": "goblin"
+          },
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 0.2
+            },
+            {
+              "enemy": "brute",
+              "at": 0.8
+            },
+            {
+              "enemy": "raider",
+              "at": 1.05
+            },
+            {
+              "enemy": "raider",
+              "at": 2.6,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.8
+            },
+            {
+              "enemy": "raider",
+              "at": 3.45,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.75
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.11
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.47
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.83
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.05
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.41
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.77
+            },
+            {
+              "enemy": "goblin",
+              "at": 9.13
+            }
+          ]
+        },
+        {
+          "gateRoute": "north",
+          "reward": 69,
+          "timing": {
+            "front": "brute",
+            "rear": "goblin"
+          },
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 0.45
+            },
+            {
+              "enemy": "brute",
+              "at": 0.68
+            },
+            {
+              "enemy": "raider",
+              "at": 1.2
+            },
+            {
+              "enemy": "brute",
+              "at": 1.36
+            },
+            {
+              "enemy": "brute",
+              "at": 1.85,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.05
+            },
+            {
+              "enemy": "raider",
+              "at": 2.65,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 3.35,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.05,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.85
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.02
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.19
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.36
+            },
+            {
+              "enemy": "goblin",
+              "at": 8.53
+            },
+            {
+              "enemy": "goblin",
+              "at": 9.48
+            },
+            {
+              "enemy": "goblin",
+              "at": 9.65
+            },
+            {
+              "enemy": "goblin",
+              "at": 9.82
+            },
+            {
+              "enemy": "goblin",
+              "at": 9.99
+            }
+          ]
+        }
+      ],
+      "id": "double-fords"
+    },
+    {
+      "name": "王城守卫",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "tacticalUpgrades": true,
+      "theme": "highlands",
+      "cameraStart": [
+        605,
+        270
+      ],
+      "path": [
+        [
+          -20,
+          395
+        ],
+        [
+          117,
+          395
+        ],
+        [
+          198,
+          318
+        ],
+        [
+          300,
+          318
+        ],
+        [
+          390,
+          383
+        ],
+        [
+          525,
+          383
+        ],
+        [
+          608,
+          335
+        ],
+        [
+          640,
+          257
+        ],
+        [
+          735,
+          257
+        ],
+        [
+          794,
+          209
+        ],
+        [
+          1020,
+          209
+        ]
+      ],
+      "slots": [
+        [
+          336,
+          271
+        ],
+        [
+          477,
+          236
+        ],
+        [
+          511,
+          500
+        ],
+        [
+          688,
+          398
+        ],
+        [
+          745,
+          121
+        ],
+        [
+          218,
+          59
+        ],
+        [
+          152,
+          258
+        ],
+        [
+          812,
+          354
+        ],
+        [
+          372,
+          37
+        ],
+        [
+          84,
+          507
+        ]
+      ],
+      "initialCoins": 265,
+      "initialLives": 10,
+      "hpMultiplier": 1.32,
+      "enemyModifiers": {
+        "brute": {
+          "damageReductionByAttribute": {
+            "piercing": 0.3
+          }
+        },
+        "goblin": {
+          "hp": 30
+        },
+        "raider": {
+          "hp": 83
+        }
+      },
+      "spawnInterval": 0.8,
+      "waveReward": 45,
+      "waves": [
+        {
+          "reward": 57,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.63
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 1.17
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.17
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 1.7
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.35
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.35
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 3.52
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.52
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 4.09
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 4.7
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 5.5
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 5.87
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 6.91
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 7.05
+            }
+          ]
+        },
+        {
+          "reward": 59,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.65
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.17
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.17
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 1.82
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 2.35
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 2.35
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.99
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 3.52
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3.52
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 4.17
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 4.7
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 4.7
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 5.34
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 5.87
+            }
+          ]
+        },
+        {
+          "reward": 61,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.55
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 1.55
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.55
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 3.54
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 3.99
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 3.99
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 4.54
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 4.99
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 4.99
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 5.54
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 5.99
+            }
+          ]
+        },
+        {
+          "reward": 63,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.22
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.44
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.66
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.7
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.88
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.1
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.32
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.4
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.54
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.6
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.88
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 2.1
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.16
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.44
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.58
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.72
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.16
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3.28
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 3.56
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.19
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0.38
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.38
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.57
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.76
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.78
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.95
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.14
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.26
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.33
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.35
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.52
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.56
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.71
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.76
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 1.9
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.09
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.26
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.28
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.47
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 2.65
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 2.66
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 2.76
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.3
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 3.95
+            }
+          ]
+        },
+        {
+          "reward": 74,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.15
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.18
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.32
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.33
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.36
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0.45
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.51
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.54
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0.6
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.64
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0.64
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0.67
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.69
+            },
+            {
+              "enemy": "goblin",
+              "route": "north",
+              "at": 0.72
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 0.82
+            },
+            {
+              "enemy": "goblin",
+              "route": "south",
+              "at": 0.87
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 0.89
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 0.96
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 0.96
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.04
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.11
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.26
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.28
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 1.28
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.33
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.48
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.55
+            },
+            {
+              "enemy": "brute",
+              "route": "north",
+              "at": 1.6
+            },
+            {
+              "enemy": "brute",
+              "route": "south",
+              "at": 1.6
+            },
+            {
+              "enemy": "raider",
+              "route": "south",
+              "at": 1.7
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.77
+            },
+            {
+              "enemy": "raider",
+              "route": "north",
+              "at": 1.99
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": true,
+        "firstWaveSeconds": 8,
+        "betweenWavesSeconds": 5,
+        "scaleWithSpeed": false
+      },
+      "goalRallyExclusion": 130,
+      "scenery": [],
+      "goalContact": {
+        "x": 930,
+        "y": 209,
+        "radius": 12
+      },
+      "killRewardMultiplier": 0.63,
+      "cleanWaveBonus": 6,
+      "paths": {
+        "north": [
+          [
+            -20,
+            96
+          ],
+          [
+            124,
+            96
+          ],
+          [
+            212,
+            164
+          ],
+          [
+            330,
+            164
+          ],
+          [
+            390,
+            108
+          ],
+          [
+            523,
+            108
+          ],
+          [
+            591,
+            157
+          ],
+          [
+            640,
+            257
+          ],
+          [
+            735,
+            257
+          ],
+          [
+            794,
+            209
+          ],
+          [
+            1020,
+            209
+          ]
+        ],
+        "south": [
+          [
+            -20,
+            395
+          ],
+          [
+            117,
+            395
+          ],
+          [
+            198,
+            318
+          ],
+          [
+            300,
+            318
+          ],
+          [
+            390,
+            383
+          ],
+          [
+            525,
+            383
+          ],
+          [
+            608,
+            335
+          ],
+          [
+            640,
+            257
+          ],
+          [
+            735,
+            257
+          ],
+          [
+            794,
+            209
+          ],
+          [
+            1020,
+            209
+          ]
+        ]
+      },
+      "battleArt": {
+        "backdrop": {
+          "asset": "royal-keep",
+          "left": -100,
+          "top": -165,
+          "width": 1200,
+          "height": 840
+        },
+        "units": "highland-unit-poses",
+        "impacts": "highland-hit-poses",
+        "upgrades": "highland-upgrade-parts"
+      }
+    },
+    {
+      "id": "campaign-6",
+      "name": "旗手初现",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          193.25
+        ],
+        [
+          297,
+          193.25
+        ],
+        [
+          297,
+          348.5
+        ],
+        [
+          634.5,
+          348.5
+        ],
+        [
+          634.5,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "slots": [
+        [
+          190,
+          300
+        ],
+        [
+          360,
+          230
+        ],
+        [
+          460,
+          300
+        ],
+        [
+          540,
+          450
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          780,
+          210
+        ]
+      ],
+      "initialCoins": 220,
+      "initialLives": 10,
+      "hpMultiplier": 1.3,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.96
+            },
+            {
+              "enemy": "banner",
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.96
+            },
+            {
+              "enemy": "raider",
+              "at": 3.0
+            },
+            {
+              "enemy": "raider",
+              "at": 3.32
+            },
+            {
+              "enemy": "raider",
+              "at": 3.64
+            },
+            {
+              "enemy": "raider",
+              "at": 3.96
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0.0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.32
+            },
+            {
+              "enemy": "brute",
+              "at": 0.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64
+            },
+            {
+              "enemy": "banner",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.64
+            },
+            {
+              "enemy": "raider",
+              "at": 4.0
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.64
+            },
+            {
+              "enemy": "raider",
+              "at": 1.0
+            },
+            {
+              "enemy": "raider",
+              "at": 1.32
+            },
+            {
+              "enemy": "raider",
+              "at": 1.64
+            },
+            {
+              "enemy": "banner",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.64
+            },
+            {
+              "enemy": "brute",
+              "at": 4.0
+            },
+            {
+              "enemy": "brute",
+              "at": 4.32
+            },
+            {
+              "enemy": "brute",
+              "at": 4.64
+            },
+            {
+              "enemy": "raider",
+              "at": 5.0
+            },
+            {
+              "enemy": "raider",
+              "at": 5.32
+            },
+            {
+              "enemy": "raider",
+              "at": 5.64
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-7",
+      "name": "标记协同",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          348.5
+        ],
+        [
+          216,
+          348.5
+        ],
+        [
+          216,
+          200
+        ],
+        [
+          526.5,
+          200
+        ],
+        [
+          526.5,
+          348.5
+        ],
+        [
+          715.5,
+          348.5
+        ],
+        [
+          715.5,
+          260.75
+        ],
+        [
+          945,
+          260.75
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          260
+        ],
+        [
+          280,
+          310
+        ],
+        [
+          420,
+          140
+        ],
+        [
+          460,
+          310
+        ],
+        [
+          610,
+          280
+        ],
+        [
+          800,
+          370
+        ]
+      ],
+      "initialCoins": 220,
+      "initialLives": 10,
+      "hpMultiplier": 1.5,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "banner",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            },
+            {
+              "enemy": "raider",
+              "at": 5
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 260.75,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-8",
+      "name": "守住路障",
+      "barricadeChallenge": true,
+      "support": {
+        "charges": 2
+      },
+      "treasureWave": 2,
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          267.5
+        ],
+        [
+          270,
+          267.5
+        ],
+        [
+          270,
+          375.5
+        ],
+        [
+          580.5,
+          375.5
+        ],
+        [
+          580.5,
+          240.5
+        ],
+        [
+          945,
+          240.5
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          190
+        ],
+        [
+          200,
+          370
+        ],
+        [
+          340,
+          310
+        ],
+        [
+          490,
+          310
+        ],
+        [
+          660,
+          350
+        ],
+        [
+          790,
+          180
+        ]
+      ],
+      "initialCoins": 240,
+      "initialLives": 10,
+      "hpMultiplier": 1.5,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.28
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 1.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.28
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 3.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 6.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.78
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.28
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 2.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.28
+            },
+            {
+              "enemy": "brute",
+              "at": 4.5
+            },
+            {
+              "enemy": "brute",
+              "at": 4.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.78
+            },
+            {
+              "enemy": "raider",
+              "at": 6.5
+            },
+            {
+              "enemy": "raider",
+              "at": 6.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.78
+            }
+          ]
+        },
+        {
+          "reward": 50,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.28
+            },
+            {
+              "enemy": "brute",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 1.28
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 2.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.28
+            },
+            {
+              "enemy": "brute",
+              "at": 4
+            },
+            {
+              "enemy": "brute",
+              "at": 4.28
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 4.78
+            },
+            {
+              "enemy": "brute",
+              "at": 5.5
+            },
+            {
+              "enemy": "brute",
+              "at": 5.78
+            },
+            {
+              "enemy": "raider",
+              "at": 6.5
+            },
+            {
+              "enemy": "raider",
+              "at": 6.78
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.5
+            },
+            {
+              "enemy": "goblin",
+              "at": 7.78
+            },
+            {
+              "enemy": "brute",
+              "at": 8.5
+            },
+            {
+              "enemy": "brute",
+              "at": 8.78
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 240.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 553.5,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-9",
+      "name": "工兵逼近",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          206.75
+        ],
+        [
+          324,
+          206.75
+        ],
+        [
+          324,
+          355.25
+        ],
+        [
+          648,
+          355.25
+        ],
+        [
+          648,
+          260.75
+        ],
+        [
+          945,
+          260.75
+        ]
+      ],
+      "slots": [
+        [
+          160,
+          310
+        ],
+        [
+          270,
+          140
+        ],
+        [
+          390,
+          270
+        ],
+        [
+          500,
+          460
+        ],
+        [
+          710,
+          370
+        ],
+        [
+          800,
+          190
+        ]
+      ],
+      "initialCoins": 240,
+      "initialLives": 10,
+      "hpMultiplier": 1,
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.6 } }
+      },
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "engineer",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "engineer",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.6
+            },
+            {
+              "enemy": "brute",
+              "at": 1.2
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            },
+            {
+              "enemy": "engineer",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "brute",
+              "at": 2.6
+            },
+            {
+              "enemy": "brute",
+              "at": 3.2
+            },
+            {
+              "enemy": "banner",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4
+            },
+            {
+              "enemy": "goblin",
+              "at": 5
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 260.75,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 661.5,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-10",
+      "name": "废弃要塞",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          362
+        ],
+        [
+          202.5,
+          362
+        ],
+        [
+          202.5,
+          213.5
+        ],
+        [
+          553.5,
+          213.5
+        ],
+        [
+          553.5,
+          341.75
+        ],
+        [
+          756,
+          341.75
+        ],
+        [
+          756,
+          254
+        ],
+        [
+          945,
+          254
+        ]
+      ],
+      "slots": [
+        [
+          130,
+          270
+        ],
+        [
+          280,
+          320
+        ],
+        [
+          420,
+          140
+        ],
+        [
+          490,
+          320
+        ],
+        [
+          630,
+          270
+        ],
+        [
+          820,
+          360
+        ]
+      ],
+      "initialCoins": 260,
+      "initialLives": 10,
+      "hpMultiplier": 1.5,
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.6 } }
+      },
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "engineer",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.65
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2
+            },
+            {
+              "enemy": "brute",
+              "at": 2.65
+            },
+            {
+              "enemy": "brute",
+              "at": 3.3
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            },
+            {
+              "enemy": "engineer",
+              "at": 3
+            },
+            {
+              "enemy": "brute",
+              "at": 4
+            },
+            {
+              "enemy": "brute",
+              "at": 4.65
+            },
+            {
+              "enemy": "brute",
+              "at": 5.3
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 6
+            },
+            {
+              "enemy": "goblin",
+              "at": 1
+            },
+            {
+              "enemy": "siege_boss",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 3
+            },
+            {
+              "enemy": "goblin",
+              "at": 4
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 254,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 594,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-11",
+      "name": "旧路新防",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          173
+        ],
+        [
+          236.25,
+          173
+        ],
+        [
+          236.25,
+          335
+        ],
+        [
+          405,
+          335
+        ],
+        [
+          405,
+          186.5
+        ],
+        [
+          648,
+          186.5
+        ],
+        [
+          648,
+          348.5
+        ],
+        [
+          945,
+          348.5
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          280
+        ],
+        [
+          300,
+          250
+        ],
+        [
+          340,
+          440
+        ],
+        [
+          490,
+          290
+        ],
+        [
+          580,
+          120
+        ],
+        [
+          740,
+          270
+        ]
+      ],
+      "initialCoins": 235,
+      "initialLives": 10,
+      "hpMultiplier": 2,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "raider",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0.0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.32
+            },
+            {
+              "enemy": "brute",
+              "at": 0.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64
+            },
+            {
+              "enemy": "raider",
+              "at": 2.0
+            },
+            {
+              "enemy": "raider",
+              "at": 2.32
+            },
+            {
+              "enemy": "raider",
+              "at": 2.64
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.64
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2.0
+            },
+            {
+              "enemy": "raider",
+              "at": 2.32
+            },
+            {
+              "enemy": "raider",
+              "at": 2.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 3.64
+            }
+          ]
+        },
+        {
+          "reward": 55,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0.0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.32
+            },
+            {
+              "enemy": "brute",
+              "at": 0.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64
+            },
+            {
+              "enemy": "banner",
+              "at": 2
+            },
+            {
+              "enemy": "raider",
+              "at": 3.0
+            },
+            {
+              "enemy": "raider",
+              "at": 3.32
+            },
+            {
+              "enemy": "raider",
+              "at": 3.64
+            },
+            {
+              "enemy": "brute",
+              "at": 4.0
+            },
+            {
+              "enemy": "brute",
+              "at": 4.32
+            },
+            {
+              "enemy": "brute",
+              "at": 4.64
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 348.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-12",
+      "name": "荒原峡谷",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          166.25
+        ],
+        [
+          297,
+          166.25
+        ],
+        [
+          486,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            27,
+            166.25
+          ],
+          [
+            297,
+            166.25
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ],
+        "south": [
+          [
+            27,
+            368.75
+          ],
+          [
+            297,
+            368.75
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ]
+      },
+      "slots": [
+        [
+          160,
+          270
+        ],
+        [
+          310,
+          110
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          470,
+          190
+        ],
+        [
+          600,
+          200
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          810,
+          200
+        ]
+      ],
+      "initialCoins": 260,
+      "initialLives": 10,
+      "hpMultiplier": 1.5,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0.0,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 0.32,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 0.64,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.0,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.32,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.64,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "banner",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.0,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.32,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 2.64,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 3.0,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 3.32,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 3.64,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "raider",
+              "at": 0.0,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 0.32,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 0.64,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.0,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.32,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.64,
+              "route": "south"
+            },
+            {
+              "enemy": "banner",
+              "at": 3,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.0,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64,
+              "route": "north"
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0
+    },
+    {
+      "id": "campaign-13",
+      "name": "双威胁",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          233.75
+        ],
+        [
+          256.5,
+          233.75
+        ],
+        [
+          256.5,
+          368.75
+        ],
+        [
+          567,
+          368.75
+        ],
+        [
+          567,
+          227
+        ],
+        [
+          945,
+          227
+        ]
+      ],
+      "slots": [
+        [
+          150,
+          170
+        ],
+        [
+          190,
+          340
+        ],
+        [
+          320,
+          290
+        ],
+        [
+          450,
+          470
+        ],
+        [
+          650,
+          330
+        ],
+        [
+          780,
+          150
+        ]
+      ],
+      "initialCoins": 250,
+      "initialLives": 10,
+      "hpMultiplier": 1.5,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "raider",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64
+            },
+            {
+              "enemy": "raider",
+              "at": 2.0
+            },
+            {
+              "enemy": "raider",
+              "at": 2.32
+            },
+            {
+              "enemy": "raider",
+              "at": 2.64
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0.0
+            },
+            {
+              "enemy": "brute",
+              "at": 0.32
+            },
+            {
+              "enemy": "brute",
+              "at": 0.64
+            },
+            {
+              "enemy": "banner",
+              "at": 1
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64
+            },
+            {
+              "enemy": "engineer",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4.0
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64
+            }
+          ]
+        },
+        {
+          "reward": 60,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 0.64
+            },
+            {
+              "enemy": "engineer",
+              "at": 1
+            },
+            {
+              "enemy": "brute",
+              "at": 2.0
+            },
+            {
+              "enemy": "brute",
+              "at": 2.32
+            },
+            {
+              "enemy": "brute",
+              "at": 2.64
+            },
+            {
+              "enemy": "banner",
+              "at": 3
+            },
+            {
+              "enemy": "raider",
+              "at": 4.0
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.0
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.32
+            },
+            {
+              "enemy": "goblin",
+              "at": 5.64
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 227,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "distance": 573.75,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-14",
+      "name": "终战预演",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          173
+        ],
+        [
+          310.5,
+          173
+        ],
+        [
+          499.5,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            27,
+            173
+          ],
+          [
+            310.5,
+            173
+          ],
+          [
+            499.5,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ],
+        "south": [
+          [
+            27,
+            368.75
+          ],
+          [
+            297,
+            368.75
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ]
+      },
+      "slots": [
+        [
+          160,
+          280
+        ],
+        [
+          320,
+          110
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          480,
+          190
+        ],
+        [
+          590,
+          200
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          820,
+          200
+        ]
+      ],
+      "initialCoins": 270,
+      "initialLives": 10,
+      "hpMultiplier": 1.5,
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 1,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.32,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1.64,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.32,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 2.64,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "banner",
+              "at": 0,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 1.0,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 1.32,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 1.64,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.0,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64,
+              "route": "south"
+            },
+            {
+              "enemy": "engineer",
+              "at": 3,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 65,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.0,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.32,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.64,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.32,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2.64,
+              "route": "north"
+            },
+            {
+              "enemy": "banner",
+              "at": 3,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.0,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.32,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4.64,
+              "route": "south"
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "route": "north",
+        "distance": 351.7224339935186,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    },
+    {
+      "id": "campaign-15",
+      "name": "王城外壁",
+      "treasureWave": 2,
+      "support": { "charges": 2 },
+      "theme": "valley",
+      "cameraStart": [
+        470,
+        260
+      ],
+      "path": [
+        [
+          27,
+          166.25
+        ],
+        [
+          297,
+          166.25
+        ],
+        [
+          486,
+          267.5
+        ],
+        [
+          945,
+          267.5
+        ]
+      ],
+      "paths": {
+        "north": [
+          [
+            27,
+            166.25
+          ],
+          [
+            297,
+            166.25
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ],
+        "south": [
+          [
+            27,
+            368.75
+          ],
+          [
+            297,
+            368.75
+          ],
+          [
+            486,
+            267.5
+          ],
+          [
+            945,
+            267.5
+          ]
+        ]
+      },
+      "slots": [
+        [
+          160,
+          270
+        ],
+        [
+          310,
+          110
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          470,
+          190
+        ],
+        [
+          610,
+          200
+        ],
+        [
+          700,
+          370
+        ],
+        [
+          820,
+          200
+        ]
+      ],
+      "initialCoins": 300,
+      "initialLives": 10,
+      "hpMultiplier": 1.3,
+      "enemyModifiers": {
+        "brute": { "damageReductionByAttribute": { "piercing": 0.6 } }
+      },
+      "spawnInterval": 1,
+      "waveReward": 0,
+      "waves": [
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 2,
+              "route": "north"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.7,
+              "route": "south"
+            },
+            {
+              "enemy": "goblin",
+              "at": 2,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "goblin",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "banner",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "engineer",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 3,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "brute",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 0.7,
+              "route": "north"
+            },
+            {
+              "enemy": "goblin",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "banner",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "raider",
+              "at": 3,
+              "route": "south"
+            }
+          ]
+        },
+        {
+          "reward": 70,
+          "spawns": [
+            {
+              "enemy": "engineer",
+              "at": 0,
+              "route": "north"
+            },
+            {
+              "enemy": "brute",
+              "at": 1,
+              "route": "south"
+            },
+            {
+              "enemy": "brute",
+              "at": 1.7,
+              "route": "south"
+            },
+            {
+              "enemy": "final_boss",
+              "at": 2,
+              "route": "north"
+            },
+            {
+              "enemy": "banner",
+              "at": 3,
+              "route": "south"
+            },
+            {
+              "enemy": "raider",
+              "at": 4,
+              "route": "south"
+            }
+          ]
+        }
+      ],
+      "countdown": {
+        "enabled": false
+      },
+      "goalRallyExclusion": 130,
+      "goalContact": {
+        "x": 945,
+        "y": 267.5,
+        "radius": 12
+      },
+      "killRewardMultiplier": 1,
+      "cleanWaveBonus": 0,
+      "barricade": {
+        "route": "north",
+        "distance": 353.9373560746157,
+        "maxHp": 120,
+        "initialHp": 0,
+        "repairCost": 40,
+        "normalDamage": 10
+      }
+    }
+  ],
+  "barracks": {
+    "name": "兵营",
+    "cost": 75,
+    "count": 3,
+    "hp": 120,
+    "damage": 14,
+    "attackInterval": 0.8,
+    "respawnTime": 6,
+    "rallyRange": 160,
+    "blockRange": 27,
+    "speed": 95,
+    "upgrades": [
+      {
+        "upgradeCost": 60,
+        "hp": 160,
+        "damage": 19
+      },
+      {
+        "upgradeCost": 85,
+        "hp": 185,
+        "damage": 22,
+        "respawnTime": 4
+      }
+    ]
+  },
+  "actions": {
+    "soldier": {
+      "walk": {
+        "fps": 6,
+        "frames": [
+          "animation/soldier-walk-1",
+          "animation/soldier-walk-2",
+          "animation/soldier-walk-3",
+          "animation/soldier-walk-4"
+        ]
+      },
+      "attack": {
+        "fps": 6,
+        "frames": [
+          "animation/soldier-attack-1",
+          "animation/soldier-attack-2",
+          "animation/soldier-attack-3",
+          "animation/soldier-attack-4"
+        ]
+      },
+      "hit": {
+        "fps": 8,
+        "frames": [
+          "animation/soldier-hit-1",
+          "animation/soldier-hit-2",
+          "animation/soldier-hit-3",
+          "animation/soldier-hit-4"
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "frames": [
+          "animation/soldier-death-1",
+          "animation/soldier-death-2",
+          "animation/soldier-death-3",
+          "animation/soldier-death-4"
+        ]
+      }
+    },
+    "goblin": {
+      "attack": {
+        "fps": 6,
+        "frames": [
+          "animation/goblin-attack-1",
+          "animation/goblin-attack-2",
+          "animation/goblin-attack-3",
+          "animation/goblin-attack-4"
+        ]
+      },
+      "hit": {
+        "fps": 8,
+        "frames": [
+          "animation/goblin-hit-1",
+          "animation/goblin-hit-2",
+          "animation/goblin-hit-3",
+          "animation/goblin-hit-4"
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "frames": [
+          "animation/goblin-death-1",
+          "animation/goblin-death-2",
+          "animation/goblin-death-3",
+          "animation/goblin-death-4"
+        ]
+      }
+    },
+    "raider": {
+      "attack": {
+        "fps": 6,
+        "frames": [
+          "animation/raider-attack-1",
+          "animation/raider-attack-2",
+          "animation/raider-attack-3",
+          "animation/raider-attack-4"
+        ]
+      },
+      "hit": {
+        "fps": 8,
+        "frames": [
+          "animation/raider-hit-1",
+          "animation/raider-hit-2",
+          "animation/raider-hit-3",
+          "animation/raider-hit-4"
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "frames": [
+          "animation/raider-death-1",
+          "animation/raider-death-2",
+          "animation/raider-death-3",
+          "animation/raider-death-4"
+        ]
+      }
+    },
+    "brute": {
+      "attack": {
+        "fps": 6,
+        "frames": [
+          "animation/brute-attack-1",
+          "animation/brute-attack-2",
+          "animation/brute-attack-3",
+          "animation/brute-attack-4"
+        ]
+      },
+      "hit": {
+        "fps": 8,
+        "frames": [
+          "animation/brute-hit-1",
+          "animation/brute-hit-2",
+          "animation/brute-hit-3",
+          "animation/brute-hit-4"
+        ]
+      },
+      "death": {
+        "fps": 6,
+        "frames": [
+          "animation/brute-death-1",
+          "animation/brute-death-2",
+          "animation/brute-death-3",
+          "animation/brute-death-4"
+        ]
+      }
+    }
+  }
+}

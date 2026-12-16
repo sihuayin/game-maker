@@ -1,0 +1,38 @@
+{
+  "format": "kingdom-wechat-size/v1",
+  "method": "clean generated files, uncompressed; excludes project.config.json",
+  "buildHash": "338621053dedb0643eb09f6a5ecf021e87f003da4d4f05357423f81ee097d028",
+  "packages": [
+    {
+      "name": "main",
+      "bytes": 465142,
+      "fileCount": 2,
+      "assetCount": 0
+    },
+    {
+      "name": "battle-assets",
+      "bytes": 7982441,
+      "fileCount": 177,
+      "assetCount": 176
+    },
+    {
+      "name": "chapter-1",
+      "bytes": 1936511,
+      "fileCount": 12,
+      "assetCount": 11
+    },
+    {
+      "name": "chapter-2",
+      "bytes": 1302586,
+      "fileCount": 21,
+      "assetCount": 20
+    },
+    {
+      "name": "chapter-3",
+      "bytes": 1684199,
+      "fileCount": 23,
+      "assetCount": 22
+    }
+  ],
+  "totalBytes": 13370879
+}

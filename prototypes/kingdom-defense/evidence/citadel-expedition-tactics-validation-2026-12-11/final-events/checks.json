@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11T03:34:47.158Z",
+  "method": "Disposable source copy; real battle model and generated bundle with simulated wx interfaces. Three independent test processes; generated-report dependencies finish first. No physical phone, human playability or real ad fill validation.",
+  "sourceHash": "62b2f07c098604da1b99a8b302e45f762896cedb2beedcf0afc884c633526779",
+  "passed": 1,
+  "total": 1,
+  "checks": [
+    {
+      "test": "citadel-expedition-tactics-campaign.test.mjs",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 227.8
+    }
+  ],
+  "exportComplete": true
+}

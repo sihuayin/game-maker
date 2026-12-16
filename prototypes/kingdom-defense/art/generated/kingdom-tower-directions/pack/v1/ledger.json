@@ -1,0 +1,59 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-tower-directions",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T07:05:03.000Z",
+  "run": {
+    "wallClockMs": 150344,
+    "byStep": {
+      "image": {
+        "calls": 3,
+        "attempts": 3
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "archer-tower-aim",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 147958,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1791,
+        "outputTokens": 1650,
+        "totalTokens": 3441
+      }
+    },
+    {
+      "step": "image",
+      "target": "cannon-tower-aim",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 129708,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1849,
+        "outputTokens": 1650,
+        "totalTokens": 3499
+      }
+    },
+    {
+      "step": "image",
+      "target": "mage-tower-aim",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 113412,
+      "requestedSize": "1024x1024 · edits 2 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 1771,
+        "outputTokens": 1650,
+        "totalTokens": 3421
+      }
+    }
+  ]
+}

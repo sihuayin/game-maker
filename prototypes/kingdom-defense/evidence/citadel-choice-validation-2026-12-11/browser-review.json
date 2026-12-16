@@ -1,0 +1,22 @@
+{
+  "method": "In-app browser actual rendered canvas, accessibility and semantic clicks. Independent memory-only trials; no user save or internal state injection. Cropped screenshots offline.",
+  "checks": [
+    {
+      "scene": "map20 postclear cannon pattern final wave",
+      "width": 667,
+      "observed": "Actual third-wave resume, original focus and road panel; west reinforcement countdown and north/south advancing batteries with remaining orders. Existing pause and failure recap remain.",
+      "image": "dual-threat-667.jpg"
+    },
+    {
+      "scene": "map7 earned seed1 refit",
+      "width": 568,
+      "observed": "Three legible cards, chisel wood-shield damage+200%, chassis damage-8%, shield-stop-rush context; clicked equip then began wave2 and paused.",
+      "image": "chisel-568.jpg"
+    }
+  ],
+  "consoleErrors": [],
+  "limits": [
+    "Desktop rendered canvas and simulated wx touch do not confirm physical phone touch/heat/performance.",
+    "No human enjoyment or retention assessment."
+  ]
+}

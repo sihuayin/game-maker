@@ -1,0 +1,11 @@
+{
+  "base": "b7c5802",
+  "method": "Exact source/config equality outside the documented new formation, firing and one-time lesson rules. Normal encounter budgets unchanged; the lesson preserves species, count, health, armor and vehicles but clusters existing foot troops.",
+  "identicalNormalAssaults": 480,
+  "identicalGrowthFormulasAndFees": true,
+  "unchanged": {
+    "siege/art.js": "b0c61694bfd19de4ff7659912ec8a8411bdd54af7f8f4184408ba2ab4a96d72e",
+    "kingdom-hud.js": "ff2199edc4f6da7c0d54d436f0b270490a31b1f7e9670be16397a3c038f9c1f0",
+    "kingdom-ui-skin.js": "a09688b510894240a8d9188ed8da0f77037c4302ff7167967e8bda7212dfad84"
+  }
+}

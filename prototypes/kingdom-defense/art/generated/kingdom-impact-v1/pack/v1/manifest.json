@@ -1,0 +1,263 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-impact-v1",
+  "version": 1,
+  "createdAt": "2026-11-23T10:15:38.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 3,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 1536
+      },
+      "frames": 12,
+      "assets": [
+        "arrow-impact",
+        "cannon-impact",
+        "magic-impact"
+      ],
+      "checksum": "sha256:6085f50a6a947111c48786e213141231013652e39aeaa76d749be3181f5efbb9"
+    }
+  ],
+  "assets": [
+    {
+      "id": "arrow-impact",
+      "kind": "animation",
+      "role": "arrow-impact 战斗命中帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "arrow-impact.impact1"
+        },
+        {
+          "name": "arrow-impact.impact2"
+        },
+        {
+          "name": "arrow-impact.impact3"
+        },
+        {
+          "name": "arrow-impact.impact4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "impact",
+          "frames": [
+            "arrow-impact.impact1",
+            "arrow-impact.impact2",
+            "arrow-impact.impact3",
+            "arrow-impact.impact4"
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/arrow-impact.impact.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "cannon-impact",
+      "kind": "animation",
+      "role": "cannon-impact 战斗命中帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "cannon-impact.impact1"
+        },
+        {
+          "name": "cannon-impact.impact2"
+        },
+        {
+          "name": "cannon-impact.impact3"
+        },
+        {
+          "name": "cannon-impact.impact4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "impact",
+          "frames": [
+            "cannon-impact.impact1",
+            "cannon-impact.impact2",
+            "cannon-impact.impact3",
+            "cannon-impact.impact4"
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/cannon-impact.impact.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "magic-impact",
+      "kind": "animation",
+      "role": "magic-impact 战斗命中帧",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "magic-impact.impact1"
+        },
+        {
+          "name": "magic-impact.impact2"
+        },
+        {
+          "name": "magic-impact.impact3"
+        },
+        {
+          "name": "magic-impact.impact4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "impact",
+          "frames": [
+            "magic-impact.impact1",
+            "magic-impact.impact2",
+            "magic-impact.impact3",
+            "magic-impact.impact4"
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/magic-impact.impact.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/arrow-impact.impact.png",
+      "bytes": 1545580,
+      "checksum": "sha256:4046460a45775ce6cdccc86f6146cfe25218ef79ad79c051a1d3a28b6b435609"
+    },
+    {
+      "path": "authoring/generated/arrow-impact.impact.prompt.txt",
+      "bytes": 3335,
+      "checksum": "sha256:6b9ae8506062d8a6b9faa19bcc81365c12f1680194af084db7c7685be6551d09"
+    },
+    {
+      "path": "authoring/generated/cannon-impact.impact.png",
+      "bytes": 1867566,
+      "checksum": "sha256:47108837a82d097b50ec137e2a9ff5eb7c96b4a758f9d091f40e05c9a8dca0d3"
+    },
+    {
+      "path": "authoring/generated/cannon-impact.impact.prompt.txt",
+      "bytes": 3334,
+      "checksum": "sha256:86fd198c888d4e54e3f0d58affc6f690eaf41f5b2f87946930f021bd95d4dc46"
+    },
+    {
+      "path": "authoring/generated/magic-impact.impact.png",
+      "bytes": 1530279,
+      "checksum": "sha256:935d5c78c08509a29fb463abfadf77ae5d374f9972f7f01e422dbca90345fb59"
+    },
+    {
+      "path": "authoring/generated/magic-impact.impact.prompt.txt",
+      "bytes": 3302,
+      "checksum": "sha256:dd652622b9e04e4f3d12972b1c85c3f50e10480873d4317c3455831d6159146c"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 109,
+      "checksum": "sha256:0cabc60b80c41f77196c66c2710942ade90c212a9f3ccecc2af3f3e8c2d8a6ec"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 5152,
+      "checksum": "sha256:8b773c268d5d5985f53902381634b346630d19a0c7965cf7d0dd342d30f88775"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 42302,
+      "checksum": "sha256:6085f50a6a947111c48786e213141231013652e39aeaa76d749be3181f5efbb9"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1305,
+      "checksum": "sha256:ea6162153eaccf8336150b0fa94b530cd9b53f42bc5ecc9babe4e640cd7de758"
+    }
+  ]
+}

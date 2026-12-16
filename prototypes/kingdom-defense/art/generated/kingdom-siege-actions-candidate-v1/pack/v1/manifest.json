@@ -1,0 +1,263 @@
+{
+  "format": "assetpack/v4",
+  "id": "kingdom-siege-actions-candidate-v1",
+  "version": 1,
+  "createdAt": "2026-12-02T12:32:01.000Z",
+  "generator": {
+    "name": "game-maker",
+    "version": "0.0.0"
+  },
+  "provenance": {
+    "mode": "generated"
+  },
+  "palette": {
+    "ref": "authoring/stylespec.json#/palette",
+    "size": 7,
+    "values": [
+      "#526f27",
+      "#7e9f2f",
+      "#dfc269",
+      "#8f7650",
+      "#7e7e70",
+      "#47a5ad",
+      "#362a24"
+    ],
+    "coverage": {
+      "exact": 0,
+      "composited": 0,
+      "quantized": 3,
+      "unbound": 0
+    }
+  },
+  "atlases": [
+    {
+      "id": "animations",
+      "kind": "animation",
+      "meta": "delivery/atlas.animations.json",
+      "image": "delivery/atlas.animations.png",
+      "size": {
+        "w": 128,
+        "h": 1536
+      },
+      "frames": 12,
+      "assets": [
+        "siege-warlord-attack",
+        "siege-warlord-death",
+        "siege-warlord-hit"
+      ],
+      "checksum": "sha256:d7352396c2b9d5e5467ed4159d432cd50e87c0bef562456b0904c2fa7d0b77bf"
+    }
+  ],
+  "assets": [
+    {
+      "id": "siege-warlord-attack",
+      "kind": "animation",
+      "role": "攻城督军 attack 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "siege-warlord-attack.attack1"
+        },
+        {
+          "name": "siege-warlord-attack.attack2"
+        },
+        {
+          "name": "siege-warlord-attack.attack3"
+        },
+        {
+          "name": "siege-warlord-attack.attack4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "attack",
+          "frames": [
+            "siege-warlord-attack.attack1",
+            "siege-warlord-attack.attack2",
+            "siege-warlord-attack.attack3",
+            "siege-warlord-attack.attack4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/siege-warlord-attack.attack.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "siege-warlord-hit",
+      "kind": "animation",
+      "role": "攻城督军 hit 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "siege-warlord-hit.hit1"
+        },
+        {
+          "name": "siege-warlord-hit.hit2"
+        },
+        {
+          "name": "siege-warlord-hit.hit3"
+        },
+        {
+          "name": "siege-warlord-hit.hit4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "hit",
+          "frames": [
+            "siege-warlord-hit.hit1",
+            "siege-warlord-hit.hit2",
+            "siege-warlord-hit.hit3",
+            "siege-warlord-hit.hit4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/siege-warlord-hit.hit.png",
+          "original": "生图"
+        }
+      ]
+    },
+    {
+      "id": "siege-warlord-death",
+      "kind": "animation",
+      "role": "攻城督军 death 动画",
+      "origin": "generated",
+      "paletteBinding": "quantized",
+      "required": true,
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "atlasId": "animations",
+      "frames": [
+        {
+          "name": "siege-warlord-death.death1"
+        },
+        {
+          "name": "siege-warlord-death.death2"
+        },
+        {
+          "name": "siege-warlord-death.death3"
+        },
+        {
+          "name": "siege-warlord-death.death4"
+        }
+      ],
+      "animations": [
+        {
+          "name": "death",
+          "frames": [
+            "siege-warlord-death.death1",
+            "siege-warlord-death.death2",
+            "siege-warlord-death.death3",
+            "siege-warlord-death.death4"
+          ],
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "authoring": [
+        {
+          "kind": "bitmap",
+          "ref": "authoring/generated/siege-warlord-death.death.png",
+          "original": "生图"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "authoring/generated/siege-warlord-attack.attack.png",
+      "bytes": 2454534,
+      "checksum": "sha256:6708f577c933889cd379d16e1c318cb16d690ba0795e36cfc6ffb47529f51618"
+    },
+    {
+      "path": "authoring/generated/siege-warlord-attack.attack.prompt.txt",
+      "bytes": 3451,
+      "checksum": "sha256:48e89ddbda8145914725a03d8d94e4dffffb82d1e080b190c5f12eb00ead7bc4"
+    },
+    {
+      "path": "authoring/generated/siege-warlord-death.death.png",
+      "bytes": 2365859,
+      "checksum": "sha256:08a3f1ca43d0398831e4cfad8e0ff202e624af70e9263e1d55e91c0b0d767e43"
+    },
+    {
+      "path": "authoring/generated/siege-warlord-death.death.prompt.txt",
+      "bytes": 3445,
+      "checksum": "sha256:52a53faf51d044d3cba9e7207d3f96a759528730445a100fd4885c7d2cf2f753"
+    },
+    {
+      "path": "authoring/generated/siege-warlord-hit.hit.png",
+      "bytes": 2580841,
+      "checksum": "sha256:b859932bff88c9b61fb2170b7a17ee6eba91276a955ad49c8dfb6b2418d20ccd"
+    },
+    {
+      "path": "authoring/generated/siege-warlord-hit.hit.prompt.txt",
+      "bytes": 3442,
+      "checksum": "sha256:1b069563faa8fae1ac1edf394fd55a72e7d2cb5d7f1ce045a29e9eb76b81e276"
+    },
+    {
+      "path": "authoring/stylespec.json",
+      "bytes": 1067,
+      "checksum": "sha256:ff41d8d09efae270b8d81a10e721d55325753a565ea31a9c2f2ad176bda0bf9f"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 126,
+      "checksum": "sha256:01829247b964eb23d97a9b4b9a1e8b5bc8149f912cf41bbd41a1581e67c62ad9"
+    },
+    {
+      "path": "delivery/atlas.animations.json",
+      "bytes": 5212,
+      "checksum": "sha256:6ef263607abb107d1b0f5305aaad9ba5f85501b8ffa18d74c9134a285c2dc6d3"
+    },
+    {
+      "path": "delivery/atlas.animations.png",
+      "bytes": 47916,
+      "checksum": "sha256:d7352396c2b9d5e5467ed4159d432cd50e87c0bef562456b0904c2fa7d0b77bf"
+    },
+    {
+      "path": "ledger.json",
+      "bytes": 1340,
+      "checksum": "sha256:4525aadf4ee4b6dd905ca2f288b9407b1f521268ace6acfc84e427f34cc0ea66"
+    }
+  ]
+}

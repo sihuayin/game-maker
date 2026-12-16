@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-09",
+  "method": "Actual WeChat Developer Tools simulator, existing local profile, generated native citadel bundle. Canvas taps only; no injected loadout, currency, victory or combat state. Read-only inspection of this game's own saved checkpoints.",
+  "developerToolsVersion": "2.02.2611301",
+  "initialCheckpoint": {
+    "level": 2,
+    "completedWaves": 1,
+    "phase": "workshop",
+    "snapshotVersion": 1,
+    "attackRank": 3,
+    "speedRank": 2,
+    "materials": 95,
+    "weapon": "pierce",
+    "core": "return",
+    "item": "bomb"
+  },
+  "afterNewMixedWave": {
+    "level": 2,
+    "completedWaves": 2,
+    "phase": "workshop",
+    "snapshotVersion": 2,
+    "attackRank": 3,
+    "speedRank": 2,
+    "materials": 165,
+    "lives": 30,
+    "deathExplosionsCumulative": 20,
+    "blastDamageCumulative": 702.5,
+    "supplyVehicleFinalDistance": 259.73999999999893,
+    "ramVehicleFinalDistance": 24.600000000000016
+  },
+  "finalCheckpoint": {
+    "level": 2,
+    "completedWaves": 3,
+    "phase": "won",
+    "snapshotVersion": 2,
+    "attackRank": 3,
+    "speedRank": 2,
+    "materials": 345,
+    "lives": 30,
+    "vehiclesDestroyedCumulative": 5,
+    "vehicleImpacts": 0,
+    "deathExplosionsCumulative": 32,
+    "blastDamageCumulative": 1618.25
+  },
+  "screenshots": [
+    "citadel-range-wechat-workshop-2026-12-09.jpg",
+    "citadel-range-wechat-workshop-latest-2026-12-09.jpg",
+    "citadel-range-wechat-convoy-2026-12-09.jpg"
+  ],
+  "consoleCheck": "grep -i error returned no matching lines after the final refresh and gameplay.",
+  "browserChecks": {
+    "sizes": ["667x375", "568x320"],
+    "behavior": "Reloaded the existing v1 profile, completed central keep wave three, entered horn heights, kept weapon and progression, completed its first wave with moving vehicles and returned to workshop.",
+    "errorLogs": []
+  },
+  "limits": "Five destroyed vehicles includes one from the already completed legacy first wave and two in each newly played wave. The full new schedule contains six vehicles on a fresh level-two run. Simulator and automated model/native-harness results do not measure physical-phone performance, player understanding, retention or finished difficulty balance."
+}

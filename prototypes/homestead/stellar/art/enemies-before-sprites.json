@@ -1,0 +1,53 @@
+{
+  "probe": {
+    "name": "侦察机",
+    "sprite": "rabbit",
+    "hp": 48,
+    "speed": 48,
+    "reward": 14,
+    "homeDamage": 1,
+    "walk": {
+      "frames": [
+        "rabbit-walk-1",
+        "rabbit-walk-2",
+        "rabbit-walk-3",
+        "rabbit-walk-4"
+      ],
+      "fps": 6
+    }
+  },
+  "raider": {
+    "name": "突袭机",
+    "sprite": "fox",
+    "hp": 75,
+    "speed": 57,
+    "reward": 20,
+    "homeDamage": 1,
+    "walk": {
+      "frames": [
+        "fox-walk-1",
+        "fox-walk-2",
+        "fox-walk-3",
+        "fox-walk-4"
+      ],
+      "fps": 6
+    }
+  },
+  "siege": {
+    "name": "重装机",
+    "sprite": "boar",
+    "hp": 140,
+    "speed": 35,
+    "reward": 27,
+    "homeDamage": 1,
+    "walk": {
+      "frames": [
+        "boar-walk-1",
+        "boar-walk-2",
+        "boar-walk-3",
+        "boar-walk-4"
+      ],
+      "fps": 6
+    }
+  }
+}

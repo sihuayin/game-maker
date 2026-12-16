@@ -10,3 +10,5 @@ export * from "./prompts.js";
 export * from "./build-visual-world.js";
 export * from "./palette.js";
 export * from "./analyze-reference.js";
+
+export * from "./analyze-gameplay.js";

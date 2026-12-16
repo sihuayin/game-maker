@@ -1,0 +1,75 @@
+[
+  {
+    "id": "ruins",
+    "countdown": {
+      "enabled": true,
+      "firstWaveSeconds": 15,
+      "betweenWavesSeconds": 10
+    },
+    "ui": {
+      "waveIcon": "▶",
+      "battleLabel": "⚔ 遗迹防守中",
+      "buildHint": "验证版：布置符文、火焰和冰晶塔，守住古代法阵。"
+    },
+    "map": "maps/ruins.json",
+    "initialCoins": 150,
+    "initialLives": 10,
+    "hpMultiplier": 1.0,
+    "spawnInterval": 0.8,
+    "waveReward": 35,
+    "waves": [
+      [
+        "sentinel",
+        "sentinel",
+        "sentinel",
+        "sentinel",
+        "sentinel",
+        "sentinel",
+        "sentinel",
+        "sentinel",
+        "sentinel"
+      ],
+      [
+        "sentinel",
+        "shade",
+        "sentinel",
+        "shade",
+        "sentinel",
+        "shade",
+        "sentinel",
+        "sentinel",
+        "shade",
+        "sentinel"
+      ],
+      [
+        "sentinel",
+        "shade",
+        "golem",
+        "sentinel",
+        "shade",
+        "golem",
+        "sentinel",
+        "shade",
+        "sentinel",
+        "golem",
+        "shade"
+      ],
+      [
+        "sentinel",
+        "shade",
+        "golem",
+        "sentinel",
+        "shade",
+        "golem",
+        "sentinel",
+        "shade",
+        "golem",
+        "sentinel",
+        "shade",
+        "golem",
+        "sentinel"
+      ]
+    ],
+    "name": "魔法遗迹 · 验证关"
+  }
+]

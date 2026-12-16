@@ -1,0 +1,207 @@
+{
+  "format": "kingdom-first-battle/1",
+  "exportedAt": "2026-12-09T07:43:07.390Z",
+  "observerMode": true,
+  "sessions": [
+    {
+      "version": "kingdom-first-battle/1",
+      "session": 1,
+      "reason": "export",
+      "capturedAt": "2026-12-09T07:43:07.390Z",
+      "natural": true,
+      "phase": "approach",
+      "wave": 1,
+      "lives": 14,
+      "barrel": null,
+      "core": null,
+      "evolved": false,
+      "investment": null,
+      "combatSeconds": 0,
+      "presentationSeconds": 0.06,
+      "loot": [],
+      "pendingLoot": null,
+      "machine": {
+        "name": "机括辎重车",
+        "hp": 120,
+        "dead": false,
+        "parts": [
+          {
+            "id": "m1-hull",
+            "kind": "hull",
+            "hp": 120,
+            "dead": false,
+            "spawned": 0,
+            "spawnIn": null,
+            "destroyedAt": null
+          },
+          {
+            "id": "m1-pod0",
+            "kind": "pod",
+            "hp": 40,
+            "dead": false,
+            "spawned": 0,
+            "spawnIn": 0.6,
+            "destroyedAt": null
+          }
+        ]
+      },
+      "stats": {
+        "kills": 0,
+        "leaks": 0,
+        "damage": 0,
+        "shots": 0,
+        "projectiles": 0,
+        "hits": 0,
+        "returnHits": 0,
+        "fragmentHits": 0,
+        "pierceExtraHits": 0,
+        "maxShotKills": 0,
+        "helperKills": 0,
+        "helperDamage": 0,
+        "castleHits": 0,
+        "partsBroken": 0,
+        "podsBroken": 0,
+        "machinesKilled": 0,
+        "summoned": 0,
+        "shieldDamage": 0,
+        "hullDamage": 0,
+        "podDamage": 0,
+        "multiPartShots": 0,
+        "backHullHits": 0,
+        "fragmentPartHits": 0,
+        "axisPowder": 0,
+        "wingPowder": 0,
+        "blastTargetDamage": 0,
+        "powderBroken": 0,
+        "blastDamage": 0,
+        "chainExplosions": 0,
+        "guardShots": 0,
+        "guardKills": 0,
+        "guardDamage": 0
+      },
+      "results": [],
+      "events": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "begin",
+          "text": "城墙弓手就位，自动射击近城敌兵；主弩拆车回收零件"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "wave-start",
+          "text": "号角台正在运转：1座号角台独立呼援",
+          "barrel": null,
+          "core": null,
+          "evolved": false,
+          "investment": null,
+          "priority": "hull"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "approach",
+          "text": "机括辎重车正在接近",
+          "machine": "机括辎重车"
+        }
+      ],
+      "observation": {
+        "format": "first-battle-observation/1",
+        "session": 1,
+        "startedAt": "2026-12-09T07:42:49.304Z",
+        "elapsedSeconds": 18.084399999976252,
+        "visibleSeconds": 18.084399999976252,
+        "pausedVisibleSeconds": 0.5848000000715257,
+        "backgroundSeconds": 0,
+        "activeVisibleSeconds": 17.499599999904724,
+        "choiceSeconds": 0,
+        "spans": [
+          {
+            "key": "intro|0|false|false",
+            "phase": "intro",
+            "wave": 0,
+            "paused": false,
+            "hidden": false,
+            "from": 0,
+            "seconds": 17.43329999995241
+          },
+          {
+            "key": "approach|1|false|false",
+            "phase": "approach",
+            "wave": 1,
+            "paused": false,
+            "hidden": false,
+            "from": 17.433,
+            "seconds": 0.06629999995231628
+          },
+          {
+            "key": "approach|1|true|false",
+            "phase": "approach",
+            "wave": 1,
+            "paused": true,
+            "hidden": false,
+            "from": 17.5,
+            "seconds": 0.5848000000715257
+          }
+        ],
+        "actions": [
+          {
+            "id": "phase-visible",
+            "accepted": true,
+            "at": 0,
+            "clock": 0,
+            "phase": "intro",
+            "wave": 0,
+            "shownPhase": "intro"
+          },
+          {
+            "id": "begin",
+            "accepted": true,
+            "at": 17.433,
+            "clock": 0,
+            "phase": "intro",
+            "wave": 0,
+            "source": "button",
+            "afterPhase": "approach",
+            "pausedAfter": false
+          },
+          {
+            "id": "phase-visible",
+            "accepted": true,
+            "at": 17.437,
+            "clock": 0,
+            "phase": "approach",
+            "wave": 1,
+            "shownPhase": "approach"
+          },
+          {
+            "id": "pause",
+            "accepted": true,
+            "at": 17.5,
+            "clock": 0,
+            "phase": "approach",
+            "wave": 1,
+            "source": "button",
+            "afterPhase": "approach",
+            "pausedAfter": true
+          },
+          {
+            "id": "export",
+            "accepted": true,
+            "at": 18.084,
+            "clock": 0,
+            "phase": "approach",
+            "wave": 1,
+            "source": "observer"
+          }
+        ],
+        "answers": {
+          "understanding": "",
+          "next": ""
+        },
+        "result": null
+      }
+    }
+  ]
+}

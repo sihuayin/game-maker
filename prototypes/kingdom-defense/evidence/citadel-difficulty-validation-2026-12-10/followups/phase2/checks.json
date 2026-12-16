@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-10",
+  "method": "Final source: announcement times corrected to actual departures, independent of physical army scheduling; same-queue combat invariant checked over 1500 steps. Actual generated native bundle and all affected army suites rerun. II-tier relay checks compare real in-range enemy exposure and delivered blast damage instead of travel-dominated wave duration.",
+  "checks": [
+    {
+      "test": "citadel-assault.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-difficulty.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-wechat.test.mjs",
+      "status": "passed"
+    },
+    {
+      "test": "citadel-expedition.test.mjs",
+      "status": "passed"
+    }
+  ],
+  "sources": [
+    "index.html",
+    "citadel/config.js",
+    "citadel/model.js",
+    "citadel/progress.js",
+    "citadel/art.js",
+    "citadel/app.js"
+  ],
+  "productionHash": "446e983abe9d85c5ffba96257f91a9903d133815f08dba92b42b59a11d27976e",
+  "announcementCombatInvariant": true
+}

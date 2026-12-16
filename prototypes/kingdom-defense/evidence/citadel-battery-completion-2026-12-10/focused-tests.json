@@ -1,0 +1,50 @@
+[
+  {
+    "test": "battery-choice",
+    "exitCode": 0
+  },
+  {
+    "test": "cannon-lesson",
+    "exitCode": 0
+  },
+  {
+    "test": "cannon",
+    "exitCode": 0
+  },
+  {
+    "test": "auto-growth",
+    "exitCode": 0
+  },
+  {
+    "test": "growth-feedback",
+    "exitCode": 0
+  },
+  {
+    "test": "onboarding",
+    "exitCode": 0
+  },
+  {
+    "test": "view",
+    "exitCode": 0
+  },
+  {
+    "test": "visual",
+    "exitCode": 0
+  },
+  {
+    "test": "vehicles",
+    "exitCode": 0
+  },
+  {
+    "test": "rewarded",
+    "exitCode": 0
+  },
+  {
+    "test": "shared-assets",
+    "exitCode": 0
+  },
+  {
+    "test": "battery",
+    "exitCode": 0
+  }
+]

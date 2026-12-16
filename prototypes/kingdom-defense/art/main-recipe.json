@@ -1,0 +1,200 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-main",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "castle",
+        "role": "王国城堡",
+        "description": "Original large medieval stone keep with crenellations, blue pennants, timber doors, layered masonry and a small golden crest; complete building. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "cannon-tower",
+        "role": "火炮塔",
+        "description": "Original squat stone artillery tower with a dark iron cannon, riveted wooden braces, stone parapet and warm orange highlights; complete building. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "mage-tower",
+        "role": "法师塔",
+        "description": "Original medieval wizard tower made of gray stone and timber, with cyan magic crystals, teal pointed roof and glowing windows; complete building. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "goblin",
+        "role": "哥布林",
+        "description": "One small original enemy goblin foot soldier, green skin, leather armor, short sword, readable silhouette, facing right. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "raider",
+        "role": "掠夺者",
+        "description": "One original enemy human raider, brown hood and patchwork leather armor, carrying an axe, readable silhouette, facing right. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "brute",
+        "role": "重甲兽人",
+        "description": "One original large stocky armored orc brute, dark iron armor, thick limbs, a club, readable silhouette, facing right. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "ground-valley",
+        "role": "绿谷草地",
+        "description": "A square seamless repeating top-down grass terrain tile, mottled mossy green and yellow-green tufts, dense fine hand-painted ground texture. Entire square filled with grass, flat surface, no objects or road, no perspective. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    },
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "ground-highlands",
+        "role": "暮影草地",
+        "description": "A square seamless repeating top-down grass terrain tile, slightly darker mossy olive green, small grass tufts and speckles, dense fine hand-painted ground texture. Entire square filled with grass, flat surface, no objects or road, no perspective. Detailed hand-painted fantasy tower defense game art, three-quarter overhead view, original design, no text or watermark.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

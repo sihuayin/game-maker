@@ -1,0 +1,32 @@
+{
+  "format": "asset-recipe/v1",
+  "id": "kingdom-road",
+  "styleRef": "style.json",
+  "referenceImage": "style-reference.png",
+  "assets": [
+    {
+      "spec": {
+        "kind": "sprite",
+        "id": "road-texture",
+        "role": "土路地面纹理",
+        "description": "A square patch of packed golden ochre dirt road texture viewed from straight above, fine gritty speckles, scattered tiny warm stones, entirely covering a square flat surface, no borders, no grass, no symbols, no objects, no text. Hand-painted fantasy strategy game art matching the style reference.",
+        "styleId": "kingdom-handpainted",
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "w": 192,
+          "h": 192
+        },
+        "required": true
+      },
+      "source": {
+        "kind": "image",
+        "background": {
+          "tolerance": 40
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "files": 236,
+  "bytes": 13361745,
+  "sha256_manifest": "7b2045137555e0f83ba39de13083b297ab1ca4b6aa1adfd4adaa7258e33550cd",
+  "packages": {
+    "resources": 7982441,
+    "chapter-1": 1936511,
+    "chapter-2": 1302586,
+    "chapter-3": 1684199
+  }
+}

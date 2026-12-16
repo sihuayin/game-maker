@@ -1,0 +1,1208 @@
+{
+  "format": "ambush-chain-rules-check/1",
+  "date": "2026-12-09",
+  "source": "prototypes/kingdom-defense/ambush-chain-prototype.html",
+  "sourceSha256": "b63613e1cf2e7c59c7e3b9c8663e8f36bd17dc6d610e6cd67712d38df8d55966",
+  "method": "独立简化模型固定步长0.025秒；非真人试玩；未运行微信包",
+  "cases": [
+    {
+      "scenario": "dense",
+      "kills": 7,
+      "chainKills": 6,
+      "maxChain": 7,
+      "remaining": 0
+    },
+    {
+      "scenario": "sparse",
+      "kills": 1,
+      "chainKills": 0,
+      "maxChain": 1,
+      "remaining": 6
+    },
+    {
+      "scenario": "fork",
+      "before": {
+        "movable": 6,
+        "locked": {
+          "north": 2,
+          "south": 0
+        },
+        "fixed": {
+          "north": 0,
+          "south": 0
+        },
+        "next": "south"
+      },
+      "firstSwitch": true,
+      "secondSwitch": false,
+      "route": "south",
+      "units": [
+        {
+          "type": "heavy",
+          "fixed": false,
+          "route": "north",
+          "d": 355
+        },
+        {
+          "type": "heavy",
+          "fixed": false,
+          "route": "north",
+          "d": 330
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 282
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 256
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 230
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 204
+        }
+      ],
+      "queue": [
+        {
+          "type": "light",
+          "at": 5
+        },
+        {
+          "type": "light",
+          "at": 6
+        }
+      ]
+    },
+    {
+      "scenario": "raid",
+      "before": {
+        "movable": 4,
+        "locked": {
+          "north": 0,
+          "south": 0
+        },
+        "fixed": {
+          "north": 3,
+          "south": 0
+        },
+        "next": "south"
+      },
+      "firstSwitch": true,
+      "secondSwitch": false,
+      "route": "south",
+      "units": [
+        {
+          "type": "light",
+          "fixed": true,
+          "route": "north",
+          "d": 280
+        },
+        {
+          "type": "light",
+          "fixed": true,
+          "route": "north",
+          "d": 255
+        },
+        {
+          "type": "light",
+          "fixed": true,
+          "route": "north",
+          "d": 230
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 265
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 240
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 215
+        },
+        {
+          "type": "light",
+          "fixed": false,
+          "route": "south",
+          "d": 190
+        }
+      ],
+      "queue": []
+    }
+  ],
+  "secondWave": [
+    {
+      "chain": true,
+      "branch": "spread",
+      "timing": "early",
+      "decision": {
+        "at": 0,
+        "before": {
+          "movable": 14,
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 5,
+      "leaks": {
+        "north": 0,
+        "south": 5
+      },
+      "kills": 9,
+      "chainKills": 6,
+      "maxChain": 5,
+      "seconds": 34.55,
+      "coins": 93
+    },
+    {
+      "chain": true,
+      "branch": "spread",
+      "timing": "split",
+      "decision": {
+        "at": 8.325,
+        "before": {
+          "movable": 12,
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 4,
+      "maxChain": 3,
+      "seconds": 16.7,
+      "coins": 113
+    },
+    {
+      "chain": true,
+      "branch": "spread",
+      "timing": "late",
+      "decision": {
+        "at": 12,
+        "before": {
+          "movable": 7,
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 4,
+      "maxChain": 3,
+      "seconds": 16.7,
+      "coins": 113
+    },
+    {
+      "chain": true,
+      "branch": "spread",
+      "timing": "none",
+      "decision": null,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 7,
+      "maxChain": 6,
+      "seconds": 17.6,
+      "coins": 113
+    },
+    {
+      "chain": true,
+      "branch": "breach",
+      "timing": "early",
+      "decision": {
+        "at": 0,
+        "before": {
+          "movable": 14,
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 5,
+      "leaks": {
+        "north": 0,
+        "south": 5
+      },
+      "kills": 9,
+      "chainKills": 6,
+      "maxChain": 7,
+      "seconds": 34.55,
+      "coins": 93
+    },
+    {
+      "chain": true,
+      "branch": "breach",
+      "timing": "split",
+      "decision": {
+        "at": 8.325,
+        "before": {
+          "movable": 12,
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 4,
+      "maxChain": 3,
+      "seconds": 16.7,
+      "coins": 113
+    },
+    {
+      "chain": true,
+      "branch": "breach",
+      "timing": "late",
+      "decision": {
+        "at": 12,
+        "before": {
+          "movable": 7,
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 4,
+      "maxChain": 3,
+      "seconds": 16.7,
+      "coins": 113
+    },
+    {
+      "chain": true,
+      "branch": "breach",
+      "timing": "none",
+      "decision": null,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 8,
+      "maxChain": 7,
+      "seconds": 15.7,
+      "coins": 113
+    },
+    {
+      "chain": false,
+      "branch": "spread",
+      "timing": "early",
+      "decision": {
+        "at": 0,
+        "before": {
+          "movable": 14,
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 0,
+      "leaks": {
+        "north": 0,
+        "south": 10
+      },
+      "kills": 4,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 33.725,
+      "coins": 28
+    },
+    {
+      "chain": false,
+      "branch": "spread",
+      "timing": "split",
+      "decision": {
+        "at": 8.325,
+        "before": {
+          "movable": 12,
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 24.875,
+      "coins": 113
+    },
+    {
+      "chain": false,
+      "branch": "spread",
+      "timing": "late",
+      "decision": {
+        "at": 12,
+        "before": {
+          "movable": 8,
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 21.275,
+      "coins": 113
+    },
+    {
+      "chain": false,
+      "branch": "spread",
+      "timing": "none",
+      "decision": null,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 21.4,
+      "coins": 113
+    },
+    {
+      "chain": false,
+      "branch": "breach",
+      "timing": "early",
+      "decision": {
+        "at": 0,
+        "before": {
+          "movable": 14,
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 0,
+      "leaks": {
+        "north": 0,
+        "south": 10
+      },
+      "kills": 4,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 33.725,
+      "coins": 28
+    },
+    {
+      "chain": false,
+      "branch": "breach",
+      "timing": "split",
+      "decision": {
+        "at": 8.325,
+        "before": {
+          "movable": 12,
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 24.875,
+      "coins": 113
+    },
+    {
+      "chain": false,
+      "branch": "breach",
+      "timing": "late",
+      "decision": {
+        "at": 12,
+        "before": {
+          "movable": 8,
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          },
+          "next": "south"
+        }
+      },
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 21.275,
+      "coins": 113
+    },
+    {
+      "chain": false,
+      "branch": "breach",
+      "timing": "none",
+      "decision": null,
+      "lives": 10,
+      "leaks": {
+        "north": 0,
+        "south": 0
+      },
+      "kills": 14,
+      "chainKills": 0,
+      "maxChain": 0,
+      "seconds": 19.4,
+      "coins": 113
+    }
+  ],
+  "completeRuns": [
+    {
+      "branch": "spread",
+      "plan": "ice",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 56.775,
+      "firstKill": 6.28,
+      "maxChain": 5,
+      "chainKills": 19,
+      "towers": [
+        {
+          "slot": 1,
+          "type": "ballista",
+          "level": 3
+        },
+        {
+          "slot": 3,
+          "type": "cannon",
+          "level": 2
+        },
+        {
+          "slot": 4,
+          "type": "ice",
+          "level": 2
+        }
+      ],
+      "results": [
+        {
+          "wave": 1,
+          "kills": 12,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 104,
+          "seconds": 19.35
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 113,
+          "seconds": 16.7
+        },
+        {
+          "wave": 3,
+          "kills": 23,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 128,
+          "seconds": 20.72
+        }
+      ],
+      "actions": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "build",
+          "text": "地基 5 建造寒霜塔，花费 50 金",
+          "slot": 4,
+          "type": "ice"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 19.35,
+          "wave": 1,
+          "kind": "choice",
+          "text": "选择余火扩散",
+          "branch": "spread"
+        },
+        {
+          "at": 19.35,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 4 火炮升至 2 级，花费 42 金",
+          "slot": 3
+        },
+        {
+          "at": 19.35,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 2 级，花费 42 金",
+          "slot": 1
+        },
+        {
+          "at": 27.67,
+          "wave": 2,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 36.05,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 3 级，花费 64 金",
+          "slot": 1
+        },
+        {
+          "at": 36.05,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 5 寒霜塔升至 2 级，花费 42 金",
+          "slot": 4
+        },
+        {
+          "at": 45.3,
+          "wave": 3,
+          "kind": "gate",
+          "text": "改走南桥：16 名主力；过线队伍和固定侧袭保持原路",
+          "count": 16,
+          "route": "south",
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 4,
+            "south": 0
+          }
+        }
+      ]
+    },
+    {
+      "branch": "spread",
+      "plan": "cannon",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 52.55,
+      "firstKill": 6.28,
+      "maxChain": 4,
+      "chainKills": 16,
+      "towers": [
+        {
+          "slot": 1,
+          "type": "ballista",
+          "level": 3
+        },
+        {
+          "slot": 3,
+          "type": "cannon",
+          "level": 2
+        },
+        {
+          "slot": 4,
+          "type": "cannon",
+          "level": 1
+        }
+      ],
+      "results": [
+        {
+          "wave": 1,
+          "kills": 12,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 89,
+          "seconds": 15.25
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 98,
+          "seconds": 16.7
+        },
+        {
+          "wave": 3,
+          "kills": 23,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 155,
+          "seconds": 20.6
+        }
+      ],
+      "actions": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "build",
+          "text": "地基 5 建造火炮，花费 65 金",
+          "slot": 4,
+          "type": "cannon"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 15.25,
+          "wave": 1,
+          "kind": "choice",
+          "text": "选择余火扩散",
+          "branch": "spread"
+        },
+        {
+          "at": 15.25,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 4 火炮升至 2 级，花费 42 金",
+          "slot": 3
+        },
+        {
+          "at": 15.25,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 2 级，花费 42 金",
+          "slot": 1
+        },
+        {
+          "at": 23.57,
+          "wave": 2,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 31.95,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 3 级，花费 64 金",
+          "slot": 1
+        },
+        {
+          "at": 41.2,
+          "wave": 3,
+          "kind": "gate",
+          "text": "改走南桥：16 名主力；过线队伍和固定侧袭保持原路",
+          "count": 16,
+          "route": "south",
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 4,
+            "south": 0
+          }
+        }
+      ]
+    },
+    {
+      "branch": "breach",
+      "plan": "ice",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 54.725,
+      "firstKill": 6.28,
+      "maxChain": 5,
+      "chainKills": 19,
+      "towers": [
+        {
+          "slot": 1,
+          "type": "ballista",
+          "level": 3
+        },
+        {
+          "slot": 3,
+          "type": "cannon",
+          "level": 2
+        },
+        {
+          "slot": 4,
+          "type": "ice",
+          "level": 2
+        }
+      ],
+      "results": [
+        {
+          "wave": 1,
+          "kills": 12,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 104,
+          "seconds": 19.35
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 113,
+          "seconds": 16.7
+        },
+        {
+          "wave": 3,
+          "kills": 23,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 128,
+          "seconds": 18.68
+        }
+      ],
+      "actions": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "build",
+          "text": "地基 5 建造寒霜塔，花费 50 金",
+          "slot": 4,
+          "type": "ice"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 19.35,
+          "wave": 1,
+          "kind": "choice",
+          "text": "选择穿甲弹头",
+          "branch": "breach"
+        },
+        {
+          "at": 19.35,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 4 火炮升至 2 级，花费 42 金",
+          "slot": 3
+        },
+        {
+          "at": 19.35,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 2 级，花费 42 金",
+          "slot": 1
+        },
+        {
+          "at": 27.67,
+          "wave": 2,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 36.05,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 3 级，花费 64 金",
+          "slot": 1
+        },
+        {
+          "at": 36.05,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 5 寒霜塔升至 2 级，花费 42 金",
+          "slot": 4
+        },
+        {
+          "at": 45.3,
+          "wave": 3,
+          "kind": "gate",
+          "text": "改走南桥：16 名主力；过线队伍和固定侧袭保持原路",
+          "count": 16,
+          "route": "south",
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 4,
+            "south": 0
+          }
+        }
+      ]
+    },
+    {
+      "branch": "breach",
+      "plan": "cannon",
+      "phase": "won",
+      "lives": 10,
+      "seconds": 50,
+      "firstKill": 6.28,
+      "maxChain": 3,
+      "chainKills": 16,
+      "towers": [
+        {
+          "slot": 1,
+          "type": "ballista",
+          "level": 3
+        },
+        {
+          "slot": 3,
+          "type": "cannon",
+          "level": 2
+        },
+        {
+          "slot": 4,
+          "type": "cannon",
+          "level": 1
+        }
+      ],
+      "results": [
+        {
+          "wave": 1,
+          "kills": 12,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 89,
+          "seconds": 15.25
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 98,
+          "seconds": 16.7
+        },
+        {
+          "wave": 3,
+          "kills": 23,
+          "leaks": {
+            "north": 0,
+            "south": 0
+          },
+          "lives": 10,
+          "coins": 155,
+          "seconds": 18.05
+        }
+      ],
+      "actions": [
+        {
+          "at": 0,
+          "wave": 0,
+          "kind": "build",
+          "text": "地基 5 建造火炮，花费 65 金",
+          "slot": 4,
+          "type": "cannon"
+        },
+        {
+          "at": 0,
+          "wave": 1,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 0,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 15.25,
+          "wave": 1,
+          "kind": "choice",
+          "text": "选择穿甲弹头",
+          "branch": "breach"
+        },
+        {
+          "at": 15.25,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 4 火炮升至 2 级，花费 42 金",
+          "slot": 3
+        },
+        {
+          "at": 15.25,
+          "wave": 1,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 2 级，花费 42 金",
+          "slot": 1
+        },
+        {
+          "at": 23.57,
+          "wave": 2,
+          "kind": "gate",
+          "text": "改走南桥：12 名主力；过线队伍和固定侧袭保持原路",
+          "count": 12,
+          "route": "south",
+          "locked": {
+            "north": 2,
+            "south": 0
+          },
+          "fixed": {
+            "north": 0,
+            "south": 0
+          }
+        },
+        {
+          "at": 31.95,
+          "wave": 2,
+          "kind": "upgrade",
+          "text": "地基 2 弩炮升至 3 级，花费 64 金",
+          "slot": 1
+        },
+        {
+          "at": 41.2,
+          "wave": 3,
+          "kind": "gate",
+          "text": "改走南桥：16 名主力；过线队伍和固定侧袭保持原路",
+          "count": 16,
+          "route": "south",
+          "locked": {
+            "north": 3,
+            "south": 0
+          },
+          "fixed": {
+            "north": 4,
+            "south": 0
+          }
+        }
+      ]
+    }
+  ],
+  "secondWaveBaseline": {
+    "note": "第二波所有对照从同一第一波结算状态复制。只更改连锁开关、强化和改道时机；不是基础分流从第一波开始的完整对照。",
+    "coins": 104,
+    "lives": 10,
+    "towers": [
+      {
+        "slot": 1,
+        "type": "ballista",
+        "level": 1
+      },
+      {
+        "slot": 3,
+        "type": "cannon",
+        "level": 1
+      },
+      {
+        "slot": 4,
+        "type": "ice",
+        "level": 1
+      }
+    ]
+  }
+}

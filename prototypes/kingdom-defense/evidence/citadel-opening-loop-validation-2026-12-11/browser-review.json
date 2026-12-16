@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-11",
+  "method": "Actual in-app browser rendered canvas and accessible controls, isolated earned in-memory trial profiles; no physical phone or human-comprehension claim.",
+  "checks": [
+    {
+      "scene": "choice",
+      "width": 568,
+      "actions": [
+        "select control preset"
+      ],
+      "screenshot": "choice-568.jpg"
+    },
+    {
+      "scene": "choice",
+      "width": 667,
+      "actions": [
+        "select swarm preset"
+      ],
+      "screenshot": "choice-667.jpg"
+    },
+    {
+      "scene": "growth",
+      "width": 568,
+      "actions": [
+        "inspect initial single bow and 28 to 40 growth card"
+      ],
+      "screenshot": "growth-568.jpg"
+    },
+    {
+      "scene": "command",
+      "width": 667,
+      "actions": [
+        "resume actual earned battle checkpoint",
+        "switch priority to horn",
+        "inspect road panel actual horn countdown",
+        "select east road",
+        "verify four-second order and zero remaining charges"
+      ],
+      "verified": true
+    },
+    {
+      "scene": "command-result",
+      "width": 667,
+      "actions": [
+        "resume actual earned result checkpoint",
+        "inspect actual horn stop result"
+      ],
+      "screenshot": "command-result-667.jpg"
+    }
+  ]
+}

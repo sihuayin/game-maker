@@ -1,0 +1,87 @@
+{
+  "format": "assetpack-ledger/v1",
+  "packId": "kingdom-scene-details-v2",
+  "packVersion": 1,
+  "createdAt": "2026-11-23T08:07:59.000Z",
+  "run": {
+    "wallClockMs": 228994,
+    "byStep": {
+      "image": {
+        "calls": 5,
+        "attempts": 5
+      }
+    }
+  },
+  "calls": [
+    {
+      "step": "image",
+      "target": "cottage",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 106546,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3145,
+        "outputTokens": 1650,
+        "totalTokens": 4795
+      }
+    },
+    {
+      "step": "image",
+      "target": "bush-cluster",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 131655,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3132,
+        "outputTokens": 1650,
+        "totalTokens": 4782
+      }
+    },
+    {
+      "step": "image",
+      "target": "rock-cluster",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 101497,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3128,
+        "outputTokens": 1650,
+        "totalTokens": 4778
+      }
+    },
+    {
+      "step": "image",
+      "target": "water-pond",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 126015,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3132,
+        "outputTokens": 1650,
+        "totalTokens": 4782
+      }
+    },
+    {
+      "step": "image",
+      "target": "haystacks",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 110328,
+      "requestedSize": "1024x1024 · edits 1 图",
+      "requestedModel": "gpt-image-2.5",
+      "usage": {
+        "inputTokens": 3134,
+        "outputTokens": 1650,
+        "totalTokens": 4784
+      }
+    }
+  ]
+}

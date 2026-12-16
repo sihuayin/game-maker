@@ -1,0 +1,233 @@
+{
+  "campaigns": 6,
+  "sameEntryComparisons": 144,
+  "lossesByPolicy": {
+    "idle": 3,
+    "prompt": 0,
+    "delay2": 0,
+    "delay5": 2
+  },
+  "levels": [
+    {
+      "level": 1,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        82.54,
+        85
+      ]
+    },
+    {
+      "level": 2,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        52.66,
+        55.46
+      ]
+    },
+    {
+      "level": 3,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        84.22,
+        86.28
+      ]
+    },
+    {
+      "level": 4,
+      "lives": [
+        28,
+        30
+      ],
+      "battleSeconds": [
+        58.48,
+        62.32
+      ]
+    },
+    {
+      "level": 5,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        57.32,
+        59.74
+      ]
+    },
+    {
+      "level": 6,
+      "lives": [
+        25,
+        30
+      ],
+      "battleSeconds": [
+        84.42,
+        87.16
+      ]
+    },
+    {
+      "level": 7,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        90.6,
+        96.94
+      ]
+    },
+    {
+      "level": 8,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        63.76,
+        66.38
+      ]
+    },
+    {
+      "level": 9,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        67.9,
+        70.74
+      ]
+    },
+    {
+      "level": 10,
+      "lives": [
+        21,
+        30
+      ],
+      "battleSeconds": [
+        82.76,
+        94.3
+      ]
+    },
+    {
+      "level": 11,
+      "lives": [
+        15,
+        30
+      ],
+      "battleSeconds": [
+        94.42,
+        95.74
+      ]
+    },
+    {
+      "level": 12,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        71.18,
+        75.26
+      ]
+    },
+    {
+      "level": 13,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        86.26,
+        90.36
+      ]
+    },
+    {
+      "level": 14,
+      "lives": [
+        28,
+        30
+      ],
+      "battleSeconds": [
+        65.78,
+        67.78
+      ]
+    },
+    {
+      "level": 15,
+      "lives": [
+        25,
+        30
+      ],
+      "battleSeconds": [
+        72.5,
+        75.08
+      ]
+    },
+    {
+      "level": 16,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        82.8,
+        83.22
+      ]
+    },
+    {
+      "level": 17,
+      "lives": [
+        26,
+        30
+      ],
+      "battleSeconds": [
+        65.4,
+        69.32
+      ]
+    },
+    {
+      "level": 18,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        69.36,
+        71.68
+      ]
+    },
+    {
+      "level": 19,
+      "lives": [
+        30,
+        30
+      ],
+      "battleSeconds": [
+        74.96,
+        77.58
+      ]
+    },
+    {
+      "level": 20,
+      "lives": [
+        15,
+        25
+      ],
+      "battleSeconds": [
+        67.64,
+        76.56
+      ]
+    }
+  ],
+  "limits": "Model controller outcomes only; no human success rate. Battle seconds include marching simulation; real presentation has march acceleration and player pauses."
+}

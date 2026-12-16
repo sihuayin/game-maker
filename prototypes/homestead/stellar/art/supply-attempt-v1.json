@@ -1,0 +1,17 @@
+{
+  "recipe": "supply-recipe.json",
+  "status": "failed",
+  "exitCode": 3,
+  "message": "OpenAI 形态生图失败：不是 PNG（签名不匹配）",
+  "ledger": [
+    {
+      "step": "image",
+      "target": "stellar-supply",
+      "attempts": 1,
+      "upstream": "openai",
+      "ms": 90228,
+      "requestedModel": "gpt-image-2.5"
+    }
+  ],
+  "notes": "未保留上游响应体，无法确定其实际格式；未生成可用资源包。"
+}

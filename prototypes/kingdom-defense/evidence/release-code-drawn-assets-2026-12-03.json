@@ -1,0 +1,27 @@
+{
+  "status": "未观察到两张参考图的直接图像依赖；不代表无其他依赖或已获授权",
+  "assets": {
+    "assets/ford-bridge.png": "tools/prepare-ford-sprites.py",
+    "assets/ford-signal.png": "tools/prepare-ford-sprites.py",
+    "assets/highland-hit-poses.png": "tools/prepare-highland-pass.py",
+    "assets/highland-upgrade-parts.png": "tools/prepare-highland-pass.py",
+    "assets/upgrade-standards.png": "tools/prepare-upgrade-standards.py"
+  },
+  "scripts": [
+    {
+      "script": "tools/prepare-ford-sprites.py",
+      "sha256": "f5c28bd51bce0b57d29c6d168e5bc47befa156461097eb1c9d2eca008e25a0e6",
+      "status": "本地代码存在，作者和发行权利未核实"
+    },
+    {
+      "script": "tools/prepare-highland-pass.py",
+      "sha256": "f3239a6caffc6a312b7b60e56e55bb5eca49c33362ac85a20320079c564a1597",
+      "status": "本地代码存在，作者和发行权利未核实"
+    },
+    {
+      "script": "tools/prepare-upgrade-standards.py",
+      "sha256": "207b67761285cd47824ec4d3b5fb1854b27721a10c03de07f066af38f5baf4de",
+      "status": "本地代码存在，作者和发行权利未核实"
+    }
+  ]
+}
