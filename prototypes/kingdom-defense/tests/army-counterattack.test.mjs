@@ -45,6 +45,19 @@ U.advance(army,noop,noop,assert.fail);
 assert.equal(army.allies.length,0);
 assert.equal(army.camp.length,1);
 
+const first=A.start('campaign',1,7,6,old);
+Object.assign(first,{mode:'play',orders:1,breaks:2,charge:100,rank:3});
+const foe={hp:80,x:240,y:119,group:123};
+first.units=[foe];
+first.reserve=[{type:'shield',ready:first.clock+1.1}];
+assert.ok(!A.canAwaken(first)&&A.canCounter(first));
+A.rally(first);
+U.advance(first,noop,noop,assert.fail);
+assert.equal(first.allies.length,1,'the first reserve immediately answers the order');
+assert.ok(first.allies[0].x>=183,'the first sortie starts at the forward gate');
+assert.equal(first.counterattacks,1);
+assert.equal(first.openingSortie,true);
+
 const wish=saved(4);
 K.select(wish,'horn');
 assert.equal(Campaign.read(JSON.stringify(wish)).cores.target,'horn');

@@ -24,7 +24,9 @@ export function play({level=7,scene='campaign',seed=1,style='storm',bonus='blast
       next=s.clock+(policy==='random'?1+rand()*3:interval);
       const tactic=s.tactics[s.wave];
       const adaptive=tactic==='siege'?cart||flag||rider:tactic==='flank'?rider||flag||cart:flag||cart||rider;
-      const unit=policy==='skills'?null:policy==='hunter'?a.find(u=>u.visitor)||adaptive:policy==='adaptive'?adaptive:policy==='carFirst'?cart||flag||rider:policy==='random'?a[Math.floor(rand()*a.length)]:
+      const randomOrder=policy==='random'||policy==='randomSteady'&&adaptive;
+      const unit=randomOrder?a[Math.floor(rand()*a.length)]:policy==='skills'?null:
+        policy==='hunter'?a.find(u=>u.visitor)||adaptive:policy==='adaptive'?adaptive:policy==='carFirst'?cart||flag||rider:
         policy.startsWith('carts')?cart:policy==='banner'?flag||cart||rider:
         policy==='command'?flag||cart||rider||a.find(u=>u.shield):null;
       const skills=policy!=='carts'&&(a.length>=6||cart||flag||policy==='random');

@@ -94,6 +94,7 @@ try{
   assert.equal(JSON.parse(storage.get(armyKey)).run.state.level,4);
   await press(/^选择模式$/);
   assert.ok(find(/^经典守卫$/));
+  assert.ok(find(/^继续 · 第 4 关 · 第 1 波$/));
   await press(/^开始游戏$/);
   assert.ok(find(/^继续战斗$/),'classic resumes on its pause screen');
   assert.equal(storage.get(classicKey),old);

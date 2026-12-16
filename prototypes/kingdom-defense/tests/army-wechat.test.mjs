@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {runInNewContext} from 'node:vm';
+import {A,Campaign} from './helpers/army-simulation.mjs';
 
 const dir=await mkdtemp(path.join(tmpdir(),'army-wechat-'));
 const env={...process.env,KINGDOM_GAME_MODE:'army',KINGDOM_WECHAT_OUTPUT:dir,KINGDOM_ARMY_APPID:'touristappid'};
@@ -13,8 +14,8 @@ async function build(){
   return readFile(path.join(dir,'game.js'),'utf8');
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
-async function launch(source,width,height,withAd){
-  const events={},frames=[],images=[],audio=[],store=new Map(),texts=[];
+async function launch(source,width,height,withAd,scenario){
+  const events={},frames=[],images=[],audio=[],store=new Map(scenario?.storage),texts=[];
   let time=0,attempt=0,video=0,close,holdLoad=false,finishLoad,ratio=1,x0=0,y0=0;
   const gradient=()=>({addColorStop(){}});
   const ctx=new Proxy({createRadialGradient:gradient,createLinearGradient:gradient,
@@ -25,7 +26,10 @@ async function launch(source,width,height,withAd){
   const wx={
     getWindowInfo:()=>({windowWidth:width,windowHeight:height,pixelRatio:3,safeArea:{left:8,right:width-8,top:0,bottom:height-6}}),
     getMenuButtonBoundingClientRect:()=>({left:width-90,right:width-5,top:4,bottom:32}),
-    getStorageSync:k=>store.get(k),setStorageSync:(k,v)=>store.set(k,v),
+    getStorageSync:k=>store.get(k),setStorageSync(k,v){
+      if(scenario?.failWrite?.(k))throw Error('storage unavailable');
+      store.set(k,v);
+    },
     createCanvas:()=>({getContext:()=>ctx}),
     createImage(){return {width:128,height:128,set src(v){images.push(v);queueMicrotask(()=>this.onload());}};},
     loadSubpackage({name,success,fail}){assert.equal(name,'battle-assets');attempt++?success():fail();},
@@ -51,6 +55,11 @@ async function launch(source,width,height,withAd){
   assert.ok(find(/加载失败/));tap(210,160);await flush();
   assert.equal(images.length,19);
   for(const file of images)assert.ok((await stat(path.join(dir,file))).size>0);
+  if(scenario){
+    const frame=()=>{texts.length=0;frames.shift()(time+=120);};
+    await scenario.check({find,press,store,frame});
+    return;
+  }
   press(/^王国领地$/);press(/^兵营$/);
   assert.ok(find(/通过第 6 关自动建成兵营/));
   press(/^兵营军衔$/);assert.ok(find(/自动晋升/));
@@ -82,7 +91,58 @@ async function launch(source,width,height,withAd){
   assert.ok(find(/2\/3 波/));
 }
 try{
-  await launch(await build(),568,320,false);
+  const source=await build();
+  await launch(source,568,320,false);
+  const key='kingdom.army.campaign.1';
+  let unavailable=true;
+  await launch(source,568,320,false,{
+    storage:[[key+'.backup',JSON.stringify({stars:Array(18).fill(2)})]],
+    failWrite:k=>unavailable&&k===key,
+    check({find,press,store}){
+      assert.ok(find(/从上次备份恢复/));
+      press(/^有声$/);
+      assert.ok(find(/进度暂未保存/));
+      assert.ok(!store.has(key));
+      unavailable=false;
+      press(/^重试保存$/);
+      assert.equal(JSON.parse(store.get(key)).stars.length,18);
+      assert.equal(JSON.parse(store.get(key)).sound,false);
+      press(/^决战备战$/);
+      assert.ok(find(/第 10 关冲锋前击败巨兽/));
+      press(/^征服号角$/);
+      press(/^前往第 10 关/);
+      assert.ok(find(/^第 10 关 ·/));
+      press(/^开战$/);
+      assert.equal(JSON.parse(store.get(key)).run.state.preparingFor,19);
+    }
+  });
+  const preparing=Campaign.read(JSON.stringify({stars:Array(18).fill(2),cores:{target:'horn'}}));
+  const lastWave=A.start('campaign',264527,10,18,preparing);
+  Object.assign(lastWave,{mode:'play',wave:3,queue:[],units:[],earlyBoss:true,preparingFor:19});
+  await launch(source,568,320,false,{
+    storage:[[key,JSON.stringify({...preparing,run:{version:1,state:lastWave}})]],
+    check({find,press,store,frame}){
+      assert.ok(find(/继续远征 · 第 10 关第 3 波/));
+      press(/^继续本波$/);
+      frame();frame();
+      assert.equal(JSON.parse(store.get(key)).cores.equipped,'horn');
+      press(/^返回第 19 关$/);
+      assert.ok(find(/^第 19 关 ·/));
+      assert.ok(find(/已生效 · 征服号角/));
+    }
+  });
+  await launch(source,667,375,false,{
+    storage:[[key,JSON.stringify({stars:Array(20).fill(2),finale:{broken:5,joined:3,pushWins:2,doctrine:'conquest'}})]],
+    check({find,press}){
+      assert.ok(find(/军团远征 · 20\/20/));
+      press(/^远征战史$/);
+      assert.ok(find(/最近终关.*拆件 5.*收编 3.*反攻破阵 2/));
+      press(/^王国挑战$/);
+      assert.ok(find(/^每日挑战$/));
+      press(/^返回$/);
+      assert.ok(find(/军团远征 · 20\/20/));
+    }
+  });
   env.KINGDOM_ARMY_AD_CONFIG=path.join(dir,'test.json');
   await writeFile(env.KINGDOM_ARMY_AD_CONFIG,JSON.stringify({enabled:true,rewardedVideoAdUnitId:'adunit-test123'}));
   await launch(await build(),844,390,true);

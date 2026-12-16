@@ -9,6 +9,7 @@ const ArmyRecruits=(()=>{
   const thresholds=[1,3,6,9];
   const grade=n=>n>=9?3:n>=6?2:n>=3?1:0;
   const fighter=a=>a.type!=='healer'&&a.type!=='smith';
+  const firstSortie=s=>s.scene==='campaign'&&!s.challenge&&s.level===7&&s.counterattacks===0;
   function init(s,cleared,p){
     s.barracks=cleared>=6&&s.scene==='campaign';
     s.joined=0;s.reserve=[];s.allies=[];s.camp=[];s.assists=0;
@@ -39,7 +40,8 @@ const ArmyRecruits=(()=>{
     const type=c.abandoned?'knight':c.wall?'shield':officer?.role==='smith'?'smith':
       officer?.role==='healer'?'healer':['foot','healer','knight','smith','guard'][roll%5];
     const count=Math.min(s.core==='horn'?3:1,men.length,4-s.reserve.length,3-s.recruitsThisWave);
-    for(let i=0;i<count;i++)register(s,type,s.fugitives.find(f=>f.id===men[i].id));
+    const recruit=firstSortie(s)&&!s.joined&&!fighter({type})?'foot':type;
+    for(let i=0;i<count;i++)register(s,recruit,s.fugitives.find(f=>f.id===men[i].id));
   }
   function register(s,type,fugitive){
     if(fugitive)fugitive.joined=type;
@@ -83,9 +85,10 @@ const ArmyRecruits=(()=>{
   }
   function push(s,fx){
     if(!ready(s))return;
+    s.openingSortie=firstSortie(s);
     s.lastPush=s.breaks;s.pushUntil=s.clock+5;s.counterattacks++;s.nextAlly=s.clock;
     for(const a of s.camp)a.ready=s.clock;
-    if(s.core==='horn'||ArmyEvolution.doctrine(s)==='conquest'||Army.socketTier(s,'horn')===3){
+    if(s.openingSortie||s.core==='horn'||ArmyEvolution.doctrine(s)==='conquest'||Army.socketTier(s,'horn')===3){
       for(const a of s.reserve)a.ready=s.clock;
     }
     for(const a of s.allies)a.until=s.pushUntil;
@@ -102,7 +105,7 @@ const ArmyRecruits=(()=>{
     const index=pool.findIndex(a=>a.ready<=s.clock);
     if(index<0)return;
     const counter=s.pushUntil>s.clock;
-    const forward=counter&&(s.finalPush&&!s.challenge||ArmyEvolution.doctrine(s)==='conquest');
+    const forward=counter&&(s.openingSortie||s.finalPush&&!s.challenge||ArmyEvolution.doctrine(s)==='conquest');
     const near=s.units.some(u=>!u.cart&&!u.visitor&&u.hp>0&&u.x<245);
     if(!near&&!counter&&!(s.rally>s.clock)&&!(s.invasion&&s.time>=17&&s.time<22))return;
     const [{type,hp,ghost,shieldUsed,royal}]=pool.splice(index,1);
@@ -220,5 +223,5 @@ const ArmyRecruits=(()=>{
       fx(s,'hit',e,.18);
     }
   }
-  return {init,types,enlist,surrender,advance,ready,push,muster,musterRetinue,royalReinforcements,grade,titles,thresholds,counterThreshold};
+  return {init,types,enlist,surrender,advance,ready,push,firstSortie,muster,musterRetinue,royalReinforcements,grade,titles,thresholds,counterThreshold};
 })();

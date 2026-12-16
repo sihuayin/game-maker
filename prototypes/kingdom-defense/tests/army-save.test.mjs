@@ -32,6 +32,20 @@ assert.deepEqual(resumed.queue,checkpoint.state.queue);
 assert.notEqual(resumed.units,s.units);
 assert.equal(Save.resume({...checkpoint,version:2},file.profile),null);
 
+const damage=A.start('campaign',264527,3,2,file.profile);
+damage.mode='play';damage.wave=2;damage.ward=2;
+damage.shots=[{rock:true,due:0,stone:12,from:{}}];
+A.tick(damage);
+const loadedDamage=Save.resume(Save.snapshot(damage),{stars:[3,3]});
+loadedDamage.mode='play';loadedDamage.wave=3;
+loadedDamage.shots=[{rock:true,due:0,stone:3,from:{}}];
+A.tick(loadedDamage);
+assert.deepEqual(loadedDamage.damageByWave.stone,{2:10,3:3});
+assert.deepEqual(A.breach(loadedDamage),{source:'stone',wave:'2'});
+delete loadedDamage.damageByWave;
+loadedDamage.damageWave={stone:3};
+assert.deepEqual(A.breach(loadedDamage),{source:'stone',wave:undefined},'old snapshots cannot identify the worst wave');
+
 file.profile.stars.push(3);
 assert.ok(Save.write(storage,file,null,false));
 assert.equal(Save.read(storage).run,null);

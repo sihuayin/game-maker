@@ -6,9 +6,46 @@ import {Campaign,play} from './helpers/army-simulation.mjs';
 const seeds=Array.from({length:12},(_,i)=>
   Math.floor((Math.imul(i+1,2654435761)>>>16)/3)*3*65536+(i%4)*4+Math.floor(i/4)*256+i%2);
 const profile=Campaign.read(null);
+const compareOrders=process.argv.includes('--orders');
+const keyLevels=[1,3,5,7,10,14,15,19,20];
+function orders(level){
+  const rows={};
+  for(const policy of ['idle','randomSteady','adaptive']){
+    const row=rows[policy]={wins:0,lives:0,crowns:0,orders:0,sorties:0,sortiePayoffs:0,runs:0};
+    for(const style of ['storm','frost'])for(const bonus of ['blast','pierce'])for(const seed of seeds){
+      const {s}=play({level,seed,style,bonus,policy,profile,interval:2.6});
+      assert.ok(['won','lost'].includes(s.mode),'battle timed out '+[level,policy,seed]);
+      row.runs++;
+      row.lives+=s.lives;row.orders+=s.orders;
+      if(s.counterattacks)row.sorties++;
+      if(s.pushWins||s.holdIntercepts||s.wingIntercepts)row.sortiePayoffs++;
+      if(s.mode==='won'){
+        row.wins++;
+        Campaign.award(structuredClone(profile),s);
+        if(s.crownAward)row.crowns++;
+      }
+    }
+    row.lives=+(row.lives/row.runs).toFixed(1);
+  }
+  assert.equal(rows.idle.wins,0);
+  assert.ok(rows.adaptive.lives>rows.randomSteady.lives,'informed orders should preserve the gate at '+level);
+  if(level>=19)assert.ok(rows.adaptive.wins>rows.randomSteady.wins,'late wins should depend on orders');
+  if(level===7)assert.ok(rows.adaptive.sortiePayoffs>0);
+  return rows;
+}
+function clearForNextLevel(level){
+  const {s}=play({profile,level,style:'frost',bonus:'pierce',policy:'adaptive',seed:264527});
+  assert.ok(Campaign.award(profile,s),'prior clear '+level);
+}
 let total=0;
 const checks=[];
 for(const [scene,level] of [['full',7],...Campaign.stages.map((_,i)=>['campaign',i+1])]){
+  if(compareOrders){
+    if(scene!=='campaign')continue;
+    if(keyLevels.includes(level))console.log(level,JSON.stringify(orders(level)));
+    if(level<Campaign.stages.length)clearForNextLevel(level);
+    continue;
+  }
   const audit=scene==='full'||level===20;
   const policies=audit?['idle','carts','cartsSkill','random','banner','carFirst','command','adaptive']:['idle','command','adaptive'];
   if(level===20)policies.push('hunter');
@@ -56,10 +93,7 @@ for(const [scene,level] of [['full',7],...Campaign.stages.map((_,i)=>['campaign'
       assert.ok(results.adaptive.perfect>results.cartsSkill.perfect);
     }
   });
-  if(scene==='campaign'&&level<20){
-    const {s}=play({profile,level,style:'frost',bonus:'pierce',policy:'adaptive',seed:264527});
-    assert.ok(Campaign.award(profile,s),'prior clear '+level);
-  }
+  if(scene==='campaign'&&level<Campaign.stages.length)clearForNextLevel(level);
 }
 checks.forEach(check=>check());
-console.log(total+' scripted battles passed.');
+console.log((compareOrders?keyLevels.length*seeds.length*4*3:total)+' scripted battles passed.');

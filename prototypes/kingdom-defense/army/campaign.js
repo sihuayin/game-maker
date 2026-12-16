@@ -138,7 +138,10 @@ const ArmyCampaign=(()=>{
       const n=parsed.service?.[k];
       if(Number.isInteger(n)&&n>0)profile.service[k]=Math.min(9,n);
     }
-    if(profile.stars.length===20)profile.records=ArmyChallenges.read(parsed.records);
+    if(profile.stars.length===stages.length){
+      profile.records=ArmyChallenges.read(parsed.records);
+      if(parsed.finale&&typeof parsed.finale==='object'&&!Array.isArray(parsed.finale))profile.finale=finaleRecord(parsed.finale);
+    }
     profile.doctrines=ArmyEvolution.readRecords(parsed.doctrines,profile.stars.length);
     const unique=(a,valid)=>Array.isArray(a)?[...new Set(a.filter(valid))]:[];
     if(profile.stars.length)profile.medals=unique(parsed.medals,k=>typeof k==='string'&&Object.hasOwn(ArmyRealm.medals,k));
@@ -178,6 +181,12 @@ const ArmyCampaign=(()=>{
     s.relief=true;
     return true;
   }
+  function finaleRecord(raw,doctrine=raw.doctrine){
+    const totals={};
+    for(const key of ['broken','joined','pushWins'])
+      totals[key]=Number.isSafeInteger(raw[key])&&raw[key]>0?raw[key]:0;
+    return {...totals,doctrine:typeof doctrine==='string'&&Object.hasOwn(ArmyEvolution.doctrines,doctrine)?doctrine:''};
+  }
   function award(profile,s){
     if(s.challenge||s.scene!=='campaign'||s.mode!=='won'||s.level>profile.stars.length+1||s.level<1||s.level>stages.length)return;
     if(s.rewarded)return s.rewarded;
@@ -185,7 +194,7 @@ const ArmyCampaign=(()=>{
     const crown=crowns[s.level];
     const stars=s.lives>=25&&starGoal(s.level).check(s)?3:s.lives>=15?2:1;
     const previousTier=tier(profile.stars.length);
-    const workshop=Math.min(8,Math.floor(profile.scrap/scrapCost));
+    const oldScrap=profile.scrap,workshop=Math.min(8,Math.floor(oldScrap/scrapCost));
     const oldGear=profile.gear.slice(),oldRelics=profile.relics.slice(),oldCore=profile.cores.equipped;
     if(index===profile.stars.length){
       s.built=ArmyRealm.buildings.find(b=>b[0]===s.level)?.[1];
@@ -236,15 +245,17 @@ const ArmyCampaign=(()=>{
     if(s.barracks)profile.service={...s.service};
     ArmyRealm.settle(profile,s);
     ArmyEvolution.settle(profile,s);
+    if(s.level===stages.length)profile.finale=finaleRecord(s,ArmyEvolution.doctrine(s));
     const currentTier=tier(profile.stars.length);
     const newGear=profile.gear.find(id=>!oldGear.includes(id));
     const newRelic=profile.relics.find(id=>!oldRelics.includes(id));
     const newWorkshop=Math.min(8,Math.floor(profile.scrap/scrapCost));
+    s.scrapGain=profile.scrap-oldScrap;
     s.permanentGain=currentTier>previousTier?abilities[currentTier]:
-      profile.cores.equipped&&profile.cores.equipped!==oldCore?ArmyCores.list[profile.cores.equipped][0]+'已装备':
+      profile.cores.equipped&&profile.cores.equipped!==oldCore?ArmyCores.list[profile.cores.equipped].slice(0,2).join(' · '):
       newRelic!==undefined?relics[newRelic][0]+' · '+relics[newRelic][1]:
       s.promotions?.length?s.promotions[0]+'已晋升':
-      newGear!==undefined?gear[newGear][0]+'已装入城防':
+      newGear!==undefined?gear[newGear][0]+' · '+Army.mounts[gear[newGear][1]][0]+'部件 +1':
       newWorkshop>workshop?'工坊攻击 +'+newWorkshop+'%':'';
     s.rewarded=stars;
     return stars;

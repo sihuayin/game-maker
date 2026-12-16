@@ -7,11 +7,20 @@ function startKingdomModeMenu(wx,modes,loadAssets){
   let active=null,selected='classic',loading=false,message='',visible=true;
   let layout,press;
 
-  function readProgress(key,getLevel){
+  function readProgress(key,format){
     try{
-      const level=getLevel(JSON.parse(wx.getStorageSync(key)||'null'));
-      return Number.isInteger(level)&&level>0?'第 '+level+' 关':'从第一关开始';
+      return format(JSON.parse(wx.getStorageSync(key)||'null'));
     }catch{return '读取本地进度';}
+  }
+  function armyProgress(save){
+    const cleared=save?.stars?.length??0;
+    const run=save?.run?.state;
+    if(save?.run?.version===1&&run?.scene==='campaign'&&!run.challenge&&
+      Number.isInteger(run.level)&&run.level>=1&&run.level<=Math.min(20,cleared+1)&&Number.isInteger(run.wave)){
+      const wave=run.total===2?Math.max(1,run.wave-1):run.total===4&&run.reinforced?run.wave+1:run.wave;
+      return '继续 · 第 '+run.level+' 关 · 第 '+wave+' 波';
+    }
+    return cleared===20?'20 关已通关 · 王国挑战':'第 '+(cleared+1)+' 关';
   }
   function draw(){
     if(active||!visible)return;
@@ -33,8 +42,11 @@ function startKingdomModeMenu(wx,modes,loadAssets){
     drawKingdomBattlePanel(ctx,12,4,516,238,false);
     drawKingdomText(ctx,'王国边境',270,38,26,KINGDOM_UI.gold);
     const entries=[
-      ['classic','经典守卫','布塔守卫王国',readProgress('kingdom-defense-progress-v1',p=>(p?.level??0)+1),'siege-chief'],
-      ['army','军团远征','拆车缴获 · 收编反攻',readProgress('kingdom.army.campaign.1',p=>Math.min(20,(p?.stars?.length??0)+1)),'rally']
+      ['classic','经典守卫','布塔守卫王国',readProgress('kingdom-defense-progress-v1',p=>{
+        const level=(p?.level??0)+1;
+        return Number.isInteger(level)&&level>0?'第 '+level+' 关':'从第一关开始';
+      }),'siege-chief'],
+      ['army','军团远征','拆车缴获 · 收编反攻',readProgress('kingdom.army.campaign.1',armyProgress),'rally']
     ];
     entries.forEach(([id,title,detail,progress,icon],i)=>{
       const x=35+i*242;

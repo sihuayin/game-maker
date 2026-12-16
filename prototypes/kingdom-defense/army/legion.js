@@ -64,7 +64,7 @@ const ArmyLegion=(()=>{
       const men=s.units.filter(u=>u.group===c.id&&u.hp>0);
       if(!men.length){delete s.cohorts[c.id];continue;}
       c.x=men[0].x;c.y=men[0].y;
-      const pushed=conquest&&s.pushUntil>s.clock&&s.pushContacts[c.id];
+      const pushed=(conquest||s.openingSortie)&&s.pushUntil>s.clock&&s.pushContacts[c.id];
       const resolve=100+(c.commanded?17:0)+(commander?12:0)+(men.some(u=>u.inspired)?18:0)
         -Math.min(53,c.shock)-90*c.losses/c.size-(pushed?18:0);
       if(resolve<33&&c.shock>=18&&!c.shaken){

@@ -71,6 +71,13 @@ canvas{display:block;touch-action:none;cursor:pointer}
     const cleared=loadProfile().stars.length;
     return A.start('campaign',seed,level??Math.min(20,cleared+1),cleared,profile);
   }
+  function campaignEntry(){
+    const restored=ArmySave.resume(savedRun,profile);
+    if(restored)return restored;
+    const next=begin('campaign');
+    if(profile.stars.length===campaign.stages.length)next.mode=next.back='map';
+    return next;
+  }
   function reward(){
     if(s.challenge){
       if(B.record(profile,s)){
@@ -106,6 +113,9 @@ canvas{display:block;touch-action:none;cursor:pointer}
     if(saveFile.problem==='changed')return '存档已更新 · 请重新进入';
     return '进度暂未保存 · 可重试';
   }
+  function canRetrySave(){
+    return saveError&&saveFile.problem!=='changed'&&!(saveFile.blocked&&saveFile.problem==='damaged');
+  }
   function saveWave(reward=false){
     const snapshot=ArmySave.snapshot(s);
     if(snapshot){savedRun=snapshot;saveProfile(reward);}
@@ -132,7 +142,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
   }
   const entry=param==='campaign'||Object.hasOwn(scenes,param)?param:standalone?'campaign':'full';
   loadProfile();
-  let s=(entry==='campaign'&&ArmySave.resume(savedRun,profile))||begin(entry);
+  let s=entry==='campaign'?campaignEntry():begin(entry);
   let W=620,D=1,zoom=1,panX=0,panY=0,rate=1,sound=saveFile.sound,audio,lastTone=0;
   let buttons=[],labels=[],pointer=null,prev=0,bank=0;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -170,7 +180,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
     if(!next)return;
     if(savedRun){savedRun=null;saveProfile();}
     if(s.mode==='won'&&!s.challenge&&!next.challenge&&next.scene==='campaign'&&
-      next.level===s.level+1&&s.permanentGain)next.newAbility=s.permanentGain;
+      (next.level===s.level+1||next.level===s.preparingFor)&&s.permanentGain)next.newAbility=s.permanentGain;
     s=next;bank=0;landscape();resetView();
   }
   function startBattle(){
@@ -481,7 +491,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
         oval(H.x,H.y+24,55+t*56,24+t*33,'#fff4ad',false,3);
       }
       const stacked=s.discovery&&s.clock-s.discovery.at<1.9||s.feat&&s.clock-s.feat.at<1.25;
-      const growthLabel=newCannon?'新炮塔就位':newTower?s.heads.length+' 座武器齐射':A.rankTitle(s);
+      const growthLabel=newCannon?'新炮塔 · 炮弹溅射':newTower?'新增弩塔 · 共 '+s.heads.length+' 座武器':A.rankTitle(s);
       text('Lv.'+E.rank(s)+'  '+growthLabel,H.x,stacked?109:65,stacked?14:17,'#ffe787',201);
       ctx.restore();
     }
@@ -1081,10 +1091,15 @@ canvas{display:block;touch-action:none;cursor:pointer}
       if(s.scene==='full')button('campaign',8,50,107,36,'20 关远征');
       if(s.scene==='campaign'){
         button('map',8,50,98,36,'选关 / 图鉴');
-        if(saveError&&!saveFile.recovered)button('save-retry',410,50,118,36,'重试保存');
+        if(canRetrySave())button('save-retry',410,50,118,36,'重试保存');
         else button('realm',410,50,118,36,'王国领地',null,false,false,'royal-chief');
-        if((!s.challenge||drill)&&profile.stars.length>=4)
-          button('cores',8,215,142,39,s.core?K.list[s.core][0]:'传奇核心',s.continued||s.restored?'续战保留本波装备':drill?.required&&s.core!==drill.required?(profile.cores.pieces.horn===K.cost?'切换征服号角':'先收集征服号角'):s.core?'点击查看':s.wish?'追寻 · '+K.list[s.wish][0]:'选择收集目标',!!s.core,false,s.core?K.list[s.core][2]:'royal-chief');
+        if((!s.challenge||drill)&&profile.stars.length>=4){
+          const preparingFinale=finalePreparation();
+          button('cores',8,215,142,39,preparingFinale?'决战备战':s.core?K.list[s.core][0]:'传奇核心',
+            s.continued||s.restored?'续战保留本波装备':drill?.required&&s.core!==drill.required?(profile.cores.pieces.horn===K.cost?'切换征服号角':'先收集征服号角'):
+            s.core?K.list[s.core][0]:preparingFinale?'核心可由挑战获得':s.wish?'追寻 · '+K.list[s.wish][0]:'选择收集目标',
+            !!s.core||preparingFinale,false,s.core?K.list[s.core][2]:'royal-chief');
+        }
       }
       panel(7,261,W-155,52);
       text(s.challenge?B.names[s.challenge.kind]+' · '+s.title:s.continued||s.restored?'继续远征 · 第 '+s.level+' 关第 '+R.number(s)+' 波':s.scene==='campaign'?'第 '+s.level+' 关 · '+campaign.forts[s.fort]+'  /  '+(s.assault||campaign.chiefs[s.level]?.[0]||campaign.stages[s.level-1][0]):'军团攻城 · 第 7 关试守',(W-140)/2,277,14,skin.gold);
@@ -1184,7 +1199,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
       const scout=s.units.find(e=>e.scout&&A.moduleOf(e));
       const localHint=firstVisit(1)&&scout&&!s.scoutStopped?
         A.canHit(scout)?'点亮起的重盾 · 城弩集中射击':'先锋车接近 · 进射程后点重盾':
-        firstVisit(7)&&offensive&&charged&&!burst&&usable?'点全军反攻 · 让收编部队出城':
+        firstVisit(7)&&offensive&&charged&&!burst&&nearGate?'全军反攻已就绪 · '+nearGate+' 名敌兵进入截击区':
         firstVisit(7)&&s.enlistment&&s.clock-s.enlistment.at<2.5?'白旗降兵已入队 · 留意右下角反攻按钮':'';
       const what=localHint|| (firstTransport?'点先锋兵舱 · 截下 6 名步兵':warningFlag?'点警戒旗 · 阻止步兵增援':
         chiefFoot?'点两翼援军截住 · 齐射可支援':chiefFlag&&chiefRam?'红旗将召步兵 · 重盾破裂会瓦解护卫':
@@ -1214,7 +1229,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
     return '悬赏 · '+bounty.label+' '+progress+(showPrize?' · '+bounty.prize:'');
   }
   function breachAdvice(){
-    const source=Object.keys(s.damage).sort((a,b)=>s.damage[b]-s.damage[a])[0];
+    const {source,wave}=A.breach(s);
     const advice={
       eclipse:'黑潮伤城 · 双塔倒下后点王冠，破冠可回满士气',
       riders:'骑兵冲城 · 先夺旗，或用冰霜和盾卫截住骑队',
@@ -1224,7 +1239,6 @@ canvas{display:block;touch-action:none;cursor:pointer}
       stone:'投石重创城门 · 看倒计时先拆投石架',
       flag:'军旗手冲到城门 · 进射程时可点旗集火'
     };
-    const wave=s.damageWave?.[source];
     return (wave?'第 '+wave+' 波 · ':'')+(advice[source]??'步兵压到城下 · 破盾后转火，留齐射应付密集队伍');
   }
   function gallery(x){
@@ -1343,26 +1357,36 @@ canvas{display:block;touch-action:none;cursor:pointer}
     ctx.restore();
   }
   const pages=['map','vault','trials','elite','realm','honors','cores','troops','chronicle'];
+  function finalePreparation(){
+    return s.scene==='campaign'&&!s.challenge&&s.level>=19&&profile.stars.length<20&&!s.restored&&!s.continued;
+  }
   function collection(){
     const cores=s.mode==='cores',x=(W-550)/2,v=profile.cores;
     ctx.fillStyle='#172d21';ctx.fillRect(0,0,W,320);
     drawKingdomDialog(ctx,art,{x,y:5,w:550,h:310});
     drawKingdomHeading(ctx,cores?'传奇核心 · '+K.ids.filter(id=>v.pieces[id]===K.cost).length+'/8':'王国军团 · 兵营',W/2,36,305);
     if(cores){
-      text(s.back==='pause'&&s.prev==='play'||s.continued||s.restored?'战中更换将于下局生效 · 限一件':saveError?'无法保存到本地 · 选择仅本页有效':'点未满的核心追寻碎片 · 点已成型的核心装备 · 限一件',W/2,63,12,skin.ink);
+      const preparingFinale=finalePreparation()&&['ready','won','lost'].includes(s.back);
+      const recommended=preparingFinale&&!v.equipped?'horn':'';
+      text(storageNotice()||(s.back==='pause'&&s.prev==='play'||s.continued||s.restored?'战中更换将于下局生效 · 限一件':
+        preparingFinale?'守终关先截两翼骑兵 · 征服号角可加快出城反攻':'点未满的核心追寻碎片 · 点已成型的核心装备 · 限一件'),W/2,63,12,skin.ink,510);
       K.ids.forEach((id,i)=>{
         const [name,desc,glyph,level]=K.list[id],n=v.pieces[id]||0;
         const left=x+23+i%4*127,y=78+Math.floor(i/4)*75,cx=left+61;
         const on=v.equipped===id,wish=v.target===id;
-        button('core-'+id,left,y,122,71,'',null,on||wish);
+        button('core-'+id,left,y,122,71,'',null,on||wish||id===recommended);
         drawKingdomGlyph(ctx,glyph,left+16,y+16,17,n===4?skin.gold:'#9adcf9');
         text(name,cx+5,y+16,13,n===4?skin.gold:skin.cream);
         text((id==='horn'||id==='ghost')&&profile.stars.length<6?'通关第 6 关后生效':desc,cx,y+36,10,'#ade7ff',114);
-        text(on?'◆ 已装备':n===4?'点击装备':(wish?'追寻 ':'')+n+'/4 · 第'+level+'关',cx,y+55,11,skin.gold,114);
+        text(on?'◆ 已装备':n===4?(id===recommended?'备战 · 点击装备':'点击装备'):(wish?'追寻 ':id===recommended?'备战 ':'')+n+'/4 · 第'+level+'关',cx,y+55,11,skin.gold,114);
       });
       const source=v.target&&K.list[v.target][3];
-      if(source&&source<=profile.stars.length+1&&['ready','won','lost'].includes(s.back))
-        button('level-'+source,x+124,229,302,25,'前往第 '+source+' 关 · '+K.list[v.target][0]+' '+(v.pieces[v.target]||0)+'/4',null,true);
+      if(source&&source<=profile.stars.length+1&&['ready','won','lost','map'].includes(s.back)){
+        const sourceLabel=preparingFinale?campaign.mission(source).description+' 得':'';
+        button(preparingFinale&&source<s.level?'prep-source':'level-'+source,x+63,227,424,27,'前往第 '+source+' 关 · '+sourceLabel+K.list[v.target][0],null,true);
+      }
+      else if(recommended&&v.pieces.horn!==K.cost)
+        text('点征服号角设为追寻目标 · 第 10 关冲锋前击败巨兽并通关可获得',W/2,242,11.5,skin.ink,510);
       else text('截宝或挑战可得碎片 · 精英第 10、15、20 关有额外核心目标',W/2,242,11.5,skin.ink,510);
     }else{
       text('同兵种累计收编 3 / 6 / 9 人自动晋升 · 守住本关后永久保留军衔',W/2,65,12,skin.ink);
@@ -1535,7 +1559,9 @@ canvas{display:block;touch-action:none;cursor:pointer}
         text(chief,cx,123,12,skin.cream,102);
         text('★'.repeat(won)+(crown?' · 王冠':''),cx,142,11,skin.gold,102);
       }
-      text((E.doctrines[E.doctrine(s)]?.name??E.name(s))+' · 拆件 '+s.broken+' · 收编 '+s.joined+' · 反攻破阵 '+s.pushWins,
+      const recap=profile.finale;
+      const campaignRecord='累计 '+profile.stars.reduce((sum,n)=>sum+n,0)+' 星 · '+profile.crowns.length+' 枚王冠';
+      text(recap?'最近终关 · '+(E.doctrines[recap.doctrine]?.name??'王城防线')+' · 拆件 '+recap.broken+' · 收编 '+recap.joined+' · 反攻破阵 '+recap.pushWins:campaignRecord,
         W/2,174,12,skin.ink,460);
       const target=K.list[profile.cores.target];
       const crown=Object.keys(campaign.crowns).map(Number).find(n=>!profile.crowns.includes(n));
@@ -1544,7 +1570,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
       else button('elite',x+53,194,414,42,'精英远征','以传奇王城再战',true);
       button('trials',x+26,252,150,42,'王国挑战');
       button('vault',x+185,252,150,42,'缴获图鉴');
-      button('resume-map',x+344,252,150,42,'返回结算');
+      button('resume-map',x+344,252,150,42,s.back==='won'?'返回结算':'返回');
       return;
     }
     if(s.mode==='cores'||s.mode==='troops'){collection();return;}
@@ -1589,7 +1615,9 @@ canvas{display:block;touch-action:none;cursor:pointer}
       const x=(W-550)/2;
       ctx.fillStyle='#14291ed9';ctx.fillRect(0,0,W,320);
       drawKingdomDialog(ctx,art,{x,y:6,w:550,h:308});
-      drawKingdomHeading(ctx,elite?'精英远征 · '+profile.records.elite.filter(Boolean).length+'/20':map?'军团远征 · '+cleared+'/20':'王国图鉴 · '+campaign.catalog(profile),W/2,37,470);
+      const completed=map&&!elite&&cleared===campaign.stages.length;
+      drawKingdomHeading(ctx,elite?'精英远征 · '+profile.records.elite.filter(Boolean).length+'/20':map?'军团远征 · '+cleared+'/20':'王国图鉴 · '+campaign.catalog(profile),W/2,37,completed?310:470);
+      if(completed)button('chronicle',x+26,18,92,35,'远征战史');
       if(!map)button('cores',x+430,17,94,36,'传奇核心');
       if(map&&!elite)button('realm',x+432,18,92,35,'王国领地');
       if(map){
@@ -1609,7 +1637,8 @@ canvas{display:block;touch-action:none;cursor:pointer}
       if(cleared===20)button('trials',x+182,262,156,42,'王国挑战',null,true);
       else if(!native)button('scene-full',x+182,262,156,42,'独立试守');
       else button('cores',x+182,262,156,42,'传奇核心',null,false,cleared<4);
-      button('resume-map',x+348,262,181,42,'返回',null,true);
+      if(s.mode==='map'&&s.back==='map')button(window.kingdomModeMenu?'mode-menu':'cores',x+348,262,181,42,window.kingdomModeMenu?'选择模式':'传奇核心');
+      else button('resume-map',x+348,262,181,42,'返回',null,true);
       return;
     }
     const pause=s.mode==='pause',choose=s.mode==='choose',win=s.mode==='won';
@@ -1721,7 +1750,7 @@ canvas{display:block;touch-action:none;cursor:pointer}
         const drill=kind==='elite'&&B.drills[s.level];
         const drillStatus=s.drillComplete?'核心目标达成':profile.records.drillsDone.includes(s.level)?'核心碎片已领取':drill?.goal;
         paper(storageNotice()||(drill?drillStatus:kind==='daily'?'通关计分 · 城防每点 1000 分，拆件每次 100 分，歼敌和溃退每人 1 分':'成绩记录在本机'),166,12);
-        if(saveError)button('save-retry',x+14,37,89,30,'重试保存');
+        if(canRetrySave())button('save-retry',x+14,37,89,30,'重试保存');
         button('trials',x+26,202,130,47,'挑战大厅');
         button('restart',x+163,202,130,47,'再来一次',null,true);
         button(kind==='elite'?'elite':'map',x+300,202,w-326,47,kind==='elite'?'精英选关':'普通远征');
@@ -1741,14 +1770,16 @@ canvas{display:block;touch-action:none;cursor:pointer}
           previewKeep(W/2+138,174,fort);
           text(milestone,W/2,172,14,skin.ink,235);
           text('★'.repeat(s.stars)+'  下关 '+campaign.abilities[fort]+(s.built?' · '+s.built+'建成':''),W/2,190,11.5,skin.ink,235);
-        }else paper(storageNotice()|| (s.permanentGain?'★'.repeat(s.stars)+' · 永久获得 '+s.permanentGain:
+        }else paper(storageNotice()|| (s.permanentGain?'★'.repeat(s.stars)+' · 下局生效 '+s.permanentGain:
           s.unlocked?'★'.repeat(s.stars)+'  套装解锁 · '+s.unlocked+'  /  '+milestone:
+          win&&s.scrapGain&&profile.scrap<8*campaign.scrapCost?'★'.repeat(s.stars)+' · 工料 +'+s.scrapGain+' · 再攒 '+(campaign.scrapCost-profile.scrap%campaign.scrapCost)+' 份永久加攻':
           win&&s.stars<3&&!s.bountyAward?'★'.repeat(s.stars)+' · 三星需城防 25 并'+campaign.starGoal(s.level).description:result),win?182:168,13);
         button('map',x+26,202,130,47,'远征选关');
-        if(saveError)button('save-retry',x+24,46,94,36,'重试保存');
+        if(canRetrySave())button('save-retry',x+24,46,94,36,'重试保存');
         else if(win)button('realm',x+24,37,94,30,s.built?s.built+'建成':'王国领地',null,!!s.built);
         button('restart',x+163,202,130,47,win?'再守一次':'原阵重试',win?null:'沿用敌阵和掉落种子',!win);
-        if(win&&s.level<20)button('level-'+(s.level+1),x+300,202,w-326,47,'下一关',campaign.stageName(s.level+1),true);
+        if(win&&(s.preparingFor===19||s.preparingFor===20))button('level-'+s.preparingFor,x+300,202,w-326,47,'返回第 '+s.preparingFor+' 关','继续决战备战',true);
+        else if(win&&s.level<20)button('level-'+(s.level+1),x+300,202,w-326,47,'下一关',campaign.stageName(s.level+1),true);
         else if(win)button('chronicle',x+300,202,w-326,47,'查看战史','王国挑战已解锁',true);
         else button('reroll',x+300,202,w-326,47,'换阵重试','重新抽取战局');
         return;
@@ -1802,7 +1833,12 @@ canvas{display:block;touch-action:none;cursor:pointer}
     }
     if(s.waiting&&(id==='reward'||!window.kingdomWatchRewardedVideo?.cancel?.()))return;
     if(id==='save-retry'){saveProfile();render();return;}
-    if(id==='mode-menu'){window.kingdomModeMenu?.();return;}
+    if(id==='mode-menu'){
+      if(profile.stars.length===campaign.stages.length&&!savedRun&&!(s.mode==='pause'&&s.challenge)){
+        replaceBattle(campaignEntry());render();
+      }
+      window.kingdomModeMenu?.();return;
+    }
     if(id==='reward'){s.reveal=2;claim();return;}
     if(id==='reveal')s.reveal=2;
     if(id==='swap')s.originalOffer=!s.originalOffer;
@@ -1834,6 +1870,14 @@ canvas{display:block;touch-action:none;cursor:pointer}
       location.search='?scene=campaign';
       return;
     }
+    if(id==='prep-source'){
+      const source=K.list[profile.cores.target]?.[3];
+      if(source&&source<s.level&&finalePreparation()){
+        const next=begin('campaign',source);
+        next.preparingFor=Math.min(20,s.level+(s.back==='won'?1:0));
+        replaceBattle(next);
+      }
+    }
     if(id.startsWith('level-')){
       const level=Number(id.slice(6));
       if(level>0&&level<=Math.min(20,profile.stars.length+1)){
@@ -1859,8 +1903,10 @@ canvas{display:block;touch-action:none;cursor:pointer}
         stat.retries=(stat.retries||0)+1;
         saveProfile();
       }
-      replaceBattle(id.startsWith('scene-')?begin(id.slice(6)):
-        s.challenge?B.start(profile,s.challenge.kind,s.level,seed):begin(s.scene,s.level,seed));
+      const next=id.startsWith('scene-')?begin(id.slice(6)):
+        s.challenge?B.start(profile,s.challenge.kind,s.level,seed):begin(s.scene,s.level,seed);
+      if(next&&s.preparingFor&&!id.startsWith('scene-'))next.preparingFor=s.preparingFor;
+      replaceBattle(next);
     }
     if(id.startsWith('choose-')){A.choose(s,id.slice(7));resetView();saveWave();}
     if(id==='rally')A.rally(s);

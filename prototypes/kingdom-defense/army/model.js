@@ -387,7 +387,7 @@ const Army=(()=>{
     fx(s,'dismantle',e,1.15,{title,count});
   }
   const canAwaken=s=>s.rank>=4&&s.awakenings<3&&(s.wave===3||!s.awakenings);
-  const canCounter=s=>ArmyRecruits.ready(s)&&(canAwaken(s)||s.core==='horn'||E.doctrine(s)==='conquest'||
+  const canCounter=s=>ArmyRecruits.ready(s)&&(ArmyRecruits.firstSortie(s)||canAwaken(s)||s.core==='horn'||E.doctrine(s)==='conquest'||
     s.darkPhase===3&&s.sealBroken&&!s.finalPush);
   function rally(s){
     if(s.victoryAt!==undefined||s.mode!=='play'||s.charge<100||!s.units.some(canHit)||s.rally>s.clock)return;
@@ -903,13 +903,23 @@ const Army=(()=>{
     }
     const loss=Math.max(0,amount-s.ward);
     if(loss&&source){
-      s.damage[source]=(s.damage[source]||0)+Math.min(loss,s.lives);
-      (s.damageWave??={})[source]=R.number(s);
+      const applied=Math.min(loss,s.lives),wave=R.number(s);
+      s.damage[source]=(s.damage[source]||0)+applied;
+      const waves=(s.damageByWave??={})[source]??={};
+      waves[wave]=(waves[wave]||0)+applied;
     }
     s.ward=Math.max(0,s.ward-amount);
     s.lives=Math.max(0,s.lives-loss);s.lowest=Math.min(s.lowest,s.lives);
     ArmyCores.danger(s,fx);
     s.flash=s.clock;fx(s,'loss',home,.8,{loss});s.sound='hit';
+  }
+  function breach(s){
+    const [source]=Object.keys(s.damage).sort((a,b)=>s.damage[b]-s.damage[a]);
+    const waves=Object.entries(s.damageByWave?.[source]??{});
+    // Older checkpoints only know the total and the last wave that hit.
+    const complete=waves.reduce((total,[,loss])=>total+loss,0)===s.damage[source];
+    const wave=complete?waves.sort((a,b)=>b[1]-a[1])[0]?.[0]:undefined;
+    return {source,wave};
   }
   function advanceUnit(s,e,dt){
     if(e.fadeAt&&s.clock>=e.fadeAt){e.hp=0;return;}
@@ -1319,5 +1329,5 @@ const Army=(()=>{
     Object.assign(s,state,{mode:'ready',continued:true});
     formation(s);return true;
   }
-  return {pickup,resumeEndless,title,canAwaken,canCounter,continueWave,home,range,names,mounts,forged,socketTier,forms,form,parts,levels,upgrades,rankTitle,loot,details,start,tick,choose,order,use,rally,selected,moduleOf,heading,canHit};
+  return {pickup,resumeEndless,title,canAwaken,canCounter,continueWave,breach,home,range,names,mounts,forged,socketTier,forms,form,parts,levels,upgrades,rankTitle,loot,details,start,tick,choose,order,use,rally,selected,moduleOf,heading,canHit};
 })();
