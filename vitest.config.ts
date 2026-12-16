@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     // Prototype scripts use Node's test runner or top-level assertions.
     exclude: [...configDefaults.exclude, "prototypes/{homestead,kingdom-defense}/tests/**/*.test.mjs"],
+    setupFiles: ["./scripts/tests/vitest-setup.ts"],
     testTimeout: 20000,
     hookTimeout: 20000,
   },
